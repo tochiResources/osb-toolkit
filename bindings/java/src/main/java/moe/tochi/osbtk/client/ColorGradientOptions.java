@@ -32,6 +32,42 @@ public final class ColorGradientOptions {
     }
 
     /**
+     * Creates options for `ColorGradientOptions` with positional values.
+     */
+    public ColorGradientOptions(List<ColorStop> stops, Double t) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        java.util.Objects.requireNonNull(t, "t");
+        this.repeat = null;
+        this.space = null;
+        this.stops = stops;
+        this.t = t;
+    }
+
+    /**
+     * Creates options for `ColorGradientOptions` with positional values.
+     */
+    public ColorGradientOptions(List<ColorStop> stops, Double t, Boolean repeat) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        java.util.Objects.requireNonNull(t, "t");
+        this.repeat = repeat;
+        this.space = null;
+        this.stops = stops;
+        this.t = t;
+    }
+
+    /**
+     * Creates options for `ColorGradientOptions` with positional values.
+     */
+    public ColorGradientOptions(List<ColorStop> stops, Double t, Boolean repeat, String space) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        java.util.Objects.requireNonNull(t, "t");
+        this.repeat = repeat;
+        this.space = space;
+        this.stops = stops;
+        this.t = t;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

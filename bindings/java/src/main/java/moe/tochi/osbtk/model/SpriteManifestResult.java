@@ -77,6 +77,21 @@ public class SpriteManifestResult {
   public SpriteManifestResult() {
   }
 
+  /**
+   * Creates a new {@code SpriteManifestResult} with its required fields populated.
+   *
+   * @param cacheKey the cacheKey value
+   * @param cells the cells value
+   * @param sourcePath the sourcePath value
+   * @param subdivided the subdivided value
+   */
+  public SpriteManifestResult(String cacheKey, List<GeneratedSpriteOutput> cells, String sourcePath, Boolean subdivided) {
+    this.cacheKey = java.util.Objects.requireNonNull(cacheKey, "cacheKey");
+    this.cells = java.util.Objects.requireNonNull(cells, "cells");
+    this.sourcePath = java.util.Objects.requireNonNull(sourcePath, "sourcePath");
+    this.subdivided = java.util.Objects.requireNonNull(subdivided, "subdivided");
+  }
+
   public SpriteManifestResult cacheKey(@javax.annotation.Nonnull String cacheKey) {
     this.cacheKey = cacheKey;
     return this;

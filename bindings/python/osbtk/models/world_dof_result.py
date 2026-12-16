@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class WorldDofResult(BaseModel):
     """
     A depth-of-field sample at a camera distance.
@@ -38,6 +41,19 @@ class WorldDofResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        blur_px: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        opacity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if blur_px is not _MODEL_FIELD_UNSET:
+            data["blur_px"] = blur_px
+        if opacity is not _MODEL_FIELD_UNSET:
+            data["opacity"] = opacity
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

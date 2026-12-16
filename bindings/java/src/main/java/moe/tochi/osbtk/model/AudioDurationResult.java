@@ -59,6 +59,15 @@ public class AudioDurationResult {
   public AudioDurationResult() {
   }
 
+  /**
+   * Creates a new {@code AudioDurationResult} with its required fields populated.
+   *
+   * @param audioDuration the audioDuration value
+   */
+  public AudioDurationResult(Double audioDuration) {
+    this.audioDuration = java.util.Objects.requireNonNull(audioDuration, "audioDuration");
+  }
+
   public AudioDurationResult audioDuration(@javax.annotation.Nonnull Double audioDuration) {
     this.audioDuration = audioDuration;
     return this;

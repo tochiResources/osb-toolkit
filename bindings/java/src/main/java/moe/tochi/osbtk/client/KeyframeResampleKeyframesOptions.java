@@ -39,6 +39,72 @@ public final class KeyframeResampleKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeResampleKeyframesOptions` with positional values.
+     */
+    public KeyframeResampleKeyframesOptions() {
+        this.channel = null;
+        this.commands = null;
+        this.count = null;
+        this.kind = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeResampleKeyframesOptions` with positional values.
+     */
+    public KeyframeResampleKeyframesOptions(Channel2d channel) {
+        this.channel = channel;
+        this.commands = null;
+        this.count = null;
+        this.kind = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeResampleKeyframesOptions` with positional values.
+     */
+    public KeyframeResampleKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = null;
+        this.kind = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeResampleKeyframesOptions` with positional values.
+     */
+    public KeyframeResampleKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer count) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = count;
+        this.kind = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeResampleKeyframesOptions` with positional values.
+     */
+    public KeyframeResampleKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer count, StoryboardCommandKind kind) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = count;
+        this.kind = kind;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeResampleKeyframesOptions` with positional values.
+     */
+    public KeyframeResampleKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer count, StoryboardCommandKind kind, Double step) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = count;
+        this.kind = kind;
+        this.step = step;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

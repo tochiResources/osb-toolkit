@@ -22,6 +22,16 @@ public final class Camera3dOpacityAtOptions {
     }
 
     /**
+     * Creates options for `Camera3dOpacityAtOptions` with positional values.
+     */
+    public Camera3dOpacityAtOptions(Camera3dState camera, Double distance) {
+        java.util.Objects.requireNonNull(camera, "camera");
+        java.util.Objects.requireNonNull(distance, "distance");
+        this.camera = camera;
+        this.distance = distance;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

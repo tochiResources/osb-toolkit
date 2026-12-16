@@ -87,6 +87,19 @@ public class Diagnostic {
   public Diagnostic() {
   }
 
+  /**
+   * Creates a new {@code Diagnostic} with its required fields populated.
+   *
+   * @param code the code value
+   * @param message the message value
+   * @param severity the severity value
+   */
+  public Diagnostic(DiagnosticCode code, String message, DiagnosticSeverity severity) {
+    this.code = java.util.Objects.requireNonNull(code, "code");
+    this.message = java.util.Objects.requireNonNull(message, "message");
+    this.severity = java.util.Objects.requireNonNull(severity, "severity");
+  }
+
   public Diagnostic code(@javax.annotation.Nonnull DiagnosticCode code) {
     this.code = code;
     return this;

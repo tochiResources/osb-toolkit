@@ -78,6 +78,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Diagnostic with its required fields.
+        /// </summary>
+        /// <param name="Code">The Code value.</param>
+        /// <param name="Message">The Message value.</param>
+        /// <param name="Severity">The Severity value.</param>
+        public Diagnostic(DiagnosticCode Code, string Message, DiagnosticSeverity Severity)
+        {
+            this.Code = Code;
+            this.Message = Message;
+            this.Severity = Severity;
+        }
+
+        /// <summary>
         /// The layer index, when the finding is layer-scoped.
         /// </summary>
         /// <value>The layer index, when the finding is layer-scoped.</value>

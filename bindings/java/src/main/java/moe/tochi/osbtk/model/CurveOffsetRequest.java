@@ -65,6 +65,17 @@ public class CurveOffsetRequest {
   public CurveOffsetRequest() {
   }
 
+  /**
+   * Creates a new {@code CurveOffsetRequest} with its required fields populated.
+   *
+   * @param curve the curve value
+   * @param distance the distance value
+   */
+  public CurveOffsetRequest(CurveSpec curve, Double distance) {
+    this.curve = java.util.Objects.requireNonNull(curve, "curve");
+    this.distance = java.util.Objects.requireNonNull(distance, "distance");
+  }
+
   public CurveOffsetRequest curve(@javax.annotation.Nonnull CurveSpec curve) {
     this.curve = curve;
     return this;

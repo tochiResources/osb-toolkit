@@ -62,6 +62,176 @@ public final class FftOptions {
     }
 
     /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = null;
+        this.easing = null;
+        this.floatingPointValues = null;
+        this.frequencyCutoff = null;
+        this.lengthMultiplier = null;
+        this.magnitudes = null;
+        this.path = path;
+        this.splitChannels = null;
+        this.stretch = null;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = null;
+        this.floatingPointValues = null;
+        this.frequencyCutoff = null;
+        this.lengthMultiplier = null;
+        this.magnitudes = null;
+        this.path = path;
+        this.splitChannels = null;
+        this.stretch = null;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff, Easing easing) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = easing;
+        this.floatingPointValues = null;
+        this.frequencyCutoff = null;
+        this.lengthMultiplier = null;
+        this.magnitudes = null;
+        this.path = path;
+        this.splitChannels = null;
+        this.stretch = null;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff, Easing easing, Integer floatingPointValues) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = easing;
+        this.floatingPointValues = floatingPointValues;
+        this.frequencyCutoff = null;
+        this.lengthMultiplier = null;
+        this.magnitudes = null;
+        this.path = path;
+        this.splitChannels = null;
+        this.stretch = null;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = easing;
+        this.floatingPointValues = floatingPointValues;
+        this.frequencyCutoff = frequencyCutoff;
+        this.lengthMultiplier = null;
+        this.magnitudes = null;
+        this.path = path;
+        this.splitChannels = null;
+        this.stretch = null;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = easing;
+        this.floatingPointValues = floatingPointValues;
+        this.frequencyCutoff = frequencyCutoff;
+        this.lengthMultiplier = lengthMultiplier;
+        this.magnitudes = null;
+        this.path = path;
+        this.splitChannels = null;
+        this.stretch = null;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = easing;
+        this.floatingPointValues = floatingPointValues;
+        this.frequencyCutoff = frequencyCutoff;
+        this.lengthMultiplier = lengthMultiplier;
+        this.magnitudes = magnitudes;
+        this.path = path;
+        this.splitChannels = null;
+        this.stretch = null;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = easing;
+        this.floatingPointValues = floatingPointValues;
+        this.frequencyCutoff = frequencyCutoff;
+        this.lengthMultiplier = lengthMultiplier;
+        this.magnitudes = magnitudes;
+        this.path = path;
+        this.splitChannels = splitChannels;
+        this.stretch = null;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels, Double stretch) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = easing;
+        this.floatingPointValues = floatingPointValues;
+        this.frequencyCutoff = frequencyCutoff;
+        this.lengthMultiplier = lengthMultiplier;
+        this.magnitudes = magnitudes;
+        this.path = path;
+        this.splitChannels = splitChannels;
+        this.stretch = stretch;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `FftOptions` with positional values.
+     */
+    public FftOptions(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels, Double stretch, Double time) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.cutoff = cutoff;
+        this.easing = easing;
+        this.floatingPointValues = floatingPointValues;
+        this.frequencyCutoff = frequencyCutoff;
+        this.lengthMultiplier = lengthMultiplier;
+        this.magnitudes = magnitudes;
+        this.path = path;
+        this.splitChannels = splitChannels;
+        this.stretch = stretch;
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

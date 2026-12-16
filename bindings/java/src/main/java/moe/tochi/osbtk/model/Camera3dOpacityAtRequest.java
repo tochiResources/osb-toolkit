@@ -65,6 +65,17 @@ public class Camera3dOpacityAtRequest {
   public Camera3dOpacityAtRequest() {
   }
 
+  /**
+   * Creates a new {@code Camera3dOpacityAtRequest} with its required fields populated.
+   *
+   * @param camera the camera value
+   * @param distance the distance value
+   */
+  public Camera3dOpacityAtRequest(Camera3dState camera, Double distance) {
+    this.camera = java.util.Objects.requireNonNull(camera, "camera");
+    this.distance = java.util.Objects.requireNonNull(distance, "distance");
+  }
+
   public Camera3dOpacityAtRequest camera(@javax.annotation.Nonnull Camera3dState camera) {
     this.camera = camera;
     return this;

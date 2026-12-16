@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class TimelineAddRequest(BaseModel):
     """
     Add a keyframe channel clip to a timeline at a start time.
@@ -41,6 +44,19 @@ class TimelineAddRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        channel: Channel2d = _MODEL_FIELD_UNSET,
+        timeline: TimelineTree = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if channel is not _MODEL_FIELD_UNSET:
+            data["channel"] = channel
+        if timeline is not _MODEL_FIELD_UNSET:
+            data["timeline"] = timeline
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

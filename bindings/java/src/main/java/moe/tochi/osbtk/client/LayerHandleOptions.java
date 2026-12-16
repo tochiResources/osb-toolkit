@@ -31,6 +31,42 @@ public final class LayerHandleOptions {
     }
 
     /**
+     * Creates options for `LayerHandleOptions` with positional values.
+     */
+    public LayerHandleOptions() {
+        this.index = null;
+        this.name = null;
+        this.osbLayer = null;
+    }
+
+    /**
+     * Creates options for `LayerHandleOptions` with positional values.
+     */
+    public LayerHandleOptions(String name) {
+        this.index = null;
+        this.name = name;
+        this.osbLayer = null;
+    }
+
+    /**
+     * Creates options for `LayerHandleOptions` with positional values.
+     */
+    public LayerHandleOptions(String name, OsbLayer osbLayer) {
+        this.index = null;
+        this.name = name;
+        this.osbLayer = osbLayer;
+    }
+
+    /**
+     * Creates options for `LayerHandleOptions` with positional values.
+     */
+    public LayerHandleOptions(String name, OsbLayer osbLayer, Integer index) {
+        this.index = index;
+        this.name = name;
+        this.osbLayer = osbLayer;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

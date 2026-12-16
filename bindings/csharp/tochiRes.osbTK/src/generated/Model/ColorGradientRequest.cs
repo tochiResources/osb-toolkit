@@ -60,6 +60,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorGradientRequest with its required fields.
+        /// </summary>
+        /// <param name="Stops">The Stops value.</param>
+        /// <param name="T">The T value.</param>
+        public ColorGradientRequest(List<ColorStop> Stops, double T)
+        {
+            this.Stops = Stops;
+            this.T = T;
+        }
+
+        /// <summary>
         /// Whether the gradient repeats.
         /// </summary>
         /// <value>Whether the gradient repeats.</value>

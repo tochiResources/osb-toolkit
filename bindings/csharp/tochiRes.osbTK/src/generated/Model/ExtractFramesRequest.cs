@@ -75,6 +75,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ExtractFramesRequest with its required fields.
+        /// </summary>
+        /// <param name="Input">The Input value.</param>
+        /// <param name="OutputDir">The OutputDir value.</param>
+        public ExtractFramesRequest(string Input, string OutputDir)
+        {
+            this.Input = Input;
+            this.OutputDir = OutputDir;
+        }
+
+        /// <summary>
         /// The maximum number of frames to extract.
         /// </summary>
         /// <value>The maximum number of frames to extract.</value>

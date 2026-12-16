@@ -66,6 +66,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Mesh2d with its required fields.
+        /// </summary>
+        /// <param name="Origin">The Origin value.</param>
+        public Mesh2d(OsbOrigin Origin)
+        {
+            this.Origin = Origin;
+        }
+
+        /// <summary>
         /// The texture size used for scale conversion.
         /// </summary>
         /// <value>The texture size used for scale conversion.</value>

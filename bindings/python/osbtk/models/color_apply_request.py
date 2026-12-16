@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ColorApplyRequest(BaseModel):
     """
     Apply a named color operation to a single color.
@@ -48,6 +51,19 @@ class ColorApplyRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        color: Color4 = _MODEL_FIELD_UNSET,
+        op: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if op is not _MODEL_FIELD_UNSET:
+            data["op"] = op
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

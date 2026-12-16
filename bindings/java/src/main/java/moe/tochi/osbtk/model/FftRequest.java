@@ -106,6 +106,15 @@ public class FftRequest {
   public FftRequest() {
   }
 
+  /**
+   * Creates a new {@code FftRequest} with its required fields populated.
+   *
+   * @param path the path value
+   */
+  public FftRequest(String path) {
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
+
   public FftRequest cutoff(@javax.annotation.Nullable Double cutoff) {
     this.cutoff = cutoff;
     return this;

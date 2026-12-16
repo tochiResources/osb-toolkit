@@ -86,6 +86,19 @@ public class SpriteClearCommandsRequest {
   public SpriteClearCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteClearCommandsRequest} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param layer the layer value
+   * @param sprite the sprite value
+   */
+  public SpriteClearCommandsRequest(StoryboardCommandKind kind, Integer layer, Integer sprite) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public SpriteClearCommandsRequest cleanCut(@javax.annotation.Nullable Boolean cleanCut) {
     this.cleanCut = cleanCut;
     return this;

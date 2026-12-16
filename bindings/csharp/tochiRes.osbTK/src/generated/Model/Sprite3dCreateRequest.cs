@@ -60,6 +60,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Sprite3dCreateRequest with its required fields.
+        /// </summary>
+        /// <param name="TexturePath">The TexturePath value.</param>
+        public Sprite3dCreateRequest(string TexturePath)
+        {
+            this.TexturePath = TexturePath;
+        }
+
+        /// <summary>
         /// Whether the sprite composites additively.
         /// </summary>
         /// <value>Whether the sprite composites additively.</value>

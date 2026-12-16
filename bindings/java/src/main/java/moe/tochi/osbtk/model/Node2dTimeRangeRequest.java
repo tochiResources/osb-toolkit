@@ -60,6 +60,15 @@ public class Node2dTimeRangeRequest {
   public Node2dTimeRangeRequest() {
   }
 
+  /**
+   * Creates a new {@code Node2dTimeRangeRequest} with its required fields populated.
+   *
+   * @param node the node value
+   */
+  public Node2dTimeRangeRequest(Node2d node) {
+    this.node = java.util.Objects.requireNonNull(node, "node");
+  }
+
   public Node2dTimeRangeRequest node(@javax.annotation.Nonnull Node2d node) {
     this.node = node;
     return this;

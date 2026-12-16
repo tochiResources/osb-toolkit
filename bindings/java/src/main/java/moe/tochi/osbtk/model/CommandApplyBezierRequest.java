@@ -94,6 +94,25 @@ public class CommandApplyBezierRequest {
   public CommandApplyBezierRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandApplyBezierRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   * @param kind the kind value
+   * @param x1 the x1 value
+   * @param x2 the x2 value
+   * @param y1 the y1 value
+   * @param y2 the y2 value
+   */
+  public CommandApplyBezierRequest(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.x1 = java.util.Objects.requireNonNull(x1, "x1");
+    this.x2 = java.util.Objects.requireNonNull(x2, "x2");
+    this.y1 = java.util.Objects.requireNonNull(y1, "y1");
+    this.y2 = java.util.Objects.requireNonNull(y2, "y2");
+  }
+
   public CommandApplyBezierRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

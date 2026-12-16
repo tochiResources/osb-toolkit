@@ -60,6 +60,15 @@ public class Scene2dTimeRangeRequest {
   public Scene2dTimeRangeRequest() {
   }
 
+  /**
+   * Creates a new {@code Scene2dTimeRangeRequest} with its required fields populated.
+   *
+   * @param scene the scene value
+   */
+  public Scene2dTimeRangeRequest(Scene2d scene) {
+    this.scene = java.util.Objects.requireNonNull(scene, "scene");
+  }
+
   public Scene2dTimeRangeRequest scene(@javax.annotation.Nonnull Scene2d scene) {
     this.scene = scene;
     return this;

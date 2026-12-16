@@ -32,6 +32,50 @@ public final class SpriteClearCommandsOptions {
     }
 
     /**
+     * Creates options for `SpriteClearCommandsOptions` with positional values.
+     */
+    public SpriteClearCommandsOptions(StoryboardCommandKind kind) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.cleanCut = null;
+        this.fromTime = null;
+        this.kind = kind;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `SpriteClearCommandsOptions` with positional values.
+     */
+    public SpriteClearCommandsOptions(StoryboardCommandKind kind, Boolean cleanCut) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.cleanCut = cleanCut;
+        this.fromTime = null;
+        this.kind = kind;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `SpriteClearCommandsOptions` with positional values.
+     */
+    public SpriteClearCommandsOptions(StoryboardCommandKind kind, Boolean cleanCut, Double fromTime) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.cleanCut = cleanCut;
+        this.fromTime = fromTime;
+        this.kind = kind;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `SpriteClearCommandsOptions` with positional values.
+     */
+    public SpriteClearCommandsOptions(StoryboardCommandKind kind, Boolean cleanCut, Double fromTime, Double toTime) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.cleanCut = cleanCut;
+        this.fromTime = fromTime;
+        this.kind = kind;
+        this.toTime = toTime;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

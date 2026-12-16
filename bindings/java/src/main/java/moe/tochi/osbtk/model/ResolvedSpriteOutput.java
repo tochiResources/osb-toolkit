@@ -65,6 +65,17 @@ public class ResolvedSpriteOutput {
   public ResolvedSpriteOutput() {
   }
 
+  /**
+   * Creates a new {@code ResolvedSpriteOutput} with its required fields populated.
+   *
+   * @param rotation the rotation value
+   * @param scale the scale value
+   */
+  public ResolvedSpriteOutput(Double rotation, Vector2 scale) {
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.scale = java.util.Objects.requireNonNull(scale, "scale");
+  }
+
   public ResolvedSpriteOutput rotation(@javax.annotation.Nonnull Double rotation) {
     this.rotation = rotation;
     return this;

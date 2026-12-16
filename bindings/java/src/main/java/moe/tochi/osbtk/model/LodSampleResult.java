@@ -80,6 +80,21 @@ public class LodSampleResult {
   public LodSampleResult() {
   }
 
+  /**
+   * Creates a new {@code LodSampleResult} with its required fields populated.
+   *
+   * @param detailScale the detailScale value
+   * @param distance the distance value
+   * @param level the level value
+   * @param ratio the ratio value
+   */
+  public LodSampleResult(Double detailScale, Double distance, Integer level, Double ratio) {
+    this.detailScale = java.util.Objects.requireNonNull(detailScale, "detailScale");
+    this.distance = java.util.Objects.requireNonNull(distance, "distance");
+    this.level = java.util.Objects.requireNonNull(level, "level");
+    this.ratio = java.util.Objects.requireNonNull(ratio, "ratio");
+  }
+
   public LodSampleResult detailScale(@javax.annotation.Nonnull Double detailScale) {
     this.detailScale = detailScale;
     return this;

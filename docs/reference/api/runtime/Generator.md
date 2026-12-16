@@ -12,6 +12,11 @@ unwrapped into ordinary values.
 new Generator()
 new Generator(width: number, height?: number)
 new Generator(options: GeneratorOptions)
+
+createStoryboard(callback)
+createStoryboard(width: number, callback)
+createStoryboard(width: number, height: number, callback)
+createStoryboard(options: StoryboardOptions, callback)
 ```
 
 **Options - `GeneratorOptions`**

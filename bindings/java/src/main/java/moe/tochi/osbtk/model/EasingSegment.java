@@ -81,6 +81,21 @@ public class EasingSegment {
   public EasingSegment() {
   }
 
+  /**
+   * Creates a new {@code EasingSegment} with its required fields populated.
+   *
+   * @param end the end value
+   * @param from the from value
+   * @param start the start value
+   * @param to the to value
+   */
+  public EasingSegment(Double end, Double from, Double start, Double to) {
+    this.end = java.util.Objects.requireNonNull(end, "end");
+    this.from = java.util.Objects.requireNonNull(from, "from");
+    this.start = java.util.Objects.requireNonNull(start, "start");
+    this.to = java.util.Objects.requireNonNull(to, "to");
+  }
+
   public EasingSegment easing(@javax.annotation.Nullable Easing easing) {
     this.easing = easing;
     return this;

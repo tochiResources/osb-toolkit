@@ -79,6 +79,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of FftRequest with its required fields.
+        /// </summary>
+        /// <param name="Path">The Path value.</param>
+        public FftRequest(string Path)
+        {
+            this.Path = Path;
+        }
+
+        /// <summary>
         /// A normalization cut-off fraction in &#x60;0..&#x3D;1&#x60;.
         /// </summary>
         /// <value>A normalization cut-off fraction in &#x60;0..&#x3D;1&#x60;.</value>

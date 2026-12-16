@@ -23,6 +23,16 @@ public final class Scene2dAddChildOptions {
     }
 
     /**
+     * Creates options for `Scene2dAddChildOptions` with positional values.
+     */
+    public Scene2dAddChildOptions(Node2d child, Scene2d scene) {
+        java.util.Objects.requireNonNull(child, "child");
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.child = child;
+        this.scene = scene;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

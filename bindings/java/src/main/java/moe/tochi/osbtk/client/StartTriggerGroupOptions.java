@@ -31,6 +31,20 @@ public final class StartTriggerGroupOptions {
     }
 
     /**
+     * Creates options for `StartTriggerGroupOptions` with positional values.
+     */
+    public StartTriggerGroupOptions(String name, Double startTime, Double endTime, Integer group) {
+        java.util.Objects.requireNonNull(name, "name");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(group, "group");
+        this.endTime = endTime;
+        this.group = group;
+        this.name = name;
+        this.startTime = startTime;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

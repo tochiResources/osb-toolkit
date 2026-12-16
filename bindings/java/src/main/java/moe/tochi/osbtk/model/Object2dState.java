@@ -86,6 +86,25 @@ public class Object2dState {
   public Object2dState() {
   }
 
+  /**
+   * Creates a new {@code Object2dState} with its required fields populated.
+   *
+   * @param anchor the anchor value
+   * @param color the color value
+   * @param opacity the opacity value
+   * @param position the position value
+   * @param rotation the rotation value
+   * @param scale the scale value
+   */
+  public Object2dState(Vector2 anchor, Color4 color, Double opacity, Vector2 position, Double rotation, Vector2 scale) {
+    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.scale = java.util.Objects.requireNonNull(scale, "scale");
+  }
+
   public Object2dState anchor(@javax.annotation.Nonnull Vector2 anchor) {
     this.anchor = anchor;
     return this;

@@ -53,6 +53,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineKey with its required fields.
+        /// </summary>
+        /// <param name="Time">The Time value.</param>
+        public TimelineKey(double Time)
+        {
+            this.Time = Time;
+        }
+
+        /// <summary>
         /// The easing id applied from this key.
         /// </summary>
         /// <value>The easing id applied from this key.</value>

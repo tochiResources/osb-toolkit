@@ -65,6 +65,17 @@ public class EasingMirrorEasingRequest {
   public EasingMirrorEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingMirrorEasingRequest} with its required fields populated.
+   *
+   * @param easing the easing value
+   * @param t the t value
+   */
+  public EasingMirrorEasingRequest(Easing easing, Double t) {
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public EasingMirrorEasingRequest easing(@javax.annotation.Nonnull Easing easing) {
     this.easing = easing;
     return this;

@@ -27,6 +27,18 @@ public final class OriginGetOriginVectorOptions {
     }
 
     /**
+     * Creates options for `OriginGetOriginVectorOptions` with positional values.
+     */
+    public OriginGetOriginVectorOptions(Double height, OsbOrigin origin, Double width) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(origin, "origin");
+        java.util.Objects.requireNonNull(width, "width");
+        this.height = height;
+        this.origin = origin;
+        this.width = width;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

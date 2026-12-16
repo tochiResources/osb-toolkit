@@ -77,6 +77,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorApplyRequest with its required fields.
+        /// </summary>
+        /// <param name="Color">The Color value.</param>
+        /// <param name="Op">The Op value.</param>
+        public ColorApplyRequest(Color4 Color, string Op)
+        {
+            this.Color = Color;
+            this.Op = Op;
+        }
+
+        /// <summary>
         /// The target alpha.
         /// </summary>
         /// <value>The target alpha.</value>

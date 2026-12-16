@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Scene2dAddCameraRequest(BaseModel):
     """
     Wire request for `Scene2d.addCamera` with its payload fields.
@@ -40,6 +43,19 @@ class Scene2dAddCameraRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        camera: Camera2d = _MODEL_FIELD_UNSET,
+        scene: Scene2d = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if camera is not _MODEL_FIELD_UNSET:
+            data["camera"] = camera
+        if scene is not _MODEL_FIELD_UNSET:
+            data["scene"] = scene
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

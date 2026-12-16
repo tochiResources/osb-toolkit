@@ -75,6 +75,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ActiveItemResult with its required fields.
+        /// </summary>
+        /// <param name="ActiveCommands">The ActiveCommands value.</param>
+        /// <param name="Found">The Found value.</param>
+        /// <param name="Kind">The Kind value.</param>
+        public ActiveItemResult(bool ActiveCommands, bool Found, string Kind)
+        {
+            this.ActiveCommands = ActiveCommands;
+            this.Found = Found;
+            this.Kind = Kind;
+        }
+
+        /// <summary>
         /// Whether the selected item has active commands at &#x60;time&#x60;.
         /// </summary>
         /// <value>Whether the selected item has active commands at &#x60;time&#x60;.</value>

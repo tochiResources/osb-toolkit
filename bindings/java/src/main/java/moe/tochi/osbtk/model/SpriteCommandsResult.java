@@ -74,6 +74,19 @@ public class SpriteCommandsResult {
   public SpriteCommandsResult() {
   }
 
+  /**
+   * Creates a new {@code SpriteCommandsResult} with its required fields populated.
+   *
+   * @param commands the commands value
+   * @param loops the loops value
+   * @param triggers the triggers value
+   */
+  public SpriteCommandsResult(List<StoryboardCommand> commands, List<StoryboardLoop> loops, List<StoryboardTrigger> triggers) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.loops = java.util.Objects.requireNonNull(loops, "loops");
+    this.triggers = java.util.Objects.requireNonNull(triggers, "triggers");
+  }
+
   public SpriteCommandsResult commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

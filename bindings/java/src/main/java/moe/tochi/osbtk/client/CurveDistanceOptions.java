@@ -23,6 +23,16 @@ public final class CurveDistanceOptions {
     }
 
     /**
+     * Creates options for `CurveDistanceOptions` with positional values.
+     */
+    public CurveDistanceOptions(CurveSpec curve, Vector2 point) {
+        java.util.Objects.requireNonNull(curve, "curve");
+        java.util.Objects.requireNonNull(point, "point");
+        this.curve = curve;
+        this.point = point;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

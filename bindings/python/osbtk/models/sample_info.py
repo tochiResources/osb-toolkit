@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class SampleInfo(BaseModel):
     """
     A sound sample's state and identity.
@@ -43,6 +46,31 @@ class SampleInfo(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        exclude: StrictBool = _MODEL_FIELD_UNSET,
+        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        path: StrictStr = _MODEL_FIELD_UNSET,
+        sample: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        volume: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if exclude is not _MODEL_FIELD_UNSET:
+            data["exclude"] = exclude
+        if layer is not _MODEL_FIELD_UNSET:
+            data["layer"] = layer
+        if path is not _MODEL_FIELD_UNSET:
+            data["path"] = path
+        if sample is not _MODEL_FIELD_UNSET:
+            data["sample"] = sample
+        if time is not _MODEL_FIELD_UNSET:
+            data["time"] = time
+        if volume is not _MODEL_FIELD_UNSET:
+            data["volume"] = volume
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

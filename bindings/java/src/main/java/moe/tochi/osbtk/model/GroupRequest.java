@@ -59,6 +59,15 @@ public class GroupRequest {
   public GroupRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public GroupRequest(Integer layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
+
   public GroupRequest layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

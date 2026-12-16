@@ -60,6 +60,15 @@ public class TimelineResult {
   public TimelineResult() {
   }
 
+  /**
+   * Creates a new {@code TimelineResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public TimelineResult(TimelineTree value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public TimelineResult value(@javax.annotation.Nonnull TimelineTree value) {
     this.value = value;
     return this;

@@ -33,6 +33,42 @@ public final class TimelineContextAssignDifficultyOptions {
     }
 
     /**
+     * Creates options for `TimelineContextAssignDifficultyOptions` with positional values.
+     */
+    public TimelineContextAssignDifficultyOptions(Beatmap beatmap, TimelineContext timeline) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.beatmap = beatmap;
+        this.mapset = null;
+        this.select = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineContextAssignDifficultyOptions` with positional values.
+     */
+    public TimelineContextAssignDifficultyOptions(Beatmap beatmap, TimelineContext timeline, String mapset) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.beatmap = beatmap;
+        this.mapset = mapset;
+        this.select = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineContextAssignDifficultyOptions` with positional values.
+     */
+    public TimelineContextAssignDifficultyOptions(Beatmap beatmap, TimelineContext timeline, String mapset, Boolean select) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.beatmap = beatmap;
+        this.mapset = mapset;
+        this.select = select;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

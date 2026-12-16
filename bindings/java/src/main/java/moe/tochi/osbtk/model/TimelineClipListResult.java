@@ -62,6 +62,15 @@ public class TimelineClipListResult {
   public TimelineClipListResult() {
   }
 
+  /**
+   * Creates a new {@code TimelineClipListResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public TimelineClipListResult(List<TimelineClipItem> value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public TimelineClipListResult value(@javax.annotation.Nonnull List<TimelineClipItem> value) {
     this.value = value;
     return this;

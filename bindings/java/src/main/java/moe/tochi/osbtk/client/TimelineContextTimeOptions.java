@@ -22,6 +22,24 @@ public final class TimelineContextTimeOptions {
     }
 
     /**
+     * Creates options for `TimelineContextTimeOptions` with positional values.
+     */
+    public TimelineContextTimeOptions(TimelineContext timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.time = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineContextTimeOptions` with positional values.
+     */
+    public TimelineContextTimeOptions(TimelineContext timeline, Double time) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.time = time;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

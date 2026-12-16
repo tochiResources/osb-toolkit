@@ -23,6 +23,16 @@ public final class Scene2dAddTimelineOptions {
     }
 
     /**
+     * Creates options for `Scene2dAddTimelineOptions` with positional values.
+     */
+    public Scene2dAddTimelineOptions(Scene2d scene, TimelineContext timeline) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.scene = scene;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

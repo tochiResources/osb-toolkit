@@ -79,6 +79,15 @@ public class CommandFilterCommandsRequest {
   public CommandFilterCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandFilterCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandFilterCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandFilterCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

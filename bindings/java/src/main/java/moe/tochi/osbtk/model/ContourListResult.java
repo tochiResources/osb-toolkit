@@ -62,6 +62,15 @@ public class ContourListResult {
   public ContourListResult() {
   }
 
+  /**
+   * Creates a new {@code ContourListResult} with its required fields populated.
+   *
+   * @param contours the contours value
+   */
+  public ContourListResult(List<List<Vector2>> contours) {
+    this.contours = java.util.Objects.requireNonNull(contours, "contours");
+  }
+
   public ContourListResult contours(@javax.annotation.Nonnull List<List<Vector2>> contours) {
     this.contours = contours;
     return this;

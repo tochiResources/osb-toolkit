@@ -32,6 +32,50 @@ public final class Sprite2dCreateOptions {
     }
 
     /**
+     * Creates options for `Sprite2dCreateOptions` with positional values.
+     */
+    public Sprite2dCreateOptions(String texturePath) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = null;
+        this.name = null;
+        this.origin = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite2dCreateOptions` with positional values.
+     */
+    public Sprite2dCreateOptions(String texturePath, Boolean additive) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.name = null;
+        this.origin = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite2dCreateOptions` with positional values.
+     */
+    public Sprite2dCreateOptions(String texturePath, Boolean additive, String name) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.name = name;
+        this.origin = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite2dCreateOptions` with positional values.
+     */
+    public Sprite2dCreateOptions(String texturePath, Boolean additive, String name, OsbOrigin origin) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

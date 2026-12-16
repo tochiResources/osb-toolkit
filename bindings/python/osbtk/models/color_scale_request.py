@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ColorScaleRequest(BaseModel):
     """
     Multiply a color's components by a per-component factor in the chosen color space.
@@ -40,6 +43,19 @@ class ColorScaleRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        color: Color4 = _MODEL_FIELD_UNSET,
+        factor: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if factor is not _MODEL_FIELD_UNSET:
+            data["factor"] = factor
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

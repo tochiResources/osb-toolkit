@@ -60,6 +60,15 @@ public class ControlPointValueRequest {
   public ControlPointValueRequest() {
   }
 
+  /**
+   * Creates a new {@code ControlPointValueRequest} with its required fields populated.
+   *
+   * @param controlPoint the controlPoint value
+   */
+  public ControlPointValueRequest(ControlPoint controlPoint) {
+    this.controlPoint = java.util.Objects.requireNonNull(controlPoint, "controlPoint");
+  }
+
   public ControlPointValueRequest controlPoint(@javax.annotation.Nonnull ControlPoint controlPoint) {
     this.controlPoint = controlPoint;
     return this;

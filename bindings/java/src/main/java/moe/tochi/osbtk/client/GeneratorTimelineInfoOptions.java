@@ -21,6 +21,30 @@ public final class GeneratorTimelineInfoOptions {
     }
 
     /**
+     * Creates options for `GeneratorTimelineInfoOptions` with positional values.
+     */
+    public GeneratorTimelineInfoOptions() {
+        this.time = null;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorTimelineInfoOptions` with positional values.
+     */
+    public GeneratorTimelineInfoOptions(Double time) {
+        this.time = time;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorTimelineInfoOptions` with positional values.
+     */
+    public GeneratorTimelineInfoOptions(Double time, Integer timeline) {
+        this.time = time;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

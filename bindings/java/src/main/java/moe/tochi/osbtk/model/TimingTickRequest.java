@@ -75,6 +75,21 @@ public class TimingTickRequest {
   public TimingTickRequest() {
   }
 
+  /**
+   * Creates a new {@code TimingTickRequest} with its required fields populated.
+   *
+   * @param beatmap the beatmap value
+   * @param endTime the endTime value
+   * @param snapDivisor the snapDivisor value
+   * @param startTime the startTime value
+   */
+  public TimingTickRequest(Beatmap beatmap, Double endTime, Integer snapDivisor, Double startTime) {
+    this.beatmap = java.util.Objects.requireNonNull(beatmap, "beatmap");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.snapDivisor = java.util.Objects.requireNonNull(snapDivisor, "snapDivisor");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public TimingTickRequest beatmap(@javax.annotation.Nonnull Beatmap beatmap) {
     this.beatmap = beatmap;
     return this;

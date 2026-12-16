@@ -62,6 +62,15 @@ public class SamplesResult {
   public SamplesResult() {
   }
 
+  /**
+   * Creates a new {@code SamplesResult} with its required fields populated.
+   *
+   * @param samples the samples value
+   */
+  public SamplesResult(List<SampleInfo> samples) {
+    this.samples = java.util.Objects.requireNonNull(samples, "samples");
+  }
+
   public SamplesResult samples(@javax.annotation.Nonnull List<SampleInfo> samples) {
     this.samples = samples;
     return this;

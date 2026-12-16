@@ -58,6 +58,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EasingSampleEasingRequest with its required fields.
+        /// </summary>
+        /// <param name="Easing">The Easing value.</param>
+        public EasingSampleEasingRequest(Easing Easing)
+        {
+            this.Easing = Easing;
+        }
+
+        /// <summary>
         /// The sample count (default &#x60;8&#x60;).
         /// </summary>
         /// <value>The sample count (default &#x60;8&#x60;).</value>

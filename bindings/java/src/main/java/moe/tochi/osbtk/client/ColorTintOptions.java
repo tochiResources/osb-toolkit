@@ -27,6 +27,36 @@ public final class ColorTintOptions {
     }
 
     /**
+     * Creates options for `ColorTintOptions` with positional values.
+     */
+    public ColorTintOptions(Color4 color) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.space = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorTintOptions` with positional values.
+     */
+    public ColorTintOptions(Color4 color, String space) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.space = space;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorTintOptions` with positional values.
+     */
+    public ColorTintOptions(Color4 color, String space, Double weight) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.space = space;
+        this.weight = weight;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

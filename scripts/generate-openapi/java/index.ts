@@ -12,7 +12,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { runGenerator, targets } from '../shared';
-import { addCubicBezierConstructors, emitJavaClient, protectJavaTransport } from './post-process';
+import {
+  addCubicBezierConstructors,
+  addRequiredModelConstructors,
+  emitJavaClient,
+  protectJavaTransport,
+} from './post-process';
 
 /** Generates the Java SDK (models + one API class per tag + supporting files). */
 export function generateJava(): void {
@@ -55,6 +60,7 @@ export function generateJava(): void {
     }
     protectJavaTransport(apiDir);
     addCubicBezierConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
+    addRequiredModelConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     emitJavaClient();
     console.log(`openapi: generated Java SDK into ${targets.java}`);
   } finally {

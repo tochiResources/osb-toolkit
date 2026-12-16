@@ -61,6 +61,15 @@ public class FftResult {
   public FftResult() {
   }
 
+  /**
+   * Creates a new {@code FftResult} with its required fields populated.
+   *
+   * @param magnitudes the magnitudes value
+   */
+  public FftResult(List<Double> magnitudes) {
+    this.magnitudes = java.util.Objects.requireNonNull(magnitudes, "magnitudes");
+  }
+
   public FftResult magnitudes(@javax.annotation.Nonnull List<Double> magnitudes) {
     this.magnitudes = magnitudes;
     return this;

@@ -21,6 +21,16 @@ public final class KeyframeStaggerOptions {
     }
 
     /**
+     * Creates options for `KeyframeStaggerOptions` with positional values.
+     */
+    public KeyframeStaggerOptions(Integer index, Double step) {
+        java.util.Objects.requireNonNull(index, "index");
+        java.util.Objects.requireNonNull(step, "step");
+        this.index = index;
+        this.step = step;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

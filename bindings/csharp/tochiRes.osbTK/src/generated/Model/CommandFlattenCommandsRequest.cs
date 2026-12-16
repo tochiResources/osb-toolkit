@@ -67,6 +67,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CommandFlattenCommandsRequest with its required fields.
+        /// </summary>
+        /// <param name="Commands">The Commands value.</param>
+        public CommandFlattenCommandsRequest(List<StoryboardCommand> Commands)
+        {
+            this.Commands = Commands;
+        }
+
+        /// <summary>
         /// The input commands.
         /// </summary>
         /// <value>The input commands.</value>

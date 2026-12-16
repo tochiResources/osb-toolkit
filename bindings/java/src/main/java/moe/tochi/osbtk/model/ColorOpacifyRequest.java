@@ -65,6 +65,17 @@ public class ColorOpacifyRequest {
   public ColorOpacifyRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorOpacifyRequest} with its required fields populated.
+   *
+   * @param amount the amount value
+   * @param color the color value
+   */
+  public ColorOpacifyRequest(Double amount, Color4 color) {
+    this.amount = java.util.Objects.requireNonNull(amount, "amount");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorOpacifyRequest amount(@javax.annotation.Nonnull Double amount) {
     this.amount = amount;
     return this;

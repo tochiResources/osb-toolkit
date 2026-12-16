@@ -72,6 +72,15 @@ public class EasingValueRequest {
   public EasingValueRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingValueRequest} with its required fields populated.
+   *
+   * @param t the t value
+   */
+  public EasingValueRequest(Double t) {
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public EasingValueRequest cubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
     this.cubicBezier = cubicBezier;
     return this;

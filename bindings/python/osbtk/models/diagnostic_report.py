@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class DiagnosticReport(BaseModel):
     """
     A report: the findings plus per-severity counts.
@@ -42,6 +45,25 @@ class DiagnosticReport(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        diagnostics: List[Diagnostic] = _MODEL_FIELD_UNSET,
+        error_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        info_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        warning_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if diagnostics is not _MODEL_FIELD_UNSET:
+            data["diagnostics"] = diagnostics
+        if error_count is not _MODEL_FIELD_UNSET:
+            data["error_count"] = error_count
+        if info_count is not _MODEL_FIELD_UNSET:
+            data["info_count"] = info_count
+        if warning_count is not _MODEL_FIELD_UNSET:
+            data["warning_count"] = warning_count
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

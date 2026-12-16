@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Keyframe2d(BaseModel):
     """
     A keyframe with a scalar, vector or color value.
@@ -40,6 +43,19 @@ class Keyframe2d(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        value: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if time is not _MODEL_FIELD_UNSET:
+            data["time"] = time
+        if value is not _MODEL_FIELD_UNSET:
+            data["value"] = value
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -22,6 +22,24 @@ public final class CommandMergeCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandMergeCommandsOptions` with positional values.
+     */
+    public CommandMergeCommandsOptions(List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.tolerance = null;
+    }
+
+    /**
+     * Creates options for `CommandMergeCommandsOptions` with positional values.
+     */
+    public CommandMergeCommandsOptions(List<StoryboardCommand> commands, Double tolerance) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.tolerance = tolerance;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

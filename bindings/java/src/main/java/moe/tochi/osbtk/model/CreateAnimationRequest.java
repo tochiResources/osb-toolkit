@@ -98,6 +98,25 @@ public class CreateAnimationRequest {
   public CreateAnimationRequest() {
   }
 
+  /**
+   * Creates a new {@code CreateAnimationRequest} with its required fields populated.
+   *
+   * @param frameDelay the frameDelay value
+   * @param frames the frames value
+   * @param loopType the loopType value
+   * @param origin the origin value
+   * @param path the path value
+   * @param position the position value
+   */
+  public CreateAnimationRequest(Double frameDelay, Integer frames, OsbLoopType loopType, OsbOrigin origin, String path, Vector2 position) {
+    this.frameDelay = java.util.Objects.requireNonNull(frameDelay, "frameDelay");
+    this.frames = java.util.Objects.requireNonNull(frames, "frames");
+    this.loopType = java.util.Objects.requireNonNull(loopType, "loopType");
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+  }
+
   public CreateAnimationRequest frameDelay(@javax.annotation.Nonnull Double frameDelay) {
     this.frameDelay = frameDelay;
     return this;

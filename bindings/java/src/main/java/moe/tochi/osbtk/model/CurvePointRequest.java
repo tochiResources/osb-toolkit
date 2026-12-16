@@ -71,6 +71,17 @@ public class CurvePointRequest {
   public CurvePointRequest() {
   }
 
+  /**
+   * Creates a new {@code CurvePointRequest} with its required fields populated.
+   *
+   * @param curve the curve value
+   * @param t the t value
+   */
+  public CurvePointRequest(CurveSpec curve, Double t) {
+    this.curve = java.util.Objects.requireNonNull(curve, "curve");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public CurvePointRequest byArcLength(@javax.annotation.Nullable Boolean byArcLength) {
     this.byArcLength = byArcLength;
     return this;

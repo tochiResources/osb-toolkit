@@ -66,6 +66,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteClearCommandsRequest with its required fields.
+        /// </summary>
+        /// <param name="Kind">The Kind value.</param>
+        /// <param name="Layer">The Layer value.</param>
+        /// <param name="Sprite">The Sprite value.</param>
+        public SpriteClearCommandsRequest(StoryboardCommandKind Kind, int Layer, int Sprite)
+        {
+            this.Kind = Kind;
+            this.Layer = Layer;
+            this.Sprite = Sprite;
+        }
+
+        /// <summary>
         /// Split/trim overlapping commands at the cut boundaries (default &#x60;true&#x60;).
         /// </summary>
         /// <value>Split/trim overlapping commands at the cut boundaries (default &#x60;true&#x60;).</value>

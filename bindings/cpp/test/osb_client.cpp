@@ -47,6 +47,19 @@ int main() {
     if (std::abs(osbtk::osb_client::Core::apply_easing({"InQuad", 0.5}) - 0.25) > 1e-6) {
         return fail("client easing");
     }
+    if (std::abs(osbtk::osb_client::Core::apply_easing("InQuad", 0.5) - 0.25) > 1e-6) {
+        return fail("client easing positional overload");
+    }
+    if (osbtk::osb_client::Parsing::parse_osu(
+            std::string("osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"))
+            .audio_filename != "song.mp3") {
+        return fail("client parse positional overload");
+    }
+    int sized_storyboard = osbtk::osb_client::create_storyboard(
+        lib, 320.0, 240.0, [](osbtk::osb_client::Generator& sb) { return sb.sprite_count(); });
+    if (sized_storyboard != 0) {
+        return fail("client create_storyboard positional overload");
+    }
     osbtk::osb_client::EasingValueOptions bezier_easing;
     bezier_easing.t = 1.0;
     bezier_easing.cubic_bezier = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);

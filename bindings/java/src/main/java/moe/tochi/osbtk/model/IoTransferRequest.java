@@ -64,6 +64,17 @@ public class IoTransferRequest {
   public IoTransferRequest() {
   }
 
+  /**
+   * Creates a new {@code IoTransferRequest} with its required fields populated.
+   *
+   * @param from the from value
+   * @param to the to value
+   */
+  public IoTransferRequest(String from, String to) {
+    this.from = java.util.Objects.requireNonNull(from, "from");
+    this.to = java.util.Objects.requireNonNull(to, "to");
+  }
+
   public IoTransferRequest from(@javax.annotation.Nonnull String from) {
     this.from = from;
     return this;

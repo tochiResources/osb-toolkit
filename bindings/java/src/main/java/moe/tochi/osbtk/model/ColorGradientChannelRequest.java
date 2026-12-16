@@ -88,6 +88,15 @@ public class ColorGradientChannelRequest {
   public ColorGradientChannelRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorGradientChannelRequest} with its required fields populated.
+   *
+   * @param stops the stops value
+   */
+  public ColorGradientChannelRequest(List<ColorStop> stops) {
+    this.stops = java.util.Objects.requireNonNull(stops, "stops");
+  }
+
   public ColorGradientChannelRequest count(@javax.annotation.Nullable Integer count) {
     this.count = count;
     return this;

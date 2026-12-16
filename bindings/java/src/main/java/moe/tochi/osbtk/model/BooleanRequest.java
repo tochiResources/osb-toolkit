@@ -73,6 +73,19 @@ public class BooleanRequest {
   public BooleanRequest() {
   }
 
+  /**
+   * Creates a new {@code BooleanRequest} with its required fields populated.
+   *
+   * @param clip the clip value
+   * @param operation the operation value
+   * @param subject the subject value
+   */
+  public BooleanRequest(List<Vector2> clip, BooleanOperation operation, List<Vector2> subject) {
+    this.clip = java.util.Objects.requireNonNull(clip, "clip");
+    this.operation = java.util.Objects.requireNonNull(operation, "operation");
+    this.subject = java.util.Objects.requireNonNull(subject, "subject");
+  }
+
   public BooleanRequest clip(@javax.annotation.Nonnull List<Vector2> clip) {
     this.clip = clip;
     return this;

@@ -70,6 +70,15 @@ public class GeneratorSelectDifficultyRequest {
   public GeneratorSelectDifficultyRequest() {
   }
 
+  /**
+   * Creates a new {@code GeneratorSelectDifficultyRequest} with its required fields populated.
+   *
+   * @param difficulty the difficulty value
+   */
+  public GeneratorSelectDifficultyRequest(String difficulty) {
+    this.difficulty = java.util.Objects.requireNonNull(difficulty, "difficulty");
+  }
+
   public GeneratorSelectDifficultyRequest difficulty(@javax.annotation.Nonnull String difficulty) {
     this.difficulty = difficulty;
     return this;

@@ -21,6 +21,24 @@ public final class HelperOptions {
     }
 
     /**
+     * Creates options for `HelperOptions` with positional values.
+     */
+    public HelperOptions(String name) {
+        java.util.Objects.requireNonNull(name, "name");
+        this.input = null;
+        this.name = name;
+    }
+
+    /**
+     * Creates options for `HelperOptions` with positional values.
+     */
+    public HelperOptions(String name, Object input) {
+        java.util.Objects.requireNonNull(name, "name");
+        this.input = input;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -32,6 +32,20 @@ public final class OriginInScreenBoundsOptions {
     }
 
     /**
+     * Creates options for `OriginInScreenBoundsOptions` with positional values.
+     */
+    public OriginInScreenBoundsOptions(Vector2 origin, Vector2 position, Double rotation, Vector2 size) {
+        java.util.Objects.requireNonNull(origin, "origin");
+        java.util.Objects.requireNonNull(position, "position");
+        java.util.Objects.requireNonNull(rotation, "rotation");
+        java.util.Objects.requireNonNull(size, "size");
+        this.origin = origin;
+        this.position = position;
+        this.rotation = rotation;
+        this.size = size;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

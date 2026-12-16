@@ -62,6 +62,15 @@ public class SpritesResult {
   public SpritesResult() {
   }
 
+  /**
+   * Creates a new {@code SpritesResult} with its required fields populated.
+   *
+   * @param sprites the sprites value
+   */
+  public SpritesResult(List<SpriteInfo> sprites) {
+    this.sprites = java.util.Objects.requireNonNull(sprites, "sprites");
+  }
+
   public SpritesResult sprites(@javax.annotation.Nonnull List<SpriteInfo> sprites) {
     this.sprites = sprites;
     return this;

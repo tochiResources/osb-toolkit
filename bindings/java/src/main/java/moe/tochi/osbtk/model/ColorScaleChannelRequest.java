@@ -73,6 +73,17 @@ public class ColorScaleChannelRequest {
   public ColorScaleChannelRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorScaleChannelRequest} with its required fields populated.
+   *
+   * @param channel the channel value
+   * @param factor the factor value
+   */
+  public ColorScaleChannelRequest(Channel2d channel, List<Double> factor) {
+    this.channel = java.util.Objects.requireNonNull(channel, "channel");
+    this.factor = java.util.Objects.requireNonNull(factor, "factor");
+  }
+
   public ColorScaleChannelRequest channel(@javax.annotation.Nonnull Channel2d channel) {
     this.channel = channel;
     return this;

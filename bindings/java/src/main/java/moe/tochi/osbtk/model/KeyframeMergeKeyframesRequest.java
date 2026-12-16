@@ -85,6 +85,15 @@ public class KeyframeMergeKeyframesRequest {
   public KeyframeMergeKeyframesRequest() {
   }
 
+  /**
+   * Creates a new {@code KeyframeMergeKeyframesRequest} with its required fields populated.
+   *
+   * @param other the other value
+   */
+  public KeyframeMergeKeyframesRequest(Channel2d other) {
+    this.other = java.util.Objects.requireNonNull(other, "other");
+  }
+
   public KeyframeMergeKeyframesRequest amount(@javax.annotation.Nullable Double amount) {
     this.amount = amount;
     return this;

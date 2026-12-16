@@ -62,6 +62,15 @@ public class ControlPointsResult {
   public ControlPointsResult() {
   }
 
+  /**
+   * Creates a new {@code ControlPointsResult} with its required fields populated.
+   *
+   * @param controlPoints the controlPoints value
+   */
+  public ControlPointsResult(List<ControlPoint> controlPoints) {
+    this.controlPoints = java.util.Objects.requireNonNull(controlPoints, "controlPoints");
+  }
+
   public ControlPointsResult controlPoints(@javax.annotation.Nonnull List<ControlPoint> controlPoints) {
     this.controlPoints = controlPoints;
     return this;

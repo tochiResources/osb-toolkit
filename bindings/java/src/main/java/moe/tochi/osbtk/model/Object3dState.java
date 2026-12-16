@@ -97,6 +97,29 @@ public class Object3dState {
   public Object3dState() {
   }
 
+  /**
+   * Creates a new {@code Object3dState} with its required fields populated.
+   *
+   * @param color the color value
+   * @param determinant the determinant value
+   * @param opacity the opacity value
+   * @param rotationBefore the rotationBefore value
+   * @param rotationXyz the rotationXyz value
+   * @param time the time value
+   * @param worldTransform the worldTransform value
+   * @param zDepth the zDepth value
+   */
+  public Object3dState(Color4 color, Double determinant, Double opacity, Vector3 rotationBefore, Vector3 rotationXyz, Double time, Matrix4 worldTransform, Double zDepth) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.determinant = java.util.Objects.requireNonNull(determinant, "determinant");
+    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
+    this.rotationBefore = java.util.Objects.requireNonNull(rotationBefore, "rotationBefore");
+    this.rotationXyz = java.util.Objects.requireNonNull(rotationXyz, "rotationXyz");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+    this.worldTransform = java.util.Objects.requireNonNull(worldTransform, "worldTransform");
+    this.zDepth = java.util.Objects.requireNonNull(zDepth, "zDepth");
+  }
+
   public Object3dState color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

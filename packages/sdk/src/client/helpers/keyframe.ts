@@ -76,8 +76,26 @@ export abstract class KeyframeHelpers {
 
   static repeatKeyframes(
     channel: Channel,
+    count: number,
+    start: number,
+    end: number,
+    pingPong?: boolean
+  ): Promise<Channel>;
+  static repeatKeyframes(
+    channel: Channel,
     options: { count: number; start: number; end: number; pingPong?: boolean }
+  ): Promise<Channel>;
+  static repeatKeyframes(
+    channel: Channel,
+    countOrOptions: number | { count: number; start: number; end: number; pingPong?: boolean },
+    start?: number,
+    end?: number,
+    pingPong?: boolean
   ): Promise<Channel> {
+    const options =
+      typeof countOrOptions === 'number'
+        ? { count: countOrOptions, start: start!, end: end!, pingPong }
+        : countOrOptions;
     return callHelper('keyframe.repeatKeyframes', { channel, ...options });
   }
 

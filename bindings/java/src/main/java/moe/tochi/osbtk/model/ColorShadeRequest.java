@@ -71,6 +71,15 @@ public class ColorShadeRequest {
   public ColorShadeRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorShadeRequest} with its required fields populated.
+   *
+   * @param color the color value
+   */
+  public ColorShadeRequest(Color4 color) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorShadeRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

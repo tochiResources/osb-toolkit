@@ -6,11 +6,13 @@ cannot be instantiated. Only `Generator` is an explicitly initialized
 runtime client; remember to dispose or close it after use. Other runtime
 clients are abstract and returned by factory methods.
 
-Every options-based method takes the individual values positionally
+Every options-based operation takes the required fields positionally
 (ordered by ascending arity), then the `<X>Options` form. TypeScript, C#,
-Java and Python emit real overloads; Go has no overloading and uses the
-options form (or a single lookup argument for generator object getters).
-Single-field results are unwrapped: `OkResult` is
+Java, Python and C++ emit real overloads and positional constructors for
+required fields; Rust provides `Options::new(...)`/`From` conversions and
+Go provides `New<X>Options(...)` constructors plus scoped helper variants
+because those languages do not overload. Single-field results are
+unwrapped: `OkResult` is
 `void`, `BoolResult` a boolean, scalar wrappers a number, and so on.
 
 ## Runtime

@@ -22,6 +22,16 @@ public final class ColorFadeOptions {
     }
 
     /**
+     * Creates options for `ColorFadeOptions` with positional values.
+     */
+    public ColorFadeOptions(Double alpha, Color4 color) {
+        java.util.Objects.requireNonNull(alpha, "alpha");
+        java.util.Objects.requireNonNull(color, "color");
+        this.alpha = alpha;
+        this.color = color;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

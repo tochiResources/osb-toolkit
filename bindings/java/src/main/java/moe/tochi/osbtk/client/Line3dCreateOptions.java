@@ -31,6 +31,50 @@ public final class Line3dCreateOptions {
     }
 
     /**
+     * Creates options for `Line3dCreateOptions` with positional values.
+     */
+    public Line3dCreateOptions(String texturePath) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = null;
+        this.name = null;
+        this.origin = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dCreateOptions` with positional values.
+     */
+    public Line3dCreateOptions(String texturePath, List<Double> bitmapSize) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.name = null;
+        this.origin = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dCreateOptions` with positional values.
+     */
+    public Line3dCreateOptions(String texturePath, List<Double> bitmapSize, String name) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.name = name;
+        this.origin = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dCreateOptions` with positional values.
+     */
+    public Line3dCreateOptions(String texturePath, List<Double> bitmapSize, String name, Integer origin) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -66,6 +66,17 @@ public class OrientationResolveRequest {
   public OrientationResolveRequest() {
   }
 
+  /**
+   * Creates a new {@code OrientationResolveRequest} with its required fields populated.
+   *
+   * @param context the context value
+   * @param orientation the orientation value
+   */
+  public OrientationResolveRequest(ProjectionContext context, SpriteOrientation orientation) {
+    this.context = java.util.Objects.requireNonNull(context, "context");
+    this.orientation = java.util.Objects.requireNonNull(orientation, "orientation");
+  }
+
   public OrientationResolveRequest context(@javax.annotation.Nonnull ProjectionContext context) {
     this.context = context;
     return this;

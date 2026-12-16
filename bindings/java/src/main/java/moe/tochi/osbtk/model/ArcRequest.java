@@ -81,6 +81,21 @@ public class ArcRequest {
   public ArcRequest() {
   }
 
+  /**
+   * Creates a new {@code ArcRequest} with its required fields populated.
+   *
+   * @param center the center value
+   * @param radius the radius value
+   * @param startAngle the startAngle value
+   * @param sweepAngle the sweepAngle value
+   */
+  public ArcRequest(Vector2 center, Double radius, Double startAngle, Double sweepAngle) {
+    this.center = java.util.Objects.requireNonNull(center, "center");
+    this.radius = java.util.Objects.requireNonNull(radius, "radius");
+    this.startAngle = java.util.Objects.requireNonNull(startAngle, "startAngle");
+    this.sweepAngle = java.util.Objects.requireNonNull(sweepAngle, "sweepAngle");
+  }
+
   public ArcRequest center(@javax.annotation.Nonnull Vector2 center) {
     this.center = center;
     return this;

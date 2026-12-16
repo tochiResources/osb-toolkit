@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ResolvedSpriteOutput(BaseModel):
     """
     The resolved affine rotation/scale for a sprite orientation.
@@ -39,6 +42,19 @@ class ResolvedSpriteOutput(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        scale: Vector2 = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if rotation is not _MODEL_FIELD_UNSET:
+            data["rotation"] = rotation
+        if scale is not _MODEL_FIELD_UNSET:
+            data["scale"] = scale
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

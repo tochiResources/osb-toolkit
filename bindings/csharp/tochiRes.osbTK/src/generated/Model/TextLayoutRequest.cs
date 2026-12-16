@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TextLayoutRequest with its required fields.
+        /// </summary>
+        /// <param name="Atlas">The Atlas value.</param>
+        /// <param name="Text">The Text value.</param>
+        public TextLayoutRequest(GlyphAtlas Atlas, string Text)
+        {
+            this.Atlas = Atlas;
+            this.Text = Text;
+        }
+
+        /// <summary>
         /// The glyph atlas.
         /// </summary>
         /// <value>The glyph atlas.</value>

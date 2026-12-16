@@ -28,6 +28,28 @@ public final class TimelineContextAssignMapsetOptions {
     }
 
     /**
+     * Creates options for `TimelineContextAssignMapsetOptions` with positional values.
+     */
+    public TimelineContextAssignMapsetOptions(Mapset mapset, TimelineContext timeline) {
+        java.util.Objects.requireNonNull(mapset, "mapset");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.mapset = mapset;
+        this.select = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineContextAssignMapsetOptions` with positional values.
+     */
+    public TimelineContextAssignMapsetOptions(Mapset mapset, TimelineContext timeline, Boolean select) {
+        java.util.Objects.requireNonNull(mapset, "mapset");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.mapset = mapset;
+        this.select = select;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

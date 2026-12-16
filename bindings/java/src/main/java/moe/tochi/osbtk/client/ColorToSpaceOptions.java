@@ -22,6 +22,24 @@ public final class ColorToSpaceOptions {
     }
 
     /**
+     * Creates options for `ColorToSpaceOptions` with positional values.
+     */
+    public ColorToSpaceOptions(Color4 color) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorToSpaceOptions` with positional values.
+     */
+    public ColorToSpaceOptions(Color4 color, String space) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.space = space;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

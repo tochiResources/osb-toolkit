@@ -71,6 +71,17 @@ public class TimelineContextSelectDifficultyRequest {
   public TimelineContextSelectDifficultyRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextSelectDifficultyRequest} with its required fields populated.
+   *
+   * @param difficulty the difficulty value
+   * @param timeline the timeline value
+   */
+  public TimelineContextSelectDifficultyRequest(String difficulty, TimelineContext timeline) {
+    this.difficulty = java.util.Objects.requireNonNull(difficulty, "difficulty");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineContextSelectDifficultyRequest difficulty(@javax.annotation.Nonnull String difficulty) {
     this.difficulty = difficulty;
     return this;

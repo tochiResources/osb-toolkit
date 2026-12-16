@@ -58,6 +58,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GeneratorAssignMapsetRequest with its required fields.
+        /// </summary>
+        /// <param name="Mapset">The Mapset value.</param>
+        public GeneratorAssignMapsetRequest(Mapset Mapset)
+        {
+            this.Mapset = Mapset;
+        }
+
+        /// <summary>
         /// The mapset to assign.
         /// </summary>
         /// <value>The mapset to assign.</value>

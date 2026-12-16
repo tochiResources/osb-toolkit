@@ -62,6 +62,15 @@ public class PointListResult {
   public PointListResult() {
   }
 
+  /**
+   * Creates a new {@code PointListResult} with its required fields populated.
+   *
+   * @param points the points value
+   */
+  public PointListResult(List<Vector2> points) {
+    this.points = java.util.Objects.requireNonNull(points, "points");
+  }
+
   public PointListResult points(@javax.annotation.Nonnull List<Vector2> points) {
     this.points = points;
     return this;

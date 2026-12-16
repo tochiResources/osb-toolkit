@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class LodSampleResult(BaseModel):
     """
     The LOD selected for a world-space distance.
@@ -42,6 +45,25 @@ class LodSampleResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        detail_scale: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        distance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        level: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        ratio: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if detail_scale is not _MODEL_FIELD_UNSET:
+            data["detail_scale"] = detail_scale
+        if distance is not _MODEL_FIELD_UNSET:
+            data["distance"] = distance
+        if level is not _MODEL_FIELD_UNSET:
+            data["level"] = level
+        if ratio is not _MODEL_FIELD_UNSET:
+            data["ratio"] = ratio
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

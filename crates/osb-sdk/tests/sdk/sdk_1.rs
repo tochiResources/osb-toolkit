@@ -94,6 +94,10 @@ fn create_storyboard_scopes_the_runtime() {
     )
     .unwrap();
     assert!(custom.layers.iter().all(|layer| layer.sprites.is_empty()));
+    let sized = osb_sdk::create_storyboard_with((800.0, 600.0), |sb| sb.storyboard()).unwrap();
+    assert!(sized.layers.iter().all(|layer| layer.sprites.is_empty()));
+    let wide = osb_sdk::create_storyboard_with(800.0, |sb| sb.storyboard()).unwrap();
+    assert!(wide.layers.iter().all(|layer| layer.sprites.is_empty()));
 
     let kept = osb_sdk::create_storyboard_with(
         osb_sdk::StoryboardOptions {
@@ -205,7 +209,7 @@ fn resolves_layers_by_name_or_index_through_get_layer() {
     let found: osb_sdk::models::LayerHandle = sb
         .exec(serde_json::json!({ "op": "Generator.createGroup", "name": "Foreground" }))
         .unwrap();
-    assert!(found.layer > 0 || found.layer == 0);
+    assert!(found.layer >= 0);
 }
 
 #[test]

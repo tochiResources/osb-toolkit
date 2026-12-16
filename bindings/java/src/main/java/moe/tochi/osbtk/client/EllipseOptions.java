@@ -32,6 +32,32 @@ public final class EllipseOptions {
     }
 
     /**
+     * Creates options for `EllipseOptions` with positional values.
+     */
+    public EllipseOptions(Vector2 center, Double radiusX, Double radiusY) {
+        java.util.Objects.requireNonNull(center, "center");
+        java.util.Objects.requireNonNull(radiusX, "radiusX");
+        java.util.Objects.requireNonNull(radiusY, "radiusY");
+        this.center = center;
+        this.count = null;
+        this.radiusX = radiusX;
+        this.radiusY = radiusY;
+    }
+
+    /**
+     * Creates options for `EllipseOptions` with positional values.
+     */
+    public EllipseOptions(Vector2 center, Double radiusX, Double radiusY, Integer count) {
+        java.util.Objects.requireNonNull(center, "center");
+        java.util.Objects.requireNonNull(radiusX, "radiusX");
+        java.util.Objects.requireNonNull(radiusY, "radiusY");
+        this.center = center;
+        this.count = count;
+        this.radiusX = radiusX;
+        this.radiusY = radiusY;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

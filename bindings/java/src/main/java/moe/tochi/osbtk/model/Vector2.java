@@ -64,6 +64,17 @@ public class Vector2 {
   public Vector2() {
   }
 
+  /**
+   * Creates a new {@code Vector2} with its required fields populated.
+   *
+   * @param x the x value
+   * @param y the y value
+   */
+  public Vector2(Double x, Double y) {
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+  }
+
   public Vector2 x(@javax.annotation.Nonnull Double x) {
     this.x = x;
     return this;

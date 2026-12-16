@@ -28,6 +28,28 @@ public final class TextLayoutOptions {
     }
 
     /**
+     * Creates options for `TextLayoutOptions` with positional values.
+     */
+    public TextLayoutOptions(GlyphAtlas atlas, String text) {
+        java.util.Objects.requireNonNull(atlas, "atlas");
+        java.util.Objects.requireNonNull(text, "text");
+        this.atlas = atlas;
+        this.layoutOptions = null;
+        this.text = text;
+    }
+
+    /**
+     * Creates options for `TextLayoutOptions` with positional values.
+     */
+    public TextLayoutOptions(GlyphAtlas atlas, String text, TextOptions layoutOptions) {
+        java.util.Objects.requireNonNull(atlas, "atlas");
+        java.util.Objects.requireNonNull(text, "text");
+        this.atlas = atlas;
+        this.layoutOptions = layoutOptions;
+        this.text = text;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

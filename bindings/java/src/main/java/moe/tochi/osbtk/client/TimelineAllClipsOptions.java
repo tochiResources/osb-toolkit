@@ -17,6 +17,14 @@ public final class TimelineAllClipsOptions {
     }
 
     /**
+     * Creates options for `TimelineAllClipsOptions` with positional values.
+     */
+    public TimelineAllClipsOptions(TimelineTree timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

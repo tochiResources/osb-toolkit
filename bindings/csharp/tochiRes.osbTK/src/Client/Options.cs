@@ -19,6 +19,20 @@ public sealed class ApplyEasingOptions
     /// The normalized time in `0.0..=1.0`.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ApplyEasingOptions.
+    /// </summary>
+    public ApplyEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ApplyEasingOptions with positional values.
+    /// </summary>
+    public ApplyEasingOptions(Easing Easing, double T)
+    {
+        this.Easing = Easing;
+        this.T = T;
+    }
 }
 
 /// <summary>
@@ -50,6 +64,34 @@ public sealed class ArcOptions
     /// The sweep angle in degrees.
     /// </summary>
     public double SweepAngle { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ArcOptions.
+    /// </summary>
+    public ArcOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ArcOptions with positional values.
+    /// </summary>
+    public ArcOptions(Vector2 Center, double Radius, double StartAngle, double SweepAngle)
+    {
+        this.Center = Center;
+        this.Radius = Radius;
+        this.StartAngle = StartAngle;
+        this.SweepAngle = SweepAngle;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ArcOptions with positional values.
+    /// </summary>
+    public ArcOptions(Vector2 Center, double Radius, double StartAngle, double SweepAngle, int? Count)
+    {
+        this.Center = Center;
+        this.Radius = Radius;
+        this.StartAngle = StartAngle;
+        this.SweepAngle = SweepAngle;
+        this.Count = Count;
+    }
 }
 
 /// <summary>
@@ -76,6 +118,32 @@ public sealed class AtlasOptions
     /// The frame image paths.
     /// </summary>
     public List<string> Paths { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AtlasOptions.
+    /// </summary>
+    public AtlasOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AtlasOptions with positional values.
+    /// </summary>
+    public AtlasOptions(int MaxWidth, string Output, List<string> Paths)
+    {
+        this.MaxWidth = MaxWidth;
+        this.Output = Output;
+        this.Paths = Paths;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AtlasOptions with positional values.
+    /// </summary>
+    public AtlasOptions(int MaxWidth, string Output, List<string> Paths, int? Padding)
+    {
+        this.MaxWidth = MaxWidth;
+        this.Output = Output;
+        this.Paths = Paths;
+        this.Padding = Padding;
+    }
 }
 
 /// <summary>
@@ -87,6 +155,19 @@ public sealed class BeatmapNameOptions
     /// The beatmap difficulty name (`version`).
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapNameOptions.
+    /// </summary>
+    public BeatmapNameOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapNameOptions with positional values.
+    /// </summary>
+    public BeatmapNameOptions(string Name)
+    {
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -103,6 +184,20 @@ public sealed class BeatmapTimeOptions
     /// The query time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapTimeOptions.
+    /// </summary>
+    public BeatmapTimeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapTimeOptions with positional values.
+    /// </summary>
+    public BeatmapTimeOptions(Beatmap Beatmap, double Time)
+    {
+        this.Beatmap = Beatmap;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -114,6 +209,19 @@ public sealed class BeatmapValueOptions
     /// The beatmap model.
     /// </summary>
     public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapValueOptions.
+    /// </summary>
+    public BeatmapValueOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of BeatmapValueOptions with positional values.
+    /// </summary>
+    public BeatmapValueOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
 }
 
 /// <summary>
@@ -135,6 +243,21 @@ public sealed class BooleanOptions
     /// The subject polygon.
     /// </summary>
     public List<Vector2> Subject { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of BooleanOptions.
+    /// </summary>
+    public BooleanOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of BooleanOptions with positional values.
+    /// </summary>
+    public BooleanOptions(List<Vector2> Clip, BooleanOperation Operation, List<Vector2> Subject)
+    {
+        this.Clip = Clip;
+        this.Operation = Operation;
+        this.Subject = Subject;
+    }
 }
 
 /// <summary>
@@ -151,6 +274,20 @@ public sealed class Camera2dStateOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Camera2dStateOptions.
+    /// </summary>
+    public Camera2dStateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Camera2dStateOptions with positional values.
+    /// </summary>
+    public Camera2dStateOptions(Camera2d Camera, double Time)
+    {
+        this.Camera = Camera;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -162,6 +299,19 @@ public sealed class Camera3dCreateOptions
     /// The camera projection (default perspective).
     /// </summary>
     public Camera3dKind? Kind { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dCreateOptions.
+    /// </summary>
+    public Camera3dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dCreateOptions with positional values.
+    /// </summary>
+    public Camera3dCreateOptions(Camera3dKind? Kind)
+    {
+        this.Kind = Kind;
+    }
 }
 
 /// <summary>
@@ -178,6 +328,20 @@ public sealed class Camera3dLinearizeZOptions
     /// The normalized device depth.
     /// </summary>
     public double Z { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dLinearizeZOptions.
+    /// </summary>
+    public Camera3dLinearizeZOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dLinearizeZOptions with positional values.
+    /// </summary>
+    public Camera3dLinearizeZOptions(Camera3dState Camera, double Z)
+    {
+        this.Camera = Camera;
+        this.Z = Z;
+    }
 }
 
 /// <summary>
@@ -194,6 +358,20 @@ public sealed class Camera3dOpacityAtOptions
     /// The projected `w` distance.
     /// </summary>
     public double Distance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dOpacityAtOptions.
+    /// </summary>
+    public Camera3dOpacityAtOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dOpacityAtOptions with positional values.
+    /// </summary>
+    public Camera3dOpacityAtOptions(Camera3dState Camera, double Distance)
+    {
+        this.Camera = Camera;
+        this.Distance = Distance;
+    }
 }
 
 /// <summary>
@@ -210,6 +388,20 @@ public sealed class Camera3dStateOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dStateOptions.
+    /// </summary>
+    public Camera3dStateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dStateOptions with positional values.
+    /// </summary>
+    public Camera3dStateOptions(Camera3d Camera, double Time)
+    {
+        this.Camera = Camera;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -231,6 +423,21 @@ public sealed class Camera3dToScreenSpaceOptions
     /// The world-view-projection transform.
     /// </summary>
     public Matrix4 Transform { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dToScreenSpaceOptions.
+    /// </summary>
+    public Camera3dToScreenSpaceOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dToScreenSpaceOptions with positional values.
+    /// </summary>
+    public Camera3dToScreenSpaceOptions(Camera3dState Camera, Vector3 Point, Matrix4 Transform)
+    {
+        this.Camera = Camera;
+        this.Point = Point;
+        this.Transform = Transform;
+    }
 }
 
 /// <summary>
@@ -247,6 +454,20 @@ public sealed class ColorAdjustHueOptions
     /// The hue rotation in degrees.
     /// </summary>
     public double Degrees { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorAdjustHueOptions.
+    /// </summary>
+    public ColorAdjustHueOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorAdjustHueOptions with positional values.
+    /// </summary>
+    public ColorAdjustHueOptions(Color4 Color, double Degrees)
+    {
+        this.Color = Color;
+        this.Degrees = Degrees;
+    }
 }
 
 /// <summary>
@@ -303,6 +524,128 @@ public sealed class ColorApplyChannelOptions
     /// The mixing weight.
     /// </summary>
     public double? Weight { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions.
+    /// </summary>
+    public ColorApplyChannelOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+        this.Alpha = Alpha;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+        this.Other = Other;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+        this.Other = Other;
+        this.Space = Space;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space, double? Value)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+        this.Other = Other;
+        this.Space = Space;
+        this.Value = Value;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyChannelOptions with positional values.
+    /// </summary>
+    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space, double? Value, double? Weight)
+    {
+        this.Channel = Channel;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+        this.Other = Other;
+        this.Space = Space;
+        this.Value = Value;
+        this.Weight = Weight;
+    }
 }
 
 /// <summary>
@@ -359,6 +702,128 @@ public sealed class ColorApplyOptions
     /// The mixing weight.
     /// </summary>
     public double? Weight { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions.
+    /// </summary>
+    public ColorApplyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op)
+    {
+        this.Color = Color;
+        this.Op = Op;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op, double? Alpha)
+    {
+        this.Color = Color;
+        this.Op = Op;
+        this.Alpha = Alpha;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount)
+    {
+        this.Color = Color;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component)
+    {
+        this.Color = Color;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees)
+    {
+        this.Color = Color;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other)
+    {
+        this.Color = Color;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+        this.Other = Other;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space)
+    {
+        this.Color = Color;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+        this.Other = Other;
+        this.Space = Space;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space, double? Value)
+    {
+        this.Color = Color;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+        this.Other = Other;
+        this.Space = Space;
+        this.Value = Value;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorApplyOptions with positional values.
+    /// </summary>
+    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space, double? Value, double? Weight)
+    {
+        this.Color = Color;
+        this.Op = Op;
+        this.Alpha = Alpha;
+        this.Amount = Amount;
+        this.Component = Component;
+        this.Degrees = Degrees;
+        this.Other = Other;
+        this.Space = Space;
+        this.Value = Value;
+        this.Weight = Weight;
+    }
 }
 
 /// <summary>
@@ -370,6 +835,19 @@ public sealed class ColorComplementOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorComplementOptions.
+    /// </summary>
+    public ColorComplementOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorComplementOptions with positional values.
+    /// </summary>
+    public ColorComplementOptions(Color4 Color)
+    {
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -386,6 +864,20 @@ public sealed class ColorDarkenOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorDarkenOptions.
+    /// </summary>
+    public ColorDarkenOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorDarkenOptions with positional values.
+    /// </summary>
+    public ColorDarkenOptions(double Amount, Color4 Color)
+    {
+        this.Amount = Amount;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -402,6 +894,20 @@ public sealed class ColorDesaturateOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorDesaturateOptions.
+    /// </summary>
+    public ColorDesaturateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorDesaturateOptions with positional values.
+    /// </summary>
+    public ColorDesaturateOptions(double Amount, Color4 Color)
+    {
+        this.Amount = Amount;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -418,6 +924,20 @@ public sealed class ColorFadeInOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFadeInOptions.
+    /// </summary>
+    public ColorFadeInOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFadeInOptions with positional values.
+    /// </summary>
+    public ColorFadeInOptions(double Amount, Color4 Color)
+    {
+        this.Amount = Amount;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -434,6 +954,20 @@ public sealed class ColorFadeOutOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFadeOutOptions.
+    /// </summary>
+    public ColorFadeOutOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFadeOutOptions with positional values.
+    /// </summary>
+    public ColorFadeOutOptions(double Amount, Color4 Color)
+    {
+        this.Amount = Amount;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -450,6 +984,20 @@ public sealed class ColorFadeOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFadeOptions.
+    /// </summary>
+    public ColorFadeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFadeOptions with positional values.
+    /// </summary>
+    public ColorFadeOptions(double Alpha, Color4 Color)
+    {
+        this.Alpha = Alpha;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -466,6 +1014,28 @@ public sealed class ColorFromSpaceOptions
     /// The color components in the source space.
     /// </summary>
     public List<double> Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFromSpaceOptions.
+    /// </summary>
+    public ColorFromSpaceOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFromSpaceOptions with positional values.
+    /// </summary>
+    public ColorFromSpaceOptions(List<double> Value)
+    {
+        this.Value = Value;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFromSpaceOptions with positional values.
+    /// </summary>
+    public ColorFromSpaceOptions(List<double> Value, string Space)
+    {
+        this.Value = Value;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -502,6 +1072,74 @@ public sealed class ColorGradientChannelOptions
     /// The gradient stops.
     /// </summary>
     public List<ColorStop> Stops { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientChannelOptions.
+    /// </summary>
+    public ColorGradientChannelOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientChannelOptions with positional values.
+    /// </summary>
+    public ColorGradientChannelOptions(List<ColorStop> Stops)
+    {
+        this.Stops = Stops;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientChannelOptions with positional values.
+    /// </summary>
+    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count)
+    {
+        this.Stops = Stops;
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientChannelOptions with positional values.
+    /// </summary>
+    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count, double? End)
+    {
+        this.Stops = Stops;
+        this.Count = Count;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientChannelOptions with positional values.
+    /// </summary>
+    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count, double? End, bool? Repeat)
+    {
+        this.Stops = Stops;
+        this.Count = Count;
+        this.End = End;
+        this.Repeat = Repeat;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientChannelOptions with positional values.
+    /// </summary>
+    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count, double? End, bool? Repeat, string Space)
+    {
+        this.Stops = Stops;
+        this.Count = Count;
+        this.End = End;
+        this.Repeat = Repeat;
+        this.Space = Space;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientChannelOptions with positional values.
+    /// </summary>
+    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count, double? End, bool? Repeat, string Space, double? Start)
+    {
+        this.Stops = Stops;
+        this.Count = Count;
+        this.End = End;
+        this.Repeat = Repeat;
+        this.Space = Space;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -528,6 +1166,41 @@ public sealed class ColorGradientOptions
     /// The sample time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientOptions.
+    /// </summary>
+    public ColorGradientOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientOptions with positional values.
+    /// </summary>
+    public ColorGradientOptions(List<ColorStop> Stops, double T)
+    {
+        this.Stops = Stops;
+        this.T = T;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientOptions with positional values.
+    /// </summary>
+    public ColorGradientOptions(List<ColorStop> Stops, double T, bool? Repeat)
+    {
+        this.Stops = Stops;
+        this.T = T;
+        this.Repeat = Repeat;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGradientOptions with positional values.
+    /// </summary>
+    public ColorGradientOptions(List<ColorStop> Stops, double T, bool? Repeat, string Space)
+    {
+        this.Stops = Stops;
+        this.T = T;
+        this.Repeat = Repeat;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -539,6 +1212,19 @@ public sealed class ColorGrayscaleOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGrayscaleOptions.
+    /// </summary>
+    public ColorGrayscaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorGrayscaleOptions with positional values.
+    /// </summary>
+    public ColorGrayscaleOptions(Color4 Color)
+    {
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -550,6 +1236,19 @@ public sealed class ColorInvertOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorInvertOptions.
+    /// </summary>
+    public ColorInvertOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorInvertOptions with positional values.
+    /// </summary>
+    public ColorInvertOptions(Color4 Color)
+    {
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -566,6 +1265,20 @@ public sealed class ColorLightenOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorLightenOptions.
+    /// </summary>
+    public ColorLightenOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorLightenOptions with positional values.
+    /// </summary>
+    public ColorLightenOptions(double Amount, Color4 Color)
+    {
+        this.Amount = Amount;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -592,6 +1305,41 @@ public sealed class ColorMixOptions
     /// The mixing weight (default `0.5`).
     /// </summary>
     public double? Weight { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorMixOptions.
+    /// </summary>
+    public ColorMixOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorMixOptions with positional values.
+    /// </summary>
+    public ColorMixOptions(Color4 Color, Color4 Other)
+    {
+        this.Color = Color;
+        this.Other = Other;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorMixOptions with positional values.
+    /// </summary>
+    public ColorMixOptions(Color4 Color, Color4 Other, string Space)
+    {
+        this.Color = Color;
+        this.Other = Other;
+        this.Space = Space;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorMixOptions with positional values.
+    /// </summary>
+    public ColorMixOptions(Color4 Color, Color4 Other, string Space, double? Weight)
+    {
+        this.Color = Color;
+        this.Other = Other;
+        this.Space = Space;
+        this.Weight = Weight;
+    }
 }
 
 /// <summary>
@@ -613,6 +1361,30 @@ public sealed class ColorOffsetChannelOptions
     /// The color space (default `rgb`).
     /// </summary>
     public string Space { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorOffsetChannelOptions.
+    /// </summary>
+    public ColorOffsetChannelOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorOffsetChannelOptions with positional values.
+    /// </summary>
+    public ColorOffsetChannelOptions(Channel2d Channel, List<double> Delta)
+    {
+        this.Channel = Channel;
+        this.Delta = Delta;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorOffsetChannelOptions with positional values.
+    /// </summary>
+    public ColorOffsetChannelOptions(Channel2d Channel, List<double> Delta, string Space)
+    {
+        this.Channel = Channel;
+        this.Delta = Delta;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -634,6 +1406,30 @@ public sealed class ColorOffsetOptions
     /// The color space (default `rgb`).
     /// </summary>
     public string Space { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorOffsetOptions.
+    /// </summary>
+    public ColorOffsetOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorOffsetOptions with positional values.
+    /// </summary>
+    public ColorOffsetOptions(Color4 Color, List<double> Delta)
+    {
+        this.Color = Color;
+        this.Delta = Delta;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorOffsetOptions with positional values.
+    /// </summary>
+    public ColorOffsetOptions(Color4 Color, List<double> Delta, string Space)
+    {
+        this.Color = Color;
+        this.Delta = Delta;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -650,6 +1446,20 @@ public sealed class ColorOpacifyOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorOpacifyOptions.
+    /// </summary>
+    public ColorOpacifyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorOpacifyOptions with positional values.
+    /// </summary>
+    public ColorOpacifyOptions(double Amount, Color4 Color)
+    {
+        this.Amount = Amount;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -681,6 +1491,61 @@ public sealed class ColorRandomizeChannelOptions
     /// The color space (default `rgb`).
     /// </summary>
     public string Space { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeChannelOptions.
+    /// </summary>
+    public ColorRandomizeChannelOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
+    /// </summary>
+    public ColorRandomizeChannelOptions(Channel2d Channel)
+    {
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
+    /// </summary>
+    public ColorRandomizeChannelOptions(Channel2d Channel, List<double> Max)
+    {
+        this.Channel = Channel;
+        this.Max = Max;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
+    /// </summary>
+    public ColorRandomizeChannelOptions(Channel2d Channel, List<double> Max, List<double> Min)
+    {
+        this.Channel = Channel;
+        this.Max = Max;
+        this.Min = Min;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
+    /// </summary>
+    public ColorRandomizeChannelOptions(Channel2d Channel, List<double> Max, List<double> Min, int? Seed)
+    {
+        this.Channel = Channel;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
+    /// </summary>
+    public ColorRandomizeChannelOptions(Channel2d Channel, List<double> Max, List<double> Min, int? Seed, string Space)
+    {
+        this.Channel = Channel;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -712,6 +1577,61 @@ public sealed class ColorRandomizeOptions
     /// The color space (default `rgb`).
     /// </summary>
     public string Space { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeOptions.
+    /// </summary>
+    public ColorRandomizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeOptions with positional values.
+    /// </summary>
+    public ColorRandomizeOptions(Color4 Color)
+    {
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeOptions with positional values.
+    /// </summary>
+    public ColorRandomizeOptions(Color4 Color, List<double> Max)
+    {
+        this.Color = Color;
+        this.Max = Max;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeOptions with positional values.
+    /// </summary>
+    public ColorRandomizeOptions(Color4 Color, List<double> Max, List<double> Min)
+    {
+        this.Color = Color;
+        this.Max = Max;
+        this.Min = Min;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeOptions with positional values.
+    /// </summary>
+    public ColorRandomizeOptions(Color4 Color, List<double> Max, List<double> Min, int? Seed)
+    {
+        this.Color = Color;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRandomizeOptions with positional values.
+    /// </summary>
+    public ColorRandomizeOptions(Color4 Color, List<double> Max, List<double> Min, int? Seed, string Space)
+    {
+        this.Color = Color;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -728,6 +1648,20 @@ public sealed class ColorRotateHueOptions
     /// The hue rotation in degrees.
     /// </summary>
     public double Degrees { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRotateHueOptions.
+    /// </summary>
+    public ColorRotateHueOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorRotateHueOptions with positional values.
+    /// </summary>
+    public ColorRotateHueOptions(Color4 Color, double Degrees)
+    {
+        this.Color = Color;
+        this.Degrees = Degrees;
+    }
 }
 
 /// <summary>
@@ -744,6 +1678,20 @@ public sealed class ColorSaturateOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorSaturateOptions.
+    /// </summary>
+    public ColorSaturateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorSaturateOptions with positional values.
+    /// </summary>
+    public ColorSaturateOptions(double Amount, Color4 Color)
+    {
+        this.Amount = Amount;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -765,6 +1713,30 @@ public sealed class ColorScaleChannelOptions
     /// The color space (default `rgb`).
     /// </summary>
     public string Space { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorScaleChannelOptions.
+    /// </summary>
+    public ColorScaleChannelOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorScaleChannelOptions with positional values.
+    /// </summary>
+    public ColorScaleChannelOptions(Channel2d Channel, List<double> Factor)
+    {
+        this.Channel = Channel;
+        this.Factor = Factor;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorScaleChannelOptions with positional values.
+    /// </summary>
+    public ColorScaleChannelOptions(Channel2d Channel, List<double> Factor, string Space)
+    {
+        this.Channel = Channel;
+        this.Factor = Factor;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -786,6 +1758,30 @@ public sealed class ColorScaleOptions
     /// The color space (default `rgb`).
     /// </summary>
     public string Space { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorScaleOptions.
+    /// </summary>
+    public ColorScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorScaleOptions with positional values.
+    /// </summary>
+    public ColorScaleOptions(Color4 Color, List<double> Factor)
+    {
+        this.Color = Color;
+        this.Factor = Factor;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorScaleOptions with positional values.
+    /// </summary>
+    public ColorScaleOptions(Color4 Color, List<double> Factor, string Space)
+    {
+        this.Color = Color;
+        this.Factor = Factor;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -812,6 +1808,32 @@ public sealed class ColorSetComponentOptions
     /// The new component value.
     /// </summary>
     public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorSetComponentOptions.
+    /// </summary>
+    public ColorSetComponentOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorSetComponentOptions with positional values.
+    /// </summary>
+    public ColorSetComponentOptions(Color4 Color, int Component, double Value)
+    {
+        this.Color = Color;
+        this.Component = Component;
+        this.Value = Value;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorSetComponentOptions with positional values.
+    /// </summary>
+    public ColorSetComponentOptions(Color4 Color, int Component, double Value, string Space)
+    {
+        this.Color = Color;
+        this.Component = Component;
+        this.Value = Value;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -833,6 +1855,38 @@ public sealed class ColorShadeOptions
     /// The shade weight (default `0.5`).
     /// </summary>
     public double? Weight { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorShadeOptions.
+    /// </summary>
+    public ColorShadeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorShadeOptions with positional values.
+    /// </summary>
+    public ColorShadeOptions(Color4 Color)
+    {
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorShadeOptions with positional values.
+    /// </summary>
+    public ColorShadeOptions(Color4 Color, string Space)
+    {
+        this.Color = Color;
+        this.Space = Space;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorShadeOptions with positional values.
+    /// </summary>
+    public ColorShadeOptions(Color4 Color, string Space, double? Weight)
+    {
+        this.Color = Color;
+        this.Space = Space;
+        this.Weight = Weight;
+    }
 }
 
 /// <summary>
@@ -854,6 +1908,38 @@ public sealed class ColorTintOptions
     /// The tint weight (default `0.5`).
     /// </summary>
     public double? Weight { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorTintOptions.
+    /// </summary>
+    public ColorTintOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorTintOptions with positional values.
+    /// </summary>
+    public ColorTintOptions(Color4 Color)
+    {
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorTintOptions with positional values.
+    /// </summary>
+    public ColorTintOptions(Color4 Color, string Space)
+    {
+        this.Color = Color;
+        this.Space = Space;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorTintOptions with positional values.
+    /// </summary>
+    public ColorTintOptions(Color4 Color, string Space, double? Weight)
+    {
+        this.Color = Color;
+        this.Space = Space;
+        this.Weight = Weight;
+    }
 }
 
 /// <summary>
@@ -870,6 +1956,28 @@ public sealed class ColorToSpaceOptions
     /// The color space (default `rgb`).
     /// </summary>
     public string Space { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorToSpaceOptions.
+    /// </summary>
+    public ColorToSpaceOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorToSpaceOptions with positional values.
+    /// </summary>
+    public ColorToSpaceOptions(Color4 Color)
+    {
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ColorToSpaceOptions with positional values.
+    /// </summary>
+    public ColorToSpaceOptions(Color4 Color, string Space)
+    {
+        this.Color = Color;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -886,6 +1994,20 @@ public sealed class ColorTransparentizeOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorTransparentizeOptions.
+    /// </summary>
+    public ColorTransparentizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorTransparentizeOptions with positional values.
+    /// </summary>
+    public ColorTransparentizeOptions(double Amount, Color4 Color)
+    {
+        this.Amount = Amount;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -902,6 +2024,20 @@ public sealed class ColorWithAlphaOptions
     /// The input color.
     /// </summary>
     public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorWithAlphaOptions.
+    /// </summary>
+    public ColorWithAlphaOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorWithAlphaOptions with positional values.
+    /// </summary>
+    public ColorWithAlphaOptions(double Alpha, Color4 Color)
+    {
+        this.Alpha = Alpha;
+        this.Color = Color;
+    }
 }
 
 /// <summary>
@@ -933,6 +2069,61 @@ public sealed class CommandAlignCommandsOptions
     /// The value quantization step.
     /// </summary>
     public double? ValueStep { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandAlignCommandsOptions.
+    /// </summary>
+    public CommandAlignCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandAlignCommandsOptions with positional values.
+    /// </summary>
+    public CommandAlignCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandAlignCommandsOptions with positional values.
+    /// </summary>
+    public CommandAlignCommandsOptions(List<StoryboardCommand> Commands, double? Beat)
+    {
+        this.Commands = Commands;
+        this.Beat = Beat;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandAlignCommandsOptions with positional values.
+    /// </summary>
+    public CommandAlignCommandsOptions(List<StoryboardCommand> Commands, double? Beat, double? Offset)
+    {
+        this.Commands = Commands;
+        this.Beat = Beat;
+        this.Offset = Offset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandAlignCommandsOptions with positional values.
+    /// </summary>
+    public CommandAlignCommandsOptions(List<StoryboardCommand> Commands, double? Beat, double? Offset, int? Subdivision)
+    {
+        this.Commands = Commands;
+        this.Beat = Beat;
+        this.Offset = Offset;
+        this.Subdivision = Subdivision;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandAlignCommandsOptions with positional values.
+    /// </summary>
+    public CommandAlignCommandsOptions(List<StoryboardCommand> Commands, double? Beat, double? Offset, int? Subdivision, double? ValueStep)
+    {
+        this.Commands = Commands;
+        this.Beat = Beat;
+        this.Offset = Offset;
+        this.Subdivision = Subdivision;
+        this.ValueStep = ValueStep;
+    }
 }
 
 /// <summary>
@@ -974,6 +2165,38 @@ public sealed class CommandApplyBezierOptions
     /// The cubic-bezier y2 control point.
     /// </summary>
     public double Y2 { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandApplyBezierOptions.
+    /// </summary>
+    public CommandApplyBezierOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandApplyBezierOptions with positional values.
+    /// </summary>
+    public CommandApplyBezierOptions(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, double X1, double X2, double Y1, double Y2)
+    {
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.X1 = X1;
+        this.X2 = X2;
+        this.Y1 = Y1;
+        this.Y2 = Y2;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandApplyBezierOptions with positional values.
+    /// </summary>
+    public CommandApplyBezierOptions(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, double X1, double X2, double Y1, double Y2, int? Samples)
+    {
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.X1 = X1;
+        this.X2 = X2;
+        this.Y1 = Y1;
+        this.Y2 = Y2;
+        this.Samples = Samples;
+    }
 }
 
 /// <summary>
@@ -1000,6 +2223,32 @@ public sealed class CommandApplyEasingOptions
     /// The sample count.
     /// </summary>
     public int? Samples { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandApplyEasingOptions.
+    /// </summary>
+    public CommandApplyEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandApplyEasingOptions with positional values.
+    /// </summary>
+    public CommandApplyEasingOptions(List<StoryboardCommand> Commands, Easing Easing, StoryboardCommandKind Kind)
+    {
+        this.Commands = Commands;
+        this.Easing = Easing;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandApplyEasingOptions with positional values.
+    /// </summary>
+    public CommandApplyEasingOptions(List<StoryboardCommand> Commands, Easing Easing, StoryboardCommandKind Kind, int? Samples)
+    {
+        this.Commands = Commands;
+        this.Easing = Easing;
+        this.Kind = Kind;
+        this.Samples = Samples;
+    }
 }
 
 /// <summary>
@@ -1021,6 +2270,38 @@ public sealed class CommandDuplicateCommandsOptions
     /// The duplication time offset.
     /// </summary>
     public double? Offset { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandDuplicateCommandsOptions.
+    /// </summary>
+    public CommandDuplicateCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandDuplicateCommandsOptions with positional values.
+    /// </summary>
+    public CommandDuplicateCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandDuplicateCommandsOptions with positional values.
+    /// </summary>
+    public CommandDuplicateCommandsOptions(List<StoryboardCommand> Commands, int? Count)
+    {
+        this.Commands = Commands;
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandDuplicateCommandsOptions with positional values.
+    /// </summary>
+    public CommandDuplicateCommandsOptions(List<StoryboardCommand> Commands, int? Count, double? Offset)
+    {
+        this.Commands = Commands;
+        this.Count = Count;
+        this.Offset = Offset;
+    }
 }
 
 /// <summary>
@@ -1047,6 +2328,49 @@ public sealed class CommandFilterCommandsOptions
     /// The range start.
     /// </summary>
     public double? Start { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFilterCommandsOptions.
+    /// </summary>
+    public CommandFilterCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFilterCommandsOptions with positional values.
+    /// </summary>
+    public CommandFilterCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFilterCommandsOptions with positional values.
+    /// </summary>
+    public CommandFilterCommandsOptions(List<StoryboardCommand> Commands, double? End)
+    {
+        this.Commands = Commands;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFilterCommandsOptions with positional values.
+    /// </summary>
+    public CommandFilterCommandsOptions(List<StoryboardCommand> Commands, double? End, StoryboardCommandKind? Kind)
+    {
+        this.Commands = Commands;
+        this.End = End;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFilterCommandsOptions with positional values.
+    /// </summary>
+    public CommandFilterCommandsOptions(List<StoryboardCommand> Commands, double? End, StoryboardCommandKind? Kind, double? Start)
+    {
+        this.Commands = Commands;
+        this.End = End;
+        this.Kind = Kind;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -1073,6 +2397,49 @@ public sealed class CommandFlattenCommandsOptions
     /// The constant value when `mode` is `value`.
     /// </summary>
     public double? Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFlattenCommandsOptions.
+    /// </summary>
+    public CommandFlattenCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFlattenCommandsOptions with positional values.
+    /// </summary>
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFlattenCommandsOptions with positional values.
+    /// </summary>
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFlattenCommandsOptions with positional values.
+    /// </summary>
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, string Mode)
+    {
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Mode = Mode;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandFlattenCommandsOptions with positional values.
+    /// </summary>
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, string Mode, double? Value)
+    {
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Mode = Mode;
+        this.Value = Value;
+    }
 }
 
 /// <summary>
@@ -1094,6 +2461,38 @@ public sealed class CommandMapCommandsOptions
     /// The value scale.
     /// </summary>
     public double? ValueScale { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandMapCommandsOptions.
+    /// </summary>
+    public CommandMapCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandMapCommandsOptions with positional values.
+    /// </summary>
+    public CommandMapCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandMapCommandsOptions with positional values.
+    /// </summary>
+    public CommandMapCommandsOptions(List<StoryboardCommand> Commands, double? ValueOffset)
+    {
+        this.Commands = Commands;
+        this.ValueOffset = ValueOffset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandMapCommandsOptions with positional values.
+    /// </summary>
+    public CommandMapCommandsOptions(List<StoryboardCommand> Commands, double? ValueOffset, double? ValueScale)
+    {
+        this.Commands = Commands;
+        this.ValueOffset = ValueOffset;
+        this.ValueScale = ValueScale;
+    }
 }
 
 /// <summary>
@@ -1110,6 +2509,28 @@ public sealed class CommandMergeCommandsOptions
     /// The merge tolerance.
     /// </summary>
     public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandMergeCommandsOptions.
+    /// </summary>
+    public CommandMergeCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandMergeCommandsOptions with positional values.
+    /// </summary>
+    public CommandMergeCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandMergeCommandsOptions with positional values.
+    /// </summary>
+    public CommandMergeCommandsOptions(List<StoryboardCommand> Commands, double? Tolerance)
+    {
+        this.Commands = Commands;
+        this.Tolerance = Tolerance;
+    }
 }
 
 /// <summary>
@@ -1131,6 +2552,38 @@ public sealed class CommandQuantizeCommandsOptions
     /// The value quantization step.
     /// </summary>
     public double? ValueStep { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandQuantizeCommandsOptions.
+    /// </summary>
+    public CommandQuantizeCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandQuantizeCommandsOptions with positional values.
+    /// </summary>
+    public CommandQuantizeCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandQuantizeCommandsOptions with positional values.
+    /// </summary>
+    public CommandQuantizeCommandsOptions(List<StoryboardCommand> Commands, double? TimeStep)
+    {
+        this.Commands = Commands;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandQuantizeCommandsOptions with positional values.
+    /// </summary>
+    public CommandQuantizeCommandsOptions(List<StoryboardCommand> Commands, double? TimeStep, double? ValueStep)
+    {
+        this.Commands = Commands;
+        this.TimeStep = TimeStep;
+        this.ValueStep = ValueStep;
+    }
 }
 
 /// <summary>
@@ -1157,6 +2610,49 @@ public sealed class CommandRandomizeCommandsOptions
     /// The deterministic randomization seed.
     /// </summary>
     public int? Seed { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRandomizeCommandsOptions.
+    /// </summary>
+    public CommandRandomizeCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRandomizeCommandsOptions with positional values.
+    /// </summary>
+    public CommandRandomizeCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRandomizeCommandsOptions with positional values.
+    /// </summary>
+    public CommandRandomizeCommandsOptions(List<StoryboardCommand> Commands, double? Max)
+    {
+        this.Commands = Commands;
+        this.Max = Max;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRandomizeCommandsOptions with positional values.
+    /// </summary>
+    public CommandRandomizeCommandsOptions(List<StoryboardCommand> Commands, double? Max, double? Min)
+    {
+        this.Commands = Commands;
+        this.Max = Max;
+        this.Min = Min;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRandomizeCommandsOptions with positional values.
+    /// </summary>
+    public CommandRandomizeCommandsOptions(List<StoryboardCommand> Commands, double? Max, double? Min, int? Seed)
+    {
+        this.Commands = Commands;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+    }
 }
 
 /// <summary>
@@ -1183,6 +2679,49 @@ public sealed class CommandRemoveCommandsOptions
     /// The range start.
     /// </summary>
     public double? Start { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRemoveCommandsOptions.
+    /// </summary>
+    public CommandRemoveCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRemoveCommandsOptions with positional values.
+    /// </summary>
+    public CommandRemoveCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRemoveCommandsOptions with positional values.
+    /// </summary>
+    public CommandRemoveCommandsOptions(List<StoryboardCommand> Commands, double? End)
+    {
+        this.Commands = Commands;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRemoveCommandsOptions with positional values.
+    /// </summary>
+    public CommandRemoveCommandsOptions(List<StoryboardCommand> Commands, double? End, StoryboardCommandKind? Kind)
+    {
+        this.Commands = Commands;
+        this.End = End;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandRemoveCommandsOptions with positional values.
+    /// </summary>
+    public CommandRemoveCommandsOptions(List<StoryboardCommand> Commands, double? End, StoryboardCommandKind? Kind, double? Start)
+    {
+        this.Commands = Commands;
+        this.End = End;
+        this.Kind = Kind;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -1242,6 +2781,109 @@ public sealed class CommandOptions
     /// A typed start value (preferred over the legacy raw `start` field).
     /// </summary>
     public CommandValue StartValue { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOptions.
+    /// </summary>
+    public CommandOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOptions with positional values.
+    /// </summary>
+    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOptions with positional values.
+    /// </summary>
+    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOptions with positional values.
+    /// </summary>
+    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOptions with positional values.
+    /// </summary>
+    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+        this.Parameter = Parameter;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOptions with positional values.
+    /// </summary>
+    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+        this.Parameter = Parameter;
+        this.CubicBezier = CubicBezier;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOptions with positional values.
+    /// </summary>
+    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier, CommandValue EndValue)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+        this.Parameter = Parameter;
+        this.CubicBezier = CubicBezier;
+        this.EndValue = EndValue;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOptions with positional values.
+    /// </summary>
+    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier, CommandValue EndValue, CommandValue StartValue)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+        this.Parameter = Parameter;
+        this.CubicBezier = CubicBezier;
+        this.EndValue = EndValue;
+        this.StartValue = StartValue;
+    }
 }
 
 /// <summary>
@@ -1263,6 +2905,21 @@ public sealed class CommandReverseCommandsOptions
     /// The range start.
     /// </summary>
     public double Start { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandReverseCommandsOptions.
+    /// </summary>
+    public CommandReverseCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandReverseCommandsOptions with positional values.
+    /// </summary>
+    public CommandReverseCommandsOptions(List<StoryboardCommand> Commands, double End, double Start)
+    {
+        this.Commands = Commands;
+        this.End = End;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -1284,6 +2941,30 @@ public sealed class CommandScaleCommandsOptions
     /// The scaling factor.
     /// </summary>
     public double Factor { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandScaleCommandsOptions.
+    /// </summary>
+    public CommandScaleCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandScaleCommandsOptions with positional values.
+    /// </summary>
+    public CommandScaleCommandsOptions(List<StoryboardCommand> Commands, double Factor)
+    {
+        this.Commands = Commands;
+        this.Factor = Factor;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandScaleCommandsOptions with positional values.
+    /// </summary>
+    public CommandScaleCommandsOptions(List<StoryboardCommand> Commands, double Factor, double? Anchor)
+    {
+        this.Commands = Commands;
+        this.Factor = Factor;
+        this.Anchor = Anchor;
+    }
 }
 
 /// <summary>
@@ -1310,6 +2991,49 @@ public sealed class CommandSelectCommandsOptions
     /// The range start.
     /// </summary>
     public double? Start { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSelectCommandsOptions.
+    /// </summary>
+    public CommandSelectCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSelectCommandsOptions with positional values.
+    /// </summary>
+    public CommandSelectCommandsOptions(List<StoryboardCommand> Commands)
+    {
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSelectCommandsOptions with positional values.
+    /// </summary>
+    public CommandSelectCommandsOptions(List<StoryboardCommand> Commands, double? End)
+    {
+        this.Commands = Commands;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSelectCommandsOptions with positional values.
+    /// </summary>
+    public CommandSelectCommandsOptions(List<StoryboardCommand> Commands, double? End, StoryboardCommandKind? Kind)
+    {
+        this.Commands = Commands;
+        this.End = End;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSelectCommandsOptions with positional values.
+    /// </summary>
+    public CommandSelectCommandsOptions(List<StoryboardCommand> Commands, double? End, StoryboardCommandKind? Kind, double? Start)
+    {
+        this.Commands = Commands;
+        this.End = End;
+        this.Kind = Kind;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -1326,6 +3050,20 @@ public sealed class CommandSetEasingOptions
     /// The easing function.
     /// </summary>
     public Easing Easing { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSetEasingOptions.
+    /// </summary>
+    public CommandSetEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSetEasingOptions with positional values.
+    /// </summary>
+    public CommandSetEasingOptions(List<StoryboardCommand> Commands, Easing Easing)
+    {
+        this.Commands = Commands;
+        this.Easing = Easing;
+    }
 }
 
 /// <summary>
@@ -1342,6 +3080,20 @@ public sealed class CommandShiftCommandsOptions
     /// The shift delta.
     /// </summary>
     public double Delta { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandShiftCommandsOptions.
+    /// </summary>
+    public CommandShiftCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandShiftCommandsOptions with positional values.
+    /// </summary>
+    public CommandShiftCommandsOptions(List<StoryboardCommand> Commands, double Delta)
+    {
+        this.Commands = Commands;
+        this.Delta = Delta;
+    }
 }
 
 /// <summary>
@@ -1358,6 +3110,20 @@ public sealed class CommandSplitCommandsOptions
     /// The input commands.
     /// </summary>
     public List<StoryboardCommand> Commands { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSplitCommandsOptions.
+    /// </summary>
+    public CommandSplitCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandSplitCommandsOptions with positional values.
+    /// </summary>
+    public CommandSplitCommandsOptions(double At, List<StoryboardCommand> Commands)
+    {
+        this.At = At;
+        this.Commands = Commands;
+    }
 }
 
 /// <summary>
@@ -1369,6 +3135,19 @@ public sealed class ControlPointValueOptions
     /// The control point whose properties are queried.
     /// </summary>
     public ControlPoint ControlPoint { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ControlPointValueOptions.
+    /// </summary>
+    public ControlPointValueOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ControlPointValueOptions with positional values.
+    /// </summary>
+    public ControlPointValueOptions(ControlPoint ControlPoint)
+    {
+        this.ControlPoint = ControlPoint;
+    }
 }
 
 /// <summary>
@@ -1410,6 +3189,38 @@ public sealed class CreateAnimationOptions
     /// The initial position.
     /// </summary>
     public Vector2 Position { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CreateAnimationOptions.
+    /// </summary>
+    public CreateAnimationOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CreateAnimationOptions with positional values.
+    /// </summary>
+    public CreateAnimationOptions(string Path, int Frames, double FrameDelay, OsbLoopType LoopType, OsbOrigin Origin, Vector2 Position)
+    {
+        this.Path = Path;
+        this.Frames = Frames;
+        this.FrameDelay = FrameDelay;
+        this.LoopType = LoopType;
+        this.Origin = Origin;
+        this.Position = Position;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CreateAnimationOptions with positional values.
+    /// </summary>
+    public CreateAnimationOptions(string Path, int Frames, double FrameDelay, OsbLoopType LoopType, OsbOrigin Origin, Vector2 Position, string Layer)
+    {
+        this.Path = Path;
+        this.Frames = Frames;
+        this.FrameDelay = FrameDelay;
+        this.LoopType = LoopType;
+        this.Origin = Origin;
+        this.Position = Position;
+        this.Layer = Layer;
+    }
 }
 
 /// <summary>
@@ -1436,6 +3247,41 @@ public sealed class CreateSampleOptions
     /// The sample volume (`0..=100`).
     /// </summary>
     public double? Volume { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CreateSampleOptions.
+    /// </summary>
+    public CreateSampleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CreateSampleOptions with positional values.
+    /// </summary>
+    public CreateSampleOptions(string Path, double Time)
+    {
+        this.Path = Path;
+        this.Time = Time;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CreateSampleOptions with positional values.
+    /// </summary>
+    public CreateSampleOptions(string Path, double Time, double? Volume)
+    {
+        this.Path = Path;
+        this.Time = Time;
+        this.Volume = Volume;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CreateSampleOptions with positional values.
+    /// </summary>
+    public CreateSampleOptions(string Path, double Time, double? Volume, string Layer)
+    {
+        this.Path = Path;
+        this.Time = Time;
+        this.Volume = Volume;
+        this.Layer = Layer;
+    }
 }
 
 /// <summary>
@@ -1462,6 +3308,41 @@ public sealed class CreateSpriteOptions
     /// The initial position; omitted means the sprite's default.
     /// </summary>
     public Vector2 Position { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CreateSpriteOptions.
+    /// </summary>
+    public CreateSpriteOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CreateSpriteOptions with positional values.
+    /// </summary>
+    public CreateSpriteOptions(string Path, OsbOrigin Origin)
+    {
+        this.Path = Path;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CreateSpriteOptions with positional values.
+    /// </summary>
+    public CreateSpriteOptions(string Path, OsbOrigin Origin, Vector2 Position)
+    {
+        this.Path = Path;
+        this.Origin = Origin;
+        this.Position = Position;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CreateSpriteOptions with positional values.
+    /// </summary>
+    public CreateSpriteOptions(string Path, OsbOrigin Origin, Vector2 Position, string Layer)
+    {
+        this.Path = Path;
+        this.Origin = Origin;
+        this.Position = Position;
+        this.Layer = Layer;
+    }
 }
 
 /// <summary>
@@ -1478,6 +3359,20 @@ public sealed class CurveDistanceOptions
     /// The query point.
     /// </summary>
     public Vector2 Point { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CurveDistanceOptions.
+    /// </summary>
+    public CurveDistanceOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CurveDistanceOptions with positional values.
+    /// </summary>
+    public CurveDistanceOptions(CurveSpec Curve, Vector2 Point)
+    {
+        this.Curve = Curve;
+        this.Point = Point;
+    }
 }
 
 /// <summary>
@@ -1494,6 +3389,20 @@ public sealed class CurveOffsetOptions
     /// The signed offset along the curve's local normal.
     /// </summary>
     public double Distance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CurveOffsetOptions.
+    /// </summary>
+    public CurveOffsetOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CurveOffsetOptions with positional values.
+    /// </summary>
+    public CurveOffsetOptions(CurveSpec Curve, double Distance)
+    {
+        this.Curve = Curve;
+        this.Distance = Distance;
+    }
 }
 
 /// <summary>
@@ -1515,6 +3424,30 @@ public sealed class CurvePointOptions
     /// The position in `0.0..=1.0`.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CurvePointOptions.
+    /// </summary>
+    public CurvePointOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CurvePointOptions with positional values.
+    /// </summary>
+    public CurvePointOptions(CurveSpec Curve, double T)
+    {
+        this.Curve = Curve;
+        this.T = T;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CurvePointOptions with positional values.
+    /// </summary>
+    public CurvePointOptions(CurveSpec Curve, double T, bool? ByArcLength)
+    {
+        this.Curve = Curve;
+        this.T = T;
+        this.ByArcLength = ByArcLength;
+    }
 }
 
 /// <summary>
@@ -1526,6 +3459,19 @@ public sealed class CurveOptions
     /// The curve.
     /// </summary>
     public CurveSpec Curve { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CurveOptions.
+    /// </summary>
+    public CurveOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CurveOptions with positional values.
+    /// </summary>
+    public CurveOptions(CurveSpec Curve)
+    {
+        this.Curve = Curve;
+    }
 }
 
 /// <summary>
@@ -1547,6 +3493,30 @@ public sealed class CurveSampleOptions
     /// The curve.
     /// </summary>
     public CurveSpec Curve { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CurveSampleOptions.
+    /// </summary>
+    public CurveSampleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CurveSampleOptions with positional values.
+    /// </summary>
+    public CurveSampleOptions(int Count, CurveSpec Curve)
+    {
+        this.Count = Count;
+        this.Curve = Curve;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CurveSampleOptions with positional values.
+    /// </summary>
+    public CurveSampleOptions(int Count, CurveSpec Curve, bool? ByArcLength)
+    {
+        this.Count = Count;
+        this.Curve = Curve;
+        this.ByArcLength = ByArcLength;
+    }
 }
 
 /// <summary>
@@ -1558,6 +3528,19 @@ public sealed class DiagnoseBeatmapOptions
     /// The beatmap model.
     /// </summary>
     public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of DiagnoseBeatmapOptions.
+    /// </summary>
+    public DiagnoseBeatmapOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of DiagnoseBeatmapOptions with positional values.
+    /// </summary>
+    public DiagnoseBeatmapOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
 }
 
 /// <summary>
@@ -1569,6 +3552,19 @@ public sealed class DiagnoseStoryboardOptions
     /// The storyboard model.
     /// </summary>
     public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of DiagnoseStoryboardOptions.
+    /// </summary>
+    public DiagnoseStoryboardOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of DiagnoseStoryboardOptions with positional values.
+    /// </summary>
+    public DiagnoseStoryboardOptions(Storyboard Storyboard)
+    {
+        this.Storyboard = Storyboard;
+    }
 }
 
 /// <summary>
@@ -1595,6 +3591,22 @@ public sealed class DifficultyRangeOptions
     /// The output value at difficulty `0`.
     /// </summary>
     public double Min { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of DifficultyRangeOptions.
+    /// </summary>
+    public DifficultyRangeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of DifficultyRangeOptions with positional values.
+    /// </summary>
+    public DifficultyRangeOptions(double Difficulty, double Max, double Mid, double Min)
+    {
+        this.Difficulty = Difficulty;
+        this.Max = Max;
+        this.Mid = Mid;
+        this.Min = Min;
+    }
 }
 
 /// <summary>
@@ -1631,6 +3643,36 @@ public sealed class EasingAmplifyBezierOptions
     /// The cubic-bezier y2 control point.
     /// </summary>
     public double Y2 { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingAmplifyBezierOptions.
+    /// </summary>
+    public EasingAmplifyBezierOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingAmplifyBezierOptions with positional values.
+    /// </summary>
+    public EasingAmplifyBezierOptions(double T, double X1, double X2, double Y1, double Y2)
+    {
+        this.T = T;
+        this.X1 = X1;
+        this.X2 = X2;
+        this.Y1 = Y1;
+        this.Y2 = Y2;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EasingAmplifyBezierOptions with positional values.
+    /// </summary>
+    public EasingAmplifyBezierOptions(double T, double X1, double X2, double Y1, double Y2, double? Amount)
+    {
+        this.T = T;
+        this.X1 = X1;
+        this.X2 = X2;
+        this.Y1 = Y1;
+        this.Y2 = Y2;
+        this.Amount = Amount;
+    }
 }
 
 /// <summary>
@@ -1652,6 +3694,21 @@ public sealed class EasingAmplifyEasingOptions
     /// The normalized time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingAmplifyEasingOptions.
+    /// </summary>
+    public EasingAmplifyEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingAmplifyEasingOptions with positional values.
+    /// </summary>
+    public EasingAmplifyEasingOptions(double Amount, Easing Easing, double T)
+    {
+        this.Amount = Amount;
+        this.Easing = Easing;
+        this.T = T;
+    }
 }
 
 /// <summary>
@@ -1683,6 +3740,23 @@ public sealed class EasingBezierValueOptions
     /// The cubic-bezier y2 control point.
     /// </summary>
     public double Y2 { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingBezierValueOptions.
+    /// </summary>
+    public EasingBezierValueOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingBezierValueOptions with positional values.
+    /// </summary>
+    public EasingBezierValueOptions(double T, double X1, double X2, double Y1, double Y2)
+    {
+        this.T = T;
+        this.X1 = X1;
+        this.X2 = X2;
+        this.Y1 = Y1;
+        this.Y2 = Y2;
+    }
 }
 
 /// <summary>
@@ -1709,6 +3783,32 @@ public sealed class EasingBlendEasingOptions
     /// The normalized time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingBlendEasingOptions.
+    /// </summary>
+    public EasingBlendEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingBlendEasingOptions with positional values.
+    /// </summary>
+    public EasingBlendEasingOptions(Easing A, Easing B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EasingBlendEasingOptions with positional values.
+    /// </summary>
+    public EasingBlendEasingOptions(Easing A, Easing B, double T, double? Amount)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+        this.Amount = Amount;
+    }
 }
 
 /// <summary>
@@ -1730,6 +3830,21 @@ public sealed class EasingComposeEasingOptions
     /// The normalized time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingComposeEasingOptions.
+    /// </summary>
+    public EasingComposeEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingComposeEasingOptions with positional values.
+    /// </summary>
+    public EasingComposeEasingOptions(Easing Inner, Easing Outer, double T)
+    {
+        this.Inner = Inner;
+        this.Outer = Outer;
+        this.T = T;
+    }
 }
 
 /// <summary>
@@ -1746,6 +3861,20 @@ public sealed class EasingMirrorEasingOptions
     /// The normalized time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingMirrorEasingOptions.
+    /// </summary>
+    public EasingMirrorEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingMirrorEasingOptions with positional values.
+    /// </summary>
+    public EasingMirrorEasingOptions(Easing Easing, double T)
+    {
+        this.Easing = Easing;
+        this.T = T;
+    }
 }
 
 /// <summary>
@@ -1762,6 +3891,20 @@ public sealed class EasingPingPongEasingOptions
     /// The normalized time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingPingPongEasingOptions.
+    /// </summary>
+    public EasingPingPongEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingPingPongEasingOptions with positional values.
+    /// </summary>
+    public EasingPingPongEasingOptions(Easing Easing, double T)
+    {
+        this.Easing = Easing;
+        this.T = T;
+    }
 }
 
 /// <summary>
@@ -1778,6 +3921,20 @@ public sealed class EasingRemapEasingOptions
     /// The normalized time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingRemapEasingOptions.
+    /// </summary>
+    public EasingRemapEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingRemapEasingOptions with positional values.
+    /// </summary>
+    public EasingRemapEasingOptions(List<EasingSegment> Segments, double T)
+    {
+        this.Segments = Segments;
+        this.T = T;
+    }
 }
 
 /// <summary>
@@ -1799,6 +3956,30 @@ public sealed class EasingRepeatEasingOptions
     /// The normalized time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingRepeatEasingOptions.
+    /// </summary>
+    public EasingRepeatEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingRepeatEasingOptions with positional values.
+    /// </summary>
+    public EasingRepeatEasingOptions(Easing Easing, double T)
+    {
+        this.Easing = Easing;
+        this.T = T;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EasingRepeatEasingOptions with positional values.
+    /// </summary>
+    public EasingRepeatEasingOptions(Easing Easing, double T, int? Count)
+    {
+        this.Easing = Easing;
+        this.T = T;
+        this.Count = Count;
+    }
 }
 
 /// <summary>
@@ -1815,6 +3996,20 @@ public sealed class EasingReverseEasingOptions
     /// The normalized time.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingReverseEasingOptions.
+    /// </summary>
+    public EasingReverseEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingReverseEasingOptions with positional values.
+    /// </summary>
+    public EasingReverseEasingOptions(Easing Easing, double T)
+    {
+        this.Easing = Easing;
+        this.T = T;
+    }
 }
 
 /// <summary>
@@ -1846,6 +4041,34 @@ public sealed class EasingSampleBezierOptions
     /// The cubic-bezier y2 control point.
     /// </summary>
     public double Y2 { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingSampleBezierOptions.
+    /// </summary>
+    public EasingSampleBezierOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingSampleBezierOptions with positional values.
+    /// </summary>
+    public EasingSampleBezierOptions(double X1, double X2, double Y1, double Y2)
+    {
+        this.X1 = X1;
+        this.X2 = X2;
+        this.Y1 = Y1;
+        this.Y2 = Y2;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EasingSampleBezierOptions with positional values.
+    /// </summary>
+    public EasingSampleBezierOptions(double X1, double X2, double Y1, double Y2, int? Count)
+    {
+        this.X1 = X1;
+        this.X2 = X2;
+        this.Y1 = Y1;
+        this.Y2 = Y2;
+        this.Count = Count;
+    }
 }
 
 /// <summary>
@@ -1862,6 +4085,28 @@ public sealed class EasingSampleEasingOptions
     /// The easing function.
     /// </summary>
     public Easing Easing { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingSampleEasingOptions.
+    /// </summary>
+    public EasingSampleEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingSampleEasingOptions with positional values.
+    /// </summary>
+    public EasingSampleEasingOptions(Easing Easing)
+    {
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EasingSampleEasingOptions with positional values.
+    /// </summary>
+    public EasingSampleEasingOptions(Easing Easing, int? Count)
+    {
+        this.Easing = Easing;
+        this.Count = Count;
+    }
 }
 
 /// <summary>
@@ -1878,6 +4123,20 @@ public sealed class EasingStaggerEasingOptions
     /// The stagger step.
     /// </summary>
     public double Step { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingStaggerEasingOptions.
+    /// </summary>
+    public EasingStaggerEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingStaggerEasingOptions with positional values.
+    /// </summary>
+    public EasingStaggerEasingOptions(int Index, double Step)
+    {
+        this.Index = Index;
+        this.Step = Step;
+    }
 }
 
 /// <summary>
@@ -1904,6 +4163,22 @@ public sealed class EasingStretchEasingOptions
     /// The remap range end.
     /// </summary>
     public double To { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingStretchEasingOptions.
+    /// </summary>
+    public EasingStretchEasingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingStretchEasingOptions with positional values.
+    /// </summary>
+    public EasingStretchEasingOptions(Easing Easing, double From, double T, double To)
+    {
+        this.Easing = Easing;
+        this.From = From;
+        this.T = T;
+        this.To = To;
+    }
 }
 
 /// <summary>
@@ -1925,6 +4200,38 @@ public sealed class EasingValueOptions
     /// The normalized time in `0.0..=1.0`.
     /// </summary>
     public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingValueOptions.
+    /// </summary>
+    public EasingValueOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingValueOptions with positional values.
+    /// </summary>
+    public EasingValueOptions(double T)
+    {
+        this.T = T;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EasingValueOptions with positional values.
+    /// </summary>
+    public EasingValueOptions(double T, Easing? Easing)
+    {
+        this.T = T;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EasingValueOptions with positional values.
+    /// </summary>
+    public EasingValueOptions(double T, Easing? Easing, CubicBezierEasing CubicBezier)
+    {
+        this.T = T;
+        this.Easing = Easing;
+        this.CubicBezier = CubicBezier;
+    }
 }
 
 /// <summary>
@@ -1951,6 +4258,32 @@ public sealed class EllipseOptions
     /// The vertical radius.
     /// </summary>
     public double RadiusY { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EllipseOptions.
+    /// </summary>
+    public EllipseOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EllipseOptions with positional values.
+    /// </summary>
+    public EllipseOptions(Vector2 Center, double RadiusX, double RadiusY)
+    {
+        this.Center = Center;
+        this.RadiusX = RadiusX;
+        this.RadiusY = RadiusY;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EllipseOptions with positional values.
+    /// </summary>
+    public EllipseOptions(Vector2 Center, double RadiusX, double RadiusY, int? Count)
+    {
+        this.Center = Center;
+        this.RadiusX = RadiusX;
+        this.RadiusY = RadiusY;
+        this.Count = Count;
+    }
 }
 
 /// <summary>
@@ -1987,6 +4320,57 @@ public sealed class EncodeVideoOptions
     /// The output pixel format (default `yuv420p`).
     /// </summary>
     public string PixelFormat { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EncodeVideoOptions.
+    /// </summary>
+    public EncodeVideoOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EncodeVideoOptions with positional values.
+    /// </summary>
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps)
+    {
+        this.InputPattern = InputPattern;
+        this.Output = Output;
+        this.Fps = Fps;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EncodeVideoOptions with positional values.
+    /// </summary>
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, string Codec)
+    {
+        this.InputPattern = InputPattern;
+        this.Output = Output;
+        this.Fps = Fps;
+        this.Codec = Codec;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EncodeVideoOptions with positional values.
+    /// </summary>
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, string Codec, int? Crf)
+    {
+        this.InputPattern = InputPattern;
+        this.Output = Output;
+        this.Fps = Fps;
+        this.Codec = Codec;
+        this.Crf = Crf;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EncodeVideoOptions with positional values.
+    /// </summary>
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, string Codec, int? Crf, string PixelFormat)
+    {
+        this.InputPattern = InputPattern;
+        this.Output = Output;
+        this.Fps = Fps;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.PixelFormat = PixelFormat;
+    }
 }
 
 /// <summary>
@@ -2003,6 +4387,28 @@ public sealed class ExportOsbOptions
     /// The `.osb` storyboard text to re-export.
     /// </summary>
     public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ExportOsbOptions.
+    /// </summary>
+    public ExportOsbOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ExportOsbOptions with positional values.
+    /// </summary>
+    public ExportOsbOptions(string Text)
+    {
+        this.Text = Text;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExportOsbOptions with positional values.
+    /// </summary>
+    public ExportOsbOptions(string Text, ExportSettings ExportSettings)
+    {
+        this.Text = Text;
+        this.ExportSettings = ExportSettings;
+    }
 }
 
 /// <summary>
@@ -2014,6 +4420,19 @@ public sealed class ExportOsuOptions
     /// The beatmap to serialize.
     /// </summary>
     public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ExportOsuOptions.
+    /// </summary>
+    public ExportOsuOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ExportOsuOptions with positional values.
+    /// </summary>
+    public ExportOsuOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
 }
 
 /// <summary>
@@ -2030,6 +4449,28 @@ public sealed class ExportStoryboardOptions
     /// The storyboard model to export.
     /// </summary>
     public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ExportStoryboardOptions.
+    /// </summary>
+    public ExportStoryboardOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ExportStoryboardOptions with positional values.
+    /// </summary>
+    public ExportStoryboardOptions(Storyboard Storyboard)
+    {
+        this.Storyboard = Storyboard;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExportStoryboardOptions with positional values.
+    /// </summary>
+    public ExportStoryboardOptions(Storyboard Storyboard, ExportSettings ExportSettings)
+    {
+        this.Storyboard = Storyboard;
+        this.ExportSettings = ExportSettings;
+    }
 }
 
 /// <summary>
@@ -2046,6 +4487,20 @@ public sealed class ExtractAudioOptions
     /// The output audio path (its extension selects the format).
     /// </summary>
     public string Output { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractAudioOptions.
+    /// </summary>
+    public ExtractAudioOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractAudioOptions with positional values.
+    /// </summary>
+    public ExtractAudioOptions(string Input, string Output)
+    {
+        this.Input = Input;
+        this.Output = Output;
+    }
 }
 
 /// <summary>
@@ -2097,6 +4552,111 @@ public sealed class ExtractFramesOptions
     /// Scale frames to this width.
     /// </summary>
     public int? Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions.
+    /// </summary>
+    public ExtractFramesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+        this.Count = Count;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+        this.Count = Count;
+        this.End = End;
+        this.Fps = Fps;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+        this.Count = Count;
+        this.End = End;
+        this.Fps = Fps;
+        this.Height = Height;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+        this.Count = Count;
+        this.End = End;
+        this.Fps = Fps;
+        this.Height = Height;
+        this.PixelFormat = PixelFormat;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat, double? Start)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+        this.Count = Count;
+        this.End = End;
+        this.Fps = Fps;
+        this.Height = Height;
+        this.PixelFormat = PixelFormat;
+        this.Start = Start;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat, double? Start, int? Width)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+        this.Count = Count;
+        this.End = End;
+        this.Fps = Fps;
+        this.Height = Height;
+        this.PixelFormat = PixelFormat;
+        this.Start = Start;
+        this.Width = Width;
+    }
 }
 
 /// <summary>
@@ -2113,6 +4673,28 @@ public sealed class FftFrequencyOptions
     /// Optional audio path (relative to the mapset root) to inspect.
     /// </summary>
     public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of FftFrequencyOptions.
+    /// </summary>
+    public FftFrequencyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of FftFrequencyOptions with positional values.
+    /// </summary>
+    public FftFrequencyOptions(double? CustomFrequency)
+    {
+        this.CustomFrequency = CustomFrequency;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftFrequencyOptions with positional values.
+    /// </summary>
+    public FftFrequencyOptions(double? CustomFrequency, string Path)
+    {
+        this.CustomFrequency = CustomFrequency;
+        this.Path = Path;
+    }
 }
 
 /// <summary>
@@ -2169,6 +4751,136 @@ public sealed class FftOptions
     /// Sample time in milliseconds.
     /// </summary>
     public double? Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions.
+    /// </summary>
+    public FftOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path)
+    {
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff, Easing? Easing)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff, Easing? Easing, int? FloatingPointValues)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, int? Magnitudes)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+        this.Magnitudes = Magnitudes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, int? Magnitudes, bool? SplitChannels)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+        this.Magnitudes = Magnitudes;
+        this.SplitChannels = SplitChannels;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, int? Magnitudes, bool? SplitChannels, double? Stretch)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+        this.Magnitudes = Magnitudes;
+        this.SplitChannels = SplitChannels;
+        this.Stretch = Stretch;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of FftOptions with positional values.
+    /// </summary>
+    public FftOptions(string Path, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, int? Magnitudes, bool? SplitChannels, double? Stretch, double? Time)
+    {
+        this.Path = Path;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+        this.Magnitudes = Magnitudes;
+        this.SplitChannels = SplitChannels;
+        this.Stretch = Stretch;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -2185,6 +4897,20 @@ public sealed class FitOptions
     /// The maximum allowed deviation.
     /// </summary>
     public double Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of FitOptions.
+    /// </summary>
+    public FitOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of FitOptions with positional values.
+    /// </summary>
+    public FitOptions(List<Vector2> Points, double Tolerance)
+    {
+        this.Points = Points;
+        this.Tolerance = Tolerance;
+    }
 }
 
 /// <summary>
@@ -2211,6 +4937,49 @@ public sealed class GeneratorAssignDifficultyOptions
     /// The target timeline index (defaults to the active timeline).
     /// </summary>
     public int? Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignDifficultyOptions.
+    /// </summary>
+    public GeneratorAssignDifficultyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignDifficultyOptions with positional values.
+    /// </summary>
+    public GeneratorAssignDifficultyOptions(Beatmap Beatmap)
+    {
+        this.Beatmap = Beatmap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignDifficultyOptions with positional values.
+    /// </summary>
+    public GeneratorAssignDifficultyOptions(Beatmap Beatmap, string Mapset)
+    {
+        this.Beatmap = Beatmap;
+        this.Mapset = Mapset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignDifficultyOptions with positional values.
+    /// </summary>
+    public GeneratorAssignDifficultyOptions(Beatmap Beatmap, string Mapset, bool? Select)
+    {
+        this.Beatmap = Beatmap;
+        this.Mapset = Mapset;
+        this.Select = Select;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignDifficultyOptions with positional values.
+    /// </summary>
+    public GeneratorAssignDifficultyOptions(Beatmap Beatmap, string Mapset, bool? Select, int? Timeline)
+    {
+        this.Beatmap = Beatmap;
+        this.Mapset = Mapset;
+        this.Select = Select;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -2232,6 +5001,38 @@ public sealed class GeneratorAssignMapsetOptions
     /// The target timeline index (defaults to the active timeline).
     /// </summary>
     public int? Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignMapsetOptions.
+    /// </summary>
+    public GeneratorAssignMapsetOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignMapsetOptions with positional values.
+    /// </summary>
+    public GeneratorAssignMapsetOptions(Mapset Mapset)
+    {
+        this.Mapset = Mapset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignMapsetOptions with positional values.
+    /// </summary>
+    public GeneratorAssignMapsetOptions(Mapset Mapset, bool? Select)
+    {
+        this.Mapset = Mapset;
+        this.Select = Select;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorAssignMapsetOptions with positional values.
+    /// </summary>
+    public GeneratorAssignMapsetOptions(Mapset Mapset, bool? Select, int? Timeline)
+    {
+        this.Mapset = Mapset;
+        this.Select = Select;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -2248,6 +5049,28 @@ public sealed class GeneratorCamera2dCreateOptions
     /// An optional camera name for generator lookups.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorCamera2dCreateOptions.
+    /// </summary>
+    public GeneratorCamera2dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorCamera2dCreateOptions with positional values.
+    /// </summary>
+    public GeneratorCamera2dCreateOptions(int? Index)
+    {
+        this.Index = Index;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorCamera2dCreateOptions with positional values.
+    /// </summary>
+    public GeneratorCamera2dCreateOptions(int? Index, string Name)
+    {
+        this.Index = Index;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -2269,6 +5092,38 @@ public sealed class GeneratorCamera3dCreateOptions
     /// An optional camera name for generator lookups.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorCamera3dCreateOptions.
+    /// </summary>
+    public GeneratorCamera3dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorCamera3dCreateOptions with positional values.
+    /// </summary>
+    public GeneratorCamera3dCreateOptions(int? Index)
+    {
+        this.Index = Index;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorCamera3dCreateOptions with positional values.
+    /// </summary>
+    public GeneratorCamera3dCreateOptions(int? Index, Camera3dKind? Kind)
+    {
+        this.Index = Index;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorCamera3dCreateOptions with positional values.
+    /// </summary>
+    public GeneratorCamera3dCreateOptions(int? Index, Camera3dKind? Kind, string Name)
+    {
+        this.Index = Index;
+        this.Kind = Kind;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -2325,6 +5180,136 @@ public class GeneratorContextOptions
     /// The storyboard width in pixels (default `640`).
     /// </summary>
     public double? Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions.
+    /// </summary>
+    public GeneratorContextOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName)
+    {
+        this.BaseName = BaseName;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+        this.Height = Height;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+        this.Height = Height;
+        this.MapsetPath = MapsetPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+        this.Height = Height;
+        this.MapsetPath = MapsetPath;
+        this.Multithreaded = Multithreaded;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+        this.Height = Height;
+        this.MapsetPath = MapsetPath;
+        this.Multithreaded = Multithreaded;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+        this.Height = Height;
+        this.MapsetPath = MapsetPath;
+        this.Multithreaded = Multithreaded;
+        this.Name = Name;
+        this.ProjectPath = ProjectPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+        this.Height = Height;
+        this.MapsetPath = MapsetPath;
+        this.Multithreaded = Multithreaded;
+        this.Name = Name;
+        this.ProjectPath = ProjectPath;
+        this.RandomSeed = RandomSeed;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+        this.Height = Height;
+        this.MapsetPath = MapsetPath;
+        this.Multithreaded = Multithreaded;
+        this.Name = Name;
+        this.ProjectPath = ProjectPath;
+        this.RandomSeed = RandomSeed;
+        this.StoryboardFolder = StoryboardFolder;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorContextOptions with positional values.
+    /// </summary>
+    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder, double? Width)
+    {
+        this.BaseName = BaseName;
+        this.Filesystem = Filesystem;
+        this.Height = Height;
+        this.MapsetPath = MapsetPath;
+        this.Multithreaded = Multithreaded;
+        this.Name = Name;
+        this.ProjectPath = ProjectPath;
+        this.RandomSeed = RandomSeed;
+        this.StoryboardFolder = StoryboardFolder;
+        this.Width = Width;
+    }
 }
 
 /// <summary>
@@ -2346,6 +5331,38 @@ public sealed class GeneratorSelectDifficultyOptions
     /// The target timeline index (defaults to the active timeline).
     /// </summary>
     public int? Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorSelectDifficultyOptions.
+    /// </summary>
+    public GeneratorSelectDifficultyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorSelectDifficultyOptions with positional values.
+    /// </summary>
+    public GeneratorSelectDifficultyOptions(string Difficulty)
+    {
+        this.Difficulty = Difficulty;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorSelectDifficultyOptions with positional values.
+    /// </summary>
+    public GeneratorSelectDifficultyOptions(string Difficulty, string Mapset)
+    {
+        this.Difficulty = Difficulty;
+        this.Mapset = Mapset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorSelectDifficultyOptions with positional values.
+    /// </summary>
+    public GeneratorSelectDifficultyOptions(string Difficulty, string Mapset, int? Timeline)
+    {
+        this.Difficulty = Difficulty;
+        this.Mapset = Mapset;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -2362,6 +5379,28 @@ public sealed class GeneratorSelectMapsetOptions
     /// The target timeline index (defaults to the active timeline).
     /// </summary>
     public int? Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorSelectMapsetOptions.
+    /// </summary>
+    public GeneratorSelectMapsetOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorSelectMapsetOptions with positional values.
+    /// </summary>
+    public GeneratorSelectMapsetOptions(string Name)
+    {
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorSelectMapsetOptions with positional values.
+    /// </summary>
+    public GeneratorSelectMapsetOptions(string Name, int? Timeline)
+    {
+        this.Name = Name;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -2378,6 +5417,28 @@ public sealed class GeneratorTimelineCreateOptions
     /// An optional label for the timeline.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineCreateOptions.
+    /// </summary>
+    public GeneratorTimelineCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineCreateOptions with positional values.
+    /// </summary>
+    public GeneratorTimelineCreateOptions(int? Index)
+    {
+        this.Index = Index;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineCreateOptions with positional values.
+    /// </summary>
+    public GeneratorTimelineCreateOptions(int? Index, string Name)
+    {
+        this.Index = Index;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -2394,6 +5455,28 @@ public sealed class GeneratorTimelineInfoOptions
     /// The target timeline index (defaults to the active timeline).
     /// </summary>
     public int? Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineInfoOptions.
+    /// </summary>
+    public GeneratorTimelineInfoOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineInfoOptions with positional values.
+    /// </summary>
+    public GeneratorTimelineInfoOptions(double? Time)
+    {
+        this.Time = Time;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineInfoOptions with positional values.
+    /// </summary>
+    public GeneratorTimelineInfoOptions(double? Time, int? Timeline)
+    {
+        this.Time = Time;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -2410,6 +5493,28 @@ public sealed class GeneratorTimelineSelectOptions
     /// The timeline name to select.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineSelectOptions.
+    /// </summary>
+    public GeneratorTimelineSelectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineSelectOptions with positional values.
+    /// </summary>
+    public GeneratorTimelineSelectOptions(int? Index)
+    {
+        this.Index = Index;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorTimelineSelectOptions with positional values.
+    /// </summary>
+    public GeneratorTimelineSelectOptions(int? Index, string Name)
+    {
+        this.Index = Index;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -2467,6 +5572,128 @@ public sealed class GetFftOptions
     /// Sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions.
+    /// </summary>
+    public GetFftOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes, double? Cutoff)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+        this.Cutoff = Cutoff;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes, double? Cutoff, Easing? Easing)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes, double? Cutoff, Easing? Easing, int? FloatingPointValues)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path, bool? SplitChannels)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+        this.Path = Path;
+        this.SplitChannels = SplitChannels;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GetFftOptions with positional values.
+    /// </summary>
+    public GetFftOptions(double Time, int Magnitudes, double? Cutoff, Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path, bool? SplitChannels, double? Stretch)
+    {
+        this.Time = Time;
+        this.Magnitudes = Magnitudes;
+        this.Cutoff = Cutoff;
+        this.Easing = Easing;
+        this.FloatingPointValues = FloatingPointValues;
+        this.FrequencyCutoff = FrequencyCutoff;
+        this.LengthMultiplier = LengthMultiplier;
+        this.Path = Path;
+        this.SplitChannels = SplitChannels;
+        this.Stretch = Stretch;
+    }
 }
 
 /// <summary>
@@ -2488,6 +5715,21 @@ public sealed class GetOriginVectorOptions
     /// The sprite width.
     /// </summary>
     public double Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GetOriginVectorOptions.
+    /// </summary>
+    public GetOriginVectorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GetOriginVectorOptions with positional values.
+    /// </summary>
+    public GetOriginVectorOptions(OsbOrigin Origin, double Width, double Height)
+    {
+        this.Origin = Origin;
+        this.Width = Width;
+        this.Height = Height;
+    }
 }
 
 /// <summary>
@@ -2499,6 +5741,19 @@ public sealed class GroupAddIndexOptions
     /// The index to record.
     /// </summary>
     public double Index { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupAddIndexOptions.
+    /// </summary>
+    public GroupAddIndexOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupAddIndexOptions with positional values.
+    /// </summary>
+    public GroupAddIndexOptions(double Index)
+    {
+        this.Index = Index;
+    }
 }
 
 /// <summary>
@@ -2525,6 +5780,41 @@ public sealed class GroupBoundsOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupBoundsOptions.
+    /// </summary>
+    public GroupBoundsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupBoundsOptions with positional values.
+    /// </summary>
+    public GroupBoundsOptions(Vector2 Size, double Time)
+    {
+        this.Size = Size;
+        this.Time = Time;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupBoundsOptions with positional values.
+    /// </summary>
+    public GroupBoundsOptions(Vector2 Size, double Time, Box2 Bounds)
+    {
+        this.Size = Size;
+        this.Time = Time;
+        this.Bounds = Bounds;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupBoundsOptions with positional values.
+    /// </summary>
+    public GroupBoundsOptions(Vector2 Size, double Time, Box2 Bounds, Vector2 OriginOffset)
+    {
+        this.Size = Size;
+        this.Time = Time;
+        this.Bounds = Bounds;
+        this.OriginOffset = OriginOffset;
+    }
 }
 
 /// <summary>
@@ -2536,6 +5826,19 @@ public sealed class GroupChangePositionOptions
     /// The destination osu! layer.
     /// </summary>
     public OsbLayer OsbLayer { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupChangePositionOptions.
+    /// </summary>
+    public GroupChangePositionOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupChangePositionOptions with positional values.
+    /// </summary>
+    public GroupChangePositionOptions(OsbLayer OsbLayer)
+    {
+        this.OsbLayer = OsbLayer;
+    }
 }
 
 /// <summary>
@@ -2562,6 +5865,49 @@ public sealed class GroupClearCommandsOptions
     /// The range end in milliseconds (unbounded when omitted).
     /// </summary>
     public double? ToTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearCommandsOptions.
+    /// </summary>
+    public GroupClearCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearCommandsOptions with positional values.
+    /// </summary>
+    public GroupClearCommandsOptions(StoryboardCommandKind Kind)
+    {
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearCommandsOptions with positional values.
+    /// </summary>
+    public GroupClearCommandsOptions(StoryboardCommandKind Kind, bool? CleanCut)
+    {
+        this.Kind = Kind;
+        this.CleanCut = CleanCut;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearCommandsOptions with positional values.
+    /// </summary>
+    public GroupClearCommandsOptions(StoryboardCommandKind Kind, bool? CleanCut, double? FromTime)
+    {
+        this.Kind = Kind;
+        this.CleanCut = CleanCut;
+        this.FromTime = FromTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearCommandsOptions with positional values.
+    /// </summary>
+    public GroupClearCommandsOptions(StoryboardCommandKind Kind, bool? CleanCut, double? FromTime, double? ToTime)
+    {
+        this.Kind = Kind;
+        this.CleanCut = CleanCut;
+        this.FromTime = FromTime;
+        this.ToTime = ToTime;
+    }
 }
 
 /// <summary>
@@ -2583,6 +5929,38 @@ public sealed class GroupClearOptions
     /// The range end in milliseconds (unbounded when omitted).
     /// </summary>
     public double? ToTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearOptions.
+    /// </summary>
+    public GroupClearOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearOptions with positional values.
+    /// </summary>
+    public GroupClearOptions(bool? CleanCut)
+    {
+        this.CleanCut = CleanCut;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearOptions with positional values.
+    /// </summary>
+    public GroupClearOptions(bool? CleanCut, double? FromTime)
+    {
+        this.CleanCut = CleanCut;
+        this.FromTime = FromTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupClearOptions with positional values.
+    /// </summary>
+    public GroupClearOptions(bool? CleanCut, double? FromTime, double? ToTime)
+    {
+        this.CleanCut = CleanCut;
+        this.FromTime = FromTime;
+        this.ToTime = ToTime;
+    }
 }
 
 /// <summary>
@@ -2641,6 +6019,109 @@ public sealed class GroupCommandOptions
     /// A typed start value (preferred over the legacy raw `start` field).
     /// </summary>
     public CommandValue StartValue { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupCommandOptions.
+    /// </summary>
+    public GroupCommandOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupCommandOptions with positional values.
+    /// </summary>
+    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupCommandOptions with positional values.
+    /// </summary>
+    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupCommandOptions with positional values.
+    /// </summary>
+    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupCommandOptions with positional values.
+    /// </summary>
+    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+        this.Parameter = Parameter;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupCommandOptions with positional values.
+    /// </summary>
+    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+        this.Parameter = Parameter;
+        this.CubicBezier = CubicBezier;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupCommandOptions with positional values.
+    /// </summary>
+    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier, CommandValue EndValue)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+        this.Parameter = Parameter;
+        this.CubicBezier = CubicBezier;
+        this.EndValue = EndValue;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupCommandOptions with positional values.
+    /// </summary>
+    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier, CommandValue EndValue, CommandValue StartValue)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Easing = Easing;
+        this.Start = Start;
+        this.End = End;
+        this.Parameter = Parameter;
+        this.CubicBezier = CubicBezier;
+        this.EndValue = EndValue;
+        this.StartValue = StartValue;
+    }
 }
 
 /// <summary>
@@ -2692,6 +6173,119 @@ public sealed class GroupInitialStateOptions
     /// The new initial scale.
     /// </summary>
     public Vector2 Scale { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions.
+    /// </summary>
+    public GroupInitialStateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive)
+    {
+        this.Additive = Additive;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive, Vector2 Anchor)
+    {
+        this.Additive = Additive;
+        this.Anchor = Anchor;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive, Vector2 Anchor, Color4 Color)
+    {
+        this.Additive = Additive;
+        this.Anchor = Anchor;
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive, Vector2 Anchor, Color4 Color, bool? FlipH)
+    {
+        this.Additive = Additive;
+        this.Anchor = Anchor;
+        this.Color = Color;
+        this.FlipH = FlipH;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive, Vector2 Anchor, Color4 Color, bool? FlipH, bool? FlipV)
+    {
+        this.Additive = Additive;
+        this.Anchor = Anchor;
+        this.Color = Color;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive, Vector2 Anchor, Color4 Color, bool? FlipH, bool? FlipV, double? Opacity)
+    {
+        this.Additive = Additive;
+        this.Anchor = Anchor;
+        this.Color = Color;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Opacity = Opacity;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive, Vector2 Anchor, Color4 Color, bool? FlipH, bool? FlipV, double? Opacity, Vector2 Position)
+    {
+        this.Additive = Additive;
+        this.Anchor = Anchor;
+        this.Color = Color;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Opacity = Opacity;
+        this.Position = Position;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive, Vector2 Anchor, Color4 Color, bool? FlipH, bool? FlipV, double? Opacity, Vector2 Position, double? Rotation)
+    {
+        this.Additive = Additive;
+        this.Anchor = Anchor;
+        this.Color = Color;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Opacity = Opacity;
+        this.Position = Position;
+        this.Rotation = Rotation;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GroupInitialStateOptions with positional values.
+    /// </summary>
+    public GroupInitialStateOptions(bool? Additive, Vector2 Anchor, Color4 Color, bool? FlipH, bool? FlipV, double? Opacity, Vector2 Position, double? Rotation, Vector2 Scale)
+    {
+        this.Additive = Additive;
+        this.Anchor = Anchor;
+        this.Color = Color;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Opacity = Opacity;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.Scale = Scale;
+    }
 }
 
 /// <summary>
@@ -2703,6 +6297,19 @@ public sealed class GroupReverseDepthOptions
     /// Whether children are emitted in reverse order.
     /// </summary>
     public bool Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupReverseDepthOptions.
+    /// </summary>
+    public GroupReverseDepthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupReverseDepthOptions with positional values.
+    /// </summary>
+    public GroupReverseDepthOptions(bool Value)
+    {
+        this.Value = Value;
+    }
 }
 
 /// <summary>
@@ -2714,6 +6321,19 @@ public sealed class GroupTimeOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GroupTimeOptions.
+    /// </summary>
+    public GroupTimeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GroupTimeOptions with positional values.
+    /// </summary>
+    public GroupTimeOptions(double Time)
+    {
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -2730,6 +6350,28 @@ public sealed class HelperOptions
     /// The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of HelperOptions.
+    /// </summary>
+    public HelperOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of HelperOptions with positional values.
+    /// </summary>
+    public HelperOptions(string Name)
+    {
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of HelperOptions with positional values.
+    /// </summary>
+    public HelperOptions(string Name, object Input)
+    {
+        this.Name = Name;
+        this.Input = Input;
+    }
 }
 
 /// <summary>
@@ -2751,6 +6393,21 @@ public sealed class ImageProcessOptions
     /// The input file path.
     /// </summary>
     public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageProcessOptions.
+    /// </summary>
+    public ImageProcessOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageProcessOptions with positional values.
+    /// </summary>
+    public ImageProcessOptions(ImageOptions Options, string Output, string Path)
+    {
+        this.Options = Options;
+        this.Output = Output;
+        this.Path = Path;
+    }
 }
 
 /// <summary>
@@ -2778,6 +6435,22 @@ public sealed class InScreenBoundsOptions
     /// The sprite size.
     /// </summary>
     public Vector2 Size { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of InScreenBoundsOptions.
+    /// </summary>
+    public InScreenBoundsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of InScreenBoundsOptions with positional values.
+    /// </summary>
+    public InScreenBoundsOptions(Vector2 Position, Vector2 Size, double Rotation, Vector2 Origin)
+    {
+        this.Position = Position;
+        this.Size = Size;
+        this.Rotation = Rotation;
+        this.Origin = Origin;
+    }
 }
 
 /// <summary>
@@ -2794,6 +6467,20 @@ public sealed class IoTransferOptions
     /// The destination path.
     /// </summary>
     public string To { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoTransferOptions.
+    /// </summary>
+    public IoTransferOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoTransferOptions with positional values.
+    /// </summary>
+    public IoTransferOptions(string From, string To)
+    {
+        this.From = From;
+        this.To = To;
+    }
 }
 
 /// <summary>
@@ -2810,6 +6497,20 @@ public sealed class IoWriteOptions
     /// The destination file path.
     /// </summary>
     public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteOptions.
+    /// </summary>
+    public IoWriteOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteOptions with positional values.
+    /// </summary>
+    public IoWriteOptions(List<int> Content, string Path)
+    {
+        this.Content = Content;
+        this.Path = Path;
+    }
 }
 
 /// <summary>
@@ -2826,6 +6527,20 @@ public sealed class IoWriteTextOptions
     /// The destination file path.
     /// </summary>
     public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteTextOptions.
+    /// </summary>
+    public IoWriteTextOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteTextOptions with positional values.
+    /// </summary>
+    public IoWriteTextOptions(string Content, string Path)
+    {
+        this.Content = Content;
+        this.Path = Path;
+    }
 }
 
 /// <summary>
@@ -2862,6 +6577,74 @@ public sealed class KeyframeAlignKeyframesOptions
     /// The alignment subdivision.
     /// </summary>
     public int? Subdivision { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeAlignKeyframesOptions.
+    /// </summary>
+    public KeyframeAlignKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeAlignKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeAlignKeyframesOptions(double? Beat)
+    {
+        this.Beat = Beat;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeAlignKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeAlignKeyframesOptions(double? Beat, Channel2d Channel)
+    {
+        this.Beat = Beat;
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeAlignKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeAlignKeyframesOptions(double? Beat, Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Beat = Beat;
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeAlignKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeAlignKeyframesOptions(double? Beat, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Beat = Beat;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeAlignKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeAlignKeyframesOptions(double? Beat, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Offset)
+    {
+        this.Beat = Beat;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Offset = Offset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeAlignKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeAlignKeyframesOptions(double? Beat, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Offset, int? Subdivision)
+    {
+        this.Beat = Beat;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Offset = Offset;
+        this.Subdivision = Subdivision;
+    }
 }
 
 /// <summary>
@@ -2893,6 +6676,61 @@ public sealed class KeyframeEaseKeyframesOptions
     /// The sample count.
     /// </summary>
     public int? Samples { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeEaseKeyframesOptions.
+    /// </summary>
+    public KeyframeEaseKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeEaseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeEaseKeyframesOptions(Easing Easing)
+    {
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeEaseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeEaseKeyframesOptions(Easing Easing, Channel2d Channel)
+    {
+        this.Easing = Easing;
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeEaseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeEaseKeyframesOptions(Easing Easing, Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Easing = Easing;
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeEaseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeEaseKeyframesOptions(Easing Easing, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Easing = Easing;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeEaseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeEaseKeyframesOptions(Easing Easing, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, int? Samples)
+    {
+        this.Easing = Easing;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Samples = Samples;
+    }
 }
 
 /// <summary>
@@ -2929,6 +6767,74 @@ public sealed class KeyframeFlattenOptions
     /// The constant value when `mode` is `value`.
     /// </summary>
     public double? Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeFlattenOptions.
+    /// </summary>
+    public KeyframeFlattenOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeFlattenOptions with positional values.
+    /// </summary>
+    public KeyframeFlattenOptions(string Axis)
+    {
+        this.Axis = Axis;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeFlattenOptions with positional values.
+    /// </summary>
+    public KeyframeFlattenOptions(string Axis, Channel2d Channel)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeFlattenOptions with positional values.
+    /// </summary>
+    public KeyframeFlattenOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeFlattenOptions with positional values.
+    /// </summary>
+    public KeyframeFlattenOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeFlattenOptions with positional values.
+    /// </summary>
+    public KeyframeFlattenOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, string Mode)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Mode = Mode;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeFlattenOptions with positional values.
+    /// </summary>
+    public KeyframeFlattenOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, string Mode, double? Value)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Mode = Mode;
+        this.Value = Value;
+    }
 }
 
 /// <summary>
@@ -2970,6 +6876,88 @@ public sealed class KeyframeLoopKeyframesOptions
     /// The range start time.
     /// </summary>
     public double? Start { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeLoopKeyframesOptions.
+    /// </summary>
+    public KeyframeLoopKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeLoopKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeLoopKeyframesOptions(Channel2d Channel)
+    {
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeLoopKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeLoopKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeLoopKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeLoopKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeLoopKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeLoopKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, double? End)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeLoopKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeLoopKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, double? End, StoryboardCommandKind? Kind)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.End = End;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeLoopKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeLoopKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, double? End, StoryboardCommandKind? Kind, bool? PingPong)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.End = End;
+        this.Kind = Kind;
+        this.PingPong = PingPong;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeLoopKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeLoopKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, double? End, StoryboardCommandKind? Kind, bool? PingPong, double? Start)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.End = End;
+        this.Kind = Kind;
+        this.PingPong = PingPong;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -3001,6 +6989,61 @@ public sealed class KeyframeMergeKeyframesOptions
     /// The second keyframe channel.
     /// </summary>
     public Channel2d Other { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMergeKeyframesOptions.
+    /// </summary>
+    public KeyframeMergeKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMergeKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeMergeKeyframesOptions(Channel2d Other)
+    {
+        this.Other = Other;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMergeKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeMergeKeyframesOptions(Channel2d Other, double? Amount)
+    {
+        this.Other = Other;
+        this.Amount = Amount;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMergeKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeMergeKeyframesOptions(Channel2d Other, double? Amount, Channel2d Channel)
+    {
+        this.Other = Other;
+        this.Amount = Amount;
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMergeKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeMergeKeyframesOptions(Channel2d Other, double? Amount, Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Other = Other;
+        this.Amount = Amount;
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMergeKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeMergeKeyframesOptions(Channel2d Other, double? Amount, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Other = Other;
+        this.Amount = Amount;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
 }
 
 /// <summary>
@@ -3032,6 +7075,61 @@ public sealed class KeyframeMirrorOptions
     /// The mirror pivot value.
     /// </summary>
     public double? Pivot { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMirrorOptions.
+    /// </summary>
+    public KeyframeMirrorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMirrorOptions with positional values.
+    /// </summary>
+    public KeyframeMirrorOptions(string Axis)
+    {
+        this.Axis = Axis;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMirrorOptions with positional values.
+    /// </summary>
+    public KeyframeMirrorOptions(string Axis, Channel2d Channel)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMirrorOptions with positional values.
+    /// </summary>
+    public KeyframeMirrorOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMirrorOptions with positional values.
+    /// </summary>
+    public KeyframeMirrorOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeMirrorOptions with positional values.
+    /// </summary>
+    public KeyframeMirrorOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Pivot)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Pivot = Pivot;
+    }
 }
 
 /// <summary>
@@ -3063,6 +7161,61 @@ public sealed class KeyframeOffsetKeyframesOptions
     /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeOffsetKeyframesOptions.
+    /// </summary>
+    public KeyframeOffsetKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeOffsetKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeOffsetKeyframesOptions(Channel2d Channel)
+    {
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeOffsetKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeOffsetKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeOffsetKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeOffsetKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, double? Delta)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Delta = Delta;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeOffsetKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeOffsetKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, double? Delta, Channel2d DeltaChannel)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Delta = Delta;
+        this.DeltaChannel = DeltaChannel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeOffsetKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeOffsetKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, double? Delta, Channel2d DeltaChannel, StoryboardCommandKind? Kind)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Delta = Delta;
+        this.DeltaChannel = DeltaChannel;
+        this.Kind = Kind;
+    }
 }
 
 /// <summary>
@@ -3099,6 +7252,74 @@ public sealed class KeyframePulseOptions
     /// The sample step.
     /// </summary>
     public double? Step { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframePulseOptions.
+    /// </summary>
+    public KeyframePulseOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframePulseOptions with positional values.
+    /// </summary>
+    public KeyframePulseOptions(double? Amplitude)
+    {
+        this.Amplitude = Amplitude;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframePulseOptions with positional values.
+    /// </summary>
+    public KeyframePulseOptions(double? Amplitude, double? Base)
+    {
+        this.Amplitude = Amplitude;
+        this.Base = Base;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframePulseOptions with positional values.
+    /// </summary>
+    public KeyframePulseOptions(double? Amplitude, double? Base, double? Duration)
+    {
+        this.Amplitude = Amplitude;
+        this.Base = Base;
+        this.Duration = Duration;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframePulseOptions with positional values.
+    /// </summary>
+    public KeyframePulseOptions(double? Amplitude, double? Base, double? Duration, double? Frequency)
+    {
+        this.Amplitude = Amplitude;
+        this.Base = Base;
+        this.Duration = Duration;
+        this.Frequency = Frequency;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframePulseOptions with positional values.
+    /// </summary>
+    public KeyframePulseOptions(double? Amplitude, double? Base, double? Duration, double? Frequency, double? Phase)
+    {
+        this.Amplitude = Amplitude;
+        this.Base = Base;
+        this.Duration = Duration;
+        this.Frequency = Frequency;
+        this.Phase = Phase;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframePulseOptions with positional values.
+    /// </summary>
+    public KeyframePulseOptions(double? Amplitude, double? Base, double? Duration, double? Frequency, double? Phase, double? Step)
+    {
+        this.Amplitude = Amplitude;
+        this.Base = Base;
+        this.Duration = Duration;
+        this.Frequency = Frequency;
+        this.Phase = Phase;
+        this.Step = Step;
+    }
 }
 
 /// <summary>
@@ -3145,6 +7366,103 @@ public sealed class KeyframeRandomizeOptions
     /// The sample step.
     /// </summary>
     public double? Step { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions.
+    /// </summary>
+    public KeyframeRandomizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
+    /// </summary>
+    public KeyframeRandomizeOptions(string Axis)
+    {
+        this.Axis = Axis;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
+    /// </summary>
+    public KeyframeRandomizeOptions(string Axis, Channel2d Channel)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
+    /// </summary>
+    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
+    /// </summary>
+    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
+    /// </summary>
+    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Max = Max;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
+    /// </summary>
+    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Max = Max;
+        this.Min = Min;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
+    /// </summary>
+    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
+    /// </summary>
+    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed, double? Step)
+    {
+        this.Axis = Axis;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+        this.Step = Step;
+    }
 }
 
 /// <summary>
@@ -3186,6 +7504,88 @@ public sealed class KeyframeRepeatKeyframesOptions
     /// The range start time.
     /// </summary>
     public double? Start { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRepeatKeyframesOptions.
+    /// </summary>
+    public KeyframeRepeatKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRepeatKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeRepeatKeyframesOptions(Channel2d Channel)
+    {
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRepeatKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeRepeatKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRepeatKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeRepeatKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRepeatKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeRepeatKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, double? End)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRepeatKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeRepeatKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, double? End, StoryboardCommandKind? Kind)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.End = End;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRepeatKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeRepeatKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, double? End, StoryboardCommandKind? Kind, bool? PingPong)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.End = End;
+        this.Kind = Kind;
+        this.PingPong = PingPong;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeRepeatKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeRepeatKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, double? End, StoryboardCommandKind? Kind, bool? PingPong, double? Start)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.End = End;
+        this.Kind = Kind;
+        this.PingPong = PingPong;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -3217,6 +7617,61 @@ public sealed class KeyframeResampleKeyframesOptions
     /// The sample step.
     /// </summary>
     public double? Step { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeResampleKeyframesOptions.
+    /// </summary>
+    public KeyframeResampleKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeResampleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeResampleKeyframesOptions(Channel2d Channel)
+    {
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeResampleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeResampleKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeResampleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeResampleKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeResampleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeResampleKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, StoryboardCommandKind? Kind)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeResampleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeResampleKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Count, StoryboardCommandKind? Kind, double? Step)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Count = Count;
+        this.Kind = Kind;
+        this.Step = Step;
+    }
 }
 
 /// <summary>
@@ -3248,6 +7703,61 @@ public sealed class KeyframeReverseKeyframesOptions
     /// The range start time.
     /// </summary>
     public double? Start { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeReverseKeyframesOptions.
+    /// </summary>
+    public KeyframeReverseKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeReverseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeReverseKeyframesOptions(Channel2d Channel)
+    {
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeReverseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeReverseKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeReverseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeReverseKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, double? End)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeReverseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeReverseKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, double? End, StoryboardCommandKind? Kind)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.End = End;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeReverseKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeReverseKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, double? End, StoryboardCommandKind? Kind, double? Start)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.End = End;
+        this.Kind = Kind;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -3274,6 +7784,49 @@ public sealed class KeyframeScaleKeyframesOptions
     /// The command kind for command-based transforms.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScaleKeyframesOptions.
+    /// </summary>
+    public KeyframeScaleKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScaleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeScaleKeyframesOptions(double Factor)
+    {
+        this.Factor = Factor;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScaleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeScaleKeyframesOptions(double Factor, Channel2d Channel)
+    {
+        this.Factor = Factor;
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScaleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeScaleKeyframesOptions(double Factor, Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Factor = Factor;
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScaleKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeScaleKeyframesOptions(double Factor, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Factor = Factor;
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
 }
 
 /// <summary>
@@ -3305,6 +7858,61 @@ public sealed class KeyframeScatterOptions
     /// The scatter spread.
     /// </summary>
     public double? Spread { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScatterOptions.
+    /// </summary>
+    public KeyframeScatterOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScatterOptions with positional values.
+    /// </summary>
+    public KeyframeScatterOptions(int? Count)
+    {
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScatterOptions with positional values.
+    /// </summary>
+    public KeyframeScatterOptions(int? Count, List<double> Max)
+    {
+        this.Count = Count;
+        this.Max = Max;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScatterOptions with positional values.
+    /// </summary>
+    public KeyframeScatterOptions(int? Count, List<double> Max, List<double> Min)
+    {
+        this.Count = Count;
+        this.Max = Max;
+        this.Min = Min;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScatterOptions with positional values.
+    /// </summary>
+    public KeyframeScatterOptions(int? Count, List<double> Max, List<double> Min, int? Seed)
+    {
+        this.Count = Count;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeScatterOptions with positional values.
+    /// </summary>
+    public KeyframeScatterOptions(int? Count, List<double> Max, List<double> Min, int? Seed, double? Spread)
+    {
+        this.Count = Count;
+        this.Max = Max;
+        this.Min = Min;
+        this.Seed = Seed;
+        this.Spread = Spread;
+    }
 }
 
 /// <summary>
@@ -3336,6 +7944,61 @@ public sealed class KeyframeSimplifyKeyframesOptions
     /// The simplification tolerance.
     /// </summary>
     public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSimplifyKeyframesOptions.
+    /// </summary>
+    public KeyframeSimplifyKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSimplifyKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSimplifyKeyframesOptions(Channel2d Channel)
+    {
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSimplifyKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSimplifyKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSimplifyKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSimplifyKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Decimals)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSimplifyKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSimplifyKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Decimals, StoryboardCommandKind? Kind)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Decimals = Decimals;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSimplifyKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSimplifyKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, int? Decimals, StoryboardCommandKind? Kind, double? Tolerance)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Decimals = Decimals;
+        this.Kind = Kind;
+        this.Tolerance = Tolerance;
+    }
 }
 
 /// <summary>
@@ -3362,6 +8025,49 @@ public sealed class KeyframeSmoothKeyframesOptions
     /// The smoothing window size.
     /// </summary>
     public int? Window { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSmoothKeyframesOptions.
+    /// </summary>
+    public KeyframeSmoothKeyframesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSmoothKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSmoothKeyframesOptions(Channel2d Channel)
+    {
+        this.Channel = Channel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSmoothKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSmoothKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSmoothKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSmoothKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeSmoothKeyframesOptions with positional values.
+    /// </summary>
+    public KeyframeSmoothKeyframesOptions(Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, int? Window)
+    {
+        this.Channel = Channel;
+        this.Commands = Commands;
+        this.Kind = Kind;
+        this.Window = Window;
+    }
 }
 
 /// <summary>
@@ -3378,6 +8084,20 @@ public sealed class KeyframeStaggerOptions
     /// The stagger step.
     /// </summary>
     public double Step { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeStaggerOptions.
+    /// </summary>
+    public KeyframeStaggerOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of KeyframeStaggerOptions with positional values.
+    /// </summary>
+    public KeyframeStaggerOptions(int Index, double Step)
+    {
+        this.Index = Index;
+        this.Step = Step;
+    }
 }
 
 /// <summary>
@@ -3403,6 +8123,38 @@ public sealed class LayerHandleOptions
     /// to `Foreground`.
     /// </summary>
     public OsbLayer? OsbLayer { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHandleOptions.
+    /// </summary>
+    public LayerHandleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHandleOptions with positional values.
+    /// </summary>
+    public LayerHandleOptions(string Name)
+    {
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHandleOptions with positional values.
+    /// </summary>
+    public LayerHandleOptions(string Name, OsbLayer? OsbLayer)
+    {
+        this.Name = Name;
+        this.OsbLayer = OsbLayer;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerHandleOptions with positional values.
+    /// </summary>
+    public LayerHandleOptions(string Name, OsbLayer? OsbLayer, int? Index)
+    {
+        this.Name = Name;
+        this.OsbLayer = OsbLayer;
+        this.Index = Index;
+    }
 }
 
 /// <summary>
@@ -3429,6 +8181,49 @@ public sealed class Line2dCreateOptions
     /// The line texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dCreateOptions.
+    /// </summary>
+    public Line2dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dCreateOptions with positional values.
+    /// </summary>
+    public Line2dCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dCreateOptions with positional values.
+    /// </summary>
+    public Line2dCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dCreateOptions with positional values.
+    /// </summary>
+    public Line2dCreateOptions(string TexturePath, List<double> BitmapSize, OsbOrigin? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dCreateOptions with positional values.
+    /// </summary>
+    public Line2dCreateOptions(string TexturePath, List<double> BitmapSize, OsbOrigin? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -3455,6 +8250,49 @@ public sealed class Line3dCreateOptions
     /// The line texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dCreateOptions.
+    /// </summary>
+    public Line3dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dCreateOptions with positional values.
+    /// </summary>
+    public Line3dCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dCreateOptions with positional values.
+    /// </summary>
+    public Line3dCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dCreateOptions with positional values.
+    /// </summary>
+    public Line3dCreateOptions(string TexturePath, List<double> BitmapSize, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dCreateOptions with positional values.
+    /// </summary>
+    public Line3dCreateOptions(string TexturePath, List<double> BitmapSize, string Name, int? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Name = Name;
+        this.Origin = Origin;
+    }
 }
 
 /// <summary>
@@ -3521,6 +8359,173 @@ public sealed class Line3dExCreateOptions
     /// The body texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions.
+    /// </summary>
+    public Line3dExCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.EdgeOverlap = EdgeOverlap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+        this.OrientedCaps = OrientedCaps;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+        this.OrientedCaps = OrientedCaps;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin, double? StartThickness)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+        this.OrientedCaps = OrientedCaps;
+        this.Origin = Origin;
+        this.StartThickness = StartThickness;
+    }
 }
 
 /// <summary>
@@ -3547,6 +8552,22 @@ public sealed class LineIntersectOptions
     /// The second segment's end.
     /// </summary>
     public Vector2 B2 { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LineIntersectOptions.
+    /// </summary>
+    public LineIntersectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LineIntersectOptions with positional values.
+    /// </summary>
+    public LineIntersectOptions(Vector2 A1, Vector2 A2, Vector2 B1, Vector2 B2)
+    {
+        this.A1 = A1;
+        this.A2 = A2;
+        this.B1 = B1;
+        this.B2 = B2;
+    }
 }
 
 /// <summary>
@@ -3573,6 +8594,22 @@ public sealed class LoopDetectOptions
     /// Maximum allowed mismatch.
     /// </summary>
     public double Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LoopDetectOptions.
+    /// </summary>
+    public LoopDetectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LoopDetectOptions with positional values.
+    /// </summary>
+    public LoopDetectOptions(double MaxPeriod, double MinPeriod, List<LoopSample> Samples, double Tolerance)
+    {
+        this.MaxPeriod = MaxPeriod;
+        this.MinPeriod = MinPeriod;
+        this.Samples = Samples;
+        this.Tolerance = Tolerance;
+    }
 }
 
 /// <summary>
@@ -3589,6 +8626,28 @@ public sealed class MathOptions
     /// The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathOptions.
+    /// </summary>
+    public MathOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathOptions with positional values.
+    /// </summary>
+    public MathOptions(string Name)
+    {
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of MathOptions with positional values.
+    /// </summary>
+    public MathOptions(string Name, List<object> Args)
+    {
+        this.Name = Name;
+        this.Args = Args;
+    }
 }
 
 /// <summary>
@@ -3615,6 +8674,49 @@ public sealed class Mesh2dCreateOptions
     /// The default texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dCreateOptions.
+    /// </summary>
+    public Mesh2dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
+    /// </summary>
+    public Mesh2dCreateOptions(List<double> BitmapSize)
+    {
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
+    /// </summary>
+    public Mesh2dCreateOptions(List<double> BitmapSize, string Name)
+    {
+        this.BitmapSize = BitmapSize;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
+    /// </summary>
+    public Mesh2dCreateOptions(List<double> BitmapSize, string Name, OsbOrigin? Origin)
+    {
+        this.BitmapSize = BitmapSize;
+        this.Name = Name;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
+    /// </summary>
+    public Mesh2dCreateOptions(List<double> BitmapSize, string Name, OsbOrigin? Origin, string TexturePath)
+    {
+        this.BitmapSize = BitmapSize;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.TexturePath = TexturePath;
+    }
 }
 
 /// <summary>
@@ -3626,6 +8728,19 @@ public sealed class Mesh3dCreateOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh3dCreateOptions.
+    /// </summary>
+    public Mesh3dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh3dCreateOptions with positional values.
+    /// </summary>
+    public Mesh3dCreateOptions(string Name)
+    {
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -3642,6 +8757,20 @@ public sealed class Node2dAddChildOptions
     /// The node to update.
     /// </summary>
     public Node2d Node { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dAddChildOptions.
+    /// </summary>
+    public Node2dAddChildOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dAddChildOptions with positional values.
+    /// </summary>
+    public Node2dAddChildOptions(Node2d Child, Node2d Node)
+    {
+        this.Child = Child;
+        this.Node = Node;
+    }
 }
 
 /// <summary>
@@ -3658,6 +8787,28 @@ public sealed class Node2dCreateOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dCreateOptions.
+    /// </summary>
+    public Node2dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dCreateOptions with positional values.
+    /// </summary>
+    public Node2dCreateOptions(OsbLayer? Layer)
+    {
+        this.Layer = Layer;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dCreateOptions with positional values.
+    /// </summary>
+    public Node2dCreateOptions(OsbLayer? Layer, string Name)
+    {
+        this.Layer = Layer;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -3669,6 +8820,19 @@ public sealed class Node2dTimeRangeOptions
     /// The node to inspect.
     /// </summary>
     public Node2d Node { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dTimeRangeOptions.
+    /// </summary>
+    public Node2dTimeRangeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dTimeRangeOptions with positional values.
+    /// </summary>
+    public Node2dTimeRangeOptions(Node2d Node)
+    {
+        this.Node = Node;
+    }
 }
 
 /// <summary>
@@ -3685,6 +8849,20 @@ public sealed class Node3dAddChildOptions
     /// The node to update.
     /// </summary>
     public Node3d Node { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dAddChildOptions.
+    /// </summary>
+    public Node3dAddChildOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dAddChildOptions with positional values.
+    /// </summary>
+    public Node3dAddChildOptions(Node3d Child, Node3d Node)
+    {
+        this.Child = Child;
+        this.Node = Node;
+    }
 }
 
 /// <summary>
@@ -3701,6 +8879,28 @@ public sealed class Node3dCreateOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dCreateOptions.
+    /// </summary>
+    public Node3dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dCreateOptions with positional values.
+    /// </summary>
+    public Node3dCreateOptions(OsbLayer? Layer)
+    {
+        this.Layer = Layer;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dCreateOptions with positional values.
+    /// </summary>
+    public Node3dCreateOptions(OsbLayer? Layer, string Name)
+    {
+        this.Layer = Layer;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -3712,6 +8912,19 @@ public sealed class Node3dTimeRangeOptions
     /// The node to inspect.
     /// </summary>
     public Node3d Node { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dTimeRangeOptions.
+    /// </summary>
+    public Node3dTimeRangeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dTimeRangeOptions with positional values.
+    /// </summary>
+    public Node3dTimeRangeOptions(Node3d Node)
+    {
+        this.Node = Node;
+    }
 }
 
 /// <summary>
@@ -3728,6 +8941,20 @@ public sealed class Object2dStateOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dStateOptions.
+    /// </summary>
+    public Object2dStateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dStateOptions with positional values.
+    /// </summary>
+    public Object2dStateOptions(Node2d Node, double Time)
+    {
+        this.Node = Node;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -3744,6 +8971,28 @@ public sealed class Object3dRotationFlipOptions
     /// The state to update.
     /// </summary>
     public Object3dState State { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dRotationFlipOptions.
+    /// </summary>
+    public Object3dRotationFlipOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dRotationFlipOptions with positional values.
+    /// </summary>
+    public Object3dRotationFlipOptions(Object3dState State)
+    {
+        this.State = State;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dRotationFlipOptions with positional values.
+    /// </summary>
+    public Object3dRotationFlipOptions(Object3dState State, bool? Flip)
+    {
+        this.State = State;
+        this.Flip = Flip;
+    }
 }
 
 /// <summary>
@@ -3760,6 +9009,20 @@ public sealed class Object3dStateOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dStateOptions.
+    /// </summary>
+    public Object3dStateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dStateOptions with positional values.
+    /// </summary>
+    public Object3dStateOptions(Node3d Node, double Time)
+    {
+        this.Node = Node;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -3771,6 +9034,19 @@ public sealed class OptimizeOsuOptions
     /// The `.osu` beatmap text.
     /// </summary>
     public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeOsuOptions.
+    /// </summary>
+    public OptimizeOsuOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeOsuOptions with positional values.
+    /// </summary>
+    public OptimizeOsuOptions(string Text)
+    {
+        this.Text = Text;
+    }
 }
 
 /// <summary>
@@ -3792,6 +9068,30 @@ public sealed class OptimizeRequestOptions
     /// The `.osb` storyboard text.
     /// </summary>
     public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeRequestOptions.
+    /// </summary>
+    public OptimizeRequestOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeRequestOptions with positional values.
+    /// </summary>
+    public OptimizeRequestOptions(OptimizeOptions Options, string Text)
+    {
+        this.Options = Options;
+        this.Text = Text;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeRequestOptions with positional values.
+    /// </summary>
+    public OptimizeRequestOptions(OptimizeOptions Options, string Text, ExportSettings ExportSettings)
+    {
+        this.Options = Options;
+        this.Text = Text;
+        this.ExportSettings = ExportSettings;
+    }
 }
 
 /// <summary>
@@ -3813,6 +9113,30 @@ public sealed class OptimizeStoryboardOptions
     /// The storyboard model (`Generator.storyboard` shape).
     /// </summary>
     public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeStoryboardOptions.
+    /// </summary>
+    public OptimizeStoryboardOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeStoryboardOptions with positional values.
+    /// </summary>
+    public OptimizeStoryboardOptions(OptimizeOptions Options, Storyboard Storyboard)
+    {
+        this.Options = Options;
+        this.Storyboard = Storyboard;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeStoryboardOptions with positional values.
+    /// </summary>
+    public OptimizeStoryboardOptions(OptimizeOptions Options, Storyboard Storyboard, ExportSettings ExportSettings)
+    {
+        this.Options = Options;
+        this.Storyboard = Storyboard;
+        this.ExportSettings = ExportSettings;
+    }
 }
 
 /// <summary>
@@ -3829,6 +9153,20 @@ public sealed class OrientationResolveOptions
     /// The orientation algorithm.
     /// </summary>
     public SpriteOrientation Orientation { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OrientationResolveOptions.
+    /// </summary>
+    public OrientationResolveOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OrientationResolveOptions with positional values.
+    /// </summary>
+    public OrientationResolveOptions(ProjectionContext Context, SpriteOrientation Orientation)
+    {
+        this.Context = Context;
+        this.Orientation = Orientation;
+    }
 }
 
 /// <summary>
@@ -3850,6 +9188,21 @@ public sealed class OriginGetOriginVectorOptions
     /// The image width.
     /// </summary>
     public double Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OriginGetOriginVectorOptions.
+    /// </summary>
+    public OriginGetOriginVectorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OriginGetOriginVectorOptions with positional values.
+    /// </summary>
+    public OriginGetOriginVectorOptions(double Height, OsbOrigin Origin, double Width)
+    {
+        this.Height = Height;
+        this.Origin = Origin;
+        this.Width = Width;
+    }
 }
 
 /// <summary>
@@ -3876,6 +9229,22 @@ public sealed class OriginInScreenBoundsOptions
     /// The sprite size.
     /// </summary>
     public Vector2 Size { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OriginInScreenBoundsOptions.
+    /// </summary>
+    public OriginInScreenBoundsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OriginInScreenBoundsOptions with positional values.
+    /// </summary>
+    public OriginInScreenBoundsOptions(Vector2 Origin, Vector2 Position, double Rotation, Vector2 Size)
+    {
+        this.Origin = Origin;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.Size = Size;
+    }
 }
 
 /// <summary>
@@ -3902,6 +9271,22 @@ public sealed class OriginResolveAnchor3dOptions
     /// The image width.
     /// </summary>
     public double Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OriginResolveAnchor3dOptions.
+    /// </summary>
+    public OriginResolveAnchor3dOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OriginResolveAnchor3dOptions with positional values.
+    /// </summary>
+    public OriginResolveAnchor3dOptions(Vector3 Anchor, double Height, OsbOrigin Origin, double Width)
+    {
+        this.Anchor = Anchor;
+        this.Height = Height;
+        this.Origin = Origin;
+        this.Width = Width;
+    }
 }
 
 /// <summary>
@@ -3928,6 +9313,22 @@ public sealed class OriginResolveAnchorOptions
     /// The image width.
     /// </summary>
     public double Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OriginResolveAnchorOptions.
+    /// </summary>
+    public OriginResolveAnchorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OriginResolveAnchorOptions with positional values.
+    /// </summary>
+    public OriginResolveAnchorOptions(Vector2 Anchor, double Height, OsbOrigin Origin, double Width)
+    {
+        this.Anchor = Anchor;
+        this.Height = Height;
+        this.Origin = Origin;
+        this.Width = Width;
+    }
 }
 
 /// <summary>
@@ -3944,6 +9345,20 @@ public sealed class OszExportOptions
     /// The output `.osz` path.
     /// </summary>
     public string Output { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OszExportOptions.
+    /// </summary>
+    public OszExportOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OszExportOptions with positional values.
+    /// </summary>
+    public OszExportOptions(List<string> Files, string Output)
+    {
+        this.Files = Files;
+        this.Output = Output;
+    }
 }
 
 /// <summary>
@@ -3960,6 +9375,20 @@ public sealed class OszImportOptions
     /// The `.osz` path.
     /// </summary>
     public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of OszImportOptions.
+    /// </summary>
+    public OszImportOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of OszImportOptions with positional values.
+    /// </summary>
+    public OszImportOptions(string OutputDir, string Path)
+    {
+        this.OutputDir = OutputDir;
+        this.Path = Path;
+    }
 }
 
 /// <summary>
@@ -3976,6 +9405,28 @@ public sealed class ParseBytesOptions
     /// Parsing/material options.
     /// </summary>
     public ObjParseOptions ParseOptions { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ParseBytesOptions.
+    /// </summary>
+    public ParseBytesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ParseBytesOptions with positional values.
+    /// </summary>
+    public ParseBytesOptions(List<int> Bytes)
+    {
+        this.Bytes = Bytes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ParseBytesOptions with positional values.
+    /// </summary>
+    public ParseBytesOptions(List<int> Bytes, ObjParseOptions ParseOptions)
+    {
+        this.Bytes = Bytes;
+        this.ParseOptions = ParseOptions;
+    }
 }
 
 /// <summary>
@@ -3992,6 +9443,28 @@ public sealed class ParseObjOptions
     /// The OBJ text.
     /// </summary>
     public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ParseObjOptions.
+    /// </summary>
+    public ParseObjOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ParseObjOptions with positional values.
+    /// </summary>
+    public ParseObjOptions(string Text)
+    {
+        this.Text = Text;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ParseObjOptions with positional values.
+    /// </summary>
+    public ParseObjOptions(string Text, ObjParseOptions ParseOptions)
+    {
+        this.Text = Text;
+        this.ParseOptions = ParseOptions;
+    }
 }
 
 /// <summary>
@@ -4003,6 +9476,19 @@ public sealed class PathOptions
     /// The input file path.
     /// </summary>
     public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of PathOptions.
+    /// </summary>
+    public PathOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of PathOptions with positional values.
+    /// </summary>
+    public PathOptions(string Path)
+    {
+        this.Path = Path;
+    }
 }
 
 /// <summary>
@@ -4019,6 +9505,20 @@ public sealed class RandomIntOptions
     /// The inclusive lower bound.
     /// </summary>
     public int Min { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of RandomIntOptions.
+    /// </summary>
+    public RandomIntOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of RandomIntOptions with positional values.
+    /// </summary>
+    public RandomIntOptions(int Max, int Min)
+    {
+        this.Max = Max;
+        this.Min = Min;
+    }
 }
 
 /// <summary>
@@ -4035,6 +9535,20 @@ public sealed class RandomOptions
     /// The inclusive lower bound.
     /// </summary>
     public double Min { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of RandomOptions.
+    /// </summary>
+    public RandomOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of RandomOptions with positional values.
+    /// </summary>
+    public RandomOptions(double Max, double Min)
+    {
+        this.Max = Max;
+        this.Min = Min;
+    }
 }
 
 /// <summary>
@@ -4046,6 +9560,19 @@ public sealed class RandomSeedOptions
     /// The new RNG seed.
     /// </summary>
     public int Seed { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of RandomSeedOptions.
+    /// </summary>
+    public RandomSeedOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of RandomSeedOptions with positional values.
+    /// </summary>
+    public RandomSeedOptions(int Seed)
+    {
+        this.Seed = Seed;
+    }
 }
 
 /// <summary>
@@ -4082,6 +9609,47 @@ public sealed class RenderShapesOptions
     /// The canvas width in pixels.
     /// </summary>
     public int Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of RenderShapesOptions.
+    /// </summary>
+    public RenderShapesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of RenderShapesOptions with positional values.
+    /// </summary>
+    public RenderShapesOptions(int Width, int Height, List<Shape> Shapes, string Output)
+    {
+        this.Width = Width;
+        this.Height = Height;
+        this.Shapes = Shapes;
+        this.Output = Output;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of RenderShapesOptions with positional values.
+    /// </summary>
+    public RenderShapesOptions(int Width, int Height, List<Shape> Shapes, string Output, RgbaColor Background)
+    {
+        this.Width = Width;
+        this.Height = Height;
+        this.Shapes = Shapes;
+        this.Output = Output;
+        this.Background = Background;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of RenderShapesOptions with positional values.
+    /// </summary>
+    public RenderShapesOptions(int Width, int Height, List<Shape> Shapes, string Output, RgbaColor Background, int? Supersample)
+    {
+        this.Width = Width;
+        this.Height = Height;
+        this.Shapes = Shapes;
+        this.Output = Output;
+        this.Background = Background;
+        this.Supersample = Supersample;
+    }
 }
 
 /// <summary>
@@ -4093,6 +9661,19 @@ public sealed class SampleExcludeOptions
     /// Whether the sample is excluded from output.
     /// </summary>
     public bool Exclude { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SampleExcludeOptions.
+    /// </summary>
+    public SampleExcludeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SampleExcludeOptions with positional values.
+    /// </summary>
+    public SampleExcludeOptions(bool Exclude)
+    {
+        this.Exclude = Exclude;
+    }
 }
 
 /// <summary>
@@ -4104,6 +9685,19 @@ public sealed class SampleWriteOsbOptions
     /// Optional writer/export settings.
     /// </summary>
     public ExportSettings ExportSettings { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SampleWriteOsbOptions.
+    /// </summary>
+    public SampleWriteOsbOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SampleWriteOsbOptions with positional values.
+    /// </summary>
+    public SampleWriteOsbOptions(ExportSettings ExportSettings)
+    {
+        this.ExportSettings = ExportSettings;
+    }
 }
 
 /// <summary>
@@ -4120,6 +9714,28 @@ public sealed class Scene2dActiveCameraOptions
     /// The query time in milliseconds (any time when omitted).
     /// </summary>
     public double? Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dActiveCameraOptions.
+    /// </summary>
+    public Scene2dActiveCameraOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dActiveCameraOptions with positional values.
+    /// </summary>
+    public Scene2dActiveCameraOptions(Scene2d Scene)
+    {
+        this.Scene = Scene;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dActiveCameraOptions with positional values.
+    /// </summary>
+    public Scene2dActiveCameraOptions(Scene2d Scene, double? Time)
+    {
+        this.Scene = Scene;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -4136,6 +9752,20 @@ public sealed class Scene2dAddCameraOptions
     /// The scene to update.
     /// </summary>
     public Scene2d Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dAddCameraOptions.
+    /// </summary>
+    public Scene2dAddCameraOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dAddCameraOptions with positional values.
+    /// </summary>
+    public Scene2dAddCameraOptions(Camera2d Camera, Scene2d Scene)
+    {
+        this.Camera = Camera;
+        this.Scene = Scene;
+    }
 }
 
 /// <summary>
@@ -4152,6 +9782,20 @@ public sealed class Scene2dAddChildOptions
     /// The scene to update.
     /// </summary>
     public Scene2d Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dAddChildOptions.
+    /// </summary>
+    public Scene2dAddChildOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dAddChildOptions with positional values.
+    /// </summary>
+    public Scene2dAddChildOptions(Node2d Child, Scene2d Scene)
+    {
+        this.Child = Child;
+        this.Scene = Scene;
+    }
 }
 
 /// <summary>
@@ -4168,6 +9812,20 @@ public sealed class Scene2dAddTimelineOptions
     /// The timeline to add.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dAddTimelineOptions.
+    /// </summary>
+    public Scene2dAddTimelineOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dAddTimelineOptions with positional values.
+    /// </summary>
+    public Scene2dAddTimelineOptions(Scene2d Scene, TimelineContext Timeline)
+    {
+        this.Scene = Scene;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -4184,6 +9842,28 @@ public sealed class Scene2dCreateNodeOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dCreateNodeOptions.
+    /// </summary>
+    public Scene2dCreateNodeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dCreateNodeOptions with positional values.
+    /// </summary>
+    public Scene2dCreateNodeOptions(OsbLayer? Layer)
+    {
+        this.Layer = Layer;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dCreateNodeOptions with positional values.
+    /// </summary>
+    public Scene2dCreateNodeOptions(OsbLayer? Layer, string Name)
+    {
+        this.Layer = Layer;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -4195,6 +9875,19 @@ public sealed class Scene2dGenerateOptions
     /// The 2D scene.
     /// </summary>
     public Scene2d Input { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dGenerateOptions.
+    /// </summary>
+    public Scene2dGenerateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dGenerateOptions with positional values.
+    /// </summary>
+    public Scene2dGenerateOptions(Scene2d Input)
+    {
+        this.Input = Input;
+    }
 }
 
 /// <summary>
@@ -4206,6 +9899,19 @@ public sealed class Scene2dTimeRangeOptions
     /// The scene to inspect.
     /// </summary>
     public Scene2d Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dTimeRangeOptions.
+    /// </summary>
+    public Scene2dTimeRangeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dTimeRangeOptions with positional values.
+    /// </summary>
+    public Scene2dTimeRangeOptions(Scene2d Scene)
+    {
+        this.Scene = Scene;
+    }
 }
 
 /// <summary>
@@ -4222,6 +9928,28 @@ public sealed class Scene3dActiveCameraOptions
     /// The query time in milliseconds (any time when omitted).
     /// </summary>
     public double? Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dActiveCameraOptions.
+    /// </summary>
+    public Scene3dActiveCameraOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dActiveCameraOptions with positional values.
+    /// </summary>
+    public Scene3dActiveCameraOptions(Scene3d Scene)
+    {
+        this.Scene = Scene;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dActiveCameraOptions with positional values.
+    /// </summary>
+    public Scene3dActiveCameraOptions(Scene3d Scene, double? Time)
+    {
+        this.Scene = Scene;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -4238,6 +9966,20 @@ public sealed class Scene3dAddCameraOptions
     /// The scene to update.
     /// </summary>
     public Scene3d Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dAddCameraOptions.
+    /// </summary>
+    public Scene3dAddCameraOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dAddCameraOptions with positional values.
+    /// </summary>
+    public Scene3dAddCameraOptions(Camera3d Camera, Scene3d Scene)
+    {
+        this.Camera = Camera;
+        this.Scene = Scene;
+    }
 }
 
 /// <summary>
@@ -4254,6 +9996,20 @@ public sealed class Scene3dAddChildOptions
     /// The scene to update.
     /// </summary>
     public Scene3d Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dAddChildOptions.
+    /// </summary>
+    public Scene3dAddChildOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dAddChildOptions with positional values.
+    /// </summary>
+    public Scene3dAddChildOptions(Node3d Child, Scene3d Scene)
+    {
+        this.Child = Child;
+        this.Scene = Scene;
+    }
 }
 
 /// <summary>
@@ -4270,6 +10026,20 @@ public sealed class Scene3dAddTimelineOptions
     /// The timeline to add.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dAddTimelineOptions.
+    /// </summary>
+    public Scene3dAddTimelineOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dAddTimelineOptions with positional values.
+    /// </summary>
+    public Scene3dAddTimelineOptions(Scene3d Scene, TimelineContext Timeline)
+    {
+        this.Scene = Scene;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -4281,6 +10051,19 @@ public sealed class Scene3dGenerateOptions
     /// The 3D scene.
     /// </summary>
     public Scene3d Input { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dGenerateOptions.
+    /// </summary>
+    public Scene3dGenerateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dGenerateOptions with positional values.
+    /// </summary>
+    public Scene3dGenerateOptions(Scene3d Input)
+    {
+        this.Input = Input;
+    }
 }
 
 /// <summary>
@@ -4292,6 +10075,19 @@ public sealed class Scene3dTimeRangeOptions
     /// The scene to inspect.
     /// </summary>
     public Scene3d Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dTimeRangeOptions.
+    /// </summary>
+    public Scene3dTimeRangeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dTimeRangeOptions with positional values.
+    /// </summary>
+    public Scene3dTimeRangeOptions(Scene3d Scene)
+    {
+        this.Scene = Scene;
+    }
 }
 
 /// <summary>
@@ -4308,6 +10104,28 @@ public sealed class SceneCreateOptions
     /// An optional scene name for generator lookups.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SceneCreateOptions.
+    /// </summary>
+    public SceneCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SceneCreateOptions with positional values.
+    /// </summary>
+    public SceneCreateOptions(int? Index)
+    {
+        this.Index = Index;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SceneCreateOptions with positional values.
+    /// </summary>
+    public SceneCreateOptions(int? Index, string Name)
+    {
+        this.Index = Index;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -4319,6 +10137,19 @@ public sealed class SceneGenerateOptions
     /// The 2D or 3D scene.
     /// </summary>
     public Scene Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SceneGenerateOptions.
+    /// </summary>
+    public SceneGenerateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SceneGenerateOptions with positional values.
+    /// </summary>
+    public SceneGenerateOptions(Scene Scene)
+    {
+        this.Scene = Scene;
+    }
 }
 
 /// <summary>
@@ -4335,6 +10166,20 @@ public sealed class SimplifyOptions
     /// The maximum deviation to allow.
     /// </summary>
     public double Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SimplifyOptions.
+    /// </summary>
+    public SimplifyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SimplifyOptions with positional values.
+    /// </summary>
+    public SimplifyOptions(List<Vector2> Points, double Tolerance)
+    {
+        this.Points = Points;
+        this.Tolerance = Tolerance;
+    }
 }
 
 /// <summary>
@@ -4361,6 +10206,49 @@ public sealed class Sprite2dCreateOptions
     /// The sprite texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions.
+    /// </summary>
+    public Sprite2dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, bool? Additive)
+    {
+        this.TexturePath = TexturePath;
+        this.Additive = Additive;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, bool? Additive, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.Additive = Additive;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, bool? Additive, string Name, OsbOrigin? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.Additive = Additive;
+        this.Name = Name;
+        this.Origin = Origin;
+    }
 }
 
 /// <summary>
@@ -4387,6 +10275,49 @@ public sealed class Sprite3dCreateOptions
     /// The sprite texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions.
+    /// </summary>
+    public Sprite3dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, bool? Additive)
+    {
+        this.TexturePath = TexturePath;
+        this.Additive = Additive;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, bool? Additive, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.Additive = Additive;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, bool? Additive, string Name, int? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.Additive = Additive;
+        this.Name = Name;
+        this.Origin = Origin;
+    }
 }
 
 /// <summary>
@@ -4413,6 +10344,41 @@ public sealed class SpriteBoundsOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteBoundsOptions.
+    /// </summary>
+    public SpriteBoundsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteBoundsOptions with positional values.
+    /// </summary>
+    public SpriteBoundsOptions(Vector2 Size, double Time)
+    {
+        this.Size = Size;
+        this.Time = Time;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteBoundsOptions with positional values.
+    /// </summary>
+    public SpriteBoundsOptions(Vector2 Size, double Time, Box2 Bounds)
+    {
+        this.Size = Size;
+        this.Time = Time;
+        this.Bounds = Bounds;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteBoundsOptions with positional values.
+    /// </summary>
+    public SpriteBoundsOptions(Vector2 Size, double Time, Box2 Bounds, Vector2 OriginOffset)
+    {
+        this.Size = Size;
+        this.Time = Time;
+        this.Bounds = Bounds;
+        this.OriginOffset = OriginOffset;
+    }
 }
 
 /// <summary>
@@ -4439,6 +10405,49 @@ public sealed class SpriteClearCommandsOptions
     /// The range end in milliseconds (unbounded when omitted).
     /// </summary>
     public double? ToTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearCommandsOptions.
+    /// </summary>
+    public SpriteClearCommandsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearCommandsOptions with positional values.
+    /// </summary>
+    public SpriteClearCommandsOptions(StoryboardCommandKind Kind)
+    {
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearCommandsOptions with positional values.
+    /// </summary>
+    public SpriteClearCommandsOptions(StoryboardCommandKind Kind, bool? CleanCut)
+    {
+        this.Kind = Kind;
+        this.CleanCut = CleanCut;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearCommandsOptions with positional values.
+    /// </summary>
+    public SpriteClearCommandsOptions(StoryboardCommandKind Kind, bool? CleanCut, double? FromTime)
+    {
+        this.Kind = Kind;
+        this.CleanCut = CleanCut;
+        this.FromTime = FromTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearCommandsOptions with positional values.
+    /// </summary>
+    public SpriteClearCommandsOptions(StoryboardCommandKind Kind, bool? CleanCut, double? FromTime, double? ToTime)
+    {
+        this.Kind = Kind;
+        this.CleanCut = CleanCut;
+        this.FromTime = FromTime;
+        this.ToTime = ToTime;
+    }
 }
 
 /// <summary>
@@ -4460,6 +10469,38 @@ public sealed class SpriteClearOptions
     /// The range end in milliseconds (unbounded when omitted).
     /// </summary>
     public double? ToTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearOptions.
+    /// </summary>
+    public SpriteClearOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearOptions with positional values.
+    /// </summary>
+    public SpriteClearOptions(bool? CleanCut)
+    {
+        this.CleanCut = CleanCut;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearOptions with positional values.
+    /// </summary>
+    public SpriteClearOptions(bool? CleanCut, double? FromTime)
+    {
+        this.CleanCut = CleanCut;
+        this.FromTime = FromTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteClearOptions with positional values.
+    /// </summary>
+    public SpriteClearOptions(bool? CleanCut, double? FromTime, double? ToTime)
+    {
+        this.CleanCut = CleanCut;
+        this.FromTime = FromTime;
+        this.ToTime = ToTime;
+    }
 }
 
 /// <summary>
@@ -4471,6 +10512,19 @@ public sealed class SpriteExcludeOptions
     /// Whether the sprite is excluded from output.
     /// </summary>
     public bool Exclude { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteExcludeOptions.
+    /// </summary>
+    public SpriteExcludeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteExcludeOptions with positional values.
+    /// </summary>
+    public SpriteExcludeOptions(bool Exclude)
+    {
+        this.Exclude = Exclude;
+    }
 }
 
 /// <summary>
@@ -4507,6 +10561,24 @@ public sealed class SpriteGenerateOptions
     /// The source sprite path.
     /// </summary>
     public string SourcePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteGenerateOptions.
+    /// </summary>
+    public SpriteGenerateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteGenerateOptions with positional values.
+    /// </summary>
+    public SpriteGenerateOptions(List<double> Anchor, Vector2 BitmapSize, ProjectionContext Context, string OutDir, SpriteProjection Projection, string SourcePath)
+    {
+        this.Anchor = Anchor;
+        this.BitmapSize = BitmapSize;
+        this.Context = Context;
+        this.OutDir = OutDir;
+        this.Projection = Projection;
+        this.SourcePath = SourcePath;
+    }
 }
 
 /// <summary>
@@ -4578,6 +10650,193 @@ public sealed class SpriteInitialStateOptions
     /// The new texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions.
+    /// </summary>
+    public SpriteInitialStateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive)
+    {
+        this.Additive = Additive;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Name = Name;
+        this.Opacity = Opacity;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, OsbOrigin? Origin)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Origin = Origin;
+        this.Position = Position;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Origin = Origin;
+        this.Position = Position;
+        this.Rotation = Rotation;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Origin = Origin;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.Scale = Scale;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteInitialStateOptions with positional values.
+    /// </summary>
+    public SpriteInitialStateOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, bool? Exclude, bool? FlipH, bool? FlipV, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale, string TexturePath)
+    {
+        this.Additive = Additive;
+        this.Color = Color;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.FlipH = FlipH;
+        this.FlipV = FlipV;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Origin = Origin;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.Scale = Scale;
+        this.TexturePath = TexturePath;
+    }
 }
 
 /// <summary>
@@ -4589,6 +10848,19 @@ public sealed class SpriteNameOptions
     /// The new sprite name.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteNameOptions.
+    /// </summary>
+    public SpriteNameOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteNameOptions with positional values.
+    /// </summary>
+    public SpriteNameOptions(string Name)
+    {
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -4600,6 +10872,19 @@ public sealed class SpriteTimeOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteTimeOptions.
+    /// </summary>
+    public SpriteTimeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteTimeOptions with positional values.
+    /// </summary>
+    public SpriteTimeOptions(double Time)
+    {
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -4611,6 +10896,19 @@ public sealed class SpriteWriteOsbOptions
     /// Optional writer/export settings.
     /// </summary>
     public ExportSettings ExportSettings { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteWriteOsbOptions.
+    /// </summary>
+    public SpriteWriteOsbOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteWriteOsbOptions with positional values.
+    /// </summary>
+    public SpriteWriteOsbOptions(ExportSettings ExportSettings)
+    {
+        this.ExportSettings = ExportSettings;
+    }
 }
 
 /// <summary>
@@ -4627,6 +10925,20 @@ public sealed class StartLoopGroupOptions
     /// The loop start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of StartLoopGroupOptions.
+    /// </summary>
+    public StartLoopGroupOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of StartLoopGroupOptions with positional values.
+    /// </summary>
+    public StartLoopGroupOptions(double StartTime, double Count)
+    {
+        this.StartTime = StartTime;
+        this.Count = Count;
+    }
 }
 
 /// <summary>
@@ -4653,6 +10965,22 @@ public sealed class StartTriggerGroupOptions
     /// The trigger start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of StartTriggerGroupOptions.
+    /// </summary>
+    public StartTriggerGroupOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of StartTriggerGroupOptions with positional values.
+    /// </summary>
+    public StartTriggerGroupOptions(string Name, double StartTime, double EndTime, int Group)
+    {
+        this.Name = Name;
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
+        this.Group = Group;
+    }
 }
 
 /// <summary>
@@ -4724,6 +11052,155 @@ public sealed class StoryboardVideoOptions
     /// The output width in pixels.
     /// </summary>
     public int Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions.
+    /// </summary>
+    public StoryboardVideoOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+        this.AudioPath = AudioPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+        this.AudioPath = AudioPath;
+        this.Crf = Crf;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+        this.AudioPath = AudioPath;
+        this.Crf = Crf;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+        this.AudioPath = AudioPath;
+        this.Crf = Crf;
+        this.End = End;
+        this.Fps = Fps;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+        this.AudioPath = AudioPath;
+        this.Crf = Crf;
+        this.End = End;
+        this.Fps = Fps;
+        this.PixelFormat = PixelFormat;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+        this.AudioPath = AudioPath;
+        this.Crf = Crf;
+        this.End = End;
+        this.Fps = Fps;
+        this.PixelFormat = PixelFormat;
+        this.ResolutionX = ResolutionX;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX, double? ResolutionY)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+        this.AudioPath = AudioPath;
+        this.Crf = Crf;
+        this.End = End;
+        this.Fps = Fps;
+        this.PixelFormat = PixelFormat;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX, double? ResolutionY, double? Start)
+    {
+        this.Height = Height;
+        this.Output = Output;
+        this.ResourceDir = ResourceDir;
+        this.Text = Text;
+        this.Width = Width;
+        this.AudioPath = AudioPath;
+        this.Crf = Crf;
+        this.End = End;
+        this.Fps = Fps;
+        this.PixelFormat = PixelFormat;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -4745,6 +11222,30 @@ public sealed class StrokeOptions
     /// The total stroke width.
     /// </summary>
     public double Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of StrokeOptions.
+    /// </summary>
+    public StrokeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of StrokeOptions with positional values.
+    /// </summary>
+    public StrokeOptions(List<Vector2> Points, double Width)
+    {
+        this.Points = Points;
+        this.Width = Width;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StrokeOptions with positional values.
+    /// </summary>
+    public StrokeOptions(List<Vector2> Points, double Width, bool? Closed)
+    {
+        this.Points = Points;
+        this.Width = Width;
+        this.Closed = Closed;
+    }
 }
 
 /// <summary>
@@ -4771,6 +11272,22 @@ public sealed class SubdivisionOptions
     /// The subdivision strategy.
     /// </summary>
     public SpriteProjection Projection { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SubdivisionOptions.
+    /// </summary>
+    public SubdivisionOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SubdivisionOptions with positional values.
+    /// </summary>
+    public SubdivisionOptions(List<double> Anchor, Vector2 BitmapSize, ProjectionContext Context, SpriteProjection Projection)
+    {
+        this.Anchor = Anchor;
+        this.BitmapSize = BitmapSize;
+        this.Context = Context;
+        this.Projection = Projection;
+    }
 }
 
 /// <summary>
@@ -4792,6 +11309,30 @@ public sealed class TextLayoutOptions
     /// The text.
     /// </summary>
     public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TextLayoutOptions.
+    /// </summary>
+    public TextLayoutOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TextLayoutOptions with positional values.
+    /// </summary>
+    public TextLayoutOptions(GlyphAtlas Atlas, string Text)
+    {
+        this.Atlas = Atlas;
+        this.Text = Text;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextLayoutOptions with positional values.
+    /// </summary>
+    public TextLayoutOptions(GlyphAtlas Atlas, string Text, TextOptions LayoutOptions)
+    {
+        this.Atlas = Atlas;
+        this.Text = Text;
+        this.LayoutOptions = LayoutOptions;
+    }
 }
 
 /// <summary>
@@ -4803,6 +11344,19 @@ public sealed class TextRequestOptions
     /// The text payload.
     /// </summary>
     public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TextRequestOptions.
+    /// </summary>
+    public TextRequestOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TextRequestOptions with positional values.
+    /// </summary>
+    public TextRequestOptions(string Text)
+    {
+        this.Text = Text;
+    }
 }
 
 /// <summary>
@@ -4814,6 +11368,19 @@ public sealed class TimeOptions
     /// The time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimeOptions.
+    /// </summary>
+    public TimeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimeOptions with positional values.
+    /// </summary>
+    public TimeOptions(double Time)
+    {
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -4835,6 +11402,30 @@ public sealed class TimelineAddOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineAddOptions.
+    /// </summary>
+    public TimelineAddOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineAddOptions with positional values.
+    /// </summary>
+    public TimelineAddOptions(Channel2d Channel, TimelineTree Timeline)
+    {
+        this.Channel = Channel;
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineAddOptions with positional values.
+    /// </summary>
+    public TimelineAddOptions(Channel2d Channel, TimelineTree Timeline, double? Start)
+    {
+        this.Channel = Channel;
+        this.Timeline = Timeline;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -4846,6 +11437,19 @@ public sealed class TimelineAllClipsOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineAllClipsOptions.
+    /// </summary>
+    public TimelineAllClipsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineAllClipsOptions with positional values.
+    /// </summary>
+    public TimelineAllClipsOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -4857,6 +11461,19 @@ public sealed class TimelineChildCountOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineChildCountOptions.
+    /// </summary>
+    public TimelineChildCountOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineChildCountOptions with positional values.
+    /// </summary>
+    public TimelineChildCountOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -4868,6 +11485,19 @@ public sealed class TimelineClipCountOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineClipCountOptions.
+    /// </summary>
+    public TimelineClipCountOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineClipCountOptions with positional values.
+    /// </summary>
+    public TimelineClipCountOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -4884,6 +11514,20 @@ public sealed class TimelineContextAddCameraOptions
     /// The timeline to update.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAddCameraOptions.
+    /// </summary>
+    public TimelineContextAddCameraOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAddCameraOptions with positional values.
+    /// </summary>
+    public TimelineContextAddCameraOptions(SceneCameraValue Camera, TimelineContext Timeline)
+    {
+        this.Camera = Camera;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -4900,6 +11544,20 @@ public sealed class TimelineContextAddSceneOptions
     /// The timeline to update.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAddSceneOptions.
+    /// </summary>
+    public TimelineContextAddSceneOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAddSceneOptions with positional values.
+    /// </summary>
+    public TimelineContextAddSceneOptions(Scene Scene, TimelineContext Timeline)
+    {
+        this.Scene = Scene;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -4926,6 +11584,41 @@ public sealed class TimelineContextAssignDifficultyOptions
     /// The timeline to update.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAssignDifficultyOptions.
+    /// </summary>
+    public TimelineContextAssignDifficultyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAssignDifficultyOptions with positional values.
+    /// </summary>
+    public TimelineContextAssignDifficultyOptions(Beatmap Beatmap, TimelineContext Timeline)
+    {
+        this.Beatmap = Beatmap;
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAssignDifficultyOptions with positional values.
+    /// </summary>
+    public TimelineContextAssignDifficultyOptions(Beatmap Beatmap, TimelineContext Timeline, string Mapset)
+    {
+        this.Beatmap = Beatmap;
+        this.Timeline = Timeline;
+        this.Mapset = Mapset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAssignDifficultyOptions with positional values.
+    /// </summary>
+    public TimelineContextAssignDifficultyOptions(Beatmap Beatmap, TimelineContext Timeline, string Mapset, bool? Select)
+    {
+        this.Beatmap = Beatmap;
+        this.Timeline = Timeline;
+        this.Mapset = Mapset;
+        this.Select = Select;
+    }
 }
 
 /// <summary>
@@ -4947,6 +11640,30 @@ public sealed class TimelineContextAssignMapsetOptions
     /// The timeline to update.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAssignMapsetOptions.
+    /// </summary>
+    public TimelineContextAssignMapsetOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAssignMapsetOptions with positional values.
+    /// </summary>
+    public TimelineContextAssignMapsetOptions(Mapset Mapset, TimelineContext Timeline)
+    {
+        this.Mapset = Mapset;
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextAssignMapsetOptions with positional values.
+    /// </summary>
+    public TimelineContextAssignMapsetOptions(Mapset Mapset, TimelineContext Timeline, bool? Select)
+    {
+        this.Mapset = Mapset;
+        this.Timeline = Timeline;
+        this.Select = Select;
+    }
 }
 
 /// <summary>
@@ -4973,6 +11690,49 @@ public sealed class TimelineContextCreateOptions
     /// The timeline's start time in milliseconds.
     /// </summary>
     public double? StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextCreateOptions.
+    /// </summary>
+    public TimelineContextCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextCreateOptions with positional values.
+    /// </summary>
+    public TimelineContextCreateOptions(double? EndTime)
+    {
+        this.EndTime = EndTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextCreateOptions with positional values.
+    /// </summary>
+    public TimelineContextCreateOptions(double? EndTime, int? Index)
+    {
+        this.EndTime = EndTime;
+        this.Index = Index;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextCreateOptions with positional values.
+    /// </summary>
+    public TimelineContextCreateOptions(double? EndTime, int? Index, string Name)
+    {
+        this.EndTime = EndTime;
+        this.Index = Index;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextCreateOptions with positional values.
+    /// </summary>
+    public TimelineContextCreateOptions(double? EndTime, int? Index, string Name, double? StartTime)
+    {
+        this.EndTime = EndTime;
+        this.Index = Index;
+        this.Name = Name;
+        this.StartTime = StartTime;
+    }
 }
 
 /// <summary>
@@ -4984,6 +11744,19 @@ public sealed class TimelineContextOptions
     /// The timeline to inspect.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextOptions.
+    /// </summary>
+    public TimelineContextOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextOptions with positional values.
+    /// </summary>
+    public TimelineContextOptions(TimelineContext Timeline)
+    {
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -5005,6 +11778,30 @@ public sealed class TimelineContextSelectDifficultyOptions
     /// The timeline to update.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextSelectDifficultyOptions.
+    /// </summary>
+    public TimelineContextSelectDifficultyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextSelectDifficultyOptions with positional values.
+    /// </summary>
+    public TimelineContextSelectDifficultyOptions(string Difficulty, TimelineContext Timeline)
+    {
+        this.Difficulty = Difficulty;
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextSelectDifficultyOptions with positional values.
+    /// </summary>
+    public TimelineContextSelectDifficultyOptions(string Difficulty, TimelineContext Timeline, string Mapset)
+    {
+        this.Difficulty = Difficulty;
+        this.Timeline = Timeline;
+        this.Mapset = Mapset;
+    }
 }
 
 /// <summary>
@@ -5021,6 +11818,20 @@ public sealed class TimelineContextSelectMapsetOptions
     /// The timeline to update.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextSelectMapsetOptions.
+    /// </summary>
+    public TimelineContextSelectMapsetOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextSelectMapsetOptions with positional values.
+    /// </summary>
+    public TimelineContextSelectMapsetOptions(string Name, TimelineContext Timeline)
+    {
+        this.Name = Name;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -5037,6 +11848,28 @@ public sealed class TimelineContextTimeOptions
     /// The timeline to inspect.
     /// </summary>
     public TimelineContext Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextTimeOptions.
+    /// </summary>
+    public TimelineContextTimeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextTimeOptions with positional values.
+    /// </summary>
+    public TimelineContextTimeOptions(TimelineContext Timeline)
+    {
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineContextTimeOptions with positional values.
+    /// </summary>
+    public TimelineContextTimeOptions(TimelineContext Timeline, double? Time)
+    {
+        this.Timeline = Timeline;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -5048,6 +11881,19 @@ public sealed class TimelineDurationOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineDurationOptions.
+    /// </summary>
+    public TimelineDurationOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineDurationOptions with positional values.
+    /// </summary>
+    public TimelineDurationOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -5059,6 +11905,19 @@ public sealed class TimelineFlushOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineFlushOptions.
+    /// </summary>
+    public TimelineFlushOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineFlushOptions with positional values.
+    /// </summary>
+    public TimelineFlushOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -5075,6 +11934,28 @@ public sealed class TimelineGroupOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineGroupOptions.
+    /// </summary>
+    public TimelineGroupOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineGroupOptions with positional values.
+    /// </summary>
+    public TimelineGroupOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineGroupOptions with positional values.
+    /// </summary>
+    public TimelineGroupOptions(TimelineTree Timeline, TimelineTree Child)
+    {
+        this.Timeline = Timeline;
+        this.Child = Child;
+    }
 }
 
 /// <summary>
@@ -5091,6 +11972,20 @@ public sealed class TimelineMergeOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineMergeOptions.
+    /// </summary>
+    public TimelineMergeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineMergeOptions with positional values.
+    /// </summary>
+    public TimelineMergeOptions(TimelineTree Other, TimelineTree Timeline)
+    {
+        this.Other = Other;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -5112,6 +12007,38 @@ public sealed class TimelineRepeatOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineRepeatOptions.
+    /// </summary>
+    public TimelineRepeatOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineRepeatOptions with positional values.
+    /// </summary>
+    public TimelineRepeatOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineRepeatOptions with positional values.
+    /// </summary>
+    public TimelineRepeatOptions(TimelineTree Timeline, int? Count)
+    {
+        this.Timeline = Timeline;
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineRepeatOptions with positional values.
+    /// </summary>
+    public TimelineRepeatOptions(TimelineTree Timeline, int? Count, bool? PingPong)
+    {
+        this.Timeline = Timeline;
+        this.Count = Count;
+        this.PingPong = PingPong;
+    }
 }
 
 /// <summary>
@@ -5133,6 +12060,38 @@ public sealed class TimelineReverseOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineReverseOptions.
+    /// </summary>
+    public TimelineReverseOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineReverseOptions with positional values.
+    /// </summary>
+    public TimelineReverseOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineReverseOptions with positional values.
+    /// </summary>
+    public TimelineReverseOptions(TimelineTree Timeline, double? End)
+    {
+        this.Timeline = Timeline;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineReverseOptions with positional values.
+    /// </summary>
+    public TimelineReverseOptions(TimelineTree Timeline, double? End, double? Start)
+    {
+        this.Timeline = Timeline;
+        this.End = End;
+        this.Start = Start;
+    }
 }
 
 /// <summary>
@@ -5154,6 +12113,30 @@ public sealed class TimelineScaleOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineScaleOptions.
+    /// </summary>
+    public TimelineScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineScaleOptions with positional values.
+    /// </summary>
+    public TimelineScaleOptions(double Factor, TimelineTree Timeline)
+    {
+        this.Factor = Factor;
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineScaleOptions with positional values.
+    /// </summary>
+    public TimelineScaleOptions(double Factor, TimelineTree Timeline, double? Anchor)
+    {
+        this.Factor = Factor;
+        this.Timeline = Timeline;
+        this.Anchor = Anchor;
+    }
 }
 
 /// <summary>
@@ -5170,6 +12153,20 @@ public sealed class TimelineShiftOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineShiftOptions.
+    /// </summary>
+    public TimelineShiftOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineShiftOptions with positional values.
+    /// </summary>
+    public TimelineShiftOptions(double Delta, TimelineTree Timeline)
+    {
+        this.Delta = Delta;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -5191,6 +12188,30 @@ public sealed class TimelineSliceOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineSliceOptions.
+    /// </summary>
+    public TimelineSliceOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineSliceOptions with positional values.
+    /// </summary>
+    public TimelineSliceOptions(double Start, TimelineTree Timeline)
+    {
+        this.Start = Start;
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineSliceOptions with positional values.
+    /// </summary>
+    public TimelineSliceOptions(double Start, TimelineTree Timeline, double? End)
+    {
+        this.Start = Start;
+        this.Timeline = Timeline;
+        this.End = End;
+    }
 }
 
 /// <summary>
@@ -5207,6 +12228,20 @@ public sealed class TimelineStaggerOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineStaggerOptions.
+    /// </summary>
+    public TimelineStaggerOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineStaggerOptions with positional values.
+    /// </summary>
+    public TimelineStaggerOptions(double Step, TimelineTree Timeline)
+    {
+        this.Step = Step;
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -5218,6 +12253,19 @@ public sealed class TimelineTimeRangeOptions
     /// The timeline tree.
     /// </summary>
     public TimelineTree Timeline { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineTimeRangeOptions.
+    /// </summary>
+    public TimelineTimeRangeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimelineTimeRangeOptions with positional values.
+    /// </summary>
+    public TimelineTimeRangeOptions(TimelineTree Timeline)
+    {
+        this.Timeline = Timeline;
+    }
 }
 
 /// <summary>
@@ -5244,6 +12292,22 @@ public sealed class TimingTickOptions
     /// The range start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimingTickOptions.
+    /// </summary>
+    public TimingTickOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimingTickOptions with positional values.
+    /// </summary>
+    public TimingTickOptions(Beatmap Beatmap, double EndTime, int SnapDivisor, double StartTime)
+    {
+        this.Beatmap = Beatmap;
+        this.EndTime = EndTime;
+        this.SnapDivisor = SnapDivisor;
+        this.StartTime = StartTime;
+    }
 }
 
 /// <summary>
@@ -5265,6 +12329,21 @@ public sealed class TimingTickSpanOptions
     /// The range start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TimingTickSpanOptions.
+    /// </summary>
+    public TimingTickSpanOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TimingTickSpanOptions with positional values.
+    /// </summary>
+    public TimingTickSpanOptions(double EndTime, int SnapDivisor, double StartTime)
+    {
+        this.EndTime = EndTime;
+        this.SnapDivisor = SnapDivisor;
+        this.StartTime = StartTime;
+    }
 }
 
 /// <summary>
@@ -5291,6 +12370,49 @@ public sealed class Triangle2dCreateOptions
     /// The triangle texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dCreateOptions.
+    /// </summary>
+    public Triangle2dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dCreateOptions with positional values.
+    /// </summary>
+    public Triangle2dCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dCreateOptions with positional values.
+    /// </summary>
+    public Triangle2dCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dCreateOptions with positional values.
+    /// </summary>
+    public Triangle2dCreateOptions(string TexturePath, List<double> BitmapSize, OsbOrigin? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dCreateOptions with positional values.
+    /// </summary>
+    public Triangle2dCreateOptions(string TexturePath, List<double> BitmapSize, OsbOrigin? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
 }
 
 /// <summary>
@@ -5317,6 +12439,49 @@ public sealed class Triangle3dCreateOptions
     /// The triangle texture path.
     /// </summary>
     public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dCreateOptions.
+    /// </summary>
+    public Triangle3dCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dCreateOptions with positional values.
+    /// </summary>
+    public Triangle3dCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dCreateOptions with positional values.
+    /// </summary>
+    public Triangle3dCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dCreateOptions with positional values.
+    /// </summary>
+    public Triangle3dCreateOptions(string TexturePath, List<double> BitmapSize, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dCreateOptions with positional values.
+    /// </summary>
+    public Triangle3dCreateOptions(string TexturePath, List<double> BitmapSize, string Name, int? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Name = Name;
+        this.Origin = Origin;
+    }
 }
 
 /// <summary>
@@ -5333,6 +12498,20 @@ public sealed class WorldAddCameraOptions
     /// The world to update.
     /// </summary>
     public World World { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of WorldAddCameraOptions.
+    /// </summary>
+    public WorldAddCameraOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of WorldAddCameraOptions with positional values.
+    /// </summary>
+    public WorldAddCameraOptions(SceneCameraValue Camera, World World)
+    {
+        this.Camera = Camera;
+        this.World = World;
+    }
 }
 
 /// <summary>
@@ -5349,6 +12528,20 @@ public sealed class WorldAddSceneOptions
     /// The world to update.
     /// </summary>
     public World World { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of WorldAddSceneOptions.
+    /// </summary>
+    public WorldAddSceneOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of WorldAddSceneOptions with positional values.
+    /// </summary>
+    public WorldAddSceneOptions(Scene Scene, World World)
+    {
+        this.Scene = Scene;
+        this.World = World;
+    }
 }
 
 /// <summary>
@@ -5365,6 +12558,20 @@ public sealed class WorldAddTimelineOptions
     /// The world to update.
     /// </summary>
     public World World { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of WorldAddTimelineOptions.
+    /// </summary>
+    public WorldAddTimelineOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of WorldAddTimelineOptions with positional values.
+    /// </summary>
+    public WorldAddTimelineOptions(TimelineContext Timeline, World World)
+    {
+        this.Timeline = Timeline;
+        this.World = World;
+    }
 }
 
 /// <summary>
@@ -5386,6 +12593,38 @@ public sealed class WorldCreateOptions
     /// The world space configuration.
     /// </summary>
     public WorldSpace Space { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions.
+    /// </summary>
+    public WorldCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(DimensionKind? Kind)
+    {
+        this.Kind = Kind;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(DimensionKind? Kind, string Name)
+    {
+        this.Kind = Kind;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(DimensionKind? Kind, string Name, WorldSpace Space)
+    {
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Space = Space;
+    }
 }
 
 /// <summary>
@@ -5402,6 +12641,20 @@ public sealed class WorldDistanceOptions
     /// The world to inspect.
     /// </summary>
     public World World { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of WorldDistanceOptions.
+    /// </summary>
+    public WorldDistanceOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of WorldDistanceOptions with positional values.
+    /// </summary>
+    public WorldDistanceOptions(double Distance, World World)
+    {
+        this.Distance = Distance;
+        this.World = World;
+    }
 }
 
 /// <summary>
@@ -5418,6 +12671,28 @@ public sealed class WorldGenerateOptions
     /// The world to bake.
     /// </summary>
     public World World { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of WorldGenerateOptions.
+    /// </summary>
+    public WorldGenerateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of WorldGenerateOptions with positional values.
+    /// </summary>
+    public WorldGenerateOptions(World World)
+    {
+        this.World = World;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldGenerateOptions with positional values.
+    /// </summary>
+    public WorldGenerateOptions(World World, BakeOptions Options)
+    {
+        this.World = World;
+        this.Options = Options;
+    }
 }
 
 /// <summary>
@@ -5429,6 +12704,19 @@ public sealed class WorldOptions
     /// The world to inspect.
     /// </summary>
     public World World { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of WorldOptions.
+    /// </summary>
+    public WorldOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of WorldOptions with positional values.
+    /// </summary>
+    public WorldOptions(World World)
+    {
+        this.World = World;
+    }
 }
 
 /// <summary>
@@ -5445,6 +12733,28 @@ public sealed class WorldTimeOptions
     /// The world to inspect.
     /// </summary>
     public World World { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of WorldTimeOptions.
+    /// </summary>
+    public WorldTimeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of WorldTimeOptions with positional values.
+    /// </summary>
+    public WorldTimeOptions(World World)
+    {
+        this.World = World;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldTimeOptions with positional values.
+    /// </summary>
+    public WorldTimeOptions(World World, double? Time)
+    {
+        this.World = World;
+        this.Time = Time;
+    }
 }
 
 /// <summary>
@@ -5452,6 +12762,24 @@ public sealed class WorldTimeOptions
 /// </summary>
 public sealed class GeneratorOptions : GeneratorContextOptions
 {
+    /// <summary>Creates generator options with the default resolution.</summary>
+    public GeneratorOptions()
+    {
+    }
+
+    /// <summary>Creates generator options with the given width and height in pixels.</summary>
+    public GeneratorOptions(double width, double height)
+    {
+        Width = width;
+        Height = height;
+    }
+
+    /// <summary>Creates generator options with the given width and the default height.</summary>
+    public GeneratorOptions(double width)
+        : this(width, 480)
+    {
+    }
+
     /// <summary>The client configuration used to execute generated API requests.</summary>
     public Configuration Configuration { get; set; }
 }

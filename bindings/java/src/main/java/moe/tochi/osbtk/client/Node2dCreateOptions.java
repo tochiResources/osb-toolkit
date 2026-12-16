@@ -22,6 +22,30 @@ public final class Node2dCreateOptions {
     }
 
     /**
+     * Creates options for `Node2dCreateOptions` with positional values.
+     */
+    public Node2dCreateOptions() {
+        this.layer = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `Node2dCreateOptions` with positional values.
+     */
+    public Node2dCreateOptions(OsbLayer layer) {
+        this.layer = layer;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `Node2dCreateOptions` with positional values.
+     */
+    public Node2dCreateOptions(OsbLayer layer, String name) {
+        this.layer = layer;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

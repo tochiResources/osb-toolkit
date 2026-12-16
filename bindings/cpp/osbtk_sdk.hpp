@@ -1774,6 +1774,25 @@ auto create_storyboard(const Library& library, const StoryboardOptions& options,
     return callback(*guard.runtime);
 }
 
+/// Creates a runtime of `width` by `height` pixels, runs `callback` with it and
+/// destroys the runtime afterwards, including when `callback` throws.
+template <typename Callback>
+auto create_storyboard(const Library& library, double width, double height, Callback&& callback)
+    -> decltype(callback(std::declval<Runtime&>())) {
+    StoryboardOptions options;
+    options.width = width;
+    options.height = height;
+    return create_storyboard(library, options, std::forward<Callback>(callback));
+}
+
+/// Creates a runtime of `width` pixels and the default height, runs `callback`
+/// with it and destroys the runtime afterwards, including when `callback` throws.
+template <typename Callback>
+auto create_storyboard(const Library& library, double width, Callback&& callback)
+    -> decltype(callback(std::declval<Runtime&>())) {
+    return create_storyboard(library, width, 480.0, std::forward<Callback>(callback));
+}
+
 /// Creates a runtime, runs `callback` with it and destroys the runtime
 /// afterwards, including when `callback` throws. Returns the callback's result.
 template <typename Callback>

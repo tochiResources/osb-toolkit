@@ -82,6 +82,19 @@ public class GroupBoundsRequest {
   public GroupBoundsRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupBoundsRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param size the size value
+   * @param time the time value
+   */
+  public GroupBoundsRequest(Integer layer, Vector2 size, Double time) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public GroupBoundsRequest bounds(@javax.annotation.Nullable Box2 bounds) {
     this.bounds = bounds;
     return this;

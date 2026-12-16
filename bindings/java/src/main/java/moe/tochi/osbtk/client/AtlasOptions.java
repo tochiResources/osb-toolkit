@@ -31,6 +31,32 @@ public final class AtlasOptions {
     }
 
     /**
+     * Creates options for `AtlasOptions` with positional values.
+     */
+    public AtlasOptions(Integer maxWidth, String output, List<String> paths) {
+        java.util.Objects.requireNonNull(maxWidth, "maxWidth");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(paths, "paths");
+        this.maxWidth = maxWidth;
+        this.output = output;
+        this.padding = null;
+        this.paths = paths;
+    }
+
+    /**
+     * Creates options for `AtlasOptions` with positional values.
+     */
+    public AtlasOptions(Integer maxWidth, String output, List<String> paths, Integer padding) {
+        java.util.Objects.requireNonNull(maxWidth, "maxWidth");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(paths, "paths");
+        this.maxWidth = maxWidth;
+        this.output = output;
+        this.padding = padding;
+        this.paths = paths;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

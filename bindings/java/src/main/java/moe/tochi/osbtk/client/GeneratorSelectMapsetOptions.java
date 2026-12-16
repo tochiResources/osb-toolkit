@@ -21,6 +21,24 @@ public final class GeneratorSelectMapsetOptions {
     }
 
     /**
+     * Creates options for `GeneratorSelectMapsetOptions` with positional values.
+     */
+    public GeneratorSelectMapsetOptions(String name) {
+        java.util.Objects.requireNonNull(name, "name");
+        this.name = name;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorSelectMapsetOptions` with positional values.
+     */
+    public GeneratorSelectMapsetOptions(String name, Integer timeline) {
+        java.util.Objects.requireNonNull(name, "name");
+        this.name = name;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

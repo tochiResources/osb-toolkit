@@ -23,6 +23,16 @@ public final class WorldAddCameraOptions {
     }
 
     /**
+     * Creates options for `WorldAddCameraOptions` with positional values.
+     */
+    public WorldAddCameraOptions(SceneCameraValue camera, World world) {
+        java.util.Objects.requireNonNull(camera, "camera");
+        java.util.Objects.requireNonNull(world, "world");
+        this.camera = camera;
+        this.world = world;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

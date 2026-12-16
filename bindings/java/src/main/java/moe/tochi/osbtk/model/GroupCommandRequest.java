@@ -114,6 +114,23 @@ public class GroupCommandRequest {
   public GroupCommandRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupCommandRequest} with its required fields populated.
+   *
+   * @param easing the easing value
+   * @param endTime the endTime value
+   * @param kind the kind value
+   * @param layer the layer value
+   * @param startTime the startTime value
+   */
+  public GroupCommandRequest(Easing easing, Double endTime, String kind, Integer layer, Double startTime) {
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public GroupCommandRequest cubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
     this.cubicBezier = cubicBezier;
     return this;

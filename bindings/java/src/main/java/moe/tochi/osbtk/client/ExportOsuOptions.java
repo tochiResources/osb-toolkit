@@ -17,6 +17,14 @@ public final class ExportOsuOptions {
     }
 
     /**
+     * Creates options for `ExportOsuOptions` with positional values.
+     */
+    public ExportOsuOptions(Beatmap beatmap) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        this.beatmap = beatmap;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

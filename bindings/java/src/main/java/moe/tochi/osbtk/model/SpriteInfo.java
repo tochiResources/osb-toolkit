@@ -159,6 +159,51 @@ public class SpriteInfo {
   public SpriteInfo() {
   }
 
+  /**
+   * Creates a new {@code SpriteInfo} with its required fields populated.
+   *
+   * @param additive the additive value
+   * @param color the color value
+   * @param commandSplitThreshold the commandSplitThreshold value
+   * @param endTime the endTime value
+   * @param exclude the exclude value
+   * @param flipH the flipH value
+   * @param flipV the flipV value
+   * @param layer the layer value
+   * @param loopCount the loopCount value
+   * @param name the name value
+   * @param opacity the opacity value
+   * @param origin the origin value
+   * @param position the position value
+   * @param rotation the rotation value
+   * @param scale the scale value
+   * @param sprite the sprite value
+   * @param startTime the startTime value
+   * @param texturePath the texturePath value
+   * @param triggerCount the triggerCount value
+   */
+  public SpriteInfo(Boolean additive, Color4 color, Double commandSplitThreshold, Double endTime, Boolean exclude, Boolean flipH, Boolean flipV, Integer layer, Integer loopCount, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale, Integer sprite, Double startTime, String texturePath, Integer triggerCount) {
+    this.additive = java.util.Objects.requireNonNull(additive, "additive");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.commandSplitThreshold = java.util.Objects.requireNonNull(commandSplitThreshold, "commandSplitThreshold");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
+    this.flipH = java.util.Objects.requireNonNull(flipH, "flipH");
+    this.flipV = java.util.Objects.requireNonNull(flipV, "flipV");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.loopCount = java.util.Objects.requireNonNull(loopCount, "loopCount");
+    this.name = java.util.Objects.requireNonNull(name, "name");
+    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.scale = java.util.Objects.requireNonNull(scale, "scale");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+    this.triggerCount = java.util.Objects.requireNonNull(triggerCount, "triggerCount");
+  }
+
   public SpriteInfo additive(@javax.annotation.Nonnull Boolean additive) {
     this.additive = additive;
     return this;

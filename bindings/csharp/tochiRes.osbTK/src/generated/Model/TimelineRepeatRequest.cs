@@ -58,6 +58,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineRepeatRequest with its required fields.
+        /// </summary>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineRepeatRequest(TimelineTree Timeline)
+        {
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The repeat count.
         /// </summary>
         /// <value>The repeat count.</value>

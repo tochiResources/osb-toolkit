@@ -20,7 +20,13 @@ struct per request and one client per tag.
 - `osb_client::create_storyboard` / `create_storyboard_with` run a callback with
   a live `Generator` and drop it afterwards unless `dispose: false` is set on
   `StoryboardOptions` (which composes `context: GeneratorContextOptions` with
-  `dispose`), including on errors and panics.
+  `dispose`), including on errors and panics. `create_storyboard_with` accepts
+  anything convertible into `StoryboardOptions`, including a width or a
+  `(width, height)` tuple.
+- Every `<X>Options` struct provides `new(required fields)` plus `From`
+  conversions for its required-field tuple (and `From<T>` for single-field
+  options), so generated operations accept options or their required values
+  positionally through `impl Into<XOptions>`.
 
 ```rust
 use osb_sdk::osb_client::*;

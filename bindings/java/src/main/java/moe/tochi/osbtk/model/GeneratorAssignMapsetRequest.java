@@ -71,6 +71,15 @@ public class GeneratorAssignMapsetRequest {
   public GeneratorAssignMapsetRequest() {
   }
 
+  /**
+   * Creates a new {@code GeneratorAssignMapsetRequest} with its required fields populated.
+   *
+   * @param mapset the mapset value
+   */
+  public GeneratorAssignMapsetRequest(Mapset mapset) {
+    this.mapset = java.util.Objects.requireNonNull(mapset, "mapset");
+  }
+
   public GeneratorAssignMapsetRequest mapset(@javax.annotation.Nonnull Mapset mapset) {
     this.mapset = mapset;
     return this;

@@ -83,6 +83,23 @@ public class StoryboardLoop {
   public StoryboardLoop() {
   }
 
+  /**
+   * Creates a new {@code StoryboardLoop} with its required fields populated.
+   *
+   * @param commands the commands value
+   * @param count the count value
+   * @param endTime the endTime value
+   * @param loopType the loopType value
+   * @param startTime the startTime value
+   */
+  public StoryboardLoop(List<StoryboardCommand> commands, Integer count, Double endTime, OsbLoopType loopType, Double startTime) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.count = java.util.Objects.requireNonNull(count, "count");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.loopType = java.util.Objects.requireNonNull(loopType, "loopType");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public StoryboardLoop commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

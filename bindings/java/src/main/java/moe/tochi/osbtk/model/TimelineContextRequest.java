@@ -60,6 +60,15 @@ public class TimelineContextRequest {
   public TimelineContextRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   */
+  public TimelineContextRequest(TimelineContext timeline) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineContextRequest timeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
     return this;

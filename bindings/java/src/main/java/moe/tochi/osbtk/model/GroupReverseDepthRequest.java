@@ -64,6 +64,17 @@ public class GroupReverseDepthRequest {
   public GroupReverseDepthRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupReverseDepthRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param value the value value
+   */
+  public GroupReverseDepthRequest(Integer layer, Boolean value) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public GroupReverseDepthRequest layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

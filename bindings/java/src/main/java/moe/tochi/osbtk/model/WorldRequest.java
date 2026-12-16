@@ -60,6 +60,15 @@ public class WorldRequest {
   public WorldRequest() {
   }
 
+  /**
+   * Creates a new {@code WorldRequest} with its required fields populated.
+   *
+   * @param world the world value
+   */
+  public WorldRequest(World world) {
+    this.world = java.util.Objects.requireNonNull(world, "world");
+  }
+
   public WorldRequest world(@javax.annotation.Nonnull World world) {
     this.world = world;
     return this;

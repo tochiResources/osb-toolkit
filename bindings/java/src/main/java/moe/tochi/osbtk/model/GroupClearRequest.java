@@ -75,6 +75,15 @@ public class GroupClearRequest {
   public GroupClearRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupClearRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public GroupClearRequest(Integer layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
+
   public GroupClearRequest cleanCut(@javax.annotation.Nullable Boolean cleanCut) {
     this.cleanCut = cleanCut;
     return this;

@@ -64,6 +64,17 @@ public class LoadBeatmapResult {
   public LoadBeatmapResult() {
   }
 
+  /**
+   * Creates a new {@code LoadBeatmapResult} with its required fields populated.
+   *
+   * @param hitObjects the hitObjects value
+   * @param timingPoints the timingPoints value
+   */
+  public LoadBeatmapResult(Integer hitObjects, Integer timingPoints) {
+    this.hitObjects = java.util.Objects.requireNonNull(hitObjects, "hitObjects");
+    this.timingPoints = java.util.Objects.requireNonNull(timingPoints, "timingPoints");
+  }
+
   public LoadBeatmapResult hitObjects(@javax.annotation.Nonnull Integer hitObjects) {
     this.hitObjects = hitObjects;
     return this;

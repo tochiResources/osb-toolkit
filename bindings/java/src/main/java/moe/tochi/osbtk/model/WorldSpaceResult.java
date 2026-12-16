@@ -107,6 +107,33 @@ public class WorldSpaceResult {
   public WorldSpaceResult() {
   }
 
+  /**
+   * Creates a new {@code WorldSpaceResult} with its required fields populated.
+   *
+   * @param dofFocus the dofFocus value
+   * @param dofMaxBlur the dofMaxBlur value
+   * @param dofRange the dofRange value
+   * @param farClip the farClip value
+   * @param lodDistances the lodDistances value
+   * @param lodLevels the lodLevels value
+   * @param nearClip the nearClip value
+   * @param scale the scale value
+   * @param sceneSize the sceneSize value
+   * @param size the size value
+   */
+  public WorldSpaceResult(Double dofFocus, Double dofMaxBlur, Double dofRange, Double farClip, List<Double> lodDistances, Integer lodLevels, Double nearClip, Double scale, Vector3 sceneSize, Vector3 size) {
+    this.dofFocus = java.util.Objects.requireNonNull(dofFocus, "dofFocus");
+    this.dofMaxBlur = java.util.Objects.requireNonNull(dofMaxBlur, "dofMaxBlur");
+    this.dofRange = java.util.Objects.requireNonNull(dofRange, "dofRange");
+    this.farClip = java.util.Objects.requireNonNull(farClip, "farClip");
+    this.lodDistances = java.util.Objects.requireNonNull(lodDistances, "lodDistances");
+    this.lodLevels = java.util.Objects.requireNonNull(lodLevels, "lodLevels");
+    this.nearClip = java.util.Objects.requireNonNull(nearClip, "nearClip");
+    this.scale = java.util.Objects.requireNonNull(scale, "scale");
+    this.sceneSize = java.util.Objects.requireNonNull(sceneSize, "sceneSize");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+  }
+
   public WorldSpaceResult dofFocus(@javax.annotation.Nonnull Double dofFocus) {
     this.dofFocus = dofFocus;
     return this;

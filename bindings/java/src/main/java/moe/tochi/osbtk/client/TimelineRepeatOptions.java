@@ -27,6 +27,36 @@ public final class TimelineRepeatOptions {
     }
 
     /**
+     * Creates options for `TimelineRepeatOptions` with positional values.
+     */
+    public TimelineRepeatOptions(TimelineTree timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.count = null;
+        this.pingPong = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineRepeatOptions` with positional values.
+     */
+    public TimelineRepeatOptions(TimelineTree timeline, Integer count) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.count = count;
+        this.pingPong = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineRepeatOptions` with positional values.
+     */
+    public TimelineRepeatOptions(TimelineTree timeline, Integer count, Boolean pingPong) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.count = count;
+        this.pingPong = pingPong;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

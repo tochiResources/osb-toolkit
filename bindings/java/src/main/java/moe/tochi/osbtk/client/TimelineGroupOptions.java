@@ -22,6 +22,24 @@ public final class TimelineGroupOptions {
     }
 
     /**
+     * Creates options for `TimelineGroupOptions` with positional values.
+     */
+    public TimelineGroupOptions(TimelineTree timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.child = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineGroupOptions` with positional values.
+     */
+    public TimelineGroupOptions(TimelineTree timeline, TimelineTree child) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.child = child;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

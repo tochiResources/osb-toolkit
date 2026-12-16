@@ -59,6 +59,15 @@ public class MathResult {
   public MathResult() {
   }
 
+  /**
+   * Creates a new {@code MathResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public MathResult(Object value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public MathResult value(@javax.annotation.Nullable Object value) {
     this.value = value;
     return this;

@@ -66,6 +66,15 @@ public class Scene3dActiveCameraRequest {
   public Scene3dActiveCameraRequest() {
   }
 
+  /**
+   * Creates a new {@code Scene3dActiveCameraRequest} with its required fields populated.
+   *
+   * @param scene the scene value
+   */
+  public Scene3dActiveCameraRequest(Scene3d scene) {
+    this.scene = java.util.Objects.requireNonNull(scene, "scene");
+  }
+
   public Scene3dActiveCameraRequest scene(@javax.annotation.Nonnull Scene3d scene) {
     this.scene = scene;
     return this;

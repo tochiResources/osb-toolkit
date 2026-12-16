@@ -16,6 +16,14 @@ public final class GroupReverseDepthOptions {
     }
 
     /**
+     * Creates options for `GroupReverseDepthOptions` with positional values.
+     */
+    public GroupReverseDepthOptions(Boolean value) {
+        java.util.Objects.requireNonNull(value, "value");
+        this.value = value;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

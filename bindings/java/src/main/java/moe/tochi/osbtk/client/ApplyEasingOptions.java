@@ -22,6 +22,16 @@ public final class ApplyEasingOptions {
     }
 
     /**
+     * Creates options for `ApplyEasingOptions` with positional values.
+     */
+    public ApplyEasingOptions(Easing easing, Double t) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        java.util.Objects.requireNonNull(t, "t");
+        this.easing = easing;
+        this.t = t;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

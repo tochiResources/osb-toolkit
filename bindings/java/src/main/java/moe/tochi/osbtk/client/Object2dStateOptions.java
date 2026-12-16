@@ -22,6 +22,16 @@ public final class Object2dStateOptions {
     }
 
     /**
+     * Creates options for `Object2dStateOptions` with positional values.
+     */
+    public Object2dStateOptions(Node2d node, Double time) {
+        java.util.Objects.requireNonNull(node, "node");
+        java.util.Objects.requireNonNull(time, "time");
+        this.node = node;
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

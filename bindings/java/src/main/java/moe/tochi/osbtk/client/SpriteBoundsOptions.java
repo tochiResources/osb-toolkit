@@ -33,6 +33,42 @@ public final class SpriteBoundsOptions {
     }
 
     /**
+     * Creates options for `SpriteBoundsOptions` with positional values.
+     */
+    public SpriteBoundsOptions(Vector2 size, Double time) {
+        java.util.Objects.requireNonNull(size, "size");
+        java.util.Objects.requireNonNull(time, "time");
+        this.bounds = null;
+        this.originOffset = null;
+        this.size = size;
+        this.time = time;
+    }
+
+    /**
+     * Creates options for `SpriteBoundsOptions` with positional values.
+     */
+    public SpriteBoundsOptions(Vector2 size, Double time, Box2 bounds) {
+        java.util.Objects.requireNonNull(size, "size");
+        java.util.Objects.requireNonNull(time, "time");
+        this.bounds = bounds;
+        this.originOffset = null;
+        this.size = size;
+        this.time = time;
+    }
+
+    /**
+     * Creates options for `SpriteBoundsOptions` with positional values.
+     */
+    public SpriteBoundsOptions(Vector2 size, Double time, Box2 bounds, Vector2 originOffset) {
+        java.util.Objects.requireNonNull(size, "size");
+        java.util.Objects.requireNonNull(time, "time");
+        this.bounds = bounds;
+        this.originOffset = originOffset;
+        this.size = size;
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

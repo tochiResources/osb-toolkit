@@ -64,6 +64,17 @@ public class WorldDofResult {
   public WorldDofResult() {
   }
 
+  /**
+   * Creates a new {@code WorldDofResult} with its required fields populated.
+   *
+   * @param blurPx the blurPx value
+   * @param opacity the opacity value
+   */
+  public WorldDofResult(Double blurPx, Double opacity) {
+    this.blurPx = java.util.Objects.requireNonNull(blurPx, "blurPx");
+    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
+  }
+
   public WorldDofResult blurPx(@javax.annotation.Nonnull Double blurPx) {
     this.blurPx = blurPx;
     return this;

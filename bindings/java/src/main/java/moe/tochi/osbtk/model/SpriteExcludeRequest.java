@@ -69,6 +69,19 @@ public class SpriteExcludeRequest {
   public SpriteExcludeRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteExcludeRequest} with its required fields populated.
+   *
+   * @param exclude the exclude value
+   * @param layer the layer value
+   * @param sprite the sprite value
+   */
+  public SpriteExcludeRequest(Boolean exclude, Integer layer, Integer sprite) {
+    this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public SpriteExcludeRequest exclude(@javax.annotation.Nonnull Boolean exclude) {
     this.exclude = exclude;
     return this;

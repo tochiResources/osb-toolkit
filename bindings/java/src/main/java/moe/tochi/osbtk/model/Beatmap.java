@@ -166,6 +166,53 @@ public class Beatmap {
   public Beatmap() {
   }
 
+  /**
+   * Creates a new {@code Beatmap} with its required fields populated.
+   *
+   * @param approachRate the approachRate value
+   * @param artist the artist value
+   * @param audioFilename the audioFilename value
+   * @param bookmarks the bookmarks value
+   * @param breaks the breaks value
+   * @param circleSize the circleSize value
+   * @param comboColors the comboColors value
+   * @param creator the creator value
+   * @param formatVersion the formatVersion value
+   * @param hitObjects the hitObjects value
+   * @param hpDrainRate the hpDrainRate value
+   * @param id the id value
+   * @param mode the mode value
+   * @param overallDifficulty the overallDifficulty value
+   * @param sliderMultiplier the sliderMultiplier value
+   * @param sliderTickRate the sliderTickRate value
+   * @param stackLeniency the stackLeniency value
+   * @param timingPoints the timingPoints value
+   * @param title the title value
+   * @param version the version value
+   */
+  public Beatmap(Double approachRate, String artist, String audioFilename, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode, Double overallDifficulty, Double sliderMultiplier, Double sliderTickRate, Double stackLeniency, List<ControlPoint> timingPoints, String title, String version) {
+    this.approachRate = java.util.Objects.requireNonNull(approachRate, "approachRate");
+    this.artist = java.util.Objects.requireNonNull(artist, "artist");
+    this.audioFilename = java.util.Objects.requireNonNull(audioFilename, "audioFilename");
+    this.bookmarks = java.util.Objects.requireNonNull(bookmarks, "bookmarks");
+    this.breaks = java.util.Objects.requireNonNull(breaks, "breaks");
+    this.circleSize = java.util.Objects.requireNonNull(circleSize, "circleSize");
+    this.comboColors = java.util.Objects.requireNonNull(comboColors, "comboColors");
+    this.creator = java.util.Objects.requireNonNull(creator, "creator");
+    this.formatVersion = java.util.Objects.requireNonNull(formatVersion, "formatVersion");
+    this.hitObjects = java.util.Objects.requireNonNull(hitObjects, "hitObjects");
+    this.hpDrainRate = java.util.Objects.requireNonNull(hpDrainRate, "hpDrainRate");
+    this.id = java.util.Objects.requireNonNull(id, "id");
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+    this.overallDifficulty = java.util.Objects.requireNonNull(overallDifficulty, "overallDifficulty");
+    this.sliderMultiplier = java.util.Objects.requireNonNull(sliderMultiplier, "sliderMultiplier");
+    this.sliderTickRate = java.util.Objects.requireNonNull(sliderTickRate, "sliderTickRate");
+    this.stackLeniency = java.util.Objects.requireNonNull(stackLeniency, "stackLeniency");
+    this.timingPoints = java.util.Objects.requireNonNull(timingPoints, "timingPoints");
+    this.title = java.util.Objects.requireNonNull(title, "title");
+    this.version = java.util.Objects.requireNonNull(version, "version");
+  }
+
   public Beatmap approachRate(@javax.annotation.Nonnull Double approachRate) {
     this.approachRate = approachRate;
     return this;

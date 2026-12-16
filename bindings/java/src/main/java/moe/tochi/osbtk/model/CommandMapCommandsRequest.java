@@ -73,6 +73,15 @@ public class CommandMapCommandsRequest {
   public CommandMapCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandMapCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandMapCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandMapCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

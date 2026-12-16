@@ -26,6 +26,42 @@ public final class SpriteClearOptions {
     }
 
     /**
+     * Creates options for `SpriteClearOptions` with positional values.
+     */
+    public SpriteClearOptions() {
+        this.cleanCut = null;
+        this.fromTime = null;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `SpriteClearOptions` with positional values.
+     */
+    public SpriteClearOptions(Boolean cleanCut) {
+        this.cleanCut = cleanCut;
+        this.fromTime = null;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `SpriteClearOptions` with positional values.
+     */
+    public SpriteClearOptions(Boolean cleanCut, Double fromTime) {
+        this.cleanCut = cleanCut;
+        this.fromTime = fromTime;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `SpriteClearOptions` with positional values.
+     */
+    public SpriteClearOptions(Boolean cleanCut, Double fromTime, Double toTime) {
+        this.cleanCut = cleanCut;
+        this.fromTime = fromTime;
+        this.toTime = toTime;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

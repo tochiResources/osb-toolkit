@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class OszExportRequest(BaseModel):
     """
     An `.osz` export request.
@@ -38,6 +41,19 @@ class OszExportRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        files: List[StrictStr] = _MODEL_FIELD_UNSET,
+        output: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if files is not _MODEL_FIELD_UNSET:
+            data["files"] = files
+        if output is not _MODEL_FIELD_UNSET:
+            data["output"] = output
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

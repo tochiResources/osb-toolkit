@@ -79,6 +79,23 @@ public class AtlasFrame {
   public AtlasFrame() {
   }
 
+  /**
+   * Creates a new {@code AtlasFrame} with its required fields populated.
+   *
+   * @param height the height value
+   * @param path the path value
+   * @param width the width value
+   * @param x the x value
+   * @param y the y value
+   */
+  public AtlasFrame(Integer height, String path, Integer width, Integer x, Integer y) {
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+  }
+
   public AtlasFrame height(@javax.annotation.Nonnull Integer height) {
     this.height = height;
     return this;

@@ -59,6 +59,15 @@ public class SpriteCountResult {
   public SpriteCountResult() {
   }
 
+  /**
+   * Creates a new {@code SpriteCountResult} with its required fields populated.
+   *
+   * @param spriteCount the spriteCount value
+   */
+  public SpriteCountResult(Integer spriteCount) {
+    this.spriteCount = java.util.Objects.requireNonNull(spriteCount, "spriteCount");
+  }
+
   public SpriteCountResult spriteCount(@javax.annotation.Nonnull Integer spriteCount) {
     this.spriteCount = spriteCount;
     return this;

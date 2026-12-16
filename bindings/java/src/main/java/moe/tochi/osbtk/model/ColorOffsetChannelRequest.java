@@ -73,6 +73,17 @@ public class ColorOffsetChannelRequest {
   public ColorOffsetChannelRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorOffsetChannelRequest} with its required fields populated.
+   *
+   * @param channel the channel value
+   * @param delta the delta value
+   */
+  public ColorOffsetChannelRequest(Channel2d channel, List<Double> delta) {
+    this.channel = java.util.Objects.requireNonNull(channel, "channel");
+    this.delta = java.util.Objects.requireNonNull(delta, "delta");
+  }
+
   public ColorOffsetChannelRequest channel(@javax.annotation.Nonnull Channel2d channel) {
     this.channel = channel;
     return this;

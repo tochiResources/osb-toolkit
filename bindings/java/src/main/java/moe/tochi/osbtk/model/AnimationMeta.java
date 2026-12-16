@@ -70,6 +70,19 @@ public class AnimationMeta {
   public AnimationMeta() {
   }
 
+  /**
+   * Creates a new {@code AnimationMeta} with its required fields populated.
+   *
+   * @param frameDelay the frameDelay value
+   * @param frames the frames value
+   * @param loopType the loopType value
+   */
+  public AnimationMeta(Double frameDelay, Integer frames, OsbLoopType loopType) {
+    this.frameDelay = java.util.Objects.requireNonNull(frameDelay, "frameDelay");
+    this.frames = java.util.Objects.requireNonNull(frames, "frames");
+    this.loopType = java.util.Objects.requireNonNull(loopType, "loopType");
+  }
+
   public AnimationMeta frameDelay(@javax.annotation.Nonnull Double frameDelay) {
     this.frameDelay = frameDelay;
     return this;

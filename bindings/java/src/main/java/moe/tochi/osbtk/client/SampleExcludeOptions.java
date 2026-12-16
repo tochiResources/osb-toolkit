@@ -16,6 +16,14 @@ public final class SampleExcludeOptions {
     }
 
     /**
+     * Creates options for `SampleExcludeOptions` with positional values.
+     */
+    public SampleExcludeOptions(Boolean exclude) {
+        java.util.Objects.requireNonNull(exclude, "exclude");
+        this.exclude = exclude;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

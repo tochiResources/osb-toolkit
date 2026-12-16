@@ -67,6 +67,17 @@ public class FitRequest {
   public FitRequest() {
   }
 
+  /**
+   * Creates a new {@code FitRequest} with its required fields populated.
+   *
+   * @param points the points value
+   * @param tolerance the tolerance value
+   */
+  public FitRequest(List<Vector2> points, Double tolerance) {
+    this.points = java.util.Objects.requireNonNull(points, "points");
+    this.tolerance = java.util.Objects.requireNonNull(tolerance, "tolerance");
+  }
+
   public FitRequest points(@javax.annotation.Nonnull List<Vector2> points) {
     this.points = points;
     return this;

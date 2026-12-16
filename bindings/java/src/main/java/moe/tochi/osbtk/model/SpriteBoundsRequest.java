@@ -87,6 +87,21 @@ public class SpriteBoundsRequest {
   public SpriteBoundsRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteBoundsRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param size the size value
+   * @param sprite the sprite value
+   * @param time the time value
+   */
+  public SpriteBoundsRequest(Integer layer, Vector2 size, Integer sprite, Double time) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public SpriteBoundsRequest bounds(@javax.annotation.Nullable Box2 bounds) {
     this.bounds = bounds;
     return this;

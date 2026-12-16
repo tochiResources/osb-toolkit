@@ -69,6 +69,19 @@ public class LoopDetectionOutput {
   public LoopDetectionOutput() {
   }
 
+  /**
+   * Creates a new {@code LoopDetectionOutput} with its required fields populated.
+   *
+   * @param error the error value
+   * @param period the period value
+   * @param phase the phase value
+   */
+  public LoopDetectionOutput(Double error, Double period, Double phase) {
+    this.error = java.util.Objects.requireNonNull(error, "error");
+    this.period = java.util.Objects.requireNonNull(period, "period");
+    this.phase = java.util.Objects.requireNonNull(phase, "phase");
+  }
+
   public LoopDetectionOutput error(@javax.annotation.Nonnull Double error) {
     this.error = error;
     return this;

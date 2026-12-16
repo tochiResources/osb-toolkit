@@ -17,6 +17,14 @@ public final class TimelineChildCountOptions {
     }
 
     /**
+     * Creates options for `TimelineChildCountOptions` with positional values.
+     */
+    public TimelineChildCountOptions(TimelineTree timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

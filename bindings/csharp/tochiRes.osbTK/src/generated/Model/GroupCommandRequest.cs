@@ -88,6 +88,23 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GroupCommandRequest with its required fields.
+        /// </summary>
+        /// <param name="Easing">The Easing value.</param>
+        /// <param name="EndTime">The EndTime value.</param>
+        /// <param name="Kind">The Kind value.</param>
+        /// <param name="Layer">The Layer value.</param>
+        /// <param name="StartTime">The StartTime value.</param>
+        public GroupCommandRequest(Easing Easing, double EndTime, string Kind, int Layer, double StartTime)
+        {
+            this.Easing = Easing;
+            this.EndTime = EndTime;
+            this.Kind = Kind;
+            this.Layer = Layer;
+            this.StartTime = StartTime;
+        }
+
+        /// <summary>
         /// An optional CSS-style cubic-bezier custom easing.
         /// </summary>
         /// <value>An optional CSS-style cubic-bezier custom easing.</value>

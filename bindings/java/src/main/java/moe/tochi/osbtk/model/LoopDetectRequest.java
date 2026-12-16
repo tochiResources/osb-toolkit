@@ -77,6 +77,21 @@ public class LoopDetectRequest {
   public LoopDetectRequest() {
   }
 
+  /**
+   * Creates a new {@code LoopDetectRequest} with its required fields populated.
+   *
+   * @param maxPeriod the maxPeriod value
+   * @param minPeriod the minPeriod value
+   * @param samples the samples value
+   * @param tolerance the tolerance value
+   */
+  public LoopDetectRequest(Double maxPeriod, Double minPeriod, List<LoopSample> samples, Double tolerance) {
+    this.maxPeriod = java.util.Objects.requireNonNull(maxPeriod, "maxPeriod");
+    this.minPeriod = java.util.Objects.requireNonNull(minPeriod, "minPeriod");
+    this.samples = java.util.Objects.requireNonNull(samples, "samples");
+    this.tolerance = java.util.Objects.requireNonNull(tolerance, "tolerance");
+  }
+
   public LoopDetectRequest maxPeriod(@javax.annotation.Nonnull Double maxPeriod) {
     this.maxPeriod = maxPeriod;
     return this;

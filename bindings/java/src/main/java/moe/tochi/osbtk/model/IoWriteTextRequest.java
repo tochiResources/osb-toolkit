@@ -64,6 +64,17 @@ public class IoWriteTextRequest {
   public IoWriteTextRequest() {
   }
 
+  /**
+   * Creates a new {@code IoWriteTextRequest} with its required fields populated.
+   *
+   * @param content the content value
+   * @param path the path value
+   */
+  public IoWriteTextRequest(String content, String path) {
+    this.content = java.util.Objects.requireNonNull(content, "content");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
+
   public IoWriteTextRequest content(@javax.annotation.Nonnull String content) {
     this.content = content;
     return this;

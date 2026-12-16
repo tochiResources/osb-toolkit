@@ -65,6 +65,17 @@ public class BeatmapTimeRequest {
   public BeatmapTimeRequest() {
   }
 
+  /**
+   * Creates a new {@code BeatmapTimeRequest} with its required fields populated.
+   *
+   * @param beatmap the beatmap value
+   * @param time the time value
+   */
+  public BeatmapTimeRequest(Beatmap beatmap, Double time) {
+    this.beatmap = java.util.Objects.requireNonNull(beatmap, "beatmap");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public BeatmapTimeRequest beatmap(@javax.annotation.Nonnull Beatmap beatmap) {
     this.beatmap = beatmap;
     return this;

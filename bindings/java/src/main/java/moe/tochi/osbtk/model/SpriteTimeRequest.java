@@ -69,6 +69,19 @@ public class SpriteTimeRequest {
   public SpriteTimeRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteTimeRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param sprite the sprite value
+   * @param time the time value
+   */
+  public SpriteTimeRequest(Integer layer, Integer sprite, Double time) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public SpriteTimeRequest layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

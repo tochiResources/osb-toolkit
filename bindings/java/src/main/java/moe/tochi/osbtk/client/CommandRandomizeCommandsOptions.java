@@ -32,6 +32,50 @@ public final class CommandRandomizeCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandRandomizeCommandsOptions` with positional values.
+     */
+    public CommandRandomizeCommandsOptions(List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+    }
+
+    /**
+     * Creates options for `CommandRandomizeCommandsOptions` with positional values.
+     */
+    public CommandRandomizeCommandsOptions(List<StoryboardCommand> commands, Double max) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.max = max;
+        this.min = null;
+        this.seed = null;
+    }
+
+    /**
+     * Creates options for `CommandRandomizeCommandsOptions` with positional values.
+     */
+    public CommandRandomizeCommandsOptions(List<StoryboardCommand> commands, Double max, Double min) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.max = max;
+        this.min = min;
+        this.seed = null;
+    }
+
+    /**
+     * Creates options for `CommandRandomizeCommandsOptions` with positional values.
+     */
+    public CommandRandomizeCommandsOptions(List<StoryboardCommand> commands, Double max, Double min, Long seed) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

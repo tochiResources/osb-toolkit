@@ -71,6 +71,17 @@ public class TextLayoutRequest {
   public TextLayoutRequest() {
   }
 
+  /**
+   * Creates a new {@code TextLayoutRequest} with its required fields populated.
+   *
+   * @param atlas the atlas value
+   * @param text the text value
+   */
+  public TextLayoutRequest(GlyphAtlas atlas, String text) {
+    this.atlas = java.util.Objects.requireNonNull(atlas, "atlas");
+    this.text = java.util.Objects.requireNonNull(text, "text");
+  }
+
   public TextLayoutRequest atlas(@javax.annotation.Nonnull GlyphAtlas atlas) {
     this.atlas = atlas;
     return this;

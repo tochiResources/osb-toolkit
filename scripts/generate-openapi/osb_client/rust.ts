@@ -681,30 +681,34 @@ function rustStatelessBody(tag: string, op: Operation, option: OptionModel | und
 
 function rustMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
-  const args = hasOptions ? `, options: ${option!.name}` : '';
+  const args = hasOptions ? `, options: impl Into<${option!.name}>` : '';
+  const conversion = hasOptions ? `        let options: ${option!.name} = options.into();\n` : '';
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
   const allow = op.name === 'new' ? '    #[allow(clippy::new_ret_no_self)]\n' : '';
   return `${doc}${allow}    pub fn ${snake(op.name)}(${args ? args.slice(2) : ''}) -> Result<${rustResultType(
     tag,
     op
-  )}, Error> {\n        ${rustStatelessBody(tag, op, option)}\n    }`;
+  )}, Error> {\n${conversion}        ${rustStatelessBody(tag, op, option)}\n    }`;
 }
 
 function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
+  const specialLookup = tag === 'Generator' && rustGeneratorLookupNames.has(op.name);
+  const specialHandle = (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest';
+  const usesOptions = hasOptions && !specialLookup && !specialHandle;
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
-  const args =
-    tag === 'Generator' && rustGeneratorLookupNames.has(op.name)
-      ? ', key: impl crate::IntoObjectLookup'
-      : (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest'
-        ? ', sprite: i32'
-        : hasOptions
-          ? `, options: ${option!.name}`
-          : '';
+  const args = specialLookup
+    ? ', key: impl crate::IntoObjectLookup'
+    : specialHandle
+      ? ', sprite: i32'
+      : usesOptions
+        ? `, options: impl Into<${option!.name}>`
+        : '';
+  const conversion = usesOptions ? `        let options: ${option!.name} = options.into();\n` : '';
   return `${doc}    pub fn ${snake(op.name)}(&mut self${args}) -> Result<${rustRuntimeResultType(
     tag,
     op
-  )}, Error> {\n        ${rustRuntimeBody(tag, op)}\n    }`;
+  )}, Error> {\n${conversion}        ${rustRuntimeBody(tag, op)}\n    }`;
 }
 
 function emitAudioClass(operations: Operation[], contract: Contract): string {
@@ -712,7 +716,10 @@ function emitAudioClass(operations: Operation[], contract: Contract): string {
     .map(op => {
       const option = optionFor(contract, op);
       const hasOptions = (option?.properties.length ?? 0) > 0;
-      const args = hasOptions ? `, options: ${option!.name}` : '';
+      const args = hasOptions ? `, options: impl Into<${option!.name}>` : '';
+      const conversion = hasOptions
+        ? `        let options: ${option!.name} = options.into();\n`
+        : '';
       const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
       const mutable =
         op.name === 'getFft' || op.name === 'getFftFrequency' || op.name === 'audioDuration'
@@ -721,7 +728,7 @@ function emitAudioClass(operations: Operation[], contract: Contract): string {
       return `${doc}    pub fn ${snake(op.name)}(${mutable}${args}) -> Result<${rustResultType(
         'Audio',
         op
-      )}, Error> {\n        ${rustBody('Audio', op)}\n    }`;
+      )}, Error> {\n${conversion}        ${rustBody('Audio', op)}\n    }`;
     })
     .join('\n\n');
   return `/// The osb_client \`Audio\` client. \`fft\` is stateless; \`get_fft\` and
@@ -935,7 +942,58 @@ export function emitRustOsbClient(): void {
       const doc = option.description
         ? `/// ${option.description.replace(/\s+/g, ' ').trim()}\n`
         : '';
-      return `${doc}#[derive(Clone, Debug, Default, Serialize)]\n#[serde(rename_all = "camelCase")]\npub struct ${option.name} {\n${fields}\n}`;
+      const required = orderedProperties(option).filter(property => property.required);
+      const hasOptional = required.length < option.properties.length;
+      const params = required
+        .map(property => `${snake(property.name)}: ${rustTypeName(property)}`)
+        .join(', ');
+      const body =
+        required.length === 0
+          ? '            Self::default()'
+          : `            Self {\n${required
+              .map(property => `                ${snake(property.name)},\n`)
+              .join('')}${hasOptional ? '                ..Self::default()\n' : ''}            }`;
+      const constructor = `\n\nimpl ${option.name} {\n    /// Creates options with its required fields populated.\n    pub fn new(${params}) -> Self {\n${body}\n    }\n}`;
+      const conversions: string[] = [];
+      if (required.length === 1) {
+        const property = required[0]!;
+        const type = rustTypeName(property);
+        const field = snake(property.name);
+        const tail = hasOptional ? ', ..Self::default()' : '';
+        conversions.push(
+          `impl From<${type}> for ${option.name} {\n    fn from(value: ${type}) -> Self {\n        Self { ${field}: value${tail} }\n    }\n}`
+        );
+        conversions.push(
+          `impl From<(${type},)> for ${option.name} {\n    fn from(value: (${type},)) -> Self {\n        Self { ${field}: value.0${tail} }\n    }\n}`
+        );
+      } else if (required.length > 1) {
+        const types = required.map(property => rustTypeName(property)).join(', ');
+        const names = required.map((_, index) => `value${index}`).join(', ');
+        const destructure = required
+          .map((property, index) => `        let ${names.split(', ')[index]} = value.${index};`)
+          .join('\n');
+        const fieldsInit = required
+          .map(
+            (property, index) => `            ${snake(property.name)}: ${names.split(', ')[index]},`
+          )
+          .join('\n');
+        conversions.push(
+          `impl From<(${types})> for ${option.name} {\n    fn from(value: (${types})) -> Self {\n${destructure}\n        Self {\n${fieldsInit}${hasOptional ? '            ..Self::default()\n' : ''}        }\n    }\n}`
+        );
+      }
+      if (option.name === 'LayerHandleOptions') {
+        conversions.push(
+          `impl From<&str> for LayerHandleOptions {\n    fn from(value: &str) -> Self {\n        Self { name: Some(value.to_string()), ..Self::default() }\n    }\n}`,
+          `impl From<String> for LayerHandleOptions {\n    fn from(value: String) -> Self {\n        Self { name: Some(value), ..Self::default() }\n    }\n}`,
+          `impl From<&String> for LayerHandleOptions {\n    fn from(value: &String) -> Self {\n        Self { name: Some(value.clone()), ..Self::default() }\n    }\n}`,
+          `impl From<usize> for LayerHandleOptions {\n    fn from(value: usize) -> Self {\n        Self { index: Some(value as i32), ..Self::default() }\n    }\n}`,
+          `impl From<i32> for LayerHandleOptions {\n    fn from(value: i32) -> Self {\n        Self { index: Some(value), ..Self::default() }\n    }\n}`,
+          `impl From<u32> for LayerHandleOptions {\n    fn from(value: u32) -> Self {\n        Self { index: Some(value as i32), ..Self::default() }\n    }\n}`,
+          `impl From<i64> for LayerHandleOptions {\n    fn from(value: i64) -> Self {\n        Self { index: Some(value as i32), ..Self::default() }\n    }\n}`
+        );
+      }
+      const fromImpls = conversions.length > 0 ? `\n\n${conversions.join('\n\n')}` : '';
+      return `${doc}#[derive(Clone, Debug, Default, Serialize)]\n#[serde(rename_all = "camelCase")]\npub struct ${option.name} {\n${fields}\n}${constructor}${fromImpls}`;
     })
     .join('\n\n');
 
@@ -1049,15 +1107,17 @@ where
 
 /// Creates an osb_client generator with \`options\`, runs \`callback\` with it and
 /// drops the runtime afterwards unless \`options.dispose\` is false, including
-/// when the callback returns an error or panics.
+/// when the callback returns an error or panics. Accepts \`StoryboardOptions\`, a
+/// width, or a \`(width, height)\` tuple.
 pub fn create_storyboard_with<T, E, F>(
-    options: crate::StoryboardOptions,
+    options: impl Into<crate::StoryboardOptions>,
     callback: F,
 ) -> Result<T, E>
 where
     E: From<Error>,
     F: FnOnce(&mut Generator) -> Result<T, E>,
 {
+    let options = options.into();
     let mut guard = StoryboardRuntimeGuard {
         runtime: Some(Generator::new(GeneratorOptions::from(options.context))),
         dispose: options.dispose,

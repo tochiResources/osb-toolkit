@@ -59,6 +59,15 @@ public class BoolResult {
   public BoolResult() {
   }
 
+  /**
+   * Creates a new {@code BoolResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public BoolResult(Boolean value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public BoolResult value(@javax.annotation.Nonnull Boolean value) {
     this.value = value;
     return this;

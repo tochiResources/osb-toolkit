@@ -62,6 +62,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CommandAlignCommandsRequest with its required fields.
+        /// </summary>
+        /// <param name="Commands">The Commands value.</param>
+        public CommandAlignCommandsRequest(List<StoryboardCommand> Commands)
+        {
+            this.Commands = Commands;
+        }
+
+        /// <summary>
         /// The beat duration.
         /// </summary>
         /// <value>The beat duration.</value>

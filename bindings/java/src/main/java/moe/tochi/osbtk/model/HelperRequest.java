@@ -65,6 +65,15 @@ public class HelperRequest {
   public HelperRequest() {
   }
 
+  /**
+   * Creates a new {@code HelperRequest} with its required fields populated.
+   *
+   * @param name the name value
+   */
+  public HelperRequest(String name) {
+    this.name = java.util.Objects.requireNonNull(name, "name");
+  }
+
   public HelperRequest input(@javax.annotation.Nullable Object input) {
     this.input = input;
     return this;

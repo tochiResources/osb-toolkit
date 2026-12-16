@@ -28,6 +28,42 @@ public final class WorldCreateOptions {
     }
 
     /**
+     * Creates options for `WorldCreateOptions` with positional values.
+     */
+    public WorldCreateOptions() {
+        this.kind = null;
+        this.name = null;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `WorldCreateOptions` with positional values.
+     */
+    public WorldCreateOptions(DimensionKind kind) {
+        this.kind = kind;
+        this.name = null;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `WorldCreateOptions` with positional values.
+     */
+    public WorldCreateOptions(DimensionKind kind, String name) {
+        this.kind = kind;
+        this.name = name;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `WorldCreateOptions` with positional values.
+     */
+    public WorldCreateOptions(DimensionKind kind, String name, WorldSpace space) {
+        this.kind = kind;
+        this.name = name;
+        this.space = space;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

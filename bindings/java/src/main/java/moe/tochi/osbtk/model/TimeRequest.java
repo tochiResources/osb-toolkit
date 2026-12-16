@@ -59,6 +59,15 @@ public class TimeRequest {
   public TimeRequest() {
   }
 
+  /**
+   * Creates a new {@code TimeRequest} with its required fields populated.
+   *
+   * @param time the time value
+   */
+  public TimeRequest(Double time) {
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public TimeRequest time(@javax.annotation.Nonnull Double time) {
     this.time = time;
     return this;

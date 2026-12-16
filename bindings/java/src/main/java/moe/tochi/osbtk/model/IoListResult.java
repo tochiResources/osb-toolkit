@@ -61,6 +61,15 @@ public class IoListResult {
   public IoListResult() {
   }
 
+  /**
+   * Creates a new {@code IoListResult} with its required fields populated.
+   *
+   * @param entries the entries value
+   */
+  public IoListResult(List<String> entries) {
+    this.entries = java.util.Objects.requireNonNull(entries, "entries");
+  }
+
   public IoListResult entries(@javax.annotation.Nonnull List<String> entries) {
     this.entries = entries;
     return this;

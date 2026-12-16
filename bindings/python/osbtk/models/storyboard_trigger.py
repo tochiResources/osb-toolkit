@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class StoryboardTrigger(BaseModel):
     """
     A trigger group on a sprite.
@@ -42,6 +45,28 @@ class StoryboardTrigger(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
+        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        group: StrictInt = _MODEL_FIELD_UNSET,
+        name: StrictStr = _MODEL_FIELD_UNSET,
+        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if commands is not _MODEL_FIELD_UNSET:
+            data["commands"] = commands
+        if end_time is not _MODEL_FIELD_UNSET:
+            data["end_time"] = end_time
+        if group is not _MODEL_FIELD_UNSET:
+            data["group"] = group
+        if name is not _MODEL_FIELD_UNSET:
+            data["name"] = name
+        if start_time is not _MODEL_FIELD_UNSET:
+            data["start_time"] = start_time
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -48,6 +48,44 @@ public final class CommandApplyBezierOptions {
     }
 
     /**
+     * Creates options for `CommandApplyBezierOptions` with positional values.
+     */
+    public CommandApplyBezierOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(x1, "x1");
+        java.util.Objects.requireNonNull(x2, "x2");
+        java.util.Objects.requireNonNull(y1, "y1");
+        java.util.Objects.requireNonNull(y2, "y2");
+        this.commands = commands;
+        this.kind = kind;
+        this.samples = null;
+        this.x1 = x1;
+        this.x2 = x2;
+        this.y1 = y1;
+        this.y2 = y2;
+    }
+
+    /**
+     * Creates options for `CommandApplyBezierOptions` with positional values.
+     */
+    public CommandApplyBezierOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2, Integer samples) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(x1, "x1");
+        java.util.Objects.requireNonNull(x2, "x2");
+        java.util.Objects.requireNonNull(y1, "y1");
+        java.util.Objects.requireNonNull(y2, "y2");
+        this.commands = commands;
+        this.kind = kind;
+        this.samples = samples;
+        this.x1 = x1;
+        this.x2 = x2;
+        this.y1 = y1;
+        this.y2 = y2;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

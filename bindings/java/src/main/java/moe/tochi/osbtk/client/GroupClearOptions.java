@@ -26,6 +26,42 @@ public final class GroupClearOptions {
     }
 
     /**
+     * Creates options for `GroupClearOptions` with positional values.
+     */
+    public GroupClearOptions() {
+        this.cleanCut = null;
+        this.fromTime = null;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `GroupClearOptions` with positional values.
+     */
+    public GroupClearOptions(Boolean cleanCut) {
+        this.cleanCut = cleanCut;
+        this.fromTime = null;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `GroupClearOptions` with positional values.
+     */
+    public GroupClearOptions(Boolean cleanCut, Double fromTime) {
+        this.cleanCut = cleanCut;
+        this.fromTime = fromTime;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `GroupClearOptions` with positional values.
+     */
+    public GroupClearOptions(Boolean cleanCut, Double fromTime, Double toTime) {
+        this.cleanCut = cleanCut;
+        this.fromTime = fromTime;
+        this.toTime = toTime;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

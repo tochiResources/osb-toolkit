@@ -27,6 +27,36 @@ public final class CommandMapCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandMapCommandsOptions` with positional values.
+     */
+    public CommandMapCommandsOptions(List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.valueOffset = null;
+        this.valueScale = null;
+    }
+
+    /**
+     * Creates options for `CommandMapCommandsOptions` with positional values.
+     */
+    public CommandMapCommandsOptions(List<StoryboardCommand> commands, Double valueOffset) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.valueOffset = valueOffset;
+        this.valueScale = null;
+    }
+
+    /**
+     * Creates options for `CommandMapCommandsOptions` with positional values.
+     */
+    public CommandMapCommandsOptions(List<StoryboardCommand> commands, Double valueOffset, Double valueScale) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.valueOffset = valueOffset;
+        this.valueScale = valueScale;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

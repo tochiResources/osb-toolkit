@@ -49,6 +49,110 @@ public final class KeyframeLoopKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeLoopKeyframesOptions` with positional values.
+     */
+    public KeyframeLoopKeyframesOptions() {
+        this.channel = null;
+        this.commands = null;
+        this.count = null;
+        this.end = null;
+        this.kind = null;
+        this.pingPong = null;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `KeyframeLoopKeyframesOptions` with positional values.
+     */
+    public KeyframeLoopKeyframesOptions(Channel2d channel) {
+        this.channel = channel;
+        this.commands = null;
+        this.count = null;
+        this.end = null;
+        this.kind = null;
+        this.pingPong = null;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `KeyframeLoopKeyframesOptions` with positional values.
+     */
+    public KeyframeLoopKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = null;
+        this.end = null;
+        this.kind = null;
+        this.pingPong = null;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `KeyframeLoopKeyframesOptions` with positional values.
+     */
+    public KeyframeLoopKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer count) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = count;
+        this.end = null;
+        this.kind = null;
+        this.pingPong = null;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `KeyframeLoopKeyframesOptions` with positional values.
+     */
+    public KeyframeLoopKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = count;
+        this.end = end;
+        this.kind = null;
+        this.pingPong = null;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `KeyframeLoopKeyframesOptions` with positional values.
+     */
+    public KeyframeLoopKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = count;
+        this.end = end;
+        this.kind = kind;
+        this.pingPong = null;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `KeyframeLoopKeyframesOptions` with positional values.
+     */
+    public KeyframeLoopKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = count;
+        this.end = end;
+        this.kind = kind;
+        this.pingPong = pingPong;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `KeyframeLoopKeyframesOptions` with positional values.
+     */
+    public KeyframeLoopKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong, Double start) {
+        this.channel = channel;
+        this.commands = commands;
+        this.count = count;
+        this.end = end;
+        this.kind = kind;
+        this.pingPong = pingPong;
+        this.start = start;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

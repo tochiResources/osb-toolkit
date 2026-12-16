@@ -69,6 +69,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EncodeVideoRequest with its required fields.
+        /// </summary>
+        /// <param name="Fps">The Fps value.</param>
+        /// <param name="InputPattern">The InputPattern value.</param>
+        /// <param name="Output">The Output value.</param>
+        public EncodeVideoRequest(double Fps, string InputPattern, string Output)
+        {
+            this.Fps = Fps;
+            this.InputPattern = InputPattern;
+            this.Output = Output;
+        }
+
+        /// <summary>
         /// The video codec (default &#x60;libx264&#x60;).
         /// </summary>
         /// <value>The video codec (default &#x60;libx264&#x60;).</value>

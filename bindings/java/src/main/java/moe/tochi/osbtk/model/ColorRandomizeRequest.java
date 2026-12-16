@@ -83,6 +83,15 @@ public class ColorRandomizeRequest {
   public ColorRandomizeRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorRandomizeRequest} with its required fields populated.
+   *
+   * @param color the color value
+   */
+  public ColorRandomizeRequest(Color4 color) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorRandomizeRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

@@ -73,6 +73,17 @@ public class StrokeRequest {
   public StrokeRequest() {
   }
 
+  /**
+   * Creates a new {@code StrokeRequest} with its required fields populated.
+   *
+   * @param points the points value
+   * @param width the width value
+   */
+  public StrokeRequest(List<Vector2> points, Double width) {
+    this.points = java.util.Objects.requireNonNull(points, "points");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public StrokeRequest closed(@javax.annotation.Nullable Boolean closed) {
     this.closed = closed;
     return this;

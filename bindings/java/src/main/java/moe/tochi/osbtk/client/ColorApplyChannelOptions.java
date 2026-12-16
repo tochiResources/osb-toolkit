@@ -63,6 +63,168 @@ public final class ColorApplyChannelOptions {
     }
 
     /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = null;
+        this.amount = null;
+        this.channel = channel;
+        this.component = null;
+        this.degrees = null;
+        this.op = op;
+        this.other = null;
+        this.space = null;
+        this.value = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = alpha;
+        this.amount = null;
+        this.channel = channel;
+        this.component = null;
+        this.degrees = null;
+        this.op = op;
+        this.other = null;
+        this.space = null;
+        this.value = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = alpha;
+        this.amount = amount;
+        this.channel = channel;
+        this.component = null;
+        this.degrees = null;
+        this.op = op;
+        this.other = null;
+        this.space = null;
+        this.value = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = alpha;
+        this.amount = amount;
+        this.channel = channel;
+        this.component = component;
+        this.degrees = null;
+        this.op = op;
+        this.other = null;
+        this.space = null;
+        this.value = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = alpha;
+        this.amount = amount;
+        this.channel = channel;
+        this.component = component;
+        this.degrees = degrees;
+        this.op = op;
+        this.other = null;
+        this.space = null;
+        this.value = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = alpha;
+        this.amount = amount;
+        this.channel = channel;
+        this.component = component;
+        this.degrees = degrees;
+        this.op = op;
+        this.other = other;
+        this.space = null;
+        this.value = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = alpha;
+        this.amount = amount;
+        this.channel = channel;
+        this.component = component;
+        this.degrees = degrees;
+        this.op = op;
+        this.other = other;
+        this.space = space;
+        this.value = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = alpha;
+        this.amount = amount;
+        this.channel = channel;
+        this.component = component;
+        this.degrees = degrees;
+        this.op = op;
+        this.other = other;
+        this.space = space;
+        this.value = value;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorApplyChannelOptions` with positional values.
+     */
+    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(op, "op");
+        this.alpha = alpha;
+        this.amount = amount;
+        this.channel = channel;
+        this.component = component;
+        this.degrees = degrees;
+        this.op = op;
+        this.other = other;
+        this.space = space;
+        this.value = value;
+        this.weight = weight;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

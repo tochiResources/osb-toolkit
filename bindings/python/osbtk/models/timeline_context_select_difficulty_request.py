@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class TimelineContextSelectDifficultyRequest(BaseModel):
     """
     Wire request for `TimelineContext.selectDifficulty` with its payload fields.
@@ -40,6 +43,19 @@ class TimelineContextSelectDifficultyRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        difficulty: StrictStr = _MODEL_FIELD_UNSET,
+        timeline: TimelineContext = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if difficulty is not _MODEL_FIELD_UNSET:
+            data["difficulty"] = difficulty
+        if timeline is not _MODEL_FIELD_UNSET:
+            data["timeline"] = timeline
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -69,6 +69,19 @@ public class IoWriteTextResult {
   public IoWriteTextResult() {
   }
 
+  /**
+   * Creates a new {@code IoWriteTextResult} with its required fields populated.
+   *
+   * @param content the content value
+   * @param filepath the filepath value
+   * @param written the written value
+   */
+  public IoWriteTextResult(String content, String filepath, Boolean written) {
+    this.content = java.util.Objects.requireNonNull(content, "content");
+    this.filepath = java.util.Objects.requireNonNull(filepath, "filepath");
+    this.written = java.util.Objects.requireNonNull(written, "written");
+  }
+
   public IoWriteTextResult content(@javax.annotation.Nonnull String content) {
     this.content = content;
     return this;

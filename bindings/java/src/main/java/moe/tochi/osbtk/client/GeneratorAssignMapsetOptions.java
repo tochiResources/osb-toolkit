@@ -27,6 +27,36 @@ public final class GeneratorAssignMapsetOptions {
     }
 
     /**
+     * Creates options for `GeneratorAssignMapsetOptions` with positional values.
+     */
+    public GeneratorAssignMapsetOptions(Mapset mapset) {
+        java.util.Objects.requireNonNull(mapset, "mapset");
+        this.mapset = mapset;
+        this.select = null;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorAssignMapsetOptions` with positional values.
+     */
+    public GeneratorAssignMapsetOptions(Mapset mapset, Boolean select) {
+        java.util.Objects.requireNonNull(mapset, "mapset");
+        this.mapset = mapset;
+        this.select = select;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorAssignMapsetOptions` with positional values.
+     */
+    public GeneratorAssignMapsetOptions(Mapset mapset, Boolean select, Integer timeline) {
+        java.util.Objects.requireNonNull(mapset, "mapset");
+        this.mapset = mapset;
+        this.select = select;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

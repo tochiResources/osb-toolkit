@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorOffsetRequest with its required fields.
+        /// </summary>
+        /// <param name="Color">The Color value.</param>
+        /// <param name="Delta">The Delta value.</param>
+        public ColorOffsetRequest(Color4 Color, List<double> Delta)
+        {
+            this.Color = Color;
+            this.Delta = Delta;
+        }
+
+        /// <summary>
         /// The input color.
         /// </summary>
         /// <value>The input color.</value>

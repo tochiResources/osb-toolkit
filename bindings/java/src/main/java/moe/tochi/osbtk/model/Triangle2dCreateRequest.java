@@ -78,6 +78,15 @@ public class Triangle2dCreateRequest {
   public Triangle2dCreateRequest() {
   }
 
+  /**
+   * Creates a new {@code Triangle2dCreateRequest} with its required fields populated.
+   *
+   * @param texturePath the texturePath value
+   */
+  public Triangle2dCreateRequest(String texturePath) {
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+  }
+
   public Triangle2dCreateRequest bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;
     return this;

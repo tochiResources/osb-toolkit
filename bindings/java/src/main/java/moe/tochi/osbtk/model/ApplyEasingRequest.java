@@ -65,6 +65,17 @@ public class ApplyEasingRequest {
   public ApplyEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code ApplyEasingRequest} with its required fields populated.
+   *
+   * @param easing the easing value
+   * @param t the t value
+   */
+  public ApplyEasingRequest(Easing easing, Double t) {
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public ApplyEasingRequest easing(@javax.annotation.Nonnull Easing easing) {
     this.easing = easing;
     return this;

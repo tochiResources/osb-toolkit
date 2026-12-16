@@ -27,6 +27,28 @@ public final class ColorScaleChannelOptions {
     }
 
     /**
+     * Creates options for `ColorScaleChannelOptions` with positional values.
+     */
+    public ColorScaleChannelOptions(Channel2d channel, List<Double> factor) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.channel = channel;
+        this.factor = factor;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorScaleChannelOptions` with positional values.
+     */
+    public ColorScaleChannelOptions(Channel2d channel, List<Double> factor, String space) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.channel = channel;
+        this.factor = factor;
+        this.space = space;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class OptimizeOsuStats(BaseModel):
     """
     The effect of an `.osu` optimization pass.
@@ -40,6 +43,22 @@ class OptimizeOsuStats(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        timing_points_after: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        timing_points_before: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        timing_points_removed: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if timing_points_after is not _MODEL_FIELD_UNSET:
+            data["timing_points_after"] = timing_points_after
+        if timing_points_before is not _MODEL_FIELD_UNSET:
+            data["timing_points_before"] = timing_points_before
+        if timing_points_removed is not _MODEL_FIELD_UNSET:
+            data["timing_points_removed"] = timing_points_removed
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

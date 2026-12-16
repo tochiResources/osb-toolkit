@@ -16,6 +16,20 @@ public final class Mesh3dCreateOptions {
     }
 
     /**
+     * Creates options for `Mesh3dCreateOptions` with positional values.
+     */
+    public Mesh3dCreateOptions() {
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `Mesh3dCreateOptions` with positional values.
+     */
+    public Mesh3dCreateOptions(String name) {
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -27,6 +27,28 @@ public final class CurveSampleOptions {
     }
 
     /**
+     * Creates options for `CurveSampleOptions` with positional values.
+     */
+    public CurveSampleOptions(Integer count, CurveSpec curve) {
+        java.util.Objects.requireNonNull(count, "count");
+        java.util.Objects.requireNonNull(curve, "curve");
+        this.byArcLength = null;
+        this.count = count;
+        this.curve = curve;
+    }
+
+    /**
+     * Creates options for `CurveSampleOptions` with positional values.
+     */
+    public CurveSampleOptions(Integer count, CurveSpec curve, Boolean byArcLength) {
+        java.util.Objects.requireNonNull(count, "count");
+        java.util.Objects.requireNonNull(curve, "curve");
+        this.byArcLength = byArcLength;
+        this.count = count;
+        this.curve = curve;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

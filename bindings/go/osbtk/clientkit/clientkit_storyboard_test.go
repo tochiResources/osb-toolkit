@@ -99,6 +99,30 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	keptOnError.Close()
 }
 
+func TestPositionalOverloads(t *testing.T) {
+	options := osbClient.NewCreateSpriteOptions("sb/dot.png", osbtk.OSBORIGIN_CENTRE)
+	if options.Path != "sb/dot.png" || options.Origin != osbtk.OSBORIGIN_CENTRE {
+		t.Fatalf("positional options: %+v", options)
+	}
+	var captured *osbClientRuntime.Generator
+	err := clientkit.CreateStoryboardWithSize(800, 600, func(instance *osbClientRuntime.Generator) error {
+		captured = instance
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if captured == nil || !captured.Closed() {
+		t.Fatal("runtime was not closed after CreateStoryboardWithSize")
+	}
+	err = clientkit.CreateStoryboardWithWidth(640, func(instance *osbClientRuntime.Generator) error {
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestScene2dValueOps(t *testing.T) {
 	client := newClient(t)
 	ctx := context.Background()

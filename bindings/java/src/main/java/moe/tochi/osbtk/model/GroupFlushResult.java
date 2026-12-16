@@ -59,6 +59,15 @@ public class GroupFlushResult {
   public GroupFlushResult() {
   }
 
+  /**
+   * Creates a new {@code GroupFlushResult} with its required fields populated.
+   *
+   * @param removed the removed value
+   */
+  public GroupFlushResult(Integer removed) {
+    this.removed = java.util.Objects.requireNonNull(removed, "removed");
+  }
+
   public GroupFlushResult removed(@javax.annotation.Nonnull Integer removed) {
     this.removed = removed;
     return this;

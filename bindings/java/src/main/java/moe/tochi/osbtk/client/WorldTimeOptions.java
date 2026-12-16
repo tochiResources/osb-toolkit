@@ -22,6 +22,24 @@ public final class WorldTimeOptions {
     }
 
     /**
+     * Creates options for `WorldTimeOptions` with positional values.
+     */
+    public WorldTimeOptions(World world) {
+        java.util.Objects.requireNonNull(world, "world");
+        this.time = null;
+        this.world = world;
+    }
+
+    /**
+     * Creates options for `WorldTimeOptions` with positional values.
+     */
+    public WorldTimeOptions(World world, Double time) {
+        java.util.Objects.requireNonNull(world, "world");
+        this.time = time;
+        this.world = world;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

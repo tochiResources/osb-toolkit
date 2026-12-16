@@ -64,6 +64,17 @@ public class RandomRequest {
   public RandomRequest() {
   }
 
+  /**
+   * Creates a new {@code RandomRequest} with its required fields populated.
+   *
+   * @param max the max value
+   * @param min the min value
+   */
+  public RandomRequest(Double max, Double min) {
+    this.max = java.util.Objects.requireNonNull(max, "max");
+    this.min = java.util.Objects.requireNonNull(min, "min");
+  }
+
   public RandomRequest max(@javax.annotation.Nonnull Double max) {
     this.max = max;
     return this;

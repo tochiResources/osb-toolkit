@@ -22,6 +22,24 @@ public final class ExportOsbOptions {
     }
 
     /**
+     * Creates options for `ExportOsbOptions` with positional values.
+     */
+    public ExportOsbOptions(String text) {
+        java.util.Objects.requireNonNull(text, "text");
+        this.exportSettings = null;
+        this.text = text;
+    }
+
+    /**
+     * Creates options for `ExportOsbOptions` with positional values.
+     */
+    public ExportOsbOptions(String text, ExportSettings exportSettings) {
+        java.util.Objects.requireNonNull(text, "text");
+        this.exportSettings = exportSettings;
+        this.text = text;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

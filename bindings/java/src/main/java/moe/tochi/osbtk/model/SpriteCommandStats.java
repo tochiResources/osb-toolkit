@@ -152,6 +152,51 @@ public class SpriteCommandStats {
   public SpriteCommandStats() {
   }
 
+  /**
+   * Creates a new {@code SpriteCommandStats} with its required fields populated.
+   *
+   * @param byKind the byKind value
+   * @param commandCost the commandCost value
+   * @param commandCount the commandCount value
+   * @param endTime the endTime value
+   * @param hasAnchorCommand the hasAnchorCommand value
+   * @param hasColorCommand the hasColorCommand value
+   * @param hasFadeCommand the hasFadeCommand value
+   * @param hasIncompatibleCommands the hasIncompatibleCommands value
+   * @param hasMoveCommand the hasMoveCommand value
+   * @param hasMoveXCommand the hasMoveXCommand value
+   * @param hasMoveYCommand the hasMoveYCommand value
+   * @param hasOverlappedCommands the hasOverlappedCommands value
+   * @param hasParameterCommand the hasParameterCommand value
+   * @param hasRotateCommand the hasRotateCommand value
+   * @param hasScaleCommand the hasScaleCommand value
+   * @param hasScaleVecCommand the hasScaleVecCommand value
+   * @param loopCount the loopCount value
+   * @param startTime the startTime value
+   * @param triggerCount the triggerCount value
+   */
+  public SpriteCommandStats(List<CommandKindStats> byKind, Double commandCost, Integer commandCount, Double endTime, Boolean hasAnchorCommand, Boolean hasColorCommand, Boolean hasFadeCommand, Boolean hasIncompatibleCommands, Boolean hasMoveCommand, Boolean hasMoveXCommand, Boolean hasMoveYCommand, Boolean hasOverlappedCommands, Boolean hasParameterCommand, Boolean hasRotateCommand, Boolean hasScaleCommand, Boolean hasScaleVecCommand, Integer loopCount, Double startTime, Integer triggerCount) {
+    this.byKind = java.util.Objects.requireNonNull(byKind, "byKind");
+    this.commandCost = java.util.Objects.requireNonNull(commandCost, "commandCost");
+    this.commandCount = java.util.Objects.requireNonNull(commandCount, "commandCount");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.hasAnchorCommand = java.util.Objects.requireNonNull(hasAnchorCommand, "hasAnchorCommand");
+    this.hasColorCommand = java.util.Objects.requireNonNull(hasColorCommand, "hasColorCommand");
+    this.hasFadeCommand = java.util.Objects.requireNonNull(hasFadeCommand, "hasFadeCommand");
+    this.hasIncompatibleCommands = java.util.Objects.requireNonNull(hasIncompatibleCommands, "hasIncompatibleCommands");
+    this.hasMoveCommand = java.util.Objects.requireNonNull(hasMoveCommand, "hasMoveCommand");
+    this.hasMoveXCommand = java.util.Objects.requireNonNull(hasMoveXCommand, "hasMoveXCommand");
+    this.hasMoveYCommand = java.util.Objects.requireNonNull(hasMoveYCommand, "hasMoveYCommand");
+    this.hasOverlappedCommands = java.util.Objects.requireNonNull(hasOverlappedCommands, "hasOverlappedCommands");
+    this.hasParameterCommand = java.util.Objects.requireNonNull(hasParameterCommand, "hasParameterCommand");
+    this.hasRotateCommand = java.util.Objects.requireNonNull(hasRotateCommand, "hasRotateCommand");
+    this.hasScaleCommand = java.util.Objects.requireNonNull(hasScaleCommand, "hasScaleCommand");
+    this.hasScaleVecCommand = java.util.Objects.requireNonNull(hasScaleVecCommand, "hasScaleVecCommand");
+    this.loopCount = java.util.Objects.requireNonNull(loopCount, "loopCount");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+    this.triggerCount = java.util.Objects.requireNonNull(triggerCount, "triggerCount");
+  }
+
   public SpriteCommandStats byKind(@javax.annotation.Nonnull List<CommandKindStats> byKind) {
     this.byKind = byKind;
     return this;

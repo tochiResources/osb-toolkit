@@ -32,6 +32,20 @@ public final class TimingTickOptions {
     }
 
     /**
+     * Creates options for `TimingTickOptions` with positional values.
+     */
+    public TimingTickOptions(Beatmap beatmap, Double endTime, Integer snapDivisor, Double startTime) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(snapDivisor, "snapDivisor");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        this.beatmap = beatmap;
+        this.endTime = endTime;
+        this.snapDivisor = snapDivisor;
+        this.startTime = startTime;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

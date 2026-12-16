@@ -165,6 +165,53 @@ public class HitObject {
   public HitObject() {
   }
 
+  /**
+   * Creates a new {@code HitObject} with its required fields populated.
+   *
+   * @param additions the additions value
+   * @param additionsSampleSet the additionsSampleSet value
+   * @param color the color value
+   * @param colorIndex the colorIndex value
+   * @param comboIndex the comboIndex value
+   * @param comboOffset the comboOffset value
+   * @param customSampleSet the customSampleSet value
+   * @param endPosition the endPosition value
+   * @param endTime the endTime value
+   * @param flags the flags value
+   * @param kind the kind value
+   * @param newCombo the newCombo value
+   * @param samplePath the samplePath value
+   * @param sampleSet the sampleSet value
+   * @param stackHeight the stackHeight value
+   * @param stackOffset the stackOffset value
+   * @param startTime the startTime value
+   * @param volume the volume value
+   * @param x the x value
+   * @param y the y value
+   */
+  public HitObject(Integer additions, SampleSet additionsSampleSet, Color4 color, Integer colorIndex, Integer comboIndex, Integer comboOffset, Integer customSampleSet, Vector2 endPosition, Double endTime, Integer flags, HitObjectKind kind, Boolean newCombo, String samplePath, SampleSet sampleSet, Integer stackHeight, Vector2 stackOffset, Double startTime, Double volume, Double x, Double y) {
+    this.additions = java.util.Objects.requireNonNull(additions, "additions");
+    this.additionsSampleSet = java.util.Objects.requireNonNull(additionsSampleSet, "additionsSampleSet");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.colorIndex = java.util.Objects.requireNonNull(colorIndex, "colorIndex");
+    this.comboIndex = java.util.Objects.requireNonNull(comboIndex, "comboIndex");
+    this.comboOffset = java.util.Objects.requireNonNull(comboOffset, "comboOffset");
+    this.customSampleSet = java.util.Objects.requireNonNull(customSampleSet, "customSampleSet");
+    this.endPosition = java.util.Objects.requireNonNull(endPosition, "endPosition");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.flags = java.util.Objects.requireNonNull(flags, "flags");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.newCombo = java.util.Objects.requireNonNull(newCombo, "newCombo");
+    this.samplePath = java.util.Objects.requireNonNull(samplePath, "samplePath");
+    this.sampleSet = java.util.Objects.requireNonNull(sampleSet, "sampleSet");
+    this.stackHeight = java.util.Objects.requireNonNull(stackHeight, "stackHeight");
+    this.stackOffset = java.util.Objects.requireNonNull(stackOffset, "stackOffset");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+    this.volume = java.util.Objects.requireNonNull(volume, "volume");
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+  }
+
   public HitObject additions(@javax.annotation.Nonnull Integer additions) {
     this.additions = additions;
     return this;

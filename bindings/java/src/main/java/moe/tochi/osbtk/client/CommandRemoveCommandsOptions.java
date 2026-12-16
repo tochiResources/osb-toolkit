@@ -33,6 +33,50 @@ public final class CommandRemoveCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandRemoveCommandsOptions` with positional values.
+     */
+    public CommandRemoveCommandsOptions(List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.end = null;
+        this.kind = null;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `CommandRemoveCommandsOptions` with positional values.
+     */
+    public CommandRemoveCommandsOptions(List<StoryboardCommand> commands, Double end) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.end = end;
+        this.kind = null;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `CommandRemoveCommandsOptions` with positional values.
+     */
+    public CommandRemoveCommandsOptions(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.end = end;
+        this.kind = kind;
+        this.start = null;
+    }
+
+    /**
+     * Creates options for `CommandRemoveCommandsOptions` with positional values.
+     */
+    public CommandRemoveCommandsOptions(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.end = end;
+        this.kind = kind;
+        this.start = start;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

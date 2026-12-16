@@ -65,6 +65,17 @@ public class ColorRotateHueRequest {
   public ColorRotateHueRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorRotateHueRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param degrees the degrees value
+   */
+  public ColorRotateHueRequest(Color4 color, Double degrees) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.degrees = java.util.Objects.requireNonNull(degrees, "degrees");
+  }
+
   public ColorRotateHueRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

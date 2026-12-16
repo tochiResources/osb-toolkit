@@ -66,6 +66,17 @@ public class Scene2dAddChildRequest {
   public Scene2dAddChildRequest() {
   }
 
+  /**
+   * Creates a new {@code Scene2dAddChildRequest} with its required fields populated.
+   *
+   * @param child the child value
+   * @param scene the scene value
+   */
+  public Scene2dAddChildRequest(Node2d child, Scene2d scene) {
+    this.child = java.util.Objects.requireNonNull(child, "child");
+    this.scene = java.util.Objects.requireNonNull(scene, "scene");
+  }
+
   public Scene2dAddChildRequest child(@javax.annotation.Nonnull Node2d child) {
     this.child = child;
     return this;

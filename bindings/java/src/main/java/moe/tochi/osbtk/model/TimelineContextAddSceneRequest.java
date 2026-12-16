@@ -66,6 +66,17 @@ public class TimelineContextAddSceneRequest {
   public TimelineContextAddSceneRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextAddSceneRequest} with its required fields populated.
+   *
+   * @param scene the scene value
+   * @param timeline the timeline value
+   */
+  public TimelineContextAddSceneRequest(Scene scene, TimelineContext timeline) {
+    this.scene = java.util.Objects.requireNonNull(scene, "scene");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineContextAddSceneRequest scene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
     return this;

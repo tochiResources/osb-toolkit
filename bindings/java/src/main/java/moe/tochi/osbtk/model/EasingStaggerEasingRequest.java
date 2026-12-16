@@ -64,6 +64,17 @@ public class EasingStaggerEasingRequest {
   public EasingStaggerEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingStaggerEasingRequest} with its required fields populated.
+   *
+   * @param index the index value
+   * @param step the step value
+   */
+  public EasingStaggerEasingRequest(Integer index, Double step) {
+    this.index = java.util.Objects.requireNonNull(index, "index");
+    this.step = java.util.Objects.requireNonNull(step, "step");
+  }
+
   public EasingStaggerEasingRequest index(@javax.annotation.Nonnull Integer index) {
     this.index = index;
     return this;

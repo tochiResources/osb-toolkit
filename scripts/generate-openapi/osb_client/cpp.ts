@@ -7,6 +7,7 @@ import {
   isBindingProperty,
   operationSummary,
   optionFor,
+  orderedProperties,
   readContract,
   refName,
   snake,
@@ -1547,6 +1548,112 @@ interface CppMethodInfo {
   body: string;
 }
 
+function cppOptionFieldLookup(
+  option: OptionModel,
+  contract: Contract,
+  useTypedSources: Set<string>
+): Map<string, CppField> {
+  const fields: CppField[] = useTypedSources.has(option.source)
+    ? typedFields(option, contract).map(field => ({
+        name: field.name,
+        type: field.type,
+        doc: field.doc,
+      }))
+    : cppFields(option.source, contract);
+  const lookup = new Map<string, CppField>();
+  for (const field of fields) {
+    const base = field.name.replace(/_json$/, '');
+    const property =
+      option.properties.find(candidate => snake(candidate.name) === field.name) ??
+      option.properties.find(candidate => snake(candidate.name) === base) ??
+      option.properties.find(candidate => candidate.name === snakeToCamel(base)) ??
+      option.properties.find(candidate => candidate.name === snakeToCamel(field.name));
+    if (property) lookup.set(property.name, field);
+  }
+  for (const property of option.properties) {
+    if (!lookup.has(property.name)) {
+      const direct = fields.find(field => field.name === snake(property.name));
+      if (direct) lookup.set(property.name, direct);
+    }
+  }
+  return lookup;
+}
+
+function cppPositionalSignature(
+  option: OptionModel,
+  subset: OptionProperty[],
+  lookup: Map<string, CppField>
+): { params: string; assignments: string[] } {
+  const params: string[] = [];
+  const assignments: string[] = [];
+  for (const property of subset) {
+    const field = lookup.get(property.name);
+    if (!field) {
+      throw new Error(`osb_client (cpp): missing field for ${option.name}.${property.name}`);
+    }
+    const param = cppIdentifier(snake(property.name));
+    params.push(`${field.type} ${param}`);
+    assignments.push(`    options.${cppIdentifier(field.name)} = ${param};`);
+  }
+  return { params: params.join(', '), assignments };
+}
+
+function cppPositionalOverloads(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  info: CppMethodInfo,
+  contract: Contract,
+  runtime: boolean,
+  useTypedSources: Set<string>
+): { decls: string[]; defs: string[] } {
+  if (!option || option.properties.length === 0) return { decls: [], defs: [] };
+  if (runtime && tag === 'Generator' && (op.name === 'getLayer' || op.name === 'createGroup')) {
+    return { decls: [], defs: [] };
+  }
+  const lookup = cppOptionFieldLookup(option, contract, useTypedSources);
+  const allProperties = orderedProperties(option);
+  const missing = allProperties.filter(property => !lookup.has(property.name));
+  if (missing.some(property => property.required)) {
+    console.warn(
+      `osb_client (cpp): skipping positional overloads for ${option.name}; unmapped required fields: ${missing
+        .filter(property => property.required)
+        .map(property => property.name)
+        .join(', ')}`
+    );
+    return { decls: [], defs: [] };
+  }
+  const order = allProperties.filter(property => lookup.has(property.name));
+  const requiredCount = order.filter(property => property.required).length;
+  const start = requiredCount === 0 ? 0 : requiredCount;
+  const decls: string[] = [];
+  const defs: string[] = [];
+  for (let arity = start; arity <= order.length; arity++) {
+    const subset = order.slice(0, arity);
+    if (arity === 1) {
+      const property = subset[0]!;
+      const field = lookup.get(property.name)!;
+      const condition = `std::enable_if_t<std::is_constructible_v<${field.type}, T>, int>`;
+      decls.push(
+        `${info.doc}    template <typename T, ${condition} = 0> ${runtime ? '' : 'static '}${info.result} ${info.name}(T&& value);`
+      );
+      defs.push(
+        `template <typename T, ${condition}> inline ${info.result} ${tag}Base::${info.name}(T&& value) {\n    ${option.name} positional_options;\n    positional_options.${cppIdentifier(field.name)} = std::forward<T>(value);\n    ${info.result === 'void' ? '' : 'return '}${info.name}(positional_options);\n}`
+      );
+      continue;
+    }
+    const { params, assignments } = cppPositionalSignature(option, subset, lookup);
+    decls.push(`${info.doc}    ${runtime ? '' : 'static '}${info.result} ${info.name}(${params});`);
+    const renamedAssignments = assignments.map(line =>
+      line.replace(/\boptions\./, 'positional_options.')
+    );
+    defs.push(
+      `inline ${info.result} ${tag}Base::${info.name}(${params}) {\n    ${option.name} positional_options;\n${renamedAssignments.join('\n')}${renamedAssignments.length ? '\n' : ''}    ${info.result === 'void' ? '' : 'return '}${info.name}(positional_options);\n}`
+    );
+  }
+  return { decls, defs };
+}
+
 function cppMethodInfo(
   tag: string,
   op: Operation,
@@ -1636,14 +1743,28 @@ function emitBaseClass(
   tag: string,
   operations: Operation[],
   contract: Contract,
-  runtime: boolean
+  runtime: boolean,
+  useTypedSources: Set<string>
 ): string {
   const methods = operations
     .filter(op => !isCppGeneratorLookup(tag, op))
     .map(op => {
-      const info = cppMethodInfo(tag, op, optionFor(contract, op), runtime);
+      const option = optionFor(contract, op);
+      const info = cppMethodInfo(tag, op, option, runtime);
       const virtual = runtime && tag === 'Generator' && op.name === 'generate' ? 'virtual ' : '';
-      return `${info.doc}    ${runtime ? virtual : 'static '}${info.result} ${info.name}(${info.params})${info.isConst ? ' const' : ''};`;
+      const overloads = cppPositionalOverloads(
+        tag,
+        op,
+        option,
+        info,
+        contract,
+        runtime,
+        useTypedSources
+      );
+      return [
+        `${info.doc}    ${runtime ? virtual : 'static '}${info.result} ${info.name}(${info.params})${info.isConst ? ' const' : ''};`,
+        ...overloads.decls,
+      ].join('\n\n');
     })
     .join('\n\n');
   const hooks = runtime ? cppRuntimeHooks(tag) : '';
@@ -1656,6 +1777,10 @@ function emitBaseClass(
     Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
     /// Resolve a layer by index with an optional osu! layer filter.
     Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
+    /// Resolve or create a layer by name and create a nested child group beneath it.
+    Group create_group(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
+    /// Resolve a layer by index and create a nested child group beneath it.
+    Group create_group(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
     /// Find a generator world by index.
     Json get_world(int index);
     /// Find a generator world by name.
@@ -1914,15 +2039,28 @@ function emitBaseDefinitions(
   tag: string,
   operations: Operation[],
   contract: Contract,
-  runtime: boolean
+  runtime: boolean,
+  useTypedSources: Set<string>
 ): string {
-  const methods = operations
-    .filter(op => !isCppGeneratorLookup(tag, op))
-    .map(op => {
-      const info = cppMethodInfo(tag, op, optionFor(contract, op), runtime);
-      return `inline ${info.result} ${tag}Base::${info.name}(${info.params})${info.isConst ? ' const' : ''} {\n${indent(info.body, 4)}\n}`;
-    })
-    .join('\n\n');
+  const definitions: string[] = [];
+  for (const op of operations.filter(op => !isCppGeneratorLookup(tag, op))) {
+    const option = optionFor(contract, op);
+    const info = cppMethodInfo(tag, op, option, runtime);
+    definitions.push(
+      `inline ${info.result} ${tag}Base::${info.name}(${info.params})${info.isConst ? ' const' : ''} {\n${indent(info.body, 4)}\n}`
+    );
+    const overloads = cppPositionalOverloads(
+      tag,
+      op,
+      option,
+      info,
+      contract,
+      runtime,
+      useTypedSources
+    );
+    definitions.push(...overloads.defs);
+  }
+  const methods = definitions.join('\n\n');
   if (tag !== 'Generator') return methods;
   const lookupOps = [
     'getWorld',
@@ -1959,6 +2097,20 @@ inline Layer GeneratorBase::get_layer(int index, std::optional<sdk::OsbLayer> os
     options.index = index;
     options.osb_layer = osb_layer;
     return get_layer(options);
+}
+
+inline Group GeneratorBase::create_group(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
+    LayerHandleOptions options;
+    options.name = name;
+    options.osb_layer = osb_layer;
+    return create_group(options);
+}
+
+inline Group GeneratorBase::create_group(int index, std::optional<sdk::OsbLayer> osb_layer) {
+    LayerHandleOptions options;
+    options.index = index;
+    options.osb_layer = osb_layer;
+    return create_group(options);
 }
 
 inline Group GeneratorBase::get_group(int index) {
@@ -2069,7 +2221,7 @@ export function emitCppOsbClient(): void {
     )}\n/// Forward declaration of the abstract effect generator.\nclass EffectGenerator;`;
   const baseText = allTags
     .map(({ tag, runtime }) =>
-      emitBaseClass(tag, contract.operations.get(tag) ?? [], contract, runtime)
+      emitBaseClass(tag, contract.operations.get(tag) ?? [], contract, runtime, useTypedSources)
     )
     .join('\n\n');
   const effectGeneratorClass = `/// The abstract effect-script generator mirroring the concrete Generator.
@@ -2109,7 +2261,13 @@ public:
   ].join('\n\n');
   const baseDefinitionText = allTags
     .map(({ tag, runtime }) =>
-      emitBaseDefinitions(tag, contract.operations.get(tag) ?? [], contract, runtime)
+      emitBaseDefinitions(
+        tag,
+        contract.operations.get(tag) ?? [],
+        contract,
+        runtime,
+        useTypedSources
+      )
     )
     .join('\n\n');
 
@@ -2125,6 +2283,7 @@ public:
 #include <memory>
 #include <optional>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -2338,6 +2497,25 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
     converted.dispose = options.dispose;
     converted.filesystem = options.filesystem;
     return create_storyboard(library, converted, std::forward<Callback>(callback));
+}
+
+/// Creates a runtime of \`width\` by \`height\` pixels, runs \`callback\` with it and
+/// destroys the runtime afterwards, including when \`callback\` throws.
+template <typename Callback>
+auto create_storyboard(const Library& library, double width, double height, Callback&& callback)
+    -> decltype(callback(std::declval<Generator&>())) {
+    StoryboardOptions options;
+    options.width = width;
+    options.height = height;
+    return create_storyboard(library, options, std::forward<Callback>(callback));
+}
+
+/// Creates a runtime of \`width\` pixels and the default height, runs \`callback\`
+/// with it and destroys the runtime afterwards, including when \`callback\` throws.
+template <typename Callback>
+auto create_storyboard(const Library& library, double width, Callback&& callback)
+    -> decltype(callback(std::declval<Generator&>())) {
+    return create_storyboard(library, width, 480.0, std::forward<Callback>(callback));
 }
 
 /// Creates a runtime, runs \`callback\` with it and destroys the runtime

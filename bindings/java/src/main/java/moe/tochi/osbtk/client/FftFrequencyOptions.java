@@ -21,6 +21,30 @@ public final class FftFrequencyOptions {
     }
 
     /**
+     * Creates options for `FftFrequencyOptions` with positional values.
+     */
+    public FftFrequencyOptions() {
+        this.customFrequency = null;
+        this.path = null;
+    }
+
+    /**
+     * Creates options for `FftFrequencyOptions` with positional values.
+     */
+    public FftFrequencyOptions(Double customFrequency) {
+        this.customFrequency = customFrequency;
+        this.path = null;
+    }
+
+    /**
+     * Creates options for `FftFrequencyOptions` with positional values.
+     */
+    public FftFrequencyOptions(Double customFrequency, String path) {
+        this.customFrequency = customFrequency;
+        this.path = path;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

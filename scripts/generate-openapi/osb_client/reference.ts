@@ -161,7 +161,13 @@ struct per request and one client per tag.
 - \`osb_client::create_storyboard\` / \`create_storyboard_with\` run a callback with
   a live \`Generator\` and drop it afterwards unless \`dispose: false\` is set on
   \`StoryboardOptions\` (which composes \`context: GeneratorContextOptions\` with
-  \`dispose\`), including on errors and panics.
+  \`dispose\`), including on errors and panics. \`create_storyboard_with\` accepts
+  anything convertible into \`StoryboardOptions\`, including a width or a
+  \`(width, height)\` tuple.
+- Every \`<X>Options\` struct provides \`new(required fields)\` plus \`From\`
+  conversions for its required-field tuple (and \`From<T>\` for single-field
+  options), so generated operations accept options or their required values
+  positionally through \`impl Into<XOptions>\`.
 
 \`\`\`rust
 use osb_sdk::osb_client::*;
@@ -225,7 +231,12 @@ const cppDoc = `# C++ osb_client header
 - \`osbtk::osb_client::create_storyboard\` runs a callback with a live
   \`Generator&\` and destroys it afterwards unless \`dispose: false\` is set on
   \`StoryboardOptions\` (which inherits \`GeneratorContextOptions\`), including
-  when the callback throws.
+  when the callback throws. It also accepts the resolution positionally as
+  \`create_storyboard(library, width, height, callback)\`.
+- Generated operations provide positional overloads for their required fields
+  (and the remaining positional arities) before the \`<X>Options\` overload;
+  existing aggregate initialization with \`{...}\` continues to work for options
+  and model structs.
 
 \`\`\`cpp
 osbtk::Library library(path);
@@ -295,6 +306,11 @@ export function emitOsbClientDocs(): void {
             'new Generator()',
             'new Generator(width: number, height?: number)',
             'new Generator(options: GeneratorOptions)',
+            '',
+            'createStoryboard(callback)',
+            'createStoryboard(width: number, callback)',
+            'createStoryboard(width: number, height: number, callback)',
+            'createStoryboard(options: StoryboardOptions, callback)',
             '```',
             '',
             '**Options - `GeneratorOptions`**',
@@ -478,11 +494,13 @@ export function emitOsbClientDocs(): void {
       'runtime client; remember to dispose or close it after use. Other runtime',
       'clients are abstract and returned by factory methods.',
       '',
-      'Every options-based method takes the individual values positionally',
+      'Every options-based operation takes the required fields positionally',
       '(ordered by ascending arity), then the `<X>Options` form. TypeScript, C#,',
-      'Java and Python emit real overloads; Go has no overloading and uses the',
-      'options form (or a single lookup argument for generator object getters).',
-      'Single-field results are unwrapped: `OkResult` is',
+      'Java, Python and C++ emit real overloads and positional constructors for',
+      'required fields; Rust provides `Options::new(...)`/`From` conversions and',
+      'Go provides `New<X>Options(...)` constructors plus scoped helper variants',
+      'because those languages do not overload. Single-field results are',
+      'unwrapped: `OkResult` is',
       '`void`, `BoolResult` a boolean, scalar wrappers a number, and so on.',
       '',
       '## Runtime',

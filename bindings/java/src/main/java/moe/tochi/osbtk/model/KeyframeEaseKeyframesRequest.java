@@ -86,6 +86,15 @@ public class KeyframeEaseKeyframesRequest {
   public KeyframeEaseKeyframesRequest() {
   }
 
+  /**
+   * Creates a new {@code KeyframeEaseKeyframesRequest} with its required fields populated.
+   *
+   * @param easing the easing value
+   */
+  public KeyframeEaseKeyframesRequest(Easing easing) {
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+  }
+
   public KeyframeEaseKeyframesRequest channel(@javax.annotation.Nullable Channel2d channel) {
     this.channel = channel;
     return this;

@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ControlPoint(BaseModel):
     """
     A timing or difficulty control point.
@@ -49,6 +52,49 @@ class ControlPoint(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        beat_duration: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        beat_per_measure: StrictInt = _MODEL_FIELD_UNSET,
+        bpm: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        custom_sample_set: StrictInt = _MODEL_FIELD_UNSET,
+        effect_flags: StrictInt = _MODEL_FIELD_UNSET,
+        is_kiai: StrictBool = _MODEL_FIELD_UNSET,
+        omit_first_bar_line: StrictBool = _MODEL_FIELD_UNSET,
+        sample_set: SampleSet = _MODEL_FIELD_UNSET,
+        speed_multiplier: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        timing_change: StrictBool = _MODEL_FIELD_UNSET,
+        volume: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if beat_duration is not _MODEL_FIELD_UNSET:
+            data["beat_duration"] = beat_duration
+        if beat_per_measure is not _MODEL_FIELD_UNSET:
+            data["beat_per_measure"] = beat_per_measure
+        if bpm is not _MODEL_FIELD_UNSET:
+            data["bpm"] = bpm
+        if custom_sample_set is not _MODEL_FIELD_UNSET:
+            data["custom_sample_set"] = custom_sample_set
+        if effect_flags is not _MODEL_FIELD_UNSET:
+            data["effect_flags"] = effect_flags
+        if is_kiai is not _MODEL_FIELD_UNSET:
+            data["is_kiai"] = is_kiai
+        if omit_first_bar_line is not _MODEL_FIELD_UNSET:
+            data["omit_first_bar_line"] = omit_first_bar_line
+        if sample_set is not _MODEL_FIELD_UNSET:
+            data["sample_set"] = sample_set
+        if speed_multiplier is not _MODEL_FIELD_UNSET:
+            data["speed_multiplier"] = speed_multiplier
+        if time is not _MODEL_FIELD_UNSET:
+            data["time"] = time
+        if timing_change is not _MODEL_FIELD_UNSET:
+            data["timing_change"] = timing_change
+        if volume is not _MODEL_FIELD_UNSET:
+            data["volume"] = volume
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

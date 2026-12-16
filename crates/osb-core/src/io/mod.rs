@@ -231,7 +231,7 @@ impl MemoryFs {
         if self.dirs.contains(&key) {
             return Err(Error::new(
                 path,
-                std::io::Error::new(std::io::ErrorKind::Other, "cannot write a directory"),
+                std::io::Error::other("cannot write a directory"),
             ));
         }
         if let Some(parent) = Self::parent(&key) {
@@ -261,10 +261,7 @@ impl MemoryFs {
     fn create_dir_all(&mut self, path: &Path) -> Result<()> {
         let key = Self::key(path);
         if self.files.contains_key(&key) {
-            return Err(Error::new(
-                path,
-                std::io::Error::new(std::io::ErrorKind::Other, "path is a file"),
-            ));
+            return Err(Error::new(path, std::io::Error::other("path is a file")));
         }
         self.ensure_dir(&key);
         Ok(())
@@ -439,10 +436,7 @@ fn display(path: &Path) -> String {
 }
 
 fn host_error(path: &Path, message: String) -> Error {
-    Error::new(
-        path,
-        std::io::Error::new(std::io::ErrorKind::Other, message),
-    )
+    Error::new(path, std::io::Error::other(message))
 }
 
 #[cfg(target_arch = "wasm32")]

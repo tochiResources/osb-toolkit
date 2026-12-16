@@ -79,6 +79,15 @@ public class CommandRemoveCommandsRequest {
   public CommandRemoveCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandRemoveCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandRemoveCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandRemoveCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

@@ -27,6 +27,28 @@ public final class CurvePointOptions {
     }
 
     /**
+     * Creates options for `CurvePointOptions` with positional values.
+     */
+    public CurvePointOptions(CurveSpec curve, Double t) {
+        java.util.Objects.requireNonNull(curve, "curve");
+        java.util.Objects.requireNonNull(t, "t");
+        this.byArcLength = null;
+        this.curve = curve;
+        this.t = t;
+    }
+
+    /**
+     * Creates options for `CurvePointOptions` with positional values.
+     */
+    public CurvePointOptions(CurveSpec curve, Double t, Boolean byArcLength) {
+        java.util.Objects.requireNonNull(curve, "curve");
+        java.util.Objects.requireNonNull(t, "t");
+        this.byArcLength = byArcLength;
+        this.curve = curve;
+        this.t = t;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

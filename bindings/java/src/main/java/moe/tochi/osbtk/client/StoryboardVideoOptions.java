@@ -76,6 +76,222 @@ public final class StoryboardVideoOptions {
     }
 
     /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = null;
+        this.crf = null;
+        this.end = null;
+        this.fps = null;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.start = null;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = audioPath;
+        this.crf = null;
+        this.end = null;
+        this.fps = null;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.start = null;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = audioPath;
+        this.crf = crf;
+        this.end = null;
+        this.fps = null;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.start = null;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = audioPath;
+        this.crf = crf;
+        this.end = end;
+        this.fps = null;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.start = null;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = audioPath;
+        this.crf = crf;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = null;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.start = null;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = audioPath;
+        this.crf = crf;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = pixelFormat;
+        this.resolutionX = null;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.start = null;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = audioPath;
+        this.crf = crf;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = pixelFormat;
+        this.resolutionX = resolutionX;
+        this.resolutionY = null;
+        this.resourceDir = resourceDir;
+        this.start = null;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = audioPath;
+        this.crf = crf;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = pixelFormat;
+        this.resolutionX = resolutionX;
+        this.resolutionY = resolutionY;
+        this.resourceDir = resourceDir;
+        this.start = null;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY, Double start) {
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(width, "width");
+        this.audioPath = audioPath;
+        this.crf = crf;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.output = output;
+        this.pixelFormat = pixelFormat;
+        this.resolutionX = resolutionX;
+        this.resolutionY = resolutionY;
+        this.resourceDir = resourceDir;
+        this.start = start;
+        this.text = text;
+        this.width = width;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

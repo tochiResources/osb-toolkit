@@ -70,6 +70,19 @@ public class EasingComposeEasingRequest {
   public EasingComposeEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingComposeEasingRequest} with its required fields populated.
+   *
+   * @param inner the inner value
+   * @param outer the outer value
+   * @param t the t value
+   */
+  public EasingComposeEasingRequest(Easing inner, Easing outer, Double t) {
+    this.inner = java.util.Objects.requireNonNull(inner, "inner");
+    this.outer = java.util.Objects.requireNonNull(outer, "outer");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public EasingComposeEasingRequest inner(@javax.annotation.Nonnull Easing inner) {
     this.inner = inner;
     return this;

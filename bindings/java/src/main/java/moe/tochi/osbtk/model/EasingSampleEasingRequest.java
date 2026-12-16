@@ -66,6 +66,15 @@ public class EasingSampleEasingRequest {
   public EasingSampleEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingSampleEasingRequest} with its required fields populated.
+   *
+   * @param easing the easing value
+   */
+  public EasingSampleEasingRequest(Easing easing) {
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+  }
+
   public EasingSampleEasingRequest count(@javax.annotation.Nullable Integer count) {
     this.count = count;
     return this;

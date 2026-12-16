@@ -32,6 +32,50 @@ public final class GroupClearCommandsOptions {
     }
 
     /**
+     * Creates options for `GroupClearCommandsOptions` with positional values.
+     */
+    public GroupClearCommandsOptions(StoryboardCommandKind kind) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.cleanCut = null;
+        this.fromTime = null;
+        this.kind = kind;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `GroupClearCommandsOptions` with positional values.
+     */
+    public GroupClearCommandsOptions(StoryboardCommandKind kind, Boolean cleanCut) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.cleanCut = cleanCut;
+        this.fromTime = null;
+        this.kind = kind;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `GroupClearCommandsOptions` with positional values.
+     */
+    public GroupClearCommandsOptions(StoryboardCommandKind kind, Boolean cleanCut, Double fromTime) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.cleanCut = cleanCut;
+        this.fromTime = fromTime;
+        this.kind = kind;
+        this.toTime = null;
+    }
+
+    /**
+     * Creates options for `GroupClearCommandsOptions` with positional values.
+     */
+    public GroupClearCommandsOptions(StoryboardCommandKind kind, Boolean cleanCut, Double fromTime, Double toTime) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.cleanCut = cleanCut;
+        this.fromTime = fromTime;
+        this.kind = kind;
+        this.toTime = toTime;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

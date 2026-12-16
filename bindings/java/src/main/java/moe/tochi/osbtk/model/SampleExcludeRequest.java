@@ -69,6 +69,19 @@ public class SampleExcludeRequest {
   public SampleExcludeRequest() {
   }
 
+  /**
+   * Creates a new {@code SampleExcludeRequest} with its required fields populated.
+   *
+   * @param exclude the exclude value
+   * @param layer the layer value
+   * @param sample the sample value
+   */
+  public SampleExcludeRequest(Boolean exclude, Integer layer, Integer sample) {
+    this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sample = java.util.Objects.requireNonNull(sample, "sample");
+  }
+
   public SampleExcludeRequest exclude(@javax.annotation.Nonnull Boolean exclude) {
     this.exclude = exclude;
     return this;

@@ -17,6 +17,20 @@ public final class SpriteWriteOsbOptions {
     }
 
     /**
+     * Creates options for `SpriteWriteOsbOptions` with positional values.
+     */
+    public SpriteWriteOsbOptions() {
+        this.exportSettings = null;
+    }
+
+    /**
+     * Creates options for `SpriteWriteOsbOptions` with positional values.
+     */
+    public SpriteWriteOsbOptions(ExportSettings exportSettings) {
+        this.exportSettings = exportSettings;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

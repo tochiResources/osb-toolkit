@@ -81,6 +81,17 @@ public class GroupClearCommandsRequest {
   public GroupClearCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupClearCommandsRequest} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param layer the layer value
+   */
+  public GroupClearCommandsRequest(StoryboardCommandKind kind, Integer layer) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
+
   public GroupClearCommandsRequest cleanCut(@javax.annotation.Nullable Boolean cleanCut) {
     this.cleanCut = cleanCut;
     return this;

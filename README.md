@@ -31,7 +31,11 @@ The SDKs are generated from one OpenAPI 3.1 contract ([bindings/openapi/osbtk.op
 
 The SDK clients uses a small per-language interceptor that routes them to the native JSON bridge (`osbtk_exec` / `osbtk_runtime_exec`).
 
-Go has no overloading, so it's SDK client stay options-only unlike the other SDKs.
+TypeScript, C#, Java, Python and C++ expose positional overloads for required
+fields (and keep the `<X>Options` forms); Go and Rust cannot overload, so they
+provide positional `New<X>Options(...)` / `Options::new(...)` constructors and
+`Into` conversions alongside their options types. Go also exposes scoped
+helper variants such as `CreateStoryboardWithSize(width, height, callback)`.
 
 ## Examples
 

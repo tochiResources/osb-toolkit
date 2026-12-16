@@ -30,6 +30,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class StoryboardSprite(BaseModel):
     """
     A sprite with its full command surface.
@@ -61,6 +64,64 @@ class StoryboardSprite(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        additive: StrictBool = _MODEL_FIELD_UNSET,
+        anchor: Vector2 = _MODEL_FIELD_UNSET,
+        color: Color4 = _MODEL_FIELD_UNSET,
+        command_split_threshold: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
+        exclude: StrictBool = _MODEL_FIELD_UNSET,
+        flip_h: StrictBool = _MODEL_FIELD_UNSET,
+        flip_v: StrictBool = _MODEL_FIELD_UNSET,
+        loops: List[StoryboardLoop] = _MODEL_FIELD_UNSET,
+        name: StrictStr = _MODEL_FIELD_UNSET,
+        opacity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        origin: OsbOrigin = _MODEL_FIELD_UNSET,
+        position: Vector2 = _MODEL_FIELD_UNSET,
+        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        scale: Vector2 = _MODEL_FIELD_UNSET,
+        texture_path: StrictStr = _MODEL_FIELD_UNSET,
+        triggers: List[StoryboardTrigger] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if additive is not _MODEL_FIELD_UNSET:
+            data["additive"] = additive
+        if anchor is not _MODEL_FIELD_UNSET:
+            data["anchor"] = anchor
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if command_split_threshold is not _MODEL_FIELD_UNSET:
+            data["command_split_threshold"] = command_split_threshold
+        if commands is not _MODEL_FIELD_UNSET:
+            data["commands"] = commands
+        if exclude is not _MODEL_FIELD_UNSET:
+            data["exclude"] = exclude
+        if flip_h is not _MODEL_FIELD_UNSET:
+            data["flip_h"] = flip_h
+        if flip_v is not _MODEL_FIELD_UNSET:
+            data["flip_v"] = flip_v
+        if loops is not _MODEL_FIELD_UNSET:
+            data["loops"] = loops
+        if name is not _MODEL_FIELD_UNSET:
+            data["name"] = name
+        if opacity is not _MODEL_FIELD_UNSET:
+            data["opacity"] = opacity
+        if origin is not _MODEL_FIELD_UNSET:
+            data["origin"] = origin
+        if position is not _MODEL_FIELD_UNSET:
+            data["position"] = position
+        if rotation is not _MODEL_FIELD_UNSET:
+            data["rotation"] = rotation
+        if scale is not _MODEL_FIELD_UNSET:
+            data["scale"] = scale
+        if texture_path is not _MODEL_FIELD_UNSET:
+            data["texture_path"] = texture_path
+        if triggers is not _MODEL_FIELD_UNSET:
+            data["triggers"] = triggers
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

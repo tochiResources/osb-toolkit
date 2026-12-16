@@ -27,6 +27,42 @@ public final class GeneratorCamera3dCreateOptions {
     }
 
     /**
+     * Creates options for `GeneratorCamera3dCreateOptions` with positional values.
+     */
+    public GeneratorCamera3dCreateOptions() {
+        this.index = null;
+        this.kind = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `GeneratorCamera3dCreateOptions` with positional values.
+     */
+    public GeneratorCamera3dCreateOptions(Long index) {
+        this.index = index;
+        this.kind = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `GeneratorCamera3dCreateOptions` with positional values.
+     */
+    public GeneratorCamera3dCreateOptions(Long index, Camera3dKind kind) {
+        this.index = index;
+        this.kind = kind;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `GeneratorCamera3dCreateOptions` with positional values.
+     */
+    public GeneratorCamera3dCreateOptions(Long index, Camera3dKind kind, String name) {
+        this.index = index;
+        this.kind = kind;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

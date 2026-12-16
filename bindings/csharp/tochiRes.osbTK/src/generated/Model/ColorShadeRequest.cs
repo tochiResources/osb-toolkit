@@ -58,6 +58,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorShadeRequest with its required fields.
+        /// </summary>
+        /// <param name="Color">The Color value.</param>
+        public ColorShadeRequest(Color4 Color)
+        {
+            this.Color = Color;
+        }
+
+        /// <summary>
         /// The input color.
         /// </summary>
         /// <value>The input color.</value>

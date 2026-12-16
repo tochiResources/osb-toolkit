@@ -59,6 +59,15 @@ public class IntResult {
   public IntResult() {
   }
 
+  /**
+   * Creates a new {@code IntResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public IntResult(Long value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public IntResult value(@javax.annotation.Nonnull Long value) {
     this.value = value;
     return this;

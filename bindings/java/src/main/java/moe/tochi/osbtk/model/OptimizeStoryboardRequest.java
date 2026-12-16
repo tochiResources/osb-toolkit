@@ -73,6 +73,17 @@ public class OptimizeStoryboardRequest {
   public OptimizeStoryboardRequest() {
   }
 
+  /**
+   * Creates a new {@code OptimizeStoryboardRequest} with its required fields populated.
+   *
+   * @param options the options value
+   * @param storyboard the storyboard value
+   */
+  public OptimizeStoryboardRequest(OptimizeOptions options, Storyboard storyboard) {
+    this.options = java.util.Objects.requireNonNull(options, "options");
+    this.storyboard = java.util.Objects.requireNonNull(storyboard, "storyboard");
+  }
+
   public OptimizeStoryboardRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;

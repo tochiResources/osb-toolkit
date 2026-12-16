@@ -77,6 +77,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorApplyChannelRequest with its required fields.
+        /// </summary>
+        /// <param name="Channel">The Channel value.</param>
+        /// <param name="Op">The Op value.</param>
+        public ColorApplyChannelRequest(Channel2d Channel, string Op)
+        {
+            this.Channel = Channel;
+            this.Op = Op;
+        }
+
+        /// <summary>
         /// The target alpha.
         /// </summary>
         /// <value>The target alpha.</value>

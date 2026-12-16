@@ -64,6 +64,17 @@ public class KeyframeStaggerRequest {
   public KeyframeStaggerRequest() {
   }
 
+  /**
+   * Creates a new {@code KeyframeStaggerRequest} with its required fields populated.
+   *
+   * @param index the index value
+   * @param step the step value
+   */
+  public KeyframeStaggerRequest(Integer index, Double step) {
+    this.index = java.util.Objects.requireNonNull(index, "index");
+    this.step = java.util.Objects.requireNonNull(step, "step");
+  }
+
   public KeyframeStaggerRequest index(@javax.annotation.Nonnull Integer index) {
     this.index = index;
     return this;

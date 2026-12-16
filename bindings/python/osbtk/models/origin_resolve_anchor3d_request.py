@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class OriginResolveAnchor3dRequest(BaseModel):
     """
     Resolve a 3D anchor point relative to an image size and origin.
@@ -42,6 +45,25 @@ class OriginResolveAnchor3dRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        anchor: Vector3 = _MODEL_FIELD_UNSET,
+        height: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        origin: OsbOrigin = _MODEL_FIELD_UNSET,
+        width: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if anchor is not _MODEL_FIELD_UNSET:
+            data["anchor"] = anchor
+        if height is not _MODEL_FIELD_UNSET:
+            data["height"] = height
+        if origin is not _MODEL_FIELD_UNSET:
+            data["origin"] = origin
+        if width is not _MODEL_FIELD_UNSET:
+            data["width"] = width
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

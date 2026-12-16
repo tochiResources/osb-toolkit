@@ -41,6 +41,90 @@ public final class KeyframePulseOptions {
     }
 
     /**
+     * Creates options for `KeyframePulseOptions` with positional values.
+     */
+    public KeyframePulseOptions() {
+        this.amplitude = null;
+        this.base = null;
+        this.duration = null;
+        this.frequency = null;
+        this.phase = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframePulseOptions` with positional values.
+     */
+    public KeyframePulseOptions(Double amplitude) {
+        this.amplitude = amplitude;
+        this.base = null;
+        this.duration = null;
+        this.frequency = null;
+        this.phase = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframePulseOptions` with positional values.
+     */
+    public KeyframePulseOptions(Double amplitude, Double base) {
+        this.amplitude = amplitude;
+        this.base = base;
+        this.duration = null;
+        this.frequency = null;
+        this.phase = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframePulseOptions` with positional values.
+     */
+    public KeyframePulseOptions(Double amplitude, Double base, Double duration) {
+        this.amplitude = amplitude;
+        this.base = base;
+        this.duration = duration;
+        this.frequency = null;
+        this.phase = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframePulseOptions` with positional values.
+     */
+    public KeyframePulseOptions(Double amplitude, Double base, Double duration, Double frequency) {
+        this.amplitude = amplitude;
+        this.base = base;
+        this.duration = duration;
+        this.frequency = frequency;
+        this.phase = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframePulseOptions` with positional values.
+     */
+    public KeyframePulseOptions(Double amplitude, Double base, Double duration, Double frequency, Double phase) {
+        this.amplitude = amplitude;
+        this.base = base;
+        this.duration = duration;
+        this.frequency = frequency;
+        this.phase = phase;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframePulseOptions` with positional values.
+     */
+    public KeyframePulseOptions(Double amplitude, Double base, Double duration, Double frequency, Double phase, Double step) {
+        this.amplitude = amplitude;
+        this.base = base;
+        this.duration = duration;
+        this.frequency = frequency;
+        this.phase = phase;
+        this.step = step;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

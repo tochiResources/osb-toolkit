@@ -75,6 +75,15 @@ public class Sprite3dCreateRequest {
   public Sprite3dCreateRequest() {
   }
 
+  /**
+   * Creates a new {@code Sprite3dCreateRequest} with its required fields populated.
+   *
+   * @param texturePath the texturePath value
+   */
+  public Sprite3dCreateRequest(String texturePath) {
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+  }
+
   public Sprite3dCreateRequest additive(@javax.annotation.Nullable Boolean additive) {
     this.additive = additive;
     return this;

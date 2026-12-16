@@ -69,6 +69,19 @@ public class BitmapInfo {
   public BitmapInfo() {
   }
 
+  /**
+   * Creates a new {@code BitmapInfo} with its required fields populated.
+   *
+   * @param found the found value
+   * @param height the height value
+   * @param width the width value
+   */
+  public BitmapInfo(Boolean found, Double height, Double width) {
+    this.found = java.util.Objects.requireNonNull(found, "found");
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public BitmapInfo found(@javax.annotation.Nonnull Boolean found) {
     this.found = found;
     return this;

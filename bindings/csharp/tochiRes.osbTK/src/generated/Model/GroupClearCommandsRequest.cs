@@ -64,6 +64,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GroupClearCommandsRequest with its required fields.
+        /// </summary>
+        /// <param name="Kind">The Kind value.</param>
+        /// <param name="Layer">The Layer value.</param>
+        public GroupClearCommandsRequest(StoryboardCommandKind Kind, int Layer)
+        {
+            this.Kind = Kind;
+            this.Layer = Layer;
+        }
+
+        /// <summary>
         /// Split/trim overlapping commands at the cut boundaries (default &#x60;true&#x60;).
         /// </summary>
         /// <value>Split/trim overlapping commands at the cut boundaries (default &#x60;true&#x60;).</value>

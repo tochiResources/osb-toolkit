@@ -108,6 +108,11 @@ export interface Client {
   helpers: typeof Helpers;
   /** Creates a scoped storyboard generator using this client's configuration as fallback. */
   create<T>(callback: StoryboardCallback<T>): Promise<T>;
+  /** Creates a scoped storyboard generator of the given width and default height. */
+  create<T>(width: number, callback: StoryboardCallback<T>): Promise<T>;
+  /** Creates a scoped storyboard generator of the given resolution. */
+  create<T>(width: number, height: number, callback: StoryboardCallback<T>): Promise<T>;
+  /** Creates a scoped storyboard generator with explicit options. */
   create<T>(options: StoryboardOptions, callback: StoryboardCallback<T>): Promise<T>;
   /** The beatmap query library: inspect metadata, timing and hit objects. */
   beatmap: typeof Beatmap;
@@ -200,10 +205,11 @@ export function createClient(configuration?: Configuration, context?: IOContext)
     version: (): string => (native.Stateless.Core.version() as { version: string }).version,
     helpers: Helpers,
     create<T>(
-      optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
-      maybeCallback?: StoryboardCallback<T>
+      first: StoryboardOptions | StoryboardCallback<T> | number,
+      second?: StoryboardCallback<T> | number,
+      third?: StoryboardCallback<T>
     ): Promise<T> {
-      return createStoryboardWithConfiguration(configuration, optionsOrCallback, maybeCallback);
+      return createStoryboardWithConfiguration(configuration, first, second, third);
     },
     beatmap: Beatmap,
     camera2d: Camera2d,

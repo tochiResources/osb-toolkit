@@ -65,6 +65,17 @@ public class ImageOutline {
   public ImageOutline() {
   }
 
+  /**
+   * Creates a new {@code ImageOutline} with its required fields populated.
+   *
+   * @param color the color value
+   * @param width the width value
+   */
+  public ImageOutline(ImageColor color, Integer width) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public ImageOutline color(@javax.annotation.Nonnull ImageColor color) {
     this.color = color;
     return this;

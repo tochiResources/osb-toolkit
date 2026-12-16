@@ -69,6 +69,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EasingBlendEasingRequest with its required fields.
+        /// </summary>
+        /// <param name="A">The A value.</param>
+        /// <param name="B">The B value.</param>
+        /// <param name="T">The T value.</param>
+        public EasingBlendEasingRequest(Easing A, Easing B, double T)
+        {
+            this.A = A;
+            this.B = B;
+            this.T = T;
+        }
+
+        /// <summary>
         /// The blend amount (default &#x60;0.5&#x60;).
         /// </summary>
         /// <value>The blend amount (default &#x60;0.5&#x60;).</value>

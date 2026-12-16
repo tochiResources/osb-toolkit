@@ -62,6 +62,15 @@ public class TextLayoutResult {
   public TextLayoutResult() {
   }
 
+  /**
+   * Creates a new {@code TextLayoutResult} with its required fields populated.
+   *
+   * @param glyphs the glyphs value
+   */
+  public TextLayoutResult(List<PlacedGlyphOutput> glyphs) {
+    this.glyphs = java.util.Objects.requireNonNull(glyphs, "glyphs");
+  }
+
   public TextLayoutResult glyphs(@javax.annotation.Nonnull List<PlacedGlyphOutput> glyphs) {
     this.glyphs = glyphs;
     return this;

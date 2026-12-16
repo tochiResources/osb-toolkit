@@ -61,6 +61,15 @@ public class IoReadResult {
   public IoReadResult() {
   }
 
+  /**
+   * Creates a new {@code IoReadResult} with its required fields populated.
+   *
+   * @param content the content value
+   */
+  public IoReadResult(List<Integer> content) {
+    this.content = java.util.Objects.requireNonNull(content, "content");
+  }
+
   public IoReadResult content(@javax.annotation.Nonnull List<Integer> content) {
     this.content = content;
     return this;

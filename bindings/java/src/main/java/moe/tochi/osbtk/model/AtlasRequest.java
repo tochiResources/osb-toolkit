@@ -77,6 +77,19 @@ public class AtlasRequest {
   public AtlasRequest() {
   }
 
+  /**
+   * Creates a new {@code AtlasRequest} with its required fields populated.
+   *
+   * @param maxWidth the maxWidth value
+   * @param output the output value
+   * @param paths the paths value
+   */
+  public AtlasRequest(Integer maxWidth, String output, List<String> paths) {
+    this.maxWidth = java.util.Objects.requireNonNull(maxWidth, "maxWidth");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+    this.paths = java.util.Objects.requireNonNull(paths, "paths");
+  }
+
   public AtlasRequest maxWidth(@javax.annotation.Nonnull Integer maxWidth) {
     this.maxWidth = maxWidth;
     return this;

@@ -26,6 +26,36 @@ public final class GeneratorSelectDifficultyOptions {
     }
 
     /**
+     * Creates options for `GeneratorSelectDifficultyOptions` with positional values.
+     */
+    public GeneratorSelectDifficultyOptions(String difficulty) {
+        java.util.Objects.requireNonNull(difficulty, "difficulty");
+        this.difficulty = difficulty;
+        this.mapset = null;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorSelectDifficultyOptions` with positional values.
+     */
+    public GeneratorSelectDifficultyOptions(String difficulty, String mapset) {
+        java.util.Objects.requireNonNull(difficulty, "difficulty");
+        this.difficulty = difficulty;
+        this.mapset = mapset;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorSelectDifficultyOptions` with positional values.
+     */
+    public GeneratorSelectDifficultyOptions(String difficulty, String mapset, Integer timeline) {
+        java.util.Objects.requireNonNull(difficulty, "difficulty");
+        this.difficulty = difficulty;
+        this.mapset = mapset;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

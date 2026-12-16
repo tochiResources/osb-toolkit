@@ -27,6 +27,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class CommandApplyEasingRequest(BaseModel):
     """
     Re-ease command spans using the requested easing function.
@@ -44,6 +47,22 @@ class CommandApplyEasingRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
+        easing: Easing = _MODEL_FIELD_UNSET,
+        kind: StoryboardCommandKind = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if commands is not _MODEL_FIELD_UNSET:
+            data["commands"] = commands
+        if easing is not _MODEL_FIELD_UNSET:
+            data["easing"] = easing
+        if kind is not _MODEL_FIELD_UNSET:
+            data["kind"] = kind
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

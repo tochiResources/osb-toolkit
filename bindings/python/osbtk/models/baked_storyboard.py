@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class BakedStoryboard(BaseModel):
     """
     A baked storyboard: the 2D result of a 3D bake.
@@ -38,6 +41,16 @@ class BakedStoryboard(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        sprites: List[BakedSprite] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if sprites is not _MODEL_FIELD_UNSET:
+            data["sprites"] = sprites
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

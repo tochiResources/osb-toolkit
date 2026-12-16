@@ -66,6 +66,17 @@ public class TimelineContextAddCameraRequest {
   public TimelineContextAddCameraRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextAddCameraRequest} with its required fields populated.
+   *
+   * @param camera the camera value
+   * @param timeline the timeline value
+   */
+  public TimelineContextAddCameraRequest(SceneCameraValue camera, TimelineContext timeline) {
+    this.camera = java.util.Objects.requireNonNull(camera, "camera");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineContextAddCameraRequest camera(@javax.annotation.Nonnull SceneCameraValue camera) {
     this.camera = camera;
     return this;

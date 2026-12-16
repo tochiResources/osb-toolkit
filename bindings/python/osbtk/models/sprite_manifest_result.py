@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class SpriteManifestResult(BaseModel):
     """
     The generated sprite manifest.
@@ -41,6 +44,25 @@ class SpriteManifestResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        cache_key: StrictStr = _MODEL_FIELD_UNSET,
+        cells: List[GeneratedSpriteOutput] = _MODEL_FIELD_UNSET,
+        source_path: StrictStr = _MODEL_FIELD_UNSET,
+        subdivided: StrictBool = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if cache_key is not _MODEL_FIELD_UNSET:
+            data["cache_key"] = cache_key
+        if cells is not _MODEL_FIELD_UNSET:
+            data["cells"] = cells
+        if source_path is not _MODEL_FIELD_UNSET:
+            data["source_path"] = source_path
+        if subdivided is not _MODEL_FIELD_UNSET:
+            data["subdivided"] = subdivided
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

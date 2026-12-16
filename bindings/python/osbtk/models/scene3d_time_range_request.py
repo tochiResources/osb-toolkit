@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Scene3dTimeRangeRequest(BaseModel):
     """
     A `Scene3d.timeRange` request: read a scene's keyframed span.
@@ -38,6 +41,16 @@ class Scene3dTimeRangeRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        scene: Scene3d = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if scene is not _MODEL_FIELD_UNSET:
+            data["scene"] = scene
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { runGenerator, targets } from '../shared';
 import {
   addCubicBezierConstructor,
+  addRequiredModelConstructors,
   emitPythonClient,
   protectPythonTransport,
   relaxCommandValues,
@@ -42,6 +43,7 @@ export function generatePython(): void {
     protectPythonTransport(join(targets.python, 'api'));
     relaxCommandValues(join(targets.python, 'models'));
     addCubicBezierConstructor(join(targets.python, 'models'));
+    addRequiredModelConstructors(join(targets.python, 'models'));
     emitPythonClient();
     console.log(`openapi: generated Python SDK into ${targets.python}`);
   } finally {

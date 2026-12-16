@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class EasingBlendEasingRequest(BaseModel):
     """
     Blend the outputs of two easing functions by an amount in 0..1.
@@ -41,6 +44,22 @@ class EasingBlendEasingRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        a: Easing = _MODEL_FIELD_UNSET,
+        b: Easing = _MODEL_FIELD_UNSET,
+        t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if a is not _MODEL_FIELD_UNSET:
+            data["a"] = a
+        if b is not _MODEL_FIELD_UNSET:
+            data["b"] = b
+        if t is not _MODEL_FIELD_UNSET:
+            data["t"] = t
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -58,6 +58,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineSliceRequest with its required fields.
+        /// </summary>
+        /// <param name="Start">The Start value.</param>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineSliceRequest(double Start, TimelineTree Timeline)
+        {
+            this.Start = Start;
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The slice end.
         /// </summary>
         /// <value>The slice end.</value>

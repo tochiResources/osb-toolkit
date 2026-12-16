@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of OptimizeRequest with its required fields.
+        /// </summary>
+        /// <param name="Options">The Options value.</param>
+        /// <param name="Text">The Text value.</param>
+        public OptimizeRequest(OptimizeOptions Options, string Text)
+        {
+            this.Options = Options;
+            this.Text = Text;
+        }
+
+        /// <summary>
         /// Optional writer/export settings for the optimized &#x60;.osb&#x60; text.
         /// </summary>
         /// <value>Optional writer/export settings for the optimized &#x60;.osb&#x60; text.</value>

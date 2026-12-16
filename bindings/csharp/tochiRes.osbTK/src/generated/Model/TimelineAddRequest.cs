@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineAddRequest with its required fields.
+        /// </summary>
+        /// <param name="Channel">The Channel value.</param>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineAddRequest(Channel2d Channel, TimelineTree Timeline)
+        {
+            this.Channel = Channel;
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The channel to add as a clip.
         /// </summary>
         /// <value>The channel to add as a clip.</value>

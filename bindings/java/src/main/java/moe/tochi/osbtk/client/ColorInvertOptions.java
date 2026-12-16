@@ -17,6 +17,14 @@ public final class ColorInvertOptions {
     }
 
     /**
+     * Creates options for `ColorInvertOptions` with positional values.
+     */
+    public ColorInvertOptions(Color4 color) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

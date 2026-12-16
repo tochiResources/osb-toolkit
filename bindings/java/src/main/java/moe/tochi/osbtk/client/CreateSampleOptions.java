@@ -31,6 +31,42 @@ public final class CreateSampleOptions {
     }
 
     /**
+     * Creates options for `CreateSampleOptions` with positional values.
+     */
+    public CreateSampleOptions(String path, Double time) {
+        java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(time, "time");
+        this.layer = null;
+        this.path = path;
+        this.time = time;
+        this.volume = null;
+    }
+
+    /**
+     * Creates options for `CreateSampleOptions` with positional values.
+     */
+    public CreateSampleOptions(String path, Double time, Double volume) {
+        java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(time, "time");
+        this.layer = null;
+        this.path = path;
+        this.time = time;
+        this.volume = volume;
+    }
+
+    /**
+     * Creates options for `CreateSampleOptions` with positional values.
+     */
+    public CreateSampleOptions(String path, Double time, Double volume, String layer) {
+        java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(time, "time");
+        this.layer = layer;
+        this.path = path;
+        this.time = time;
+        this.volume = volume;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

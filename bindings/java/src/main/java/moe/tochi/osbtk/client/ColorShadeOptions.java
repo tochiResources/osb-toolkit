@@ -27,6 +27,36 @@ public final class ColorShadeOptions {
     }
 
     /**
+     * Creates options for `ColorShadeOptions` with positional values.
+     */
+    public ColorShadeOptions(Color4 color) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.space = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorShadeOptions` with positional values.
+     */
+    public ColorShadeOptions(Color4 color, String space) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.space = space;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorShadeOptions` with positional values.
+     */
+    public ColorShadeOptions(Color4 color, String space, Double weight) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.space = space;
+        this.weight = weight;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

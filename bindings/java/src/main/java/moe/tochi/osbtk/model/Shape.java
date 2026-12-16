@@ -151,6 +151,19 @@ public class Shape {
   public Shape() {
   }
 
+  /**
+   * Creates a new {@code Shape} with its required fields populated.
+   *
+   * @param center the center value
+   * @param kind the kind value
+   * @param size the size value
+   */
+  public Shape(Vector2 center, ShapeKind kind, Vector2 size) {
+    this.center = java.util.Objects.requireNonNull(center, "center");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+  }
+
   public Shape booleanOperation(@javax.annotation.Nullable BooleanOperation booleanOperation) {
     this.booleanOperation = booleanOperation;
     return this;

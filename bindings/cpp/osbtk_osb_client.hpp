@@ -10,6 +10,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -9070,17 +9071,41 @@ public:
     /// Evaluate a named easing function at a normalized time in 0..1.
     static double apply_easing(const ApplyEasingOptions& options);
 
+    /// Evaluate a named easing function at a normalized time in 0..1.
+    static double apply_easing(std::string easing, double t);
+
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     static double easing_value(const EasingValueOptions& options);
+
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double easing_value(T&& value);
+
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    static double easing_value(double t, std::string easing);
+
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    static double easing_value(double t, std::string easing, std::optional<sdk::CubicBezierEasing> cubic_bezier);
 
     /// Return the anchor offset vector for an osu! origin at the given image size.
     static sdk::Vector2 get_origin_vector(const GetOriginVectorOptions& options);
 
+    /// Return the anchor offset vector for an osu! origin at the given image size.
+    static sdk::Vector2 get_origin_vector(sdk::OsbOrigin origin, double width, double height);
+
     /// Check whether a rotated sprite's bounds intersect the screen.
     static bool in_screen_bounds(const InScreenBoundsOptions& options);
 
+    /// Check whether a rotated sprite's bounds intersect the screen.
+    static bool in_screen_bounds(sdk::Vector2 position, sdk::Vector2 size, double rotation, sdk::Vector2 origin);
+
     /// Evaluate a scalar or vector math operation through the stateless math surface.
     static Json math(const MathOptions& options);
+
+    /// Evaluate a scalar or vector math operation through the stateless math surface.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json math(T&& value);
+
+    /// Evaluate a scalar or vector math operation through the stateless math surface.
+    static Json math(std::string name, std::optional<std::vector<std::string>> args);
 
     /// Return the native osbTK engine version string.
     static std::string version();
@@ -9098,50 +9123,122 @@ public:
     /// Sample points along a circular arc defined by center, radius and sweep angle.
     static sdk::PointList arc(const ArcOptions& options);
 
+    /// Sample points along a circular arc defined by center, radius and sweep angle.
+    static sdk::PointList arc(sdk::Vector2 center, double radius, double start_angle, double sweep_angle);
+
+    /// Sample points along a circular arc defined by center, radius and sweep angle.
+    static sdk::PointList arc(sdk::Vector2 center, double radius, double start_angle, double sweep_angle, int count);
+
     /// Combine two closed contours with a boolean polygon operation.
     static Json boolean(const BooleanOptions& options);
+
+    /// Combine two closed contours with a boolean polygon operation.
+    static Json boolean(std::vector<sdk::Vector2> clip, sdk::BooleanOperation operation, std::vector<sdk::Vector2> subject);
 
     /// Return the axis-aligned bounding box of a curve or polyline.
     static sdk::Box2 bounding_box(const CurveOptions& options);
 
+    /// Return the axis-aligned bounding box of a curve or polyline.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int> = 0> static sdk::Box2 bounding_box(T&& value);
+
     /// Return the signed curvature of the curve at parameter t.
     static double curvature(const CurvePointOptions& options);
+
+    /// Return the signed curvature of the curve at parameter t.
+    static double curvature(sdk::CurveSpec curve, double t);
+
+    /// Return the signed curvature of the curve at parameter t.
+    static double curvature(sdk::CurveSpec curve, double t, bool by_arc_length);
 
     /// Return the shortest distance from a point to the curve.
     static double distance_to(const CurveDistanceOptions& options);
 
+    /// Return the shortest distance from a point to the curve.
+    static double distance_to(sdk::CurveSpec curve, sdk::Vector2 point);
+
     /// Sample points around an ellipse defined by center and radii.
     static sdk::PointList ellipse(const EllipseOptions& options);
+
+    /// Sample points around an ellipse defined by center and radii.
+    static sdk::PointList ellipse(sdk::Vector2 center, double radius_x, double radius_y);
+
+    /// Sample points around an ellipse defined by center and radii.
+    static sdk::PointList ellipse(sdk::Vector2 center, double radius_x, double radius_y, int count);
 
     /// Fit cubic Bezier segments to a polyline within a tolerance.
     static Json fit(const FitOptions& options);
 
+    /// Fit cubic Bezier segments to a polyline within a tolerance.
+    static Json fit(std::vector<sdk::Vector2> points, double tolerance);
+
     /// Flatten a curve into a polyline of points.
     static sdk::PointList flatten(const CurveOptions& options);
+
+    /// Flatten a curve into a polyline of points.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int> = 0> static sdk::PointList flatten(T&& value);
 
     /// Return the arc length of the curve.
     static double length(const CurveOptions& options);
 
+    /// Return the arc length of the curve.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int> = 0> static double length(T&& value);
+
     /// Return the intersection of two line segments, or null when they do not cross.
     static Json line_intersect(const LineIntersectOptions& options);
+
+    /// Return the intersection of two line segments, or null when they do not cross.
+    static Json line_intersect(sdk::Vector2 a1, sdk::Vector2 a2, sdk::Vector2 b1, sdk::Vector2 b2);
 
     /// Return the unit normal vector at parameter t.
     static sdk::Vector2 normal(const CurvePointOptions& options);
 
+    /// Return the unit normal vector at parameter t.
+    static sdk::Vector2 normal(sdk::CurveSpec curve, double t);
+
+    /// Return the unit normal vector at parameter t.
+    static sdk::Vector2 normal(sdk::CurveSpec curve, double t, bool by_arc_length);
+
     /// Offset a curve along its normal by a distance.
     static sdk::PointList offset(const CurveOffsetOptions& options);
+
+    /// Offset a curve along its normal by a distance.
+    static sdk::PointList offset(sdk::CurveSpec curve, double distance);
 
     /// Evaluate the curve at t parametrically or by arc length.
     static sdk::Vector2 point(const CurvePointOptions& options);
 
+    /// Evaluate the curve at t parametrically or by arc length.
+    static sdk::Vector2 point(sdk::CurveSpec curve, double t);
+
+    /// Evaluate the curve at t parametrically or by arc length.
+    static sdk::Vector2 point(sdk::CurveSpec curve, double t, bool by_arc_length);
+
     /// Sample evenly spaced points along the curve.
     static sdk::PointList sample(const CurveSampleOptions& options);
+
+    /// Sample evenly spaced points along the curve.
+    static sdk::PointList sample(int count, sdk::CurveSpec curve);
+
+    /// Sample evenly spaced points along the curve.
+    static sdk::PointList sample(int count, sdk::CurveSpec curve, bool by_arc_length);
 
     /// Build the closed outline of a stroked polyline with the given width.
     static sdk::PointList stroke(const StrokeOptions& options);
 
+    /// Build the closed outline of a stroked polyline with the given width.
+    static sdk::PointList stroke(std::vector<sdk::Vector2> points, double width);
+
+    /// Build the closed outline of a stroked polyline with the given width.
+    static sdk::PointList stroke(std::vector<sdk::Vector2> points, double width, bool closed);
+
     /// Return the unit tangent vector at parameter t.
     static sdk::Vector2 tangent(const CurvePointOptions& options);
+
+    /// Return the unit tangent vector at parameter t.
+    static sdk::Vector2 tangent(sdk::CurveSpec curve, double t);
+
+    /// Return the unit tangent vector at parameter t.
+    static sdk::Vector2 tangent(sdk::CurveSpec curve, double t, bool by_arc_length);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9156,23 +9253,44 @@ public:
     /// Serialize a beatmap model back to .osu text.
     static Json export_osu(const ExportOsuOptions& options);
 
+    /// Serialize a beatmap model back to .osu text.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json export_osu(T&& value);
+
     /// Pack the listed files into an .osz archive and return its manifest.
     static Json export_osz(const OszExportOptions& options);
+
+    /// Pack the listed files into an .osz archive and return its manifest.
+    static Json export_osz(std::vector<std::string> files, std::string output);
 
     /// Extract an .osz archive into a directory and return its manifest.
     static Json import_osz(const OszImportOptions& options);
 
+    /// Extract an .osz archive into a directory and return its manifest.
+    static Json import_osz(std::string output_dir, std::string path);
+
     /// Parse .osb storyboard text into a sprite-count summary.
     static Json parse_osb(const TextRequestOptions& options);
+
+    /// Parse .osb storyboard text into a sprite-count summary.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json parse_osb(T&& value);
 
     /// Parse .osu beatmap text into the typed beatmap model.
     static sdk::Beatmap parse_osu(const TextRequestOptions& options);
 
+    /// Parse .osu beatmap text into the typed beatmap model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static sdk::Beatmap parse_osu(T&& value);
+
     /// Parse a .osu beatmap file into the typed beatmap model.
     static sdk::Beatmap parse_osu_file(const PathOptions& options);
 
+    /// Parse a .osu beatmap file into the typed beatmap model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static sdk::Beatmap parse_osu_file(T&& value);
+
     /// Simplify a polyline with Douglas-Peucker tolerance.
     static sdk::PointList simplify(const SimplifyOptions& options);
+
+    /// Simplify a polyline with Douglas-Peucker tolerance.
+    static sdk::PointList simplify(std::vector<sdk::Vector2> points, double tolerance);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9189,8 +9307,14 @@ public:
     /// Copy a file from one path to another.
     static void copy(const IoTransferOptions& options);
 
+    /// Copy a file from one path to another.
+    static void copy(std::string from, std::string to);
+
     /// Create a directory and any missing parents.
     static void create_dir_all(const PathOptions& options);
+
+    /// Create a directory and any missing parents.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void create_dir_all(T&& value);
 
     /// Detect the host environment the filesystem bridge is running in.
     static std::string environment();
@@ -9198,8 +9322,14 @@ public:
     /// Whether a path exists.
     static bool exists(const PathOptions& options);
 
+    /// Whether a path exists.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool exists(T&& value);
+
     /// Return the size of a file in bytes.
     static double file_size(const PathOptions& options);
+
+    /// Return the size of a file in bytes.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static double file_size(T&& value);
 
     /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
     static std::string install_global_host();
@@ -9207,32 +9337,62 @@ public:
     /// Whether a path is a directory.
     static bool is_dir(const PathOptions& options);
 
+    /// Whether a path is a directory.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool is_dir(T&& value);
+
     /// Whether a path is a regular file.
     static bool is_file(const PathOptions& options);
+
+    /// Whether a path is a regular file.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool is_file(T&& value);
 
     /// List a directory's entry names, sorted.
     static Json list(const PathOptions& options);
 
+    /// List a directory's entry names, sorted.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json list(T&& value);
+
     /// Read a file into a byte array.
     static Json read(const PathOptions& options);
+
+    /// Read a file into a byte array.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read(T&& value);
 
     /// Read a file into a UTF-8 string.
     static std::string read_string(const PathOptions& options);
 
+    /// Read a file into a UTF-8 string.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string read_string(T&& value);
+
     /// Remove a directory and everything inside it.
     static void remove_dir_all(const PathOptions& options);
+
+    /// Remove a directory and everything inside it.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void remove_dir_all(T&& value);
 
     /// Remove a file.
     static void remove_file(const PathOptions& options);
 
+    /// Remove a file.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void remove_file(T&& value);
+
     /// Rename or move a file from one path to another.
     static void rename(const IoTransferOptions& options);
+
+    /// Rename or move a file from one path to another.
+    static void rename(std::string from, std::string to);
 
     /// Write bytes to a file and return whether the content was written, the written content and resolved path.
     static Json write(const IoWriteOptions& options);
 
+    /// Write bytes to a file and return whether the content was written, the written content and resolved path.
+    static Json write(std::vector<int> content, std::string path);
+
     /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     static Json write_string(const IoWriteTextOptions& options);
+
+    /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+    static Json write_string(std::string content, std::string path);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9245,56 +9405,368 @@ public:
     /// Snap keyframe times to a beat grid with optional offset and subdivision.
     static Json align_keyframes(const KeyframeAlignKeyframesOptions& options);
 
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
+    static Json align_keyframes();
+
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> static Json align_keyframes(T&& value);
+
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
+    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel);
+
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
+    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
+    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
+    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> offset);
+
+    /// Snap keyframe times to a beat grid with optional offset and subdivision.
+    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> offset, std::optional<int> subdivision);
+
     /// Dispatch a raw keyframe helper by name.
     static Json call(const HelperOptions& options);
+
+    /// Dispatch a raw keyframe helper by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json call(T&& value);
+
+    /// Dispatch a raw keyframe helper by name.
+    static Json call(std::string name, std::string input);
 
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
     static Json ease_keyframes(const KeyframeEaseKeyframesOptions& options);
 
+    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json ease_keyframes(T&& value);
+
+    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+    static Json ease_keyframes(std::string easing, std::optional<Channel2d> channel);
+
+    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+    static Json ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+    static Json ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+
+    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+    static Json ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> samples);
+
     /// Collapse a keyframe channel to a constant value using the chosen mode.
     static Json flatten(const KeyframeFlattenOptions& options);
+
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
+    static Json flatten();
+
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json flatten(T&& value);
+
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
+    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel);
+
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
+    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
+    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
+    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<std::string> mode);
+
+    /// Collapse a keyframe channel to a constant value using the chosen mode.
+    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<std::string> mode, std::optional<double> value);
 
     /// Repeat a keyframe channel several times, optionally ping-ponging copies.
     static Json loop_keyframes(const KeyframeLoopKeyframesOptions& options);
 
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
+    static Json loop_keyframes();
+
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json loop_keyframes(T&& value);
+
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
+    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
+    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count);
+
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
+    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end);
+
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
+    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind);
+
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
+    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong);
+
+    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
+    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong, std::optional<double> start);
+
     /// Blend a second keyframe channel into the first by the requested amount.
     static Json merge_keyframes(const KeyframeMergeKeyframesOptions& options);
+
+    /// Blend a second keyframe channel into the first by the requested amount.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Channel2d, T>, int> = 0> static Json merge_keyframes(T&& value);
+
+    /// Blend a second keyframe channel into the first by the requested amount.
+    static Json merge_keyframes(Channel2d other, std::optional<double> amount);
+
+    /// Blend a second keyframe channel into the first by the requested amount.
+    static Json merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel);
+
+    /// Blend a second keyframe channel into the first by the requested amount.
+    static Json merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Blend a second keyframe channel into the first by the requested amount.
+    static Json merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
 
     /// Reflect keyframe values about a pivot value.
     static Json mirror(const KeyframeMirrorOptions& options);
 
+    /// Reflect keyframe values about a pivot value.
+    static Json mirror();
+
+    /// Reflect keyframe values about a pivot value.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json mirror(T&& value);
+
+    /// Reflect keyframe values about a pivot value.
+    static Json mirror(std::optional<std::string> axis, std::optional<Channel2d> channel);
+
+    /// Reflect keyframe values about a pivot value.
+    static Json mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Reflect keyframe values about a pivot value.
+    static Json mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+
+    /// Reflect keyframe values about a pivot value.
+    static Json mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> pivot);
+
     /// Offset keyframe values by a scalar delta or a delta channel.
     static Json offset_keyframes(const KeyframeOffsetKeyframesOptions& options);
+
+    /// Offset keyframe values by a scalar delta or a delta channel.
+    static Json offset_keyframes();
+
+    /// Offset keyframe values by a scalar delta or a delta channel.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json offset_keyframes(T&& value);
+
+    /// Offset keyframe values by a scalar delta or a delta channel.
+    static Json offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Offset keyframe values by a scalar delta or a delta channel.
+    static Json offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta);
+
+    /// Offset keyframe values by a scalar delta or a delta channel.
+    static Json offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta, std::optional<Channel2d> delta_channel);
+
+    /// Offset keyframe values by a scalar delta or a delta channel.
+    static Json offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta, std::optional<Channel2d> delta_channel, std::optional<std::string> kind);
 
     /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
     static Json pulse(const KeyframePulseOptions& options);
 
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+    static Json pulse();
+
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> static Json pulse(T&& value);
+
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+    static Json pulse(std::optional<double> amplitude, std::optional<double> base);
+
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+    static Json pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration);
+
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+    static Json pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency);
+
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+    static Json pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency, std::optional<double> phase);
+
+    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+    static Json pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency, std::optional<double> phase, std::optional<double> step);
+
     /// Add seeded jitter to keyframe values within the requested range and step.
     static Json randomize(const KeyframeRandomizeOptions& options);
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    static Json randomize();
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json randomize(T&& value);
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel);
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max);
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min);
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed);
+
+    /// Add seeded jitter to keyframe values within the requested range and step.
+    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed, std::optional<double> step);
 
     /// Repeat a keyframe channel several times across a time span.
     static Json repeat_keyframes(const KeyframeRepeatKeyframesOptions& options);
 
+    /// Repeat a keyframe channel several times across a time span.
+    static Json repeat_keyframes();
+
+    /// Repeat a keyframe channel several times across a time span.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json repeat_keyframes(T&& value);
+
+    /// Repeat a keyframe channel several times across a time span.
+    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Repeat a keyframe channel several times across a time span.
+    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count);
+
+    /// Repeat a keyframe channel several times across a time span.
+    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end);
+
+    /// Repeat a keyframe channel several times across a time span.
+    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind);
+
+    /// Repeat a keyframe channel several times across a time span.
+    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong);
+
+    /// Repeat a keyframe channel several times across a time span.
+    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong, std::optional<double> start);
+
     /// Resample a keyframe channel to a fixed time step or sample count.
     static Json resample_keyframes(const KeyframeResampleKeyframesOptions& options);
+
+    /// Resample a keyframe channel to a fixed time step or sample count.
+    static Json resample_keyframes();
+
+    /// Resample a keyframe channel to a fixed time step or sample count.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json resample_keyframes(T&& value);
+
+    /// Resample a keyframe channel to a fixed time step or sample count.
+    static Json resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Resample a keyframe channel to a fixed time step or sample count.
+    static Json resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count);
+
+    /// Resample a keyframe channel to a fixed time step or sample count.
+    static Json resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<std::string> kind);
+
+    /// Resample a keyframe channel to a fixed time step or sample count.
+    static Json resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<std::string> kind, std::optional<double> step);
 
     /// Reverse keyframe timing within a time range while preserving values.
     static Json reverse_keyframes(const KeyframeReverseKeyframesOptions& options);
 
+    /// Reverse keyframe timing within a time range while preserving values.
+    static Json reverse_keyframes();
+
+    /// Reverse keyframe timing within a time range while preserving values.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json reverse_keyframes(T&& value);
+
+    /// Reverse keyframe timing within a time range while preserving values.
+    static Json reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Reverse keyframe timing within a time range while preserving values.
+    static Json reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end);
+
+    /// Reverse keyframe timing within a time range while preserving values.
+    static Json reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end, std::optional<std::string> kind);
+
+    /// Reverse keyframe timing within a time range while preserving values.
+    static Json reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start);
+
     /// Multiply keyframe values by a scaling factor.
     static Json scale_keyframes(const KeyframeScaleKeyframesOptions& options);
+
+    /// Multiply keyframe values by a scaling factor.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static Json scale_keyframes(T&& value);
+
+    /// Multiply keyframe values by a scaling factor.
+    static Json scale_keyframes(double factor, std::optional<Channel2d> channel);
+
+    /// Multiply keyframe values by a scaling factor.
+    static Json scale_keyframes(double factor, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Multiply keyframe values by a scaling factor.
+    static Json scale_keyframes(double factor, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
 
     /// Generate seeded scattered 3D points around a center with a spread.
     static Json scatter(const KeyframeScatterOptions& options);
 
+    /// Generate seeded scattered 3D points around a center with a spread.
+    static Json scatter();
+
+    /// Generate seeded scattered 3D points around a center with a spread.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> static Json scatter(T&& value);
+
+    /// Generate seeded scattered 3D points around a center with a spread.
+    static Json scatter(std::optional<int> count, std::optional<std::vector<double>> max);
+
+    /// Generate seeded scattered 3D points around a center with a spread.
+    static Json scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min);
+
+    /// Generate seeded scattered 3D points around a center with a spread.
+    static Json scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed);
+
+    /// Generate seeded scattered 3D points around a center with a spread.
+    static Json scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<double> spread);
+
     /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
     static Json simplify_keyframes(const KeyframeSimplifyKeyframesOptions& options);
+
+    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+    static Json simplify_keyframes();
+
+    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json simplify_keyframes(T&& value);
+
+    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+    static Json simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+    static Json simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals);
+
+    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+    static Json simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals, std::optional<std::string> kind);
+
+    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+    static Json simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals, std::optional<std::string> kind, std::optional<double> tolerance);
 
     /// Smooth keyframe values with a moving-average window.
     static Json smooth_keyframes(const KeyframeSmoothKeyframesOptions& options);
 
+    /// Smooth keyframe values with a moving-average window.
+    static Json smooth_keyframes();
+
+    /// Smooth keyframe values with a moving-average window.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json smooth_keyframes(T&& value);
+
+    /// Smooth keyframe values with a moving-average window.
+    static Json smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+
+    /// Smooth keyframe values with a moving-average window.
+    static Json smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+
+    /// Smooth keyframe values with a moving-average window.
+    static Json smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> window);
+
     /// Return the stagger offset for an element index and step.
     static double stagger(const KeyframeStaggerOptions& options);
+
+    /// Return the stagger offset for an element index and step.
+    static double stagger(int index, double step);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9307,29 +9779,65 @@ public:
     /// Add a keyframe channel clip to a timeline at a start time.
     static Json add(const TimelineAddOptions& options);
 
+    /// Add a keyframe channel clip to a timeline at a start time.
+    static Json add(Channel2d channel, TimelineTree timeline);
+
+    /// Add a keyframe channel clip to a timeline at a start time.
+    static Json add(Channel2d channel, TimelineTree timeline, std::optional<double> start);
+
     /// Return every clip in a timeline tree in shared time coordinates.
     static Json all_clips(const TimelineAllClipsOptions& options);
+
+    /// Return every clip in a timeline tree in shared time coordinates.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json all_clips(T&& value);
 
     /// Dispatch a raw timeline helper by name.
     static Json call(const HelperOptions& options);
 
+    /// Dispatch a raw timeline helper by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json call(T&& value);
+
+    /// Dispatch a raw timeline helper by name.
+    static Json call(std::string name, std::string input);
+
     /// Return the number of direct child timelines.
     static double child_count(const TimelineChildCountOptions& options);
+
+    /// Return the number of direct child timelines.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static double child_count(T&& value);
 
     /// Return the total number of clips across a timeline tree.
     static double clip_count(const TimelineClipCountOptions& options);
 
+    /// Return the total number of clips across a timeline tree.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static double clip_count(T&& value);
+
     /// Return a timeline tree's latest clip end time.
     static double duration(const TimelineDurationOptions& options);
+
+    /// Return a timeline tree's latest clip end time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static double duration(T&& value);
 
     /// Flatten a timeline tree and resolve every clip to absolute time.
     static Json flush(const TimelineFlushOptions& options);
 
+    /// Flatten a timeline tree and resolve every clip to absolute time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json flush(T&& value);
+
     /// Add a child timeline group and return the updated timeline.
     static Json group(const TimelineGroupOptions& options);
 
+    /// Add a child timeline group and return the updated timeline.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json group(T&& value);
+
+    /// Add a child timeline group and return the updated timeline.
+    static Json group(TimelineTree timeline, std::optional<TimelineTree> child);
+
     /// Overlay another timeline's clips and children onto a timeline.
     static Json merge(const TimelineMergeOptions& options);
+
+    /// Overlay another timeline's clips and children onto a timeline.
+    static Json merge(TimelineTree other, TimelineTree timeline);
 
     /// Create an empty timeline model.
     static Json new_();
@@ -9337,23 +9845,62 @@ public:
     /// Tile a timeline several times, optionally ping-ponging alternate copies.
     static Json repeat(const TimelineRepeatOptions& options);
 
+    /// Tile a timeline several times, optionally ping-ponging alternate copies.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json repeat(T&& value);
+
+    /// Tile a timeline several times, optionally ping-ponging alternate copies.
+    static Json repeat(TimelineTree timeline, std::optional<int> count);
+
+    /// Tile a timeline several times, optionally ping-ponging alternate copies.
+    static Json repeat(TimelineTree timeline, std::optional<int> count, std::optional<bool> ping_pong);
+
     /// Reverse a timeline in time about a start and end time.
     static Json reverse(const TimelineReverseOptions& options);
+
+    /// Reverse a timeline in time about a start and end time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json reverse(T&& value);
+
+    /// Reverse a timeline in time about a start and end time.
+    static Json reverse(TimelineTree timeline, std::optional<double> end);
+
+    /// Reverse a timeline in time about a start and end time.
+    static Json reverse(TimelineTree timeline, std::optional<double> end, std::optional<double> start);
 
     /// Scale a timeline in time about an anchor by a factor.
     static Json scale(const TimelineScaleOptions& options);
 
+    /// Scale a timeline in time about an anchor by a factor.
+    static Json scale(double factor, TimelineTree timeline);
+
+    /// Scale a timeline in time about an anchor by a factor.
+    static Json scale(double factor, TimelineTree timeline, std::optional<double> anchor);
+
     /// Shift a timeline and its children by a delta in milliseconds.
     static Json shift(const TimelineShiftOptions& options);
+
+    /// Shift a timeline and its children by a delta in milliseconds.
+    static Json shift(double delta, TimelineTree timeline);
 
     /// Extract a sub-timeline over a time range and rebase it to zero.
     static Json slice(const TimelineSliceOptions& options);
 
+    /// Extract a sub-timeline over a time range and rebase it to zero.
+    static Json slice(double start, TimelineTree timeline);
+
+    /// Extract a sub-timeline over a time range and rebase it to zero.
+    static Json slice(double start, TimelineTree timeline, std::optional<double> end);
+
     /// Offset each clip in a timeline by an index times a step.
     static Json stagger(const TimelineStaggerOptions& options);
 
+    /// Offset each clip in a timeline by an index times a step.
+    static Json stagger(double step, TimelineTree timeline);
+
     /// Return a timeline's occupied start and end time, or null when empty.
     static Json time_range(const TimelineTimeRangeOptions& options);
+
+    /// Return a timeline's occupied start and end time, or null when empty.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9366,98 +9913,329 @@ public:
     /// Rotate a color's HSL hue by the given angle in degrees.
     static Json adjust_hue(const ColorAdjustHueOptions& options);
 
+    /// Rotate a color's HSL hue by the given angle in degrees.
+    static Json adjust_hue(sdk::Color4 color, double degrees);
+
     /// Apply a named color operation to a single color.
     static Json apply(const ColorApplyOptions& options);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value);
+
+    /// Apply a named color operation to a single color.
+    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value, std::optional<double> weight);
 
     /// Apply a named color operation to every keyframe in a color channel.
     static Json apply_channel(const ColorApplyChannelOptions& options);
 
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op);
+
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha);
+
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount);
+
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component);
+
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees);
+
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other);
+
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space);
+
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value);
+
+    /// Apply a named color operation to every keyframe in a color channel.
+    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value, std::optional<double> weight);
+
     /// Dispatch a raw color helper by name.
     static Json call(const HelperOptions& options);
+
+    /// Dispatch a raw color helper by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json call(T&& value);
+
+    /// Dispatch a raw color helper by name.
+    static Json call(std::string name, std::string input);
 
     /// Return the color with its HSL hue rotated by 180 degrees.
     static Json complement(const ColorComplementOptions& options);
 
+    /// Return the color with its HSL hue rotated by 180 degrees.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json complement(T&& value);
+
     /// Reduce a color's HSL lightness by the given amount.
     static Json darken(const ColorDarkenOptions& options);
+
+    /// Reduce a color's HSL lightness by the given amount.
+    static Json darken(double amount, sdk::Color4 color);
 
     /// Reduce a color's HSL saturation by the given amount.
     static Json desaturate(const ColorDesaturateOptions& options);
 
+    /// Reduce a color's HSL saturation by the given amount.
+    static Json desaturate(double amount, sdk::Color4 color);
+
     /// Set a color's alpha channel to the given alpha value.
     static Json fade(const ColorFadeOptions& options);
+
+    /// Set a color's alpha channel to the given alpha value.
+    static Json fade(double alpha, sdk::Color4 color);
 
     /// Raise a color's alpha channel by the given amount.
     static Json fade_in(const ColorFadeInOptions& options);
 
+    /// Raise a color's alpha channel by the given amount.
+    static Json fade_in(double amount, sdk::Color4 color);
+
     /// Lower a color's alpha channel by the given amount.
     static Json fade_out(const ColorFadeOutOptions& options);
+
+    /// Lower a color's alpha channel by the given amount.
+    static Json fade_out(double amount, sdk::Color4 color);
 
     /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
     static Json from_space(const ColorFromSpaceOptions& options);
 
+    /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<double>, T>, int> = 0> static Json from_space(T&& value);
+
+    /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
+    static Json from_space(std::vector<double> value, std::optional<std::string> space);
+
     /// Sample a multi-stop gradient at a normalized time in the chosen color space.
     static Json gradient(const ColorGradientOptions& options);
+
+    /// Sample a multi-stop gradient at a normalized time in the chosen color space.
+    static Json gradient(std::vector<ColorStop> stops, double t);
+
+    /// Sample a multi-stop gradient at a normalized time in the chosen color space.
+    static Json gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat);
+
+    /// Sample a multi-stop gradient at a normalized time in the chosen color space.
+    static Json gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat, std::optional<std::string> space);
 
     /// Build a color keyframe channel by sampling a gradient across a time range.
     static Json gradient_channel(const ColorGradientChannelOptions& options);
 
+    /// Build a color keyframe channel by sampling a gradient across a time range.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<ColorStop>, T>, int> = 0> static Json gradient_channel(T&& value);
+
+    /// Build a color keyframe channel by sampling a gradient across a time range.
+    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count);
+
+    /// Build a color keyframe channel by sampling a gradient across a time range.
+    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end);
+
+    /// Build a color keyframe channel by sampling a gradient across a time range.
+    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat);
+
+    /// Build a color keyframe channel by sampling a gradient across a time range.
+    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<std::string> space);
+
+    /// Build a color keyframe channel by sampling a gradient across a time range.
+    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<std::string> space, std::optional<double> start);
+
     /// Drop HSL saturation to zero while preserving lightness and alpha.
     static Json grayscale(const ColorGrayscaleOptions& options);
+
+    /// Drop HSL saturation to zero while preserving lightness and alpha.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json grayscale(T&& value);
 
     /// Invert RGB channels while keeping alpha unchanged.
     static Json invert(const ColorInvertOptions& options);
 
+    /// Invert RGB channels while keeping alpha unchanged.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json invert(T&& value);
+
     /// Raise a color's HSL lightness by the given amount.
     static Json lighten(const ColorLightenOptions& options);
+
+    /// Raise a color's HSL lightness by the given amount.
+    static Json lighten(double amount, sdk::Color4 color);
 
     /// Blend two colors using a weighted mix that accounts for alpha.
     static Json mix(const ColorMixOptions& options);
 
+    /// Blend two colors using a weighted mix that accounts for alpha.
+    static Json mix(sdk::Color4 color, sdk::Color4 other);
+
+    /// Blend two colors using a weighted mix that accounts for alpha.
+    static Json mix(sdk::Color4 color, sdk::Color4 other, std::optional<std::string> space);
+
+    /// Blend two colors using a weighted mix that accounts for alpha.
+    static Json mix(sdk::Color4 color, sdk::Color4 other, std::optional<std::string> space, std::optional<double> weight);
+
     /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
     static Json offset(const ColorOffsetOptions& options);
+
+    /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
+    static Json offset(sdk::Color4 color, std::vector<double> delta);
+
+    /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
+    static Json offset(sdk::Color4 color, std::vector<double> delta, std::optional<std::string> space);
 
     /// Offset every keyframe in a color channel by a per-component delta.
     static Json offset_channel(const ColorOffsetChannelOptions& options);
 
+    /// Offset every keyframe in a color channel by a per-component delta.
+    static Json offset_channel(Channel2d channel, std::vector<double> delta);
+
+    /// Offset every keyframe in a color channel by a per-component delta.
+    static Json offset_channel(Channel2d channel, std::vector<double> delta, std::optional<std::string> space);
+
     /// Increase a color's alpha channel by the given amount.
     static Json opacify(const ColorOpacifyOptions& options);
+
+    /// Increase a color's alpha channel by the given amount.
+    static Json opacify(double amount, sdk::Color4 color);
 
     /// Jitter a color's components within seeded per-component ranges in the chosen space.
     static Json randomize(const ColorRandomizeOptions& options);
 
+    /// Jitter a color's components within seeded per-component ranges in the chosen space.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json randomize(T&& value);
+
+    /// Jitter a color's components within seeded per-component ranges in the chosen space.
+    static Json randomize(sdk::Color4 color, std::optional<std::vector<double>> max);
+
+    /// Jitter a color's components within seeded per-component ranges in the chosen space.
+    static Json randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min);
+
+    /// Jitter a color's components within seeded per-component ranges in the chosen space.
+    static Json randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed);
+
+    /// Jitter a color's components within seeded per-component ranges in the chosen space.
+    static Json randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<std::string> space);
+
     /// Jitter every keyframe of a color channel within seeded per-component ranges.
     static Json randomize_channel(const ColorRandomizeChannelOptions& options);
+
+    /// Jitter every keyframe of a color channel within seeded per-component ranges.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Channel2d, T>, int> = 0> static Json randomize_channel(T&& value);
+
+    /// Jitter every keyframe of a color channel within seeded per-component ranges.
+    static Json randomize_channel(Channel2d channel, std::optional<std::vector<double>> max);
+
+    /// Jitter every keyframe of a color channel within seeded per-component ranges.
+    static Json randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min);
+
+    /// Jitter every keyframe of a color channel within seeded per-component ranges.
+    static Json randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed);
+
+    /// Jitter every keyframe of a color channel within seeded per-component ranges.
+    static Json randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<std::string> space);
 
     /// Rotate a color's HSL hue by the given angle in degrees.
     static Json rotate_hue(const ColorRotateHueOptions& options);
 
+    /// Rotate a color's HSL hue by the given angle in degrees.
+    static Json rotate_hue(sdk::Color4 color, double degrees);
+
     /// Raise a color's HSL saturation by the given amount.
     static Json saturate(const ColorSaturateOptions& options);
+
+    /// Raise a color's HSL saturation by the given amount.
+    static Json saturate(double amount, sdk::Color4 color);
 
     /// Multiply a color's components by a per-component factor in the chosen color space.
     static Json scale(const ColorScaleOptions& options);
 
+    /// Multiply a color's components by a per-component factor in the chosen color space.
+    static Json scale(sdk::Color4 color, std::vector<double> factor);
+
+    /// Multiply a color's components by a per-component factor in the chosen color space.
+    static Json scale(sdk::Color4 color, std::vector<double> factor, std::optional<std::string> space);
+
     /// Multiply every keyframe of a color channel by a per-component factor.
     static Json scale_channel(const ColorScaleChannelOptions& options);
+
+    /// Multiply every keyframe of a color channel by a per-component factor.
+    static Json scale_channel(Channel2d channel, std::vector<double> factor);
+
+    /// Multiply every keyframe of a color channel by a per-component factor.
+    static Json scale_channel(Channel2d channel, std::vector<double> factor, std::optional<std::string> space);
 
     /// Replace one component of a color in the chosen color space.
     static Json set_component(const ColorSetComponentOptions& options);
 
+    /// Replace one component of a color in the chosen color space.
+    static Json set_component(sdk::Color4 color, int component, double value);
+
+    /// Replace one component of a color in the chosen color space.
+    static Json set_component(sdk::Color4 color, int component, double value, std::optional<std::string> space);
+
     /// Mix a color toward black by the given weight.
     static Json shade(const ColorShadeOptions& options);
+
+    /// Mix a color toward black by the given weight.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json shade(T&& value);
+
+    /// Mix a color toward black by the given weight.
+    static Json shade(sdk::Color4 color, std::optional<std::string> space);
+
+    /// Mix a color toward black by the given weight.
+    static Json shade(sdk::Color4 color, std::optional<std::string> space, std::optional<double> weight);
 
     /// Mix a color toward white by the given weight.
     static Json tint(const ColorTintOptions& options);
 
+    /// Mix a color toward white by the given weight.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json tint(T&& value);
+
+    /// Mix a color toward white by the given weight.
+    static Json tint(sdk::Color4 color, std::optional<std::string> space);
+
+    /// Mix a color toward white by the given weight.
+    static Json tint(sdk::Color4 color, std::optional<std::string> space, std::optional<double> weight);
+
     /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
     static Json to_space(const ColorToSpaceOptions& options);
+
+    /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json to_space(T&& value);
+
+    /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
+    static Json to_space(sdk::Color4 color, std::optional<std::string> space);
 
     /// Decrease a color's alpha channel by the given amount.
     static Json transparentize(const ColorTransparentizeOptions& options);
 
+    /// Decrease a color's alpha channel by the given amount.
+    static Json transparentize(double amount, sdk::Color4 color);
+
     /// Return a color with its alpha channel set to the given value.
     static Json with_alpha(const ColorWithAlphaOptions& options);
+
+    /// Return a color with its alpha channel set to the given value.
+    static Json with_alpha(double alpha, sdk::Color4 color);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9470,56 +10248,200 @@ public:
     /// Snap command times to a beat grid and quantize scalar values to a step.
     static Json align_commands(const CommandAlignCommandsOptions& options);
 
+    /// Snap command times to a beat grid and quantize scalar values to a step.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json align_commands(T&& value);
+
+    /// Snap command times to a beat grid and quantize scalar values to a step.
+    static Json align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat);
+
+    /// Snap command times to a beat grid and quantize scalar values to a step.
+    static Json align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset);
+
+    /// Snap command times to a beat grid and quantize scalar values to a step.
+    static Json align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset, std::optional<int> subdivision);
+
+    /// Snap command times to a beat grid and quantize scalar values to a step.
+    static Json align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset, std::optional<int> subdivision, std::optional<double> value_step);
+
     /// Re-ease command spans using a cubic-bezier control curve.
     static Json apply_bezier(const CommandApplyBezierOptions& options);
+
+    /// Re-ease command spans using a cubic-bezier control curve.
+    static Json apply_bezier(std::vector<StoryboardCommand> commands, std::string kind, double x1, double x2, double y1, double y2);
+
+    /// Re-ease command spans using a cubic-bezier control curve.
+    static Json apply_bezier(std::vector<StoryboardCommand> commands, std::string kind, double x1, double x2, double y1, double y2, std::optional<int> samples);
 
     /// Re-ease command spans using the requested easing function.
     static Json apply_easing(const CommandApplyEasingOptions& options);
 
+    /// Re-ease command spans using the requested easing function.
+    static Json apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind);
+
+    /// Re-ease command spans using the requested easing function.
+    static Json apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind, std::optional<int> samples);
+
     /// Dispatch a raw storyboard command helper by name.
     static Json call(const HelperOptions& options);
+
+    /// Dispatch a raw storyboard command helper by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json call(T&& value);
+
+    /// Dispatch a raw storyboard command helper by name.
+    static Json call(std::string name, std::string input);
 
     /// Clone a command set several times, shifting each copy by an offset in milliseconds.
     static Json duplicate_commands(const CommandDuplicateCommandsOptions& options);
 
+    /// Clone a command set several times, shifting each copy by an offset in milliseconds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json duplicate_commands(T&& value);
+
+    /// Clone a command set several times, shifting each copy by an offset in milliseconds.
+    static Json duplicate_commands(std::vector<StoryboardCommand> commands, std::optional<int> count);
+
+    /// Clone a command set several times, shifting each copy by an offset in milliseconds.
+    static Json duplicate_commands(std::vector<StoryboardCommand> commands, std::optional<int> count, std::optional<double> offset);
+
     /// Keep only commands matching the kind or time range.
     static Json filter_commands(const CommandFilterCommandsOptions& options);
+
+    /// Keep only commands matching the kind or time range.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json filter_commands(T&& value);
+
+    /// Keep only commands matching the kind or time range.
+    static Json filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end);
+
+    /// Keep only commands matching the kind or time range.
+    static Json filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind);
+
+    /// Keep only commands matching the kind or time range.
+    static Json filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start);
 
     /// Collapse commands to a single constant span using the chosen flatten mode.
     static Json flatten_commands(const CommandFlattenCommandsOptions& options);
 
+    /// Collapse commands to a single constant span using the chosen flatten mode.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json flatten_commands(T&& value);
+
+    /// Collapse commands to a single constant span using the chosen flatten mode.
+    static Json flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind);
+
+    /// Collapse commands to a single constant span using the chosen flatten mode.
+    static Json flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<std::string> mode);
+
+    /// Collapse commands to a single constant span using the chosen flatten mode.
+    static Json flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<std::string> mode, std::optional<double> value);
+
     /// Map scalar command values through a scale and offset transform.
     static Json map_commands(const CommandMapCommandsOptions& options);
+
+    /// Map scalar command values through a scale and offset transform.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json map_commands(T&& value);
+
+    /// Map scalar command values through a scale and offset transform.
+    static Json map_commands(std::vector<StoryboardCommand> commands, std::optional<double> value_offset);
+
+    /// Map scalar command values through a scale and offset transform.
+    static Json map_commands(std::vector<StoryboardCommand> commands, std::optional<double> value_offset, std::optional<double> value_scale);
 
     /// Merge adjacent continuous commands of the same kind within a tolerance.
     static Json merge_commands(const CommandMergeCommandsOptions& options);
 
+    /// Merge adjacent continuous commands of the same kind within a tolerance.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json merge_commands(T&& value);
+
+    /// Merge adjacent continuous commands of the same kind within a tolerance.
+    static Json merge_commands(std::vector<StoryboardCommand> commands, std::optional<double> tolerance);
+
     /// Round command times and scalar values to the requested steps.
     static Json quantize_commands(const CommandQuantizeCommandsOptions& options);
+
+    /// Round command times and scalar values to the requested steps.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json quantize_commands(T&& value);
+
+    /// Round command times and scalar values to the requested steps.
+    static Json quantize_commands(std::vector<StoryboardCommand> commands, std::optional<double> time_step);
+
+    /// Round command times and scalar values to the requested steps.
+    static Json quantize_commands(std::vector<StoryboardCommand> commands, std::optional<double> time_step, std::optional<double> value_step);
 
     /// Add seeded jitter to command endpoint values within a range.
     static Json randomize_commands(const CommandRandomizeCommandsOptions& options);
 
+    /// Add seeded jitter to command endpoint values within a range.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json randomize_commands(T&& value);
+
+    /// Add seeded jitter to command endpoint values within a range.
+    static Json randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max);
+
+    /// Add seeded jitter to command endpoint values within a range.
+    static Json randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max, std::optional<double> min);
+
+    /// Add seeded jitter to command endpoint values within a range.
+    static Json randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max, std::optional<double> min, std::optional<int> seed);
+
     /// Remove commands matching the kind or time range.
     static Json remove_commands(const CommandRemoveCommandsOptions& options);
+
+    /// Remove commands matching the kind or time range.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json remove_commands(T&& value);
+
+    /// Remove commands matching the kind or time range.
+    static Json remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end);
+
+    /// Remove commands matching the kind or time range.
+    static Json remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind);
+
+    /// Remove commands matching the kind or time range.
+    static Json remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start);
 
     /// Reverse command order and values in time about a span.
     static Json reverse_commands(const CommandReverseCommandsOptions& options);
 
+    /// Reverse command order and values in time about a span.
+    static Json reverse_commands(std::vector<StoryboardCommand> commands, double end, double start);
+
     /// Scale command times about an anchor by a factor.
     static Json scale_commands(const CommandScaleCommandsOptions& options);
+
+    /// Scale command times about an anchor by a factor.
+    static Json scale_commands(std::vector<StoryboardCommand> commands, double factor);
+
+    /// Scale command times about an anchor by a factor.
+    static Json scale_commands(std::vector<StoryboardCommand> commands, double factor, std::optional<double> anchor);
 
     /// Select commands matching a kind and/or time range without mutating the input.
     static Json select_commands(const CommandSelectCommandsOptions& options);
 
+    /// Select commands matching a kind and/or time range without mutating the input.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int> = 0> static Json select_commands(T&& value);
+
+    /// Select commands matching a kind and/or time range without mutating the input.
+    static Json select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end);
+
+    /// Select commands matching a kind and/or time range without mutating the input.
+    static Json select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind);
+
+    /// Select commands matching a kind and/or time range without mutating the input.
+    static Json select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start);
+
     /// Set the easing function on every command in the set.
     static Json set_easing(const CommandSetEasingOptions& options);
+
+    /// Set the easing function on every command in the set.
+    static Json set_easing(std::vector<StoryboardCommand> commands, std::string easing);
 
     /// Shift every command's start and end time by a delta in milliseconds.
     static Json shift_commands(const CommandShiftCommandsOptions& options);
 
+    /// Shift every command's start and end time by a delta in milliseconds.
+    static Json shift_commands(std::vector<StoryboardCommand> commands, double delta);
+
     /// Split commands spanning a time into two linear pieces.
     static Json split_commands(const CommandSplitCommandsOptions& options);
+
+    /// Split commands spanning a time into two linear pieces.
+    static Json split_commands(double at, std::vector<StoryboardCommand> commands);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9532,17 +10454,35 @@ public:
     /// Dispatch a raw origin helper by name.
     static Json call(const HelperOptions& options);
 
+    /// Dispatch a raw origin helper by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json call(T&& value);
+
+    /// Dispatch a raw origin helper by name.
+    static Json call(std::string name, std::string input);
+
     /// Return an anchor origin's offset vector for an image size.
     static sdk::Vector2 get_origin_vector(const OriginGetOriginVectorOptions& options);
+
+    /// Return an anchor origin's offset vector for an image size.
+    static sdk::Vector2 get_origin_vector(double height, sdk::OsbOrigin origin, double width);
 
     /// Check whether a rotated sprite's bounds intersect the screen.
     static bool in_screen_bounds(const OriginInScreenBoundsOptions& options);
 
+    /// Check whether a rotated sprite's bounds intersect the screen.
+    static bool in_screen_bounds(sdk::Vector2 origin, sdk::Vector2 position, double rotation, sdk::Vector2 size);
+
     /// Resolve a 2D anchor point relative to an image size and origin.
     static sdk::Vector2 resolve_anchor(const OriginResolveAnchorOptions& options);
 
+    /// Resolve a 2D anchor point relative to an image size and origin.
+    static sdk::Vector2 resolve_anchor(sdk::Vector2 anchor, double height, sdk::OsbOrigin origin, double width);
+
     /// Resolve a 3D anchor point relative to an image size and origin.
     static Json resolve_anchor3d(const OriginResolveAnchor3dOptions& options);
+
+    /// Resolve a 3D anchor point relative to an image size and origin.
+    static Json resolve_anchor3d(sdk::Vector3 anchor, double height, sdk::OsbOrigin origin, double width);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9555,47 +10495,110 @@ public:
     /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
     static double amplify_bezier(const EasingAmplifyBezierOptions& options);
 
+    /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
+    static double amplify_bezier(double t, double x1, double x2, double y1, double y2);
+
+    /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
+    static double amplify_bezier(double t, double x1, double x2, double y1, double y2, std::optional<double> amount);
+
     /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
     static double amplify_easing(const EasingAmplifyEasingOptions& options);
+
+    /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+    static double amplify_easing(double amount, std::string easing, double t);
 
     /// Evaluate a cubic-bezier easing curve at normalized time t.
     static double bezier_value(const EasingBezierValueOptions& options);
 
+    /// Evaluate a cubic-bezier easing curve at normalized time t.
+    static double bezier_value(double t, double x1, double x2, double y1, double y2);
+
     /// Blend the outputs of two easing functions by an amount in 0..1.
     static double blend_easing(const EasingBlendEasingOptions& options);
+
+    /// Blend the outputs of two easing functions by an amount in 0..1.
+    static double blend_easing(std::string a, std::string b, double t);
+
+    /// Blend the outputs of two easing functions by an amount in 0..1.
+    static double blend_easing(std::string a, std::string b, double t, std::optional<double> amount);
 
     /// Dispatch a raw easing helper by name.
     static Json call(const HelperOptions& options);
 
+    /// Dispatch a raw easing helper by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json call(T&& value);
+
+    /// Dispatch a raw easing helper by name.
+    static Json call(std::string name, std::string input);
+
     /// Compose two easing functions as outer(inner(t)).
     static double compose_easing(const EasingComposeEasingOptions& options);
+
+    /// Compose two easing functions as outer(inner(t)).
+    static double compose_easing(std::string inner, std::string outer, double t);
 
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
     static double mirror_easing(const EasingMirrorEasingOptions& options);
 
+    /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+    static double mirror_easing(std::string easing, double t);
+
     /// Run an easing forward over the first half and backward over the second.
     static double ping_pong_easing(const EasingPingPongEasingOptions& options);
+
+    /// Run an easing forward over the first half and backward over the second.
+    static double ping_pong_easing(std::string easing, double t);
 
     /// Evaluate a piecewise easing remap defined by segments.
     static double remap_easing(const EasingRemapEasingOptions& options);
 
+    /// Evaluate a piecewise easing remap defined by segments.
+    static double remap_easing(std::vector<EasingSegment> segments, double t);
+
     /// Tile an easing function a number of times across normalized time.
     static double repeat_easing(const EasingRepeatEasingOptions& options);
+
+    /// Tile an easing function a number of times across normalized time.
+    static double repeat_easing(std::string easing, double t);
+
+    /// Tile an easing function a number of times across normalized time.
+    static double repeat_easing(std::string easing, double t, std::optional<int> count);
 
     /// Time-reverse an easing function while keeping the endpoints fixed.
     static double reverse_easing(const EasingReverseEasingOptions& options);
 
+    /// Time-reverse an easing function while keeping the endpoints fixed.
+    static double reverse_easing(std::string easing, double t);
+
     /// Sample a cubic-bezier easing curve into a list of values.
     static Json sample_bezier(const EasingSampleBezierOptions& options);
+
+    /// Sample a cubic-bezier easing curve into a list of values.
+    static Json sample_bezier(double x1, double x2, double y1, double y2);
+
+    /// Sample a cubic-bezier easing curve into a list of values.
+    static Json sample_bezier(double x1, double x2, double y1, double y2, std::optional<int> count);
 
     /// Sample a named easing function into a list of evenly spaced values.
     static Json sample_easing(const EasingSampleEasingOptions& options);
 
+    /// Sample a named easing function into a list of evenly spaced values.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json sample_easing(T&& value);
+
+    /// Sample a named easing function into a list of evenly spaced values.
+    static Json sample_easing(std::string easing, std::optional<int> count);
+
     /// Return the stagger offset for an element index and step.
     static double stagger_easing(const EasingStaggerEasingOptions& options);
 
+    /// Return the stagger offset for an element index and step.
+    static double stagger_easing(int index, double step);
+
     /// Evaluate an easing over a subrange by remapping normalized time before applying it.
     static double stretch_easing(const EasingStretchEasingOptions& options);
+
+    /// Evaluate an easing over a subrange by remapping normalized time before applying it.
+    static double stretch_easing(std::string easing, double from, double t, double to);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9608,35 +10611,68 @@ public:
     /// Return the beat duration in milliseconds from the timing point active at a time.
     static double beat_duration_at(const BeatmapTimeOptions& options);
 
+    /// Return the beat duration in milliseconds from the timing point active at a time.
+    static double beat_duration_at(BeatmapModel beatmap, double time);
+
     /// Return the beats per minute from the timing point active at a time.
     static double bpm_at(const BeatmapTimeOptions& options);
+
+    /// Return the beats per minute from the timing point active at a time.
+    static double bpm_at(BeatmapModel beatmap, double time);
 
     /// Return the control point active at a time, or no result when none applies.
     static Json control_point_at(const BeatmapTimeOptions& options);
 
+    /// Return the control point active at a time, or no result when none applies.
+    static Json control_point_at(BeatmapModel beatmap, double time);
+
     /// Return every timing and inherited control point in playback order.
     static Json control_points(const BeatmapValueOptions& options);
+
+    /// Return every timing and inherited control point in playback order.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json control_points(T&& value);
 
     /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
     static double difficulty_range(const DifficultyRangeOptions& options);
 
+    /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
+    static double difficulty_range(double difficulty, double max, double mid, double min);
+
     /// Return the number of hit objects in the beatmap.
     static double hit_object_count(const BeatmapValueOptions& options);
+
+    /// Return the number of hit objects in the beatmap.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static double hit_object_count(T&& value);
 
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
     static Json hit_objects(const BeatmapValueOptions& options);
 
+    /// Return the beatmap's hit objects with their geometry, timing and sample data.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json hit_objects(T&& value);
+
     /// Return the beatmap's metadata, timing points and hit objects.
     static sdk::Beatmap info(const BeatmapValueOptions& options);
+
+    /// Return the beatmap's metadata, timing points and hit objects.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static sdk::Beatmap info(T&& value);
 
     /// Return the red (uninherited) timing point active at a time.
     static Json timing_point_at(const BeatmapTimeOptions& options);
 
+    /// Return the red (uninherited) timing point active at a time.
+    static Json timing_point_at(BeatmapModel beatmap, double time);
+
     /// Return all red timing points in the beatmap.
     static Json timing_points(const BeatmapValueOptions& options);
 
+    /// Return all red timing points in the beatmap.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json timing_points(T&& value);
+
     /// Generate snap ticks across a time range using the beatmap's timing points.
     static Json timing_ticks(const TimingTickOptions& options);
+
+    /// Generate snap ticks across a time range using the beatmap's timing points.
+    static Json timing_ticks(BeatmapModel beatmap, double end_time, int snap_divisor, double start_time);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9652,6 +10688,9 @@ public:
     /// Sample a 2D camera's position, zoom and rotation at a time.
     static Json state_at(const Camera2dStateOptions& options);
 
+    /// Sample a 2D camera's position, zoom and rotation at a time.
+    static Json state_at(Camera2dModel camera, double time);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
@@ -9663,17 +10702,35 @@ public:
     /// Create an empty 3D camera value of the requested kind.
     static Json create(const Camera3dCreateOptions& options);
 
+    /// Create an empty 3D camera value of the requested kind.
+    static Json create();
+
+    /// Create an empty 3D camera value of the requested kind.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create(T&& value);
+
     /// Linearize a normalized device depth value through the camera's clip planes.
     static double linearize_z(const Camera3dLinearizeZOptions& options);
+
+    /// Linearize a normalized device depth value through the camera's clip planes.
+    static double linearize_z(Camera3dState camera, double z);
 
     /// Evaluate the camera's near/far distance fade opacity at a depth.
     static double opacity_at(const Camera3dOpacityAtOptions& options);
 
+    /// Evaluate the camera's near/far distance fade opacity at a depth.
+    static double opacity_at(Camera3dState camera, double distance);
+
     /// Sample a 3D camera's projection and view state at a time.
     static Json state_at(const Camera3dStateOptions& options);
 
+    /// Sample a 3D camera's projection and view state at a time.
+    static Json state_at(Camera3dModel camera, double time);
+
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
     static Json to_screen_space(const Camera3dToScreenSpaceOptions& options);
+
+    /// Project a 3D point through the camera into screen-space x, y, depth and w.
+    static Json to_screen_space(Camera3dState camera, sdk::Vector3 point, Matrix4 transform);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9686,8 +10743,14 @@ public:
     /// Return the control point's effective beats per minute.
     static double bpm(const ControlPointValueOptions& options);
 
+    /// Return the control point's effective beats per minute.
+    template <typename T, std::enable_if_t<std::is_constructible_v<ControlPointModel, T>, int> = 0> static double bpm(T&& value);
+
     /// Return whether the control point is inherited rather than a red timing point.
     static bool is_inherited(const ControlPointValueOptions& options);
+
+    /// Return whether the control point is inherited rather than a red timing point.
+    template <typename T, std::enable_if_t<std::is_constructible_v<ControlPointModel, T>, int> = 0> static bool is_inherited(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9700,14 +10763,26 @@ public:
     /// Diagnose a beatmap model for timing, structure and metadata issues.
     static Json diagnose_beatmap(const DiagnoseBeatmapOptions& options);
 
+    /// Diagnose a beatmap model for timing, structure and metadata issues.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json diagnose_beatmap(T&& value);
+
     /// Diagnose .osb storyboard text for parse and authoring issues.
     static Json diagnose_osb(const TextRequestOptions& options);
+
+    /// Diagnose .osb storyboard text for parse and authoring issues.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json diagnose_osb(T&& value);
 
     /// Diagnose .osu beatmap text for timing and structure issues.
     static Json diagnose_osu(const TextRequestOptions& options);
 
+    /// Diagnose .osu beatmap text for timing and structure issues.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json diagnose_osu(T&& value);
+
     /// Diagnose a storyboard model for command, timing and overlap issues.
     static Json diagnose_storyboard(const DiagnoseStoryboardOptions& options);
+
+    /// Diagnose a storyboard model for command, timing and overlap issues.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static Json diagnose_storyboard(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9722,8 +10797,20 @@ public:
     /// Re-export .osb storyboard text using the requested writer settings.
     static std::string export_osb(const ExportOsbOptions& options);
 
+    /// Re-export .osb storyboard text using the requested writer settings.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string export_osb(T&& value);
+
+    /// Re-export .osb storyboard text using the requested writer settings.
+    static std::string export_osb(std::string text, std::optional<ExportSettings> export_settings);
+
     /// Export a storyboard model to .osb text using the requested writer settings.
     static std::string export_storyboard(const ExportStoryboardOptions& options);
+
+    /// Export a storyboard model to .osb text using the requested writer settings.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static std::string export_storyboard(T&& value);
+
+    /// Export a storyboard model to .osb text using the requested writer settings.
+    static std::string export_storyboard(Storyboard storyboard, std::optional<ExportSettings> export_settings);
 
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
     static Json optimize_osb(const OptimizeRequestOptions& options);
@@ -9731,8 +10818,14 @@ public:
     /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
     static Json optimize_osu(const OptimizeOsuOptions& options);
 
+    /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json optimize_osu(T&& value);
+
     /// Optimize a storyboard model and return the rewritten .osb text with statistics.
     static Json optimize_storyboard(const OptimizeStoryboardOptions& options);
+
+    /// Optimize a storyboard model and return the rewritten .osb text with statistics.
+    static Json optimize_storyboard(std::string options, std::string storyboard);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9747,8 +10840,14 @@ public:
     /// Read an image's dimensions and format metadata from a file path.
     static Json info(const PathOptions& options);
 
+    /// Read an image's dimensions and format metadata from a file path.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json info(T&& value);
+
     /// Apply image filters, transforms and effects and write the result to an output path.
     static Json process(const ImageProcessOptions& options);
+
+    /// Apply image filters, transforms and effects and write the result to an output path.
+    static Json process(ImageOptions options, std::string output, std::string path);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9763,8 +10862,23 @@ public:
     /// Pack frame images into a sprite atlas and return its frames and output metadata.
     static Json pack_atlas(const AtlasOptions& options);
 
+    /// Pack frame images into a sprite atlas and return its frames and output metadata.
+    static Json pack_atlas(int max_width, std::string output, std::vector<std::string> paths);
+
+    /// Pack frame images into a sprite atlas and return its frames and output metadata.
+    static Json pack_atlas(int max_width, std::string output, std::vector<std::string> paths, std::optional<int> padding);
+
     /// Render vector shapes into an image and return its dimensions and metadata.
     static Json render_shapes(const RenderShapesOptions& options);
+
+    /// Render vector shapes into an image and return its dimensions and metadata.
+    static Json render_shapes(int width, int height, std::vector<Shape> shapes, std::string output);
+
+    /// Render vector shapes into an image and return its dimensions and metadata.
+    static Json render_shapes(int width, int height, std::vector<Shape> shapes, std::string output, std::optional<RgbaColor> background);
+
+    /// Render vector shapes into an image and return its dimensions and metadata.
+    static Json render_shapes(int width, int height, std::vector<Shape> shapes, std::string output, std::optional<RgbaColor> background, std::optional<int> supersample);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9779,17 +10893,86 @@ public:
     /// Encode an image sequence into a video file and return its media metadata.
     static Json encode_video(const EncodeVideoOptions& options);
 
+    /// Encode an image sequence into a video file and return its media metadata.
+    static Json encode_video(std::string input_pattern, std::string output, double fps);
+
+    /// Encode an image sequence into a video file and return its media metadata.
+    static Json encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec);
+
+    /// Encode an image sequence into a video file and return its media metadata.
+    static Json encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec, std::optional<int> crf);
+
+    /// Encode an image sequence into a video file and return its media metadata.
+    static Json encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec, std::optional<int> crf, std::optional<std::string> pixel_format);
+
     /// Render storyboard text or a model into a video file and return its media metadata.
     static Json export_storyboard(const StoryboardVideoOptions& options);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y);
+
+    /// Render storyboard text or a model into a video file and return its media metadata.
+    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y, std::optional<double> start);
 
     /// Extract the audio track from a media file to the requested output path.
     static void extract_audio(const ExtractAudioOptions& options);
 
+    /// Extract the audio track from a media file to the requested output path.
+    static void extract_audio(std::string input, std::string output);
+
     /// Extract image frames from a video file and return the frame count.
     static Json extract_frames(const ExtractFramesOptions& options);
 
+    /// Extract image frames from a video file and return the frame count.
+    static Json extract_frames(std::string input, std::string output_dir);
+
+    /// Extract image frames from a video file and return the frame count.
+    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count);
+
+    /// Extract image frames from a video file and return the frame count.
+    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end);
+
+    /// Extract image frames from a video file and return the frame count.
+    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps);
+
+    /// Extract image frames from a video file and return the frame count.
+    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height);
+
+    /// Extract image frames from a video file and return the frame count.
+    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format);
+
+    /// Extract image frames from a video file and return the frame count.
+    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format, std::optional<double> start);
+
+    /// Extract image frames from a video file and return the frame count.
+    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format, std::optional<double> start, std::optional<int> width);
+
     /// Read a media file's container, stream and duration metadata.
     static Json info(const PathOptions& options);
+
+    /// Read a media file's container, stream and duration metadata.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json info(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9804,6 +10987,9 @@ public:
     /// Detect a repeating loop period in a channel or sample sequence.
     static Json detect(const LoopDetectOptions& options);
 
+    /// Detect a repeating loop period in a channel or sample sequence.
+    static Json detect(double max_period, double min_period, std::vector<LoopSample> samples, double tolerance);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
@@ -9814,6 +11000,9 @@ class OrientationBase {
 public:
     /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     static Json resolve(const OrientationResolveOptions& options);
+
+    /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
+    static Json resolve(ProjectionContext context, std::string orientation);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9826,6 +11015,9 @@ public:
     /// Generate procedural sprite resources and return the manifest of written files.
     static Json generate(const SpriteGenerateOptions& options);
 
+    /// Generate procedural sprite resources and return the manifest of written files.
+    static Json generate(std::vector<double> anchor, sdk::Vector2 bitmap_size, ProjectionContext context, std::string out_dir, std::string projection, std::string source_path);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
@@ -9836,6 +11028,9 @@ class SubdivisionBase {
 public:
     /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
     static Json sprite(const SubdivisionOptions& options);
+
+    /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+    static Json sprite(std::vector<double> anchor, sdk::Vector2 bitmap_size, ProjectionContext context, std::string projection);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9848,8 +11043,20 @@ public:
     /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
     static Json layout(const TextLayoutOptions& options);
 
+    /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
+    static Json layout(GlyphAtlas atlas, std::string text);
+
+    /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
+    static Json layout(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options);
+
     /// Create a 3D text node ready to add to a scene from laid-out glyphs.
     static Json plane(const TextLayoutOptions& options);
+
+    /// Create a 3D text node ready to add to a scene from laid-out glyphs.
+    static Json plane(GlyphAtlas atlas, std::string text);
+
+    /// Create a 3D text node ready to add to a scene from laid-out glyphs.
+    static Json plane(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9862,14 +11069,29 @@ public:
     /// Select a 2D scene's active camera: the active-command camera with the largest index.
     static Json active_camera(const Scene2dActiveCameraOptions& options);
 
+    /// Select a 2D scene's active camera: the active-command camera with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Scene2dModel, T>, int> = 0> static Json active_camera(T&& value);
+
+    /// Select a 2D scene's active camera: the active-command camera with the largest index.
+    static Json active_camera(Scene2dModel scene, std::optional<double> time);
+
     /// Add a 2D camera node to a scene and return the updated scene.
     static Json add_camera(const Scene2dAddCameraOptions& options);
+
+    /// Add a 2D camera node to a scene and return the updated scene.
+    static Json add_camera(Camera2dModel camera, Scene2dModel scene);
 
     /// Append a child node to a 2D scene and return the updated scene.
     static Json add_child(const Scene2dAddChildOptions& options);
 
+    /// Append a child node to a 2D scene and return the updated scene.
+    static Json add_child(std::string child, std::string scene);
+
     /// Add a timeline context to a 2D scene and return the updated scene.
     static Json add_timeline(const Scene2dAddTimelineOptions& options);
+
+    /// Add a timeline context to a 2D scene and return the updated scene.
+    static Json add_timeline(Scene2dModel scene, TimelineContextModel timeline);
 
     /// Create an empty 2D camera value for a 2D scene.
     static Json create_camera();
@@ -9877,23 +11099,89 @@ public:
     /// Create a 2D line node value referencing a line texture.
     static Json create_line(const Line2dCreateOptions& options);
 
+    /// Create a 2D line node value referencing a line texture.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_line(T&& value);
+
+    /// Create a 2D line node value referencing a line texture.
+    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 2D line node value referencing a line texture.
+    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D line node value referencing a line texture.
+    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
     /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
     static Json create_mesh(const Mesh2dCreateOptions& options);
+
+    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+    static Json create_mesh();
+
+    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> static Json create_mesh(T&& value);
+
+    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+    static Json create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+    static Json create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+    static Json create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
 
     /// Create a 2D group node for a scene with an optional layer and name.
     static Json create_node(const Scene2dCreateNodeOptions& options);
 
+    /// Create a 2D group node for a scene with an optional layer and name.
+    static Json create_node();
+
+    /// Create a 2D group node for a scene with an optional layer and name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> static Json create_node(T&& value);
+
+    /// Create a 2D group node for a scene with an optional layer and name.
+    static Json create_node(sdk::OsbLayer layer, std::string name);
+
     /// Create a 2D sprite node value with a texture path, origin and optional name.
     static Json create_sprite(const Sprite2dCreateOptions& options);
+
+    /// Create a 2D sprite node value with a texture path, origin and optional name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_sprite(T&& value);
+
+    /// Create a 2D sprite node value with a texture path, origin and optional name.
+    static Json create_sprite(std::string texture_path, std::optional<bool> additive);
+
+    /// Create a 2D sprite node value with a texture path, origin and optional name.
+    static Json create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name);
+
+    /// Create a 2D sprite node value with a texture path, origin and optional name.
+    static Json create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
 
     /// Create a 2D triangle node value referencing a triangle texture.
     static Json create_triangle(const Triangle2dCreateOptions& options);
 
+    /// Create a 2D triangle node value referencing a triangle texture.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_triangle(T&& value);
+
+    /// Create a 2D triangle node value referencing a triangle texture.
+    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 2D triangle node value referencing a triangle texture.
+    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D triangle node value referencing a triangle texture.
+    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
     /// Bake a 2D scene of animated nodes into a storyboard model.
     static Json generate(const Scene2dGenerateOptions& options);
 
+    /// Bake a 2D scene of animated nodes into a storyboard model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json generate(T&& value);
+
     /// Return the 2D scene's keyframed time span.
     static Json time_range(const Scene2dTimeRangeOptions& options);
+
+    /// Return the 2D scene's keyframed time span.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9906,38 +11194,116 @@ public:
     /// Select a 3D scene's active camera: the active-command camera with the largest index.
     static Json active_camera(const Scene3dActiveCameraOptions& options);
 
+    /// Select a 3D scene's active camera: the active-command camera with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Scene3dModel, T>, int> = 0> static Json active_camera(T&& value);
+
+    /// Select a 3D scene's active camera: the active-command camera with the largest index.
+    static Json active_camera(Scene3dModel scene, std::optional<double> time);
+
     /// Add a 3D camera node to a scene and return the updated scene.
     static Json add_camera(const Scene3dAddCameraOptions& options);
+
+    /// Add a 3D camera node to a scene and return the updated scene.
+    static Json add_camera(Camera3dModel camera, Scene3dModel scene);
 
     /// Append a child node to a 3D scene and return the updated scene.
     static Json add_child(const Scene3dAddChildOptions& options);
 
+    /// Append a child node to a 3D scene and return the updated scene.
+    static Json add_child(std::string child, std::string scene);
+
     /// Add a timeline context to a 3D scene and return the updated scene.
     static Json add_timeline(const Scene3dAddTimelineOptions& options);
+
+    /// Add a timeline context to a 3D scene and return the updated scene.
+    static Json add_timeline(Scene3dModel scene, TimelineContextModel timeline);
 
     /// Create an empty 3D camera value of the requested kind.
     static Json create_camera(const Camera3dCreateOptions& options);
 
+    /// Create an empty 3D camera value of the requested kind.
+    static Json create_camera();
+
+    /// Create an empty 3D camera value of the requested kind.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create_camera(T&& value);
+
     /// Create a 3D line node for a scene with optional thickness and bitmap size.
     static Json create_line(const Line3dCreateOptions& options);
+
+    /// Create a 3D line node for a scene with optional thickness and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_line(T&& value);
+
+    /// Create a 3D line node for a scene with optional thickness and bitmap size.
+    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 3D line node for a scene with optional thickness and bitmap size.
+    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a 3D line node for a scene with optional thickness and bitmap size.
+    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
 
     /// Create a 3D mesh node for a scene with optional texture and bitmap size.
     static Json create_mesh(const Mesh3dCreateOptions& options);
 
+    /// Create a 3D mesh node for a scene with optional texture and bitmap size.
+    static Json create_mesh();
+
+    /// Create a 3D mesh node for a scene with optional texture and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create_mesh(T&& value);
+
     /// Create an empty 3D group node for a scene with optional layer and name.
     static Json create_node(const Node3dCreateOptions& options);
+
+    /// Create an empty 3D group node for a scene with optional layer and name.
+    static Json create_node();
+
+    /// Create an empty 3D group node for a scene with optional layer and name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> static Json create_node(T&& value);
+
+    /// Create an empty 3D group node for a scene with optional layer and name.
+    static Json create_node(sdk::OsbLayer layer, std::string name);
 
     /// Create a 3D sprite node value with a texture path, origin and optional name.
     static Json create_sprite(const Sprite3dCreateOptions& options);
 
+    /// Create a 3D sprite node value with a texture path, origin and optional name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_sprite(T&& value);
+
+    /// Create a 3D sprite node value with a texture path, origin and optional name.
+    static Json create_sprite(std::string texture_path, std::optional<bool> additive);
+
+    /// Create a 3D sprite node value with a texture path, origin and optional name.
+    static Json create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name);
+
+    /// Create a 3D sprite node value with a texture path, origin and optional name.
+    static Json create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name, std::optional<int> origin);
+
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
     static Json create_triangle(const Triangle3dCreateOptions& options);
+
+    /// Create a 3D triangle node for a scene with a texture path and optional origin.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_triangle(T&& value);
+
+    /// Create a 3D triangle node for a scene with a texture path and optional origin.
+    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 3D triangle node for a scene with a texture path and optional origin.
+    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a 3D triangle node for a scene with a texture path and optional origin.
+    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
 
     /// Bake a 3D scene into a storyboard model with resolved command spans.
     static Json generate(const Scene3dGenerateOptions& options);
 
+    /// Bake a 3D scene into a storyboard model with resolved command spans.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json generate(T&& value);
+
     /// Return the 3D scene's keyframed time span.
     static Json time_range(const Scene3dTimeRangeOptions& options);
+
+    /// Return the 3D scene's keyframed time span.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9950,6 +11316,18 @@ public:
     /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
     static Json create(const Line2dCreateOptions& options);
 
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
+
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
@@ -9961,8 +11339,56 @@ public:
     /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     static Json create(const Line3dCreateOptions& options);
 
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
+
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
+
     /// Create an extended 3D line node with separate cap, edge and thickness settings.
     static Json create_ex(const Line3dExCreateOptions& options);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_ex(T&& value);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin, std::optional<double> start_thickness);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9975,6 +11401,21 @@ public:
     /// Create a 2D mesh node with optional texture, origin and bitmap size.
     static Json create(const Mesh2dCreateOptions& options);
 
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create();
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> static Json create(T&& value);
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
@@ -9985,6 +11426,12 @@ class Mesh3dBase {
 public:
     /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
     static Json create(const Mesh3dCreateOptions& options);
+
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
+    static Json create();
+
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -9997,11 +11444,26 @@ public:
     /// Append a child node to a 2D group node and return the updated node.
     static Json add_child(const Node2dAddChildOptions& options);
 
+    /// Append a child node to a 2D group node and return the updated node.
+    static Json add_child(Node2dModel child, Node2dModel node);
+
     /// Create an empty 2D group node with an optional name and layer.
     static Json create(const Node2dCreateOptions& options);
 
+    /// Create an empty 2D group node with an optional name and layer.
+    static Json create();
+
+    /// Create an empty 2D group node with an optional name and layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::OsbLayer>, T>, int> = 0> static Json create(T&& value);
+
+    /// Create an empty 2D group node with an optional name and layer.
+    static Json create(std::optional<sdk::OsbLayer> layer, std::optional<std::string> name);
+
     /// Return the 2D node subtree's keyframed time span.
     static Json time_range(const Node2dTimeRangeOptions& options);
+
+    /// Return the 2D node subtree's keyframed time span.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Node2dModel, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -10014,11 +11476,26 @@ public:
     /// Append a child node to a 3D group node and return the updated node.
     static Json add_child(const Node3dAddChildOptions& options);
 
+    /// Append a child node to a 3D group node and return the updated node.
+    static Json add_child(Node3dModel child, Node3dModel node);
+
     /// Create an empty 3D group node with an optional name and layer.
     static Json create(const Node3dCreateOptions& options);
 
+    /// Create an empty 3D group node with an optional name and layer.
+    static Json create();
+
+    /// Create an empty 3D group node with an optional name and layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> static Json create(T&& value);
+
+    /// Create an empty 3D group node with an optional name and layer.
+    static Json create(sdk::OsbLayer layer, std::string name);
+
     /// Return the 3D node subtree's keyframed time span.
     static Json time_range(const Node3dTimeRangeOptions& options);
+
+    /// Return the 3D node subtree's keyframed time span.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Node3dModel, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -10031,8 +11508,14 @@ public:
     /// Append a child to a 2D object node and return the updated node.
     static Json add_child(const Node2dAddChildOptions& options);
 
+    /// Append a child to a 2D object node and return the updated node.
+    static Json add_child(Node2dModel child, Node2dModel node);
+
     /// Sample a 2D object node's transform, opacity and color state at a time.
     static Json state_at(const Object2dStateOptions& options);
+
+    /// Sample a 2D object node's transform, opacity and color state at a time.
+    static Json state_at(Node2dModel node, double time);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -10045,20 +11528,50 @@ public:
     /// Append a child to a 3D object node and return the updated node.
     static Json add_child(const Node3dAddChildOptions& options);
 
+    /// Append a child to a 3D object node and return the updated node.
+    static Json add_child(Node3dModel child, Node3dModel node);
+
     /// Parse a glTF binary or text mesh into a 3D mesh node.
     static Json parse_gltf(const ParseBytesOptions& options);
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> static Json parse_gltf(T&& value);
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    static Json parse_gltf(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options);
 
     /// Parse Wavefront OBJ text into a 3D mesh node.
     static Json parse_obj(const ParseObjOptions& options);
 
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json parse_obj(T&& value);
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    static Json parse_obj(std::string text, std::optional<ObjParseOptions> parse_options);
+
     /// Parse binary or text STL mesh data into a 3D mesh node.
     static Json parse_stl(const ParseBytesOptions& options);
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> static Json parse_stl(T&& value);
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    static Json parse_stl(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options);
 
     /// Apply a rotation-flip operation to a sampled 3D object state.
     static Json rotation_flip(const Object3dRotationFlipOptions& options);
 
+    /// Apply a rotation-flip operation to a sampled 3D object state.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Object3dState, T>, int> = 0> static Json rotation_flip(T&& value);
+
+    /// Apply a rotation-flip operation to a sampled 3D object state.
+    static Json rotation_flip(Object3dState state, std::optional<bool> flip);
+
     /// Sample a 3D object node's world transform, opacity and depth state at a time.
     static Json state_at(const Object3dStateOptions& options);
+
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
+    static Json state_at(Node3dModel node, double time);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -10071,6 +11584,18 @@ public:
     /// Create a 2D triangle node with optional texture, origin and bitmap size.
     static Json create(const Triangle2dCreateOptions& options);
 
+    /// Create a 2D triangle node with optional texture, origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
+
+    /// Create a 2D triangle node with optional texture, origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 2D triangle node with optional texture, origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D triangle node with optional texture, origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
@@ -10081,6 +11606,18 @@ class Triangle3dBase {
 public:
     /// Create a 3D triangle node with optional texture, origin and bitmap size.
     static Json create(const Triangle3dCreateOptions& options);
+
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
+
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -10093,38 +11630,95 @@ public:
     /// Select the active world camera: the active-command camera with the largest index.
     static Json active_camera(const WorldTimeOptions& options);
 
+    /// Select the active world camera: the active-command camera with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json active_camera(T&& value);
+
+    /// Select the active world camera: the active-command camera with the largest index.
+    static Json active_camera(WorldModel world, std::optional<double> time);
+
     /// Select the active world scene: the active-command scene with the largest index.
     static Json active_scene(const WorldTimeOptions& options);
+
+    /// Select the active world scene: the active-command scene with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json active_scene(T&& value);
+
+    /// Select the active world scene: the active-command scene with the largest index.
+    static Json active_scene(WorldModel world, std::optional<double> time);
 
     /// Select the active world timeline: the active-command timeline with the largest index.
     static Json active_timeline(const WorldTimeOptions& options);
 
+    /// Select the active world timeline: the active-command timeline with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json active_timeline(T&& value);
+
+    /// Select the active world timeline: the active-command timeline with the largest index.
+    static Json active_timeline(WorldModel world, std::optional<double> time);
+
     /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
     static Json add_camera(const WorldAddCameraOptions& options);
+
+    /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+    static Json add_camera(SceneCameraValue camera, WorldModel world);
 
     /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
     static Json add_scene(const WorldAddSceneOptions& options);
 
+    /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
+    static Json add_scene(Scene scene, WorldModel world);
+
     /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
     static Json add_timeline(const WorldAddTimelineOptions& options);
+
+    /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
+    static Json add_timeline(TimelineContextModel timeline, WorldModel world);
 
     /// Create an empty world value with its default 10x-50x scene-space configuration.
     static Json create(const WorldCreateOptions& options);
 
+    /// Create an empty world value with its default 10x-50x scene-space configuration.
+    static Json create();
+
+    /// Create an empty world value with its default 10x-50x scene-space configuration.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create(T&& value);
+
+    /// Create an empty world value with its default 10x-50x scene-space configuration.
+    static Json create(std::optional<std::string> kind, std::optional<std::string> name);
+
+    /// Create an empty world value with its default 10x-50x scene-space configuration.
+    static Json create(std::optional<std::string> kind, std::optional<std::string> name, std::optional<WorldSpace> space);
+
     /// Sample world-space depth-of-field opacity and blur for a camera distance.
     static Json dof_at(const WorldDistanceOptions& options);
+
+    /// Sample world-space depth-of-field opacity and blur for a camera distance.
+    static Json dof_at(double distance, WorldModel world);
 
     /// Bake a world's active scenes and cameras through its world space into a storyboard model.
     static Json generate(const WorldGenerateOptions& options);
 
+    /// Bake a world's active scenes and cameras through its world space into a storyboard model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json generate(T&& value);
+
+    /// Bake a world's active scenes and cameras through its world space into a storyboard model.
+    static Json generate(WorldModel world, std::optional<BakeOptions> options);
+
     /// Select the world-space LOD level for a distance in world units.
     static Json lod_at(const WorldDistanceOptions& options);
+
+    /// Select the world-space LOD level for a distance in world units.
+    static Json lod_at(double distance, WorldModel world);
 
     /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
     static Json space(const WorldOptions& options);
 
+    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json space(T&& value);
+
     /// Return the keyframed time span across a world's scenes, cameras and timelines.
     static Json time_range(const WorldOptions& options);
+
+    /// Return the keyframed time span across a world's scenes, cameras and timelines.
+    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -10137,29 +11731,83 @@ public:
     /// Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
     static Json active_beatmap(const TimelineContextOptions& options);
 
+    /// Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> static Json active_beatmap(T&& value);
+
     /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
     static Json add_camera(const TimelineContextAddCameraOptions& options);
+
+    /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
+    static Json add_camera(SceneCameraValue camera, TimelineContextModel timeline);
 
     /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
     static Json add_scene(const TimelineContextAddSceneOptions& options);
 
+    /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
+    static Json add_scene(Scene scene, TimelineContextModel timeline);
+
     /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
     static Json assign_difficulty(const TimelineContextAssignDifficultyOptions& options);
+
+    /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
+    static Json assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline);
+
+    /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
+    static Json assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline, std::optional<std::string> mapset);
+
+    /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
+    static Json assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline, std::optional<std::string> mapset, std::optional<bool> select);
 
     /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
     static Json assign_mapset(const TimelineContextAssignMapsetOptions& options);
 
+    /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
+    static Json assign_mapset(Mapset mapset, TimelineContextModel timeline);
+
+    /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
+    static Json assign_mapset(Mapset mapset, TimelineContextModel timeline, std::optional<bool> select);
+
     /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
     static Json context_info(const TimelineContextTimeOptions& options);
+
+    /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> static Json context_info(T&& value);
+
+    /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
+    static Json context_info(TimelineContextModel timeline, std::optional<double> time);
 
     /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
     static Json create(const TimelineContextCreateOptions& options);
 
+    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    static Json create();
+
+    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> static Json create(T&& value);
+
+    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    static Json create(std::optional<double> end_time, std::optional<int> index);
+
+    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    static Json create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name);
+
+    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    static Json create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name, std::optional<double> start_time);
+
     /// Switch a timeline's active .osu difficulty by name.
     static Json select_difficulty(const TimelineContextSelectDifficultyOptions& options);
 
+    /// Switch a timeline's active .osu difficulty by name.
+    static Json select_difficulty(std::string difficulty, TimelineContextModel timeline);
+
+    /// Switch a timeline's active .osu difficulty by name.
+    static Json select_difficulty(std::string difficulty, TimelineContextModel timeline, std::optional<std::string> mapset);
+
     /// Switch a timeline's active mapset by name.
     static Json select_mapset(const TimelineContextSelectMapsetOptions& options);
+
+    /// Switch a timeline's active mapset by name.
+    static Json select_mapset(std::string name, TimelineContextModel timeline);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -10172,11 +11820,29 @@ public:
     /// Dispatch a shared motion-graphics helper by name with a raw input object.
     static Json call(const HelperOptions& options);
 
+    /// Dispatch a shared motion-graphics helper by name with a raw input object.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json call(T&& value);
+
+    /// Dispatch a shared motion-graphics helper by name with a raw input object.
+    static Json call(std::string name, std::string input);
+
     /// Dispatch a storyboard command helper such as select, shift or merge by name.
     static Json commands(const HelperOptions& options);
 
+    /// Dispatch a storyboard command helper such as select, shift or merge by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json commands(T&& value);
+
+    /// Dispatch a storyboard command helper such as select, shift or merge by name.
+    static Json commands(std::string name, std::string input);
+
     /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
     static Json keyframes(const HelperOptions& options);
+
+    /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json keyframes(T&& value);
+
+    /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
+    static Json keyframes(std::string name, std::string input);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -10206,11 +11872,50 @@ public:
     /// Remove all commands from the sprite and report whether any were cleared.
     bool clear_all_commands(const SpriteClearOptions& options);
 
+    /// Remove all commands from the sprite and report whether any were cleared.
+    bool clear_all_commands();
+
+    /// Remove all commands from the sprite and report whether any were cleared.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> bool clear_all_commands(T&& value);
+
+    /// Remove all commands from the sprite and report whether any were cleared.
+    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time);
+
+    /// Remove all commands from the sprite and report whether any were cleared.
+    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time);
+
     /// Clear sprite commands matching a kind, time range or selector.
     bool clear_commands(const SpriteClearCommandsOptions& options);
 
+    /// Clear sprite commands matching a kind, time range or selector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool clear_commands(T&& value);
+
+    /// Clear sprite commands matching a kind, time range or selector.
+    bool clear_commands(std::string kind, std::optional<bool> clean_cut);
+
+    /// Clear sprite commands matching a kind, time range or selector.
+    bool clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time);
+
+    /// Clear sprite commands matching a kind, time range or selector.
+    bool clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time);
+
     /// Append a typed sprite command such as move, scale, fade or parameter.
     void command(const CommandOptions& options);
+
+    /// Append a typed sprite command such as move, scale, fade or parameter.
+    void command(std::string kind, double start_time, double end_time, std::string easing);
+
+    /// Append a typed sprite command such as move, scale, fade or parameter.
+    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start);
+
+    /// Append a typed sprite command such as move, scale, fade or parameter.
+    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end);
+
+    /// Append a typed sprite command such as move, scale, fade or parameter.
+    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter);
+
+    /// Append a typed sprite command such as move, scale, fade or parameter.
+    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter, std::optional<sdk::CubicBezierEasing> cubic_bezier);
 
     /// Return command counts, costs, bounds and diagnostics for the sprite.
     Json command_stats();
@@ -10224,35 +11929,110 @@ public:
     /// Check whether the sprite's sampled bounds intersect the screen at a time.
     bool in_screen_bounds(const SpriteBoundsOptions& options);
 
+    /// Check whether the sprite's sampled bounds intersect the screen at a time.
+    bool in_screen_bounds(sdk::Vector2 size, double time);
+
+    /// Check whether the sprite's sampled bounds intersect the screen at a time.
+    bool in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds);
+
+    /// Check whether the sprite's sampled bounds intersect the screen at a time.
+    bool in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset);
+
     /// Return the sprite's identifier, texture, origin and initial state.
     Json info();
 
     /// Return whether any sprite command is active at the requested time.
     bool is_active(const SpriteTimeOptions& options);
 
+    /// Return whether any sprite command is active at the requested time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> bool is_active(T&& value);
+
     /// Set whether the sprite is excluded from storyboard output.
     void set_exclude(const SpriteExcludeOptions& options);
+
+    /// Set whether the sprite is excluded from storyboard output.
+    template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int> = 0> void set_exclude(T&& value);
 
     /// Update the sprite's initial texture, origin, position, transform or flags.
     Json set_initial_state(const SpriteInitialStateOptions& options);
 
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state();
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> Json set_initial_state(T&& value);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale);
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<std::string> texture_path);
+
     /// Set the sprite's display name.
     void set_name(const SpriteNameOptions& options);
+
+    /// Set the sprite's display name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> void set_name(T&& value);
 
     /// Start a loop command group on the sprite with a count and start time.
     void start_loop_group(const StartLoopGroupOptions& options);
 
+    /// Start a loop command group on the sprite with a count and start time.
+    void start_loop_group(double start_time, double count);
+
     /// Start a trigger command group on the sprite with a name, time span and group id.
     void start_trigger_group(const StartTriggerGroupOptions& options);
 
+    /// Start a trigger command group on the sprite with a name, time span and group id.
+    void start_trigger_group(std::string name, double start_time, double end_time, int group);
+
     /// Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
     sdk::SpriteState state_at(const SpriteTimeOptions& options);
+
+    /// Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::SpriteState state_at(T&& value);
 
     /// Return the sprite's effective command time span.
     Json time_range();
 
     /// Write the sprite as .osb text using optional writer settings.
     std::string write_osb(const SpriteWriteOsbOptions& options);
+
+    /// Write the sprite as .osb text using optional writer settings.
+    std::string write_osb();
+
+    /// Write the sprite as .osb text using optional writer settings.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int> = 0> std::string write_osb(T&& value);
 
 protected:
     SpriteBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sprite)
@@ -10288,6 +12068,9 @@ public:
     /// Return the frame index active at the requested time.
     Json frame_at(const SpriteTimeOptions& options);
 
+    /// Return the frame index active at the requested time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json frame_at(T&& value);
+
     /// Return the animation sprite's initial state and frame metadata.
     Json info();
 
@@ -10296,6 +12079,9 @@ public:
 
     /// Return the frame-numbered texture path active at the requested time.
     std::string texture_path_at(const SpriteTimeOptions& options);
+
+    /// Return the frame-numbered texture path active at the requested time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> std::string texture_path_at(T&& value);
 
 protected:
     AnimationBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sprite)
@@ -10327,14 +12113,32 @@ public:
     /// Create a sound sample on a target layer and return its handle.
     Sample create(const CreateSampleOptions& options);
 
+    /// Create a sound sample on a target layer and return its handle.
+    Sample create(std::string path, double time);
+
+    /// Create a sound sample on a target layer and return its handle.
+    Sample create(std::string path, double time, double volume);
+
+    /// Create a sound sample on a target layer and return its handle.
+    Sample create(std::string path, double time, double volume, std::string layer);
+
     /// Return a sample's path, time, volume and exclusion state.
     Json info();
 
     /// Set whether a sample is excluded from storyboard output.
     void set_exclude(const SampleExcludeOptions& options);
 
+    /// Set whether a sample is excluded from storyboard output.
+    template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int> = 0> void set_exclude(T&& value);
+
     /// Write a sample as its .osb line with optional export settings.
     std::string write_osb(const SampleWriteOsbOptions& options);
+
+    /// Write a sample as its .osb line with optional export settings.
+    std::string write_osb();
+
+    /// Write a sample as its .osb line with optional export settings.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int> = 0> std::string write_osb(T&& value);
 
 protected:
     SampleBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sample)
@@ -10374,17 +12178,62 @@ public:
     /// Record a depth index on the group for ordering diagnostics and exports.
     void add_index(const GroupAddIndexOptions& options);
 
+    /// Record a depth index on the group for ordering diagnostics and exports.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> void add_index(T&& value);
+
     /// Move the group to a different standard osu! layer.
     void change_position(const GroupChangePositionOptions& options);
+
+    /// Move the group to a different standard osu! layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> void change_position(T&& value);
 
     /// Remove all transform commands from the group and report whether any were cleared.
     bool clear_all_commands(const GroupClearOptions& options);
 
+    /// Remove all transform commands from the group and report whether any were cleared.
+    bool clear_all_commands();
+
+    /// Remove all transform commands from the group and report whether any were cleared.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> bool clear_all_commands(T&& value);
+
+    /// Remove all transform commands from the group and report whether any were cleared.
+    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time);
+
+    /// Remove all transform commands from the group and report whether any were cleared.
+    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time);
+
     /// Clear group transform commands matching a kind or time range.
     bool clear_commands(const GroupClearCommandsOptions& options);
 
+    /// Clear group transform commands matching a kind or time range.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool clear_commands(T&& value);
+
+    /// Clear group transform commands matching a kind or time range.
+    bool clear_commands(std::string kind, std::optional<bool> clean_cut);
+
+    /// Clear group transform commands matching a kind or time range.
+    bool clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time);
+
+    /// Clear group transform commands matching a kind or time range.
+    bool clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time);
+
     /// Append a transform command to the group that applies vector math to all descendant sprites.
     void command(const GroupCommandOptions& options);
+
+    /// Append a transform command to the group that applies vector math to all descendant sprites.
+    void command(std::string kind, double start_time, double end_time, std::string easing);
+
+    /// Append a transform command to the group that applies vector math to all descendant sprites.
+    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start);
+
+    /// Append a transform command to the group that applies vector math to all descendant sprites.
+    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end);
+
+    /// Append a transform command to the group that applies vector math to all descendant sprites.
+    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter);
+
+    /// Append a transform command to the group that applies vector math to all descendant sprites.
+    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter, std::optional<sdk::CubicBezierEasing> cubic_bezier);
 
     /// Return command counts, costs, bounds and diagnostics for the group transform.
     Json command_stats();
@@ -10395,14 +12244,38 @@ public:
     /// Create an animation sprite inside this group and return its layer/sprite handle.
     Animation create_animation(const CreateAnimationOptions& options);
 
+    /// Create an animation sprite inside this group and return its layer/sprite handle.
+    Animation create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position);
+
+    /// Create an animation sprite inside this group and return its layer/sprite handle.
+    Animation create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position, std::string layer);
+
     /// Create a nested child group inside this group and return its handle.
     Group create_group();
 
     /// Create a sound sample inside this group and return its layer/sample handle.
     Sample create_sample(const CreateSampleOptions& options);
 
+    /// Create a sound sample inside this group and return its layer/sample handle.
+    Sample create_sample(std::string path, double time);
+
+    /// Create a sound sample inside this group and return its layer/sample handle.
+    Sample create_sample(std::string path, double time, double volume);
+
+    /// Create a sound sample inside this group and return its layer/sample handle.
+    Sample create_sample(std::string path, double time, double volume, std::string layer);
+
     /// Create a sprite inside this group and return its layer/sprite handle.
     Sprite create_sprite(const CreateSpriteOptions& options);
+
+    /// Create a sprite inside this group and return its layer/sprite handle.
+    Sprite create_sprite(std::string path, sdk::OsbOrigin origin);
+
+    /// Create a sprite inside this group and return its layer/sprite handle.
+    Sprite create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position);
+
+    /// Create a sprite inside this group and return its layer/sprite handle.
+    Sprite create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer);
 
     /// Discard the group and its contents from the storyboard, returning the top-level layer count.
     int discard();
@@ -10416,11 +12289,23 @@ public:
     /// Check whether the group's sampled bounds intersect the screen at a time.
     bool in_screen_bounds(const GroupBoundsOptions& options);
 
+    /// Check whether the group's sampled bounds intersect the screen at a time.
+    bool in_screen_bounds(sdk::Vector2 size, double time);
+
+    /// Check whether the group's sampled bounds intersect the screen at a time.
+    bool in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds);
+
+    /// Check whether the group's sampled bounds intersect the screen at a time.
+    bool in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset);
+
     /// Return the group's recorded depth indexes with their lowest and highest bounds.
     Json indexes();
 
     /// Return whether any group transform command is active at the requested time.
     bool is_active(const GroupTimeOptions& options);
+
+    /// Return whether any group transform command is active at the requested time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> bool is_active(T&& value);
 
     /// Move the group first among its siblings so it draws below them.
     void move_to_bottom();
@@ -10431,17 +12316,53 @@ public:
     /// Set whether the group's children are emitted in reverse depth order.
     void reverse_depth(const GroupReverseDepthOptions& options);
 
+    /// Set whether the group's children are emitted in reverse depth order.
+    template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int> = 0> void reverse_depth(T&& value);
+
     /// Return the sound samples directly attached to this group.
     Json samples();
 
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     sdk::SpriteState set_initial_state(const GroupInitialStateOptions& options);
 
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state();
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> sdk::SpriteState set_initial_state(T&& value);
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor);
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color);
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h);
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v);
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity);
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position);
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation);
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale);
+
     /// Return the sprites directly attached to this group.
     Json sprites();
 
     /// Sample the group's transform state at a time.
     sdk::SpriteState state_at(const GroupTimeOptions& options);
+
+    /// Sample the group's transform state at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::SpriteState state_at(T&& value);
 
     /// Return the group's transform command time span.
     Json time_range();
@@ -10483,11 +12404,23 @@ public:
     /// Record a depth index on the layer or group for ordering diagnostics and exports.
     void add_index(const GroupAddIndexOptions& options);
 
+    /// Record a depth index on the layer or group for ordering diagnostics and exports.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> void add_index(T&& value);
+
     /// Move the layer or group to a different standard osu! layer.
     void change_position(const GroupChangePositionOptions& options);
 
+    /// Move the layer or group to a different standard osu! layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> void change_position(T&& value);
+
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     Animation create_animation(const CreateAnimationOptions& options);
+
+    /// Create an animation sprite on a layer or group and return its layer/sprite handle.
+    Animation create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position);
+
+    /// Create an animation sprite on a layer or group and return its layer/sprite handle.
+    Animation create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position, std::string layer);
 
     /// Create a nested child group under this layer or group and return its handle.
     Group create_group();
@@ -10495,8 +12428,26 @@ public:
     /// Create a sound sample on a layer or group and return its layer/sample handle.
     Sample create_sample(const CreateSampleOptions& options);
 
+    /// Create a sound sample on a layer or group and return its layer/sample handle.
+    Sample create_sample(std::string path, double time);
+
+    /// Create a sound sample on a layer or group and return its layer/sample handle.
+    Sample create_sample(std::string path, double time, double volume);
+
+    /// Create a sound sample on a layer or group and return its layer/sample handle.
+    Sample create_sample(std::string path, double time, double volume, std::string layer);
+
     /// Create a sprite on a layer or group and return its layer/sprite handle.
     Sprite create_sprite(const CreateSpriteOptions& options);
+
+    /// Create a sprite on a layer or group and return its layer/sprite handle.
+    Sprite create_sprite(std::string path, sdk::OsbOrigin origin);
+
+    /// Create a sprite on a layer or group and return its layer/sprite handle.
+    Sprite create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position);
+
+    /// Create a sprite on a layer or group and return its layer/sprite handle.
+    Sprite create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer);
 
     /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
     int discard();
@@ -10518,6 +12469,9 @@ public:
 
     /// Set whether the layer or group emits its children in reverse depth order.
     void reverse_depth(const GroupReverseDepthOptions& options);
+
+    /// Set whether the layer or group emits its children in reverse depth order.
+    template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int> = 0> void reverse_depth(T&& value);
 
     /// Return the sound samples attached to the layer or group.
     Json samples();
@@ -10553,11 +12507,77 @@ public:
     /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
     Json fft(const FftOptions& options);
 
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json fft(T&& value);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels, std::optional<double> stretch);
+
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels, std::optional<double> stretch, std::optional<double> time);
+
     /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
     Json get_fft(const GetFftOptions& options);
 
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes);
+
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff);
+
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing);
+
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values);
+
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff);
+
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier);
+
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path);
+
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels);
+
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels, std::optional<double> stretch);
+
     /// Return the dominant or custom FFT frequency in hertz.
     double get_fft_frequency(const FftFrequencyOptions& options);
+
+    /// Return the dominant or custom FFT frequency in hertz.
+    double get_fft_frequency();
+
+    /// Return the dominant or custom FFT frequency in hertz.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> double get_fft_frequency(T&& value);
+
+    /// Return the dominant or custom FFT frequency in hertz.
+    double get_fft_frequency(std::optional<double> custom_frequency, std::optional<std::string> path);
 
 protected:
     AudioBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge)
@@ -10590,23 +12610,68 @@ public:
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
     Json active_context(const GeneratorTimelineInfoOptions& options);
 
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    Json active_context();
+
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_context(T&& value);
+
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    Json active_context(std::optional<double> time, std::optional<int> timeline);
+
     /// Select the active timeline at a time: the active-command timeline with the largest index.
     Json active_timeline(const GeneratorTimelineInfoOptions& options);
+
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    Json active_timeline();
+
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_timeline(T&& value);
+
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    Json active_timeline(std::optional<double> time, std::optional<int> timeline);
 
     /// Register a project-relative path as a generator dependency for host watching.
     void add_dependency(const PathOptions& options);
 
+    /// Register a project-relative path as a generator dependency for host watching.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> void add_dependency(T&& value);
+
     /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
     Json assign_difficulty(const GeneratorAssignDifficultyOptions& options);
 
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> Json assign_difficulty(T&& value);
+
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    Json assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset);
+
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    Json assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset, std::optional<bool> select);
+
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    Json assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset, std::optional<bool> select, std::optional<int> timeline);
+
     /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
     Json assign_mapset(const GeneratorAssignMapsetOptions& options);
+
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Mapset, T>, int> = 0> Json assign_mapset(T&& value);
+
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    Json assign_mapset(Mapset mapset, std::optional<bool> select);
+
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    Json assign_mapset(Mapset mapset, std::optional<bool> select, std::optional<int> timeline);
 
     /// Return the duration of the runtime's loaded audio in milliseconds.
     double audio_duration();
 
     /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
     double beat_duration_at(const TimeOptions& options);
+
+    /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double beat_duration_at(T&& value);
 
     /// Return the currently selected beatmap, or null when none is loaded.
     sdk::Beatmap beatmap();
@@ -10623,17 +12688,56 @@ public:
     /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
     double bpm_at(const TimeOptions& options);
 
+    /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double bpm_at(T&& value);
+
     /// Accept the most recent transaction snapshot and keep its changes.
     bool commit_transaction();
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     Json configure_context(const GeneratorContextOptions& options);
 
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context();
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_context(T&& value);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder);
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder, std::optional<double> width);
+
     /// Return the generator context metadata, log and tracked dependencies.
     Json context_info();
 
     /// Return the control point active in the loaded beatmap at a time.
     Json control_point_at(const TimeOptions& options);
+
+    /// Return the control point active in the loaded beatmap at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json control_point_at(T&& value);
 
     /// Return all control points from the loaded beatmap.
     Json control_points();
@@ -10644,8 +12748,29 @@ public:
     /// Create an empty 2D camera value for use in a scene.
     Json create_camera2d(const GeneratorCamera2dCreateOptions& options);
 
+    /// Create an empty 2D camera value for use in a scene.
+    Json create_camera2d();
+
+    /// Create an empty 2D camera value for use in a scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_camera2d(T&& value);
+
+    /// Create an empty 2D camera value for use in a scene.
+    Json create_camera2d(std::optional<int> index, std::optional<std::string> name);
+
     /// Create an empty 3D camera value for use in a scene.
     Json create_camera3d(const GeneratorCamera3dCreateOptions& options);
+
+    /// Create an empty 3D camera value for use in a scene.
+    Json create_camera3d();
+
+    /// Create an empty 3D camera value for use in a scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_camera3d(T&& value);
+
+    /// Create an empty 3D camera value for use in a scene.
+    Json create_camera3d(std::optional<int> index, std::optional<std::string> kind);
+
+    /// Create an empty 3D camera value for use in a scene.
+    Json create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name);
 
     /// Create an anonymous nested child group beneath a layer selected like getLayer.
     Group create_group(const LayerHandleOptions& options);
@@ -10653,20 +12778,77 @@ public:
     /// Create an empty 2D group node with an optional layer and name.
     Json create_node2d(const Node2dCreateOptions& options);
 
+    /// Create an empty 2D group node with an optional layer and name.
+    Json create_node2d();
+
+    /// Create an empty 2D group node with an optional layer and name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::OsbLayer>, T>, int> = 0> Json create_node2d(T&& value);
+
+    /// Create an empty 2D group node with an optional layer and name.
+    Json create_node2d(std::optional<sdk::OsbLayer> layer, std::optional<std::string> name);
+
     /// Create an empty 3D group node with an optional layer and name.
     Json create_node3d(const Node3dCreateOptions& options);
+
+    /// Create an empty 3D group node with an optional layer and name.
+    Json create_node3d();
+
+    /// Create an empty 3D group node with an optional layer and name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Json create_node3d(T&& value);
+
+    /// Create an empty 3D group node with an optional layer and name.
+    Json create_node3d(sdk::OsbLayer layer, std::string name);
 
     /// Create an empty 2D scene value for building a baked storyboard.
     Json create_scene2d(const SceneCreateOptions& options);
 
+    /// Create an empty 2D scene value for building a baked storyboard.
+    Json create_scene2d();
+
+    /// Create an empty 2D scene value for building a baked storyboard.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_scene2d(T&& value);
+
+    /// Create an empty 2D scene value for building a baked storyboard.
+    Json create_scene2d(std::optional<int> index, std::optional<std::string> name);
+
     /// Create an empty 3D scene value for building a baked storyboard.
     Json create_scene3d(const SceneCreateOptions& options);
+
+    /// Create an empty 3D scene value for building a baked storyboard.
+    Json create_scene3d();
+
+    /// Create an empty 3D scene value for building a baked storyboard.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_scene3d(T&& value);
+
+    /// Create an empty 3D scene value for building a baked storyboard.
+    Json create_scene3d(std::optional<int> index, std::optional<std::string> name);
 
     /// Create a timeline context and append it to the runtime's world when one exists.
     Json create_timeline(const GeneratorTimelineCreateOptions& options);
 
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    Json create_timeline();
+
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_timeline(T&& value);
+
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    Json create_timeline(std::optional<int> index, std::optional<std::string> name);
+
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     Json create_world(const WorldCreateOptions& options);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world();
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_world(T&& value);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::string> kind, std::optional<std::string> name);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::string> kind, std::optional<std::string> name, std::optional<WorldSpace> space);
 
     /// Build and return the storyboard model authored through the generator runtime.
     virtual Json generate();
@@ -10674,17 +12856,62 @@ public:
     /// Bake a 2D or 3D scene into a storyboard model.
     Json generate_scene(const SceneGenerateOptions& options);
 
+    /// Bake a 2D or 3D scene into a storyboard model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Scene, T>, int> = 0> Json generate_scene(T&& value);
+
     /// Return a loaded beatmap by difficulty name, or null when it is missing.
     sdk::Beatmap get_beatmap(const BeatmapNameOptions& options);
+
+    /// Return a loaded beatmap by difficulty name, or null when it is missing.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> sdk::Beatmap get_beatmap(T&& value);
 
     /// Read image dimensions and metadata from an arbitrary file path.
     Json get_bitmap(const PathOptions& options);
 
+    /// Read image dimensions and metadata from an arbitrary file path.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json get_bitmap(T&& value);
+
     /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     Json get_fft(const GetFftOptions& options);
 
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels);
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels, std::optional<double> stretch);
+
     /// Return the dominant or custom FFT frequency for the loaded audio.
     double get_fft_frequency(const FftFrequencyOptions& options);
+
+    /// Return the dominant or custom FFT frequency for the loaded audio.
+    double get_fft_frequency();
+
+    /// Return the dominant or custom FFT frequency for the loaded audio.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> double get_fft_frequency(T&& value);
+
+    /// Return the dominant or custom FFT frequency for the loaded audio.
+    double get_fft_frequency(std::optional<double> custom_frequency, std::optional<std::string> path);
 
     /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
     Layer get_layer(const LayerHandleOptions& options);
@@ -10692,8 +12919,14 @@ public:
     /// Read image dimensions from a path relative to the mapset root.
     Json get_mapset_bitmap(const PathOptions& options);
 
+    /// Read image dimensions from a path relative to the mapset root.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json get_mapset_bitmap(T&& value);
+
     /// Read image dimensions from a path relative to the project root.
     Json get_project_bitmap(const PathOptions& options);
+
+    /// Read image dimensions from a path relative to the project root.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json get_project_bitmap(T&& value);
 
     /// Return the hit objects from the loaded beatmap.
     Json hit_objects();
@@ -10701,23 +12934,44 @@ public:
     /// Import .osb storyboard text into the active storyboard and return its sprite count.
     int import_osb(const TextRequestOptions& options);
 
+    /// Import .osb storyboard text into the active storyboard and return its sprite count.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> int import_osb(T&& value);
+
     /// Return whether a path is registered as a generator dependency.
     bool is_watched(const PathOptions& options);
+
+    /// Return whether a path is registered as a generator dependency.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool is_watched(T&& value);
 
     /// Load a WAV audio file into the generator context and return its duration.
     double load_audio(const PathOptions& options);
 
+    /// Load a WAV audio file into the generator context and return its duration.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> double load_audio(T&& value);
+
     /// Parse .osu text and make it the active beatmap.
     Json load_beatmap(const TextRequestOptions& options);
+
+    /// Parse .osu text and make it the active beatmap.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json load_beatmap(T&& value);
 
     /// Parse a .osu file and make it the active beatmap.
     Json load_beatmap_file(const PathOptions& options);
 
+    /// Parse a .osu file and make it the active beatmap.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json load_beatmap_file(T&& value);
+
     /// Load every .osu file from a mapset directory into the context.
     Json load_mapset(const PathOptions& options);
 
+    /// Load every .osu file from a mapset directory into the context.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json load_mapset(T&& value);
+
     /// Append a line to the generator log.
     void log(const TextRequestOptions& options);
+
+    /// Append a line to the generator log.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> void log(T&& value);
 
     /// Return the accumulated generator log text.
     std::string log_text();
@@ -10725,8 +12979,14 @@ public:
     /// Return a deterministic random number in the requested range.
     double random(const RandomOptions& options);
 
+    /// Return a deterministic random number in the requested range.
+    double random(double max, double min);
+
     /// Return a deterministic random 64-bit integer in the requested range.
     Json random_int(const RandomIntOptions& options);
+
+    /// Return a deterministic random 64-bit integer in the requested range.
+    Json random_int(int max, int min);
 
     /// Return the current deterministic RNG seed.
     Json random_seed();
@@ -10734,8 +12994,14 @@ public:
     /// Read a text file relative to the mapset root.
     std::string read_mapset_file(const PathOptions& options);
 
+    /// Read a text file relative to the mapset root.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> std::string read_mapset_file(T&& value);
+
     /// Read a text file relative to the project root.
     std::string read_project_file(const PathOptions& options);
+
+    /// Read a text file relative to the project root.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> std::string read_project_file(T&& value);
 
     /// Restore the storyboard to the most recent transaction snapshot.
     bool rollback_transaction();
@@ -10746,20 +13012,53 @@ public:
     /// Set the generator's deterministic RNG seed and return it.
     Json seed(const RandomSeedOptions& options);
 
+    /// Set the generator's deterministic RNG seed and return it.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Json seed(T&& value);
+
     /// Select a loaded beatmap by difficulty name and report whether it exists.
     bool select_beatmap(const BeatmapNameOptions& options);
+
+    /// Select a loaded beatmap by difficulty name and report whether it exists.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool select_beatmap(T&& value);
 
     /// Switch the active .osu difficulty of a runtime timeline context by name.
     bool select_difficulty(const GeneratorSelectDifficultyOptions& options);
 
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool select_difficulty(T&& value);
+
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    bool select_difficulty(std::string difficulty, std::optional<std::string> mapset);
+
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    bool select_difficulty(std::string difficulty, std::optional<std::string> mapset, std::optional<int> timeline);
+
     /// Switch the active mapset of a runtime timeline context by name.
     bool select_mapset(const GeneratorSelectMapsetOptions& options);
+
+    /// Switch the active mapset of a runtime timeline context by name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool select_mapset(T&& value);
+
+    /// Switch the active mapset of a runtime timeline context by name.
+    bool select_mapset(std::string name, std::optional<int> timeline);
 
     /// Select the active timeline context by index or name for generator context queries.
     bool select_timeline(const GeneratorTimelineSelectOptions& options);
 
+    /// Select the active timeline context by index or name for generator context queries.
+    bool select_timeline();
+
+    /// Select the active timeline context by index or name for generator context queries.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> bool select_timeline(T&& value);
+
+    /// Select the active timeline context by index or name for generator context queries.
+    bool select_timeline(std::optional<int> index, std::optional<std::string> name);
+
     /// Replace the generator log text.
     void set_log(const TextRequestOptions& options);
+
+    /// Replace the generator log text.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> void set_log(T&& value);
 
     /// Return the number of sprites in the generated storyboard.
     int sprite_count();
@@ -10770,11 +13069,17 @@ public:
     /// Return the red timing point active in the loaded beatmap at a time.
     Json timing_point_at(const TimeOptions& options);
 
+    /// Return the red timing point active in the loaded beatmap at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json timing_point_at(T&& value);
+
     /// Return the red timing points from the loaded beatmap.
     Json timing_points();
 
     /// Generate timing ticks over a span using the loaded beatmap.
     Json timing_ticks(const TimingTickSpanOptions& options);
+
+    /// Generate timing ticks over a span using the loaded beatmap.
+    Json timing_ticks(double end_time, int snap_divisor, double start_time);
 
     /// Return the runtime's single world, or null when no world has been created yet.
     Json world();
@@ -10784,6 +13089,10 @@ public:
     Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
     /// Resolve a layer by index with an optional osu! layer filter.
     Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
+    /// Resolve or create a layer by name and create a nested child group beneath it.
+    Group create_group(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
+    /// Resolve a layer by index and create a nested child group beneath it.
+    Group create_group(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
     /// Find a generator world by index.
     Json get_world(int index);
     /// Find a generator world by name.
@@ -11524,6 +13833,13 @@ inline double CoreBase::apply_easing(const ApplyEasingOptions& options) {
     return impl().apply_easing(options.easing, options.t);
 }
 
+inline double CoreBase::apply_easing(std::string easing, double t) {
+    ApplyEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.t = t;
+    return apply_easing(positional_options);
+}
+
 inline double CoreBase::easing_value(const EasingValueOptions& options) {
     std::string body = "{\"t\":" + sdk::detail::number(options.t);
     if (options.cubic_bezier) {
@@ -11535,16 +13851,67 @@ inline double CoreBase::easing_value(const EasingValueOptions& options) {
     return detail::call(configuration(), "Core.easingValue", body).at("value").number();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double CoreBase::easing_value(T&& value) {
+    EasingValueOptions positional_options;
+    positional_options.t = std::forward<T>(value);
+    return easing_value(positional_options);
+}
+
+inline double CoreBase::easing_value(double t, std::string easing) {
+    EasingValueOptions positional_options;
+    positional_options.t = t;
+    positional_options.easing = easing;
+    return easing_value(positional_options);
+}
+
+inline double CoreBase::easing_value(double t, std::string easing, std::optional<sdk::CubicBezierEasing> cubic_bezier) {
+    EasingValueOptions positional_options;
+    positional_options.t = t;
+    positional_options.easing = easing;
+    positional_options.cubic_bezier = cubic_bezier;
+    return easing_value(positional_options);
+}
+
 inline sdk::Vector2 CoreBase::get_origin_vector(const GetOriginVectorOptions& options) {
     return impl().get_origin_vector(options.origin, options.width, options.height);
+}
+
+inline sdk::Vector2 CoreBase::get_origin_vector(sdk::OsbOrigin origin, double width, double height) {
+    GetOriginVectorOptions positional_options;
+    positional_options.origin = origin;
+    positional_options.width = width;
+    positional_options.height = height;
+    return get_origin_vector(positional_options);
 }
 
 inline bool CoreBase::in_screen_bounds(const InScreenBoundsOptions& options) {
     return impl().in_screen_bounds(options.position, options.size, options.rotation, options.origin);
 }
 
+inline bool CoreBase::in_screen_bounds(sdk::Vector2 position, sdk::Vector2 size, double rotation, sdk::Vector2 origin) {
+    InScreenBoundsOptions positional_options;
+    positional_options.position = position;
+    positional_options.size = size;
+    positional_options.rotation = rotation;
+    positional_options.origin = origin;
+    return in_screen_bounds(positional_options);
+}
+
 inline Json CoreBase::math(const MathOptions& options) {
     return detail::call(configuration(), "Core.math", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json CoreBase::math(T&& value) {
+    MathOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return math(positional_options);
+}
+
+inline Json CoreBase::math(std::string name, std::optional<std::vector<std::string>> args) {
+    MathOptions positional_options;
+    positional_options.name = name;
+    positional_options.args = args;
+    return math(positional_options);
 }
 
 inline std::string CoreBase::version() {
@@ -11555,100 +13922,340 @@ inline sdk::PointList CurveBase::arc(const ArcOptions& options) {
     return impl().arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);
 }
 
+inline sdk::PointList CurveBase::arc(sdk::Vector2 center, double radius, double start_angle, double sweep_angle) {
+    ArcOptions positional_options;
+    positional_options.center = center;
+    positional_options.radius = radius;
+    positional_options.start_angle = start_angle;
+    positional_options.sweep_angle = sweep_angle;
+    return arc(positional_options);
+}
+
+inline sdk::PointList CurveBase::arc(sdk::Vector2 center, double radius, double start_angle, double sweep_angle, int count) {
+    ArcOptions positional_options;
+    positional_options.center = center;
+    positional_options.radius = radius;
+    positional_options.start_angle = start_angle;
+    positional_options.sweep_angle = sweep_angle;
+    positional_options.count = count;
+    return arc(positional_options);
+}
+
 inline Json CurveBase::boolean(const BooleanOptions& options) {
     return impl().boolean(options.subject, options.clip, options.operation);
+}
+
+inline Json CurveBase::boolean(std::vector<sdk::Vector2> clip, sdk::BooleanOperation operation, std::vector<sdk::Vector2> subject) {
+    BooleanOptions positional_options;
+    positional_options.clip = clip;
+    positional_options.operation = operation;
+    positional_options.subject = subject;
+    return boolean(positional_options);
 }
 
 inline sdk::Box2 CurveBase::bounding_box(const CurveOptions& options) {
     return impl().bounding_box(options.curve);
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int>> inline sdk::Box2 CurveBase::bounding_box(T&& value) {
+    CurveOptions positional_options;
+    positional_options.curve = std::forward<T>(value);
+    return bounding_box(positional_options);
+}
+
 inline double CurveBase::curvature(const CurvePointOptions& options) {
     return impl().curvature(options.curve, options.t);
+}
+
+inline double CurveBase::curvature(sdk::CurveSpec curve, double t) {
+    CurvePointOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.t = t;
+    return curvature(positional_options);
+}
+
+inline double CurveBase::curvature(sdk::CurveSpec curve, double t, bool by_arc_length) {
+    CurvePointOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.t = t;
+    positional_options.by_arc_length = by_arc_length;
+    return curvature(positional_options);
 }
 
 inline double CurveBase::distance_to(const CurveDistanceOptions& options) {
     return impl().distance_to(options.curve, options.point);
 }
 
+inline double CurveBase::distance_to(sdk::CurveSpec curve, sdk::Vector2 point) {
+    CurveDistanceOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.point = point;
+    return distance_to(positional_options);
+}
+
 inline sdk::PointList CurveBase::ellipse(const EllipseOptions& options) {
     return impl().ellipse(options.center, options.radius_x, options.radius_y, options.count);
+}
+
+inline sdk::PointList CurveBase::ellipse(sdk::Vector2 center, double radius_x, double radius_y) {
+    EllipseOptions positional_options;
+    positional_options.center = center;
+    positional_options.radius_x = radius_x;
+    positional_options.radius_y = radius_y;
+    return ellipse(positional_options);
+}
+
+inline sdk::PointList CurveBase::ellipse(sdk::Vector2 center, double radius_x, double radius_y, int count) {
+    EllipseOptions positional_options;
+    positional_options.center = center;
+    positional_options.radius_x = radius_x;
+    positional_options.radius_y = radius_y;
+    positional_options.count = count;
+    return ellipse(positional_options);
 }
 
 inline Json CurveBase::fit(const FitOptions& options) {
     return impl().fit(options.points, options.tolerance);
 }
 
+inline Json CurveBase::fit(std::vector<sdk::Vector2> points, double tolerance) {
+    FitOptions positional_options;
+    positional_options.points = points;
+    positional_options.tolerance = tolerance;
+    return fit(positional_options);
+}
+
 inline sdk::PointList CurveBase::flatten(const CurveOptions& options) {
     return detail::parse_points(detail::call(configuration(), "Curve.flatten", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int>> inline sdk::PointList CurveBase::flatten(T&& value) {
+    CurveOptions positional_options;
+    positional_options.curve = std::forward<T>(value);
+    return flatten(positional_options);
 }
 
 inline double CurveBase::length(const CurveOptions& options) {
     return impl().length(options.curve);
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int>> inline double CurveBase::length(T&& value) {
+    CurveOptions positional_options;
+    positional_options.curve = std::forward<T>(value);
+    return length(positional_options);
+}
+
 inline Json CurveBase::line_intersect(const LineIntersectOptions& options) {
     return impl().line_intersect(options.a1, options.a2, options.b1, options.b2);
+}
+
+inline Json CurveBase::line_intersect(sdk::Vector2 a1, sdk::Vector2 a2, sdk::Vector2 b1, sdk::Vector2 b2) {
+    LineIntersectOptions positional_options;
+    positional_options.a1 = a1;
+    positional_options.a2 = a2;
+    positional_options.b1 = b1;
+    positional_options.b2 = b2;
+    return line_intersect(positional_options);
 }
 
 inline sdk::Vector2 CurveBase::normal(const CurvePointOptions& options) {
     return impl().normal(options.curve, options.t);
 }
 
+inline sdk::Vector2 CurveBase::normal(sdk::CurveSpec curve, double t) {
+    CurvePointOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.t = t;
+    return normal(positional_options);
+}
+
+inline sdk::Vector2 CurveBase::normal(sdk::CurveSpec curve, double t, bool by_arc_length) {
+    CurvePointOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.t = t;
+    positional_options.by_arc_length = by_arc_length;
+    return normal(positional_options);
+}
+
 inline sdk::PointList CurveBase::offset(const CurveOffsetOptions& options) {
     return impl().offset(options.curve, options.distance);
+}
+
+inline sdk::PointList CurveBase::offset(sdk::CurveSpec curve, double distance) {
+    CurveOffsetOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.distance = distance;
+    return offset(positional_options);
 }
 
 inline sdk::Vector2 CurveBase::point(const CurvePointOptions& options) {
     return impl().point(options.curve, options.t, options.by_arc_length);
 }
 
+inline sdk::Vector2 CurveBase::point(sdk::CurveSpec curve, double t) {
+    CurvePointOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.t = t;
+    return point(positional_options);
+}
+
+inline sdk::Vector2 CurveBase::point(sdk::CurveSpec curve, double t, bool by_arc_length) {
+    CurvePointOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.t = t;
+    positional_options.by_arc_length = by_arc_length;
+    return point(positional_options);
+}
+
 inline sdk::PointList CurveBase::sample(const CurveSampleOptions& options) {
     return impl().sample(options.curve, options.count, options.by_arc_length);
+}
+
+inline sdk::PointList CurveBase::sample(int count, sdk::CurveSpec curve) {
+    CurveSampleOptions positional_options;
+    positional_options.count = count;
+    positional_options.curve = curve;
+    return sample(positional_options);
+}
+
+inline sdk::PointList CurveBase::sample(int count, sdk::CurveSpec curve, bool by_arc_length) {
+    CurveSampleOptions positional_options;
+    positional_options.count = count;
+    positional_options.curve = curve;
+    positional_options.by_arc_length = by_arc_length;
+    return sample(positional_options);
 }
 
 inline sdk::PointList CurveBase::stroke(const StrokeOptions& options) {
     return impl().stroke(options.points, options.width, options.closed);
 }
 
+inline sdk::PointList CurveBase::stroke(std::vector<sdk::Vector2> points, double width) {
+    StrokeOptions positional_options;
+    positional_options.points = points;
+    positional_options.width = width;
+    return stroke(positional_options);
+}
+
+inline sdk::PointList CurveBase::stroke(std::vector<sdk::Vector2> points, double width, bool closed) {
+    StrokeOptions positional_options;
+    positional_options.points = points;
+    positional_options.width = width;
+    positional_options.closed = closed;
+    return stroke(positional_options);
+}
+
 inline sdk::Vector2 CurveBase::tangent(const CurvePointOptions& options) {
     return impl().tangent(options.curve, options.t);
+}
+
+inline sdk::Vector2 CurveBase::tangent(sdk::CurveSpec curve, double t) {
+    CurvePointOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.t = t;
+    return tangent(positional_options);
+}
+
+inline sdk::Vector2 CurveBase::tangent(sdk::CurveSpec curve, double t, bool by_arc_length) {
+    CurvePointOptions positional_options;
+    positional_options.curve = curve;
+    positional_options.t = t;
+    positional_options.by_arc_length = by_arc_length;
+    return tangent(positional_options);
 }
 
 inline Json ParsingBase::export_osu(const ExportOsuOptions& options) {
     return impl().export_osu(request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json ParsingBase::export_osu(T&& value) {
+    ExportOsuOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return export_osu(positional_options);
+}
+
 inline Json ParsingBase::export_osz(const OszExportOptions& options) {
     return impl().export_osz(request_json(options));
+}
+
+inline Json ParsingBase::export_osz(std::vector<std::string> files, std::string output) {
+    OszExportOptions positional_options;
+    positional_options.files = files;
+    positional_options.output = output;
+    return export_osz(positional_options);
 }
 
 inline Json ParsingBase::import_osz(const OszImportOptions& options) {
     return impl().import_osz(request_json(options));
 }
 
+inline Json ParsingBase::import_osz(std::string output_dir, std::string path) {
+    OszImportOptions positional_options;
+    positional_options.output_dir = output_dir;
+    positional_options.path = path;
+    return import_osz(positional_options);
+}
+
 inline Json ParsingBase::parse_osb(const TextRequestOptions& options) {
     return impl().parse_osb(options.text);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ParsingBase::parse_osb(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return parse_osb(positional_options);
 }
 
 inline sdk::Beatmap ParsingBase::parse_osu(const TextRequestOptions& options) {
     return impl().parse_beatmap(options.text);
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline sdk::Beatmap ParsingBase::parse_osu(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return parse_osu(positional_options);
+}
+
 inline sdk::Beatmap ParsingBase::parse_osu_file(const PathOptions& options) {
     return sdk::parse_beatmap_json(detail::call(configuration(), "Parsing.parseOsuFile", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline sdk::Beatmap ParsingBase::parse_osu_file(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return parse_osu_file(positional_options);
 }
 
 inline sdk::PointList ParsingBase::simplify(const SimplifyOptions& options) {
     return curve().simplify(options.points, options.tolerance);
 }
 
+inline sdk::PointList ParsingBase::simplify(std::vector<sdk::Vector2> points, double tolerance) {
+    SimplifyOptions positional_options;
+    positional_options.points = points;
+    positional_options.tolerance = tolerance;
+    return simplify(positional_options);
+}
+
 inline void IOBase::copy(const IoTransferOptions& options) {
     detail::call(configuration(), "IO.copy", request_json(options));
 }
 
+inline void IOBase::copy(std::string from, std::string to) {
+    IoTransferOptions positional_options;
+    positional_options.from = from;
+    positional_options.to = to;
+    copy(positional_options);
+}
+
 inline void IOBase::create_dir_all(const PathOptions& options) {
     detail::call(configuration(), "IO.createDirAll", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void IOBase::create_dir_all(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    create_dir_all(positional_options);
 }
 
 inline std::string IOBase::environment() {
@@ -11659,8 +14266,20 @@ inline bool IOBase::exists(const PathOptions& options) {
     return detail::call(configuration(), "IO.exists", request_json(options)).at("value").boolean();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool IOBase::exists(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return exists(positional_options);
+}
+
 inline double IOBase::file_size(const PathOptions& options) {
     return detail::call(configuration(), "IO.fileSize", request_json(options)).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline double IOBase::file_size(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return file_size(positional_options);
 }
 
 inline std::string IOBase::install_global_host() {
@@ -11671,148 +14290,1109 @@ inline bool IOBase::is_dir(const PathOptions& options) {
     return detail::call(configuration(), "IO.isDir", request_json(options)).at("value").boolean();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool IOBase::is_dir(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return is_dir(positional_options);
+}
+
 inline bool IOBase::is_file(const PathOptions& options) {
     return detail::call(configuration(), "IO.isFile", request_json(options)).at("value").boolean();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool IOBase::is_file(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return is_file(positional_options);
 }
 
 inline Json IOBase::list(const PathOptions& options) {
     return detail::call(configuration(), "IO.list", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json IOBase::list(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return list(positional_options);
+}
+
 inline Json IOBase::read(const PathOptions& options) {
     return detail::call(configuration(), "IO.read", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json IOBase::read(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return read(positional_options);
 }
 
 inline std::string IOBase::read_string(const PathOptions& options) {
     return detail::call(configuration(), "IO.readString", request_json(options)).at("value").string();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline std::string IOBase::read_string(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return read_string(positional_options);
+}
+
 inline void IOBase::remove_dir_all(const PathOptions& options) {
     detail::call(configuration(), "IO.removeDirAll", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void IOBase::remove_dir_all(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    remove_dir_all(positional_options);
 }
 
 inline void IOBase::remove_file(const PathOptions& options) {
     detail::call(configuration(), "IO.removeFile", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void IOBase::remove_file(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    remove_file(positional_options);
+}
+
 inline void IOBase::rename(const IoTransferOptions& options) {
     detail::call(configuration(), "IO.rename", request_json(options));
+}
+
+inline void IOBase::rename(std::string from, std::string to) {
+    IoTransferOptions positional_options;
+    positional_options.from = from;
+    positional_options.to = to;
+    rename(positional_options);
 }
 
 inline Json IOBase::write(const IoWriteOptions& options) {
     return detail::call(configuration(), "IO.write", request_json(options));
 }
 
+inline Json IOBase::write(std::vector<int> content, std::string path) {
+    IoWriteOptions positional_options;
+    positional_options.content = content;
+    positional_options.path = path;
+    return write(positional_options);
+}
+
 inline Json IOBase::write_string(const IoWriteTextOptions& options) {
     return detail::call(configuration(), "IO.writeString", request_json(options));
+}
+
+inline Json IOBase::write_string(std::string content, std::string path) {
+    IoWriteTextOptions positional_options;
+    positional_options.content = content;
+    positional_options.path = path;
+    return write_string(positional_options);
 }
 
 inline Json KeyframeBase::align_keyframes(const KeyframeAlignKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.alignKeyframes", request_json(options)).at("value");
 }
 
+inline Json KeyframeBase::align_keyframes() {
+    KeyframeAlignKeyframesOptions positional_options;
+    return align_keyframes(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json KeyframeBase::align_keyframes(T&& value) {
+    KeyframeAlignKeyframesOptions positional_options;
+    positional_options.beat = std::forward<T>(value);
+    return align_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel) {
+    KeyframeAlignKeyframesOptions positional_options;
+    positional_options.beat = beat;
+    positional_options.channel = channel;
+    return align_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeAlignKeyframesOptions positional_options;
+    positional_options.beat = beat;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return align_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+    KeyframeAlignKeyframesOptions positional_options;
+    positional_options.beat = beat;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return align_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> offset) {
+    KeyframeAlignKeyframesOptions positional_options;
+    positional_options.beat = beat;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.offset = offset;
+    return align_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> offset, std::optional<int> subdivision) {
+    KeyframeAlignKeyframesOptions positional_options;
+    positional_options.beat = beat;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.offset = offset;
+    positional_options.subdivision = subdivision;
+    return align_keyframes(positional_options);
+}
+
 inline Json KeyframeBase::call(const HelperOptions& options) {
     return detail::call(configuration(), "Keyframe.call", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json KeyframeBase::call(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return call(positional_options);
+}
+
+inline Json KeyframeBase::call(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return call(positional_options);
 }
 
 inline Json KeyframeBase::ease_keyframes(const KeyframeEaseKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.easeKeyframes", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json KeyframeBase::ease_keyframes(T&& value) {
+    KeyframeEaseKeyframesOptions positional_options;
+    positional_options.easing = std::forward<T>(value);
+    return ease_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel) {
+    KeyframeEaseKeyframesOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.channel = channel;
+    return ease_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeEaseKeyframesOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return ease_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+    KeyframeEaseKeyframesOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return ease_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> samples) {
+    KeyframeEaseKeyframesOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.samples = samples;
+    return ease_keyframes(positional_options);
+}
+
 inline Json KeyframeBase::flatten(const KeyframeFlattenOptions& options) {
     return detail::call(configuration(), "Keyframe.flatten", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::flatten() {
+    KeyframeFlattenOptions positional_options;
+    return flatten(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json KeyframeBase::flatten(T&& value) {
+    KeyframeFlattenOptions positional_options;
+    positional_options.axis = std::forward<T>(value);
+    return flatten(positional_options);
+}
+
+inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel) {
+    KeyframeFlattenOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    return flatten(positional_options);
+}
+
+inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeFlattenOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return flatten(positional_options);
+}
+
+inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+    KeyframeFlattenOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return flatten(positional_options);
+}
+
+inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<std::string> mode) {
+    KeyframeFlattenOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.mode = mode;
+    return flatten(positional_options);
+}
+
+inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<std::string> mode, std::optional<double> value) {
+    KeyframeFlattenOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.mode = mode;
+    positional_options.value = value;
+    return flatten(positional_options);
 }
 
 inline Json KeyframeBase::loop_keyframes(const KeyframeLoopKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.loopKeyframes", request_json(options)).at("value");
 }
 
+inline Json KeyframeBase::loop_keyframes() {
+    KeyframeLoopKeyframesOptions positional_options;
+    return loop_keyframes(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::loop_keyframes(T&& value) {
+    KeyframeLoopKeyframesOptions positional_options;
+    positional_options.channel = std::forward<T>(value);
+    return loop_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeLoopKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return loop_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count) {
+    KeyframeLoopKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    return loop_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end) {
+    KeyframeLoopKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.end = end;
+    return loop_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind) {
+    KeyframeLoopKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    return loop_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong) {
+    KeyframeLoopKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    positional_options.ping_pong = ping_pong;
+    return loop_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong, std::optional<double> start) {
+    KeyframeLoopKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    positional_options.ping_pong = ping_pong;
+    positional_options.start = start;
+    return loop_keyframes(positional_options);
+}
+
 inline Json KeyframeBase::merge_keyframes(const KeyframeMergeKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.mergeKeyframes", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Channel2d, T>, int>> inline Json KeyframeBase::merge_keyframes(T&& value) {
+    KeyframeMergeKeyframesOptions positional_options;
+    positional_options.other = std::forward<T>(value);
+    return merge_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double> amount) {
+    KeyframeMergeKeyframesOptions positional_options;
+    positional_options.other = other;
+    positional_options.amount = amount;
+    return merge_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel) {
+    KeyframeMergeKeyframesOptions positional_options;
+    positional_options.other = other;
+    positional_options.amount = amount;
+    positional_options.channel = channel;
+    return merge_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeMergeKeyframesOptions positional_options;
+    positional_options.other = other;
+    positional_options.amount = amount;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return merge_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+    KeyframeMergeKeyframesOptions positional_options;
+    positional_options.other = other;
+    positional_options.amount = amount;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return merge_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::mirror(const KeyframeMirrorOptions& options) {
     return detail::call(configuration(), "Keyframe.mirror", request_json(options)).at("value");
 }
 
+inline Json KeyframeBase::mirror() {
+    KeyframeMirrorOptions positional_options;
+    return mirror(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json KeyframeBase::mirror(T&& value) {
+    KeyframeMirrorOptions positional_options;
+    positional_options.axis = std::forward<T>(value);
+    return mirror(positional_options);
+}
+
+inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<Channel2d> channel) {
+    KeyframeMirrorOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    return mirror(positional_options);
+}
+
+inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeMirrorOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return mirror(positional_options);
+}
+
+inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+    KeyframeMirrorOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return mirror(positional_options);
+}
+
+inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> pivot) {
+    KeyframeMirrorOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.pivot = pivot;
+    return mirror(positional_options);
+}
+
 inline Json KeyframeBase::offset_keyframes(const KeyframeOffsetKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.offsetKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::offset_keyframes() {
+    KeyframeOffsetKeyframesOptions positional_options;
+    return offset_keyframes(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::offset_keyframes(T&& value) {
+    KeyframeOffsetKeyframesOptions positional_options;
+    positional_options.channel = std::forward<T>(value);
+    return offset_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeOffsetKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return offset_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta) {
+    KeyframeOffsetKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.delta = delta;
+    return offset_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta, std::optional<Channel2d> delta_channel) {
+    KeyframeOffsetKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.delta = delta;
+    positional_options.delta_channel = delta_channel;
+    return offset_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta, std::optional<Channel2d> delta_channel, std::optional<std::string> kind) {
+    KeyframeOffsetKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.delta = delta;
+    positional_options.delta_channel = delta_channel;
+    positional_options.kind = kind;
+    return offset_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::pulse(const KeyframePulseOptions& options) {
     return detail::call(configuration(), "Keyframe.pulse", request_json(options)).at("value");
 }
 
+inline Json KeyframeBase::pulse() {
+    KeyframePulseOptions positional_options;
+    return pulse(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json KeyframeBase::pulse(T&& value) {
+    KeyframePulseOptions positional_options;
+    positional_options.amplitude = std::forward<T>(value);
+    return pulse(positional_options);
+}
+
+inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base) {
+    KeyframePulseOptions positional_options;
+    positional_options.amplitude = amplitude;
+    positional_options.base = base;
+    return pulse(positional_options);
+}
+
+inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration) {
+    KeyframePulseOptions positional_options;
+    positional_options.amplitude = amplitude;
+    positional_options.base = base;
+    positional_options.duration = duration;
+    return pulse(positional_options);
+}
+
+inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency) {
+    KeyframePulseOptions positional_options;
+    positional_options.amplitude = amplitude;
+    positional_options.base = base;
+    positional_options.duration = duration;
+    positional_options.frequency = frequency;
+    return pulse(positional_options);
+}
+
+inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency, std::optional<double> phase) {
+    KeyframePulseOptions positional_options;
+    positional_options.amplitude = amplitude;
+    positional_options.base = base;
+    positional_options.duration = duration;
+    positional_options.frequency = frequency;
+    positional_options.phase = phase;
+    return pulse(positional_options);
+}
+
+inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency, std::optional<double> phase, std::optional<double> step) {
+    KeyframePulseOptions positional_options;
+    positional_options.amplitude = amplitude;
+    positional_options.base = base;
+    positional_options.duration = duration;
+    positional_options.frequency = frequency;
+    positional_options.phase = phase;
+    positional_options.step = step;
+    return pulse(positional_options);
+}
+
 inline Json KeyframeBase::randomize(const KeyframeRandomizeOptions& options) {
     return detail::call(configuration(), "Keyframe.randomize", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::randomize() {
+    KeyframeRandomizeOptions positional_options;
+    return randomize(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json KeyframeBase::randomize(T&& value) {
+    KeyframeRandomizeOptions positional_options;
+    positional_options.axis = std::forward<T>(value);
+    return randomize(positional_options);
+}
+
+inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel) {
+    KeyframeRandomizeOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    return randomize(positional_options);
+}
+
+inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeRandomizeOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return randomize(positional_options);
+}
+
+inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+    KeyframeRandomizeOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return randomize(positional_options);
+}
+
+inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max) {
+    KeyframeRandomizeOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.max = max;
+    return randomize(positional_options);
+}
+
+inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min) {
+    KeyframeRandomizeOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.max = max;
+    positional_options.min = min;
+    return randomize(positional_options);
+}
+
+inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed) {
+    KeyframeRandomizeOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    return randomize(positional_options);
+}
+
+inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed, std::optional<double> step) {
+    KeyframeRandomizeOptions positional_options;
+    positional_options.axis = axis;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    positional_options.step = step;
+    return randomize(positional_options);
 }
 
 inline Json KeyframeBase::repeat_keyframes(const KeyframeRepeatKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.repeatKeyframes", request_json(options)).at("value");
 }
 
+inline Json KeyframeBase::repeat_keyframes() {
+    KeyframeRepeatKeyframesOptions positional_options;
+    return repeat_keyframes(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::repeat_keyframes(T&& value) {
+    KeyframeRepeatKeyframesOptions positional_options;
+    positional_options.channel = std::forward<T>(value);
+    return repeat_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeRepeatKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return repeat_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count) {
+    KeyframeRepeatKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    return repeat_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end) {
+    KeyframeRepeatKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.end = end;
+    return repeat_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind) {
+    KeyframeRepeatKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    return repeat_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong) {
+    KeyframeRepeatKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    positional_options.ping_pong = ping_pong;
+    return repeat_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong, std::optional<double> start) {
+    KeyframeRepeatKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    positional_options.ping_pong = ping_pong;
+    positional_options.start = start;
+    return repeat_keyframes(positional_options);
+}
+
 inline Json KeyframeBase::resample_keyframes(const KeyframeResampleKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.resampleKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::resample_keyframes() {
+    KeyframeResampleKeyframesOptions positional_options;
+    return resample_keyframes(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::resample_keyframes(T&& value) {
+    KeyframeResampleKeyframesOptions positional_options;
+    positional_options.channel = std::forward<T>(value);
+    return resample_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeResampleKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return resample_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count) {
+    KeyframeResampleKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    return resample_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<std::string> kind) {
+    KeyframeResampleKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.kind = kind;
+    return resample_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<std::string> kind, std::optional<double> step) {
+    KeyframeResampleKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.kind = kind;
+    positional_options.step = step;
+    return resample_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::reverse_keyframes(const KeyframeReverseKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.reverseKeyframes", request_json(options)).at("value");
 }
 
+inline Json KeyframeBase::reverse_keyframes() {
+    KeyframeReverseKeyframesOptions positional_options;
+    return reverse_keyframes(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::reverse_keyframes(T&& value) {
+    KeyframeReverseKeyframesOptions positional_options;
+    positional_options.channel = std::forward<T>(value);
+    return reverse_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeReverseKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return reverse_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end) {
+    KeyframeReverseKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    return reverse_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end, std::optional<std::string> kind) {
+    KeyframeReverseKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    return reverse_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start) {
+    KeyframeReverseKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    positional_options.start = start;
+    return reverse_keyframes(positional_options);
+}
+
 inline Json KeyframeBase::scale_keyframes(const KeyframeScaleKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.scaleKeyframes", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json KeyframeBase::scale_keyframes(T&& value) {
+    KeyframeScaleKeyframesOptions positional_options;
+    positional_options.factor = std::forward<T>(value);
+    return scale_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::scale_keyframes(double factor, std::optional<Channel2d> channel) {
+    KeyframeScaleKeyframesOptions positional_options;
+    positional_options.factor = factor;
+    positional_options.channel = channel;
+    return scale_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::scale_keyframes(double factor, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeScaleKeyframesOptions positional_options;
+    positional_options.factor = factor;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return scale_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::scale_keyframes(double factor, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+    KeyframeScaleKeyframesOptions positional_options;
+    positional_options.factor = factor;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return scale_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::scatter(const KeyframeScatterOptions& options) {
     return detail::call(configuration(), "Keyframe.scatter", request_json(options)).at("value");
 }
 
+inline Json KeyframeBase::scatter() {
+    KeyframeScatterOptions positional_options;
+    return scatter(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json KeyframeBase::scatter(T&& value) {
+    KeyframeScatterOptions positional_options;
+    positional_options.count = std::forward<T>(value);
+    return scatter(positional_options);
+}
+
+inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::vector<double>> max) {
+    KeyframeScatterOptions positional_options;
+    positional_options.count = count;
+    positional_options.max = max;
+    return scatter(positional_options);
+}
+
+inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min) {
+    KeyframeScatterOptions positional_options;
+    positional_options.count = count;
+    positional_options.max = max;
+    positional_options.min = min;
+    return scatter(positional_options);
+}
+
+inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed) {
+    KeyframeScatterOptions positional_options;
+    positional_options.count = count;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    return scatter(positional_options);
+}
+
+inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<double> spread) {
+    KeyframeScatterOptions positional_options;
+    positional_options.count = count;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    positional_options.spread = spread;
+    return scatter(positional_options);
+}
+
 inline Json KeyframeBase::simplify_keyframes(const KeyframeSimplifyKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.simplifyKeyframes", request_json(options)).at("value");
+}
+
+inline Json KeyframeBase::simplify_keyframes() {
+    KeyframeSimplifyKeyframesOptions positional_options;
+    return simplify_keyframes(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::simplify_keyframes(T&& value) {
+    KeyframeSimplifyKeyframesOptions positional_options;
+    positional_options.channel = std::forward<T>(value);
+    return simplify_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeSimplifyKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return simplify_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals) {
+    KeyframeSimplifyKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.decimals = decimals;
+    return simplify_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals, std::optional<std::string> kind) {
+    KeyframeSimplifyKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.decimals = decimals;
+    positional_options.kind = kind;
+    return simplify_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals, std::optional<std::string> kind, std::optional<double> tolerance) {
+    KeyframeSimplifyKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.decimals = decimals;
+    positional_options.kind = kind;
+    positional_options.tolerance = tolerance;
+    return simplify_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::smooth_keyframes(const KeyframeSmoothKeyframesOptions& options) {
     return detail::call(configuration(), "Keyframe.smoothKeyframes", request_json(options)).at("value");
 }
 
+inline Json KeyframeBase::smooth_keyframes() {
+    KeyframeSmoothKeyframesOptions positional_options;
+    return smooth_keyframes(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::smooth_keyframes(T&& value) {
+    KeyframeSmoothKeyframesOptions positional_options;
+    positional_options.channel = std::forward<T>(value);
+    return smooth_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+    KeyframeSmoothKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    return smooth_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+    KeyframeSmoothKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return smooth_keyframes(positional_options);
+}
+
+inline Json KeyframeBase::smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> window) {
+    KeyframeSmoothKeyframesOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.window = window;
+    return smooth_keyframes(positional_options);
+}
+
 inline double KeyframeBase::stagger(const KeyframeStaggerOptions& options) {
     return detail::call(configuration(), "Keyframe.stagger", request_json(options)).at("value").number();
+}
+
+inline double KeyframeBase::stagger(int index, double step) {
+    KeyframeStaggerOptions positional_options;
+    positional_options.index = index;
+    positional_options.step = step;
+    return stagger(positional_options);
 }
 
 inline Json TimelineBase::add(const TimelineAddOptions& options) {
     return detail::call(configuration(), "Timeline.add", request_json(options)).at("value");
 }
 
+inline Json TimelineBase::add(Channel2d channel, TimelineTree timeline) {
+    TimelineAddOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.timeline = timeline;
+    return add(positional_options);
+}
+
+inline Json TimelineBase::add(Channel2d channel, TimelineTree timeline, std::optional<double> start) {
+    TimelineAddOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.timeline = timeline;
+    positional_options.start = start;
+    return add(positional_options);
+}
+
 inline Json TimelineBase::all_clips(const TimelineAllClipsOptions& options) {
     return detail::call(configuration(), "Timeline.allClips", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline Json TimelineBase::all_clips(T&& value) {
+    TimelineAllClipsOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return all_clips(positional_options);
 }
 
 inline Json TimelineBase::call(const HelperOptions& options) {
     return detail::call(configuration(), "Timeline.call", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json TimelineBase::call(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return call(positional_options);
+}
+
+inline Json TimelineBase::call(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return call(positional_options);
+}
+
 inline double TimelineBase::child_count(const TimelineChildCountOptions& options) {
     return detail::call(configuration(), "Timeline.childCount", request_json(options)).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline double TimelineBase::child_count(T&& value) {
+    TimelineChildCountOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return child_count(positional_options);
 }
 
 inline double TimelineBase::clip_count(const TimelineClipCountOptions& options) {
     return detail::call(configuration(), "Timeline.clipCount", request_json(options)).at("value").number();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline double TimelineBase::clip_count(T&& value) {
+    TimelineClipCountOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return clip_count(positional_options);
+}
+
 inline double TimelineBase::duration(const TimelineDurationOptions& options) {
     return detail::call(configuration(), "Timeline.duration", request_json(options)).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline double TimelineBase::duration(T&& value) {
+    TimelineDurationOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return duration(positional_options);
 }
 
 inline Json TimelineBase::flush(const TimelineFlushOptions& options) {
     return detail::call(configuration(), "Timeline.flush", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline Json TimelineBase::flush(T&& value) {
+    TimelineFlushOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return flush(positional_options);
+}
+
 inline Json TimelineBase::group(const TimelineGroupOptions& options) {
     return detail::call(configuration(), "Timeline.group", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline Json TimelineBase::group(T&& value) {
+    TimelineGroupOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return group(positional_options);
+}
+
+inline Json TimelineBase::group(TimelineTree timeline, std::optional<TimelineTree> child) {
+    TimelineGroupOptions positional_options;
+    positional_options.timeline = timeline;
+    positional_options.child = child;
+    return group(positional_options);
+}
+
 inline Json TimelineBase::merge(const TimelineMergeOptions& options) {
     return detail::call(configuration(), "Timeline.merge", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::merge(TimelineTree other, TimelineTree timeline) {
+    TimelineMergeOptions positional_options;
+    positional_options.other = other;
+    positional_options.timeline = timeline;
+    return merge(positional_options);
 }
 
 inline Json TimelineBase::new_() {
@@ -11823,352 +15403,1736 @@ inline Json TimelineBase::repeat(const TimelineRepeatOptions& options) {
     return detail::call(configuration(), "Timeline.repeat", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline Json TimelineBase::repeat(T&& value) {
+    TimelineRepeatOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return repeat(positional_options);
+}
+
+inline Json TimelineBase::repeat(TimelineTree timeline, std::optional<int> count) {
+    TimelineRepeatOptions positional_options;
+    positional_options.timeline = timeline;
+    positional_options.count = count;
+    return repeat(positional_options);
+}
+
+inline Json TimelineBase::repeat(TimelineTree timeline, std::optional<int> count, std::optional<bool> ping_pong) {
+    TimelineRepeatOptions positional_options;
+    positional_options.timeline = timeline;
+    positional_options.count = count;
+    positional_options.ping_pong = ping_pong;
+    return repeat(positional_options);
+}
+
 inline Json TimelineBase::reverse(const TimelineReverseOptions& options) {
     return detail::call(configuration(), "Timeline.reverse", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline Json TimelineBase::reverse(T&& value) {
+    TimelineReverseOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return reverse(positional_options);
+}
+
+inline Json TimelineBase::reverse(TimelineTree timeline, std::optional<double> end) {
+    TimelineReverseOptions positional_options;
+    positional_options.timeline = timeline;
+    positional_options.end = end;
+    return reverse(positional_options);
+}
+
+inline Json TimelineBase::reverse(TimelineTree timeline, std::optional<double> end, std::optional<double> start) {
+    TimelineReverseOptions positional_options;
+    positional_options.timeline = timeline;
+    positional_options.end = end;
+    positional_options.start = start;
+    return reverse(positional_options);
 }
 
 inline Json TimelineBase::scale(const TimelineScaleOptions& options) {
     return detail::call(configuration(), "Timeline.scale", request_json(options)).at("value");
 }
 
+inline Json TimelineBase::scale(double factor, TimelineTree timeline) {
+    TimelineScaleOptions positional_options;
+    positional_options.factor = factor;
+    positional_options.timeline = timeline;
+    return scale(positional_options);
+}
+
+inline Json TimelineBase::scale(double factor, TimelineTree timeline, std::optional<double> anchor) {
+    TimelineScaleOptions positional_options;
+    positional_options.factor = factor;
+    positional_options.timeline = timeline;
+    positional_options.anchor = anchor;
+    return scale(positional_options);
+}
+
 inline Json TimelineBase::shift(const TimelineShiftOptions& options) {
     return detail::call(configuration(), "Timeline.shift", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::shift(double delta, TimelineTree timeline) {
+    TimelineShiftOptions positional_options;
+    positional_options.delta = delta;
+    positional_options.timeline = timeline;
+    return shift(positional_options);
 }
 
 inline Json TimelineBase::slice(const TimelineSliceOptions& options) {
     return detail::call(configuration(), "Timeline.slice", request_json(options)).at("value");
 }
 
+inline Json TimelineBase::slice(double start, TimelineTree timeline) {
+    TimelineSliceOptions positional_options;
+    positional_options.start = start;
+    positional_options.timeline = timeline;
+    return slice(positional_options);
+}
+
+inline Json TimelineBase::slice(double start, TimelineTree timeline, std::optional<double> end) {
+    TimelineSliceOptions positional_options;
+    positional_options.start = start;
+    positional_options.timeline = timeline;
+    positional_options.end = end;
+    return slice(positional_options);
+}
+
 inline Json TimelineBase::stagger(const TimelineStaggerOptions& options) {
     return detail::call(configuration(), "Timeline.stagger", request_json(options)).at("value");
+}
+
+inline Json TimelineBase::stagger(double step, TimelineTree timeline) {
+    TimelineStaggerOptions positional_options;
+    positional_options.step = step;
+    positional_options.timeline = timeline;
+    return stagger(positional_options);
 }
 
 inline Json TimelineBase::time_range(const TimelineTimeRangeOptions& options) {
     return detail::call(configuration(), "Timeline.timeRange", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int>> inline Json TimelineBase::time_range(T&& value) {
+    TimelineTimeRangeOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return time_range(positional_options);
+}
+
 inline Json ColorBase::adjust_hue(const ColorAdjustHueOptions& options) {
     return detail::call(configuration(), "Color.adjustHue", request_json(options)).at("value");
+}
+
+inline Json ColorBase::adjust_hue(sdk::Color4 color, double degrees) {
+    ColorAdjustHueOptions positional_options;
+    positional_options.color = color;
+    positional_options.degrees = degrees;
+    return adjust_hue(positional_options);
 }
 
 inline Json ColorBase::apply(const ColorApplyOptions& options) {
     return detail::call(configuration(), "Color.apply", request_json(options)).at("value");
 }
 
+inline Json ColorBase::apply(sdk::Color4 color, std::string op) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    return apply(positional_options);
+}
+
+inline Json ColorBase::apply(sdk::Color4 color, std::string op, std::optional<double> alpha) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    return apply(positional_options);
+}
+
+inline Json ColorBase::apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    return apply(positional_options);
+}
+
+inline Json ColorBase::apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    return apply(positional_options);
+}
+
+inline Json ColorBase::apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    return apply(positional_options);
+}
+
+inline Json ColorBase::apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    positional_options.other = other;
+    return apply(positional_options);
+}
+
+inline Json ColorBase::apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    positional_options.other = other;
+    positional_options.space = space;
+    return apply(positional_options);
+}
+
+inline Json ColorBase::apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    positional_options.other = other;
+    positional_options.space = space;
+    positional_options.value = value;
+    return apply(positional_options);
+}
+
+inline Json ColorBase::apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value, std::optional<double> weight) {
+    ColorApplyOptions positional_options;
+    positional_options.color = color;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    positional_options.other = other;
+    positional_options.space = space;
+    positional_options.value = value;
+    positional_options.weight = weight;
+    return apply(positional_options);
+}
+
 inline Json ColorBase::apply_channel(const ColorApplyChannelOptions& options) {
     return detail::call(configuration(), "Color.applyChannel", request_json(options)).at("value");
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    return apply_channel(positional_options);
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op, std::optional<double> alpha) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    return apply_channel(positional_options);
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    return apply_channel(positional_options);
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    return apply_channel(positional_options);
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    return apply_channel(positional_options);
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    positional_options.other = other;
+    return apply_channel(positional_options);
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    positional_options.other = other;
+    positional_options.space = space;
+    return apply_channel(positional_options);
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    positional_options.other = other;
+    positional_options.space = space;
+    positional_options.value = value;
+    return apply_channel(positional_options);
+}
+
+inline Json ColorBase::apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value, std::optional<double> weight) {
+    ColorApplyChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.op = op;
+    positional_options.alpha = alpha;
+    positional_options.amount = amount;
+    positional_options.component = component;
+    positional_options.degrees = degrees;
+    positional_options.other = other;
+    positional_options.space = space;
+    positional_options.value = value;
+    positional_options.weight = weight;
+    return apply_channel(positional_options);
 }
 
 inline Json ColorBase::call(const HelperOptions& options) {
     return detail::call(configuration(), "Color.call", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ColorBase::call(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return call(positional_options);
+}
+
+inline Json ColorBase::call(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return call(positional_options);
+}
+
 inline Json ColorBase::complement(const ColorComplementOptions& options) {
     return detail::call(configuration(), "Color.complement", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::complement(T&& value) {
+    ColorComplementOptions positional_options;
+    positional_options.color = std::forward<T>(value);
+    return complement(positional_options);
 }
 
 inline Json ColorBase::darken(const ColorDarkenOptions& options) {
     return detail::call(configuration(), "Color.darken", request_json(options)).at("value");
 }
 
+inline Json ColorBase::darken(double amount, sdk::Color4 color) {
+    ColorDarkenOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.color = color;
+    return darken(positional_options);
+}
+
 inline Json ColorBase::desaturate(const ColorDesaturateOptions& options) {
     return detail::call(configuration(), "Color.desaturate", request_json(options)).at("value");
+}
+
+inline Json ColorBase::desaturate(double amount, sdk::Color4 color) {
+    ColorDesaturateOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.color = color;
+    return desaturate(positional_options);
 }
 
 inline Json ColorBase::fade(const ColorFadeOptions& options) {
     return detail::call(configuration(), "Color.fade", request_json(options)).at("value");
 }
 
+inline Json ColorBase::fade(double alpha, sdk::Color4 color) {
+    ColorFadeOptions positional_options;
+    positional_options.alpha = alpha;
+    positional_options.color = color;
+    return fade(positional_options);
+}
+
 inline Json ColorBase::fade_in(const ColorFadeInOptions& options) {
     return detail::call(configuration(), "Color.fadeIn", request_json(options)).at("value");
+}
+
+inline Json ColorBase::fade_in(double amount, sdk::Color4 color) {
+    ColorFadeInOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.color = color;
+    return fade_in(positional_options);
 }
 
 inline Json ColorBase::fade_out(const ColorFadeOutOptions& options) {
     return detail::call(configuration(), "Color.fadeOut", request_json(options)).at("value");
 }
 
+inline Json ColorBase::fade_out(double amount, sdk::Color4 color) {
+    ColorFadeOutOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.color = color;
+    return fade_out(positional_options);
+}
+
 inline Json ColorBase::from_space(const ColorFromSpaceOptions& options) {
     return detail::call(configuration(), "Color.fromSpace", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<double>, T>, int>> inline Json ColorBase::from_space(T&& value) {
+    ColorFromSpaceOptions positional_options;
+    positional_options.value = std::forward<T>(value);
+    return from_space(positional_options);
+}
+
+inline Json ColorBase::from_space(std::vector<double> value, std::optional<std::string> space) {
+    ColorFromSpaceOptions positional_options;
+    positional_options.value = value;
+    positional_options.space = space;
+    return from_space(positional_options);
 }
 
 inline Json ColorBase::gradient(const ColorGradientOptions& options) {
     return detail::call(configuration(), "Color.gradient", request_json(options)).at("value");
 }
 
+inline Json ColorBase::gradient(std::vector<ColorStop> stops, double t) {
+    ColorGradientOptions positional_options;
+    positional_options.stops = stops;
+    positional_options.t = t;
+    return gradient(positional_options);
+}
+
+inline Json ColorBase::gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat) {
+    ColorGradientOptions positional_options;
+    positional_options.stops = stops;
+    positional_options.t = t;
+    positional_options.repeat = repeat;
+    return gradient(positional_options);
+}
+
+inline Json ColorBase::gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat, std::optional<std::string> space) {
+    ColorGradientOptions positional_options;
+    positional_options.stops = stops;
+    positional_options.t = t;
+    positional_options.repeat = repeat;
+    positional_options.space = space;
+    return gradient(positional_options);
+}
+
 inline Json ColorBase::gradient_channel(const ColorGradientChannelOptions& options) {
     return detail::call(configuration(), "Color.gradientChannel", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<ColorStop>, T>, int>> inline Json ColorBase::gradient_channel(T&& value) {
+    ColorGradientChannelOptions positional_options;
+    positional_options.stops = std::forward<T>(value);
+    return gradient_channel(positional_options);
+}
+
+inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count) {
+    ColorGradientChannelOptions positional_options;
+    positional_options.stops = stops;
+    positional_options.count = count;
+    return gradient_channel(positional_options);
+}
+
+inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end) {
+    ColorGradientChannelOptions positional_options;
+    positional_options.stops = stops;
+    positional_options.count = count;
+    positional_options.end = end;
+    return gradient_channel(positional_options);
+}
+
+inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat) {
+    ColorGradientChannelOptions positional_options;
+    positional_options.stops = stops;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.repeat = repeat;
+    return gradient_channel(positional_options);
+}
+
+inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<std::string> space) {
+    ColorGradientChannelOptions positional_options;
+    positional_options.stops = stops;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.repeat = repeat;
+    positional_options.space = space;
+    return gradient_channel(positional_options);
+}
+
+inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<std::string> space, std::optional<double> start) {
+    ColorGradientChannelOptions positional_options;
+    positional_options.stops = stops;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.repeat = repeat;
+    positional_options.space = space;
+    positional_options.start = start;
+    return gradient_channel(positional_options);
 }
 
 inline Json ColorBase::grayscale(const ColorGrayscaleOptions& options) {
     return detail::call(configuration(), "Color.grayscale", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::grayscale(T&& value) {
+    ColorGrayscaleOptions positional_options;
+    positional_options.color = std::forward<T>(value);
+    return grayscale(positional_options);
+}
+
 inline Json ColorBase::invert(const ColorInvertOptions& options) {
     return detail::call(configuration(), "Color.invert", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::invert(T&& value) {
+    ColorInvertOptions positional_options;
+    positional_options.color = std::forward<T>(value);
+    return invert(positional_options);
 }
 
 inline Json ColorBase::lighten(const ColorLightenOptions& options) {
     return detail::call(configuration(), "Color.lighten", request_json(options)).at("value");
 }
 
+inline Json ColorBase::lighten(double amount, sdk::Color4 color) {
+    ColorLightenOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.color = color;
+    return lighten(positional_options);
+}
+
 inline Json ColorBase::mix(const ColorMixOptions& options) {
     return detail::call(configuration(), "Color.mix", request_json(options)).at("value");
+}
+
+inline Json ColorBase::mix(sdk::Color4 color, sdk::Color4 other) {
+    ColorMixOptions positional_options;
+    positional_options.color = color;
+    positional_options.other = other;
+    return mix(positional_options);
+}
+
+inline Json ColorBase::mix(sdk::Color4 color, sdk::Color4 other, std::optional<std::string> space) {
+    ColorMixOptions positional_options;
+    positional_options.color = color;
+    positional_options.other = other;
+    positional_options.space = space;
+    return mix(positional_options);
+}
+
+inline Json ColorBase::mix(sdk::Color4 color, sdk::Color4 other, std::optional<std::string> space, std::optional<double> weight) {
+    ColorMixOptions positional_options;
+    positional_options.color = color;
+    positional_options.other = other;
+    positional_options.space = space;
+    positional_options.weight = weight;
+    return mix(positional_options);
 }
 
 inline Json ColorBase::offset(const ColorOffsetOptions& options) {
     return detail::call(configuration(), "Color.offset", request_json(options)).at("value");
 }
 
+inline Json ColorBase::offset(sdk::Color4 color, std::vector<double> delta) {
+    ColorOffsetOptions positional_options;
+    positional_options.color = color;
+    positional_options.delta = delta;
+    return offset(positional_options);
+}
+
+inline Json ColorBase::offset(sdk::Color4 color, std::vector<double> delta, std::optional<std::string> space) {
+    ColorOffsetOptions positional_options;
+    positional_options.color = color;
+    positional_options.delta = delta;
+    positional_options.space = space;
+    return offset(positional_options);
+}
+
 inline Json ColorBase::offset_channel(const ColorOffsetChannelOptions& options) {
     return detail::call(configuration(), "Color.offsetChannel", request_json(options)).at("value");
+}
+
+inline Json ColorBase::offset_channel(Channel2d channel, std::vector<double> delta) {
+    ColorOffsetChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.delta = delta;
+    return offset_channel(positional_options);
+}
+
+inline Json ColorBase::offset_channel(Channel2d channel, std::vector<double> delta, std::optional<std::string> space) {
+    ColorOffsetChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.delta = delta;
+    positional_options.space = space;
+    return offset_channel(positional_options);
 }
 
 inline Json ColorBase::opacify(const ColorOpacifyOptions& options) {
     return detail::call(configuration(), "Color.opacify", request_json(options)).at("value");
 }
 
+inline Json ColorBase::opacify(double amount, sdk::Color4 color) {
+    ColorOpacifyOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.color = color;
+    return opacify(positional_options);
+}
+
 inline Json ColorBase::randomize(const ColorRandomizeOptions& options) {
     return detail::call(configuration(), "Color.randomize", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::randomize(T&& value) {
+    ColorRandomizeOptions positional_options;
+    positional_options.color = std::forward<T>(value);
+    return randomize(positional_options);
+}
+
+inline Json ColorBase::randomize(sdk::Color4 color, std::optional<std::vector<double>> max) {
+    ColorRandomizeOptions positional_options;
+    positional_options.color = color;
+    positional_options.max = max;
+    return randomize(positional_options);
+}
+
+inline Json ColorBase::randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min) {
+    ColorRandomizeOptions positional_options;
+    positional_options.color = color;
+    positional_options.max = max;
+    positional_options.min = min;
+    return randomize(positional_options);
+}
+
+inline Json ColorBase::randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed) {
+    ColorRandomizeOptions positional_options;
+    positional_options.color = color;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    return randomize(positional_options);
+}
+
+inline Json ColorBase::randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<std::string> space) {
+    ColorRandomizeOptions positional_options;
+    positional_options.color = color;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    positional_options.space = space;
+    return randomize(positional_options);
 }
 
 inline Json ColorBase::randomize_channel(const ColorRandomizeChannelOptions& options) {
     return detail::call(configuration(), "Color.randomizeChannel", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<Channel2d, T>, int>> inline Json ColorBase::randomize_channel(T&& value) {
+    ColorRandomizeChannelOptions positional_options;
+    positional_options.channel = std::forward<T>(value);
+    return randomize_channel(positional_options);
+}
+
+inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<std::vector<double>> max) {
+    ColorRandomizeChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.max = max;
+    return randomize_channel(positional_options);
+}
+
+inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min) {
+    ColorRandomizeChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.max = max;
+    positional_options.min = min;
+    return randomize_channel(positional_options);
+}
+
+inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed) {
+    ColorRandomizeChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    return randomize_channel(positional_options);
+}
+
+inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<std::string> space) {
+    ColorRandomizeChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    positional_options.space = space;
+    return randomize_channel(positional_options);
+}
+
 inline Json ColorBase::rotate_hue(const ColorRotateHueOptions& options) {
     return detail::call(configuration(), "Color.rotateHue", request_json(options)).at("value");
+}
+
+inline Json ColorBase::rotate_hue(sdk::Color4 color, double degrees) {
+    ColorRotateHueOptions positional_options;
+    positional_options.color = color;
+    positional_options.degrees = degrees;
+    return rotate_hue(positional_options);
 }
 
 inline Json ColorBase::saturate(const ColorSaturateOptions& options) {
     return detail::call(configuration(), "Color.saturate", request_json(options)).at("value");
 }
 
+inline Json ColorBase::saturate(double amount, sdk::Color4 color) {
+    ColorSaturateOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.color = color;
+    return saturate(positional_options);
+}
+
 inline Json ColorBase::scale(const ColorScaleOptions& options) {
     return detail::call(configuration(), "Color.scale", request_json(options)).at("value");
+}
+
+inline Json ColorBase::scale(sdk::Color4 color, std::vector<double> factor) {
+    ColorScaleOptions positional_options;
+    positional_options.color = color;
+    positional_options.factor = factor;
+    return scale(positional_options);
+}
+
+inline Json ColorBase::scale(sdk::Color4 color, std::vector<double> factor, std::optional<std::string> space) {
+    ColorScaleOptions positional_options;
+    positional_options.color = color;
+    positional_options.factor = factor;
+    positional_options.space = space;
+    return scale(positional_options);
 }
 
 inline Json ColorBase::scale_channel(const ColorScaleChannelOptions& options) {
     return detail::call(configuration(), "Color.scaleChannel", request_json(options)).at("value");
 }
 
+inline Json ColorBase::scale_channel(Channel2d channel, std::vector<double> factor) {
+    ColorScaleChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.factor = factor;
+    return scale_channel(positional_options);
+}
+
+inline Json ColorBase::scale_channel(Channel2d channel, std::vector<double> factor, std::optional<std::string> space) {
+    ColorScaleChannelOptions positional_options;
+    positional_options.channel = channel;
+    positional_options.factor = factor;
+    positional_options.space = space;
+    return scale_channel(positional_options);
+}
+
 inline Json ColorBase::set_component(const ColorSetComponentOptions& options) {
     return detail::call(configuration(), "Color.setComponent", request_json(options)).at("value");
+}
+
+inline Json ColorBase::set_component(sdk::Color4 color, int component, double value) {
+    ColorSetComponentOptions positional_options;
+    positional_options.color = color;
+    positional_options.component = component;
+    positional_options.value = value;
+    return set_component(positional_options);
+}
+
+inline Json ColorBase::set_component(sdk::Color4 color, int component, double value, std::optional<std::string> space) {
+    ColorSetComponentOptions positional_options;
+    positional_options.color = color;
+    positional_options.component = component;
+    positional_options.value = value;
+    positional_options.space = space;
+    return set_component(positional_options);
 }
 
 inline Json ColorBase::shade(const ColorShadeOptions& options) {
     return detail::call(configuration(), "Color.shade", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::shade(T&& value) {
+    ColorShadeOptions positional_options;
+    positional_options.color = std::forward<T>(value);
+    return shade(positional_options);
+}
+
+inline Json ColorBase::shade(sdk::Color4 color, std::optional<std::string> space) {
+    ColorShadeOptions positional_options;
+    positional_options.color = color;
+    positional_options.space = space;
+    return shade(positional_options);
+}
+
+inline Json ColorBase::shade(sdk::Color4 color, std::optional<std::string> space, std::optional<double> weight) {
+    ColorShadeOptions positional_options;
+    positional_options.color = color;
+    positional_options.space = space;
+    positional_options.weight = weight;
+    return shade(positional_options);
+}
+
 inline Json ColorBase::tint(const ColorTintOptions& options) {
     return detail::call(configuration(), "Color.tint", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::tint(T&& value) {
+    ColorTintOptions positional_options;
+    positional_options.color = std::forward<T>(value);
+    return tint(positional_options);
+}
+
+inline Json ColorBase::tint(sdk::Color4 color, std::optional<std::string> space) {
+    ColorTintOptions positional_options;
+    positional_options.color = color;
+    positional_options.space = space;
+    return tint(positional_options);
+}
+
+inline Json ColorBase::tint(sdk::Color4 color, std::optional<std::string> space, std::optional<double> weight) {
+    ColorTintOptions positional_options;
+    positional_options.color = color;
+    positional_options.space = space;
+    positional_options.weight = weight;
+    return tint(positional_options);
 }
 
 inline Json ColorBase::to_space(const ColorToSpaceOptions& options) {
     return detail::call(configuration(), "Color.toSpace", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::to_space(T&& value) {
+    ColorToSpaceOptions positional_options;
+    positional_options.color = std::forward<T>(value);
+    return to_space(positional_options);
+}
+
+inline Json ColorBase::to_space(sdk::Color4 color, std::optional<std::string> space) {
+    ColorToSpaceOptions positional_options;
+    positional_options.color = color;
+    positional_options.space = space;
+    return to_space(positional_options);
+}
+
 inline Json ColorBase::transparentize(const ColorTransparentizeOptions& options) {
     return detail::call(configuration(), "Color.transparentize", request_json(options)).at("value");
+}
+
+inline Json ColorBase::transparentize(double amount, sdk::Color4 color) {
+    ColorTransparentizeOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.color = color;
+    return transparentize(positional_options);
 }
 
 inline Json ColorBase::with_alpha(const ColorWithAlphaOptions& options) {
     return detail::call(configuration(), "Color.withAlpha", request_json(options)).at("value");
 }
 
+inline Json ColorBase::with_alpha(double alpha, sdk::Color4 color) {
+    ColorWithAlphaOptions positional_options;
+    positional_options.alpha = alpha;
+    positional_options.color = color;
+    return with_alpha(positional_options);
+}
+
 inline Json CommandBase::align_commands(const CommandAlignCommandsOptions& options) {
     return detail::call(configuration(), "Command.alignCommands", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::align_commands(T&& value) {
+    CommandAlignCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return align_commands(positional_options);
+}
+
+inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat) {
+    CommandAlignCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.beat = beat;
+    return align_commands(positional_options);
+}
+
+inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset) {
+    CommandAlignCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.beat = beat;
+    positional_options.offset = offset;
+    return align_commands(positional_options);
+}
+
+inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset, std::optional<int> subdivision) {
+    CommandAlignCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.beat = beat;
+    positional_options.offset = offset;
+    positional_options.subdivision = subdivision;
+    return align_commands(positional_options);
+}
+
+inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset, std::optional<int> subdivision, std::optional<double> value_step) {
+    CommandAlignCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.beat = beat;
+    positional_options.offset = offset;
+    positional_options.subdivision = subdivision;
+    positional_options.value_step = value_step;
+    return align_commands(positional_options);
 }
 
 inline Json CommandBase::apply_bezier(const CommandApplyBezierOptions& options) {
     return detail::call(configuration(), "Command.applyBezier", request_json(options)).at("value");
 }
 
+inline Json CommandBase::apply_bezier(std::vector<StoryboardCommand> commands, std::string kind, double x1, double x2, double y1, double y2) {
+    CommandApplyBezierOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.x1 = x1;
+    positional_options.x2 = x2;
+    positional_options.y1 = y1;
+    positional_options.y2 = y2;
+    return apply_bezier(positional_options);
+}
+
+inline Json CommandBase::apply_bezier(std::vector<StoryboardCommand> commands, std::string kind, double x1, double x2, double y1, double y2, std::optional<int> samples) {
+    CommandApplyBezierOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.x1 = x1;
+    positional_options.x2 = x2;
+    positional_options.y1 = y1;
+    positional_options.y2 = y2;
+    positional_options.samples = samples;
+    return apply_bezier(positional_options);
+}
+
 inline Json CommandBase::apply_easing(const CommandApplyEasingOptions& options) {
     return detail::call(configuration(), "Command.applyEasing", request_json(options)).at("value");
+}
+
+inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind) {
+    CommandApplyEasingOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.easing = easing;
+    positional_options.kind = kind;
+    return apply_easing(positional_options);
+}
+
+inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind, std::optional<int> samples) {
+    CommandApplyEasingOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.easing = easing;
+    positional_options.kind = kind;
+    positional_options.samples = samples;
+    return apply_easing(positional_options);
 }
 
 inline Json CommandBase::call(const HelperOptions& options) {
     return detail::call(configuration(), "Command.call", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json CommandBase::call(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return call(positional_options);
+}
+
+inline Json CommandBase::call(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return call(positional_options);
+}
+
 inline Json CommandBase::duplicate_commands(const CommandDuplicateCommandsOptions& options) {
     return detail::call(configuration(), "Command.duplicateCommands", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::duplicate_commands(T&& value) {
+    CommandDuplicateCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return duplicate_commands(positional_options);
+}
+
+inline Json CommandBase::duplicate_commands(std::vector<StoryboardCommand> commands, std::optional<int> count) {
+    CommandDuplicateCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    return duplicate_commands(positional_options);
+}
+
+inline Json CommandBase::duplicate_commands(std::vector<StoryboardCommand> commands, std::optional<int> count, std::optional<double> offset) {
+    CommandDuplicateCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.count = count;
+    positional_options.offset = offset;
+    return duplicate_commands(positional_options);
 }
 
 inline Json CommandBase::filter_commands(const CommandFilterCommandsOptions& options) {
     return detail::call(configuration(), "Command.filterCommands", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::filter_commands(T&& value) {
+    CommandFilterCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return filter_commands(positional_options);
+}
+
+inline Json CommandBase::filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end) {
+    CommandFilterCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    return filter_commands(positional_options);
+}
+
+inline Json CommandBase::filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind) {
+    CommandFilterCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    return filter_commands(positional_options);
+}
+
+inline Json CommandBase::filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start) {
+    CommandFilterCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    positional_options.start = start;
+    return filter_commands(positional_options);
+}
+
 inline Json CommandBase::flatten_commands(const CommandFlattenCommandsOptions& options) {
     return detail::call(configuration(), "Command.flattenCommands", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::flatten_commands(T&& value) {
+    CommandFlattenCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return flatten_commands(positional_options);
+}
+
+inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind) {
+    CommandFlattenCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    return flatten_commands(positional_options);
+}
+
+inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<std::string> mode) {
+    CommandFlattenCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.mode = mode;
+    return flatten_commands(positional_options);
+}
+
+inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<std::string> mode, std::optional<double> value) {
+    CommandFlattenCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.kind = kind;
+    positional_options.mode = mode;
+    positional_options.value = value;
+    return flatten_commands(positional_options);
 }
 
 inline Json CommandBase::map_commands(const CommandMapCommandsOptions& options) {
     return detail::call(configuration(), "Command.mapCommands", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::map_commands(T&& value) {
+    CommandMapCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return map_commands(positional_options);
+}
+
+inline Json CommandBase::map_commands(std::vector<StoryboardCommand> commands, std::optional<double> value_offset) {
+    CommandMapCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.value_offset = value_offset;
+    return map_commands(positional_options);
+}
+
+inline Json CommandBase::map_commands(std::vector<StoryboardCommand> commands, std::optional<double> value_offset, std::optional<double> value_scale) {
+    CommandMapCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.value_offset = value_offset;
+    positional_options.value_scale = value_scale;
+    return map_commands(positional_options);
+}
+
 inline Json CommandBase::merge_commands(const CommandMergeCommandsOptions& options) {
     return detail::call(configuration(), "Command.mergeCommands", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::merge_commands(T&& value) {
+    CommandMergeCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return merge_commands(positional_options);
+}
+
+inline Json CommandBase::merge_commands(std::vector<StoryboardCommand> commands, std::optional<double> tolerance) {
+    CommandMergeCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.tolerance = tolerance;
+    return merge_commands(positional_options);
 }
 
 inline Json CommandBase::quantize_commands(const CommandQuantizeCommandsOptions& options) {
     return detail::call(configuration(), "Command.quantizeCommands", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::quantize_commands(T&& value) {
+    CommandQuantizeCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return quantize_commands(positional_options);
+}
+
+inline Json CommandBase::quantize_commands(std::vector<StoryboardCommand> commands, std::optional<double> time_step) {
+    CommandQuantizeCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.time_step = time_step;
+    return quantize_commands(positional_options);
+}
+
+inline Json CommandBase::quantize_commands(std::vector<StoryboardCommand> commands, std::optional<double> time_step, std::optional<double> value_step) {
+    CommandQuantizeCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.time_step = time_step;
+    positional_options.value_step = value_step;
+    return quantize_commands(positional_options);
+}
+
 inline Json CommandBase::randomize_commands(const CommandRandomizeCommandsOptions& options) {
     return detail::call(configuration(), "Command.randomizeCommands", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::randomize_commands(T&& value) {
+    CommandRandomizeCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return randomize_commands(positional_options);
+}
+
+inline Json CommandBase::randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max) {
+    CommandRandomizeCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.max = max;
+    return randomize_commands(positional_options);
+}
+
+inline Json CommandBase::randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max, std::optional<double> min) {
+    CommandRandomizeCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.max = max;
+    positional_options.min = min;
+    return randomize_commands(positional_options);
+}
+
+inline Json CommandBase::randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max, std::optional<double> min, std::optional<int> seed) {
+    CommandRandomizeCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.max = max;
+    positional_options.min = min;
+    positional_options.seed = seed;
+    return randomize_commands(positional_options);
 }
 
 inline Json CommandBase::remove_commands(const CommandRemoveCommandsOptions& options) {
     return detail::call(configuration(), "Command.removeCommands", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::remove_commands(T&& value) {
+    CommandRemoveCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return remove_commands(positional_options);
+}
+
+inline Json CommandBase::remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end) {
+    CommandRemoveCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    return remove_commands(positional_options);
+}
+
+inline Json CommandBase::remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind) {
+    CommandRemoveCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    return remove_commands(positional_options);
+}
+
+inline Json CommandBase::remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start) {
+    CommandRemoveCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    positional_options.start = start;
+    return remove_commands(positional_options);
+}
+
 inline Json CommandBase::reverse_commands(const CommandReverseCommandsOptions& options) {
     return detail::call(configuration(), "Command.reverseCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::reverse_commands(std::vector<StoryboardCommand> commands, double end, double start) {
+    CommandReverseCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.start = start;
+    return reverse_commands(positional_options);
 }
 
 inline Json CommandBase::scale_commands(const CommandScaleCommandsOptions& options) {
     return detail::call(configuration(), "Command.scaleCommands", request_json(options)).at("value");
 }
 
+inline Json CommandBase::scale_commands(std::vector<StoryboardCommand> commands, double factor) {
+    CommandScaleCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.factor = factor;
+    return scale_commands(positional_options);
+}
+
+inline Json CommandBase::scale_commands(std::vector<StoryboardCommand> commands, double factor, std::optional<double> anchor) {
+    CommandScaleCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.factor = factor;
+    positional_options.anchor = anchor;
+    return scale_commands(positional_options);
+}
+
 inline Json CommandBase::select_commands(const CommandSelectCommandsOptions& options) {
     return detail::call(configuration(), "Command.selectCommands", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::select_commands(T&& value) {
+    CommandSelectCommandsOptions positional_options;
+    positional_options.commands = std::forward<T>(value);
+    return select_commands(positional_options);
+}
+
+inline Json CommandBase::select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end) {
+    CommandSelectCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    return select_commands(positional_options);
+}
+
+inline Json CommandBase::select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind) {
+    CommandSelectCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    return select_commands(positional_options);
+}
+
+inline Json CommandBase::select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start) {
+    CommandSelectCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.end = end;
+    positional_options.kind = kind;
+    positional_options.start = start;
+    return select_commands(positional_options);
 }
 
 inline Json CommandBase::set_easing(const CommandSetEasingOptions& options) {
     return detail::call(configuration(), "Command.setEasing", request_json(options)).at("value");
 }
 
+inline Json CommandBase::set_easing(std::vector<StoryboardCommand> commands, std::string easing) {
+    CommandSetEasingOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.easing = easing;
+    return set_easing(positional_options);
+}
+
 inline Json CommandBase::shift_commands(const CommandShiftCommandsOptions& options) {
     return detail::call(configuration(), "Command.shiftCommands", request_json(options)).at("value");
+}
+
+inline Json CommandBase::shift_commands(std::vector<StoryboardCommand> commands, double delta) {
+    CommandShiftCommandsOptions positional_options;
+    positional_options.commands = commands;
+    positional_options.delta = delta;
+    return shift_commands(positional_options);
 }
 
 inline Json CommandBase::split_commands(const CommandSplitCommandsOptions& options) {
     return detail::call(configuration(), "Command.splitCommands", request_json(options)).at("value");
 }
 
+inline Json CommandBase::split_commands(double at, std::vector<StoryboardCommand> commands) {
+    CommandSplitCommandsOptions positional_options;
+    positional_options.at = at;
+    positional_options.commands = commands;
+    return split_commands(positional_options);
+}
+
 inline Json OriginBase::call(const HelperOptions& options) {
     return detail::call(configuration(), "Origin.call", request_json(options)).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json OriginBase::call(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return call(positional_options);
+}
+
+inline Json OriginBase::call(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return call(positional_options);
 }
 
 inline sdk::Vector2 OriginBase::get_origin_vector(const OriginGetOriginVectorOptions& options) {
     return sdk::parse_vec2(detail::call(configuration(), "Origin.getOriginVector", request_json(options)).at("value"));
 }
 
+inline sdk::Vector2 OriginBase::get_origin_vector(double height, sdk::OsbOrigin origin, double width) {
+    OriginGetOriginVectorOptions positional_options;
+    positional_options.height = height;
+    positional_options.origin = origin;
+    positional_options.width = width;
+    return get_origin_vector(positional_options);
+}
+
 inline bool OriginBase::in_screen_bounds(const OriginInScreenBoundsOptions& options) {
     return detail::call(configuration(), "Origin.inScreenBounds", request_json(options)).at("value").boolean();
+}
+
+inline bool OriginBase::in_screen_bounds(sdk::Vector2 origin, sdk::Vector2 position, double rotation, sdk::Vector2 size) {
+    OriginInScreenBoundsOptions positional_options;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.size = size;
+    return in_screen_bounds(positional_options);
 }
 
 inline sdk::Vector2 OriginBase::resolve_anchor(const OriginResolveAnchorOptions& options) {
     return sdk::parse_vec2(detail::call(configuration(), "Origin.resolveAnchor", request_json(options)).at("value"));
 }
 
+inline sdk::Vector2 OriginBase::resolve_anchor(sdk::Vector2 anchor, double height, sdk::OsbOrigin origin, double width) {
+    OriginResolveAnchorOptions positional_options;
+    positional_options.anchor = anchor;
+    positional_options.height = height;
+    positional_options.origin = origin;
+    positional_options.width = width;
+    return resolve_anchor(positional_options);
+}
+
 inline Json OriginBase::resolve_anchor3d(const OriginResolveAnchor3dOptions& options) {
     return detail::call(configuration(), "Origin.resolveAnchor3d", request_json(options)).at("value");
+}
+
+inline Json OriginBase::resolve_anchor3d(sdk::Vector3 anchor, double height, sdk::OsbOrigin origin, double width) {
+    OriginResolveAnchor3dOptions positional_options;
+    positional_options.anchor = anchor;
+    positional_options.height = height;
+    positional_options.origin = origin;
+    positional_options.width = width;
+    return resolve_anchor3d(positional_options);
 }
 
 inline double EasingBase::amplify_bezier(const EasingAmplifyBezierOptions& options) {
     return detail::call(configuration(), "Easing.amplifyBezier", request_json(options)).at("value").number();
 }
 
+inline double EasingBase::amplify_bezier(double t, double x1, double x2, double y1, double y2) {
+    EasingAmplifyBezierOptions positional_options;
+    positional_options.t = t;
+    positional_options.x1 = x1;
+    positional_options.x2 = x2;
+    positional_options.y1 = y1;
+    positional_options.y2 = y2;
+    return amplify_bezier(positional_options);
+}
+
+inline double EasingBase::amplify_bezier(double t, double x1, double x2, double y1, double y2, std::optional<double> amount) {
+    EasingAmplifyBezierOptions positional_options;
+    positional_options.t = t;
+    positional_options.x1 = x1;
+    positional_options.x2 = x2;
+    positional_options.y1 = y1;
+    positional_options.y2 = y2;
+    positional_options.amount = amount;
+    return amplify_bezier(positional_options);
+}
+
 inline double EasingBase::amplify_easing(const EasingAmplifyEasingOptions& options) {
     return detail::call(configuration(), "Easing.amplifyEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::amplify_easing(double amount, std::string easing, double t) {
+    EasingAmplifyEasingOptions positional_options;
+    positional_options.amount = amount;
+    positional_options.easing = easing;
+    positional_options.t = t;
+    return amplify_easing(positional_options);
 }
 
 inline double EasingBase::bezier_value(const EasingBezierValueOptions& options) {
     return detail::call(configuration(), "Easing.bezierValue", request_json(options)).at("value").number();
 }
 
+inline double EasingBase::bezier_value(double t, double x1, double x2, double y1, double y2) {
+    EasingBezierValueOptions positional_options;
+    positional_options.t = t;
+    positional_options.x1 = x1;
+    positional_options.x2 = x2;
+    positional_options.y1 = y1;
+    positional_options.y2 = y2;
+    return bezier_value(positional_options);
+}
+
 inline double EasingBase::blend_easing(const EasingBlendEasingOptions& options) {
     return detail::call(configuration(), "Easing.blendEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::blend_easing(std::string a, std::string b, double t) {
+    EasingBlendEasingOptions positional_options;
+    positional_options.a = a;
+    positional_options.b = b;
+    positional_options.t = t;
+    return blend_easing(positional_options);
+}
+
+inline double EasingBase::blend_easing(std::string a, std::string b, double t, std::optional<double> amount) {
+    EasingBlendEasingOptions positional_options;
+    positional_options.a = a;
+    positional_options.b = b;
+    positional_options.t = t;
+    positional_options.amount = amount;
+    return blend_easing(positional_options);
 }
 
 inline Json EasingBase::call(const HelperOptions& options) {
     return detail::call(configuration(), "Easing.call", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json EasingBase::call(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return call(positional_options);
+}
+
+inline Json EasingBase::call(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return call(positional_options);
+}
+
 inline double EasingBase::compose_easing(const EasingComposeEasingOptions& options) {
     return detail::call(configuration(), "Easing.composeEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::compose_easing(std::string inner, std::string outer, double t) {
+    EasingComposeEasingOptions positional_options;
+    positional_options.inner = inner;
+    positional_options.outer = outer;
+    positional_options.t = t;
+    return compose_easing(positional_options);
 }
 
 inline double EasingBase::mirror_easing(const EasingMirrorEasingOptions& options) {
     return detail::call(configuration(), "Easing.mirrorEasing", request_json(options)).at("value").number();
 }
 
+inline double EasingBase::mirror_easing(std::string easing, double t) {
+    EasingMirrorEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.t = t;
+    return mirror_easing(positional_options);
+}
+
 inline double EasingBase::ping_pong_easing(const EasingPingPongEasingOptions& options) {
     return detail::call(configuration(), "Easing.pingPongEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::ping_pong_easing(std::string easing, double t) {
+    EasingPingPongEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.t = t;
+    return ping_pong_easing(positional_options);
 }
 
 inline double EasingBase::remap_easing(const EasingRemapEasingOptions& options) {
     return detail::call(configuration(), "Easing.remapEasing", request_json(options)).at("value").number();
 }
 
+inline double EasingBase::remap_easing(std::vector<EasingSegment> segments, double t) {
+    EasingRemapEasingOptions positional_options;
+    positional_options.segments = segments;
+    positional_options.t = t;
+    return remap_easing(positional_options);
+}
+
 inline double EasingBase::repeat_easing(const EasingRepeatEasingOptions& options) {
     return detail::call(configuration(), "Easing.repeatEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::repeat_easing(std::string easing, double t) {
+    EasingRepeatEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.t = t;
+    return repeat_easing(positional_options);
+}
+
+inline double EasingBase::repeat_easing(std::string easing, double t, std::optional<int> count) {
+    EasingRepeatEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.t = t;
+    positional_options.count = count;
+    return repeat_easing(positional_options);
 }
 
 inline double EasingBase::reverse_easing(const EasingReverseEasingOptions& options) {
     return detail::call(configuration(), "Easing.reverseEasing", request_json(options)).at("value").number();
 }
 
+inline double EasingBase::reverse_easing(std::string easing, double t) {
+    EasingReverseEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.t = t;
+    return reverse_easing(positional_options);
+}
+
 inline Json EasingBase::sample_bezier(const EasingSampleBezierOptions& options) {
     return detail::call(configuration(), "Easing.sampleBezier", request_json(options)).at("value");
+}
+
+inline Json EasingBase::sample_bezier(double x1, double x2, double y1, double y2) {
+    EasingSampleBezierOptions positional_options;
+    positional_options.x1 = x1;
+    positional_options.x2 = x2;
+    positional_options.y1 = y1;
+    positional_options.y2 = y2;
+    return sample_bezier(positional_options);
+}
+
+inline Json EasingBase::sample_bezier(double x1, double x2, double y1, double y2, std::optional<int> count) {
+    EasingSampleBezierOptions positional_options;
+    positional_options.x1 = x1;
+    positional_options.x2 = x2;
+    positional_options.y1 = y1;
+    positional_options.y2 = y2;
+    positional_options.count = count;
+    return sample_bezier(positional_options);
 }
 
 inline Json EasingBase::sample_easing(const EasingSampleEasingOptions& options) {
     return detail::call(configuration(), "Easing.sampleEasing", request_json(options)).at("value");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json EasingBase::sample_easing(T&& value) {
+    EasingSampleEasingOptions positional_options;
+    positional_options.easing = std::forward<T>(value);
+    return sample_easing(positional_options);
+}
+
+inline Json EasingBase::sample_easing(std::string easing, std::optional<int> count) {
+    EasingSampleEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.count = count;
+    return sample_easing(positional_options);
+}
+
 inline double EasingBase::stagger_easing(const EasingStaggerEasingOptions& options) {
     return detail::call(configuration(), "Easing.staggerEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::stagger_easing(int index, double step) {
+    EasingStaggerEasingOptions positional_options;
+    positional_options.index = index;
+    positional_options.step = step;
+    return stagger_easing(positional_options);
 }
 
 inline double EasingBase::stretch_easing(const EasingStretchEasingOptions& options) {
     return detail::call(configuration(), "Easing.stretchEasing", request_json(options)).at("value").number();
 }
 
+inline double EasingBase::stretch_easing(std::string easing, double from, double t, double to) {
+    EasingStretchEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.from = from;
+    positional_options.t = t;
+    positional_options.to = to;
+    return stretch_easing(positional_options);
+}
+
 inline double BeatmapBase::beat_duration_at(const BeatmapTimeOptions& options) {
     return detail::call(configuration(), "Beatmap.beatDurationAt", request_json(options)).at("value").number();
+}
+
+inline double BeatmapBase::beat_duration_at(BeatmapModel beatmap, double time) {
+    BeatmapTimeOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.time = time;
+    return beat_duration_at(positional_options);
 }
 
 inline double BeatmapBase::bpm_at(const BeatmapTimeOptions& options) {
     return detail::call(configuration(), "Beatmap.bpmAt", request_json(options)).at("value").number();
 }
 
+inline double BeatmapBase::bpm_at(BeatmapModel beatmap, double time) {
+    BeatmapTimeOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.time = time;
+    return bpm_at(positional_options);
+}
+
 inline Json BeatmapBase::control_point_at(const BeatmapTimeOptions& options) {
     return detail::call(configuration(), "Beatmap.controlPointAt", request_json(options));
+}
+
+inline Json BeatmapBase::control_point_at(BeatmapModel beatmap, double time) {
+    BeatmapTimeOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.time = time;
+    return control_point_at(positional_options);
 }
 
 inline Json BeatmapBase::control_points(const BeatmapValueOptions& options) {
     return detail::call(configuration(), "Beatmap.controlPoints", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json BeatmapBase::control_points(T&& value) {
+    BeatmapValueOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return control_points(positional_options);
+}
+
 inline double BeatmapBase::difficulty_range(const DifficultyRangeOptions& options) {
     return detail::call(configuration(), "Beatmap.difficultyRange", request_json(options)).at("value").number();
+}
+
+inline double BeatmapBase::difficulty_range(double difficulty, double max, double mid, double min) {
+    DifficultyRangeOptions positional_options;
+    positional_options.difficulty = difficulty;
+    positional_options.max = max;
+    positional_options.mid = mid;
+    positional_options.min = min;
+    return difficulty_range(positional_options);
 }
 
 inline double BeatmapBase::hit_object_count(const BeatmapValueOptions& options) {
     return detail::call(configuration(), "Beatmap.hitObjectCount", request_json(options)).at("value").number();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline double BeatmapBase::hit_object_count(T&& value) {
+    BeatmapValueOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return hit_object_count(positional_options);
+}
+
 inline Json BeatmapBase::hit_objects(const BeatmapValueOptions& options) {
     return detail::call(configuration(), "Beatmap.hitObjects", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json BeatmapBase::hit_objects(T&& value) {
+    BeatmapValueOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return hit_objects(positional_options);
 }
 
 inline sdk::Beatmap BeatmapBase::info(const BeatmapValueOptions& options) {
     return sdk::parse_beatmap_json(detail::call(configuration(), "Beatmap.info", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline sdk::Beatmap BeatmapBase::info(T&& value) {
+    BeatmapValueOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return info(positional_options);
+}
+
 inline Json BeatmapBase::timing_point_at(const BeatmapTimeOptions& options) {
     return detail::call(configuration(), "Beatmap.timingPointAt", request_json(options));
+}
+
+inline Json BeatmapBase::timing_point_at(BeatmapModel beatmap, double time) {
+    BeatmapTimeOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.time = time;
+    return timing_point_at(positional_options);
 }
 
 inline Json BeatmapBase::timing_points(const BeatmapValueOptions& options) {
     return detail::call(configuration(), "Beatmap.timingPoints", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json BeatmapBase::timing_points(T&& value) {
+    BeatmapValueOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return timing_points(positional_options);
+}
+
 inline Json BeatmapBase::timing_ticks(const TimingTickOptions& options) {
     return detail::call(configuration(), "Beatmap.timingTicks", request_json(options));
+}
+
+inline Json BeatmapBase::timing_ticks(BeatmapModel beatmap, double end_time, int snap_divisor, double start_time) {
+    TimingTickOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.end_time = end_time;
+    positional_options.snap_divisor = snap_divisor;
+    positional_options.start_time = start_time;
+    return timing_ticks(positional_options);
 }
 
 inline Json Camera2dBase::create() {
@@ -12179,56 +17143,165 @@ inline Json Camera2dBase::state_at(const Camera2dStateOptions& options) {
     return detail::call(configuration(), "Camera2d.stateAt", request_json(options));
 }
 
+inline Json Camera2dBase::state_at(Camera2dModel camera, double time) {
+    Camera2dStateOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.time = time;
+    return state_at(positional_options);
+}
+
 inline Json Camera3dBase::create(const Camera3dCreateOptions& options) {
     return detail::call(configuration(), "Camera3d.create", request_json(options));
+}
+
+inline Json Camera3dBase::create() {
+    Camera3dCreateOptions positional_options;
+    return create(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json Camera3dBase::create(T&& value) {
+    Camera3dCreateOptions positional_options;
+    positional_options.kind = std::forward<T>(value);
+    return create(positional_options);
 }
 
 inline double Camera3dBase::linearize_z(const Camera3dLinearizeZOptions& options) {
     return detail::call(configuration(), "Camera3d.linearizeZ", request_json(options)).at("value").number();
 }
 
+inline double Camera3dBase::linearize_z(Camera3dState camera, double z) {
+    Camera3dLinearizeZOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.z = z;
+    return linearize_z(positional_options);
+}
+
 inline double Camera3dBase::opacity_at(const Camera3dOpacityAtOptions& options) {
     return detail::call(configuration(), "Camera3d.opacityAt", request_json(options)).at("value").number();
+}
+
+inline double Camera3dBase::opacity_at(Camera3dState camera, double distance) {
+    Camera3dOpacityAtOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.distance = distance;
+    return opacity_at(positional_options);
 }
 
 inline Json Camera3dBase::state_at(const Camera3dStateOptions& options) {
     return detail::call(configuration(), "Camera3d.stateAt", request_json(options));
 }
 
+inline Json Camera3dBase::state_at(Camera3dModel camera, double time) {
+    Camera3dStateOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.time = time;
+    return state_at(positional_options);
+}
+
 inline Json Camera3dBase::to_screen_space(const Camera3dToScreenSpaceOptions& options) {
     return detail::call(configuration(), "Camera3d.toScreenSpace", request_json(options));
+}
+
+inline Json Camera3dBase::to_screen_space(Camera3dState camera, sdk::Vector3 point, Matrix4 transform) {
+    Camera3dToScreenSpaceOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.point = point;
+    positional_options.transform = transform;
+    return to_screen_space(positional_options);
 }
 
 inline double ControlPointBase::bpm(const ControlPointValueOptions& options) {
     return detail::call(configuration(), "ControlPoint.bpm", request_json(options)).at("value").number();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<ControlPointModel, T>, int>> inline double ControlPointBase::bpm(T&& value) {
+    ControlPointValueOptions positional_options;
+    positional_options.control_point = std::forward<T>(value);
+    return bpm(positional_options);
+}
+
 inline bool ControlPointBase::is_inherited(const ControlPointValueOptions& options) {
     return detail::call(configuration(), "ControlPoint.isInherited", request_json(options)).at("value").boolean();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<ControlPointModel, T>, int>> inline bool ControlPointBase::is_inherited(T&& value) {
+    ControlPointValueOptions positional_options;
+    positional_options.control_point = std::forward<T>(value);
+    return is_inherited(positional_options);
 }
 
 inline Json DiagnosticsBase::diagnose_beatmap(const DiagnoseBeatmapOptions& options) {
     return detail::call(configuration(), "Diagnostics.diagnoseBeatmap", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json DiagnosticsBase::diagnose_beatmap(T&& value) {
+    DiagnoseBeatmapOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return diagnose_beatmap(positional_options);
+}
+
 inline Json DiagnosticsBase::diagnose_osb(const TextRequestOptions& options) {
     return impl().diagnose_osb(options.text);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json DiagnosticsBase::diagnose_osb(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return diagnose_osb(positional_options);
 }
 
 inline Json DiagnosticsBase::diagnose_osu(const TextRequestOptions& options) {
     return impl().diagnose_osu(options.text);
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json DiagnosticsBase::diagnose_osu(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return diagnose_osu(positional_options);
+}
+
 inline Json DiagnosticsBase::diagnose_storyboard(const DiagnoseStoryboardOptions& options) {
     return detail::call(configuration(), "Diagnostics.diagnoseStoryboard", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int>> inline Json DiagnosticsBase::diagnose_storyboard(T&& value) {
+    DiagnoseStoryboardOptions positional_options;
+    positional_options.storyboard = std::forward<T>(value);
+    return diagnose_storyboard(positional_options);
 }
 
 inline std::string OptimizeBase::export_osb(const ExportOsbOptions& options) {
     return detail::call(configuration(), "Optimize.exportOsb", request_json(options)).at("value").string();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline std::string OptimizeBase::export_osb(T&& value) {
+    ExportOsbOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return export_osb(positional_options);
+}
+
+inline std::string OptimizeBase::export_osb(std::string text, std::optional<ExportSettings> export_settings) {
+    ExportOsbOptions positional_options;
+    positional_options.text = text;
+    positional_options.export_settings = export_settings;
+    return export_osb(positional_options);
+}
+
 inline std::string OptimizeBase::export_storyboard(const ExportStoryboardOptions& options) {
     return detail::call(configuration(), "Optimize.exportStoryboard", request_json(options)).at("value").string();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int>> inline std::string OptimizeBase::export_storyboard(T&& value) {
+    ExportStoryboardOptions positional_options;
+    positional_options.storyboard = std::forward<T>(value);
+    return export_storyboard(positional_options);
+}
+
+inline std::string OptimizeBase::export_storyboard(Storyboard storyboard, std::optional<ExportSettings> export_settings) {
+    ExportStoryboardOptions positional_options;
+    positional_options.storyboard = storyboard;
+    positional_options.export_settings = export_settings;
+    return export_storyboard(positional_options);
 }
 
 inline Json OptimizeBase::optimize_osb(const OptimizeRequestOptions& options) {
@@ -12248,84 +17321,519 @@ inline Json OptimizeBase::optimize_osu(const OptimizeOsuOptions& options) {
     return impl().optimize_osu(options.text);
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json OptimizeBase::optimize_osu(T&& value) {
+    OptimizeOsuOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return optimize_osu(positional_options);
+}
+
 inline Json OptimizeBase::optimize_storyboard(const OptimizeStoryboardOptions& options) {
     return impl().optimize_storyboard(options.storyboard_json, options.options_json);
+}
+
+inline Json OptimizeBase::optimize_storyboard(std::string options, std::string storyboard) {
+    OptimizeStoryboardOptions positional_options;
+    positional_options.options_json = options;
+    positional_options.storyboard_json = storyboard;
+    return optimize_storyboard(positional_options);
 }
 
 inline Json ImageBase::info(const PathOptions& options) {
     return impl().info(options.path);
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ImageBase::info(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return info(positional_options);
+}
+
 inline Json ImageBase::process(const ImageProcessOptions& options) {
     return impl().process(options.path, options.output, json(options.options));
+}
+
+inline Json ImageBase::process(ImageOptions options, std::string output, std::string path) {
+    ImageProcessOptions positional_options;
+    positional_options.options = options;
+    positional_options.output = output;
+    positional_options.path = path;
+    return process(positional_options);
 }
 
 inline Json ImageGenBase::pack_atlas(const AtlasOptions& options) {
     return impl().pack_atlas(request_json(options));
 }
 
+inline Json ImageGenBase::pack_atlas(int max_width, std::string output, std::vector<std::string> paths) {
+    AtlasOptions positional_options;
+    positional_options.max_width = max_width;
+    positional_options.output = output;
+    positional_options.paths = paths;
+    return pack_atlas(positional_options);
+}
+
+inline Json ImageGenBase::pack_atlas(int max_width, std::string output, std::vector<std::string> paths, std::optional<int> padding) {
+    AtlasOptions positional_options;
+    positional_options.max_width = max_width;
+    positional_options.output = output;
+    positional_options.paths = paths;
+    positional_options.padding = padding;
+    return pack_atlas(positional_options);
+}
+
 inline Json ImageGenBase::render_shapes(const RenderShapesOptions& options) {
     return impl().render_shapes(request_json(options));
+}
+
+inline Json ImageGenBase::render_shapes(int width, int height, std::vector<Shape> shapes, std::string output) {
+    RenderShapesOptions positional_options;
+    positional_options.width = width;
+    positional_options.height = height;
+    positional_options.shapes = shapes;
+    positional_options.output = output;
+    return render_shapes(positional_options);
+}
+
+inline Json ImageGenBase::render_shapes(int width, int height, std::vector<Shape> shapes, std::string output, std::optional<RgbaColor> background) {
+    RenderShapesOptions positional_options;
+    positional_options.width = width;
+    positional_options.height = height;
+    positional_options.shapes = shapes;
+    positional_options.output = output;
+    positional_options.background = background;
+    return render_shapes(positional_options);
+}
+
+inline Json ImageGenBase::render_shapes(int width, int height, std::vector<Shape> shapes, std::string output, std::optional<RgbaColor> background, std::optional<int> supersample) {
+    RenderShapesOptions positional_options;
+    positional_options.width = width;
+    positional_options.height = height;
+    positional_options.shapes = shapes;
+    positional_options.output = output;
+    positional_options.background = background;
+    positional_options.supersample = supersample;
+    return render_shapes(positional_options);
 }
 
 inline Json MediaBase::encode_video(const EncodeVideoOptions& options) {
     return impl().encode_video(request_json(options));
 }
 
+inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps) {
+    EncodeVideoOptions positional_options;
+    positional_options.input_pattern = input_pattern;
+    positional_options.output = output;
+    positional_options.fps = fps;
+    return encode_video(positional_options);
+}
+
+inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec) {
+    EncodeVideoOptions positional_options;
+    positional_options.input_pattern = input_pattern;
+    positional_options.output = output;
+    positional_options.fps = fps;
+    positional_options.codec = codec;
+    return encode_video(positional_options);
+}
+
+inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec, std::optional<int> crf) {
+    EncodeVideoOptions positional_options;
+    positional_options.input_pattern = input_pattern;
+    positional_options.output = output;
+    positional_options.fps = fps;
+    positional_options.codec = codec;
+    positional_options.crf = crf;
+    return encode_video(positional_options);
+}
+
+inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec, std::optional<int> crf, std::optional<std::string> pixel_format) {
+    EncodeVideoOptions positional_options;
+    positional_options.input_pattern = input_pattern;
+    positional_options.output = output;
+    positional_options.fps = fps;
+    positional_options.codec = codec;
+    positional_options.crf = crf;
+    positional_options.pixel_format = pixel_format;
+    return encode_video(positional_options);
+}
+
 inline Json MediaBase::export_storyboard(const StoryboardVideoOptions& options) {
     return impl().export_storyboard(request_json(options));
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    return export_storyboard(positional_options);
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    positional_options.audio_path = audio_path;
+    return export_storyboard(positional_options);
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    positional_options.audio_path = audio_path;
+    positional_options.crf = crf;
+    return export_storyboard(positional_options);
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    positional_options.audio_path = audio_path;
+    positional_options.crf = crf;
+    positional_options.end = end;
+    return export_storyboard(positional_options);
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    positional_options.audio_path = audio_path;
+    positional_options.crf = crf;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    return export_storyboard(positional_options);
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    positional_options.audio_path = audio_path;
+    positional_options.crf = crf;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    positional_options.pixel_format = pixel_format;
+    return export_storyboard(positional_options);
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    positional_options.audio_path = audio_path;
+    positional_options.crf = crf;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    positional_options.pixel_format = pixel_format;
+    positional_options.resolution_x = resolution_x;
+    return export_storyboard(positional_options);
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    positional_options.audio_path = audio_path;
+    positional_options.crf = crf;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    positional_options.pixel_format = pixel_format;
+    positional_options.resolution_x = resolution_x;
+    positional_options.resolution_y = resolution_y;
+    return export_storyboard(positional_options);
+}
+
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y, std::optional<double> start) {
+    StoryboardVideoOptions positional_options;
+    positional_options.height = height;
+    positional_options.output = output;
+    positional_options.resource_dir = resource_dir;
+    positional_options.text = text;
+    positional_options.width = width;
+    positional_options.audio_path = audio_path;
+    positional_options.crf = crf;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    positional_options.pixel_format = pixel_format;
+    positional_options.resolution_x = resolution_x;
+    positional_options.resolution_y = resolution_y;
+    positional_options.start = start;
+    return export_storyboard(positional_options);
 }
 
 inline void MediaBase::extract_audio(const ExtractAudioOptions& options) {
     impl().extract_audio(options.input, options.output);
 }
 
+inline void MediaBase::extract_audio(std::string input, std::string output) {
+    ExtractAudioOptions positional_options;
+    positional_options.input = input;
+    positional_options.output = output;
+    extract_audio(positional_options);
+}
+
 inline Json MediaBase::extract_frames(const ExtractFramesOptions& options) {
     return impl().extract_frames(request_json(options));
+}
+
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir) {
+    ExtractFramesOptions positional_options;
+    positional_options.input = input;
+    positional_options.output_dir = output_dir;
+    return extract_frames(positional_options);
+}
+
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count) {
+    ExtractFramesOptions positional_options;
+    positional_options.input = input;
+    positional_options.output_dir = output_dir;
+    positional_options.count = count;
+    return extract_frames(positional_options);
+}
+
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end) {
+    ExtractFramesOptions positional_options;
+    positional_options.input = input;
+    positional_options.output_dir = output_dir;
+    positional_options.count = count;
+    positional_options.end = end;
+    return extract_frames(positional_options);
+}
+
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps) {
+    ExtractFramesOptions positional_options;
+    positional_options.input = input;
+    positional_options.output_dir = output_dir;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    return extract_frames(positional_options);
+}
+
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height) {
+    ExtractFramesOptions positional_options;
+    positional_options.input = input;
+    positional_options.output_dir = output_dir;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    positional_options.height = height;
+    return extract_frames(positional_options);
+}
+
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format) {
+    ExtractFramesOptions positional_options;
+    positional_options.input = input;
+    positional_options.output_dir = output_dir;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    positional_options.height = height;
+    positional_options.pixel_format = pixel_format;
+    return extract_frames(positional_options);
+}
+
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format, std::optional<double> start) {
+    ExtractFramesOptions positional_options;
+    positional_options.input = input;
+    positional_options.output_dir = output_dir;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    positional_options.height = height;
+    positional_options.pixel_format = pixel_format;
+    positional_options.start = start;
+    return extract_frames(positional_options);
+}
+
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format, std::optional<double> start, std::optional<int> width) {
+    ExtractFramesOptions positional_options;
+    positional_options.input = input;
+    positional_options.output_dir = output_dir;
+    positional_options.count = count;
+    positional_options.end = end;
+    positional_options.fps = fps;
+    positional_options.height = height;
+    positional_options.pixel_format = pixel_format;
+    positional_options.start = start;
+    positional_options.width = width;
+    return extract_frames(positional_options);
 }
 
 inline Json MediaBase::info(const PathOptions& options) {
     return impl().info(options.path);
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json MediaBase::info(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return info(positional_options);
+}
+
 inline Json LoopBase::detect(const LoopDetectOptions& options) {
     return detail::call(configuration(), "Loop.detect", request_json(options));
+}
+
+inline Json LoopBase::detect(double max_period, double min_period, std::vector<LoopSample> samples, double tolerance) {
+    LoopDetectOptions positional_options;
+    positional_options.max_period = max_period;
+    positional_options.min_period = min_period;
+    positional_options.samples = samples;
+    positional_options.tolerance = tolerance;
+    return detect(positional_options);
 }
 
 inline Json OrientationBase::resolve(const OrientationResolveOptions& options) {
     return detail::call(configuration(), "Orientation.resolve", request_json(options));
 }
 
+inline Json OrientationBase::resolve(ProjectionContext context, std::string orientation) {
+    OrientationResolveOptions positional_options;
+    positional_options.context = context;
+    positional_options.orientation = orientation;
+    return resolve(positional_options);
+}
+
 inline Json ProceduralBase::generate(const SpriteGenerateOptions& options) {
     return detail::call(configuration(), "Procedural.generate", request_json(options));
+}
+
+inline Json ProceduralBase::generate(std::vector<double> anchor, sdk::Vector2 bitmap_size, ProjectionContext context, std::string out_dir, std::string projection, std::string source_path) {
+    SpriteGenerateOptions positional_options;
+    positional_options.anchor = anchor;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.context = context;
+    positional_options.out_dir = out_dir;
+    positional_options.projection = projection;
+    positional_options.source_path = source_path;
+    return generate(positional_options);
 }
 
 inline Json SubdivisionBase::sprite(const SubdivisionOptions& options) {
     return detail::call(configuration(), "Subdivision.sprite", request_json(options));
 }
 
+inline Json SubdivisionBase::sprite(std::vector<double> anchor, sdk::Vector2 bitmap_size, ProjectionContext context, std::string projection) {
+    SubdivisionOptions positional_options;
+    positional_options.anchor = anchor;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.context = context;
+    positional_options.projection = projection;
+    return sprite(positional_options);
+}
+
 inline Json TextBase::layout(const TextLayoutOptions& options) {
     return detail::call(configuration(), "Text.layout", request_json(options));
+}
+
+inline Json TextBase::layout(GlyphAtlas atlas, std::string text) {
+    TextLayoutOptions positional_options;
+    positional_options.atlas = atlas;
+    positional_options.text = text;
+    return layout(positional_options);
+}
+
+inline Json TextBase::layout(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options) {
+    TextLayoutOptions positional_options;
+    positional_options.atlas = atlas;
+    positional_options.text = text;
+    positional_options.layout_options = layout_options;
+    return layout(positional_options);
 }
 
 inline Json TextBase::plane(const TextLayoutOptions& options) {
     return detail::call(configuration(), "Text.plane", request_json(options));
 }
 
+inline Json TextBase::plane(GlyphAtlas atlas, std::string text) {
+    TextLayoutOptions positional_options;
+    positional_options.atlas = atlas;
+    positional_options.text = text;
+    return plane(positional_options);
+}
+
+inline Json TextBase::plane(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options) {
+    TextLayoutOptions positional_options;
+    positional_options.atlas = atlas;
+    positional_options.text = text;
+    positional_options.layout_options = layout_options;
+    return plane(positional_options);
+}
+
 inline Json Scene2dBase::active_camera(const Scene2dActiveCameraOptions& options) {
     return detail::call(configuration(), "Scene2d.activeCamera", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Scene2dModel, T>, int>> inline Json Scene2dBase::active_camera(T&& value) {
+    Scene2dActiveCameraOptions positional_options;
+    positional_options.scene = std::forward<T>(value);
+    return active_camera(positional_options);
+}
+
+inline Json Scene2dBase::active_camera(Scene2dModel scene, std::optional<double> time) {
+    Scene2dActiveCameraOptions positional_options;
+    positional_options.scene = scene;
+    positional_options.time = time;
+    return active_camera(positional_options);
 }
 
 inline Json Scene2dBase::add_camera(const Scene2dAddCameraOptions& options) {
     return detail::call(configuration(), "Scene2d.addCamera", request_json(options));
 }
 
+inline Json Scene2dBase::add_camera(Camera2dModel camera, Scene2dModel scene) {
+    Scene2dAddCameraOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.scene = scene;
+    return add_camera(positional_options);
+}
+
 inline Json Scene2dBase::add_child(const Scene2dAddChildOptions& options) {
     return detail::call(configuration(), "Scene2d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
 }
 
+inline Json Scene2dBase::add_child(std::string child, std::string scene) {
+    Scene2dAddChildOptions positional_options;
+    positional_options.child_json = child;
+    positional_options.scene_json = scene;
+    return add_child(positional_options);
+}
+
 inline Json Scene2dBase::add_timeline(const Scene2dAddTimelineOptions& options) {
     return detail::call(configuration(), "Scene2d.addTimeline", request_json(options));
+}
+
+inline Json Scene2dBase::add_timeline(Scene2dModel scene, TimelineContextModel timeline) {
+    Scene2dAddTimelineOptions positional_options;
+    positional_options.scene = scene;
+    positional_options.timeline = timeline;
+    return add_timeline(positional_options);
 }
 
 inline Json Scene2dBase::create_camera() {
@@ -12336,248 +17844,1292 @@ inline Json Scene2dBase::create_line(const Line2dCreateOptions& options) {
     return detail::call(configuration(), "Scene2d.createLine", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene2dBase::create_line(T&& value) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create_line(positional_options);
+}
+
+inline Json Scene2dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create_line(positional_options);
+}
+
+inline Json Scene2dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    return create_line(positional_options);
+}
+
+inline Json Scene2dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    positional_options.name = name;
+    return create_line(positional_options);
+}
+
 inline Json Scene2dBase::create_mesh(const Mesh2dCreateOptions& options) {
     return detail::call(configuration(), "Scene2d.createMesh", request_json(options));
+}
+
+inline Json Scene2dBase::create_mesh() {
+    Mesh2dCreateOptions positional_options;
+    return create_mesh(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int>> inline Json Scene2dBase::create_mesh(T&& value) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = std::forward<T>(value);
+    return create_mesh(positional_options);
+}
+
+inline Json Scene2dBase::create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return create_mesh(positional_options);
+}
+
+inline Json Scene2dBase::create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return create_mesh(positional_options);
+}
+
+inline Json Scene2dBase::create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    positional_options.texture_path = texture_path;
+    return create_mesh(positional_options);
 }
 
 inline Json Scene2dBase::create_node(const Scene2dCreateNodeOptions& options) {
     return detail::call(configuration(), "Scene2d.createNode", "{\"layer\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\"name\":" + sdk::detail::quote(options.name) + "}");
 }
 
+inline Json Scene2dBase::create_node() {
+    Scene2dCreateNodeOptions positional_options;
+    return create_node(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Json Scene2dBase::create_node(T&& value) {
+    Scene2dCreateNodeOptions positional_options;
+    positional_options.layer = std::forward<T>(value);
+    return create_node(positional_options);
+}
+
+inline Json Scene2dBase::create_node(sdk::OsbLayer layer, std::string name) {
+    Scene2dCreateNodeOptions positional_options;
+    positional_options.layer = layer;
+    positional_options.name = name;
+    return create_node(positional_options);
+}
+
 inline Json Scene2dBase::create_sprite(const Sprite2dCreateOptions& options) {
     return detail::call(configuration(), "Scene2d.createSprite", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene2dBase::create_sprite(T&& value) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create_sprite(positional_options);
+}
+
+inline Json Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    return create_sprite(positional_options);
+}
+
+inline Json Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.name = name;
+    return create_sprite(positional_options);
+}
+
+inline Json Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return create_sprite(positional_options);
 }
 
 inline Json Scene2dBase::create_triangle(const Triangle2dCreateOptions& options) {
     return detail::call(configuration(), "Scene2d.createTriangle", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene2dBase::create_triangle(T&& value) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create_triangle(positional_options);
+}
+
+inline Json Scene2dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create_triangle(positional_options);
+}
+
+inline Json Scene2dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    return create_triangle(positional_options);
+}
+
+inline Json Scene2dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    positional_options.name = name;
+    return create_triangle(positional_options);
+}
+
 inline Json Scene2dBase::generate(const Scene2dGenerateOptions& options) {
     return detail::call(configuration(), "Scene2d.generate", "{\"input\":" + options.input_json + "}");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene2dBase::generate(T&& value) {
+    Scene2dGenerateOptions positional_options;
+    positional_options.input_json = std::forward<T>(value);
+    return generate(positional_options);
 }
 
 inline Json Scene2dBase::time_range(const Scene2dTimeRangeOptions& options) {
     return detail::call(configuration(), "Scene2d.timeRange", "{\"scene\":" + options.scene_json + "}");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene2dBase::time_range(T&& value) {
+    Scene2dTimeRangeOptions positional_options;
+    positional_options.scene_json = std::forward<T>(value);
+    return time_range(positional_options);
+}
+
 inline Json Scene3dBase::active_camera(const Scene3dActiveCameraOptions& options) {
     return detail::call(configuration(), "Scene3d.activeCamera", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Scene3dModel, T>, int>> inline Json Scene3dBase::active_camera(T&& value) {
+    Scene3dActiveCameraOptions positional_options;
+    positional_options.scene = std::forward<T>(value);
+    return active_camera(positional_options);
+}
+
+inline Json Scene3dBase::active_camera(Scene3dModel scene, std::optional<double> time) {
+    Scene3dActiveCameraOptions positional_options;
+    positional_options.scene = scene;
+    positional_options.time = time;
+    return active_camera(positional_options);
 }
 
 inline Json Scene3dBase::add_camera(const Scene3dAddCameraOptions& options) {
     return detail::call(configuration(), "Scene3d.addCamera", request_json(options));
 }
 
+inline Json Scene3dBase::add_camera(Camera3dModel camera, Scene3dModel scene) {
+    Scene3dAddCameraOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.scene = scene;
+    return add_camera(positional_options);
+}
+
 inline Json Scene3dBase::add_child(const Scene3dAddChildOptions& options) {
     return detail::call(configuration(), "Scene3d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
+}
+
+inline Json Scene3dBase::add_child(std::string child, std::string scene) {
+    Scene3dAddChildOptions positional_options;
+    positional_options.child_json = child;
+    positional_options.scene_json = scene;
+    return add_child(positional_options);
 }
 
 inline Json Scene3dBase::add_timeline(const Scene3dAddTimelineOptions& options) {
     return detail::call(configuration(), "Scene3d.addTimeline", request_json(options));
 }
 
+inline Json Scene3dBase::add_timeline(Scene3dModel scene, TimelineContextModel timeline) {
+    Scene3dAddTimelineOptions positional_options;
+    positional_options.scene = scene;
+    positional_options.timeline = timeline;
+    return add_timeline(positional_options);
+}
+
 inline Json Scene3dBase::create_camera(const Camera3dCreateOptions& options) {
     return detail::call(configuration(), "Scene3d.createCamera", request_json(options));
+}
+
+inline Json Scene3dBase::create_camera() {
+    Camera3dCreateOptions positional_options;
+    return create_camera(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json Scene3dBase::create_camera(T&& value) {
+    Camera3dCreateOptions positional_options;
+    positional_options.kind = std::forward<T>(value);
+    return create_camera(positional_options);
 }
 
 inline Json Scene3dBase::create_line(const Line3dCreateOptions& options) {
     return detail::call(configuration(), "Scene3d.createLine", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene3dBase::create_line(T&& value) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create_line(positional_options);
+}
+
+inline Json Scene3dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create_line(positional_options);
+}
+
+inline Json Scene3dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return create_line(positional_options);
+}
+
+inline Json Scene3dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return create_line(positional_options);
+}
+
 inline Json Scene3dBase::create_mesh(const Mesh3dCreateOptions& options) {
     return detail::call(configuration(), "Scene3d.createMesh", request_json(options));
+}
+
+inline Json Scene3dBase::create_mesh() {
+    Mesh3dCreateOptions positional_options;
+    return create_mesh(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json Scene3dBase::create_mesh(T&& value) {
+    Mesh3dCreateOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return create_mesh(positional_options);
 }
 
 inline Json Scene3dBase::create_node(const Node3dCreateOptions& options) {
     return detail::call(configuration(), "Scene3d.createNode", "{}");
 }
 
+inline Json Scene3dBase::create_node() {
+    Node3dCreateOptions positional_options;
+    return create_node(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Json Scene3dBase::create_node(T&& value) {
+    Node3dCreateOptions positional_options;
+    positional_options.layer = std::forward<T>(value);
+    return create_node(positional_options);
+}
+
+inline Json Scene3dBase::create_node(sdk::OsbLayer layer, std::string name) {
+    Node3dCreateOptions positional_options;
+    positional_options.layer = layer;
+    positional_options.name = name;
+    return create_node(positional_options);
+}
+
 inline Json Scene3dBase::create_sprite(const Sprite3dCreateOptions& options) {
     return detail::call(configuration(), "Scene3d.createSprite", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene3dBase::create_sprite(T&& value) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create_sprite(positional_options);
+}
+
+inline Json Scene3dBase::create_sprite(std::string texture_path, std::optional<bool> additive) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    return create_sprite(positional_options);
+}
+
+inline Json Scene3dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.name = name;
+    return create_sprite(positional_options);
+}
+
+inline Json Scene3dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name, std::optional<int> origin) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return create_sprite(positional_options);
 }
 
 inline Json Scene3dBase::create_triangle(const Triangle3dCreateOptions& options) {
     return detail::call(configuration(), "Scene3d.createTriangle", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene3dBase::create_triangle(T&& value) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create_triangle(positional_options);
+}
+
+inline Json Scene3dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create_triangle(positional_options);
+}
+
+inline Json Scene3dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return create_triangle(positional_options);
+}
+
+inline Json Scene3dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return create_triangle(positional_options);
+}
+
 inline Json Scene3dBase::generate(const Scene3dGenerateOptions& options) {
     return detail::call(configuration(), "Scene3d.generate", "{\"input\":" + options.input_json + "}");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene3dBase::generate(T&& value) {
+    Scene3dGenerateOptions positional_options;
+    positional_options.input_json = std::forward<T>(value);
+    return generate(positional_options);
 }
 
 inline Json Scene3dBase::time_range(const Scene3dTimeRangeOptions& options) {
     return detail::call(configuration(), "Scene3d.timeRange", "{\"scene\":" + options.scene_json + "}");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Scene3dBase::time_range(T&& value) {
+    Scene3dTimeRangeOptions positional_options;
+    positional_options.scene_json = std::forward<T>(value);
+    return time_range(positional_options);
+}
+
 inline Json Line2dBase::create(const Line2dCreateOptions& options) {
     return detail::call(configuration(), "Line2d.create", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Line2dBase::create(T&& value) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json Line2dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create(positional_options);
+}
+
+inline Json Line2dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    return create(positional_options);
+}
+
+inline Json Line2dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    positional_options.name = name;
+    return create(positional_options);
 }
 
 inline Json Line3dBase::create(const Line3dCreateOptions& options) {
     return detail::call(configuration(), "Line3d.create", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Line3dBase::create(T&& value) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json Line3dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create(positional_options);
+}
+
+inline Json Line3dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return create(positional_options);
+}
+
+inline Json Line3dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return create(positional_options);
+}
+
 inline Json Line3dBase::create_ex(const Line3dExCreateOptions& options) {
     return detail::call(configuration(), "Line3d.createEx", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Line3dBase::create_ex(T&& value) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    positional_options.end_thickness = end_thickness;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    positional_options.end_thickness = end_thickness;
+    positional_options.oriented_caps = oriented_caps;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    positional_options.end_thickness = end_thickness;
+    positional_options.oriented_caps = oriented_caps;
+    positional_options.origin = origin;
+    return create_ex(positional_options);
+}
+
+inline Json Line3dBase::create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin, std::optional<double> start_thickness) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    positional_options.end_thickness = end_thickness;
+    positional_options.oriented_caps = oriented_caps;
+    positional_options.origin = origin;
+    positional_options.start_thickness = start_thickness;
+    return create_ex(positional_options);
 }
 
 inline Json Mesh2dBase::create(const Mesh2dCreateOptions& options) {
     return detail::call(configuration(), "Mesh2d.create", request_json(options));
 }
 
+inline Json Mesh2dBase::create() {
+    Mesh2dCreateOptions positional_options;
+    return create(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int>> inline Json Mesh2dBase::create(T&& value) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json Mesh2dBase::create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return create(positional_options);
+}
+
+inline Json Mesh2dBase::create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return create(positional_options);
+}
+
+inline Json Mesh2dBase::create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    positional_options.texture_path = texture_path;
+    return create(positional_options);
+}
+
 inline Json Mesh3dBase::create(const Mesh3dCreateOptions& options) {
     return detail::call(configuration(), "Mesh3d.create", request_json(options));
+}
+
+inline Json Mesh3dBase::create() {
+    Mesh3dCreateOptions positional_options;
+    return create(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json Mesh3dBase::create(T&& value) {
+    Mesh3dCreateOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return create(positional_options);
 }
 
 inline Json Node2dBase::add_child(const Node2dAddChildOptions& options) {
     return detail::call(configuration(), "Node2d.addChild", request_json(options));
 }
 
+inline Json Node2dBase::add_child(Node2dModel child, Node2dModel node) {
+    Node2dAddChildOptions positional_options;
+    positional_options.child = child;
+    positional_options.node = node;
+    return add_child(positional_options);
+}
+
 inline Json Node2dBase::create(const Node2dCreateOptions& options) {
     return detail::call(configuration(), "Node2d.create", request_json(options));
+}
+
+inline Json Node2dBase::create() {
+    Node2dCreateOptions positional_options;
+    return create(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::OsbLayer>, T>, int>> inline Json Node2dBase::create(T&& value) {
+    Node2dCreateOptions positional_options;
+    positional_options.layer = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json Node2dBase::create(std::optional<sdk::OsbLayer> layer, std::optional<std::string> name) {
+    Node2dCreateOptions positional_options;
+    positional_options.layer = layer;
+    positional_options.name = name;
+    return create(positional_options);
 }
 
 inline Json Node2dBase::time_range(const Node2dTimeRangeOptions& options) {
     return detail::call(configuration(), "Node2d.timeRange", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<Node2dModel, T>, int>> inline Json Node2dBase::time_range(T&& value) {
+    Node2dTimeRangeOptions positional_options;
+    positional_options.node = std::forward<T>(value);
+    return time_range(positional_options);
+}
+
 inline Json Node3dBase::add_child(const Node3dAddChildOptions& options) {
     return detail::call(configuration(), "Node3d.addChild", request_json(options));
+}
+
+inline Json Node3dBase::add_child(Node3dModel child, Node3dModel node) {
+    Node3dAddChildOptions positional_options;
+    positional_options.child = child;
+    positional_options.node = node;
+    return add_child(positional_options);
 }
 
 inline Json Node3dBase::create(const Node3dCreateOptions& options) {
     return detail::call(configuration(), "Node3d.create", request_json(options));
 }
 
+inline Json Node3dBase::create() {
+    Node3dCreateOptions positional_options;
+    return create(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Json Node3dBase::create(T&& value) {
+    Node3dCreateOptions positional_options;
+    positional_options.layer = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json Node3dBase::create(sdk::OsbLayer layer, std::string name) {
+    Node3dCreateOptions positional_options;
+    positional_options.layer = layer;
+    positional_options.name = name;
+    return create(positional_options);
+}
+
 inline Json Node3dBase::time_range(const Node3dTimeRangeOptions& options) {
     return detail::call(configuration(), "Node3d.timeRange", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Node3dModel, T>, int>> inline Json Node3dBase::time_range(T&& value) {
+    Node3dTimeRangeOptions positional_options;
+    positional_options.node = std::forward<T>(value);
+    return time_range(positional_options);
 }
 
 inline Json Object2dBase::add_child(const Node2dAddChildOptions& options) {
     return detail::call(configuration(), "Object2d.addChild", request_json(options));
 }
 
+inline Json Object2dBase::add_child(Node2dModel child, Node2dModel node) {
+    Node2dAddChildOptions positional_options;
+    positional_options.child = child;
+    positional_options.node = node;
+    return add_child(positional_options);
+}
+
 inline Json Object2dBase::state_at(const Object2dStateOptions& options) {
     return detail::call(configuration(), "Object2d.stateAt", request_json(options));
+}
+
+inline Json Object2dBase::state_at(Node2dModel node, double time) {
+    Object2dStateOptions positional_options;
+    positional_options.node = node;
+    positional_options.time = time;
+    return state_at(positional_options);
 }
 
 inline Json Object3dBase::add_child(const Node3dAddChildOptions& options) {
     return detail::call(configuration(), "Object3d.addChild", request_json(options));
 }
 
+inline Json Object3dBase::add_child(Node3dModel child, Node3dModel node) {
+    Node3dAddChildOptions positional_options;
+    positional_options.child = child;
+    positional_options.node = node;
+    return add_child(positional_options);
+}
+
 inline Json Object3dBase::parse_gltf(const ParseBytesOptions& options) {
     return detail::call(configuration(), "Object3d.parseGltf", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int>> inline Json Object3dBase::parse_gltf(T&& value) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = std::forward<T>(value);
+    return parse_gltf(positional_options);
+}
+
+inline Json Object3dBase::parse_gltf(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = bytes;
+    positional_options.parse_options = parse_options;
+    return parse_gltf(positional_options);
 }
 
 inline Json Object3dBase::parse_obj(const ParseObjOptions& options) {
     return detail::call(configuration(), "Object3d.parseObj", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Object3dBase::parse_obj(T&& value) {
+    ParseObjOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return parse_obj(positional_options);
+}
+
+inline Json Object3dBase::parse_obj(std::string text, std::optional<ObjParseOptions> parse_options) {
+    ParseObjOptions positional_options;
+    positional_options.text = text;
+    positional_options.parse_options = parse_options;
+    return parse_obj(positional_options);
+}
+
 inline Json Object3dBase::parse_stl(const ParseBytesOptions& options) {
     return detail::call(configuration(), "Object3d.parseStl", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int>> inline Json Object3dBase::parse_stl(T&& value) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = std::forward<T>(value);
+    return parse_stl(positional_options);
+}
+
+inline Json Object3dBase::parse_stl(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = bytes;
+    positional_options.parse_options = parse_options;
+    return parse_stl(positional_options);
 }
 
 inline Json Object3dBase::rotation_flip(const Object3dRotationFlipOptions& options) {
     return detail::call(configuration(), "Object3d.rotationFlip", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<Object3dState, T>, int>> inline Json Object3dBase::rotation_flip(T&& value) {
+    Object3dRotationFlipOptions positional_options;
+    positional_options.state = std::forward<T>(value);
+    return rotation_flip(positional_options);
+}
+
+inline Json Object3dBase::rotation_flip(Object3dState state, std::optional<bool> flip) {
+    Object3dRotationFlipOptions positional_options;
+    positional_options.state = state;
+    positional_options.flip = flip;
+    return rotation_flip(positional_options);
+}
+
 inline Json Object3dBase::state_at(const Object3dStateOptions& options) {
     return detail::call(configuration(), "Object3d.stateAt", request_json(options));
+}
+
+inline Json Object3dBase::state_at(Node3dModel node, double time) {
+    Object3dStateOptions positional_options;
+    positional_options.node = node;
+    positional_options.time = time;
+    return state_at(positional_options);
 }
 
 inline Json Triangle2dBase::create(const Triangle2dCreateOptions& options) {
     return detail::call(configuration(), "Triangle2d.create", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Triangle2dBase::create(T&& value) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json Triangle2dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create(positional_options);
+}
+
+inline Json Triangle2dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    return create(positional_options);
+}
+
+inline Json Triangle2dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    positional_options.name = name;
+    return create(positional_options);
+}
+
 inline Json Triangle3dBase::create(const Triangle3dCreateOptions& options) {
     return detail::call(configuration(), "Triangle3d.create", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Triangle3dBase::create(T&& value) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json Triangle3dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return create(positional_options);
+}
+
+inline Json Triangle3dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return create(positional_options);
+}
+
+inline Json Triangle3dBase::create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return create(positional_options);
 }
 
 inline Json WorldBase::active_camera(const WorldTimeOptions& options) {
     return detail::call(configuration(), "World.activeCamera", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int>> inline Json WorldBase::active_camera(T&& value) {
+    WorldTimeOptions positional_options;
+    positional_options.world = std::forward<T>(value);
+    return active_camera(positional_options);
+}
+
+inline Json WorldBase::active_camera(WorldModel world, std::optional<double> time) {
+    WorldTimeOptions positional_options;
+    positional_options.world = world;
+    positional_options.time = time;
+    return active_camera(positional_options);
+}
+
 inline Json WorldBase::active_scene(const WorldTimeOptions& options) {
     return detail::call(configuration(), "World.activeScene", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int>> inline Json WorldBase::active_scene(T&& value) {
+    WorldTimeOptions positional_options;
+    positional_options.world = std::forward<T>(value);
+    return active_scene(positional_options);
+}
+
+inline Json WorldBase::active_scene(WorldModel world, std::optional<double> time) {
+    WorldTimeOptions positional_options;
+    positional_options.world = world;
+    positional_options.time = time;
+    return active_scene(positional_options);
 }
 
 inline Json WorldBase::active_timeline(const WorldTimeOptions& options) {
     return detail::call(configuration(), "World.activeTimeline", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int>> inline Json WorldBase::active_timeline(T&& value) {
+    WorldTimeOptions positional_options;
+    positional_options.world = std::forward<T>(value);
+    return active_timeline(positional_options);
+}
+
+inline Json WorldBase::active_timeline(WorldModel world, std::optional<double> time) {
+    WorldTimeOptions positional_options;
+    positional_options.world = world;
+    positional_options.time = time;
+    return active_timeline(positional_options);
+}
+
 inline Json WorldBase::add_camera(const WorldAddCameraOptions& options) {
     return detail::call(configuration(), "World.addCamera", request_json(options));
+}
+
+inline Json WorldBase::add_camera(SceneCameraValue camera, WorldModel world) {
+    WorldAddCameraOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.world = world;
+    return add_camera(positional_options);
 }
 
 inline Json WorldBase::add_scene(const WorldAddSceneOptions& options) {
     return detail::call(configuration(), "World.addScene", request_json(options));
 }
 
+inline Json WorldBase::add_scene(Scene scene, WorldModel world) {
+    WorldAddSceneOptions positional_options;
+    positional_options.scene = scene;
+    positional_options.world = world;
+    return add_scene(positional_options);
+}
+
 inline Json WorldBase::add_timeline(const WorldAddTimelineOptions& options) {
     return detail::call(configuration(), "World.addTimeline", request_json(options));
+}
+
+inline Json WorldBase::add_timeline(TimelineContextModel timeline, WorldModel world) {
+    WorldAddTimelineOptions positional_options;
+    positional_options.timeline = timeline;
+    positional_options.world = world;
+    return add_timeline(positional_options);
 }
 
 inline Json WorldBase::create(const WorldCreateOptions& options) {
     return detail::call(configuration(), "World.create", request_json(options));
 }
 
+inline Json WorldBase::create() {
+    WorldCreateOptions positional_options;
+    return create(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json WorldBase::create(T&& value) {
+    WorldCreateOptions positional_options;
+    positional_options.kind = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::string> kind, std::optional<std::string> name) {
+    WorldCreateOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::string> kind, std::optional<std::string> name, std::optional<WorldSpace> space) {
+    WorldCreateOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.space = space;
+    return create(positional_options);
+}
+
 inline Json WorldBase::dof_at(const WorldDistanceOptions& options) {
     return detail::call(configuration(), "World.dofAt", request_json(options));
+}
+
+inline Json WorldBase::dof_at(double distance, WorldModel world) {
+    WorldDistanceOptions positional_options;
+    positional_options.distance = distance;
+    positional_options.world = world;
+    return dof_at(positional_options);
 }
 
 inline Json WorldBase::generate(const WorldGenerateOptions& options) {
     return detail::call(configuration(), "World.generate", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int>> inline Json WorldBase::generate(T&& value) {
+    WorldGenerateOptions positional_options;
+    positional_options.world = std::forward<T>(value);
+    return generate(positional_options);
+}
+
+inline Json WorldBase::generate(WorldModel world, std::optional<BakeOptions> options) {
+    WorldGenerateOptions positional_options;
+    positional_options.world = world;
+    positional_options.options = options;
+    return generate(positional_options);
+}
+
 inline Json WorldBase::lod_at(const WorldDistanceOptions& options) {
     return detail::call(configuration(), "World.lodAt", request_json(options));
+}
+
+inline Json WorldBase::lod_at(double distance, WorldModel world) {
+    WorldDistanceOptions positional_options;
+    positional_options.distance = distance;
+    positional_options.world = world;
+    return lod_at(positional_options);
 }
 
 inline Json WorldBase::space(const WorldOptions& options) {
     return detail::call(configuration(), "World.space", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int>> inline Json WorldBase::space(T&& value) {
+    WorldOptions positional_options;
+    positional_options.world = std::forward<T>(value);
+    return space(positional_options);
+}
+
 inline Json WorldBase::time_range(const WorldOptions& options) {
     return detail::call(configuration(), "World.timeRange", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int>> inline Json WorldBase::time_range(T&& value) {
+    WorldOptions positional_options;
+    positional_options.world = std::forward<T>(value);
+    return time_range(positional_options);
 }
 
 inline Json TimelineContextBase::active_beatmap(const TimelineContextOptions& options) {
     return detail::call(configuration(), "TimelineContext.activeBeatmap", request_json(options));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int>> inline Json TimelineContextBase::active_beatmap(T&& value) {
+    TimelineContextOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return active_beatmap(positional_options);
+}
+
 inline Json TimelineContextBase::add_camera(const TimelineContextAddCameraOptions& options) {
     return detail::call(configuration(), "TimelineContext.addCamera", request_json(options));
+}
+
+inline Json TimelineContextBase::add_camera(SceneCameraValue camera, TimelineContextModel timeline) {
+    TimelineContextAddCameraOptions positional_options;
+    positional_options.camera = camera;
+    positional_options.timeline = timeline;
+    return add_camera(positional_options);
 }
 
 inline Json TimelineContextBase::add_scene(const TimelineContextAddSceneOptions& options) {
     return detail::call(configuration(), "TimelineContext.addScene", request_json(options));
 }
 
+inline Json TimelineContextBase::add_scene(Scene scene, TimelineContextModel timeline) {
+    TimelineContextAddSceneOptions positional_options;
+    positional_options.scene = scene;
+    positional_options.timeline = timeline;
+    return add_scene(positional_options);
+}
+
 inline Json TimelineContextBase::assign_difficulty(const TimelineContextAssignDifficultyOptions& options) {
     return detail::call(configuration(), "TimelineContext.assignDifficulty", request_json(options));
+}
+
+inline Json TimelineContextBase::assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline) {
+    TimelineContextAssignDifficultyOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.timeline = timeline;
+    return assign_difficulty(positional_options);
+}
+
+inline Json TimelineContextBase::assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline, std::optional<std::string> mapset) {
+    TimelineContextAssignDifficultyOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.timeline = timeline;
+    positional_options.mapset = mapset;
+    return assign_difficulty(positional_options);
+}
+
+inline Json TimelineContextBase::assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline, std::optional<std::string> mapset, std::optional<bool> select) {
+    TimelineContextAssignDifficultyOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.timeline = timeline;
+    positional_options.mapset = mapset;
+    positional_options.select = select;
+    return assign_difficulty(positional_options);
 }
 
 inline Json TimelineContextBase::assign_mapset(const TimelineContextAssignMapsetOptions& options) {
     return detail::call(configuration(), "TimelineContext.assignMapset", request_json(options));
 }
 
+inline Json TimelineContextBase::assign_mapset(Mapset mapset, TimelineContextModel timeline) {
+    TimelineContextAssignMapsetOptions positional_options;
+    positional_options.mapset = mapset;
+    positional_options.timeline = timeline;
+    return assign_mapset(positional_options);
+}
+
+inline Json TimelineContextBase::assign_mapset(Mapset mapset, TimelineContextModel timeline, std::optional<bool> select) {
+    TimelineContextAssignMapsetOptions positional_options;
+    positional_options.mapset = mapset;
+    positional_options.timeline = timeline;
+    positional_options.select = select;
+    return assign_mapset(positional_options);
+}
+
 inline Json TimelineContextBase::context_info(const TimelineContextTimeOptions& options) {
     return detail::call(configuration(), "TimelineContext.contextInfo", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int>> inline Json TimelineContextBase::context_info(T&& value) {
+    TimelineContextTimeOptions positional_options;
+    positional_options.timeline = std::forward<T>(value);
+    return context_info(positional_options);
+}
+
+inline Json TimelineContextBase::context_info(TimelineContextModel timeline, std::optional<double> time) {
+    TimelineContextTimeOptions positional_options;
+    positional_options.timeline = timeline;
+    positional_options.time = time;
+    return context_info(positional_options);
 }
 
 inline Json TimelineContextBase::create(const TimelineContextCreateOptions& options) {
     return detail::call(configuration(), "TimelineContext.create", request_json(options));
 }
 
+inline Json TimelineContextBase::create() {
+    TimelineContextCreateOptions positional_options;
+    return create(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json TimelineContextBase::create(T&& value) {
+    TimelineContextCreateOptions positional_options;
+    positional_options.end_time = std::forward<T>(value);
+    return create(positional_options);
+}
+
+inline Json TimelineContextBase::create(std::optional<double> end_time, std::optional<int> index) {
+    TimelineContextCreateOptions positional_options;
+    positional_options.end_time = end_time;
+    positional_options.index = index;
+    return create(positional_options);
+}
+
+inline Json TimelineContextBase::create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name) {
+    TimelineContextCreateOptions positional_options;
+    positional_options.end_time = end_time;
+    positional_options.index = index;
+    positional_options.name = name;
+    return create(positional_options);
+}
+
+inline Json TimelineContextBase::create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name, std::optional<double> start_time) {
+    TimelineContextCreateOptions positional_options;
+    positional_options.end_time = end_time;
+    positional_options.index = index;
+    positional_options.name = name;
+    positional_options.start_time = start_time;
+    return create(positional_options);
+}
+
 inline Json TimelineContextBase::select_difficulty(const TimelineContextSelectDifficultyOptions& options) {
     return detail::call(configuration(), "TimelineContext.selectDifficulty", request_json(options));
+}
+
+inline Json TimelineContextBase::select_difficulty(std::string difficulty, TimelineContextModel timeline) {
+    TimelineContextSelectDifficultyOptions positional_options;
+    positional_options.difficulty = difficulty;
+    positional_options.timeline = timeline;
+    return select_difficulty(positional_options);
+}
+
+inline Json TimelineContextBase::select_difficulty(std::string difficulty, TimelineContextModel timeline, std::optional<std::string> mapset) {
+    TimelineContextSelectDifficultyOptions positional_options;
+    positional_options.difficulty = difficulty;
+    positional_options.timeline = timeline;
+    positional_options.mapset = mapset;
+    return select_difficulty(positional_options);
 }
 
 inline Json TimelineContextBase::select_mapset(const TimelineContextSelectMapsetOptions& options) {
     return detail::call(configuration(), "TimelineContext.selectMapset", request_json(options));
 }
 
+inline Json TimelineContextBase::select_mapset(std::string name, TimelineContextModel timeline) {
+    TimelineContextSelectMapsetOptions positional_options;
+    positional_options.name = name;
+    positional_options.timeline = timeline;
+    return select_mapset(positional_options);
+}
+
 inline Json HelpersBase::call(const HelperOptions& options) {
     return impl().call(options.name, options.input_json);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json HelpersBase::call(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return call(positional_options);
+}
+
+inline Json HelpersBase::call(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return call(positional_options);
 }
 
 inline Json HelpersBase::commands(const HelperOptions& options) {
@@ -12586,18 +19138,100 @@ inline Json HelpersBase::commands(const HelperOptions& options) {
         ",\"input\":" + options.input_json + "}");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json HelpersBase::commands(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return commands(positional_options);
+}
+
+inline Json HelpersBase::commands(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return commands(positional_options);
+}
+
 inline Json HelpersBase::keyframes(const HelperOptions& options) {
     return detail::call(configuration(), "Helpers.keyframes",
         "{\"name\":" + sdk::detail::quote(options.name) +
         ",\"input\":" + options.input_json + "}");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json HelpersBase::keyframes(T&& value) {
+    HelperOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return keyframes(positional_options);
+}
+
+inline Json HelpersBase::keyframes(std::string name, std::string input) {
+    HelperOptions positional_options;
+    positional_options.name = name;
+    positional_options.input_json = input;
+    return keyframes(positional_options);
+}
+
 inline bool SpriteBase::clear_all_commands(const SpriteClearOptions& options) {
     return sb_->exec("Sprite.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
 }
 
+inline bool SpriteBase::clear_all_commands() {
+    SpriteClearOptions positional_options;
+    return clear_all_commands(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline bool SpriteBase::clear_all_commands(T&& value) {
+    SpriteClearOptions positional_options;
+    positional_options.clean_cut = std::forward<T>(value);
+    return clear_all_commands(positional_options);
+}
+
+inline bool SpriteBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time) {
+    SpriteClearOptions positional_options;
+    positional_options.clean_cut = clean_cut;
+    positional_options.from_time = from_time;
+    return clear_all_commands(positional_options);
+}
+
+inline bool SpriteBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
+    SpriteClearOptions positional_options;
+    positional_options.clean_cut = clean_cut;
+    positional_options.from_time = from_time;
+    positional_options.to_time = to_time;
+    return clear_all_commands(positional_options);
+}
+
 inline bool SpriteBase::clear_commands(const SpriteClearCommandsOptions& options) {
     return sb_->exec("Sprite.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool SpriteBase::clear_commands(T&& value) {
+    SpriteClearCommandsOptions positional_options;
+    positional_options.kind = std::forward<T>(value);
+    return clear_commands(positional_options);
+}
+
+inline bool SpriteBase::clear_commands(std::string kind, std::optional<bool> clean_cut) {
+    SpriteClearCommandsOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.clean_cut = clean_cut;
+    return clear_commands(positional_options);
+}
+
+inline bool SpriteBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time) {
+    SpriteClearCommandsOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.clean_cut = clean_cut;
+    positional_options.from_time = from_time;
+    return clear_commands(positional_options);
+}
+
+inline bool SpriteBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
+    SpriteClearCommandsOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.clean_cut = clean_cut;
+    positional_options.from_time = from_time;
+    positional_options.to_time = to_time;
+    return clear_commands(positional_options);
 }
 
 inline void SpriteBase::command(const CommandOptions& options) {
@@ -12613,6 +19247,61 @@ inline void SpriteBase::command(const CommandOptions& options) {
     if (!options.parameter.empty()) body += ",\"parameter\":" + sdk::detail::quote(options.parameter);
     body += "}";
     sb_->exec("Sprite.command", body);
+}
+
+inline void SpriteBase::command(std::string kind, double start_time, double end_time, std::string easing) {
+    CommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    command(positional_options);
+}
+
+inline void SpriteBase::command(std::string kind, double start_time, double end_time, std::string easing, std::string start) {
+    CommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    positional_options.start_json = start;
+    command(positional_options);
+}
+
+inline void SpriteBase::command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end) {
+    CommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    positional_options.start_json = start;
+    positional_options.end_json = end;
+    command(positional_options);
+}
+
+inline void SpriteBase::command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter) {
+    CommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    positional_options.start_json = start;
+    positional_options.end_json = end;
+    positional_options.parameter = parameter;
+    command(positional_options);
+}
+
+inline void SpriteBase::command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter, std::optional<sdk::CubicBezierEasing> cubic_bezier) {
+    CommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    positional_options.start_json = start;
+    positional_options.end_json = end;
+    positional_options.parameter = parameter;
+    positional_options.cubic_bezier = cubic_bezier;
+    command(positional_options);
 }
 
 inline Json SpriteBase::command_stats() {
@@ -12631,6 +19320,30 @@ inline bool SpriteBase::in_screen_bounds(const SpriteBoundsOptions& options) {
     return sb_->exec("Sprite.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
 }
 
+inline bool SpriteBase::in_screen_bounds(sdk::Vector2 size, double time) {
+    SpriteBoundsOptions positional_options;
+    positional_options.size = size;
+    positional_options.time = time;
+    return in_screen_bounds(positional_options);
+}
+
+inline bool SpriteBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds) {
+    SpriteBoundsOptions positional_options;
+    positional_options.size = size;
+    positional_options.time = time;
+    positional_options.bounds = bounds;
+    return in_screen_bounds(positional_options);
+}
+
+inline bool SpriteBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset) {
+    SpriteBoundsOptions positional_options;
+    positional_options.size = size;
+    positional_options.time = time;
+    positional_options.bounds = bounds;
+    positional_options.origin_offset = origin_offset;
+    return in_screen_bounds(positional_options);
+}
+
 inline Json SpriteBase::info() {
     return sb_->exec("Sprite.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
 }
@@ -12639,28 +19352,229 @@ inline bool SpriteBase::is_active(const SpriteTimeOptions& options) {
     return sb_->exec("Sprite.isActive", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline bool SpriteBase::is_active(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return is_active(positional_options);
+}
+
 inline void SpriteBase::set_exclude(const SpriteExcludeOptions& options) {
     sb_->exec("Sprite.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> inline void SpriteBase::set_exclude(T&& value) {
+    SpriteExcludeOptions positional_options;
+    positional_options.exclude = std::forward<T>(value);
+    set_exclude(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(const SpriteInitialStateOptions& options) {
     return sb_->exec("Sprite.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
 }
 
+inline Json SpriteBase::set_initial_state() {
+    SpriteInitialStateOptions positional_options;
+    return set_initial_state(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline Json SpriteBase::set_initial_state(T&& value) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = std::forward<T>(value);
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.name = name;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.origin = origin;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.scale = scale;
+    return set_initial_state(positional_options);
+}
+
+inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<std::string> texture_path) {
+    SpriteInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.color = color;
+    positional_options.command_split_threshold = command_split_threshold;
+    positional_options.exclude = exclude;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.scale = scale;
+    positional_options.texture_path = texture_path;
+    return set_initial_state(positional_options);
+}
+
 inline void SpriteBase::set_name(const SpriteNameOptions& options) {
     sb_->exec("Sprite.setName", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void SpriteBase::set_name(T&& value) {
+    SpriteNameOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    set_name(positional_options);
 }
 
 inline void SpriteBase::start_loop_group(const StartLoopGroupOptions& options) {
     sb_->exec("Sprite.startLoopGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"count\":" + sdk::detail::number(options.count) + "}");
 }
 
+inline void SpriteBase::start_loop_group(double start_time, double count) {
+    StartLoopGroupOptions positional_options;
+    positional_options.start_time = start_time;
+    positional_options.count = count;
+    start_loop_group(positional_options);
+}
+
 inline void SpriteBase::start_trigger_group(const StartTriggerGroupOptions& options) {
     sb_->exec("Sprite.startTriggerGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"name\":" + sdk::detail::quote(options.name) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"endTime\":" + sdk::detail::number(options.end_time) + ",\"group\":" + std::to_string(options.group) + "}");
 }
 
+inline void SpriteBase::start_trigger_group(std::string name, double start_time, double end_time, int group) {
+    StartTriggerGroupOptions positional_options;
+    positional_options.name = name;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.group = group;
+    start_trigger_group(positional_options);
+}
+
 inline sdk::SpriteState SpriteBase::state_at(const SpriteTimeOptions& options) {
     return sdk::parse_state(sb_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"time\":" + sdk::detail::number(options.time) + "}"));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline sdk::SpriteState SpriteBase::state_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return state_at(positional_options);
 }
 
 inline Json SpriteBase::time_range() {
@@ -12671,12 +19585,29 @@ inline std::string SpriteBase::write_osb(const SpriteWriteOsbOptions& options) {
     return sb_->exec("Sprite.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
 }
 
+inline std::string SpriteBase::write_osb() {
+    SpriteWriteOsbOptions positional_options;
+    return write_osb(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int>> inline std::string SpriteBase::write_osb(T&& value) {
+    SpriteWriteOsbOptions positional_options;
+    positional_options.export_settings = std::forward<T>(value);
+    return write_osb(positional_options);
+}
+
 inline double AnimationBase::end_time() {
     return sb_->exec("Animation.endTime", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
 }
 
 inline Json AnimationBase::frame_at(const SpriteTimeOptions& options) {
     return sb_->exec("Animation.frameAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json AnimationBase::frame_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return frame_at(positional_options);
 }
 
 inline Json AnimationBase::info() {
@@ -12691,10 +19622,40 @@ inline std::string AnimationBase::texture_path_at(const SpriteTimeOptions& optio
     return sb_->exec("Animation.texturePathAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline std::string AnimationBase::texture_path_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return texture_path_at(positional_options);
+}
+
 inline Sample SampleBase::create(const CreateSampleOptions& options) {
     sdk::Json handle = sb_->exec("Sample.create", detail::merge_json("{}", request_json(options)));
     return create_sample_client(static_cast<int>(handle.at("layer").number()),
                                 static_cast<int>(handle.at("sample").number()));
+}
+
+inline Sample SampleBase::create(std::string path, double time) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    return create(positional_options);
+}
+
+inline Sample SampleBase::create(std::string path, double time, double volume) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    positional_options.volume = volume;
+    return create(positional_options);
+}
+
+inline Sample SampleBase::create(std::string path, double time, double volume, std::string layer) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    positional_options.volume = volume;
+    positional_options.layer = layer;
+    return create(positional_options);
 }
 
 inline Json SampleBase::info() {
@@ -12705,24 +19666,109 @@ inline void SampleBase::set_exclude(const SampleExcludeOptions& options) {
     sb_->exec("Sample.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> inline void SampleBase::set_exclude(T&& value) {
+    SampleExcludeOptions positional_options;
+    positional_options.exclude = std::forward<T>(value);
+    set_exclude(positional_options);
+}
+
 inline std::string SampleBase::write_osb(const SampleWriteOsbOptions& options) {
     return sb_->exec("Sample.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options))).at("value").string();
+}
+
+inline std::string SampleBase::write_osb() {
+    SampleWriteOsbOptions positional_options;
+    return write_osb(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int>> inline std::string SampleBase::write_osb(T&& value) {
+    SampleWriteOsbOptions positional_options;
+    positional_options.export_settings = std::forward<T>(value);
+    return write_osb(positional_options);
 }
 
 inline void GroupBase::add_index(const GroupAddIndexOptions& options) {
     sb_->exec("Group.addIndex", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline void GroupBase::add_index(T&& value) {
+    GroupAddIndexOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    add_index(positional_options);
+}
+
 inline void GroupBase::change_position(const GroupChangePositionOptions& options) {
     sb_->exec("Group.changePosition", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline void GroupBase::change_position(T&& value) {
+    GroupChangePositionOptions positional_options;
+    positional_options.osb_layer = std::forward<T>(value);
+    change_position(positional_options);
 }
 
 inline bool GroupBase::clear_all_commands(const GroupClearOptions& options) {
     return sb_->exec("Group.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
 }
 
+inline bool GroupBase::clear_all_commands() {
+    GroupClearOptions positional_options;
+    return clear_all_commands(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline bool GroupBase::clear_all_commands(T&& value) {
+    GroupClearOptions positional_options;
+    positional_options.clean_cut = std::forward<T>(value);
+    return clear_all_commands(positional_options);
+}
+
+inline bool GroupBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time) {
+    GroupClearOptions positional_options;
+    positional_options.clean_cut = clean_cut;
+    positional_options.from_time = from_time;
+    return clear_all_commands(positional_options);
+}
+
+inline bool GroupBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
+    GroupClearOptions positional_options;
+    positional_options.clean_cut = clean_cut;
+    positional_options.from_time = from_time;
+    positional_options.to_time = to_time;
+    return clear_all_commands(positional_options);
+}
+
 inline bool GroupBase::clear_commands(const GroupClearCommandsOptions& options) {
     return sb_->exec("Group.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GroupBase::clear_commands(T&& value) {
+    GroupClearCommandsOptions positional_options;
+    positional_options.kind = std::forward<T>(value);
+    return clear_commands(positional_options);
+}
+
+inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut) {
+    GroupClearCommandsOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.clean_cut = clean_cut;
+    return clear_commands(positional_options);
+}
+
+inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time) {
+    GroupClearCommandsOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.clean_cut = clean_cut;
+    positional_options.from_time = from_time;
+    return clear_commands(positional_options);
+}
+
+inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
+    GroupClearCommandsOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.clean_cut = clean_cut;
+    positional_options.from_time = from_time;
+    positional_options.to_time = to_time;
+    return clear_commands(positional_options);
 }
 
 inline void GroupBase::command(const GroupCommandOptions& options) {
@@ -12739,6 +19785,61 @@ inline void GroupBase::command(const GroupCommandOptions& options) {
     sb_->exec("Group.command", body);
 }
 
+inline void GroupBase::command(std::string kind, double start_time, double end_time, std::string easing) {
+    GroupCommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    command(positional_options);
+}
+
+inline void GroupBase::command(std::string kind, double start_time, double end_time, std::string easing, std::string start) {
+    GroupCommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    positional_options.start_json = start;
+    command(positional_options);
+}
+
+inline void GroupBase::command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end) {
+    GroupCommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    positional_options.start_json = start;
+    positional_options.end_json = end;
+    command(positional_options);
+}
+
+inline void GroupBase::command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter) {
+    GroupCommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    positional_options.start_json = start;
+    positional_options.end_json = end;
+    positional_options.parameter = parameter;
+    command(positional_options);
+}
+
+inline void GroupBase::command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter, std::optional<sdk::CubicBezierEasing> cubic_bezier) {
+    GroupCommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.easing = easing;
+    positional_options.start_json = start;
+    positional_options.end_json = end;
+    positional_options.parameter = parameter;
+    positional_options.cubic_bezier = cubic_bezier;
+    command(positional_options);
+}
+
 inline Json GroupBase::command_stats() {
     return sb_->exec("Group.commandStats", "{\"layer\":" + std::to_string(handle_) + "}");
 }
@@ -12753,6 +19854,29 @@ inline Animation GroupBase::create_animation(const CreateAnimationOptions& optio
                                    static_cast<int>(handle.at("sprite").number()));
 }
 
+inline Animation GroupBase::create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position) {
+    CreateAnimationOptions positional_options;
+    positional_options.path = path;
+    positional_options.frames = frames;
+    positional_options.frame_delay = frame_delay;
+    positional_options.loop_type = loop_type;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    return create_animation(positional_options);
+}
+
+inline Animation GroupBase::create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position, std::string layer) {
+    CreateAnimationOptions positional_options;
+    positional_options.path = path;
+    positional_options.frames = frames;
+    positional_options.frame_delay = frame_delay;
+    positional_options.loop_type = loop_type;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    positional_options.layer = layer;
+    return create_animation(positional_options);
+}
+
 inline Group GroupBase::create_group() {
     sdk::Json handle = sb_->exec("Group.createGroup", "{\"layer\":" + std::to_string(handle_) + "}");
     return create_group_client(static_cast<int>(handle.at("layer").number()));
@@ -12764,10 +19888,58 @@ inline Sample GroupBase::create_sample(const CreateSampleOptions& options) {
                                 static_cast<int>(handle.at("sample").number()));
 }
 
+inline Sample GroupBase::create_sample(std::string path, double time) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    return create_sample(positional_options);
+}
+
+inline Sample GroupBase::create_sample(std::string path, double time, double volume) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    positional_options.volume = volume;
+    return create_sample(positional_options);
+}
+
+inline Sample GroupBase::create_sample(std::string path, double time, double volume, std::string layer) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    positional_options.volume = volume;
+    positional_options.layer = layer;
+    return create_sample(positional_options);
+}
+
 inline Sprite GroupBase::create_sprite(const CreateSpriteOptions& options) {
     sdk::Json handle = sb_->exec("Group.createSprite", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
     return create_sprite_client(static_cast<int>(handle.at("layer").number()),
                                 static_cast<int>(handle.at("sprite").number()));
+}
+
+inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin) {
+    CreateSpriteOptions positional_options;
+    positional_options.path = path;
+    positional_options.origin = origin;
+    return create_sprite(positional_options);
+}
+
+inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position) {
+    CreateSpriteOptions positional_options;
+    positional_options.path = path;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    return create_sprite(positional_options);
+}
+
+inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer) {
+    CreateSpriteOptions positional_options;
+    positional_options.path = path;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    positional_options.layer = layer;
+    return create_sprite(positional_options);
 }
 
 inline int GroupBase::discard() {
@@ -12786,12 +19958,42 @@ inline bool GroupBase::in_screen_bounds(const GroupBoundsOptions& options) {
     return sb_->exec("Group.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
 }
 
+inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time) {
+    GroupBoundsOptions positional_options;
+    positional_options.size = size;
+    positional_options.time = time;
+    return in_screen_bounds(positional_options);
+}
+
+inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds) {
+    GroupBoundsOptions positional_options;
+    positional_options.size = size;
+    positional_options.time = time;
+    positional_options.bounds = bounds;
+    return in_screen_bounds(positional_options);
+}
+
+inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset) {
+    GroupBoundsOptions positional_options;
+    positional_options.size = size;
+    positional_options.time = time;
+    positional_options.bounds = bounds;
+    positional_options.origin_offset = origin_offset;
+    return in_screen_bounds(positional_options);
+}
+
 inline Json GroupBase::indexes() {
     return sb_->exec("Group.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
 }
 
 inline bool GroupBase::is_active(const GroupTimeOptions& options) {
     return sb_->exec("Group.isActive", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline bool GroupBase::is_active(T&& value) {
+    GroupTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return is_active(positional_options);
 }
 
 inline void GroupBase::move_to_bottom() {
@@ -12806,12 +20008,113 @@ inline void GroupBase::reverse_depth(const GroupReverseDepthOptions& options) {
     sb_->exec("Group.reverseDepth", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> inline void GroupBase::reverse_depth(T&& value) {
+    GroupReverseDepthOptions positional_options;
+    positional_options.value = std::forward<T>(value);
+    reverse_depth(positional_options);
+}
+
 inline Json GroupBase::samples() {
     return sb_->exec("Group.samples", "{\"layer\":" + std::to_string(handle_) + "}");
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(const GroupInitialStateOptions& options) {
     return sdk::parse_state(sb_->exec("Group.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state() {
+    GroupInitialStateOptions positional_options;
+    return set_initial_state(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline sdk::SpriteState GroupBase::set_initial_state(T&& value) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = std::forward<T>(value);
+    return set_initial_state(positional_options);
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.anchor = anchor;
+    return set_initial_state(positional_options);
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.anchor = anchor;
+    positional_options.color = color;
+    return set_initial_state(positional_options);
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.anchor = anchor;
+    positional_options.color = color;
+    positional_options.flip_h = flip_h;
+    return set_initial_state(positional_options);
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.anchor = anchor;
+    positional_options.color = color;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    return set_initial_state(positional_options);
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.anchor = anchor;
+    positional_options.color = color;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.opacity = opacity;
+    return set_initial_state(positional_options);
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.anchor = anchor;
+    positional_options.color = color;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.opacity = opacity;
+    positional_options.position = position;
+    return set_initial_state(positional_options);
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.anchor = anchor;
+    positional_options.color = color;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.opacity = opacity;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    return set_initial_state(positional_options);
+}
+
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale) {
+    GroupInitialStateOptions positional_options;
+    positional_options.additive = additive;
+    positional_options.anchor = anchor;
+    positional_options.color = color;
+    positional_options.flip_h = flip_h;
+    positional_options.flip_v = flip_v;
+    positional_options.opacity = opacity;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.scale = scale;
+    return set_initial_state(positional_options);
 }
 
 inline Json GroupBase::sprites() {
@@ -12822,6 +20125,12 @@ inline sdk::SpriteState GroupBase::state_at(const GroupTimeOptions& options) {
     return sdk::parse_state(sb_->exec("Group.stateAt", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline sdk::SpriteState GroupBase::state_at(T&& value) {
+    GroupTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return state_at(positional_options);
+}
+
 inline Json GroupBase::time_range() {
     return sb_->exec("Group.timeRange", "{\"layer\":" + std::to_string(handle_) + "}");
 }
@@ -12830,8 +20139,20 @@ inline void LayerBase::add_index(const GroupAddIndexOptions& options) {
     sb_->exec("Layer.addIndex", "{\"layer\":" + std::to_string(handle_) + ",\"index\":" + sdk::detail::number(options.index) + "}");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline void LayerBase::add_index(T&& value) {
+    GroupAddIndexOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    add_index(positional_options);
+}
+
 inline void LayerBase::change_position(const GroupChangePositionOptions& options) {
     sb_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline void LayerBase::change_position(T&& value) {
+    GroupChangePositionOptions positional_options;
+    positional_options.osb_layer = std::forward<T>(value);
+    change_position(positional_options);
 }
 
 inline Animation LayerBase::create_animation(const CreateAnimationOptions& options) {
@@ -12847,6 +20168,29 @@ inline Animation LayerBase::create_animation(const CreateAnimationOptions& optio
     sdk::Json handle = sb_->exec("Layer.createAnimation", body);
     return create_animation_client(static_cast<int>(handle.at("layer").number()),
                                    static_cast<int>(handle.at("sprite").number()));
+}
+
+inline Animation LayerBase::create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position) {
+    CreateAnimationOptions positional_options;
+    positional_options.path = path;
+    positional_options.frames = frames;
+    positional_options.frame_delay = frame_delay;
+    positional_options.loop_type = loop_type;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    return create_animation(positional_options);
+}
+
+inline Animation LayerBase::create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position, std::string layer) {
+    CreateAnimationOptions positional_options;
+    positional_options.path = path;
+    positional_options.frames = frames;
+    positional_options.frame_delay = frame_delay;
+    positional_options.loop_type = loop_type;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    positional_options.layer = layer;
+    return create_animation(positional_options);
 }
 
 inline Group LayerBase::create_group() {
@@ -12867,6 +20211,30 @@ inline Sample LayerBase::create_sample(const CreateSampleOptions& options) {
                                 static_cast<int>(handle.at("sample").number()));
 }
 
+inline Sample LayerBase::create_sample(std::string path, double time) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    return create_sample(positional_options);
+}
+
+inline Sample LayerBase::create_sample(std::string path, double time, double volume) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    positional_options.volume = volume;
+    return create_sample(positional_options);
+}
+
+inline Sample LayerBase::create_sample(std::string path, double time, double volume, std::string layer) {
+    CreateSampleOptions positional_options;
+    positional_options.path = path;
+    positional_options.time = time;
+    positional_options.volume = volume;
+    positional_options.layer = layer;
+    return create_sample(positional_options);
+}
+
 inline Sprite LayerBase::create_sprite(const CreateSpriteOptions& options) {
     std::string body = "{\"layerHandle\":" + std::to_string(handle_)
         + ",\"path\":" + sdk::detail::quote(options.path)
@@ -12877,6 +20245,30 @@ inline Sprite LayerBase::create_sprite(const CreateSpriteOptions& options) {
     sdk::Json handle = sb_->exec("Layer.createSprite", body);
     return create_sprite_client(static_cast<int>(handle.at("layer").number()),
                                 static_cast<int>(handle.at("sprite").number()));
+}
+
+inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin) {
+    CreateSpriteOptions positional_options;
+    positional_options.path = path;
+    positional_options.origin = origin;
+    return create_sprite(positional_options);
+}
+
+inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position) {
+    CreateSpriteOptions positional_options;
+    positional_options.path = path;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    return create_sprite(positional_options);
+}
+
+inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer) {
+    CreateSpriteOptions positional_options;
+    positional_options.path = path;
+    positional_options.origin = origin;
+    positional_options.position = position;
+    positional_options.layer = layer;
+    return create_sprite(positional_options);
 }
 
 inline int LayerBase::discard() {
@@ -12907,6 +20299,12 @@ inline void LayerBase::reverse_depth(const GroupReverseDepthOptions& options) {
     sb_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (options.value ? "true" : "false") + "}");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> inline void LayerBase::reverse_depth(T&& value) {
+    GroupReverseDepthOptions positional_options;
+    positional_options.value = std::forward<T>(value);
+    reverse_depth(positional_options);
+}
+
 inline Json LayerBase::samples() {
     return sb_->exec("Layer.samples", "{\"layer\":" + std::to_string(handle_) + "}");
 }
@@ -12923,32 +20321,347 @@ inline Json AudioBase::fft(const FftOptions& options) {
     return sb_->exec("Audio.fft", detail::merge_json("{}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json AudioBase::fft(T&& value) {
+    FftOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.magnitudes = magnitudes;
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.magnitudes = magnitudes;
+    positional_options.split_channels = split_channels;
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels, std::optional<double> stretch) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.magnitudes = magnitudes;
+    positional_options.split_channels = split_channels;
+    positional_options.stretch = stretch;
+    return fft(positional_options);
+}
+
+inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels, std::optional<double> stretch, std::optional<double> time) {
+    FftOptions positional_options;
+    positional_options.path = path;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.magnitudes = magnitudes;
+    positional_options.split_channels = split_channels;
+    positional_options.stretch = stretch;
+    positional_options.time = time;
+    return fft(positional_options);
+}
+
 inline Json AudioBase::get_fft(const GetFftOptions& options) {
     return sb_->exec("Audio.getFft", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    return get_fft(positional_options);
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    return get_fft(positional_options);
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    return get_fft(positional_options);
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    return get_fft(positional_options);
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    return get_fft(positional_options);
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    return get_fft(positional_options);
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.path = path;
+    return get_fft(positional_options);
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.path = path;
+    positional_options.split_channels = split_channels;
+    return get_fft(positional_options);
+}
+
+inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels, std::optional<double> stretch) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.path = path;
+    positional_options.split_channels = split_channels;
+    positional_options.stretch = stretch;
+    return get_fft(positional_options);
 }
 
 inline double AudioBase::get_fft_frequency(const FftFrequencyOptions& options) {
     return sb_->exec("Audio.getFftFrequency", detail::merge_json("{}", request_json(options))).at("value").number();
 }
 
+inline double AudioBase::get_fft_frequency() {
+    FftFrequencyOptions positional_options;
+    return get_fft_frequency(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline double AudioBase::get_fft_frequency(T&& value) {
+    FftFrequencyOptions positional_options;
+    positional_options.custom_frequency = std::forward<T>(value);
+    return get_fft_frequency(positional_options);
+}
+
+inline double AudioBase::get_fft_frequency(std::optional<double> custom_frequency, std::optional<std::string> path) {
+    FftFrequencyOptions positional_options;
+    positional_options.custom_frequency = custom_frequency;
+    positional_options.path = path;
+    return get_fft_frequency(positional_options);
+}
+
 inline Json GeneratorBase::active_context(const GeneratorTimelineInfoOptions& options) {
     return sb_->exec("Generator.activeContext", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::active_context() {
+    GeneratorTimelineInfoOptions positional_options;
+    return active_context(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json GeneratorBase::active_context(T&& value) {
+    GeneratorTimelineInfoOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return active_context(positional_options);
+}
+
+inline Json GeneratorBase::active_context(std::optional<double> time, std::optional<int> timeline) {
+    GeneratorTimelineInfoOptions positional_options;
+    positional_options.time = time;
+    positional_options.timeline = timeline;
+    return active_context(positional_options);
 }
 
 inline Json GeneratorBase::active_timeline(const GeneratorTimelineInfoOptions& options) {
     return sb_->exec("Generator.activeTimeline", detail::merge_json("{}", request_json(options)));
 }
 
+inline Json GeneratorBase::active_timeline() {
+    GeneratorTimelineInfoOptions positional_options;
+    return active_timeline(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json GeneratorBase::active_timeline(T&& value) {
+    GeneratorTimelineInfoOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return active_timeline(positional_options);
+}
+
+inline Json GeneratorBase::active_timeline(std::optional<double> time, std::optional<int> timeline) {
+    GeneratorTimelineInfoOptions positional_options;
+    positional_options.time = time;
+    positional_options.timeline = timeline;
+    return active_timeline(positional_options);
+}
+
 inline void GeneratorBase::add_dependency(const PathOptions& options) {
     sb_->exec("Generator.addDependency", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void GeneratorBase::add_dependency(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    add_dependency(positional_options);
 }
 
 inline Json GeneratorBase::assign_difficulty(const GeneratorAssignDifficultyOptions& options) {
     return sb_->exec("Generator.assignDifficulty", detail::merge_json("{}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json GeneratorBase::assign_difficulty(T&& value) {
+    GeneratorAssignDifficultyOptions positional_options;
+    positional_options.beatmap = std::forward<T>(value);
+    return assign_difficulty(positional_options);
+}
+
+inline Json GeneratorBase::assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset) {
+    GeneratorAssignDifficultyOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.mapset = mapset;
+    return assign_difficulty(positional_options);
+}
+
+inline Json GeneratorBase::assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset, std::optional<bool> select) {
+    GeneratorAssignDifficultyOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.mapset = mapset;
+    positional_options.select = select;
+    return assign_difficulty(positional_options);
+}
+
+inline Json GeneratorBase::assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset, std::optional<bool> select, std::optional<int> timeline) {
+    GeneratorAssignDifficultyOptions positional_options;
+    positional_options.beatmap = beatmap;
+    positional_options.mapset = mapset;
+    positional_options.select = select;
+    positional_options.timeline = timeline;
+    return assign_difficulty(positional_options);
+}
+
 inline Json GeneratorBase::assign_mapset(const GeneratorAssignMapsetOptions& options) {
     return sb_->exec("Generator.assignMapset", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Mapset, T>, int>> inline Json GeneratorBase::assign_mapset(T&& value) {
+    GeneratorAssignMapsetOptions positional_options;
+    positional_options.mapset = std::forward<T>(value);
+    return assign_mapset(positional_options);
+}
+
+inline Json GeneratorBase::assign_mapset(Mapset mapset, std::optional<bool> select) {
+    GeneratorAssignMapsetOptions positional_options;
+    positional_options.mapset = mapset;
+    positional_options.select = select;
+    return assign_mapset(positional_options);
+}
+
+inline Json GeneratorBase::assign_mapset(Mapset mapset, std::optional<bool> select, std::optional<int> timeline) {
+    GeneratorAssignMapsetOptions positional_options;
+    positional_options.mapset = mapset;
+    positional_options.select = select;
+    positional_options.timeline = timeline;
+    return assign_mapset(positional_options);
 }
 
 inline double GeneratorBase::audio_duration() {
@@ -12957,6 +20670,12 @@ inline double GeneratorBase::audio_duration() {
 
 inline double GeneratorBase::beat_duration_at(const TimeOptions& options) {
     return sb_->exec("Generator.beatDurationAt", detail::merge_json("{}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double GeneratorBase::beat_duration_at(T&& value) {
+    TimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return beat_duration_at(positional_options);
 }
 
 inline sdk::Beatmap GeneratorBase::beatmap() {
@@ -12979,6 +20698,12 @@ inline double GeneratorBase::bpm_at(const TimeOptions& options) {
     return sb_->exec("Generator.bpmAt", detail::merge_json("{}", request_json(options))).at("value").number();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double GeneratorBase::bpm_at(T&& value) {
+    TimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return bpm_at(positional_options);
+}
+
 inline bool GeneratorBase::commit_transaction() {
     return sb_->exec("Generator.commitTransaction", "{}").at("value").boolean();
 }
@@ -12987,12 +20712,128 @@ inline Json GeneratorBase::configure_context(const GeneratorContextOptions& opti
     return sb_->exec("Generator.configureContext", detail::merge_json("{}", request_json(options)));
 }
 
+inline Json GeneratorBase::configure_context() {
+    GeneratorContextOptions positional_options;
+    return configure_context(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_context(T&& value) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = std::forward<T>(value);
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    positional_options.height = height;
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    positional_options.height = height;
+    positional_options.mapset_path = mapset_path;
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    positional_options.height = height;
+    positional_options.mapset_path = mapset_path;
+    positional_options.multithreaded = multithreaded;
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    positional_options.height = height;
+    positional_options.mapset_path = mapset_path;
+    positional_options.multithreaded = multithreaded;
+    positional_options.name = name;
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    positional_options.height = height;
+    positional_options.mapset_path = mapset_path;
+    positional_options.multithreaded = multithreaded;
+    positional_options.name = name;
+    positional_options.project_path = project_path;
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    positional_options.height = height;
+    positional_options.mapset_path = mapset_path;
+    positional_options.multithreaded = multithreaded;
+    positional_options.name = name;
+    positional_options.project_path = project_path;
+    positional_options.random_seed = random_seed;
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    positional_options.height = height;
+    positional_options.mapset_path = mapset_path;
+    positional_options.multithreaded = multithreaded;
+    positional_options.name = name;
+    positional_options.project_path = project_path;
+    positional_options.random_seed = random_seed;
+    positional_options.storyboard_folder = storyboard_folder;
+    return configure_context(positional_options);
+}
+
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder, std::optional<double> width) {
+    GeneratorContextOptions positional_options;
+    positional_options.base_name = base_name;
+    positional_options.filesystem = filesystem;
+    positional_options.height = height;
+    positional_options.mapset_path = mapset_path;
+    positional_options.multithreaded = multithreaded;
+    positional_options.name = name;
+    positional_options.project_path = project_path;
+    positional_options.random_seed = random_seed;
+    positional_options.storyboard_folder = storyboard_folder;
+    positional_options.width = width;
+    return configure_context(positional_options);
+}
+
 inline Json GeneratorBase::context_info() {
     return sb_->exec("Generator.contextInfo", "{}");
 }
 
 inline Json GeneratorBase::control_point_at(const TimeOptions& options) {
     return sb_->exec("Generator.controlPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json GeneratorBase::control_point_at(T&& value) {
+    TimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return control_point_at(positional_options);
 }
 
 inline Json GeneratorBase::control_points() {
@@ -13008,8 +20849,52 @@ inline Json GeneratorBase::create_camera2d(const GeneratorCamera2dCreateOptions&
     return sb_->exec("Generator.createCamera2d", detail::merge_json("{}", request_json(options)));
 }
 
+inline Json GeneratorBase::create_camera2d() {
+    GeneratorCamera2dCreateOptions positional_options;
+    return create_camera2d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_camera2d(T&& value) {
+    GeneratorCamera2dCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return create_camera2d(positional_options);
+}
+
+inline Json GeneratorBase::create_camera2d(std::optional<int> index, std::optional<std::string> name) {
+    GeneratorCamera2dCreateOptions positional_options;
+    positional_options.index = index;
+    positional_options.name = name;
+    return create_camera2d(positional_options);
+}
+
 inline Json GeneratorBase::create_camera3d(const GeneratorCamera3dCreateOptions& options) {
     return sb_->exec("Generator.createCamera3d", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_camera3d() {
+    GeneratorCamera3dCreateOptions positional_options;
+    return create_camera3d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_camera3d(T&& value) {
+    GeneratorCamera3dCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return create_camera3d(positional_options);
+}
+
+inline Json GeneratorBase::create_camera3d(std::optional<int> index, std::optional<std::string> kind) {
+    GeneratorCamera3dCreateOptions positional_options;
+    positional_options.index = index;
+    positional_options.kind = kind;
+    return create_camera3d(positional_options);
+}
+
+inline Json GeneratorBase::create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name) {
+    GeneratorCamera3dCreateOptions positional_options;
+    positional_options.index = index;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    return create_camera3d(positional_options);
 }
 
 inline Group GeneratorBase::create_group(const LayerHandleOptions& options) {
@@ -13021,24 +20906,140 @@ inline Json GeneratorBase::create_node2d(const Node2dCreateOptions& options) {
     return sb_->exec("Generator.createNode2d", detail::merge_json("{}", request_json(options)));
 }
 
+inline Json GeneratorBase::create_node2d() {
+    Node2dCreateOptions positional_options;
+    return create_node2d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::OsbLayer>, T>, int>> inline Json GeneratorBase::create_node2d(T&& value) {
+    Node2dCreateOptions positional_options;
+    positional_options.layer = std::forward<T>(value);
+    return create_node2d(positional_options);
+}
+
+inline Json GeneratorBase::create_node2d(std::optional<sdk::OsbLayer> layer, std::optional<std::string> name) {
+    Node2dCreateOptions positional_options;
+    positional_options.layer = layer;
+    positional_options.name = name;
+    return create_node2d(positional_options);
+}
+
 inline Json GeneratorBase::create_node3d(const Node3dCreateOptions& options) {
     return sb_->exec("Generator.createNode3d", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_node3d() {
+    Node3dCreateOptions positional_options;
+    return create_node3d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Json GeneratorBase::create_node3d(T&& value) {
+    Node3dCreateOptions positional_options;
+    positional_options.layer = std::forward<T>(value);
+    return create_node3d(positional_options);
+}
+
+inline Json GeneratorBase::create_node3d(sdk::OsbLayer layer, std::string name) {
+    Node3dCreateOptions positional_options;
+    positional_options.layer = layer;
+    positional_options.name = name;
+    return create_node3d(positional_options);
 }
 
 inline Json GeneratorBase::create_scene2d(const SceneCreateOptions& options) {
     return sb_->exec("Generator.createScene2d", detail::merge_json("{}", request_json(options)));
 }
 
+inline Json GeneratorBase::create_scene2d() {
+    SceneCreateOptions positional_options;
+    return create_scene2d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_scene2d(T&& value) {
+    SceneCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return create_scene2d(positional_options);
+}
+
+inline Json GeneratorBase::create_scene2d(std::optional<int> index, std::optional<std::string> name) {
+    SceneCreateOptions positional_options;
+    positional_options.index = index;
+    positional_options.name = name;
+    return create_scene2d(positional_options);
+}
+
 inline Json GeneratorBase::create_scene3d(const SceneCreateOptions& options) {
     return sb_->exec("Generator.createScene3d", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_scene3d() {
+    SceneCreateOptions positional_options;
+    return create_scene3d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_scene3d(T&& value) {
+    SceneCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return create_scene3d(positional_options);
+}
+
+inline Json GeneratorBase::create_scene3d(std::optional<int> index, std::optional<std::string> name) {
+    SceneCreateOptions positional_options;
+    positional_options.index = index;
+    positional_options.name = name;
+    return create_scene3d(positional_options);
 }
 
 inline Json GeneratorBase::create_timeline(const GeneratorTimelineCreateOptions& options) {
     return sb_->exec("Generator.createTimeline", detail::merge_json("{}", request_json(options)));
 }
 
+inline Json GeneratorBase::create_timeline() {
+    GeneratorTimelineCreateOptions positional_options;
+    return create_timeline(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_timeline(T&& value) {
+    GeneratorTimelineCreateOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return create_timeline(positional_options);
+}
+
+inline Json GeneratorBase::create_timeline(std::optional<int> index, std::optional<std::string> name) {
+    GeneratorTimelineCreateOptions positional_options;
+    positional_options.index = index;
+    positional_options.name = name;
+    return create_timeline(positional_options);
+}
+
 inline Json GeneratorBase::create_world(const WorldCreateOptions& options) {
     return sb_->exec("Generator.createWorld", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::create_world() {
+    WorldCreateOptions positional_options;
+    return create_world(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_world(T&& value) {
+    WorldCreateOptions positional_options;
+    positional_options.kind = std::forward<T>(value);
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::string> kind, std::optional<std::string> name) {
+    WorldCreateOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::string> kind, std::optional<std::string> name, std::optional<WorldSpace> space) {
+    WorldCreateOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.space = space;
+    return create_world(positional_options);
 }
 
 inline Json GeneratorBase::generate() {
@@ -13049,20 +21050,155 @@ inline Json GeneratorBase::generate_scene(const SceneGenerateOptions& options) {
     return sb_->exec("Generator.generateScene", detail::merge_json("{}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<Scene, T>, int>> inline Json GeneratorBase::generate_scene(T&& value) {
+    SceneGenerateOptions positional_options;
+    positional_options.scene = std::forward<T>(value);
+    return generate_scene(positional_options);
+}
+
 inline sdk::Beatmap GeneratorBase::get_beatmap(const BeatmapNameOptions& options) {
     return sdk::parse_beatmap_json(sb_->exec("Generator.getBeatmap", detail::merge_json("{}", request_json(options))));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline sdk::Beatmap GeneratorBase::get_beatmap(T&& value) {
+    BeatmapNameOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return get_beatmap(positional_options);
 }
 
 inline Json GeneratorBase::get_bitmap(const PathOptions& options) {
     return sb_->exec("Generator.getBitmap", detail::merge_json("{}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::get_bitmap(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return get_bitmap(positional_options);
+}
+
 inline Json GeneratorBase::get_fft(const GetFftOptions& options) {
     return sb_->exec("Generator.getFft", detail::merge_json("{}", request_json(options)));
 }
 
+inline Json GeneratorBase::get_fft(double time, int magnitudes) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    return get_fft(positional_options);
+}
+
+inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    return get_fft(positional_options);
+}
+
+inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    return get_fft(positional_options);
+}
+
+inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    return get_fft(positional_options);
+}
+
+inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    return get_fft(positional_options);
+}
+
+inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    return get_fft(positional_options);
+}
+
+inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.path = path;
+    return get_fft(positional_options);
+}
+
+inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.path = path;
+    positional_options.split_channels = split_channels;
+    return get_fft(positional_options);
+}
+
+inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels, std::optional<double> stretch) {
+    GetFftOptions positional_options;
+    positional_options.time = time;
+    positional_options.magnitudes = magnitudes;
+    positional_options.cutoff = cutoff;
+    positional_options.easing = easing;
+    positional_options.floating_point_values = floating_point_values;
+    positional_options.frequency_cutoff = frequency_cutoff;
+    positional_options.length_multiplier = length_multiplier;
+    positional_options.path = path;
+    positional_options.split_channels = split_channels;
+    positional_options.stretch = stretch;
+    return get_fft(positional_options);
+}
+
 inline double GeneratorBase::get_fft_frequency(const FftFrequencyOptions& options) {
     return sb_->exec("Generator.getFftFrequency", detail::merge_json("{}", request_json(options))).at("value").number();
+}
+
+inline double GeneratorBase::get_fft_frequency() {
+    FftFrequencyOptions positional_options;
+    return get_fft_frequency(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline double GeneratorBase::get_fft_frequency(T&& value) {
+    FftFrequencyOptions positional_options;
+    positional_options.custom_frequency = std::forward<T>(value);
+    return get_fft_frequency(positional_options);
+}
+
+inline double GeneratorBase::get_fft_frequency(std::optional<double> custom_frequency, std::optional<std::string> path) {
+    FftFrequencyOptions positional_options;
+    positional_options.custom_frequency = custom_frequency;
+    positional_options.path = path;
+    return get_fft_frequency(positional_options);
 }
 
 inline Layer GeneratorBase::get_layer(const LayerHandleOptions& options) {
@@ -13074,8 +21210,20 @@ inline Json GeneratorBase::get_mapset_bitmap(const PathOptions& options) {
     return sb_->exec("Generator.getMapsetBitmap", detail::merge_json("{}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::get_mapset_bitmap(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return get_mapset_bitmap(positional_options);
+}
+
 inline Json GeneratorBase::get_project_bitmap(const PathOptions& options) {
     return sb_->exec("Generator.getProjectBitmap", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::get_project_bitmap(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return get_project_bitmap(positional_options);
 }
 
 inline Json GeneratorBase::hit_objects() {
@@ -13086,28 +21234,70 @@ inline int GeneratorBase::import_osb(const TextRequestOptions& options) {
     return static_cast<int>(sb_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline int GeneratorBase::import_osb(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return import_osb(positional_options);
+}
+
 inline bool GeneratorBase::is_watched(const PathOptions& options) {
     return sb_->exec("Generator.isWatched", detail::merge_json("{}", request_json(options))).at("value").boolean();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GeneratorBase::is_watched(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return is_watched(positional_options);
 }
 
 inline double GeneratorBase::load_audio(const PathOptions& options) {
     return sb_->exec("Generator.loadAudio", detail::merge_json("{}", request_json(options))).at("audioDuration").number();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline double GeneratorBase::load_audio(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return load_audio(positional_options);
+}
+
 inline Json GeneratorBase::load_beatmap(const TextRequestOptions& options) {
     return sb_->exec("Generator.loadBeatmap", "{\"text\":" + sdk::detail::quote(options.text) + "}");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::load_beatmap(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return load_beatmap(positional_options);
 }
 
 inline Json GeneratorBase::load_beatmap_file(const PathOptions& options) {
     return sb_->exec("Generator.loadBeatmapFile", detail::merge_json("{}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::load_beatmap_file(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return load_beatmap_file(positional_options);
+}
+
 inline Json GeneratorBase::load_mapset(const PathOptions& options) {
     return sb_->exec("Generator.loadMapset", detail::merge_json("{}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::load_mapset(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return load_mapset(positional_options);
+}
+
 inline void GeneratorBase::log(const TextRequestOptions& options) {
     sb_->exec("Generator.log", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void GeneratorBase::log(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    log(positional_options);
 }
 
 inline std::string GeneratorBase::log_text() {
@@ -13118,8 +21308,22 @@ inline double GeneratorBase::random(const RandomOptions& options) {
     return sb_->exec("Generator.random", "{\"max\":" + sdk::detail::number(options.max) + ",\"min\":" + sdk::detail::number(options.min) + "}").at("value").number();
 }
 
+inline double GeneratorBase::random(double max, double min) {
+    RandomOptions positional_options;
+    positional_options.max = max;
+    positional_options.min = min;
+    return random(positional_options);
+}
+
 inline Json GeneratorBase::random_int(const RandomIntOptions& options) {
     return sb_->exec("Generator.randomInt", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::random_int(int max, int min) {
+    RandomIntOptions positional_options;
+    positional_options.max = max;
+    positional_options.min = min;
+    return random_int(positional_options);
 }
 
 inline Json GeneratorBase::random_seed() {
@@ -13130,8 +21334,20 @@ inline std::string GeneratorBase::read_mapset_file(const PathOptions& options) {
     return sb_->exec("Generator.readMapsetFile", detail::merge_json("{}", request_json(options))).at("value").string();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline std::string GeneratorBase::read_mapset_file(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return read_mapset_file(positional_options);
+}
+
 inline std::string GeneratorBase::read_project_file(const PathOptions& options) {
     return sb_->exec("Generator.readProjectFile", detail::merge_json("{}", request_json(options))).at("value").string();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline std::string GeneratorBase::read_project_file(T&& value) {
+    PathOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return read_project_file(positional_options);
 }
 
 inline bool GeneratorBase::rollback_transaction() {
@@ -13146,24 +21362,94 @@ inline Json GeneratorBase::seed(const RandomSeedOptions& options) {
     return sb_->exec("Generator.seed", detail::merge_json("{}", request_json(options)));
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Json GeneratorBase::seed(T&& value) {
+    RandomSeedOptions positional_options;
+    positional_options.seed = std::forward<T>(value);
+    return seed(positional_options);
+}
+
 inline bool GeneratorBase::select_beatmap(const BeatmapNameOptions& options) {
     return sb_->exec("Generator.selectBeatmap", detail::merge_json("{}", request_json(options))).at("value").boolean();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GeneratorBase::select_beatmap(T&& value) {
+    BeatmapNameOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return select_beatmap(positional_options);
 }
 
 inline bool GeneratorBase::select_difficulty(const GeneratorSelectDifficultyOptions& options) {
     return sb_->exec("Generator.selectDifficulty", detail::merge_json("{}", request_json(options))).at("value").boolean();
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GeneratorBase::select_difficulty(T&& value) {
+    GeneratorSelectDifficultyOptions positional_options;
+    positional_options.difficulty = std::forward<T>(value);
+    return select_difficulty(positional_options);
+}
+
+inline bool GeneratorBase::select_difficulty(std::string difficulty, std::optional<std::string> mapset) {
+    GeneratorSelectDifficultyOptions positional_options;
+    positional_options.difficulty = difficulty;
+    positional_options.mapset = mapset;
+    return select_difficulty(positional_options);
+}
+
+inline bool GeneratorBase::select_difficulty(std::string difficulty, std::optional<std::string> mapset, std::optional<int> timeline) {
+    GeneratorSelectDifficultyOptions positional_options;
+    positional_options.difficulty = difficulty;
+    positional_options.mapset = mapset;
+    positional_options.timeline = timeline;
+    return select_difficulty(positional_options);
+}
+
 inline bool GeneratorBase::select_mapset(const GeneratorSelectMapsetOptions& options) {
     return sb_->exec("Generator.selectMapset", detail::merge_json("{}", request_json(options))).at("value").boolean();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GeneratorBase::select_mapset(T&& value) {
+    GeneratorSelectMapsetOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return select_mapset(positional_options);
+}
+
+inline bool GeneratorBase::select_mapset(std::string name, std::optional<int> timeline) {
+    GeneratorSelectMapsetOptions positional_options;
+    positional_options.name = name;
+    positional_options.timeline = timeline;
+    return select_mapset(positional_options);
 }
 
 inline bool GeneratorBase::select_timeline(const GeneratorTimelineSelectOptions& options) {
     return sb_->exec("Generator.selectTimeline", detail::merge_json("{}", request_json(options))).at("value").boolean();
 }
 
+inline bool GeneratorBase::select_timeline() {
+    GeneratorTimelineSelectOptions positional_options;
+    return select_timeline(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline bool GeneratorBase::select_timeline(T&& value) {
+    GeneratorTimelineSelectOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return select_timeline(positional_options);
+}
+
+inline bool GeneratorBase::select_timeline(std::optional<int> index, std::optional<std::string> name) {
+    GeneratorTimelineSelectOptions positional_options;
+    positional_options.index = index;
+    positional_options.name = name;
+    return select_timeline(positional_options);
+}
+
 inline void GeneratorBase::set_log(const TextRequestOptions& options) {
     sb_->exec("Generator.setLog", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void GeneratorBase::set_log(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    set_log(positional_options);
 }
 
 inline int GeneratorBase::sprite_count() {
@@ -13178,12 +21464,26 @@ inline Json GeneratorBase::timing_point_at(const TimeOptions& options) {
     return sb_->exec("Generator.timingPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json GeneratorBase::timing_point_at(T&& value) {
+    TimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return timing_point_at(positional_options);
+}
+
 inline Json GeneratorBase::timing_points() {
     return sb_->exec("Generator.timingPoints", "{}");
 }
 
 inline Json GeneratorBase::timing_ticks(const TimingTickSpanOptions& options) {
     return sb_->exec("Generator.timingTicks", detail::merge_json("{}", request_json(options)));
+}
+
+inline Json GeneratorBase::timing_ticks(double end_time, int snap_divisor, double start_time) {
+    TimingTickSpanOptions positional_options;
+    positional_options.end_time = end_time;
+    positional_options.snap_divisor = snap_divisor;
+    positional_options.start_time = start_time;
+    return timing_ticks(positional_options);
 }
 
 inline Json GeneratorBase::world() {
@@ -13202,6 +21502,20 @@ inline Layer GeneratorBase::get_layer(int index, std::optional<sdk::OsbLayer> os
     options.index = index;
     options.osb_layer = osb_layer;
     return get_layer(options);
+}
+
+inline Group GeneratorBase::create_group(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
+    LayerHandleOptions options;
+    options.name = name;
+    options.osb_layer = osb_layer;
+    return create_group(options);
+}
+
+inline Group GeneratorBase::create_group(int index, std::optional<sdk::OsbLayer> osb_layer) {
+    LayerHandleOptions options;
+    options.index = index;
+    options.osb_layer = osb_layer;
+    return create_group(options);
 }
 
 inline Group GeneratorBase::get_group(int index) {
@@ -13340,6 +21654,25 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
     converted.dispose = options.dispose;
     converted.filesystem = options.filesystem;
     return create_storyboard(library, converted, std::forward<Callback>(callback));
+}
+
+/// Creates a runtime of `width` by `height` pixels, runs `callback` with it and
+/// destroys the runtime afterwards, including when `callback` throws.
+template <typename Callback>
+auto create_storyboard(const Library& library, double width, double height, Callback&& callback)
+    -> decltype(callback(std::declval<Generator&>())) {
+    StoryboardOptions options;
+    options.width = width;
+    options.height = height;
+    return create_storyboard(library, options, std::forward<Callback>(callback));
+}
+
+/// Creates a runtime of `width` pixels and the default height, runs `callback`
+/// with it and destroys the runtime afterwards, including when `callback` throws.
+template <typename Callback>
+auto create_storyboard(const Library& library, double width, Callback&& callback)
+    -> decltype(callback(std::declval<Generator&>())) {
+    return create_storyboard(library, width, 480.0, std::forward<Callback>(callback));
 }
 
 /// Creates a runtime, runs `callback` with it and destroys the runtime

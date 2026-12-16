@@ -23,6 +23,16 @@ public final class Scene2dAddCameraOptions {
     }
 
     /**
+     * Creates options for `Scene2dAddCameraOptions` with positional values.
+     */
+    public Scene2dAddCameraOptions(Camera2d camera, Scene2d scene) {
+        java.util.Objects.requireNonNull(camera, "camera");
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.camera = camera;
+        this.scene = scene;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

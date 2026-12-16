@@ -65,6 +65,17 @@ public class ColorDesaturateRequest {
   public ColorDesaturateRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorDesaturateRequest} with its required fields populated.
+   *
+   * @param amount the amount value
+   * @param color the color value
+   */
+  public ColorDesaturateRequest(Double amount, Color4 color) {
+    this.amount = java.util.Objects.requireNonNull(amount, "amount");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorDesaturateRequest amount(@javax.annotation.Nonnull Double amount) {
     this.amount = amount;
     return this;

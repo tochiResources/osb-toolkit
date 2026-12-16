@@ -16,6 +16,14 @@ public final class RandomSeedOptions {
     }
 
     /**
+     * Creates options for `RandomSeedOptions` with positional values.
+     */
+    public RandomSeedOptions(Long seed) {
+        java.util.Objects.requireNonNull(seed, "seed");
+        this.seed = seed;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

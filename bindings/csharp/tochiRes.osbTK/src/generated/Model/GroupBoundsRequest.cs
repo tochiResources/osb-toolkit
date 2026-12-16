@@ -62,6 +62,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GroupBoundsRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        /// <param name="Size">The Size value.</param>
+        /// <param name="Time">The Time value.</param>
+        public GroupBoundsRequest(int Layer, Vector2 Size, double Time)
+        {
+            this.Layer = Layer;
+            this.Size = Size;
+            this.Time = Time;
+        }
+
+        /// <summary>
         /// A custom storyboard bounds rectangle (defaults to the widescreen area).
         /// </summary>
         /// <value>A custom storyboard bounds rectangle (defaults to the widescreen area).</value>

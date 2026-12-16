@@ -89,6 +89,25 @@ public class SpriteGenerateRequest {
   public SpriteGenerateRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteGenerateRequest} with its required fields populated.
+   *
+   * @param anchor the anchor value
+   * @param bitmapSize the bitmapSize value
+   * @param context the context value
+   * @param outDir the outDir value
+   * @param projection the projection value
+   * @param sourcePath the sourcePath value
+   */
+  public SpriteGenerateRequest(List<Double> anchor, Vector2 bitmapSize, ProjectionContext context, String outDir, SpriteProjection projection, String sourcePath) {
+    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
+    this.bitmapSize = java.util.Objects.requireNonNull(bitmapSize, "bitmapSize");
+    this.context = java.util.Objects.requireNonNull(context, "context");
+    this.outDir = java.util.Objects.requireNonNull(outDir, "outDir");
+    this.projection = java.util.Objects.requireNonNull(projection, "projection");
+    this.sourcePath = java.util.Objects.requireNonNull(sourcePath, "sourcePath");
+  }
+
   public SpriteGenerateRequest anchor(@javax.annotation.Nonnull List<Double> anchor) {
     this.anchor = anchor;
     return this;

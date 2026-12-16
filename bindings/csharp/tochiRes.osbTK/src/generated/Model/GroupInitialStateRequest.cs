@@ -67,6 +67,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GroupInitialStateRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        public GroupInitialStateRequest(int Layer)
+        {
+            this.Layer = Layer;
+        }
+
+        /// <summary>
         /// The new initial additive flag.
         /// </summary>
         /// <value>The new initial additive flag.</value>

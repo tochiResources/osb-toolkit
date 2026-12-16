@@ -74,6 +74,21 @@ public class StoryboardSample {
   public StoryboardSample() {
   }
 
+  /**
+   * Creates a new {@code StoryboardSample} with its required fields populated.
+   *
+   * @param exclude the exclude value
+   * @param path the path value
+   * @param time the time value
+   * @param volume the volume value
+   */
+  public StoryboardSample(Boolean exclude, String path, Double time, Double volume) {
+    this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+    this.volume = java.util.Objects.requireNonNull(volume, "volume");
+  }
+
   public StoryboardSample exclude(@javax.annotation.Nonnull Boolean exclude) {
     this.exclude = exclude;
     return this;

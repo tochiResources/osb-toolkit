@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class StoryboardSample(BaseModel):
     """
     A sound sample on a layer.
@@ -40,6 +43,25 @@ class StoryboardSample(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        exclude: StrictBool = _MODEL_FIELD_UNSET,
+        path: StrictStr = _MODEL_FIELD_UNSET,
+        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        volume: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if exclude is not _MODEL_FIELD_UNSET:
+            data["exclude"] = exclude
+        if path is not _MODEL_FIELD_UNSET:
+            data["path"] = path
+        if time is not _MODEL_FIELD_UNSET:
+            data["time"] = time
+        if volume is not _MODEL_FIELD_UNSET:
+            data["volume"] = volume
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

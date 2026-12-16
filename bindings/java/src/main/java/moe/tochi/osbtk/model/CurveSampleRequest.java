@@ -71,6 +71,17 @@ public class CurveSampleRequest {
   public CurveSampleRequest() {
   }
 
+  /**
+   * Creates a new {@code CurveSampleRequest} with its required fields populated.
+   *
+   * @param count the count value
+   * @param curve the curve value
+   */
+  public CurveSampleRequest(Integer count, CurveSpec curve) {
+    this.count = java.util.Objects.requireNonNull(count, "count");
+    this.curve = java.util.Objects.requireNonNull(curve, "curve");
+  }
+
   public CurveSampleRequest byArcLength(@javax.annotation.Nullable Boolean byArcLength) {
     this.byArcLength = byArcLength;
     return this;

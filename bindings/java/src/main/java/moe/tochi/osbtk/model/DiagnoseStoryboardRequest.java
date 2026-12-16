@@ -60,6 +60,15 @@ public class DiagnoseStoryboardRequest {
   public DiagnoseStoryboardRequest() {
   }
 
+  /**
+   * Creates a new {@code DiagnoseStoryboardRequest} with its required fields populated.
+   *
+   * @param storyboard the storyboard value
+   */
+  public DiagnoseStoryboardRequest(Storyboard storyboard) {
+    this.storyboard = java.util.Objects.requireNonNull(storyboard, "storyboard");
+  }
+
   public DiagnoseStoryboardRequest storyboard(@javax.annotation.Nonnull Storyboard storyboard) {
     this.storyboard = storyboard;
     return this;

@@ -59,6 +59,15 @@ public class ScalarResult {
   public ScalarResult() {
   }
 
+  /**
+   * Creates a new {@code ScalarResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public ScalarResult(Double value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public ScalarResult value(@javax.annotation.Nonnull Double value) {
     this.value = value;
     return this;

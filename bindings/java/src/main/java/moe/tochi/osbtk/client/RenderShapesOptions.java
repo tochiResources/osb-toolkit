@@ -43,6 +43,54 @@ public final class RenderShapesOptions {
     }
 
     /**
+     * Creates options for `RenderShapesOptions` with positional values.
+     */
+    public RenderShapesOptions(Integer width, Integer height, List<Shape> shapes, String output) {
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(shapes, "shapes");
+        java.util.Objects.requireNonNull(output, "output");
+        this.background = null;
+        this.height = height;
+        this.output = output;
+        this.shapes = shapes;
+        this.supersample = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `RenderShapesOptions` with positional values.
+     */
+    public RenderShapesOptions(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background) {
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(shapes, "shapes");
+        java.util.Objects.requireNonNull(output, "output");
+        this.background = background;
+        this.height = height;
+        this.output = output;
+        this.shapes = shapes;
+        this.supersample = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `RenderShapesOptions` with positional values.
+     */
+    public RenderShapesOptions(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background, Integer supersample) {
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(shapes, "shapes");
+        java.util.Objects.requireNonNull(output, "output");
+        this.background = background;
+        this.height = height;
+        this.output = output;
+        this.shapes = shapes;
+        this.supersample = supersample;
+        this.width = width;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

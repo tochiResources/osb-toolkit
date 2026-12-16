@@ -85,6 +85,25 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of StoryboardCommand with its required fields.
+        /// </summary>
+        /// <param name="Easing">The Easing value.</param>
+        /// <param name="End">The End value.</param>
+        /// <param name="EndTime">The EndTime value.</param>
+        /// <param name="Kind">The Kind value.</param>
+        /// <param name="Start">The Start value.</param>
+        /// <param name="StartTime">The StartTime value.</param>
+        public StoryboardCommand(Easing Easing, CommandValue End, double EndTime, StoryboardCommandKind Kind, CommandValue Start, double StartTime)
+        {
+            this.Easing = Easing;
+            this.End = End;
+            this.EndTime = EndTime;
+            this.Kind = Kind;
+            this.Start = Start;
+            this.StartTime = StartTime;
+        }
+
+        /// <summary>
         /// An optional CSS-style cubic-bezier custom easing.
         /// </summary>
         /// <value>An optional CSS-style cubic-bezier custom easing.</value>

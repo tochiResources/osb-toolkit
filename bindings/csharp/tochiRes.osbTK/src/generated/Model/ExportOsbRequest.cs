@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ExportOsbRequest with its required fields.
+        /// </summary>
+        /// <param name="Text">The Text value.</param>
+        public ExportOsbRequest(string Text)
+        {
+            this.Text = Text;
+        }
+
+        /// <summary>
         /// Optional writer/export settings.
         /// </summary>
         /// <value>Optional writer/export settings.</value>

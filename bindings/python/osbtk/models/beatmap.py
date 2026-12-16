@@ -28,6 +28,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Beatmap(BaseModel):
     """
     A parsed beatmap: metadata, difficulty, control points and hit objects.
@@ -62,6 +65,73 @@ class Beatmap(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        approach_rate: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        artist: StrictStr = _MODEL_FIELD_UNSET,
+        audio_filename: StrictStr = _MODEL_FIELD_UNSET,
+        bookmarks: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        breaks: List[BeatmapBreak] = _MODEL_FIELD_UNSET,
+        circle_size: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        combo_colors: List[Color4] = _MODEL_FIELD_UNSET,
+        creator: StrictStr = _MODEL_FIELD_UNSET,
+        format_version: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        hit_objects: List[HitObject] = _MODEL_FIELD_UNSET,
+        hp_drain_rate: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        id: StrictInt = _MODEL_FIELD_UNSET,
+        mode: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        overall_difficulty: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        slider_multiplier: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        slider_tick_rate: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        stack_leniency: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        timing_points: List[ControlPoint] = _MODEL_FIELD_UNSET,
+        title: StrictStr = _MODEL_FIELD_UNSET,
+        version: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if approach_rate is not _MODEL_FIELD_UNSET:
+            data["approach_rate"] = approach_rate
+        if artist is not _MODEL_FIELD_UNSET:
+            data["artist"] = artist
+        if audio_filename is not _MODEL_FIELD_UNSET:
+            data["audio_filename"] = audio_filename
+        if bookmarks is not _MODEL_FIELD_UNSET:
+            data["bookmarks"] = bookmarks
+        if breaks is not _MODEL_FIELD_UNSET:
+            data["breaks"] = breaks
+        if circle_size is not _MODEL_FIELD_UNSET:
+            data["circle_size"] = circle_size
+        if combo_colors is not _MODEL_FIELD_UNSET:
+            data["combo_colors"] = combo_colors
+        if creator is not _MODEL_FIELD_UNSET:
+            data["creator"] = creator
+        if format_version is not _MODEL_FIELD_UNSET:
+            data["format_version"] = format_version
+        if hit_objects is not _MODEL_FIELD_UNSET:
+            data["hit_objects"] = hit_objects
+        if hp_drain_rate is not _MODEL_FIELD_UNSET:
+            data["hp_drain_rate"] = hp_drain_rate
+        if id is not _MODEL_FIELD_UNSET:
+            data["id"] = id
+        if mode is not _MODEL_FIELD_UNSET:
+            data["mode"] = mode
+        if overall_difficulty is not _MODEL_FIELD_UNSET:
+            data["overall_difficulty"] = overall_difficulty
+        if slider_multiplier is not _MODEL_FIELD_UNSET:
+            data["slider_multiplier"] = slider_multiplier
+        if slider_tick_rate is not _MODEL_FIELD_UNSET:
+            data["slider_tick_rate"] = slider_tick_rate
+        if stack_leniency is not _MODEL_FIELD_UNSET:
+            data["stack_leniency"] = stack_leniency
+        if timing_points is not _MODEL_FIELD_UNSET:
+            data["timing_points"] = timing_points
+        if title is not _MODEL_FIELD_UNSET:
+            data["title"] = title
+        if version is not _MODEL_FIELD_UNSET:
+            data["version"] = version
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

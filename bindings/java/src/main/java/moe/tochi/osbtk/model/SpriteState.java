@@ -101,6 +101,31 @@ public class SpriteState {
   public SpriteState() {
   }
 
+  /**
+   * Creates a new {@code SpriteState} with its required fields populated.
+   *
+   * @param additive the additive value
+   * @param anchor the anchor value
+   * @param color the color value
+   * @param flipH the flipH value
+   * @param flipV the flipV value
+   * @param opacity the opacity value
+   * @param position the position value
+   * @param rotation the rotation value
+   * @param scale the scale value
+   */
+  public SpriteState(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity, Vector2 position, Double rotation, Vector2 scale) {
+    this.additive = java.util.Objects.requireNonNull(additive, "additive");
+    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.flipH = java.util.Objects.requireNonNull(flipH, "flipH");
+    this.flipV = java.util.Objects.requireNonNull(flipV, "flipV");
+    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.scale = java.util.Objects.requireNonNull(scale, "scale");
+  }
+
   public SpriteState additive(@javax.annotation.Nonnull Boolean additive) {
     this.additive = additive;
     return this;

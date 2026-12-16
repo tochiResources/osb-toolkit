@@ -60,6 +60,15 @@ public class TimelineTimeRangeRequest {
   public TimelineTimeRangeRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineTimeRangeRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   */
+  public TimelineTimeRangeRequest(TimelineTree timeline) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineTimeRangeRequest timeline(@javax.annotation.Nonnull TimelineTree timeline) {
     this.timeline = timeline;
     return this;

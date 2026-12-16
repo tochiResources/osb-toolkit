@@ -85,6 +85,23 @@ public class EasingAmplifyBezierRequest {
   public EasingAmplifyBezierRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingAmplifyBezierRequest} with its required fields populated.
+   *
+   * @param t the t value
+   * @param x1 the x1 value
+   * @param x2 the x2 value
+   * @param y1 the y1 value
+   * @param y2 the y2 value
+   */
+  public EasingAmplifyBezierRequest(Double t, Double x1, Double x2, Double y1, Double y2) {
+    this.t = java.util.Objects.requireNonNull(t, "t");
+    this.x1 = java.util.Objects.requireNonNull(x1, "x1");
+    this.x2 = java.util.Objects.requireNonNull(x2, "x2");
+    this.y1 = java.util.Objects.requireNonNull(y1, "y1");
+    this.y2 = java.util.Objects.requireNonNull(y2, "y2");
+  }
+
   public EasingAmplifyBezierRequest amount(@javax.annotation.Nullable Double amount) {
     this.amount = amount;
     return this;

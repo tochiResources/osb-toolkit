@@ -37,6 +37,66 @@ public final class ColorRandomizeChannelOptions {
     }
 
     /**
+     * Creates options for `ColorRandomizeChannelOptions` with positional values.
+     */
+    public ColorRandomizeChannelOptions(Channel2d channel) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        this.channel = channel;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorRandomizeChannelOptions` with positional values.
+     */
+    public ColorRandomizeChannelOptions(Channel2d channel, List<Double> max) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        this.channel = channel;
+        this.max = max;
+        this.min = null;
+        this.seed = null;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorRandomizeChannelOptions` with positional values.
+     */
+    public ColorRandomizeChannelOptions(Channel2d channel, List<Double> max, List<Double> min) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        this.channel = channel;
+        this.max = max;
+        this.min = min;
+        this.seed = null;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorRandomizeChannelOptions` with positional values.
+     */
+    public ColorRandomizeChannelOptions(Channel2d channel, List<Double> max, List<Double> min, Long seed) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        this.channel = channel;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorRandomizeChannelOptions` with positional values.
+     */
+    public ColorRandomizeChannelOptions(Channel2d channel, List<Double> max, List<Double> min, Long seed, String space) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        this.channel = channel;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+        this.space = space;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ColorRotateHueRequest(BaseModel):
     """
     Rotate a color's HSL hue by the given angle in degrees.
@@ -39,6 +42,19 @@ class ColorRotateHueRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        color: Color4 = _MODEL_FIELD_UNSET,
+        degrees: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if degrees is not _MODEL_FIELD_UNSET:
+            data["degrees"] = degrees
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

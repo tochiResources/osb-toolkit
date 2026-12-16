@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class OptimizeResult(BaseModel):
     """
     The optimized `.osb` text plus the stats.
@@ -39,6 +42,19 @@ class OptimizeResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        osb: StrictStr = _MODEL_FIELD_UNSET,
+        stats: OptimizeStats = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if osb is not _MODEL_FIELD_UNSET:
+            data["osb"] = osb
+        if stats is not _MODEL_FIELD_UNSET:
+            data["stats"] = stats
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

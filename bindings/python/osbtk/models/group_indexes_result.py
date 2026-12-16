@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class GroupIndexesResult(BaseModel):
     """
     A group's depth indexes and bounds.
@@ -39,6 +42,22 @@ class GroupIndexesResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        highest: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        indexes: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        lowest: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if highest is not _MODEL_FIELD_UNSET:
+            data["highest"] = highest
+        if indexes is not _MODEL_FIELD_UNSET:
+            data["indexes"] = indexes
+        if lowest is not _MODEL_FIELD_UNSET:
+            data["lowest"] = lowest
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

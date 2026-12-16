@@ -27,6 +27,28 @@ public final class ColorOffsetChannelOptions {
     }
 
     /**
+     * Creates options for `ColorOffsetChannelOptions` with positional values.
+     */
+    public ColorOffsetChannelOptions(Channel2d channel, List<Double> delta) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(delta, "delta");
+        this.channel = channel;
+        this.delta = delta;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorOffsetChannelOptions` with positional values.
+     */
+    public ColorOffsetChannelOptions(Channel2d channel, List<Double> delta, String space) {
+        java.util.Objects.requireNonNull(channel, "channel");
+        java.util.Objects.requireNonNull(delta, "delta");
+        this.channel = channel;
+        this.delta = delta;
+        this.space = space;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

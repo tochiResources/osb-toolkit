@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class EasingReverseEasingRequest(BaseModel):
     """
     Time-reverse an easing function while keeping the endpoints fixed.
@@ -39,6 +42,19 @@ class EasingReverseEasingRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        easing: Easing = _MODEL_FIELD_UNSET,
+        t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if easing is not _MODEL_FIELD_UNSET:
+            data["easing"] = easing
+        if t is not _MODEL_FIELD_UNSET:
+            data["t"] = t
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

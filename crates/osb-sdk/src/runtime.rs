@@ -70,6 +70,33 @@ impl Default for StoryboardOptions {
     }
 }
 
+impl StoryboardOptions {
+    /// Creates storyboard options with the given width and height.
+    pub fn new(width: f64, height: f64) -> Self {
+        let mut options = Self::default();
+        options.context.width = Some(width);
+        options.context.height = Some(height);
+        options
+    }
+
+    /// Creates storyboard options with the given width and default height.
+    pub fn with_width(width: f64) -> Self {
+        Self::new(width, 480.0)
+    }
+}
+
+impl From<f64> for StoryboardOptions {
+    fn from(width: f64) -> Self {
+        Self::with_width(width)
+    }
+}
+
+impl From<(f64, f64)> for StoryboardOptions {
+    fn from((width, height): (f64, f64)) -> Self {
+        Self::new(width, height)
+    }
+}
+
 impl std::ops::Deref for StoryboardOptions {
     type Target = crate::osb_client::GeneratorContextOptions;
 
@@ -121,11 +148,15 @@ where
 /// Creates a runtime with `options`, runs `callback` with it and drops the
 /// runtime afterwards unless `options.dispose` is false, including when the
 /// callback returns an error or panics. Returns the callback's result.
-pub fn create_storyboard_with<T, E, F>(options: StoryboardOptions, callback: F) -> Result<T, E>
+pub fn create_storyboard_with<T, E, F>(
+    options: impl Into<StoryboardOptions>,
+    callback: F,
+) -> Result<T, E>
 where
     E: From<Error>,
     F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
+    let options = options.into();
     crate::client::set_filesystem(options.context.filesystem.as_deref());
     let width = options.context.width.unwrap_or(640.0);
     let height = options.context.height.unwrap_or(480.0);

@@ -34,6 +34,50 @@ public final class KeyframeScaleKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeScaleKeyframesOptions` with positional values.
+     */
+    public KeyframeScaleKeyframesOptions(Double factor) {
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.channel = null;
+        this.commands = null;
+        this.factor = factor;
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `KeyframeScaleKeyframesOptions` with positional values.
+     */
+    public KeyframeScaleKeyframesOptions(Double factor, Channel2d channel) {
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.channel = channel;
+        this.commands = null;
+        this.factor = factor;
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `KeyframeScaleKeyframesOptions` with positional values.
+     */
+    public KeyframeScaleKeyframesOptions(Double factor, Channel2d channel, List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.channel = channel;
+        this.commands = commands;
+        this.factor = factor;
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `KeyframeScaleKeyframesOptions` with positional values.
+     */
+    public KeyframeScaleKeyframesOptions(Double factor, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.channel = channel;
+        this.commands = commands;
+        this.factor = factor;
+        this.kind = kind;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -66,6 +66,17 @@ public class Scene2dAddTimelineRequest {
   public Scene2dAddTimelineRequest() {
   }
 
+  /**
+   * Creates a new {@code Scene2dAddTimelineRequest} with its required fields populated.
+   *
+   * @param scene the scene value
+   * @param timeline the timeline value
+   */
+  public Scene2dAddTimelineRequest(Scene2d scene, TimelineContext timeline) {
+    this.scene = java.util.Objects.requireNonNull(scene, "scene");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public Scene2dAddTimelineRequest scene(@javax.annotation.Nonnull Scene2d scene) {
     this.scene = scene;
     return this;

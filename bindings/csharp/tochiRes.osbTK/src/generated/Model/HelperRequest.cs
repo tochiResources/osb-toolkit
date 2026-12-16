@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of HelperRequest with its required fields.
+        /// </summary>
+        /// <param name="Name">The Name value.</param>
+        public HelperRequest(string Name)
+        {
+            this.Name = Name;
+        }
+
+        /// <summary>
         /// The helper&#39;s input (a keyframe channel, a command list, or its parameters).
         /// </summary>
         /// <value>The helper&#39;s input (a keyframe channel, a command list, or its parameters).</value>

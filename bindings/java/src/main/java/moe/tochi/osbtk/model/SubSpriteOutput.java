@@ -92,6 +92,27 @@ public class SubSpriteOutput {
   public SubSpriteOutput() {
   }
 
+  /**
+   * Creates a new {@code SubSpriteOutput} with its required fields populated.
+   *
+   * @param depth the depth value
+   * @param index the index value
+   * @param origin the origin value
+   * @param position the position value
+   * @param rotation the rotation value
+   * @param scale the scale value
+   * @param uv the uv value
+   */
+  public SubSpriteOutput(Double depth, List<Integer> index, Integer origin, Vector2 position, Double rotation, Vector2 scale, List<List<Double>> uv) {
+    this.depth = java.util.Objects.requireNonNull(depth, "depth");
+    this.index = java.util.Objects.requireNonNull(index, "index");
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.scale = java.util.Objects.requireNonNull(scale, "scale");
+    this.uv = java.util.Objects.requireNonNull(uv, "uv");
+  }
+
   public SubSpriteOutput depth(@javax.annotation.Nonnull Double depth) {
     this.depth = depth;
     return this;

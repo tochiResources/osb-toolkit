@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class DifficultyRangeRequest(BaseModel):
     """
     Scale a difficulty setting between min, mid and max across difficulty 0..10.
@@ -40,6 +43,25 @@ class DifficultyRangeRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        difficulty: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        max: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        mid: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        min: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if difficulty is not _MODEL_FIELD_UNSET:
+            data["difficulty"] = difficulty
+        if max is not _MODEL_FIELD_UNSET:
+            data["max"] = max
+        if mid is not _MODEL_FIELD_UNSET:
+            data["mid"] = mid
+        if min is not _MODEL_FIELD_UNSET:
+            data["min"] = min
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

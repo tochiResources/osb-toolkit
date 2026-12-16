@@ -11,6 +11,7 @@ import {
   operationSummary,
   optionFor,
   optionsDescription,
+  orderedProperties,
   pascal,
   readContract,
   refName,
@@ -109,7 +110,23 @@ function emitGoOptions(dir: string, contract: Contract): void {
           )}\t${pascal(property.name)} ${type.type}`;
         })
         .join('\n');
-      return `${goDoc(option.description ?? `A \`${option.name}\` request.`)}type ${option.name} struct {\n${fields}\n}`;
+      const required = orderedProperties(option).filter(property => property.required);
+      const constructor =
+        required.length === 0
+          ? ''
+          : `\n\n// New${option.name} creates ${option.name} with its required fields populated.\nfunc New${option.name}(${required
+              .map(property => {
+                const type = goType({
+                  name: property.name,
+                  property: property.schema,
+                  required: true,
+                });
+                return `${property.name} ${type.type}`;
+              })
+              .join(', ')}) ${option.name} {\n\treturn ${option.name}{${required
+              .map(property => `${pascal(property.name)}: ${property.name}`)
+              .join(', ')}}\n}`;
+      return `${goDoc(option.description ?? `A \`${option.name}\` request.`)}type ${option.name} struct {\n${fields}\n}${constructor}`;
     })
     .join('\n\n');
   const customStructs = `// Global options for a Generator runtime.
@@ -119,11 +136,21 @@ type GeneratorOptions struct {
 \tConfiguration *osbtk.Configuration
 }
 
+// NewGeneratorOptions returns generator options with the given storyboard resolution.
+func NewGeneratorOptions(width, height float64) GeneratorOptions {
+\treturn GeneratorOptions{GeneratorContextOptions: GeneratorContextOptions{Width: &width, Height: &height}}
+}
+
 // Global options for a scoped storyboard runtime.
 type StoryboardOptions struct {
 \tGeneratorContextOptions
 \t// Whether to close the runtime after the callback completes (default true).
 \tDispose *bool
+}
+
+// NewStoryboardOptions returns storyboard options with the given storyboard resolution.
+func NewStoryboardOptions(width, height float64) StoryboardOptions {
+\treturn StoryboardOptions{GeneratorContextOptions: GeneratorContextOptions{Width: &width, Height: &height}}
 }
 
 // DefaultStoryboardOptions returns storyboard options with the default 640x480 resolution.
@@ -836,6 +863,19 @@ type StoryboardOptions = osbClientOptions.StoryboardOptions
 // runtime afterwards, including when callback returns an error or panics.
 func CreateStoryboard(callback func(*osbClientRuntime.Generator) error) error {
 	return CreateStoryboardWithOptions(osbClientOptions.DefaultStoryboardOptions(), callback)
+}
+
+// CreateStoryboardWithWidth creates a runtime of width pixels and the default
+// height, runs callback with it and closes the runtime afterwards.
+func CreateStoryboardWithWidth(width float64, callback func(*osbClientRuntime.Generator) error) error {
+	return CreateStoryboardWithSize(width, 480, callback)
+}
+
+// CreateStoryboardWithSize creates a runtime of width by height pixels, runs
+// callback with it and closes the runtime afterwards.
+func CreateStoryboardWithSize(width, height float64, callback func(*osbClientRuntime.Generator) error) error {
+	options := osbClientOptions.NewStoryboardOptions(width, height)
+	return CreateStoryboardWithOptions(options, callback)
 }
 
 // CreateStoryboardWithOptions creates a runtime with options, runs callback

@@ -16,6 +16,14 @@ public final class SpriteExcludeOptions {
     }
 
     /**
+     * Creates options for `SpriteExcludeOptions` with positional values.
+     */
+    public SpriteExcludeOptions(Boolean exclude) {
+        java.util.Objects.requireNonNull(exclude, "exclude");
+        this.exclude = exclude;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

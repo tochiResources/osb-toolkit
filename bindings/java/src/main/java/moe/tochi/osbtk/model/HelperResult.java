@@ -59,6 +59,15 @@ public class HelperResult {
   public HelperResult() {
   }
 
+  /**
+   * Creates a new {@code HelperResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public HelperResult(Object value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public HelperResult value(@javax.annotation.Nullable Object value) {
     this.value = value;
     return this;

@@ -71,6 +71,17 @@ public class SampleWriteOsbRequest {
   public SampleWriteOsbRequest() {
   }
 
+  /**
+   * Creates a new {@code SampleWriteOsbRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param sample the sample value
+   */
+  public SampleWriteOsbRequest(Integer layer, Integer sample) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sample = java.util.Objects.requireNonNull(sample, "sample");
+  }
+
   public SampleWriteOsbRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;

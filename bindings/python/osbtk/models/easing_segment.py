@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class EasingSegment(BaseModel):
     """
     A piecewise easing remap segment.
@@ -42,6 +45,25 @@ class EasingSegment(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        end: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        var_from: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        start: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        to: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if end is not _MODEL_FIELD_UNSET:
+            data["end"] = end
+        if var_from is not _MODEL_FIELD_UNSET:
+            data["var_from"] = var_from
+        if start is not _MODEL_FIELD_UNSET:
+            data["start"] = start
+        if to is not _MODEL_FIELD_UNSET:
+            data["to"] = to
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

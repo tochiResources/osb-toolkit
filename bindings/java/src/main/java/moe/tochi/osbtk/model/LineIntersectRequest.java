@@ -75,6 +75,21 @@ public class LineIntersectRequest {
   public LineIntersectRequest() {
   }
 
+  /**
+   * Creates a new {@code LineIntersectRequest} with its required fields populated.
+   *
+   * @param a1 the a1 value
+   * @param a2 the a2 value
+   * @param b1 the b1 value
+   * @param b2 the b2 value
+   */
+  public LineIntersectRequest(Vector2 a1, Vector2 a2, Vector2 b1, Vector2 b2) {
+    this.a1 = java.util.Objects.requireNonNull(a1, "a1");
+    this.a2 = java.util.Objects.requireNonNull(a2, "a2");
+    this.b1 = java.util.Objects.requireNonNull(b1, "b1");
+    this.b2 = java.util.Objects.requireNonNull(b2, "b2");
+  }
+
   public LineIntersectRequest a1(@javax.annotation.Nonnull Vector2 a1) {
     this.a1 = a1;
     return this;

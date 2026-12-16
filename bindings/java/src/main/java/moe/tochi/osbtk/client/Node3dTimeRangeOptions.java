@@ -17,6 +17,14 @@ public final class Node3dTimeRangeOptions {
     }
 
     /**
+     * Creates options for `Node3dTimeRangeOptions` with positional values.
+     */
+    public Node3dTimeRangeOptions(Node3d node) {
+        java.util.Objects.requireNonNull(node, "node");
+        this.node = node;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

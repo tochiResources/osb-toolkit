@@ -58,6 +58,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of OszManifest with its required fields.
+        /// </summary>
+        /// <param name="Files">The Files value.</param>
+        public OszManifest(List<string> Files)
+        {
+            this.Files = Files;
+        }
+
+        /// <summary>
         /// The archive entries (or exported files).
         /// </summary>
         /// <value>The archive entries (or exported files).</value>

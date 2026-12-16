@@ -71,6 +71,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Line2d with its required fields.
+        /// </summary>
+        /// <param name="Origin">The Origin value.</param>
+        /// <param name="TexturePath">The TexturePath value.</param>
+        public Line2d(OsbOrigin Origin, string TexturePath)
+        {
+            this.Origin = Origin;
+            this.TexturePath = TexturePath;
+        }
+
+        /// <summary>
         /// The texture size used for scale conversion.
         /// </summary>
         /// <value>The texture size used for scale conversion.</value>

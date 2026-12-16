@@ -71,6 +71,19 @@ public class GroupIndexesResult {
   public GroupIndexesResult() {
   }
 
+  /**
+   * Creates a new {@code GroupIndexesResult} with its required fields populated.
+   *
+   * @param highest the highest value
+   * @param indexes the indexes value
+   * @param lowest the lowest value
+   */
+  public GroupIndexesResult(Double highest, List<Double> indexes, Double lowest) {
+    this.highest = java.util.Objects.requireNonNull(highest, "highest");
+    this.indexes = java.util.Objects.requireNonNull(indexes, "indexes");
+    this.lowest = java.util.Objects.requireNonNull(lowest, "lowest");
+  }
+
   public GroupIndexesResult highest(@javax.annotation.Nonnull Double highest) {
     this.highest = highest;
     return this;

@@ -17,6 +17,14 @@ public final class WorldOptions {
     }
 
     /**
+     * Creates options for `WorldOptions` with positional values.
+     */
+    public WorldOptions(World world) {
+        java.util.Objects.requireNonNull(world, "world");
+        this.world = world;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

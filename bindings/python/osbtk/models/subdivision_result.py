@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class SubdivisionResult(BaseModel):
     """
     The subdivision result.
@@ -40,6 +43,22 @@ class SubdivisionResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        cells: List[SubSpriteOutput] = _MODEL_FIELD_UNSET,
+        reason: StrictStr = _MODEL_FIELD_UNSET,
+        subdivided: StrictBool = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if cells is not _MODEL_FIELD_UNSET:
+            data["cells"] = cells
+        if reason is not _MODEL_FIELD_UNSET:
+            data["reason"] = reason
+        if subdivided is not _MODEL_FIELD_UNSET:
+            data["subdivided"] = subdivided
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

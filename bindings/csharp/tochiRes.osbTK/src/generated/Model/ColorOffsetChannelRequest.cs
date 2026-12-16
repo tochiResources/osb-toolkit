@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorOffsetChannelRequest with its required fields.
+        /// </summary>
+        /// <param name="Channel">The Channel value.</param>
+        /// <param name="Delta">The Delta value.</param>
+        public ColorOffsetChannelRequest(Channel2d Channel, List<double> Delta)
+        {
+            this.Channel = Channel;
+            this.Delta = Delta;
+        }
+
+        /// <summary>
         /// The color keyframe channel.
         /// </summary>
         /// <value>The color keyframe channel.</value>

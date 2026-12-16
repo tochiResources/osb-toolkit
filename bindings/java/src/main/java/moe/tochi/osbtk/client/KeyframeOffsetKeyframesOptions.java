@@ -39,6 +39,72 @@ public final class KeyframeOffsetKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeOffsetKeyframesOptions` with positional values.
+     */
+    public KeyframeOffsetKeyframesOptions() {
+        this.channel = null;
+        this.commands = null;
+        this.delta = null;
+        this.deltaChannel = null;
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `KeyframeOffsetKeyframesOptions` with positional values.
+     */
+    public KeyframeOffsetKeyframesOptions(Channel2d channel) {
+        this.channel = channel;
+        this.commands = null;
+        this.delta = null;
+        this.deltaChannel = null;
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `KeyframeOffsetKeyframesOptions` with positional values.
+     */
+    public KeyframeOffsetKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands) {
+        this.channel = channel;
+        this.commands = commands;
+        this.delta = null;
+        this.deltaChannel = null;
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `KeyframeOffsetKeyframesOptions` with positional values.
+     */
+    public KeyframeOffsetKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Double delta) {
+        this.channel = channel;
+        this.commands = commands;
+        this.delta = delta;
+        this.deltaChannel = null;
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `KeyframeOffsetKeyframesOptions` with positional values.
+     */
+    public KeyframeOffsetKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Double delta, Channel2d deltaChannel) {
+        this.channel = channel;
+        this.commands = commands;
+        this.delta = delta;
+        this.deltaChannel = deltaChannel;
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `KeyframeOffsetKeyframesOptions` with positional values.
+     */
+    public KeyframeOffsetKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Double delta, Channel2d deltaChannel, StoryboardCommandKind kind) {
+        this.channel = channel;
+        this.commands = commands;
+        this.delta = delta;
+        this.deltaChannel = deltaChannel;
+        this.kind = kind;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

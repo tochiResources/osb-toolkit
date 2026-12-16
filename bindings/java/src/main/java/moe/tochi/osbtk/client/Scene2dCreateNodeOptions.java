@@ -22,6 +22,30 @@ public final class Scene2dCreateNodeOptions {
     }
 
     /**
+     * Creates options for `Scene2dCreateNodeOptions` with positional values.
+     */
+    public Scene2dCreateNodeOptions() {
+        this.layer = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `Scene2dCreateNodeOptions` with positional values.
+     */
+    public Scene2dCreateNodeOptions(OsbLayer layer) {
+        this.layer = layer;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `Scene2dCreateNodeOptions` with positional values.
+     */
+    public Scene2dCreateNodeOptions(OsbLayer layer, String name) {
+        this.layer = layer;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

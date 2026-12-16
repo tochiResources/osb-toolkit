@@ -49,6 +49,44 @@ public final class CreateAnimationOptions {
     }
 
     /**
+     * Creates options for `CreateAnimationOptions` with positional values.
+     */
+    public CreateAnimationOptions(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position) {
+        java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(frames, "frames");
+        java.util.Objects.requireNonNull(frameDelay, "frameDelay");
+        java.util.Objects.requireNonNull(loopType, "loopType");
+        java.util.Objects.requireNonNull(origin, "origin");
+        java.util.Objects.requireNonNull(position, "position");
+        this.frameDelay = frameDelay;
+        this.frames = frames;
+        this.layer = null;
+        this.loopType = loopType;
+        this.origin = origin;
+        this.path = path;
+        this.position = position;
+    }
+
+    /**
+     * Creates options for `CreateAnimationOptions` with positional values.
+     */
+    public CreateAnimationOptions(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position, String layer) {
+        java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(frames, "frames");
+        java.util.Objects.requireNonNull(frameDelay, "frameDelay");
+        java.util.Objects.requireNonNull(loopType, "loopType");
+        java.util.Objects.requireNonNull(origin, "origin");
+        java.util.Objects.requireNonNull(position, "position");
+        this.frameDelay = frameDelay;
+        this.frames = frames;
+        this.layer = layer;
+        this.loopType = loopType;
+        this.origin = origin;
+        this.path = path;
+        this.position = position;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class LoopDetectRequest(BaseModel):
     """
     Detect a repeating loop period in a channel or sample sequence.
@@ -41,6 +44,25 @@ class LoopDetectRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        max_period: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        min_period: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        samples: List[LoopSample] = _MODEL_FIELD_UNSET,
+        tolerance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if max_period is not _MODEL_FIELD_UNSET:
+            data["max_period"] = max_period
+        if min_period is not _MODEL_FIELD_UNSET:
+            data["min_period"] = min_period
+        if samples is not _MODEL_FIELD_UNSET:
+            data["samples"] = samples
+        if tolerance is not _MODEL_FIELD_UNSET:
+            data["tolerance"] = tolerance
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

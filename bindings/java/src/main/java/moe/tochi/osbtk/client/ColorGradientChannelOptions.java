@@ -42,6 +42,84 @@ public final class ColorGradientChannelOptions {
     }
 
     /**
+     * Creates options for `ColorGradientChannelOptions` with positional values.
+     */
+    public ColorGradientChannelOptions(List<ColorStop> stops) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        this.count = null;
+        this.end = null;
+        this.repeat = null;
+        this.space = null;
+        this.start = null;
+        this.stops = stops;
+    }
+
+    /**
+     * Creates options for `ColorGradientChannelOptions` with positional values.
+     */
+    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        this.count = count;
+        this.end = null;
+        this.repeat = null;
+        this.space = null;
+        this.start = null;
+        this.stops = stops;
+    }
+
+    /**
+     * Creates options for `ColorGradientChannelOptions` with positional values.
+     */
+    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count, Double end) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        this.count = count;
+        this.end = end;
+        this.repeat = null;
+        this.space = null;
+        this.start = null;
+        this.stops = stops;
+    }
+
+    /**
+     * Creates options for `ColorGradientChannelOptions` with positional values.
+     */
+    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count, Double end, Boolean repeat) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        this.count = count;
+        this.end = end;
+        this.repeat = repeat;
+        this.space = null;
+        this.start = null;
+        this.stops = stops;
+    }
+
+    /**
+     * Creates options for `ColorGradientChannelOptions` with positional values.
+     */
+    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count, Double end, Boolean repeat, String space) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        this.count = count;
+        this.end = end;
+        this.repeat = repeat;
+        this.space = space;
+        this.start = null;
+        this.stops = stops;
+    }
+
+    /**
+     * Creates options for `ColorGradientChannelOptions` with positional values.
+     */
+    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count, Double end, Boolean repeat, String space, Double start) {
+        java.util.Objects.requireNonNull(stops, "stops");
+        this.count = count;
+        this.end = end;
+        this.repeat = repeat;
+        this.space = space;
+        this.start = start;
+        this.stops = stops;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

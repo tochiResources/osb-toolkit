@@ -60,6 +60,15 @@ public class Node3dTimeRangeRequest {
   public Node3dTimeRangeRequest() {
   }
 
+  /**
+   * Creates a new {@code Node3dTimeRangeRequest} with its required fields populated.
+   *
+   * @param node the node value
+   */
+  public Node3dTimeRangeRequest(Node3d node) {
+    this.node = java.util.Objects.requireNonNull(node, "node");
+  }
+
   public Node3dTimeRangeRequest node(@javax.annotation.Nonnull Node3d node) {
     this.node = node;
     return this;

@@ -60,6 +60,15 @@ public class DiagnoseBeatmapRequest {
   public DiagnoseBeatmapRequest() {
   }
 
+  /**
+   * Creates a new {@code DiagnoseBeatmapRequest} with its required fields populated.
+   *
+   * @param beatmap the beatmap value
+   */
+  public DiagnoseBeatmapRequest(Beatmap beatmap) {
+    this.beatmap = java.util.Objects.requireNonNull(beatmap, "beatmap");
+  }
+
   public DiagnoseBeatmapRequest beatmap(@javax.annotation.Nonnull Beatmap beatmap) {
     this.beatmap = beatmap;
     return this;

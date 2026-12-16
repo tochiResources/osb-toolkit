@@ -37,6 +37,66 @@ public final class ColorRandomizeOptions {
     }
 
     /**
+     * Creates options for `ColorRandomizeOptions` with positional values.
+     */
+    public ColorRandomizeOptions(Color4 color) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorRandomizeOptions` with positional values.
+     */
+    public ColorRandomizeOptions(Color4 color, List<Double> max) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.max = max;
+        this.min = null;
+        this.seed = null;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorRandomizeOptions` with positional values.
+     */
+    public ColorRandomizeOptions(Color4 color, List<Double> max, List<Double> min) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.max = max;
+        this.min = min;
+        this.seed = null;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorRandomizeOptions` with positional values.
+     */
+    public ColorRandomizeOptions(Color4 color, List<Double> max, List<Double> min, Long seed) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorRandomizeOptions` with positional values.
+     */
+    public ColorRandomizeOptions(Color4 color, List<Double> max, List<Double> min, Long seed, String space) {
+        java.util.Objects.requireNonNull(color, "color");
+        this.color = color;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+        this.space = space;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

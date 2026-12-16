@@ -21,6 +21,24 @@ public final class ColorFromSpaceOptions {
     }
 
     /**
+     * Creates options for `ColorFromSpaceOptions` with positional values.
+     */
+    public ColorFromSpaceOptions(List<Double> value) {
+        java.util.Objects.requireNonNull(value, "value");
+        this.space = null;
+        this.value = value;
+    }
+
+    /**
+     * Creates options for `ColorFromSpaceOptions` with positional values.
+     */
+    public ColorFromSpaceOptions(List<Double> value, String space) {
+        java.util.Objects.requireNonNull(value, "value");
+        this.space = space;
+        this.value = value;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

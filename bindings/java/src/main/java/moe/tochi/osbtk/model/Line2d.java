@@ -89,6 +89,17 @@ public class Line2d {
   public Line2d() {
   }
 
+  /**
+   * Creates a new {@code Line2d} with its required fields populated.
+   *
+   * @param origin the origin value
+   * @param texturePath the texturePath value
+   */
+  public Line2d(OsbOrigin origin, String texturePath) {
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+  }
+
   public Line2d bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;
     return this;

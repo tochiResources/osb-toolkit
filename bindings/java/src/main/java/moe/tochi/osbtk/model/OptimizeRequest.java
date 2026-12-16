@@ -72,6 +72,17 @@ public class OptimizeRequest {
   public OptimizeRequest() {
   }
 
+  /**
+   * Creates a new {@code OptimizeRequest} with its required fields populated.
+   *
+   * @param options the options value
+   * @param text the text value
+   */
+  public OptimizeRequest(OptimizeOptions options, String text) {
+    this.options = java.util.Objects.requireNonNull(options, "options");
+    this.text = java.util.Objects.requireNonNull(text, "text");
+  }
+
   public OptimizeRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;

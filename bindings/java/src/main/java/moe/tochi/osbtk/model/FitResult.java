@@ -62,6 +62,15 @@ public class FitResult {
   public FitResult() {
   }
 
+  /**
+   * Creates a new {@code FitResult} with its required fields populated.
+   *
+   * @param curves the curves value
+   */
+  public FitResult(List<CurveSpec> curves) {
+    this.curves = java.util.Objects.requireNonNull(curves, "curves");
+  }
+
   public FitResult curves(@javax.annotation.Nonnull List<CurveSpec> curves) {
     this.curves = curves;
     return this;

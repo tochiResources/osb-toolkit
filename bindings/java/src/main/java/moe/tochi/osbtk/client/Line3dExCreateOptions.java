@@ -71,6 +71,234 @@ public final class Line3dExCreateOptions {
     }
 
     /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = null;
+        this.capOverlap = null;
+        this.capSprite = null;
+        this.edgeOverlap = null;
+        this.edgeSprite = null;
+        this.enableEndCap = null;
+        this.enableStartCap = null;
+        this.endThickness = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = null;
+        this.capSprite = null;
+        this.edgeOverlap = null;
+        this.edgeSprite = null;
+        this.enableEndCap = null;
+        this.enableStartCap = null;
+        this.endThickness = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = null;
+        this.edgeOverlap = null;
+        this.edgeSprite = null;
+        this.enableEndCap = null;
+        this.enableStartCap = null;
+        this.endThickness = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = null;
+        this.edgeSprite = null;
+        this.enableEndCap = null;
+        this.enableStartCap = null;
+        this.endThickness = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = null;
+        this.enableEndCap = null;
+        this.enableStartCap = null;
+        this.endThickness = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = null;
+        this.enableStartCap = null;
+        this.endThickness = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = enableEndCap;
+        this.enableStartCap = null;
+        this.endThickness = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = enableEndCap;
+        this.enableStartCap = enableStartCap;
+        this.endThickness = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = enableEndCap;
+        this.enableStartCap = enableStartCap;
+        this.endThickness = endThickness;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = enableEndCap;
+        this.enableStartCap = enableStartCap;
+        this.endThickness = endThickness;
+        this.orientedCaps = orientedCaps;
+        this.origin = null;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = enableEndCap;
+        this.enableStartCap = enableStartCap;
+        this.endThickness = endThickness;
+        this.orientedCaps = orientedCaps;
+        this.origin = origin;
+        this.startThickness = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Line3dExCreateOptions` with positional values.
+     */
+    public Line3dExCreateOptions(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin, Double startThickness) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = enableEndCap;
+        this.enableStartCap = enableStartCap;
+        this.endThickness = endThickness;
+        this.orientedCaps = orientedCaps;
+        this.origin = origin;
+        this.startThickness = startThickness;
+        this.texturePath = texturePath;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -26,6 +26,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class RenderShapesRequest(BaseModel):
     """
     A shape-rendering request: a canvas, a background and a shape list.
@@ -45,6 +48,25 @@ class RenderShapesRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        height: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        output: StrictStr = _MODEL_FIELD_UNSET,
+        shapes: List[Shape] = _MODEL_FIELD_UNSET,
+        width: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if height is not _MODEL_FIELD_UNSET:
+            data["height"] = height
+        if output is not _MODEL_FIELD_UNSET:
+            data["output"] = output
+        if shapes is not _MODEL_FIELD_UNSET:
+            data["shapes"] = shapes
+        if width is not _MODEL_FIELD_UNSET:
+            data["width"] = width
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -22,6 +22,16 @@ public final class Camera2dStateOptions {
     }
 
     /**
+     * Creates options for `Camera2dStateOptions` with positional values.
+     */
+    public Camera2dStateOptions(Camera2d camera, Double time) {
+        java.util.Objects.requireNonNull(camera, "camera");
+        java.util.Objects.requireNonNull(time, "time");
+        this.camera = camera;
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

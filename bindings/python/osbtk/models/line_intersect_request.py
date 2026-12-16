@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class LineIntersectRequest(BaseModel):
     """
     A line-segment intersection request.
@@ -41,6 +44,25 @@ class LineIntersectRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        a1: Vector2 = _MODEL_FIELD_UNSET,
+        a2: Vector2 = _MODEL_FIELD_UNSET,
+        b1: Vector2 = _MODEL_FIELD_UNSET,
+        b2: Vector2 = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if a1 is not _MODEL_FIELD_UNSET:
+            data["a1"] = a1
+        if a2 is not _MODEL_FIELD_UNSET:
+            data["a2"] = a2
+        if b1 is not _MODEL_FIELD_UNSET:
+            data["b1"] = b1
+        if b2 is not _MODEL_FIELD_UNSET:
+            data["b2"] = b2
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -27,6 +27,36 @@ public final class TimelineReverseOptions {
     }
 
     /**
+     * Creates options for `TimelineReverseOptions` with positional values.
+     */
+    public TimelineReverseOptions(TimelineTree timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.end = null;
+        this.start = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineReverseOptions` with positional values.
+     */
+    public TimelineReverseOptions(TimelineTree timeline, Double end) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.end = end;
+        this.start = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineReverseOptions` with positional values.
+     */
+    public TimelineReverseOptions(TimelineTree timeline, Double end, Double start) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.end = end;
+        this.start = start;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

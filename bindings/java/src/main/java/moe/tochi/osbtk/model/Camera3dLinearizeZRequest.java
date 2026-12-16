@@ -65,6 +65,17 @@ public class Camera3dLinearizeZRequest {
   public Camera3dLinearizeZRequest() {
   }
 
+  /**
+   * Creates a new {@code Camera3dLinearizeZRequest} with its required fields populated.
+   *
+   * @param camera the camera value
+   * @param z the z value
+   */
+  public Camera3dLinearizeZRequest(Camera3dState camera, Double z) {
+    this.camera = java.util.Objects.requireNonNull(camera, "camera");
+    this.z = java.util.Objects.requireNonNull(z, "z");
+  }
+
   public Camera3dLinearizeZRequest camera(@javax.annotation.Nonnull Camera3dState camera) {
     this.camera = camera;
     return this;

@@ -33,6 +33,50 @@ public final class CommandFlattenCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandFlattenCommandsOptions` with positional values.
+     */
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.kind = null;
+        this.mode = null;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `CommandFlattenCommandsOptions` with positional values.
+     */
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.kind = kind;
+        this.mode = null;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `CommandFlattenCommandsOptions` with positional values.
+     */
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.kind = kind;
+        this.mode = mode;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `CommandFlattenCommandsOptions` with positional values.
+     */
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.kind = kind;
+        this.mode = mode;
+        this.value = value;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

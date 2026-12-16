@@ -22,6 +22,16 @@ public final class WorldDistanceOptions {
     }
 
     /**
+     * Creates options for `WorldDistanceOptions` with positional values.
+     */
+    public WorldDistanceOptions(Double distance, World world) {
+        java.util.Objects.requireNonNull(distance, "distance");
+        java.util.Objects.requireNonNull(world, "world");
+        this.distance = distance;
+        this.world = world;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

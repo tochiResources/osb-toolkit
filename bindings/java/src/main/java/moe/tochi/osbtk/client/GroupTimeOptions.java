@@ -16,6 +16,14 @@ public final class GroupTimeOptions {
     }
 
     /**
+     * Creates options for `GroupTimeOptions` with positional values.
+     */
+    public GroupTimeOptions(Double time) {
+        java.util.Objects.requireNonNull(time, "time");
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

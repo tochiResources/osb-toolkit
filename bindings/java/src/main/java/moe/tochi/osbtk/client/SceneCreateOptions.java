@@ -21,6 +21,30 @@ public final class SceneCreateOptions {
     }
 
     /**
+     * Creates options for `SceneCreateOptions` with positional values.
+     */
+    public SceneCreateOptions() {
+        this.index = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `SceneCreateOptions` with positional values.
+     */
+    public SceneCreateOptions(Long index) {
+        this.index = index;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `SceneCreateOptions` with positional values.
+     */
+    public SceneCreateOptions(Long index, String name) {
+        this.index = index;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

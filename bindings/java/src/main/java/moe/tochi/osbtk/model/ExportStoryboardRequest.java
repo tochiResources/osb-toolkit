@@ -67,6 +67,15 @@ public class ExportStoryboardRequest {
   public ExportStoryboardRequest() {
   }
 
+  /**
+   * Creates a new {@code ExportStoryboardRequest} with its required fields populated.
+   *
+   * @param storyboard the storyboard value
+   */
+  public ExportStoryboardRequest(Storyboard storyboard) {
+    this.storyboard = java.util.Objects.requireNonNull(storyboard, "storyboard");
+  }
+
   public ExportStoryboardRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;

@@ -23,6 +23,24 @@ public final class ExportStoryboardOptions {
     }
 
     /**
+     * Creates options for `ExportStoryboardOptions` with positional values.
+     */
+    public ExportStoryboardOptions(Storyboard storyboard) {
+        java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.exportSettings = null;
+        this.storyboard = storyboard;
+    }
+
+    /**
+     * Creates options for `ExportStoryboardOptions` with positional values.
+     */
+    public ExportStoryboardOptions(Storyboard storyboard, ExportSettings exportSettings) {
+        java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.exportSettings = exportSettings;
+        this.storyboard = storyboard;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

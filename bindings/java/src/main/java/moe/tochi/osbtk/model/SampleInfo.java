@@ -84,6 +84,25 @@ public class SampleInfo {
   public SampleInfo() {
   }
 
+  /**
+   * Creates a new {@code SampleInfo} with its required fields populated.
+   *
+   * @param exclude the exclude value
+   * @param layer the layer value
+   * @param path the path value
+   * @param sample the sample value
+   * @param time the time value
+   * @param volume the volume value
+   */
+  public SampleInfo(Boolean exclude, Integer layer, String path, Integer sample, Double time, Double volume) {
+    this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+    this.sample = java.util.Objects.requireNonNull(sample, "sample");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+    this.volume = java.util.Objects.requireNonNull(volume, "volume");
+  }
+
   public SampleInfo exclude(@javax.annotation.Nonnull Boolean exclude) {
     this.exclude = exclude;
     return this;

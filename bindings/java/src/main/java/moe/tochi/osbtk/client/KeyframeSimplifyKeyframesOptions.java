@@ -39,6 +39,72 @@ public final class KeyframeSimplifyKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeSimplifyKeyframesOptions` with positional values.
+     */
+    public KeyframeSimplifyKeyframesOptions() {
+        this.channel = null;
+        this.commands = null;
+        this.decimals = null;
+        this.kind = null;
+        this.tolerance = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSimplifyKeyframesOptions` with positional values.
+     */
+    public KeyframeSimplifyKeyframesOptions(Channel2d channel) {
+        this.channel = channel;
+        this.commands = null;
+        this.decimals = null;
+        this.kind = null;
+        this.tolerance = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSimplifyKeyframesOptions` with positional values.
+     */
+    public KeyframeSimplifyKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands) {
+        this.channel = channel;
+        this.commands = commands;
+        this.decimals = null;
+        this.kind = null;
+        this.tolerance = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSimplifyKeyframesOptions` with positional values.
+     */
+    public KeyframeSimplifyKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer decimals) {
+        this.channel = channel;
+        this.commands = commands;
+        this.decimals = decimals;
+        this.kind = null;
+        this.tolerance = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSimplifyKeyframesOptions` with positional values.
+     */
+    public KeyframeSimplifyKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer decimals, StoryboardCommandKind kind) {
+        this.channel = channel;
+        this.commands = commands;
+        this.decimals = decimals;
+        this.kind = kind;
+        this.tolerance = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSimplifyKeyframesOptions` with positional values.
+     */
+    public KeyframeSimplifyKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, Integer decimals, StoryboardCommandKind kind, Double tolerance) {
+        this.channel = channel;
+        this.commands = commands;
+        this.decimals = decimals;
+        this.kind = kind;
+        this.tolerance = tolerance;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -66,6 +66,15 @@ public class WorldTimeRequest {
   public WorldTimeRequest() {
   }
 
+  /**
+   * Creates a new {@code WorldTimeRequest} with its required fields populated.
+   *
+   * @param world the world value
+   */
+  public WorldTimeRequest(World world) {
+    this.world = java.util.Objects.requireNonNull(world, "world");
+  }
+
   public WorldTimeRequest time(@javax.annotation.Nullable Double time) {
     this.time = time;
     return this;

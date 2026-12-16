@@ -22,6 +22,30 @@ public final class Node3dCreateOptions {
     }
 
     /**
+     * Creates options for `Node3dCreateOptions` with positional values.
+     */
+    public Node3dCreateOptions() {
+        this.layer = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `Node3dCreateOptions` with positional values.
+     */
+    public Node3dCreateOptions(OsbLayer layer) {
+        this.layer = layer;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `Node3dCreateOptions` with positional values.
+     */
+    public Node3dCreateOptions(OsbLayer layer, String name) {
+        this.layer = layer;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

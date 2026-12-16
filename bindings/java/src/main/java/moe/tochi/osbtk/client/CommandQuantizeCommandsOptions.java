@@ -27,6 +27,36 @@ public final class CommandQuantizeCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandQuantizeCommandsOptions` with positional values.
+     */
+    public CommandQuantizeCommandsOptions(List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.timeStep = null;
+        this.valueStep = null;
+    }
+
+    /**
+     * Creates options for `CommandQuantizeCommandsOptions` with positional values.
+     */
+    public CommandQuantizeCommandsOptions(List<StoryboardCommand> commands, Double timeStep) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.timeStep = timeStep;
+        this.valueStep = null;
+    }
+
+    /**
+     * Creates options for `CommandQuantizeCommandsOptions` with positional values.
+     */
+    public CommandQuantizeCommandsOptions(List<StoryboardCommand> commands, Double timeStep, Double valueStep) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.timeStep = timeStep;
+        this.valueStep = valueStep;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

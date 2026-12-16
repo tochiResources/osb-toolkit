@@ -62,6 +62,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CreateSampleRequest with its required fields.
+        /// </summary>
+        /// <param name="Path">The Path value.</param>
+        /// <param name="Time">The Time value.</param>
+        public CreateSampleRequest(string Path, double Time)
+        {
+            this.Path = Path;
+            this.Time = Time;
+        }
+
+        /// <summary>
         /// The target layer name.
         /// </summary>
         /// <value>The target layer name.</value>

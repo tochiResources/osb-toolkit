@@ -62,6 +62,15 @@ public class HitObjectsResult {
   public HitObjectsResult() {
   }
 
+  /**
+   * Creates a new {@code HitObjectsResult} with its required fields populated.
+   *
+   * @param hitObjects the hitObjects value
+   */
+  public HitObjectsResult(List<HitObject> hitObjects) {
+    this.hitObjects = java.util.Objects.requireNonNull(hitObjects, "hitObjects");
+  }
+
   public HitObjectsResult hitObjects(@javax.annotation.Nonnull List<HitObject> hitObjects) {
     this.hitObjects = hitObjects;
     return this;

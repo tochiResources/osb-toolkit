@@ -26,6 +26,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Camera3dToScreenSpaceRequest(BaseModel):
     """
     Project a 3D point through the camera into screen-space x, y, depth and w.
@@ -42,6 +45,22 @@ class Camera3dToScreenSpaceRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        camera: Camera3dState = _MODEL_FIELD_UNSET,
+        point: Vector3 = _MODEL_FIELD_UNSET,
+        transform: Matrix4 = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if camera is not _MODEL_FIELD_UNSET:
+            data["camera"] = camera
+        if point is not _MODEL_FIELD_UNSET:
+            data["point"] = point
+        if transform is not _MODEL_FIELD_UNSET:
+            data["transform"] = transform
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

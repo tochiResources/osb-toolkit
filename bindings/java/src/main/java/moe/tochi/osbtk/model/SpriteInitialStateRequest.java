@@ -133,6 +133,17 @@ public class SpriteInitialStateRequest {
   public SpriteInitialStateRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteInitialStateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param sprite the sprite value
+   */
+  public SpriteInitialStateRequest(Integer layer, Integer sprite) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public SpriteInitialStateRequest additive(@javax.annotation.Nullable Boolean additive) {
     this.additive = additive;
     return this;

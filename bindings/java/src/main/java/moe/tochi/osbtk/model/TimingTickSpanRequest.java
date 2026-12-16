@@ -69,6 +69,19 @@ public class TimingTickSpanRequest {
   public TimingTickSpanRequest() {
   }
 
+  /**
+   * Creates a new {@code TimingTickSpanRequest} with its required fields populated.
+   *
+   * @param endTime the endTime value
+   * @param snapDivisor the snapDivisor value
+   * @param startTime the startTime value
+   */
+  public TimingTickSpanRequest(Double endTime, Integer snapDivisor, Double startTime) {
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.snapDivisor = java.util.Objects.requireNonNull(snapDivisor, "snapDivisor");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public TimingTickSpanRequest endTime(@javax.annotation.Nonnull Double endTime) {
     this.endTime = endTime;
     return this;

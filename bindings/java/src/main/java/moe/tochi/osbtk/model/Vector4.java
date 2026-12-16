@@ -74,6 +74,21 @@ public class Vector4 {
   public Vector4() {
   }
 
+  /**
+   * Creates a new {@code Vector4} with its required fields populated.
+   *
+   * @param w the w value
+   * @param x the x value
+   * @param y the y value
+   * @param z the z value
+   */
+  public Vector4(Double w, Double x, Double y, Double z) {
+    this.w = java.util.Objects.requireNonNull(w, "w");
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+    this.z = java.util.Objects.requireNonNull(z, "z");
+  }
+
   public Vector4 w(@javax.annotation.Nonnull Double w) {
     this.w = w;
     return this;

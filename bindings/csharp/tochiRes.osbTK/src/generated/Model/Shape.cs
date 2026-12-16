@@ -126,6 +126,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Shape with its required fields.
+        /// </summary>
+        /// <param name="Center">The Center value.</param>
+        /// <param name="Kind">The Kind value.</param>
+        /// <param name="Size">The Size value.</param>
+        public Shape(Vector2 Center, ShapeKind Kind, Vector2 Size)
+        {
+            this.Center = Center;
+            this.Kind = Kind;
+            this.Size = Size;
+        }
+
+        /// <summary>
         /// The centre (rect/rounded-rect/ellipse/circle/text).
         /// </summary>
         /// <value>The centre (rect/rounded-rect/ellipse/circle/text).</value>

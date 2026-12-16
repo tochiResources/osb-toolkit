@@ -121,9 +121,36 @@ function emitCSharpOptions(dir: string, contract: Contract): void {
           return `${xml(description)}    public ${type} ${pascal(property.name)} { get; set; }`;
         })
         .join('\n\n');
+      const order = orderedProperties(option);
+      const requiredCount = order.filter(property => property.required).length;
+      const constructors: string[] = [
+        `${xml(`Initializes a new instance of ${option.name}.`)}    public ${option.name}() { }`,
+      ];
+      for (let arity = Math.max(requiredCount, 1); arity <= order.length; arity++) {
+        const subset = order.slice(0, arity);
+        const parameters = subset
+          .map(property => {
+            const type = csharpType(
+              {
+                name: property.name,
+                property: property.schema,
+                required: property.required,
+              },
+              contract
+            );
+            return `${type} ${pascal(property.name)}`;
+          })
+          .join(', ');
+        const assignments = subset
+          .map(property => `        this.${pascal(property.name)} = ${pascal(property.name)};`)
+          .join('\n');
+        constructors.push(
+          `${xml(`Initializes a new instance of ${option.name} with positional values.`)}    public ${option.name}(${parameters})\n    {\n${assignments}\n    }`
+        );
+      }
       const description = option.description || `Options for the ${option.name}.`;
       const modifier = option.source === 'GeneratorContextRequest' ? 'class' : 'sealed class';
-      return `${xml(description, '')}public ${modifier} ${option.name}\n{\n${properties}\n}`;
+      return `${xml(description, '')}public ${modifier} ${option.name}\n{\n${properties}\n\n${constructors.join('\n\n')}\n}`;
     })
     .join('\n\n');
   const customClasses = `/// <summary>
@@ -131,6 +158,24 @@ function emitCSharpOptions(dir: string, contract: Contract): void {
 /// </summary>
 public sealed class GeneratorOptions : GeneratorContextOptions
 {
+    /// <summary>Creates generator options with the default resolution.</summary>
+    public GeneratorOptions()
+    {
+    }
+
+    /// <summary>Creates generator options with the given width and height in pixels.</summary>
+    public GeneratorOptions(double width, double height)
+    {
+        Width = width;
+        Height = height;
+    }
+
+    /// <summary>Creates generator options with the given width and the default height.</summary>
+    public GeneratorOptions(double width)
+        : this(width, 480)
+    {
+    }
+
     /// <summary>The client configuration used to execute generated API requests.</summary>
     public Configuration Configuration { get; set; }
 }`;

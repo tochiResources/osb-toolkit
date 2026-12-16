@@ -71,6 +71,17 @@ public class SpriteWriteOsbRequest {
   public SpriteWriteOsbRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteWriteOsbRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param sprite the sprite value
+   */
+  public SpriteWriteOsbRequest(Integer layer, Integer sprite) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public SpriteWriteOsbRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;

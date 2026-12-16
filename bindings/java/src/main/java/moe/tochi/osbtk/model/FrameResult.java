@@ -69,6 +69,19 @@ public class FrameResult {
   public FrameResult() {
   }
 
+  /**
+   * Creates a new {@code FrameResult} with its required fields populated.
+   *
+   * @param count the count value
+   * @param outputDir the outputDir value
+   * @param pattern the pattern value
+   */
+  public FrameResult(Integer count, String outputDir, String pattern) {
+    this.count = java.util.Objects.requireNonNull(count, "count");
+    this.outputDir = java.util.Objects.requireNonNull(outputDir, "outputDir");
+    this.pattern = java.util.Objects.requireNonNull(pattern, "pattern");
+  }
+
   public FrameResult count(@javax.annotation.Nonnull Integer count) {
     this.count = count;
     return this;

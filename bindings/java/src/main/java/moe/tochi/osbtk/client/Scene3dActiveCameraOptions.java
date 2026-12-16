@@ -22,6 +22,24 @@ public final class Scene3dActiveCameraOptions {
     }
 
     /**
+     * Creates options for `Scene3dActiveCameraOptions` with positional values.
+     */
+    public Scene3dActiveCameraOptions(Scene3d scene) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.scene = scene;
+        this.time = null;
+    }
+
+    /**
+     * Creates options for `Scene3dActiveCameraOptions` with positional values.
+     */
+    public Scene3dActiveCameraOptions(Scene3d scene, Double time) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.scene = scene;
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

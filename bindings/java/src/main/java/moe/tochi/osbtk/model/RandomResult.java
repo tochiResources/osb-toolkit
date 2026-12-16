@@ -59,6 +59,15 @@ public class RandomResult {
   public RandomResult() {
   }
 
+  /**
+   * Creates a new {@code RandomResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public RandomResult(Double value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public RandomResult value(@javax.annotation.Nonnull Double value) {
     this.value = value;
     return this;

@@ -64,6 +64,21 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EasingSegment with its required fields.
+        /// </summary>
+        /// <param name="End">The End value.</param>
+        /// <param name="From">The From value.</param>
+        /// <param name="Start">The Start value.</param>
+        /// <param name="To">The To value.</param>
+        public EasingSegment(double End, double From, double Start, double To)
+        {
+            this.End = End;
+            this.From = From;
+            this.Start = Start;
+            this.To = To;
+        }
+
+        /// <summary>
         /// The segment end in normalized time.
         /// </summary>
         /// <value>The segment end in normalized time.</value>

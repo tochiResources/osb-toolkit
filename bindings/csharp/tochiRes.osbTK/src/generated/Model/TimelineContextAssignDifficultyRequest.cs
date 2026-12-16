@@ -65,6 +65,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineContextAssignDifficultyRequest with its required fields.
+        /// </summary>
+        /// <param name="Beatmap">The Beatmap value.</param>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineContextAssignDifficultyRequest(Beatmap Beatmap, TimelineContext Timeline)
+        {
+            this.Beatmap = Beatmap;
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The &#x60;.osu&#x60; beatmap to assign as a difficulty.
         /// </summary>
         /// <value>The &#x60;.osu&#x60; beatmap to assign as a difficulty.</value>

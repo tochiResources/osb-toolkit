@@ -66,6 +66,15 @@ public class ExportOsbRequest {
   public ExportOsbRequest() {
   }
 
+  /**
+   * Creates a new {@code ExportOsbRequest} with its required fields populated.
+   *
+   * @param text the text value
+   */
+  public ExportOsbRequest(String text) {
+    this.text = java.util.Objects.requireNonNull(text, "text");
+  }
+
   public ExportOsbRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;

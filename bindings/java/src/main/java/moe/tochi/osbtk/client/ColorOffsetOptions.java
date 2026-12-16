@@ -27,6 +27,28 @@ public final class ColorOffsetOptions {
     }
 
     /**
+     * Creates options for `ColorOffsetOptions` with positional values.
+     */
+    public ColorOffsetOptions(Color4 color, List<Double> delta) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(delta, "delta");
+        this.color = color;
+        this.delta = delta;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorOffsetOptions` with positional values.
+     */
+    public ColorOffsetOptions(Color4 color, List<Double> delta, String space) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(delta, "delta");
+        this.color = color;
+        this.delta = delta;
+        this.space = space;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

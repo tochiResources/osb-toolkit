@@ -12,10 +12,11 @@ built live model is read back with `Generator.storyboard()`.
 
 ## TypeScript authoring
 
-The safe authoring path is `createStoryboard(callback)` or
-`createStoryboard(options, callback)`. It creates the runtime, passes it to the
-callback as `generator` and disposes it afterwards by default, including when
-the callback throws or rejects. `StoryboardOptions` extends
+The safe authoring path is `createStoryboard(callback)`,
+`createStoryboard(width, callback)`, `createStoryboard(width, height, callback)`
+or `createStoryboard(options, callback)`. It creates the runtime, passes it to
+the callback as `generator` and disposes it afterwards by default, including
+when the callback throws or rejects. `StoryboardOptions` extends
 `GeneratorContextOptions` (the generator width, height, paths, name, folder,
 RNG seed and the `filesystem` context) and adds `dispose` (default `true`).
 `filesystem` selects `native` (the default persisted filesystem), `memory` (an
@@ -24,7 +25,9 @@ host context. Write results report whether content was persisted through their
 `written` flag. Set `dispose: false` to keep the runtime alive after the
 callback for explicit cleanup; the callback's result (for example the built
 storyboard model) is returned. The default client also exposes this as
-`client.create(...)`.
+`client.create(...)` with the same overloads. Generated methods likewise take
+required fields positionally (for example
+`layer.createSprite('sb/dot.png', OsbOrigin.Centre)`) before the options form.
 
 ```ts
 import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
@@ -43,8 +46,11 @@ const storyboard = await createStoryboard(async generator => {
 
 console.log(`layers: ${storyboard.layers.length}`);
 
-// Global runtime options are passed as the first argument:
-const custom = await createStoryboard({ width: 800, height: 600 }, async generator => {
+// Resolution can be passed positionally or through the options object:
+const custom = await createStoryboard(800, 600, async generator => {
+  return generator.storyboard();
+});
+const same = await createStoryboard({ width: 800, height: 600 }, async generator => {
   return generator.storyboard();
 });
 ```
@@ -104,9 +110,12 @@ from factory methods.
 
 `osb_sdk::osb_client::create_storyboard(|sb| ...)` runs a callback with a live
 superset `Generator` and drops its runtime when the callback returns, errors or
-panics; `create_storyboard_with(options, callback)` takes the global runtime
-options. The callback returns a `Result`, so the built model or another derived
-value can escape the scope:
+panics; `create_storyboard_with(width, height, callback)` takes the global
+runtime options through `impl Into<StoryboardOptions>` (a `StoryboardOptions`
+value, a width, or a `(width, height)` tuple). Generated `<X>Options` structs
+have `new(required fields)` constructors and `From` conversions so methods accept
+either the options value or its required-field tuple. The callback returns a
+`Result`, so the built model or another derived value can escape the scope:
 
 ```rust
 use osb_sdk::osb_client::{
@@ -143,7 +152,8 @@ let storyboard = create_storyboard(|sb| {
 })?;
 ```
 
-`create_storyboard_with(osb_sdk::StoryboardOptions { context: osb_sdk::osb_client::GeneratorContextOptions { width: Some(800.0), height: Some(600.0), ..Default::default() }, ..Default::default() }, |sb| ...)`
+`create_storyboard_with((800.0, 600.0), |sb| ...)` (or
+`create_storyboard_with(osb_sdk::StoryboardOptions { ..Default::default() }, |sb| ...)`)
 passes non-default options; set `dispose: false` to leave the runtime alive.
 `Generator::new` accepts anything convertible into `GeneratorOptions` (including
 `(width, height)`, a width, or a context options value); remember to dispose or
@@ -159,16 +169,20 @@ The safe scoped helper is available in every SDK; it initializes the runtime,
 passes it to the callback and always releases it afterwards (including on
 errors): `osb.Storyboarding.CreateStoryboard` (C#),
 `osb.Storyboarding.createStoryboard` (Java), `create_storyboard` (Python),
-`osbtk.CreateStoryboard`/`clientkit.CreateStoryboard` (Go) and
-`osbtk::osb_client::create_storyboard` (C++). Each also has an options overload/value
-form for the global runtime options such as resolution. All of them default
+`clientkit.CreateStoryboard` (Go) and `osbtk::osb_client::create_storyboard`
+(C++). Each also has positional resolution overloads (`(width, callback)` and
+`(width, height, callback)`) and an options form/value for the global runtime
+options such as resolution; Go provides the equivalent
+`CreateStoryboardWithWidth` and `CreateStoryboardWithSize`. All of them default
 `dispose` to `true`; pass `Dispose = false` (C#), `.dispose(false)` (Java),
 `StoryboardOptions(dispose=False)` (Python), a false `Dispose` pointer (Go),
 `dispose: false` (Rust) or `dispose = false` (C++) to keep the runtime alive
-after the callback and dispose or close it explicitly later.
+after the callback and dispose or close it explicitly later. Generated method
+overloads take required fields positionally, and generated options/models have
+positional constructors for required fields.
 
 ```csharp
-Storyboard storyboard = osb.Storyboarding.CreateStoryboard(sb =>
+Storyboard storyboard = osb.Storyboarding.CreateStoryboard(800, 600, sb =>
 {
     sb.GetLayer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
     return sb.Storyboard();
@@ -176,7 +190,7 @@ Storyboard storyboard = osb.Storyboarding.CreateStoryboard(sb =>
 ```
 
 ```java
-Storyboard storyboard = osb.Storyboarding.createStoryboard(sb -> {
+Storyboard storyboard = osb.Storyboarding.createStoryboard(800, 600, sb -> {
     sb.getLayer("Foreground").createSprite("sb/dot.png", OsbOrigin.CENTRE);
 });
 ```
@@ -187,31 +201,27 @@ def author(sb):
     return sb.storyboard()
 
 
-storyboard = create_storyboard(author)
+storyboard = create_storyboard(800, 600, author)
 ```
 
 ```go
-err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
-    layer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{
-        Name: shared.Ptr("Foreground"),
-    })
+err := clientkit.CreateStoryboardWithSize(800, 600, func(sb *osbClientRuntime.Generator) error {
+    layer, _, err := sb.GetLayer(ctx, osbClientOptions.LayerHandleOptions{Name: shared.Ptr("Foreground")})
     if err != nil {
         return err
     }
-    _, _, err = layer.CreateSprite(ctx, options.CreateSpriteOptions{
-        Path: "sb/dot.png", Origin: osbtk.OSBORIGIN_CENTRE,
-    })
+    _, _, err = layer.CreateSprite(
+        ctx,
+        osbClientOptions.NewCreateSpriteOptions("sb/dot.png", osbtk.OSBORIGIN_CENTRE),
+    )
     return err
 })
 ```
 
 ```cpp
-osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Generator& sb) {
+osbtk::osb_client::create_storyboard(library, 800.0, 600.0, [](osbtk::osb_client::Generator& sb) {
     auto layer = sb.get_layer("Foreground");
-    osbtk::osb_client::CreateSpriteOptions options;
-    options.path = "sb/dot.png";
-    options.origin = osbtk::sdk::OsbOrigin::Centre;
-    layer.create_sprite(options);
+    layer.create_sprite("sb/dot.png", osbtk::sdk::OsbOrigin::Centre);
 });
 ```
 

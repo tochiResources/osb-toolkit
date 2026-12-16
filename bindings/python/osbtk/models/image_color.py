@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ImageColor(BaseModel):
     """
     An 8-bit RGBA colour.
@@ -41,6 +44,25 @@ class ImageColor(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        a: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        b: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        g: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        r: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if a is not _MODEL_FIELD_UNSET:
+            data["a"] = a
+        if b is not _MODEL_FIELD_UNSET:
+            data["b"] = b
+        if g is not _MODEL_FIELD_UNSET:
+            data["g"] = g
+        if r is not _MODEL_FIELD_UNSET:
+            data["r"] = r
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

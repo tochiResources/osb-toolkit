@@ -62,6 +62,15 @@ public class Channel2d {
   public Channel2d() {
   }
 
+  /**
+   * Creates a new {@code Channel2d} with its required fields populated.
+   *
+   * @param keys the keys value
+   */
+  public Channel2d(List<Keyframe2d> keys) {
+    this.keys = java.util.Objects.requireNonNull(keys, "keys");
+  }
+
   public Channel2d keys(@javax.annotation.Nonnull List<Keyframe2d> keys) {
     this.keys = keys;
     return this;

@@ -65,6 +65,17 @@ public class Camera2dStateRequest {
   public Camera2dStateRequest() {
   }
 
+  /**
+   * Creates a new {@code Camera2dStateRequest} with its required fields populated.
+   *
+   * @param camera the camera value
+   * @param time the time value
+   */
+  public Camera2dStateRequest(Camera2d camera, Double time) {
+    this.camera = java.util.Objects.requireNonNull(camera, "camera");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public Camera2dStateRequest camera(@javax.annotation.Nonnull Camera2d camera) {
     this.camera = camera;
     return this;

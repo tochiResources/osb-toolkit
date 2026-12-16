@@ -25,7 +25,12 @@
 - `osbtk::osb_client::create_storyboard` runs a callback with a live
   `Generator&` and destroys it afterwards unless `dispose: false` is set on
   `StoryboardOptions` (which inherits `GeneratorContextOptions`), including
-  when the callback throws.
+  when the callback throws. It also accepts the resolution positionally as
+  `create_storyboard(library, width, height, callback)`.
+- Generated operations provide positional overloads for their required fields
+  (and the remaining positional arities) before the `<X>Options` overload;
+  existing aggregate initialization with `{...}` continues to work for options
+  and model structs.
 
 ```cpp
 osbtk::Library library(path);

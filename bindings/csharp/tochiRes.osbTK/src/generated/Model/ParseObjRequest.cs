@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ParseObjRequest with its required fields.
+        /// </summary>
+        /// <param name="Text">The Text value.</param>
+        public ParseObjRequest(string Text)
+        {
+            this.Text = Text;
+        }
+
+        /// <summary>
         /// Parsing/material options.
         /// </summary>
         /// <value>Parsing/material options.</value>

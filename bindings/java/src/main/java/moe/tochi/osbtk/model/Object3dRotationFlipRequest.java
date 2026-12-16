@@ -66,6 +66,15 @@ public class Object3dRotationFlipRequest {
   public Object3dRotationFlipRequest() {
   }
 
+  /**
+   * Creates a new {@code Object3dRotationFlipRequest} with its required fields populated.
+   *
+   * @param state the state value
+   */
+  public Object3dRotationFlipRequest(Object3dState state) {
+    this.state = java.util.Objects.requireNonNull(state, "state");
+  }
+
   public Object3dRotationFlipRequest flip(@javax.annotation.Nullable Boolean flip) {
     this.flip = flip;
     return this;

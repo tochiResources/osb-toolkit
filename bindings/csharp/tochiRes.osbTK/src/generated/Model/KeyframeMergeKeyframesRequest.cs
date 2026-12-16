@@ -69,6 +69,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of KeyframeMergeKeyframesRequest with its required fields.
+        /// </summary>
+        /// <param name="Other">The Other value.</param>
+        public KeyframeMergeKeyframesRequest(Channel2d Other)
+        {
+            this.Other = Other;
+        }
+
+        /// <summary>
         /// The merge amount.
         /// </summary>
         /// <value>The merge amount.</value>

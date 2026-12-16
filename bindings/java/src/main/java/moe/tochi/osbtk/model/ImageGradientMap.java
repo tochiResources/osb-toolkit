@@ -65,6 +65,17 @@ public class ImageGradientMap {
   public ImageGradientMap() {
   }
 
+  /**
+   * Creates a new {@code ImageGradientMap} with its required fields populated.
+   *
+   * @param black the black value
+   * @param white the white value
+   */
+  public ImageGradientMap(ImageColor black, ImageColor white) {
+    this.black = java.util.Objects.requireNonNull(black, "black");
+    this.white = java.util.Objects.requireNonNull(white, "white");
+  }
+
   public ImageGradientMap black(@javax.annotation.Nonnull ImageColor black) {
     this.black = black;
     return this;

@@ -66,6 +66,182 @@ public class GeneratorContextOptions {
     }
 
     /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions() {
+        this.baseName = null;
+        this.filesystem = null;
+        this.height = null;
+        this.mapsetPath = null;
+        this.multithreaded = null;
+        this.name = null;
+        this.projectPath = null;
+        this.randomSeed = null;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName) {
+        this.baseName = baseName;
+        this.filesystem = null;
+        this.height = null;
+        this.mapsetPath = null;
+        this.multithreaded = null;
+        this.name = null;
+        this.projectPath = null;
+        this.randomSeed = null;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = null;
+        this.mapsetPath = null;
+        this.multithreaded = null;
+        this.name = null;
+        this.projectPath = null;
+        this.randomSeed = null;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem, Double height) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = height;
+        this.mapsetPath = null;
+        this.multithreaded = null;
+        this.name = null;
+        this.projectPath = null;
+        this.randomSeed = null;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = height;
+        this.mapsetPath = mapsetPath;
+        this.multithreaded = null;
+        this.name = null;
+        this.projectPath = null;
+        this.randomSeed = null;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = height;
+        this.mapsetPath = mapsetPath;
+        this.multithreaded = multithreaded;
+        this.name = null;
+        this.projectPath = null;
+        this.randomSeed = null;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = height;
+        this.mapsetPath = mapsetPath;
+        this.multithreaded = multithreaded;
+        this.name = name;
+        this.projectPath = null;
+        this.randomSeed = null;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = height;
+        this.mapsetPath = mapsetPath;
+        this.multithreaded = multithreaded;
+        this.name = name;
+        this.projectPath = projectPath;
+        this.randomSeed = null;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = height;
+        this.mapsetPath = mapsetPath;
+        this.multithreaded = multithreaded;
+        this.name = name;
+        this.projectPath = projectPath;
+        this.randomSeed = randomSeed;
+        this.storyboardFolder = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = height;
+        this.mapsetPath = mapsetPath;
+        this.multithreaded = multithreaded;
+        this.name = name;
+        this.projectPath = projectPath;
+        this.randomSeed = randomSeed;
+        this.storyboardFolder = storyboardFolder;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `GeneratorContextOptions` with positional values.
+     */
+    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder, Double width) {
+        this.baseName = baseName;
+        this.filesystem = filesystem;
+        this.height = height;
+        this.mapsetPath = mapsetPath;
+        this.multithreaded = multithreaded;
+        this.name = name;
+        this.projectPath = projectPath;
+        this.randomSeed = randomSeed;
+        this.storyboardFolder = storyboardFolder;
+        this.width = width;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

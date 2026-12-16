@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class DiagnoseStoryboardRequest(BaseModel):
     """
     A diagnostics request for the storyboard model.
@@ -38,6 +41,16 @@ class DiagnoseStoryboardRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        storyboard: Storyboard = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if storyboard is not _MODEL_FIELD_UNSET:
+            data["storyboard"] = storyboard
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

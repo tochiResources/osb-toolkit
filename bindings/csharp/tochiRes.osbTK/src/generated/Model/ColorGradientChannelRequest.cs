@@ -64,6 +64,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorGradientChannelRequest with its required fields.
+        /// </summary>
+        /// <param name="Stops">The Stops value.</param>
+        public ColorGradientChannelRequest(List<ColorStop> Stops)
+        {
+            this.Stops = Stops;
+        }
+
+        /// <summary>
         /// The sample count (default &#x60;16&#x60;).
         /// </summary>
         /// <value>The sample count (default &#x60;16&#x60;).</value>

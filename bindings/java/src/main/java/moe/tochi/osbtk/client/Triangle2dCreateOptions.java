@@ -32,6 +32,50 @@ public final class Triangle2dCreateOptions {
     }
 
     /**
+     * Creates options for `Triangle2dCreateOptions` with positional values.
+     */
+    public Triangle2dCreateOptions(String texturePath) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = null;
+        this.name = null;
+        this.origin = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Triangle2dCreateOptions` with positional values.
+     */
+    public Triangle2dCreateOptions(String texturePath, List<Double> bitmapSize) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.name = null;
+        this.origin = null;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Triangle2dCreateOptions` with positional values.
+     */
+    public Triangle2dCreateOptions(String texturePath, List<Double> bitmapSize, OsbOrigin origin) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.name = null;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Triangle2dCreateOptions` with positional values.
+     */
+    public Triangle2dCreateOptions(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.bitmapSize = bitmapSize;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

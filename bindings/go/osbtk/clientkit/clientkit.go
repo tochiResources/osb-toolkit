@@ -165,6 +165,19 @@ func CreateStoryboard(callback func(*osbClientRuntime.Generator) error) error {
 	return CreateStoryboardWithOptions(osbClientOptions.DefaultStoryboardOptions(), callback)
 }
 
+// CreateStoryboardWithWidth creates a runtime of width pixels and the default
+// height, runs callback with it and closes the runtime afterwards.
+func CreateStoryboardWithWidth(width float64, callback func(*osbClientRuntime.Generator) error) error {
+	return CreateStoryboardWithSize(width, 480, callback)
+}
+
+// CreateStoryboardWithSize creates a runtime of width by height pixels, runs
+// callback with it and closes the runtime afterwards.
+func CreateStoryboardWithSize(width, height float64, callback func(*osbClientRuntime.Generator) error) error {
+	options := osbClientOptions.NewStoryboardOptions(width, height)
+	return CreateStoryboardWithOptions(options, callback)
+}
+
 // CreateStoryboardWithOptions creates a runtime with options, runs callback
 // with it and closes the runtime afterwards unless options.Dispose is false,
 // including when callback returns an error or panics.

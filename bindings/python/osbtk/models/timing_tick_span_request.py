@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class TimingTickSpanRequest(BaseModel):
     """
     A runtime `Generator.timingTicks` request against the active beatmap.
@@ -39,6 +42,22 @@ class TimingTickSpanRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        snap_divisor: StrictInt = _MODEL_FIELD_UNSET,
+        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if end_time is not _MODEL_FIELD_UNSET:
+            data["end_time"] = end_time
+        if snap_divisor is not _MODEL_FIELD_UNSET:
+            data["snap_divisor"] = snap_divisor
+        if start_time is not _MODEL_FIELD_UNSET:
+            data["start_time"] = start_time
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

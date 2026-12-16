@@ -62,6 +62,15 @@ public class TimingTicksResult {
   public TimingTicksResult() {
   }
 
+  /**
+   * Creates a new {@code TimingTicksResult} with its required fields populated.
+   *
+   * @param ticks the ticks value
+   */
+  public TimingTicksResult(List<TimingTick> ticks) {
+    this.ticks = java.util.Objects.requireNonNull(ticks, "ticks");
+  }
+
   public TimingTicksResult ticks(@javax.annotation.Nonnull List<TimingTick> ticks) {
     this.ticks = ticks;
     return this;

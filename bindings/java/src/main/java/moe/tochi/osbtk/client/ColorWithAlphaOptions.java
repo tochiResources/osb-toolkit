@@ -22,6 +22,16 @@ public final class ColorWithAlphaOptions {
     }
 
     /**
+     * Creates options for `ColorWithAlphaOptions` with positional values.
+     */
+    public ColorWithAlphaOptions(Double alpha, Color4 color) {
+        java.util.Objects.requireNonNull(alpha, "alpha");
+        java.util.Objects.requireNonNull(color, "color");
+        this.alpha = alpha;
+        this.color = color;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

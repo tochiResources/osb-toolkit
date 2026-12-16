@@ -79,6 +79,21 @@ public class SubdivisionRequest {
   public SubdivisionRequest() {
   }
 
+  /**
+   * Creates a new {@code SubdivisionRequest} with its required fields populated.
+   *
+   * @param anchor the anchor value
+   * @param bitmapSize the bitmapSize value
+   * @param context the context value
+   * @param projection the projection value
+   */
+  public SubdivisionRequest(List<Double> anchor, Vector2 bitmapSize, ProjectionContext context, SpriteProjection projection) {
+    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
+    this.bitmapSize = java.util.Objects.requireNonNull(bitmapSize, "bitmapSize");
+    this.context = java.util.Objects.requireNonNull(context, "context");
+    this.projection = java.util.Objects.requireNonNull(projection, "projection");
+  }
+
   public SubdivisionRequest anchor(@javax.annotation.Nonnull List<Double> anchor) {
     this.anchor = anchor;
     return this;

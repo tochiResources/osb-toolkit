@@ -60,6 +60,15 @@ public class ChannelResult {
   public ChannelResult() {
   }
 
+  /**
+   * Creates a new {@code ChannelResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public ChannelResult(Channel2d value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public ChannelResult value(@javax.annotation.Nonnull Channel2d value) {
     this.value = value;
     return this;

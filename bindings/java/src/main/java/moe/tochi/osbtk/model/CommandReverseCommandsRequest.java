@@ -72,6 +72,19 @@ public class CommandReverseCommandsRequest {
   public CommandReverseCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandReverseCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   * @param end the end value
+   * @param start the start value
+   */
+  public CommandReverseCommandsRequest(List<StoryboardCommand> commands, Double end, Double start) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.end = java.util.Objects.requireNonNull(end, "end");
+    this.start = java.util.Objects.requireNonNull(start, "start");
+  }
+
   public CommandReverseCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

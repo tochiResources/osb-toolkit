@@ -72,6 +72,17 @@ public class TimelineAddRequest {
   public TimelineAddRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineAddRequest} with its required fields populated.
+   *
+   * @param channel the channel value
+   * @param timeline the timeline value
+   */
+  public TimelineAddRequest(Channel2d channel, TimelineTree timeline) {
+    this.channel = java.util.Objects.requireNonNull(channel, "channel");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineAddRequest channel(@javax.annotation.Nonnull Channel2d channel) {
     this.channel = channel;
     return this;

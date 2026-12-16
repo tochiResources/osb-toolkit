@@ -97,6 +97,29 @@ public class SliderData {
   public SliderData() {
   }
 
+  /**
+   * Creates a new {@code SliderData} with its required fields populated.
+   *
+   * @param controlPoints the controlPoints value
+   * @param curveType the curveType value
+   * @param pixelLength the pixelLength value
+   * @param repeatCount the repeatCount value
+   * @param repeats the repeats value
+   * @param tipPosition the tipPosition value
+   * @param travelCount the travelCount value
+   * @param travelDuration the travelDuration value
+   */
+  public SliderData(List<Vector2> controlPoints, String curveType, Double pixelLength, Integer repeatCount, Integer repeats, Vector2 tipPosition, Integer travelCount, Double travelDuration) {
+    this.controlPoints = java.util.Objects.requireNonNull(controlPoints, "controlPoints");
+    this.curveType = java.util.Objects.requireNonNull(curveType, "curveType");
+    this.pixelLength = java.util.Objects.requireNonNull(pixelLength, "pixelLength");
+    this.repeatCount = java.util.Objects.requireNonNull(repeatCount, "repeatCount");
+    this.repeats = java.util.Objects.requireNonNull(repeats, "repeats");
+    this.tipPosition = java.util.Objects.requireNonNull(tipPosition, "tipPosition");
+    this.travelCount = java.util.Objects.requireNonNull(travelCount, "travelCount");
+    this.travelDuration = java.util.Objects.requireNonNull(travelDuration, "travelDuration");
+  }
+
   public SliderData controlPoints(@javax.annotation.Nonnull List<Vector2> controlPoints) {
     this.controlPoints = controlPoints;
     return this;

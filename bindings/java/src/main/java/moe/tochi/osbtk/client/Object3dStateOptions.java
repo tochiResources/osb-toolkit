@@ -22,6 +22,16 @@ public final class Object3dStateOptions {
     }
 
     /**
+     * Creates options for `Object3dStateOptions` with positional values.
+     */
+    public Object3dStateOptions(Node3d node, Double time) {
+        java.util.Objects.requireNonNull(node, "node");
+        java.util.Objects.requireNonNull(time, "time");
+        this.node = node;
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

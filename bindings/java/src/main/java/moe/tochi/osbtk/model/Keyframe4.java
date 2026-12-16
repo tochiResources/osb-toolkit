@@ -66,6 +66,17 @@ public class Keyframe4 {
   public Keyframe4() {
   }
 
+  /**
+   * Creates a new {@code Keyframe4} with its required fields populated.
+   *
+   * @param time the time value
+   * @param value the value value
+   */
+  public Keyframe4(Double time, List<Double> value) {
+    this.time = java.util.Objects.requireNonNull(time, "time");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public Keyframe4 time(@javax.annotation.Nonnull Double time) {
     this.time = time;
     return this;

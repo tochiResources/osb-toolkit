@@ -104,6 +104,33 @@ public class OptimizeStats {
   public OptimizeStats() {
   }
 
+  /**
+   * Creates a new {@code OptimizeStats} with its required fields populated.
+   *
+   * @param commandsAfter the commandsAfter value
+   * @param commandsBefore the commandsBefore value
+   * @param deduplicated the deduplicated value
+   * @param loopsFlattened the loopsFlattened value
+   * @param merged the merged value
+   * @param removed the removed value
+   * @param split the split value
+   * @param spritesDeduplicated the spritesDeduplicated value
+   * @param spritesSorted the spritesSorted value
+   * @param triggersFlattened the triggersFlattened value
+   */
+  public OptimizeStats(Integer commandsAfter, Integer commandsBefore, Integer deduplicated, Integer loopsFlattened, Integer merged, Integer removed, Integer split, Integer spritesDeduplicated, Integer spritesSorted, Integer triggersFlattened) {
+    this.commandsAfter = java.util.Objects.requireNonNull(commandsAfter, "commandsAfter");
+    this.commandsBefore = java.util.Objects.requireNonNull(commandsBefore, "commandsBefore");
+    this.deduplicated = java.util.Objects.requireNonNull(deduplicated, "deduplicated");
+    this.loopsFlattened = java.util.Objects.requireNonNull(loopsFlattened, "loopsFlattened");
+    this.merged = java.util.Objects.requireNonNull(merged, "merged");
+    this.removed = java.util.Objects.requireNonNull(removed, "removed");
+    this.split = java.util.Objects.requireNonNull(split, "split");
+    this.spritesDeduplicated = java.util.Objects.requireNonNull(spritesDeduplicated, "spritesDeduplicated");
+    this.spritesSorted = java.util.Objects.requireNonNull(spritesSorted, "spritesSorted");
+    this.triggersFlattened = java.util.Objects.requireNonNull(triggersFlattened, "triggersFlattened");
+  }
+
   public OptimizeStats commandsAfter(@javax.annotation.Nonnull Integer commandsAfter) {
     this.commandsAfter = commandsAfter;
     return this;

@@ -58,6 +58,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineScaleRequest with its required fields.
+        /// </summary>
+        /// <param name="Factor">The Factor value.</param>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineScaleRequest(double Factor, TimelineTree Timeline)
+        {
+            this.Factor = Factor;
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The scaling anchor time.
         /// </summary>
         /// <value>The scaling anchor time.</value>

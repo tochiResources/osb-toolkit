@@ -17,6 +17,14 @@ public final class TimelineTimeRangeOptions {
     }
 
     /**
+     * Creates options for `TimelineTimeRangeOptions` with positional values.
+     */
+    public TimelineTimeRangeOptions(TimelineTree timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

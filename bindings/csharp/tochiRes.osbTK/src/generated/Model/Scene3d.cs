@@ -66,6 +66,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Scene3d with its required fields.
+        /// </summary>
+        /// <param name="Nodes">The Nodes value.</param>
+        public Scene3d(List<Node3d> Nodes)
+        {
+            this.Nodes = Nodes;
+        }
+
+        /// <summary>
         /// The legacy/single camera (used when &#x60;cameras&#x60; is empty).
         /// </summary>
         /// <value>The legacy/single camera (used when &#x60;cameras&#x60; is empty).</value>

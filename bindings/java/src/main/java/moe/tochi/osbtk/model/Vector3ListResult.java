@@ -62,6 +62,15 @@ public class Vector3ListResult {
   public Vector3ListResult() {
   }
 
+  /**
+   * Creates a new {@code Vector3ListResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public Vector3ListResult(List<Vector3> value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public Vector3ListResult value(@javax.annotation.Nonnull List<Vector3> value) {
     this.value = value;
     return this;

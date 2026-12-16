@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Camera3dState(BaseModel):
     """
     The sampled camera values needed by the orientation/subdivision algorithms.
@@ -48,6 +51,46 @@ class Camera3dState(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        aspect_ratio: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        dof_focus: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        dof_max_blur: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        dof_range: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        far_clip: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        far_fade: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        focus_distance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        near_clip: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        near_fade: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        resolution_scale: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        view_projection: Matrix4 = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if aspect_ratio is not _MODEL_FIELD_UNSET:
+            data["aspect_ratio"] = aspect_ratio
+        if dof_focus is not _MODEL_FIELD_UNSET:
+            data["dof_focus"] = dof_focus
+        if dof_max_blur is not _MODEL_FIELD_UNSET:
+            data["dof_max_blur"] = dof_max_blur
+        if dof_range is not _MODEL_FIELD_UNSET:
+            data["dof_range"] = dof_range
+        if far_clip is not _MODEL_FIELD_UNSET:
+            data["far_clip"] = far_clip
+        if far_fade is not _MODEL_FIELD_UNSET:
+            data["far_fade"] = far_fade
+        if focus_distance is not _MODEL_FIELD_UNSET:
+            data["focus_distance"] = focus_distance
+        if near_clip is not _MODEL_FIELD_UNSET:
+            data["near_clip"] = near_clip
+        if near_fade is not _MODEL_FIELD_UNSET:
+            data["near_fade"] = near_fade
+        if resolution_scale is not _MODEL_FIELD_UNSET:
+            data["resolution_scale"] = resolution_scale
+        if view_projection is not _MODEL_FIELD_UNSET:
+            data["view_projection"] = view_projection
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

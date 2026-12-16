@@ -60,6 +60,15 @@ public class ColorInvertRequest {
   public ColorInvertRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorInvertRequest} with its required fields populated.
+   *
+   * @param color the color value
+   */
+  public ColorInvertRequest(Color4 color) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorInvertRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

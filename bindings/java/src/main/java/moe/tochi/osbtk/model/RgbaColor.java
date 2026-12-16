@@ -74,6 +74,21 @@ public class RgbaColor {
   public RgbaColor() {
   }
 
+  /**
+   * Creates a new {@code RgbaColor} with its required fields populated.
+   *
+   * @param a the a value
+   * @param b the b value
+   * @param g the g value
+   * @param r the r value
+   */
+  public RgbaColor(Integer a, Integer b, Integer g, Integer r) {
+    this.a = java.util.Objects.requireNonNull(a, "a");
+    this.b = java.util.Objects.requireNonNull(b, "b");
+    this.g = java.util.Objects.requireNonNull(g, "g");
+    this.r = java.util.Objects.requireNonNull(r, "r");
+  }
+
   public RgbaColor a(@javax.annotation.Nonnull Integer a) {
     this.a = a;
     return this;

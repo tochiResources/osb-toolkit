@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CommandMergeCommandsRequest with its required fields.
+        /// </summary>
+        /// <param name="Commands">The Commands value.</param>
+        public CommandMergeCommandsRequest(List<StoryboardCommand> Commands)
+        {
+            this.Commands = Commands;
+        }
+
+        /// <summary>
         /// The input commands.
         /// </summary>
         /// <value>The input commands.</value>

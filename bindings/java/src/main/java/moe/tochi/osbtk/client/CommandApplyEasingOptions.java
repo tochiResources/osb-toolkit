@@ -34,6 +34,32 @@ public final class CommandApplyEasingOptions {
     }
 
     /**
+     * Creates options for `CommandApplyEasingOptions` with positional values.
+     */
+    public CommandApplyEasingOptions(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(easing, "easing");
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.commands = commands;
+        this.easing = easing;
+        this.kind = kind;
+        this.samples = null;
+    }
+
+    /**
+     * Creates options for `CommandApplyEasingOptions` with positional values.
+     */
+    public CommandApplyEasingOptions(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind, Integer samples) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(easing, "easing");
+        java.util.Objects.requireNonNull(kind, "kind");
+        this.commands = commands;
+        this.easing = easing;
+        this.kind = kind;
+        this.samples = samples;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

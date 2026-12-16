@@ -60,6 +60,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EasingRepeatEasingRequest with its required fields.
+        /// </summary>
+        /// <param name="Easing">The Easing value.</param>
+        /// <param name="T">The T value.</param>
+        public EasingRepeatEasingRequest(Easing Easing, double T)
+        {
+            this.Easing = Easing;
+            this.T = T;
+        }
+
+        /// <summary>
         /// The repeat count (default &#x60;2&#x60;).
         /// </summary>
         /// <value>The repeat count (default &#x60;2&#x60;).</value>

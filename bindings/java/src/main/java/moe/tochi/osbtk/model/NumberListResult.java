@@ -61,6 +61,15 @@ public class NumberListResult {
   public NumberListResult() {
   }
 
+  /**
+   * Creates a new {@code NumberListResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public NumberListResult(List<Double> value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public NumberListResult value(@javax.annotation.Nonnull List<Double> value) {
     this.value = value;
     return this;

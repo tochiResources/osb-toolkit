@@ -60,6 +60,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EasingValueRequest with its required fields.
+        /// </summary>
+        /// <param name="T">The T value.</param>
+        public EasingValueRequest(double T)
+        {
+            this.T = T;
+        }
+
+        /// <summary>
         /// A CSS-style cubic-bezier easing.
         /// </summary>
         /// <value>A CSS-style cubic-bezier easing.</value>

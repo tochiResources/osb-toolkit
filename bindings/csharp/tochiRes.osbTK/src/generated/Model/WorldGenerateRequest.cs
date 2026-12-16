@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of WorldGenerateRequest with its required fields.
+        /// </summary>
+        /// <param name="World">The World value.</param>
+        public WorldGenerateRequest(World World)
+        {
+            this.World = World;
+        }
+
+        /// <summary>
         /// The bake options.
         /// </summary>
         /// <value>The bake options.</value>

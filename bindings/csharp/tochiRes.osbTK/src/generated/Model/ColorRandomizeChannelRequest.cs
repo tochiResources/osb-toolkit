@@ -62,6 +62,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorRandomizeChannelRequest with its required fields.
+        /// </summary>
+        /// <param name="Channel">The Channel value.</param>
+        public ColorRandomizeChannelRequest(Channel2d Channel)
+        {
+            this.Channel = Channel;
+        }
+
+        /// <summary>
         /// The color keyframe channel.
         /// </summary>
         /// <value>The color keyframe channel.</value>

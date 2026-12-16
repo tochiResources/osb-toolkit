@@ -67,6 +67,15 @@ public class ColorFromSpaceRequest {
   public ColorFromSpaceRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorFromSpaceRequest} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public ColorFromSpaceRequest(List<Double> value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public ColorFromSpaceRequest space(@javax.annotation.Nullable String space) {
     this.space = space;
     return this;

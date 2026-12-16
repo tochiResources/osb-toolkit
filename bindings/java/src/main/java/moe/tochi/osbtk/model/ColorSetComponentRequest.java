@@ -76,6 +76,19 @@ public class ColorSetComponentRequest {
   public ColorSetComponentRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorSetComponentRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param component the component value
+   * @param value the value value
+   */
+  public ColorSetComponentRequest(Color4 color, Integer component, Double value) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.component = java.util.Objects.requireNonNull(component, "component");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public ColorSetComponentRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

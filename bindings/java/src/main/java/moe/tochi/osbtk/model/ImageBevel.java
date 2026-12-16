@@ -70,6 +70,19 @@ public class ImageBevel {
   public ImageBevel() {
   }
 
+  /**
+   * Creates a new {@code ImageBevel} with its required fields populated.
+   *
+   * @param highlight the highlight value
+   * @param shadow the shadow value
+   * @param strength the strength value
+   */
+  public ImageBevel(ImageColor highlight, ImageColor shadow, Integer strength) {
+    this.highlight = java.util.Objects.requireNonNull(highlight, "highlight");
+    this.shadow = java.util.Objects.requireNonNull(shadow, "shadow");
+    this.strength = java.util.Objects.requireNonNull(strength, "strength");
+  }
+
   public ImageBevel highlight(@javax.annotation.Nonnull ImageColor highlight) {
     this.highlight = highlight;
     return this;

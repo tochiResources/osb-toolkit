@@ -106,6 +106,17 @@ public class GetFftRequest {
   public GetFftRequest() {
   }
 
+  /**
+   * Creates a new {@code GetFftRequest} with its required fields populated.
+   *
+   * @param magnitudes the magnitudes value
+   * @param time the time value
+   */
+  public GetFftRequest(Integer magnitudes, Double time) {
+    this.magnitudes = java.util.Objects.requireNonNull(magnitudes, "magnitudes");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public GetFftRequest cutoff(@javax.annotation.Nullable Double cutoff) {
     this.cutoff = cutoff;
     return this;

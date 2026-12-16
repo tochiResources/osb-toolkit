@@ -17,6 +17,14 @@ public final class DiagnoseBeatmapOptions {
     }
 
     /**
+     * Creates options for `DiagnoseBeatmapOptions` with positional values.
+     */
+    public DiagnoseBeatmapOptions(Beatmap beatmap) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        this.beatmap = beatmap;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class GeneratedSpriteOutput(BaseModel):
     """
     One generated sub-sprite entry.
@@ -43,6 +46,31 @@ class GeneratedSpriteOutput(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        index: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
+        position: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        scale: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        sprite_path: StrictStr = _MODEL_FIELD_UNSET,
+        uv: List[List[Union[StrictFloat, StrictInt]]] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if index is not _MODEL_FIELD_UNSET:
+            data["index"] = index
+        if position is not _MODEL_FIELD_UNSET:
+            data["position"] = position
+        if rotation is not _MODEL_FIELD_UNSET:
+            data["rotation"] = rotation
+        if scale is not _MODEL_FIELD_UNSET:
+            data["scale"] = scale
+        if sprite_path is not _MODEL_FIELD_UNSET:
+            data["sprite_path"] = sprite_path
+        if uv is not _MODEL_FIELD_UNSET:
+            data["uv"] = uv
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

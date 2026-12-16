@@ -55,6 +55,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GroupClearRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        public GroupClearRequest(int Layer)
+        {
+            this.Layer = Layer;
+        }
+
+        /// <summary>
         /// Split/trim overlapping commands at the cut boundaries (default &#x60;true&#x60;).
         /// </summary>
         /// <value>Split/trim overlapping commands at the cut boundaries (default &#x60;true&#x60;).</value>

@@ -67,6 +67,17 @@ public class SimplifyRequest {
   public SimplifyRequest() {
   }
 
+  /**
+   * Creates a new {@code SimplifyRequest} with its required fields populated.
+   *
+   * @param points the points value
+   * @param tolerance the tolerance value
+   */
+  public SimplifyRequest(List<Vector2> points, Double tolerance) {
+    this.points = java.util.Objects.requireNonNull(points, "points");
+    this.tolerance = java.util.Objects.requireNonNull(tolerance, "tolerance");
+  }
+
   public SimplifyRequest points(@javax.annotation.Nonnull List<Vector2> points) {
     this.points = points;
     return this;

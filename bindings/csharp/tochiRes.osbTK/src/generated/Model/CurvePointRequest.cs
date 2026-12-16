@@ -58,6 +58,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CurvePointRequest with its required fields.
+        /// </summary>
+        /// <param name="Curve">The Curve value.</param>
+        /// <param name="T">The T value.</param>
+        public CurvePointRequest(CurveSpec Curve, double T)
+        {
+            this.Curve = Curve;
+            this.T = T;
+        }
+
+        /// <summary>
         /// Sample by arc length instead of the raw parameter (default &#x60;false&#x60;).
         /// </summary>
         /// <value>Sample by arc length instead of the raw parameter (default &#x60;false&#x60;).</value>

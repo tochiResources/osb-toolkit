@@ -17,6 +17,14 @@ public final class TimelineFlushOptions {
     }
 
     /**
+     * Creates options for `TimelineFlushOptions` with positional values.
+     */
+    public TimelineFlushOptions(TimelineTree timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

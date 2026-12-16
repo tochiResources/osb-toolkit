@@ -37,6 +37,66 @@ public final class CommandAlignCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandAlignCommandsOptions` with positional values.
+     */
+    public CommandAlignCommandsOptions(List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.beat = null;
+        this.commands = commands;
+        this.offset = null;
+        this.subdivision = null;
+        this.valueStep = null;
+    }
+
+    /**
+     * Creates options for `CommandAlignCommandsOptions` with positional values.
+     */
+    public CommandAlignCommandsOptions(List<StoryboardCommand> commands, Double beat) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.beat = beat;
+        this.commands = commands;
+        this.offset = null;
+        this.subdivision = null;
+        this.valueStep = null;
+    }
+
+    /**
+     * Creates options for `CommandAlignCommandsOptions` with positional values.
+     */
+    public CommandAlignCommandsOptions(List<StoryboardCommand> commands, Double beat, Double offset) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.beat = beat;
+        this.commands = commands;
+        this.offset = offset;
+        this.subdivision = null;
+        this.valueStep = null;
+    }
+
+    /**
+     * Creates options for `CommandAlignCommandsOptions` with positional values.
+     */
+    public CommandAlignCommandsOptions(List<StoryboardCommand> commands, Double beat, Double offset, Integer subdivision) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.beat = beat;
+        this.commands = commands;
+        this.offset = offset;
+        this.subdivision = subdivision;
+        this.valueStep = null;
+    }
+
+    /**
+     * Creates options for `CommandAlignCommandsOptions` with positional values.
+     */
+    public CommandAlignCommandsOptions(List<StoryboardCommand> commands, Double beat, Double offset, Integer subdivision, Double valueStep) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.beat = beat;
+        this.commands = commands;
+        this.offset = offset;
+        this.subdivision = subdivision;
+        this.valueStep = valueStep;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

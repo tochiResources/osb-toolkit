@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class CommandFlattenCommandsRequest(BaseModel):
     """
     Collapse commands to a single constant span using the chosen flatten mode.
@@ -42,6 +45,16 @@ class CommandFlattenCommandsRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if commands is not _MODEL_FIELD_UNSET:
+            data["commands"] = commands
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

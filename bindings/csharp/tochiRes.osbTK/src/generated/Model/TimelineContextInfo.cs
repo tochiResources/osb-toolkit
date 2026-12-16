@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineContextInfo with its required fields.
+        /// </summary>
+        /// <param name="DifficultyCount">The DifficultyCount value.</param>
+        /// <param name="MapsetCount">The MapsetCount value.</param>
+        public TimelineContextInfo(int DifficultyCount, int MapsetCount)
+        {
+            this.DifficultyCount = DifficultyCount;
+            this.MapsetCount = MapsetCount;
+        }
+
+        /// <summary>
         /// The active difficulty name.
         /// </summary>
         /// <value>The active difficulty name.</value>

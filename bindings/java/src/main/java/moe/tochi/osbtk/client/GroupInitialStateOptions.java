@@ -58,6 +58,156 @@ public final class GroupInitialStateOptions {
     }
 
     /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions() {
+        this.additive = null;
+        this.anchor = null;
+        this.color = null;
+        this.flipH = null;
+        this.flipV = null;
+        this.opacity = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive) {
+        this.additive = additive;
+        this.anchor = null;
+        this.color = null;
+        this.flipH = null;
+        this.flipV = null;
+        this.opacity = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive, Vector2 anchor) {
+        this.additive = additive;
+        this.anchor = anchor;
+        this.color = null;
+        this.flipH = null;
+        this.flipV = null;
+        this.opacity = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive, Vector2 anchor, Color4 color) {
+        this.additive = additive;
+        this.anchor = anchor;
+        this.color = color;
+        this.flipH = null;
+        this.flipV = null;
+        this.opacity = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH) {
+        this.additive = additive;
+        this.anchor = anchor;
+        this.color = color;
+        this.flipH = flipH;
+        this.flipV = null;
+        this.opacity = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV) {
+        this.additive = additive;
+        this.anchor = anchor;
+        this.color = color;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.opacity = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity) {
+        this.additive = additive;
+        this.anchor = anchor;
+        this.color = color;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.opacity = opacity;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity, Vector2 position) {
+        this.additive = additive;
+        this.anchor = anchor;
+        this.color = color;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.opacity = opacity;
+        this.position = position;
+        this.rotation = null;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity, Vector2 position, Double rotation) {
+        this.additive = additive;
+        this.anchor = anchor;
+        this.color = color;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.opacity = opacity;
+        this.position = position;
+        this.rotation = rotation;
+        this.scale = null;
+    }
+
+    /**
+     * Creates options for `GroupInitialStateOptions` with positional values.
+     */
+    public GroupInitialStateOptions(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity, Vector2 position, Double rotation, Vector2 scale) {
+        this.additive = additive;
+        this.anchor = anchor;
+        this.color = color;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.opacity = opacity;
+        this.position = position;
+        this.rotation = rotation;
+        this.scale = scale;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

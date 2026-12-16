@@ -72,6 +72,19 @@ public class AtlasResult {
   public AtlasResult() {
   }
 
+  /**
+   * Creates a new {@code AtlasResult} with its required fields populated.
+   *
+   * @param frames the frames value
+   * @param height the height value
+   * @param width the width value
+   */
+  public AtlasResult(List<AtlasFrame> frames, Integer height, Integer width) {
+    this.frames = java.util.Objects.requireNonNull(frames, "frames");
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public AtlasResult frames(@javax.annotation.Nonnull List<AtlasFrame> frames) {
     this.frames = frames;
     return this;

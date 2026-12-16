@@ -110,6 +110,35 @@ public class Camera3dState {
   public Camera3dState() {
   }
 
+  /**
+   * Creates a new {@code Camera3dState} with its required fields populated.
+   *
+   * @param aspectRatio the aspectRatio value
+   * @param dofFocus the dofFocus value
+   * @param dofMaxBlur the dofMaxBlur value
+   * @param dofRange the dofRange value
+   * @param farClip the farClip value
+   * @param farFade the farFade value
+   * @param focusDistance the focusDistance value
+   * @param nearClip the nearClip value
+   * @param nearFade the nearFade value
+   * @param resolutionScale the resolutionScale value
+   * @param viewProjection the viewProjection value
+   */
+  public Camera3dState(Double aspectRatio, Double dofFocus, Double dofMaxBlur, Double dofRange, Double farClip, Double farFade, Double focusDistance, Double nearClip, Double nearFade, Double resolutionScale, Matrix4 viewProjection) {
+    this.aspectRatio = java.util.Objects.requireNonNull(aspectRatio, "aspectRatio");
+    this.dofFocus = java.util.Objects.requireNonNull(dofFocus, "dofFocus");
+    this.dofMaxBlur = java.util.Objects.requireNonNull(dofMaxBlur, "dofMaxBlur");
+    this.dofRange = java.util.Objects.requireNonNull(dofRange, "dofRange");
+    this.farClip = java.util.Objects.requireNonNull(farClip, "farClip");
+    this.farFade = java.util.Objects.requireNonNull(farFade, "farFade");
+    this.focusDistance = java.util.Objects.requireNonNull(focusDistance, "focusDistance");
+    this.nearClip = java.util.Objects.requireNonNull(nearClip, "nearClip");
+    this.nearFade = java.util.Objects.requireNonNull(nearFade, "nearFade");
+    this.resolutionScale = java.util.Objects.requireNonNull(resolutionScale, "resolutionScale");
+    this.viewProjection = java.util.Objects.requireNonNull(viewProjection, "viewProjection");
+  }
+
   public Camera3dState aspectRatio(@javax.annotation.Nonnull Double aspectRatio) {
     this.aspectRatio = aspectRatio;
     return this;

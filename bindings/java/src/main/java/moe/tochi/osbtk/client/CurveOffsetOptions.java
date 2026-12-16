@@ -22,6 +22,16 @@ public final class CurveOffsetOptions {
     }
 
     /**
+     * Creates options for `CurveOffsetOptions` with positional values.
+     */
+    public CurveOffsetOptions(CurveSpec curve, Double distance) {
+        java.util.Objects.requireNonNull(curve, "curve");
+        java.util.Objects.requireNonNull(distance, "distance");
+        this.curve = curve;
+        this.distance = distance;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

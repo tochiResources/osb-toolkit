@@ -59,6 +59,15 @@ public class LayerHandle {
   public LayerHandle() {
   }
 
+  /**
+   * Creates a new {@code LayerHandle} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public LayerHandle(Integer layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
+
   public LayerHandle layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

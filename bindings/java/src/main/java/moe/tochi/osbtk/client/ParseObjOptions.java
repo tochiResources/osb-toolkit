@@ -22,6 +22,24 @@ public final class ParseObjOptions {
     }
 
     /**
+     * Creates options for `ParseObjOptions` with positional values.
+     */
+    public ParseObjOptions(String text) {
+        java.util.Objects.requireNonNull(text, "text");
+        this.parseOptions = null;
+        this.text = text;
+    }
+
+    /**
+     * Creates options for `ParseObjOptions` with positional values.
+     */
+    public ParseObjOptions(String text, ObjParseOptions parseOptions) {
+        java.util.Objects.requireNonNull(text, "text");
+        this.parseOptions = parseOptions;
+        this.text = text;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

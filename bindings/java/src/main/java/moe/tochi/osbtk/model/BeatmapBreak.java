@@ -64,6 +64,17 @@ public class BeatmapBreak {
   public BeatmapBreak() {
   }
 
+  /**
+   * Creates a new {@code BeatmapBreak} with its required fields populated.
+   *
+   * @param endTime the endTime value
+   * @param startTime the startTime value
+   */
+  public BeatmapBreak(Double endTime, Double startTime) {
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public BeatmapBreak endTime(@javax.annotation.Nonnull Double endTime) {
     this.endTime = endTime;
     return this;

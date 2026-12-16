@@ -64,6 +64,17 @@ public class SampleHandle {
   public SampleHandle() {
   }
 
+  /**
+   * Creates a new {@code SampleHandle} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param sample the sample value
+   */
+  public SampleHandle(Integer layer, Integer sample) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sample = java.util.Objects.requireNonNull(sample, "sample");
+  }
+
   public SampleHandle layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

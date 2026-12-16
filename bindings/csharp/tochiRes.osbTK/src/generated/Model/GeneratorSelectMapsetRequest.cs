@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GeneratorSelectMapsetRequest with its required fields.
+        /// </summary>
+        /// <param name="Name">The Name value.</param>
+        public GeneratorSelectMapsetRequest(string Name)
+        {
+            this.Name = Name;
+        }
+
+        /// <summary>
         /// The mapset name to activate.
         /// </summary>
         /// <value>The mapset name to activate.</value>

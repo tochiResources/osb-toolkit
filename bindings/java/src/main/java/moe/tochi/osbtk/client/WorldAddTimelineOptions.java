@@ -23,6 +23,16 @@ public final class WorldAddTimelineOptions {
     }
 
     /**
+     * Creates options for `WorldAddTimelineOptions` with positional values.
+     */
+    public WorldAddTimelineOptions(TimelineContext timeline, World world) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(world, "world");
+        this.timeline = timeline;
+        this.world = world;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

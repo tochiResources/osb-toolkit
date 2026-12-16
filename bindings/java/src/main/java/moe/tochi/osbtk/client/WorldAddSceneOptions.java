@@ -23,6 +23,16 @@ public final class WorldAddSceneOptions {
     }
 
     /**
+     * Creates options for `WorldAddSceneOptions` with positional values.
+     */
+    public WorldAddSceneOptions(Scene scene, World world) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        java.util.Objects.requireNonNull(world, "world");
+        this.scene = scene;
+        this.world = world;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

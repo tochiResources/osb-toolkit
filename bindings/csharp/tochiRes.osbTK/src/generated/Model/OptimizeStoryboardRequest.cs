@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of OptimizeStoryboardRequest with its required fields.
+        /// </summary>
+        /// <param name="Options">The Options value.</param>
+        /// <param name="Storyboard">The Storyboard value.</param>
+        public OptimizeStoryboardRequest(OptimizeOptions Options, Storyboard Storyboard)
+        {
+            this.Options = Options;
+            this.Storyboard = Storyboard;
+        }
+
+        /// <summary>
         /// Optional writer/export settings for the optimized &#x60;.osb&#x60; text.
         /// </summary>
         /// <value>Optional writer/export settings for the optimized &#x60;.osb&#x60; text.</value>

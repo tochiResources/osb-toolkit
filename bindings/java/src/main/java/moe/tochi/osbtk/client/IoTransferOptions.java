@@ -21,6 +21,16 @@ public final class IoTransferOptions {
     }
 
     /**
+     * Creates options for `IoTransferOptions` with positional values.
+     */
+    public IoTransferOptions(String from, String to) {
+        java.util.Objects.requireNonNull(from, "from");
+        java.util.Objects.requireNonNull(to, "to");
+        this.from = from;
+        this.to = to;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -65,6 +65,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorMixRequest with its required fields.
+        /// </summary>
+        /// <param name="Color">The Color value.</param>
+        /// <param name="Other">The Other value.</param>
+        public ColorMixRequest(Color4 Color, Color4 Other)
+        {
+            this.Color = Color;
+            this.Other = Other;
+        }
+
+        /// <summary>
         /// The input color.
         /// </summary>
         /// <value>The input color.</value>

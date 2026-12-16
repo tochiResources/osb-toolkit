@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of WorldTimeRequest with its required fields.
+        /// </summary>
+        /// <param name="World">The World value.</param>
+        public WorldTimeRequest(World World)
+        {
+            this.World = World;
+        }
+
+        /// <summary>
         /// The query time in milliseconds (any time when omitted).
         /// </summary>
         /// <value>The query time in milliseconds (any time when omitted).</value>

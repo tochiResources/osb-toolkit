@@ -21,6 +21,30 @@ public final class GeneratorTimelineSelectOptions {
     }
 
     /**
+     * Creates options for `GeneratorTimelineSelectOptions` with positional values.
+     */
+    public GeneratorTimelineSelectOptions() {
+        this.index = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `GeneratorTimelineSelectOptions` with positional values.
+     */
+    public GeneratorTimelineSelectOptions(Integer index) {
+        this.index = index;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `GeneratorTimelineSelectOptions` with positional values.
+     */
+    public GeneratorTimelineSelectOptions(Integer index, String name) {
+        this.index = index;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -64,6 +64,21 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteBoundsRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        /// <param name="Size">The Size value.</param>
+        /// <param name="Sprite">The Sprite value.</param>
+        /// <param name="Time">The Time value.</param>
+        public SpriteBoundsRequest(int Layer, Vector2 Size, int Sprite, double Time)
+        {
+            this.Layer = Layer;
+            this.Size = Size;
+            this.Sprite = Sprite;
+            this.Time = Time;
+        }
+
+        /// <summary>
         /// A custom storyboard bounds rectangle (defaults to the widescreen area).
         /// </summary>
         /// <value>A custom storyboard bounds rectangle (defaults to the widescreen area).</value>

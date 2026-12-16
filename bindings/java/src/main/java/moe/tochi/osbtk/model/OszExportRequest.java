@@ -66,6 +66,17 @@ public class OszExportRequest {
   public OszExportRequest() {
   }
 
+  /**
+   * Creates a new {@code OszExportRequest} with its required fields populated.
+   *
+   * @param files the files value
+   * @param output the output value
+   */
+  public OszExportRequest(List<String> files, String output) {
+    this.files = java.util.Objects.requireNonNull(files, "files");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+  }
+
   public OszExportRequest files(@javax.annotation.Nonnull List<String> files) {
     this.files = files;
     return this;

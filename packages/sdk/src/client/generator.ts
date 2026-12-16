@@ -28,17 +28,42 @@ function generatorOptions(
   };
 }
 
-async function createScopedStoryboard<T>(
-  optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
-  maybeCallback: StoryboardCallback<T> | undefined,
-  configuration: Configuration | undefined
-): Promise<T> {
-  const callback = typeof optionsOrCallback === 'function' ? optionsOrCallback : maybeCallback;
+type StoryboardArgument<T> = StoryboardCallback<T> | StoryboardOptions | number;
+
+function resolveStoryboardArguments<T>(
+  first: StoryboardArgument<T>,
+  second?: StoryboardCallback<T> | number,
+  third?: StoryboardCallback<T>
+): { options: StoryboardOptions; callback: StoryboardCallback<T> } {
+  let options: StoryboardOptions = {};
+  let callback: StoryboardCallback<T> | undefined;
+  if (typeof first === 'function') {
+    callback = first;
+  } else if (typeof first === 'number') {
+    options = { width: first };
+    if (typeof second === 'number') {
+      options.height = second;
+      callback = third;
+    } else {
+      callback = second as StoryboardCallback<T> | undefined;
+    }
+  } else {
+    options = first ?? {};
+    callback = second as StoryboardCallback<T> | undefined;
+  }
   if (typeof callback !== 'function') {
     throw new TypeError('createStoryboard requires a callback function');
   }
-  const options: StoryboardOptions =
-    typeof optionsOrCallback === 'function' ? {} : (optionsOrCallback ?? {});
+  return { options, callback };
+}
+
+async function createScopedStoryboard<T>(
+  configuration: Configuration | undefined,
+  first: StoryboardArgument<T>,
+  second?: StoryboardCallback<T> | number,
+  third?: StoryboardCallback<T>
+): Promise<T> {
+  const { options, callback } = resolveStoryboardArguments(first, second, third);
   resolveFilesystem(options.filesystem);
   const generator = new Generator(generatorOptions(options, configuration));
   try {
@@ -54,28 +79,36 @@ async function createScopedStoryboard<T>(
  * Creates a live storyboard generator, runs `callback` with it and always
  * disposes the generator afterwards, including when the callback throws or
  * rejects. Returns the callback's result so the built model (or another derived
- * value) can escape the scope; pass `options` to set the global generator
- * options such as the storyboard resolution.
+ * value) can escape the scope; pass `options` (or `width`/`height`) to set the
+ * global generator options such as the storyboard resolution.
  */
 export function createStoryboard<T>(callback: StoryboardCallback<T>): Promise<T>;
+export function createStoryboard<T>(width: number, callback: StoryboardCallback<T>): Promise<T>;
+export function createStoryboard<T>(
+  width: number,
+  height: number,
+  callback: StoryboardCallback<T>
+): Promise<T>;
 export function createStoryboard<T>(
   options: StoryboardOptions,
   callback: StoryboardCallback<T>
 ): Promise<T>;
 export async function createStoryboard<T>(
-  optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
-  maybeCallback?: StoryboardCallback<T>
+  first: StoryboardArgument<T>,
+  second?: StoryboardCallback<T> | number,
+  third?: StoryboardCallback<T>
 ): Promise<T> {
-  return createScopedStoryboard(optionsOrCallback, maybeCallback, undefined);
+  return createScopedStoryboard(undefined, first, second, third);
 }
 
 /** Internal factory-backed form used by `client.create` with fallback configuration. */
 export function createStoryboardWithConfiguration<T>(
   configuration: Configuration | undefined,
-  optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
-  maybeCallback?: StoryboardCallback<T>
+  first: StoryboardArgument<T>,
+  second?: StoryboardCallback<T> | number,
+  third?: StoryboardCallback<T>
 ): Promise<T> {
-  return createScopedStoryboard(optionsOrCallback, maybeCallback, configuration);
+  return createScopedStoryboard(configuration, first, second, third);
 }
 
 /**

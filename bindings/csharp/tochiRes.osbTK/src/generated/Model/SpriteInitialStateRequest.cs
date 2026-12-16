@@ -84,6 +84,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteInitialStateRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        /// <param name="Sprite">The Sprite value.</param>
+        public SpriteInitialStateRequest(int Layer, int Sprite)
+        {
+            this.Layer = Layer;
+            this.Sprite = Sprite;
+        }
+
+        /// <summary>
         /// The new initial additive flag.
         /// </summary>
         /// <value>The new initial additive flag.</value>

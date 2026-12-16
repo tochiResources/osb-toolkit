@@ -60,6 +60,15 @@ public class KeyframeTransformResult {
   public KeyframeTransformResult() {
   }
 
+  /**
+   * Creates a new {@code KeyframeTransformResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public KeyframeTransformResult(KeyframeTransformValue value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public KeyframeTransformResult value(@javax.annotation.Nonnull KeyframeTransformValue value) {
     this.value = value;
     return this;

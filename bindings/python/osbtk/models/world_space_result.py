@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class WorldSpaceResult(BaseModel):
     """
     The resolved world space shared by DOF, LOD and cameras.
@@ -48,6 +51,43 @@ class WorldSpaceResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        dof_focus: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        dof_max_blur: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        dof_range: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        far_clip: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        lod_distances: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        lod_levels: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        near_clip: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        scale: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        scene_size: Vector3 = _MODEL_FIELD_UNSET,
+        size: Vector3 = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if dof_focus is not _MODEL_FIELD_UNSET:
+            data["dof_focus"] = dof_focus
+        if dof_max_blur is not _MODEL_FIELD_UNSET:
+            data["dof_max_blur"] = dof_max_blur
+        if dof_range is not _MODEL_FIELD_UNSET:
+            data["dof_range"] = dof_range
+        if far_clip is not _MODEL_FIELD_UNSET:
+            data["far_clip"] = far_clip
+        if lod_distances is not _MODEL_FIELD_UNSET:
+            data["lod_distances"] = lod_distances
+        if lod_levels is not _MODEL_FIELD_UNSET:
+            data["lod_levels"] = lod_levels
+        if near_clip is not _MODEL_FIELD_UNSET:
+            data["near_clip"] = near_clip
+        if scale is not _MODEL_FIELD_UNSET:
+            data["scale"] = scale
+        if scene_size is not _MODEL_FIELD_UNSET:
+            data["scene_size"] = scene_size
+        if size is not _MODEL_FIELD_UNSET:
+            data["size"] = size
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

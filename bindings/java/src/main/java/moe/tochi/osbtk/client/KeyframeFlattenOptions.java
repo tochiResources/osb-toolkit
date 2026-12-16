@@ -44,6 +44,90 @@ public final class KeyframeFlattenOptions {
     }
 
     /**
+     * Creates options for `KeyframeFlattenOptions` with positional values.
+     */
+    public KeyframeFlattenOptions() {
+        this.axis = null;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.mode = null;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `KeyframeFlattenOptions` with positional values.
+     */
+    public KeyframeFlattenOptions(String axis) {
+        this.axis = axis;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.mode = null;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `KeyframeFlattenOptions` with positional values.
+     */
+    public KeyframeFlattenOptions(String axis, Channel2d channel) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = null;
+        this.kind = null;
+        this.mode = null;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `KeyframeFlattenOptions` with positional values.
+     */
+    public KeyframeFlattenOptions(String axis, Channel2d channel, List<StoryboardCommand> commands) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = null;
+        this.mode = null;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `KeyframeFlattenOptions` with positional values.
+     */
+    public KeyframeFlattenOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.mode = null;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `KeyframeFlattenOptions` with positional values.
+     */
+    public KeyframeFlattenOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.mode = mode;
+        this.value = null;
+    }
+
+    /**
+     * Creates options for `KeyframeFlattenOptions` with positional values.
+     */
+    public KeyframeFlattenOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.mode = mode;
+        this.value = value;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

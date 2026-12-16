@@ -55,6 +55,7 @@ import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.RenderShapesRequest;
+import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.Scene3d;
 import moe.tochi.osbtk.model.SimplifyRequest;
@@ -633,6 +634,24 @@ public final class osb {
         public static moe.tochi.osbtk.model.Storyboard createStoryboard(StoryboardAction action)
                 throws Exception {
             return createStoryboard(StoryboardOptions.defaults(), action);
+        }
+
+        /**
+         * Creates a runtime of {@code width} pixels and the default height, runs
+         * {@code action} with it and always closes the runtime afterwards.
+         */
+        public static moe.tochi.osbtk.model.Storyboard createStoryboard(
+                double width, StoryboardAction action) throws Exception {
+            return createStoryboard(width, 480.0, action);
+        }
+
+        /**
+         * Creates a runtime of {@code width} by {@code height} pixels, runs
+         * {@code action} with it and always closes the runtime afterwards.
+         */
+        public static moe.tochi.osbtk.model.Storyboard createStoryboard(
+                double width, double height, StoryboardAction action) throws Exception {
+            return createStoryboard(new StoryboardOptions(width, height), action);
         }
 
         /**
@@ -1330,6 +1349,11 @@ public final class osb {
                 throws ApiException {
             return moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(options, text);
         }
+
+        /** Optimizes an `.osb` storyboard with default options. */
+        public static OptimizeResult optimizeOsb(String text) throws ApiException {
+            return optimizeOsb(text, new OptimizeOptions());
+        }
     }
 
     /** The image library: decode/encode and processing. */
@@ -1346,6 +1370,11 @@ public final class osb {
         public static ImageInfo process(String path, String output, ImageOptions options)
                 throws ApiException {
             return moe.tochi.osbtk.client.libraries.Image.process(options, output, path);
+        }
+
+        /** Processes an image with default options. */
+        public static ImageInfo process(String path, String output) throws ApiException {
+            return process(path, output, new ImageOptions());
         }
     }
 
@@ -1369,6 +1398,17 @@ public final class osb {
                     request.getShapes(),
                     request.getOutput(),
                     request.getBackground());
+        }
+
+        /** Renders primitive shapes to a new image from the required fields. */
+        public static ImageInfo renderShapes(
+                int width, int height, List<Shape> shapes, String output) throws ApiException {
+            return renderShapes(
+                    new RenderShapesRequest()
+                            .width(width)
+                            .height(height)
+                            .shapes(shapes)
+                            .output(output));
         }
     }
 
@@ -1398,6 +1438,12 @@ public final class osb {
                             .build());
         }
 
+        /** Extracts frames from a video into a directory from the required fields. */
+        public static FrameResult extractFrames(String input, String outputDir)
+                throws ApiException {
+            return extractFrames(new ExtractFramesRequest().input(input).outputDir(outputDir));
+        }
+
         /** Encodes an image sequence into a video. */
         public static MediaInfo encodeVideo(EncodeVideoRequest request) throws ApiException {
             return moe.tochi.osbtk.client.libraries.Media.encodeVideo(
@@ -1411,9 +1457,24 @@ public final class osb {
                             .build());
         }
 
+        /** Encodes an image sequence into a video from the required fields. */
+        public static MediaInfo encodeVideo(String inputPattern, String output, double fps)
+                throws ApiException {
+            return encodeVideo(
+                    new EncodeVideoRequest()
+                            .inputPattern(inputPattern)
+                            .output(output)
+                            .fps(fps));
+        }
+
         /** Extracts the audio track of a media file. */
         public static void extractAudio(ExtractAudioRequest request) throws ApiException {
             moe.tochi.osbtk.client.libraries.Media.extractAudio(request.getInput(), request.getOutput());
+        }
+
+        /** Extracts the audio track of a media file from the required fields. */
+        public static void extractAudio(String input, String output) throws ApiException {
+            moe.tochi.osbtk.client.libraries.Media.extractAudio(input, output);
         }
     }
 

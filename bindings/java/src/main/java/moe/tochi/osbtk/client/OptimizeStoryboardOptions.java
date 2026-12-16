@@ -29,6 +29,28 @@ public final class OptimizeStoryboardOptions {
     }
 
     /**
+     * Creates options for `OptimizeStoryboardOptions` with positional values.
+     */
+    public OptimizeStoryboardOptions(OptimizeOptions options, Storyboard storyboard) {
+        java.util.Objects.requireNonNull(options, "options");
+        java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.exportSettings = null;
+        this.options = options;
+        this.storyboard = storyboard;
+    }
+
+    /**
+     * Creates options for `OptimizeStoryboardOptions` with positional values.
+     */
+    public OptimizeStoryboardOptions(OptimizeOptions options, Storyboard storyboard, ExportSettings exportSettings) {
+        java.util.Objects.requireNonNull(options, "options");
+        java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.exportSettings = exportSettings;
+        this.options = options;
+        this.storyboard = storyboard;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

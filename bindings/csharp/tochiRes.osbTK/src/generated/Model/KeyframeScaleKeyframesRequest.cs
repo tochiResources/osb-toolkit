@@ -62,6 +62,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of KeyframeScaleKeyframesRequest with its required fields.
+        /// </summary>
+        /// <param name="Factor">The Factor value.</param>
+        public KeyframeScaleKeyframesRequest(double Factor)
+        {
+            this.Factor = Factor;
+        }
+
+        /// <summary>
         /// The keyframe channel to transform.
         /// </summary>
         /// <value>The keyframe channel to transform.</value>

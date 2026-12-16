@@ -64,6 +64,17 @@ public class GroupTimeRequest {
   public GroupTimeRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupTimeRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param time the time value
+   */
+  public GroupTimeRequest(Integer layer, Double time) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public GroupTimeRequest layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

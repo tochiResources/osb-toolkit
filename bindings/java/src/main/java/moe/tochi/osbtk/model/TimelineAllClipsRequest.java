@@ -60,6 +60,15 @@ public class TimelineAllClipsRequest {
   public TimelineAllClipsRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineAllClipsRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   */
+  public TimelineAllClipsRequest(TimelineTree timeline) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineAllClipsRequest timeline(@javax.annotation.Nonnull TimelineTree timeline) {
     this.timeline = timeline;
     return this;

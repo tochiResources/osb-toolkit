@@ -21,6 +21,24 @@ public final class MathOptions {
     }
 
     /**
+     * Creates options for `MathOptions` with positional values.
+     */
+    public MathOptions(String name) {
+        java.util.Objects.requireNonNull(name, "name");
+        this.args = null;
+        this.name = name;
+    }
+
+    /**
+     * Creates options for `MathOptions` with positional values.
+     */
+    public MathOptions(String name, List<Object> args) {
+        java.util.Objects.requireNonNull(name, "name");
+        this.args = args;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -26,6 +26,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ColorApplyChannelRequest(BaseModel):
     """
     Apply a named color operation to every keyframe in a color channel.
@@ -49,6 +52,19 @@ class ColorApplyChannelRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        channel: Channel2d = _MODEL_FIELD_UNSET,
+        op: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if channel is not _MODEL_FIELD_UNSET:
+            data["channel"] = channel
+        if op is not _MODEL_FIELD_UNSET:
+            data["op"] = op
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

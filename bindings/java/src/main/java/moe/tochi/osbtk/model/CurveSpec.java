@@ -79,6 +79,17 @@ public class CurveSpec {
   public CurveSpec() {
   }
 
+  /**
+   * Creates a new {@code CurveSpec} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param points the points value
+   */
+  public CurveSpec(CurveKind kind, List<Vector2> points) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.points = java.util.Objects.requireNonNull(points, "points");
+  }
+
   public CurveSpec degree(@javax.annotation.Nullable Integer degree) {
     this.degree = degree;
     return this;

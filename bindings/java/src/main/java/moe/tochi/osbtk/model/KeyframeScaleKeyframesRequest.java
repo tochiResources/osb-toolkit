@@ -80,6 +80,15 @@ public class KeyframeScaleKeyframesRequest {
   public KeyframeScaleKeyframesRequest() {
   }
 
+  /**
+   * Creates a new {@code KeyframeScaleKeyframesRequest} with its required fields populated.
+   *
+   * @param factor the factor value
+   */
+  public KeyframeScaleKeyframesRequest(Double factor) {
+    this.factor = java.util.Objects.requireNonNull(factor, "factor");
+  }
+
   public KeyframeScaleKeyframesRequest channel(@javax.annotation.Nullable Channel2d channel) {
     this.channel = channel;
     return this;

@@ -26,6 +26,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class SpriteGenerateRequest(BaseModel):
     """
     Generate procedural sprite resources and return the manifest of written files.
@@ -45,6 +48,31 @@ class SpriteGenerateRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        anchor: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        bitmap_size: Vector2 = _MODEL_FIELD_UNSET,
+        context: ProjectionContext = _MODEL_FIELD_UNSET,
+        out_dir: StrictStr = _MODEL_FIELD_UNSET,
+        projection: SpriteProjection = _MODEL_FIELD_UNSET,
+        source_path: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if anchor is not _MODEL_FIELD_UNSET:
+            data["anchor"] = anchor
+        if bitmap_size is not _MODEL_FIELD_UNSET:
+            data["bitmap_size"] = bitmap_size
+        if context is not _MODEL_FIELD_UNSET:
+            data["context"] = context
+        if out_dir is not _MODEL_FIELD_UNSET:
+            data["out_dir"] = out_dir
+        if projection is not _MODEL_FIELD_UNSET:
+            data["projection"] = projection
+        if source_path is not _MODEL_FIELD_UNSET:
+            data["source_path"] = source_path
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

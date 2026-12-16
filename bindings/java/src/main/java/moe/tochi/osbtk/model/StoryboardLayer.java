@@ -84,6 +84,23 @@ public class StoryboardLayer {
   public StoryboardLayer() {
   }
 
+  /**
+   * Creates a new {@code StoryboardLayer} with its required fields populated.
+   *
+   * @param identifier the identifier value
+   * @param osbLayer the osbLayer value
+   * @param reverseDepth the reverseDepth value
+   * @param samples the samples value
+   * @param sprites the sprites value
+   */
+  public StoryboardLayer(String identifier, OsbLayer osbLayer, Boolean reverseDepth, List<StoryboardSample> samples, List<StoryboardSprite> sprites) {
+    this.identifier = java.util.Objects.requireNonNull(identifier, "identifier");
+    this.osbLayer = java.util.Objects.requireNonNull(osbLayer, "osbLayer");
+    this.reverseDepth = java.util.Objects.requireNonNull(reverseDepth, "reverseDepth");
+    this.samples = java.util.Objects.requireNonNull(samples, "samples");
+    this.sprites = java.util.Objects.requireNonNull(sprites, "sprites");
+  }
+
   public StoryboardLayer identifier(@javax.annotation.Nonnull String identifier) {
     this.identifier = identifier;
     return this;

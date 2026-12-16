@@ -27,6 +27,36 @@ public final class CommandDuplicateCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandDuplicateCommandsOptions` with positional values.
+     */
+    public CommandDuplicateCommandsOptions(List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.count = null;
+        this.offset = null;
+    }
+
+    /**
+     * Creates options for `CommandDuplicateCommandsOptions` with positional values.
+     */
+    public CommandDuplicateCommandsOptions(List<StoryboardCommand> commands, Integer count) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.count = count;
+        this.offset = null;
+    }
+
+    /**
+     * Creates options for `CommandDuplicateCommandsOptions` with positional values.
+     */
+    public CommandDuplicateCommandsOptions(List<StoryboardCommand> commands, Integer count, Double offset) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        this.commands = commands;
+        this.count = count;
+        this.offset = offset;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

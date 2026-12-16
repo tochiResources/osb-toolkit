@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class IoWriteResult(BaseModel):
     """
     The result of writing raw bytes: whether the content was persisted, the resolved path and the bytes that were written.
@@ -40,6 +43,22 @@ class IoWriteResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        content: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
+        filepath: StrictStr = _MODEL_FIELD_UNSET,
+        written: StrictBool = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if content is not _MODEL_FIELD_UNSET:
+            data["content"] = content
+        if filepath is not _MODEL_FIELD_UNSET:
+            data["filepath"] = filepath
+        if written is not _MODEL_FIELD_UNSET:
+            data["written"] = written
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

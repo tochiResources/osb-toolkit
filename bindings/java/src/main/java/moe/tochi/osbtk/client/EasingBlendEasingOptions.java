@@ -32,6 +32,32 @@ public final class EasingBlendEasingOptions {
     }
 
     /**
+     * Creates options for `EasingBlendEasingOptions` with positional values.
+     */
+    public EasingBlendEasingOptions(Easing a, Easing b, Double t) {
+        java.util.Objects.requireNonNull(a, "a");
+        java.util.Objects.requireNonNull(b, "b");
+        java.util.Objects.requireNonNull(t, "t");
+        this.a = a;
+        this.amount = null;
+        this.b = b;
+        this.t = t;
+    }
+
+    /**
+     * Creates options for `EasingBlendEasingOptions` with positional values.
+     */
+    public EasingBlendEasingOptions(Easing a, Easing b, Double t, Double amount) {
+        java.util.Objects.requireNonNull(a, "a");
+        java.util.Objects.requireNonNull(b, "b");
+        java.util.Objects.requireNonNull(t, "t");
+        this.a = a;
+        this.amount = amount;
+        this.b = b;
+        this.t = t;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

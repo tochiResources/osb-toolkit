@@ -33,6 +33,42 @@ public final class CreateSpriteOptions {
     }
 
     /**
+     * Creates options for `CreateSpriteOptions` with positional values.
+     */
+    public CreateSpriteOptions(String path, OsbOrigin origin) {
+        java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(origin, "origin");
+        this.layer = null;
+        this.origin = origin;
+        this.path = path;
+        this.position = null;
+    }
+
+    /**
+     * Creates options for `CreateSpriteOptions` with positional values.
+     */
+    public CreateSpriteOptions(String path, OsbOrigin origin, Vector2 position) {
+        java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(origin, "origin");
+        this.layer = null;
+        this.origin = origin;
+        this.path = path;
+        this.position = position;
+    }
+
+    /**
+     * Creates options for `CreateSpriteOptions` with positional values.
+     */
+    public CreateSpriteOptions(String path, OsbOrigin origin, Vector2 position, String layer) {
+        java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(origin, "origin");
+        this.layer = layer;
+        this.origin = origin;
+        this.path = path;
+        this.position = position;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

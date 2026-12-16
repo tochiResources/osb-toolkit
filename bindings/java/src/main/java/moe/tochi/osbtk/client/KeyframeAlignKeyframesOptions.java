@@ -44,6 +44,90 @@ public final class KeyframeAlignKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeAlignKeyframesOptions` with positional values.
+     */
+    public KeyframeAlignKeyframesOptions() {
+        this.beat = null;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.offset = null;
+        this.subdivision = null;
+    }
+
+    /**
+     * Creates options for `KeyframeAlignKeyframesOptions` with positional values.
+     */
+    public KeyframeAlignKeyframesOptions(Double beat) {
+        this.beat = beat;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.offset = null;
+        this.subdivision = null;
+    }
+
+    /**
+     * Creates options for `KeyframeAlignKeyframesOptions` with positional values.
+     */
+    public KeyframeAlignKeyframesOptions(Double beat, Channel2d channel) {
+        this.beat = beat;
+        this.channel = channel;
+        this.commands = null;
+        this.kind = null;
+        this.offset = null;
+        this.subdivision = null;
+    }
+
+    /**
+     * Creates options for `KeyframeAlignKeyframesOptions` with positional values.
+     */
+    public KeyframeAlignKeyframesOptions(Double beat, Channel2d channel, List<StoryboardCommand> commands) {
+        this.beat = beat;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = null;
+        this.offset = null;
+        this.subdivision = null;
+    }
+
+    /**
+     * Creates options for `KeyframeAlignKeyframesOptions` with positional values.
+     */
+    public KeyframeAlignKeyframesOptions(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        this.beat = beat;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.offset = null;
+        this.subdivision = null;
+    }
+
+    /**
+     * Creates options for `KeyframeAlignKeyframesOptions` with positional values.
+     */
+    public KeyframeAlignKeyframesOptions(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double offset) {
+        this.beat = beat;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.offset = offset;
+        this.subdivision = null;
+    }
+
+    /**
+     * Creates options for `KeyframeAlignKeyframesOptions` with positional values.
+     */
+    public KeyframeAlignKeyframesOptions(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double offset, Integer subdivision) {
+        this.beat = beat;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.offset = offset;
+        this.subdivision = subdivision;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

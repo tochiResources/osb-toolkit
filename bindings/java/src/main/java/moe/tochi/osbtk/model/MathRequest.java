@@ -66,6 +66,15 @@ public class MathRequest {
   public MathRequest() {
   }
 
+  /**
+   * Creates a new {@code MathRequest} with its required fields populated.
+   *
+   * @param name the name value
+   */
+  public MathRequest(String name) {
+    this.name = java.util.Objects.requireNonNull(name, "name");
+  }
+
   public MathRequest args(@javax.annotation.Nullable List<Object> args) {
     this.args = args;
     return this;

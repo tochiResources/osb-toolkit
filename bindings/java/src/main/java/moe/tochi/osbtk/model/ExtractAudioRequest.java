@@ -64,6 +64,17 @@ public class ExtractAudioRequest {
   public ExtractAudioRequest() {
   }
 
+  /**
+   * Creates a new {@code ExtractAudioRequest} with its required fields populated.
+   *
+   * @param input the input value
+   * @param output the output value
+   */
+  public ExtractAudioRequest(String input, String output) {
+    this.input = java.util.Objects.requireNonNull(input, "input");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+  }
+
   public ExtractAudioRequest input(@javax.annotation.Nonnull String input) {
     this.input = input;
     return this;

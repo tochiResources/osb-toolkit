@@ -60,6 +60,15 @@ public class BeatmapValueRequest {
   public BeatmapValueRequest() {
   }
 
+  /**
+   * Creates a new {@code BeatmapValueRequest} with its required fields populated.
+   *
+   * @param beatmap the beatmap value
+   */
+  public BeatmapValueRequest(Beatmap beatmap) {
+    this.beatmap = java.util.Objects.requireNonNull(beatmap, "beatmap");
+  }
+
   public BeatmapValueRequest beatmap(@javax.annotation.Nonnull Beatmap beatmap) {
     this.beatmap = beatmap;
     return this;

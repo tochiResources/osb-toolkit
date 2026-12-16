@@ -59,6 +59,23 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EasingAmplifyBezierRequest with its required fields.
+        /// </summary>
+        /// <param name="T">The T value.</param>
+        /// <param name="X1">The X1 value.</param>
+        /// <param name="X2">The X2 value.</param>
+        /// <param name="Y1">The Y1 value.</param>
+        /// <param name="Y2">The Y2 value.</param>
+        public EasingAmplifyBezierRequest(double T, double X1, double X2, double Y1, double Y2)
+        {
+            this.T = T;
+            this.X1 = X1;
+            this.X2 = X2;
+            this.Y1 = Y1;
+            this.Y2 = Y2;
+        }
+
+        /// <summary>
         /// The amplification amount (default &#x60;2&#x60;).
         /// </summary>
         /// <value>The amplification amount (default &#x60;2&#x60;).</value>

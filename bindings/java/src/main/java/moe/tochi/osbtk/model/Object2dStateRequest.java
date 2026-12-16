@@ -65,6 +65,17 @@ public class Object2dStateRequest {
   public Object2dStateRequest() {
   }
 
+  /**
+   * Creates a new {@code Object2dStateRequest} with its required fields populated.
+   *
+   * @param node the node value
+   * @param time the time value
+   */
+  public Object2dStateRequest(Node2d node, Double time) {
+    this.node = java.util.Objects.requireNonNull(node, "node");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public Object2dStateRequest node(@javax.annotation.Nonnull Node2d node) {
     this.node = node;
     return this;

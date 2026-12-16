@@ -64,6 +64,17 @@ public class GroupAddIndexRequest {
   public GroupAddIndexRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupAddIndexRequest} with its required fields populated.
+   *
+   * @param index the index value
+   * @param layer the layer value
+   */
+  public GroupAddIndexRequest(Double index, Integer layer) {
+    this.index = java.util.Objects.requireNonNull(index, "index");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
+
   public GroupAddIndexRequest index(@javax.annotation.Nonnull Double index) {
     this.index = index;
     return this;

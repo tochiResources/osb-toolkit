@@ -59,6 +59,15 @@ public class EasingResult {
   public EasingResult() {
   }
 
+  /**
+   * Creates a new {@code EasingResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public EasingResult(Double value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public EasingResult value(@javax.annotation.Nonnull Double value) {
     this.value = value;
     return this;

@@ -85,6 +85,21 @@ public class MediaInfo {
   public MediaInfo() {
   }
 
+  /**
+   * Creates a new {@code MediaInfo} with its required fields populated.
+   *
+   * @param duration the duration value
+   * @param format the format value
+   * @param height the height value
+   * @param width the width value
+   */
+  public MediaInfo(Double duration, String format, Integer height, Integer width) {
+    this.duration = java.util.Objects.requireNonNull(duration, "duration");
+    this.format = java.util.Objects.requireNonNull(format, "format");
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public MediaInfo audioCodec(@javax.annotation.Nullable String audioCodec) {
     this.audioCodec = audioCodec;
     return this;

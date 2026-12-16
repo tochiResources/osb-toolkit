@@ -60,6 +60,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GeneratorAssignDifficultyRequest with its required fields.
+        /// </summary>
+        /// <param name="Beatmap">The Beatmap value.</param>
+        public GeneratorAssignDifficultyRequest(Beatmap Beatmap)
+        {
+            this.Beatmap = Beatmap;
+        }
+
+        /// <summary>
         /// The &#x60;.osu&#x60; beatmap difficulty to assign.
         /// </summary>
         /// <value>The &#x60;.osu&#x60; beatmap difficulty to assign.</value>

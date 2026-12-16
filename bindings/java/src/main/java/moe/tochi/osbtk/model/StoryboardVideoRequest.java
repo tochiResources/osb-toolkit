@@ -120,6 +120,23 @@ public class StoryboardVideoRequest {
   public StoryboardVideoRequest() {
   }
 
+  /**
+   * Creates a new {@code StoryboardVideoRequest} with its required fields populated.
+   *
+   * @param height the height value
+   * @param output the output value
+   * @param resourceDir the resourceDir value
+   * @param text the text value
+   * @param width the width value
+   */
+  public StoryboardVideoRequest(Integer height, String output, String resourceDir, String text, Integer width) {
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+    this.resourceDir = java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    this.text = java.util.Objects.requireNonNull(text, "text");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public StoryboardVideoRequest audioPath(@javax.annotation.Nullable String audioPath) {
     this.audioPath = audioPath;
     return this;

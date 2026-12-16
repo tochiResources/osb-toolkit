@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class GeneratorContextInfo(BaseModel):
     """
     The generator context's paths, metadata, RNG seed, dependencies and log.
@@ -48,6 +51,49 @@ class GeneratorContextInfo(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        asset_path: StrictStr = _MODEL_FIELD_UNSET,
+        audio_duration: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        audio_sample_rate: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        base_name: StrictStr = _MODEL_FIELD_UNSET,
+        dependencies: List[StrictStr] = _MODEL_FIELD_UNSET,
+        log: StrictStr = _MODEL_FIELD_UNSET,
+        mapset_path: StrictStr = _MODEL_FIELD_UNSET,
+        multithreaded: StrictBool = _MODEL_FIELD_UNSET,
+        name: StrictStr = _MODEL_FIELD_UNSET,
+        project_path: StrictStr = _MODEL_FIELD_UNSET,
+        random_seed: StrictInt = _MODEL_FIELD_UNSET,
+        storyboard_folder: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if asset_path is not _MODEL_FIELD_UNSET:
+            data["asset_path"] = asset_path
+        if audio_duration is not _MODEL_FIELD_UNSET:
+            data["audio_duration"] = audio_duration
+        if audio_sample_rate is not _MODEL_FIELD_UNSET:
+            data["audio_sample_rate"] = audio_sample_rate
+        if base_name is not _MODEL_FIELD_UNSET:
+            data["base_name"] = base_name
+        if dependencies is not _MODEL_FIELD_UNSET:
+            data["dependencies"] = dependencies
+        if log is not _MODEL_FIELD_UNSET:
+            data["log"] = log
+        if mapset_path is not _MODEL_FIELD_UNSET:
+            data["mapset_path"] = mapset_path
+        if multithreaded is not _MODEL_FIELD_UNSET:
+            data["multithreaded"] = multithreaded
+        if name is not _MODEL_FIELD_UNSET:
+            data["name"] = name
+        if project_path is not _MODEL_FIELD_UNSET:
+            data["project_path"] = project_path
+        if random_seed is not _MODEL_FIELD_UNSET:
+            data["random_seed"] = random_seed
+        if storyboard_folder is not _MODEL_FIELD_UNSET:
+            data["storyboard_folder"] = storyboard_folder
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

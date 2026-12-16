@@ -27,6 +27,28 @@ public final class ColorScaleOptions {
     }
 
     /**
+     * Creates options for `ColorScaleOptions` with positional values.
+     */
+    public ColorScaleOptions(Color4 color, List<Double> factor) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.color = color;
+        this.factor = factor;
+        this.space = null;
+    }
+
+    /**
+     * Creates options for `ColorScaleOptions` with positional values.
+     */
+    public ColorScaleOptions(Color4 color, List<Double> factor, String space) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.color = color;
+        this.factor = factor;
+        this.space = space;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

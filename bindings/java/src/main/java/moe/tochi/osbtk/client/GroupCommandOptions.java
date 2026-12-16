@@ -67,6 +67,146 @@ public final class GroupCommandOptions {
     }
 
     /**
+     * Creates options for `GroupCommandOptions` with positional values.
+     */
+    public GroupCommandOptions(String kind, Double startTime, Double endTime, Easing easing) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.cubicBezier = null;
+        this.easing = easing;
+        this.end = null;
+        this.endTime = endTime;
+        this.endValue = null;
+        this.kind = kind;
+        this.parameter = null;
+        this.start = null;
+        this.startTime = startTime;
+        this.startValue = null;
+    }
+
+    /**
+     * Creates options for `GroupCommandOptions` with positional values.
+     */
+    public GroupCommandOptions(String kind, Double startTime, Double endTime, Easing easing, Object start) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.cubicBezier = null;
+        this.easing = easing;
+        this.end = null;
+        this.endTime = endTime;
+        this.endValue = null;
+        this.kind = kind;
+        this.parameter = null;
+        this.start = start;
+        this.startTime = startTime;
+        this.startValue = null;
+    }
+
+    /**
+     * Creates options for `GroupCommandOptions` with positional values.
+     */
+    public GroupCommandOptions(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.cubicBezier = null;
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.endValue = null;
+        this.kind = kind;
+        this.parameter = null;
+        this.start = start;
+        this.startTime = startTime;
+        this.startValue = null;
+    }
+
+    /**
+     * Creates options for `GroupCommandOptions` with positional values.
+     */
+    public GroupCommandOptions(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.cubicBezier = null;
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.endValue = null;
+        this.kind = kind;
+        this.parameter = parameter;
+        this.start = start;
+        this.startTime = startTime;
+        this.startValue = null;
+    }
+
+    /**
+     * Creates options for `GroupCommandOptions` with positional values.
+     */
+    public GroupCommandOptions(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.cubicBezier = cubicBezier;
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.endValue = null;
+        this.kind = kind;
+        this.parameter = parameter;
+        this.start = start;
+        this.startTime = startTime;
+        this.startValue = null;
+    }
+
+    /**
+     * Creates options for `GroupCommandOptions` with positional values.
+     */
+    public GroupCommandOptions(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.cubicBezier = cubicBezier;
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.endValue = endValue;
+        this.kind = kind;
+        this.parameter = parameter;
+        this.start = start;
+        this.startTime = startTime;
+        this.startValue = null;
+    }
+
+    /**
+     * Creates options for `GroupCommandOptions` with positional values.
+     */
+    public GroupCommandOptions(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue, CommandValue startValue) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.cubicBezier = cubicBezier;
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.endValue = endValue;
+        this.kind = kind;
+        this.parameter = parameter;
+        this.start = start;
+        this.startTime = startTime;
+        this.startValue = startValue;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

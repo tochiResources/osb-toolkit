@@ -17,6 +17,14 @@ public final class Scene3dTimeRangeOptions {
     }
 
     /**
+     * Creates options for `Scene3dTimeRangeOptions` with positional values.
+     */
+    public Scene3dTimeRangeOptions(Scene3d scene) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.scene = scene;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

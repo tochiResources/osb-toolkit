@@ -59,6 +59,15 @@ public class FrameIndexResult {
   public FrameIndexResult() {
   }
 
+  /**
+   * Creates a new {@code FrameIndexResult} with its required fields populated.
+   *
+   * @param frame the frame value
+   */
+  public FrameIndexResult(Integer frame) {
+    this.frame = java.util.Objects.requireNonNull(frame, "frame");
+  }
+
   public FrameIndexResult frame(@javax.annotation.Nonnull Integer frame) {
     this.frame = frame;
     return this;

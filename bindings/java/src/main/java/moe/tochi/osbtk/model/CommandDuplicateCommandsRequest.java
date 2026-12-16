@@ -73,6 +73,15 @@ public class CommandDuplicateCommandsRequest {
   public CommandDuplicateCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandDuplicateCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandDuplicateCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandDuplicateCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

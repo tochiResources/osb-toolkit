@@ -28,6 +28,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class SpriteInfo(BaseModel):
     """
     A sprite's initial state and metadata.
@@ -61,6 +64,70 @@ class SpriteInfo(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        additive: StrictBool = _MODEL_FIELD_UNSET,
+        color: Color4 = _MODEL_FIELD_UNSET,
+        command_split_threshold: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        exclude: StrictBool = _MODEL_FIELD_UNSET,
+        flip_h: StrictBool = _MODEL_FIELD_UNSET,
+        flip_v: StrictBool = _MODEL_FIELD_UNSET,
+        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        loop_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        name: StrictStr = _MODEL_FIELD_UNSET,
+        opacity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        origin: OsbOrigin = _MODEL_FIELD_UNSET,
+        position: Vector2 = _MODEL_FIELD_UNSET,
+        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        scale: Vector2 = _MODEL_FIELD_UNSET,
+        sprite: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        texture_path: StrictStr = _MODEL_FIELD_UNSET,
+        trigger_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if additive is not _MODEL_FIELD_UNSET:
+            data["additive"] = additive
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if command_split_threshold is not _MODEL_FIELD_UNSET:
+            data["command_split_threshold"] = command_split_threshold
+        if end_time is not _MODEL_FIELD_UNSET:
+            data["end_time"] = end_time
+        if exclude is not _MODEL_FIELD_UNSET:
+            data["exclude"] = exclude
+        if flip_h is not _MODEL_FIELD_UNSET:
+            data["flip_h"] = flip_h
+        if flip_v is not _MODEL_FIELD_UNSET:
+            data["flip_v"] = flip_v
+        if layer is not _MODEL_FIELD_UNSET:
+            data["layer"] = layer
+        if loop_count is not _MODEL_FIELD_UNSET:
+            data["loop_count"] = loop_count
+        if name is not _MODEL_FIELD_UNSET:
+            data["name"] = name
+        if opacity is not _MODEL_FIELD_UNSET:
+            data["opacity"] = opacity
+        if origin is not _MODEL_FIELD_UNSET:
+            data["origin"] = origin
+        if position is not _MODEL_FIELD_UNSET:
+            data["position"] = position
+        if rotation is not _MODEL_FIELD_UNSET:
+            data["rotation"] = rotation
+        if scale is not _MODEL_FIELD_UNSET:
+            data["scale"] = scale
+        if sprite is not _MODEL_FIELD_UNSET:
+            data["sprite"] = sprite
+        if start_time is not _MODEL_FIELD_UNSET:
+            data["start_time"] = start_time
+        if texture_path is not _MODEL_FIELD_UNSET:
+            data["texture_path"] = texture_path
+        if trigger_count is not _MODEL_FIELD_UNSET:
+            data["trigger_count"] = trigger_count
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

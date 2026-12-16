@@ -27,6 +27,18 @@ public final class EasingAmplifyEasingOptions {
     }
 
     /**
+     * Creates options for `EasingAmplifyEasingOptions` with positional values.
+     */
+    public EasingAmplifyEasingOptions(Double amount, Easing easing, Double t) {
+        java.util.Objects.requireNonNull(amount, "amount");
+        java.util.Objects.requireNonNull(easing, "easing");
+        java.util.Objects.requireNonNull(t, "t");
+        this.amount = amount;
+        this.easing = easing;
+        this.t = t;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

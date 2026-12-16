@@ -65,6 +65,17 @@ public class TimelineShiftRequest {
   public TimelineShiftRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineShiftRequest} with its required fields populated.
+   *
+   * @param delta the delta value
+   * @param timeline the timeline value
+   */
+  public TimelineShiftRequest(Double delta, TimelineTree timeline) {
+    this.delta = java.util.Objects.requireNonNull(delta, "delta");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineShiftRequest delta(@javax.annotation.Nonnull Double delta) {
     this.delta = delta;
     return this;

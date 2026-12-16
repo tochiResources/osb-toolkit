@@ -22,6 +22,24 @@ public final class Object3dRotationFlipOptions {
     }
 
     /**
+     * Creates options for `Object3dRotationFlipOptions` with positional values.
+     */
+    public Object3dRotationFlipOptions(Object3dState state) {
+        java.util.Objects.requireNonNull(state, "state");
+        this.flip = null;
+        this.state = state;
+    }
+
+    /**
+     * Creates options for `Object3dRotationFlipOptions` with positional values.
+     */
+    public Object3dRotationFlipOptions(Object3dState state, Boolean flip) {
+        java.util.Objects.requireNonNull(state, "state");
+        this.flip = flip;
+        this.state = state;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

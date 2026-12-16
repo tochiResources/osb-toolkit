@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ParseBytesRequest with its required fields.
+        /// </summary>
+        /// <param name="Bytes">The Bytes value.</param>
+        public ParseBytesRequest(List<int> Bytes)
+        {
+            this.Bytes = Bytes;
+        }
+
+        /// <summary>
         /// The file bytes.
         /// </summary>
         /// <value>The file bytes.</value>

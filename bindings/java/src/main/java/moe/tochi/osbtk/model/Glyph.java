@@ -84,6 +84,15 @@ public class Glyph {
   public Glyph() {
   }
 
+  /**
+   * Creates a new {@code Glyph} with its required fields populated.
+   *
+   * @param sprite the sprite value
+   */
+  public Glyph(String sprite) {
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public Glyph advance(@javax.annotation.Nullable Double advance) {
     this.advance = advance;
     return this;

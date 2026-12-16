@@ -84,6 +84,25 @@ public class StartTriggerGroupRequest {
   public StartTriggerGroupRequest() {
   }
 
+  /**
+   * Creates a new {@code StartTriggerGroupRequest} with its required fields populated.
+   *
+   * @param endTime the endTime value
+   * @param group the group value
+   * @param layer the layer value
+   * @param name the name value
+   * @param sprite the sprite value
+   * @param startTime the startTime value
+   */
+  public StartTriggerGroupRequest(Double endTime, Integer group, Integer layer, String name, Integer sprite, Double startTime) {
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.group = java.util.Objects.requireNonNull(group, "group");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.name = java.util.Objects.requireNonNull(name, "name");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public StartTriggerGroupRequest endTime(@javax.annotation.Nonnull Double endTime) {
     this.endTime = endTime;
     return this;

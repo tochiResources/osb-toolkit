@@ -74,6 +74,21 @@ public class DifficultyRangeRequest {
   public DifficultyRangeRequest() {
   }
 
+  /**
+   * Creates a new {@code DifficultyRangeRequest} with its required fields populated.
+   *
+   * @param difficulty the difficulty value
+   * @param max the max value
+   * @param mid the mid value
+   * @param min the min value
+   */
+  public DifficultyRangeRequest(Double difficulty, Double max, Double mid, Double min) {
+    this.difficulty = java.util.Objects.requireNonNull(difficulty, "difficulty");
+    this.max = java.util.Objects.requireNonNull(max, "max");
+    this.mid = java.util.Objects.requireNonNull(mid, "mid");
+    this.min = java.util.Objects.requireNonNull(min, "min");
+  }
+
   public DifficultyRangeRequest difficulty(@javax.annotation.Nonnull Double difficulty) {
     this.difficulty = difficulty;
     return this;

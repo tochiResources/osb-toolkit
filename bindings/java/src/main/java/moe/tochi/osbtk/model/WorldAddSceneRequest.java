@@ -66,6 +66,17 @@ public class WorldAddSceneRequest {
   public WorldAddSceneRequest() {
   }
 
+  /**
+   * Creates a new {@code WorldAddSceneRequest} with its required fields populated.
+   *
+   * @param scene the scene value
+   * @param world the world value
+   */
+  public WorldAddSceneRequest(Scene scene, World world) {
+    this.scene = java.util.Objects.requireNonNull(scene, "scene");
+    this.world = java.util.Objects.requireNonNull(world, "world");
+  }
+
   public WorldAddSceneRequest scene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
     return this;

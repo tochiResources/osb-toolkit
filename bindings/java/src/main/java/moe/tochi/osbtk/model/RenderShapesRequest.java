@@ -89,6 +89,21 @@ public class RenderShapesRequest {
   public RenderShapesRequest() {
   }
 
+  /**
+   * Creates a new {@code RenderShapesRequest} with its required fields populated.
+   *
+   * @param height the height value
+   * @param output the output value
+   * @param shapes the shapes value
+   * @param width the width value
+   */
+  public RenderShapesRequest(Integer height, String output, List<Shape> shapes, Integer width) {
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+    this.shapes = java.util.Objects.requireNonNull(shapes, "shapes");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public RenderShapesRequest background(@javax.annotation.Nullable RgbaColor background) {
     this.background = background;
     return this;

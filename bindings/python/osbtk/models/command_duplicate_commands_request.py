@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class CommandDuplicateCommandsRequest(BaseModel):
     """
     Clone a command set several times, shifting each copy by an offset in milliseconds.
@@ -41,6 +44,16 @@ class CommandDuplicateCommandsRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if commands is not _MODEL_FIELD_UNSET:
+            data["commands"] = commands
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

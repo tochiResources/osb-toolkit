@@ -116,6 +116,37 @@ public class GeneratorContextInfo {
   public GeneratorContextInfo() {
   }
 
+  /**
+   * Creates a new {@code GeneratorContextInfo} with its required fields populated.
+   *
+   * @param assetPath the assetPath value
+   * @param audioDuration the audioDuration value
+   * @param audioSampleRate the audioSampleRate value
+   * @param baseName the baseName value
+   * @param dependencies the dependencies value
+   * @param log the log value
+   * @param mapsetPath the mapsetPath value
+   * @param multithreaded the multithreaded value
+   * @param name the name value
+   * @param projectPath the projectPath value
+   * @param randomSeed the randomSeed value
+   * @param storyboardFolder the storyboardFolder value
+   */
+  public GeneratorContextInfo(String assetPath, Double audioDuration, Double audioSampleRate, String baseName, List<String> dependencies, String log, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) {
+    this.assetPath = java.util.Objects.requireNonNull(assetPath, "assetPath");
+    this.audioDuration = java.util.Objects.requireNonNull(audioDuration, "audioDuration");
+    this.audioSampleRate = java.util.Objects.requireNonNull(audioSampleRate, "audioSampleRate");
+    this.baseName = java.util.Objects.requireNonNull(baseName, "baseName");
+    this.dependencies = java.util.Objects.requireNonNull(dependencies, "dependencies");
+    this.log = java.util.Objects.requireNonNull(log, "log");
+    this.mapsetPath = java.util.Objects.requireNonNull(mapsetPath, "mapsetPath");
+    this.multithreaded = java.util.Objects.requireNonNull(multithreaded, "multithreaded");
+    this.name = java.util.Objects.requireNonNull(name, "name");
+    this.projectPath = java.util.Objects.requireNonNull(projectPath, "projectPath");
+    this.randomSeed = java.util.Objects.requireNonNull(randomSeed, "randomSeed");
+    this.storyboardFolder = java.util.Objects.requireNonNull(storyboardFolder, "storyboardFolder");
+  }
+
   public GeneratorContextInfo assetPath(@javax.annotation.Nonnull String assetPath) {
     this.assetPath = assetPath;
     return this;

@@ -27,6 +27,28 @@ public final class CommandScaleCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandScaleCommandsOptions` with positional values.
+     */
+    public CommandScaleCommandsOptions(List<StoryboardCommand> commands, Double factor) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.anchor = null;
+        this.commands = commands;
+        this.factor = factor;
+    }
+
+    /**
+     * Creates options for `CommandScaleCommandsOptions` with positional values.
+     */
+    public CommandScaleCommandsOptions(List<StoryboardCommand> commands, Double factor, Double anchor) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(factor, "factor");
+        this.anchor = anchor;
+        this.commands = commands;
+        this.factor = factor;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -130,6 +130,53 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of HitObject with its required fields.
+        /// </summary>
+        /// <param name="Additions">The Additions value.</param>
+        /// <param name="AdditionsSampleSet">The AdditionsSampleSet value.</param>
+        /// <param name="Color">The Color value.</param>
+        /// <param name="ColorIndex">The ColorIndex value.</param>
+        /// <param name="ComboIndex">The ComboIndex value.</param>
+        /// <param name="ComboOffset">The ComboOffset value.</param>
+        /// <param name="CustomSampleSet">The CustomSampleSet value.</param>
+        /// <param name="EndPosition">The EndPosition value.</param>
+        /// <param name="EndTime">The EndTime value.</param>
+        /// <param name="Flags">The Flags value.</param>
+        /// <param name="Kind">The Kind value.</param>
+        /// <param name="NewCombo">The NewCombo value.</param>
+        /// <param name="SamplePath">The SamplePath value.</param>
+        /// <param name="SampleSet">The SampleSet value.</param>
+        /// <param name="StackHeight">The StackHeight value.</param>
+        /// <param name="StackOffset">The StackOffset value.</param>
+        /// <param name="StartTime">The StartTime value.</param>
+        /// <param name="Volume">The Volume value.</param>
+        /// <param name="X">The X value.</param>
+        /// <param name="Y">The Y value.</param>
+        public HitObject(int Additions, SampleSet AdditionsSampleSet, Color4 Color, int ColorIndex, int ComboIndex, int ComboOffset, int CustomSampleSet, Vector2 EndPosition, double EndTime, int Flags, HitObjectKind Kind, bool NewCombo, string SamplePath, SampleSet SampleSet, int StackHeight, Vector2 StackOffset, double StartTime, double Volume, double X, double Y)
+        {
+            this.Additions = Additions;
+            this.AdditionsSampleSet = AdditionsSampleSet;
+            this.Color = Color;
+            this.ColorIndex = ColorIndex;
+            this.ComboIndex = ComboIndex;
+            this.ComboOffset = ComboOffset;
+            this.CustomSampleSet = CustomSampleSet;
+            this.EndPosition = EndPosition;
+            this.EndTime = EndTime;
+            this.Flags = Flags;
+            this.Kind = Kind;
+            this.NewCombo = NewCombo;
+            this.SamplePath = SamplePath;
+            this.SampleSet = SampleSet;
+            this.StackHeight = StackHeight;
+            this.StackOffset = StackOffset;
+            this.StartTime = StartTime;
+            this.Volume = Volume;
+            this.X = X;
+            this.Y = Y;
+        }
+
+        /// <summary>
         /// The raw osu! hit-sound bitfield.
         /// </summary>
         /// <value>The raw osu! hit-sound bitfield.</value>

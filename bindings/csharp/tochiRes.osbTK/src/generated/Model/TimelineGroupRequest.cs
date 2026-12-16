@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineGroupRequest with its required fields.
+        /// </summary>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineGroupRequest(TimelineTree Timeline)
+        {
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The child timeline to group.
         /// </summary>
         /// <value>The child timeline to group.</value>

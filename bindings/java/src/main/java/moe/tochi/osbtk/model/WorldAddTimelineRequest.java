@@ -66,6 +66,17 @@ public class WorldAddTimelineRequest {
   public WorldAddTimelineRequest() {
   }
 
+  /**
+   * Creates a new {@code WorldAddTimelineRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   * @param world the world value
+   */
+  public WorldAddTimelineRequest(TimelineContext timeline, World world) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+    this.world = java.util.Objects.requireNonNull(world, "world");
+  }
+
   public WorldAddTimelineRequest timeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
     return this;

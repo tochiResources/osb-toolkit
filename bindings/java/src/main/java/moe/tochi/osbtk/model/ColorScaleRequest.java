@@ -73,6 +73,17 @@ public class ColorScaleRequest {
   public ColorScaleRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorScaleRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param factor the factor value
+   */
+  public ColorScaleRequest(Color4 color, List<Double> factor) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.factor = java.util.Objects.requireNonNull(factor, "factor");
+  }
+
   public ColorScaleRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

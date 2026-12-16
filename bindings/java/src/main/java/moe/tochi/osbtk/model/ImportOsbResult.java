@@ -59,6 +59,15 @@ public class ImportOsbResult {
   public ImportOsbResult() {
   }
 
+  /**
+   * Creates a new {@code ImportOsbResult} with its required fields populated.
+   *
+   * @param spriteCount the spriteCount value
+   */
+  public ImportOsbResult(Integer spriteCount) {
+    this.spriteCount = java.util.Objects.requireNonNull(spriteCount, "spriteCount");
+  }
+
   public ImportOsbResult spriteCount(@javax.annotation.Nonnull Integer spriteCount) {
     this.spriteCount = spriteCount;
     return this;

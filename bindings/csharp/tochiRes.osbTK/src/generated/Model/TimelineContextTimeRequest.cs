@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineContextTimeRequest with its required fields.
+        /// </summary>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineContextTimeRequest(TimelineContext Timeline)
+        {
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The time in milliseconds used for the BPM sample (default &#x60;0&#x60;).
         /// </summary>
         /// <value>The time in milliseconds used for the BPM sample (default &#x60;0&#x60;).</value>

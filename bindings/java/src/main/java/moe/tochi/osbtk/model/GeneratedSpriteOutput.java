@@ -86,6 +86,25 @@ public class GeneratedSpriteOutput {
   public GeneratedSpriteOutput() {
   }
 
+  /**
+   * Creates a new {@code GeneratedSpriteOutput} with its required fields populated.
+   *
+   * @param index the index value
+   * @param position the position value
+   * @param rotation the rotation value
+   * @param scale the scale value
+   * @param spritePath the spritePath value
+   * @param uv the uv value
+   */
+  public GeneratedSpriteOutput(List<Integer> index, List<Double> position, Double rotation, List<Double> scale, String spritePath, List<List<Double>> uv) {
+    this.index = java.util.Objects.requireNonNull(index, "index");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.scale = java.util.Objects.requireNonNull(scale, "scale");
+    this.spritePath = java.util.Objects.requireNonNull(spritePath, "spritePath");
+    this.uv = java.util.Objects.requireNonNull(uv, "uv");
+  }
+
   public GeneratedSpriteOutput index(@javax.annotation.Nonnull List<Integer> index) {
     this.index = index;
     return this;

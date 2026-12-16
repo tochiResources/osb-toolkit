@@ -17,6 +17,14 @@ public final class TimelineDurationOptions {
     }
 
     /**
+     * Creates options for `TimelineDurationOptions` with positional values.
+     */
+    public TimelineDurationOptions(TimelineTree timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -23,6 +23,16 @@ public final class CommandSetEasingOptions {
     }
 
     /**
+     * Creates options for `CommandSetEasingOptions` with positional values.
+     */
+    public CommandSetEasingOptions(List<StoryboardCommand> commands, Easing easing) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.commands = commands;
+        this.easing = easing;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

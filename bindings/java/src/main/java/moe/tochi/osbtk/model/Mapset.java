@@ -67,6 +67,15 @@ public class Mapset {
   public Mapset() {
   }
 
+  /**
+   * Creates a new {@code Mapset} with its required fields populated.
+   *
+   * @param name the name value
+   */
+  public Mapset(String name) {
+    this.name = java.util.Objects.requireNonNull(name, "name");
+  }
+
   public Mapset beatmaps(@javax.annotation.Nullable List<Beatmap> beatmaps) {
     this.beatmaps = beatmaps;
     return this;

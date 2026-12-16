@@ -76,6 +76,21 @@ public class PatternFill {
   public PatternFill() {
   }
 
+  /**
+   * Creates a new {@code PatternFill} with its required fields populated.
+   *
+   * @param color the color value
+   * @param kind the kind value
+   * @param opacity the opacity value
+   * @param size the size value
+   */
+  public PatternFill(RgbaColor color, ShapePatternKind kind, Double opacity, Double size) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+  }
+
   public PatternFill color(@javax.annotation.Nonnull RgbaColor color) {
     this.color = color;
     return this;

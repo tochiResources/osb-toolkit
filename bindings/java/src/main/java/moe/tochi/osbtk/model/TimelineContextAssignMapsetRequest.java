@@ -72,6 +72,17 @@ public class TimelineContextAssignMapsetRequest {
   public TimelineContextAssignMapsetRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextAssignMapsetRequest} with its required fields populated.
+   *
+   * @param mapset the mapset value
+   * @param timeline the timeline value
+   */
+  public TimelineContextAssignMapsetRequest(Mapset mapset, TimelineContext timeline) {
+    this.mapset = java.util.Objects.requireNonNull(mapset, "mapset");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineContextAssignMapsetRequest mapset(@javax.annotation.Nonnull Mapset mapset) {
     this.mapset = mapset;
     return this;

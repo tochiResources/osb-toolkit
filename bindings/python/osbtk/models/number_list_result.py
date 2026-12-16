@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class NumberListResult(BaseModel):
     """
     A list of scalar numbers.
@@ -37,6 +40,16 @@ class NumberListResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        value: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if value is not _MODEL_FIELD_UNSET:
+            data["value"] = value
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

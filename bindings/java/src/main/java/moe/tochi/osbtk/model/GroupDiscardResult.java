@@ -59,6 +59,15 @@ public class GroupDiscardResult {
   public GroupDiscardResult() {
   }
 
+  /**
+   * Creates a new {@code GroupDiscardResult} with its required fields populated.
+   *
+   * @param layerCount the layerCount value
+   */
+  public GroupDiscardResult(Integer layerCount) {
+    this.layerCount = java.util.Objects.requireNonNull(layerCount, "layerCount");
+  }
+
   public GroupDiscardResult layerCount(@javax.annotation.Nonnull Integer layerCount) {
     this.layerCount = layerCount;
     return this;

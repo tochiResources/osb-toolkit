@@ -67,6 +67,17 @@ public class SceneListResult {
   public SceneListResult() {
   }
 
+  /**
+   * Creates a new {@code SceneListResult} with its required fields populated.
+   *
+   * @param count the count value
+   * @param scenes the scenes value
+   */
+  public SceneListResult(Integer count, List<Scene> scenes) {
+    this.count = java.util.Objects.requireNonNull(count, "count");
+    this.scenes = java.util.Objects.requireNonNull(scenes, "scenes");
+  }
+
   public SceneListResult count(@javax.annotation.Nonnull Integer count) {
     this.count = count;
     return this;

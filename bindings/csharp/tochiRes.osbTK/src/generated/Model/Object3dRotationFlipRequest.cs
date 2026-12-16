@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Object3dRotationFlipRequest with its required fields.
+        /// </summary>
+        /// <param name="State">The State value.</param>
+        public Object3dRotationFlipRequest(Object3dState State)
+        {
+            this.State = State;
+        }
+
+        /// <summary>
         /// Whether to negate the rotation.
         /// </summary>
         /// <value>Whether to negate the rotation.</value>

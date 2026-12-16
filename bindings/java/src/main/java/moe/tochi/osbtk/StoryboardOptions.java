@@ -19,6 +19,21 @@ public final class StoryboardOptions extends GeneratorContextOptions {
         this.dispose = builder.dispose;
     }
 
+    /** Creates options with the default storyboard resolution and disposal enabled. */
+    public StoryboardOptions() {
+        this(builder());
+    }
+
+    /** Creates options with the given width and height in pixels. */
+    public StoryboardOptions(double width, double height) {
+        this(builder().width(width).height(height));
+    }
+
+    /** Creates options with the given width and the default height (480 pixels). */
+    public StoryboardOptions(double width) {
+        this(width, 480.0);
+    }
+
     /** Creates options with the default storyboard resolution. */
     public static StoryboardOptions defaults() {
         return builder().build();

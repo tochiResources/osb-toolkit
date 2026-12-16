@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import inspect
 from abc import abstractmethod
-from typing import Any, Callable
+from typing import Any, Callable, overload
 
 from osbtk import models  # noqa: F401  (re-export the generated models)
 from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
@@ -148,34 +148,68 @@ class _Client:
 
     def create_storyboard(
         self,
-        callback_or_options: Callable[[Generator], Any] | StoryboardOptions,
-        callback: Callable[[Generator], Any] | None = None,
+        *args: Any,
+        **kwargs: Any,
     ) -> Any:
         """Creates a scoped storyboard generator using the module factory."""
-        return create_storyboard(callback_or_options, callback)
+        return create_storyboard(*args, **kwargs)
 
 
 client = _Client()
 
 
+@overload
+def create_storyboard(callback: Callable[[Generator], Any]) -> Any: ...
+
+
+@overload
+def create_storyboard(width: float, callback: Callable[[Generator], Any]) -> Any: ...
+
+
+@overload
 def create_storyboard(
-    callback_or_options: Callable[[Generator], Any] | StoryboardOptions,
+    width: float, height: float, callback: Callable[[Generator], Any]
+) -> Any: ...
+
+
+@overload
+def create_storyboard(
+    options: StoryboardOptions, callback: Callable[[Generator], Any]
+) -> Any: ...
+
+
+def create_storyboard(
+    callback_or_width_or_options: Callable[[Generator], Any] | StoryboardOptions | float,
+    height_or_callback: Callable[[Generator], Any] | float | None = None,
     callback: Callable[[Generator], Any] | None = None,
 ) -> Any:
     """Creates a generator runtime, runs a callback with it and closes it by default.
 
-    Accepts ``create_storyboard(callback)`` or
+    Accepts ``create_storyboard(callback)``, ``create_storyboard(width, callback)``,
+    ``create_storyboard(width, height, callback)`` or
     ``create_storyboard(options, callback)``. Unless ``options.dispose`` is
     false, the generator is closed after normal completion and when the callback
     raises, and an awaitable callback result is awaited before closing. Returns
     the callback's result.
     """
-    if callable(callback_or_options):
+    if callable(callback_or_width_or_options):
         options = StoryboardOptions()
-        body = callback_or_options
+        body = callback_or_width_or_options
+    elif isinstance(callback_or_width_or_options, (int, float)) and not isinstance(
+        callback_or_width_or_options, bool
+    ):
+        width = float(callback_or_width_or_options)
+        if isinstance(height_or_callback, (int, float)) and not isinstance(
+            height_or_callback, bool
+        ):
+            options = StoryboardOptions(width=width, height=float(height_or_callback))
+            body = callback
+        else:
+            options = StoryboardOptions(width=width)
+            body = height_or_callback
     else:
-        options = callback_or_options
-        body = callback
+        options = callback_or_width_or_options
+        body = height_or_callback
     if not isinstance(options, StoryboardOptions):
         raise TypeError("create_storyboard options must be a StoryboardOptions instance")
     if not callable(body):

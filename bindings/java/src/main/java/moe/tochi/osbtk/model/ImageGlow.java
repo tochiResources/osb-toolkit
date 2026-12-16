@@ -65,6 +65,17 @@ public class ImageGlow {
   public ImageGlow() {
   }
 
+  /**
+   * Creates a new {@code ImageGlow} with its required fields populated.
+   *
+   * @param color the color value
+   * @param radius the radius value
+   */
+  public ImageGlow(ImageColor color, Integer radius) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.radius = java.util.Objects.requireNonNull(radius, "radius");
+  }
+
   public ImageGlow color(@javax.annotation.Nonnull ImageColor color) {
     this.color = color;
     return this;

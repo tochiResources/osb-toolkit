@@ -70,6 +70,19 @@ public class LinearGradient {
   public LinearGradient() {
   }
 
+  /**
+   * Creates a new {@code LinearGradient} with its required fields populated.
+   *
+   * @param angle the angle value
+   * @param from the from value
+   * @param to the to value
+   */
+  public LinearGradient(Double angle, RgbaColor from, RgbaColor to) {
+    this.angle = java.util.Objects.requireNonNull(angle, "angle");
+    this.from = java.util.Objects.requireNonNull(from, "from");
+    this.to = java.util.Objects.requireNonNull(to, "to");
+  }
+
   public LinearGradient angle(@javax.annotation.Nonnull Double angle) {
     this.angle = angle;
     return this;

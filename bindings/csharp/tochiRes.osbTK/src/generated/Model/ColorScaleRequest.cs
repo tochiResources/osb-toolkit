@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorScaleRequest with its required fields.
+        /// </summary>
+        /// <param name="Color">The Color value.</param>
+        /// <param name="Factor">The Factor value.</param>
+        public ColorScaleRequest(Color4 Color, List<double> Factor)
+        {
+            this.Color = Color;
+            this.Factor = Factor;
+        }
+
+        /// <summary>
         /// The input color.
         /// </summary>
         /// <value>The input color.</value>

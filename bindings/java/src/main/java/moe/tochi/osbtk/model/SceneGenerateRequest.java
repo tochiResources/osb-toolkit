@@ -60,6 +60,15 @@ public class SceneGenerateRequest {
   public SceneGenerateRequest() {
   }
 
+  /**
+   * Creates a new {@code SceneGenerateRequest} with its required fields populated.
+   *
+   * @param scene the scene value
+   */
+  public SceneGenerateRequest(Scene scene) {
+    this.scene = java.util.Objects.requireNonNull(scene, "scene");
+  }
+
   public SceneGenerateRequest scene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
     return this;

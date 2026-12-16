@@ -79,6 +79,15 @@ public class CommandFlattenCommandsRequest {
   public CommandFlattenCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandFlattenCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandFlattenCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandFlattenCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

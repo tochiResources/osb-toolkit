@@ -17,6 +17,14 @@ public final class DiagnoseStoryboardOptions {
     }
 
     /**
+     * Creates options for `DiagnoseStoryboardOptions` with positional values.
+     */
+    public DiagnoseStoryboardOptions(Storyboard storyboard) {
+        java.util.Objects.requireNonNull(storyboard, "storyboard");
+        this.storyboard = storyboard;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

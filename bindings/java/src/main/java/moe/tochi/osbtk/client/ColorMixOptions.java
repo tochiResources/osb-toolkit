@@ -32,6 +32,42 @@ public final class ColorMixOptions {
     }
 
     /**
+     * Creates options for `ColorMixOptions` with positional values.
+     */
+    public ColorMixOptions(Color4 color, Color4 other) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(other, "other");
+        this.color = color;
+        this.other = other;
+        this.space = null;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorMixOptions` with positional values.
+     */
+    public ColorMixOptions(Color4 color, Color4 other, String space) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(other, "other");
+        this.color = color;
+        this.other = other;
+        this.space = space;
+        this.weight = null;
+    }
+
+    /**
+     * Creates options for `ColorMixOptions` with positional values.
+     */
+    public ColorMixOptions(Color4 color, Color4 other, String space, Double weight) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(other, "other");
+        this.color = color;
+        this.other = other;
+        this.space = space;
+        this.weight = weight;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -65,6 +65,17 @@ public class WorldDistanceRequest {
   public WorldDistanceRequest() {
   }
 
+  /**
+   * Creates a new {@code WorldDistanceRequest} with its required fields populated.
+   *
+   * @param distance the distance value
+   * @param world the world value
+   */
+  public WorldDistanceRequest(Double distance, World world) {
+    this.distance = java.util.Objects.requireNonNull(distance, "distance");
+    this.world = java.util.Objects.requireNonNull(world, "world");
+  }
+
   public WorldDistanceRequest distance(@javax.annotation.Nonnull Double distance) {
     this.distance = distance;
     return this;

@@ -71,6 +71,17 @@ public class TimelineSliceRequest {
   public TimelineSliceRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineSliceRequest} with its required fields populated.
+   *
+   * @param start the start value
+   * @param timeline the timeline value
+   */
+  public TimelineSliceRequest(Double start, TimelineTree timeline) {
+    this.start = java.util.Objects.requireNonNull(start, "start");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineSliceRequest end(@javax.annotation.Nullable Double end) {
     this.end = end;
     return this;

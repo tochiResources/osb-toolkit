@@ -67,6 +67,17 @@ public class CommandSplitCommandsRequest {
   public CommandSplitCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandSplitCommandsRequest} with its required fields populated.
+   *
+   * @param at the at value
+   * @param commands the commands value
+   */
+  public CommandSplitCommandsRequest(Double at, List<StoryboardCommand> commands) {
+    this.at = java.util.Objects.requireNonNull(at, "at");
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandSplitCommandsRequest at(@javax.annotation.Nonnull Double at) {
     this.at = at;
     return this;

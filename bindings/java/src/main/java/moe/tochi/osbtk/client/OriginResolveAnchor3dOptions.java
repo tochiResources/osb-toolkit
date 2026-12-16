@@ -33,6 +33,20 @@ public final class OriginResolveAnchor3dOptions {
     }
 
     /**
+     * Creates options for `OriginResolveAnchor3dOptions` with positional values.
+     */
+    public OriginResolveAnchor3dOptions(Vector3 anchor, Double height, OsbOrigin origin, Double width) {
+        java.util.Objects.requireNonNull(anchor, "anchor");
+        java.util.Objects.requireNonNull(height, "height");
+        java.util.Objects.requireNonNull(origin, "origin");
+        java.util.Objects.requireNonNull(width, "width");
+        this.anchor = anchor;
+        this.height = height;
+        this.origin = origin;
+        this.width = width;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

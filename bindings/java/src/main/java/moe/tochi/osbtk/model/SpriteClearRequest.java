@@ -80,6 +80,17 @@ public class SpriteClearRequest {
   public SpriteClearRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteClearRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param sprite the sprite value
+   */
+  public SpriteClearRequest(Integer layer, Integer sprite) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public SpriteClearRequest cleanCut(@javax.annotation.Nullable Boolean cleanCut) {
     this.cleanCut = cleanCut;
     return this;

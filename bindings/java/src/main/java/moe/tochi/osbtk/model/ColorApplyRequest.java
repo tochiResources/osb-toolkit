@@ -106,6 +106,17 @@ public class ColorApplyRequest {
   public ColorApplyRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorApplyRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param op the op value
+   */
+  public ColorApplyRequest(Color4 color, String op) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.op = java.util.Objects.requireNonNull(op, "op");
+  }
+
   public ColorApplyRequest alpha(@javax.annotation.Nullable Double alpha) {
     this.alpha = alpha;
     return this;

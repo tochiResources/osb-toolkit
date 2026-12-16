@@ -76,6 +76,19 @@ public class EllipseRequest {
   public EllipseRequest() {
   }
 
+  /**
+   * Creates a new {@code EllipseRequest} with its required fields populated.
+   *
+   * @param center the center value
+   * @param radiusX the radiusX value
+   * @param radiusY the radiusY value
+   */
+  public EllipseRequest(Vector2 center, Double radiusX, Double radiusY) {
+    this.center = java.util.Objects.requireNonNull(center, "center");
+    this.radiusX = java.util.Objects.requireNonNull(radiusX, "radiusX");
+    this.radiusY = java.util.Objects.requireNonNull(radiusY, "radiusY");
+  }
+
   public EllipseRequest center(@javax.annotation.Nonnull Vector2 center) {
     this.center = center;
     return this;

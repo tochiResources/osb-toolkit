@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class AudioDurationResult(BaseModel):
     """
     The loaded audio duration.
@@ -37,6 +40,16 @@ class AudioDurationResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        audio_duration: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if audio_duration is not _MODEL_FIELD_UNSET:
+            data["audio_duration"] = audio_duration
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

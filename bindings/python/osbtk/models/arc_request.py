@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ArcRequest(BaseModel):
     """
     A circular-arc sampling request.
@@ -43,6 +46,25 @@ class ArcRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        center: Vector2 = _MODEL_FIELD_UNSET,
+        radius: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        start_angle: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        sweep_angle: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if center is not _MODEL_FIELD_UNSET:
+            data["center"] = center
+        if radius is not _MODEL_FIELD_UNSET:
+            data["radius"] = radius
+        if start_angle is not _MODEL_FIELD_UNSET:
+            data["start_angle"] = start_angle
+        if sweep_angle is not _MODEL_FIELD_UNSET:
+            data["sweep_angle"] = sweep_angle
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

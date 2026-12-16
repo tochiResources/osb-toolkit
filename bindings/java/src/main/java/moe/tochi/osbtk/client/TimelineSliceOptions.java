@@ -27,6 +27,28 @@ public final class TimelineSliceOptions {
     }
 
     /**
+     * Creates options for `TimelineSliceOptions` with positional values.
+     */
+    public TimelineSliceOptions(Double start, TimelineTree timeline) {
+        java.util.Objects.requireNonNull(start, "start");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.end = null;
+        this.start = start;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineSliceOptions` with positional values.
+     */
+    public TimelineSliceOptions(Double start, TimelineTree timeline, Double end) {
+        java.util.Objects.requireNonNull(start, "start");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.end = end;
+        this.start = start;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class CurveSampleRequest(BaseModel):
     """
     A curve sampling request.
@@ -41,6 +44,19 @@ class CurveSampleRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        curve: CurveSpec = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if count is not _MODEL_FIELD_UNSET:
+            data["count"] = count
+        if curve is not _MODEL_FIELD_UNSET:
+            data["curve"] = curve
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -32,6 +32,50 @@ public final class GeneratorAssignDifficultyOptions {
     }
 
     /**
+     * Creates options for `GeneratorAssignDifficultyOptions` with positional values.
+     */
+    public GeneratorAssignDifficultyOptions(Beatmap beatmap) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        this.beatmap = beatmap;
+        this.mapset = null;
+        this.select = null;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorAssignDifficultyOptions` with positional values.
+     */
+    public GeneratorAssignDifficultyOptions(Beatmap beatmap, String mapset) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        this.beatmap = beatmap;
+        this.mapset = mapset;
+        this.select = null;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorAssignDifficultyOptions` with positional values.
+     */
+    public GeneratorAssignDifficultyOptions(Beatmap beatmap, String mapset, Boolean select) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        this.beatmap = beatmap;
+        this.mapset = mapset;
+        this.select = select;
+        this.timeline = null;
+    }
+
+    /**
+     * Creates options for `GeneratorAssignDifficultyOptions` with positional values.
+     */
+    public GeneratorAssignDifficultyOptions(Beatmap beatmap, String mapset, Boolean select, Integer timeline) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        this.beatmap = beatmap;
+        this.mapset = mapset;
+        this.select = select;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

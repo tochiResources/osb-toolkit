@@ -80,6 +80,17 @@ public class CreateSampleRequest {
   public CreateSampleRequest() {
   }
 
+  /**
+   * Creates a new {@code CreateSampleRequest} with its required fields populated.
+   *
+   * @param path the path value
+   * @param time the time value
+   */
+  public CreateSampleRequest(String path, Double time) {
+    this.path = java.util.Objects.requireNonNull(path, "path");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public CreateSampleRequest layer(@javax.annotation.Nullable String layer) {
     this.layer = layer;
     return this;

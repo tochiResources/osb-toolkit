@@ -41,6 +41,66 @@ public final class EncodeVideoOptions {
     }
 
     /**
+     * Creates options for `EncodeVideoOptions` with positional values.
+     */
+    public EncodeVideoOptions(String inputPattern, String output, Double fps) {
+        java.util.Objects.requireNonNull(inputPattern, "inputPattern");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(fps, "fps");
+        this.codec = null;
+        this.crf = null;
+        this.fps = fps;
+        this.inputPattern = inputPattern;
+        this.output = output;
+        this.pixelFormat = null;
+    }
+
+    /**
+     * Creates options for `EncodeVideoOptions` with positional values.
+     */
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, String codec) {
+        java.util.Objects.requireNonNull(inputPattern, "inputPattern");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(fps, "fps");
+        this.codec = codec;
+        this.crf = null;
+        this.fps = fps;
+        this.inputPattern = inputPattern;
+        this.output = output;
+        this.pixelFormat = null;
+    }
+
+    /**
+     * Creates options for `EncodeVideoOptions` with positional values.
+     */
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, String codec, Integer crf) {
+        java.util.Objects.requireNonNull(inputPattern, "inputPattern");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(fps, "fps");
+        this.codec = codec;
+        this.crf = crf;
+        this.fps = fps;
+        this.inputPattern = inputPattern;
+        this.output = output;
+        this.pixelFormat = null;
+    }
+
+    /**
+     * Creates options for `EncodeVideoOptions` with positional values.
+     */
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, String codec, Integer crf, String pixelFormat) {
+        java.util.Objects.requireNonNull(inputPattern, "inputPattern");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(fps, "fps");
+        this.codec = codec;
+        this.crf = crf;
+        this.fps = fps;
+        this.inputPattern = inputPattern;
+        this.output = output;
+        this.pixelFormat = pixelFormat;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

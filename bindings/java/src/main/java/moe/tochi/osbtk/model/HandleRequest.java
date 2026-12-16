@@ -64,6 +64,17 @@ public class HandleRequest {
   public HandleRequest() {
   }
 
+  /**
+   * Creates a new {@code HandleRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param sprite the sprite value
+   */
+  public HandleRequest(Integer layer, Integer sprite) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public HandleRequest layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

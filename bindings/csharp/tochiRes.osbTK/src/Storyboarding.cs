@@ -35,6 +35,24 @@ public static partial class osb
         /// <summary>Global options for the runtime initialized by <see cref="CreateStoryboard(Action{Client.Runtime.Generator})"/>.</summary>
         public sealed class StoryboardOptions : Client.GeneratorContextOptions
         {
+            /// <summary>Creates storyboard options with the default resolution.</summary>
+            public StoryboardOptions()
+            {
+            }
+
+            /// <summary>Creates storyboard options with the given width and height in pixels.</summary>
+            public StoryboardOptions(double width, double height)
+            {
+                Width = width;
+                Height = height;
+            }
+
+            /// <summary>Creates storyboard options with the given width and the default height.</summary>
+            public StoryboardOptions(double width)
+                : this(width, 480)
+            {
+            }
+
             /// <summary>
             /// Whether to dispose the runtime after the callback completes
             /// (default <c>true</c>). Set to <c>false</c> to keep the runtime
@@ -51,11 +69,43 @@ public static partial class osb
             CreateStoryboard(new StoryboardOptions(), callback);
 
         /// <summary>
+        /// Creates a runtime of <paramref name="width"/> pixels and the default height,
+        /// runs <paramref name="callback"/> with it and always disposes the runtime
+        /// afterwards, including when the callback throws.
+        /// </summary>
+        public static void CreateStoryboard(double width, Action<Client.Runtime.Generator> callback) =>
+            CreateStoryboard(width, 480, callback);
+
+        /// <summary>
+        /// Creates a runtime of <paramref name="width"/> by <paramref name="height"/>
+        /// pixels, runs <paramref name="callback"/> with it and always disposes the
+        /// runtime afterwards, including when the callback throws.
+        /// </summary>
+        public static void CreateStoryboard(double width, double height, Action<Client.Runtime.Generator> callback) =>
+            CreateStoryboard(new StoryboardOptions { Width = width, Height = height }, callback);
+
+        /// <summary>
         /// Creates a runtime, runs <paramref name="callback"/> with it and always
         /// disposes the runtime afterwards, returning the callback's result.
         /// </summary>
         public static T CreateStoryboard<T>(Func<Client.Runtime.Generator, T> callback) =>
             CreateStoryboard(new StoryboardOptions(), callback);
+
+        /// <summary>
+        /// Creates a runtime of <paramref name="width"/> pixels and the default height,
+        /// runs <paramref name="callback"/> with it and always disposes the runtime
+        /// afterwards, returning the callback's result.
+        /// </summary>
+        public static T CreateStoryboard<T>(double width, Func<Client.Runtime.Generator, T> callback) =>
+            CreateStoryboard(width, 480, callback);
+
+        /// <summary>
+        /// Creates a runtime of <paramref name="width"/> by <paramref name="height"/>
+        /// pixels, runs <paramref name="callback"/> with it and always disposes the
+        /// runtime afterwards, returning the callback's result.
+        /// </summary>
+        public static T CreateStoryboard<T>(double width, double height, Func<Client.Runtime.Generator, T> callback) =>
+            CreateStoryboard(new StoryboardOptions { Width = width, Height = height }, callback);
 
         /// <summary>
         /// Creates a runtime with <paramref name="options"/>, runs

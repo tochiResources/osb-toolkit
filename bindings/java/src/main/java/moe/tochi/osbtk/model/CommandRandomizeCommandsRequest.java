@@ -78,6 +78,15 @@ public class CommandRandomizeCommandsRequest {
   public CommandRandomizeCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandRandomizeCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandRandomizeCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandRandomizeCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

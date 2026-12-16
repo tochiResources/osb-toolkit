@@ -22,6 +22,16 @@ public final class EasingRemapEasingOptions {
     }
 
     /**
+     * Creates options for `EasingRemapEasingOptions` with positional values.
+     */
+    public EasingRemapEasingOptions(List<EasingSegment> segments, Double t) {
+        java.util.Objects.requireNonNull(segments, "segments");
+        java.util.Objects.requireNonNull(t, "t");
+        this.segments = segments;
+        this.t = t;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

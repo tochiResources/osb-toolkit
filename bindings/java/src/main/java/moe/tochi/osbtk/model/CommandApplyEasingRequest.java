@@ -80,6 +80,19 @@ public class CommandApplyEasingRequest {
   public CommandApplyEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandApplyEasingRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   * @param easing the easing value
+   * @param kind the kind value
+   */
+  public CommandApplyEasingRequest(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+  }
+
   public CommandApplyEasingRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

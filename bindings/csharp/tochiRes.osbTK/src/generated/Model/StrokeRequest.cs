@@ -58,6 +58,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of StrokeRequest with its required fields.
+        /// </summary>
+        /// <param name="Points">The Points value.</param>
+        /// <param name="Width">The Width value.</param>
+        public StrokeRequest(List<Vector2> Points, double Width)
+        {
+            this.Points = Points;
+            this.Width = Width;
+        }
+
+        /// <summary>
         /// Whether the centreline is closed (default &#x60;false&#x60;).
         /// </summary>
         /// <value>Whether the centreline is closed (default &#x60;false&#x60;).</value>

@@ -96,6 +96,19 @@ public class ActiveItemResult {
   public ActiveItemResult() {
   }
 
+  /**
+   * Creates a new {@code ActiveItemResult} with its required fields populated.
+   *
+   * @param activeCommands the activeCommands value
+   * @param found the found value
+   * @param kind the kind value
+   */
+  public ActiveItemResult(Boolean activeCommands, Boolean found, String kind) {
+    this.activeCommands = java.util.Objects.requireNonNull(activeCommands, "activeCommands");
+    this.found = java.util.Objects.requireNonNull(found, "found");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+  }
+
   public ActiveItemResult activeCommands(@javax.annotation.Nonnull Boolean activeCommands) {
     this.activeCommands = activeCommands;
     return this;

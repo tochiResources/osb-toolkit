@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ExportStoryboardRequest with its required fields.
+        /// </summary>
+        /// <param name="Storyboard">The Storyboard value.</param>
+        public ExportStoryboardRequest(Storyboard Storyboard)
+        {
+            this.Storyboard = Storyboard;
+        }
+
+        /// <summary>
         /// Optional writer/export settings.
         /// </summary>
         /// <value>Optional writer/export settings.</value>

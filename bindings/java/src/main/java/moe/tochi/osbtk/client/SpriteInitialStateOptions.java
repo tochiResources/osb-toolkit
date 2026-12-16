@@ -79,6 +79,272 @@ public final class SpriteInitialStateOptions {
     }
 
     /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions() {
+        this.additive = null;
+        this.color = null;
+        this.commandSplitThreshold = null;
+        this.exclude = null;
+        this.flipH = null;
+        this.flipV = null;
+        this.name = null;
+        this.opacity = null;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive) {
+        this.additive = additive;
+        this.color = null;
+        this.commandSplitThreshold = null;
+        this.exclude = null;
+        this.flipH = null;
+        this.flipV = null;
+        this.name = null;
+        this.opacity = null;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = null;
+        this.exclude = null;
+        this.flipH = null;
+        this.flipV = null;
+        this.name = null;
+        this.opacity = null;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = null;
+        this.flipH = null;
+        this.flipV = null;
+        this.name = null;
+        this.opacity = null;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = null;
+        this.flipV = null;
+        this.name = null;
+        this.opacity = null;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = null;
+        this.name = null;
+        this.opacity = null;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.name = null;
+        this.opacity = null;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.name = name;
+        this.opacity = null;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.name = name;
+        this.opacity = opacity;
+        this.origin = null;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.name = name;
+        this.opacity = opacity;
+        this.origin = origin;
+        this.position = null;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin, Vector2 position) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.name = name;
+        this.opacity = opacity;
+        this.origin = origin;
+        this.position = position;
+        this.rotation = null;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.name = name;
+        this.opacity = opacity;
+        this.origin = origin;
+        this.position = position;
+        this.rotation = rotation;
+        this.scale = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.name = name;
+        this.opacity = opacity;
+        this.origin = origin;
+        this.position = position;
+        this.rotation = rotation;
+        this.scale = scale;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `SpriteInitialStateOptions` with positional values.
+     */
+    public SpriteInitialStateOptions(Boolean additive, Color4 color, Double commandSplitThreshold, Boolean exclude, Boolean flipH, Boolean flipV, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale, String texturePath) {
+        this.additive = additive;
+        this.color = color;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.exclude = exclude;
+        this.flipH = flipH;
+        this.flipV = flipV;
+        this.name = name;
+        this.opacity = opacity;
+        this.origin = origin;
+        this.position = position;
+        this.rotation = rotation;
+        this.scale = scale;
+        this.texturePath = texturePath;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

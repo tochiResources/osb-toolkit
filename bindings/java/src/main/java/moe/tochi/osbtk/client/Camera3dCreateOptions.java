@@ -17,6 +17,20 @@ public final class Camera3dCreateOptions {
     }
 
     /**
+     * Creates options for `Camera3dCreateOptions` with positional values.
+     */
+    public Camera3dCreateOptions() {
+        this.kind = null;
+    }
+
+    /**
+     * Creates options for `Camera3dCreateOptions` with positional values.
+     */
+    public Camera3dCreateOptions(Camera3dKind kind) {
+        this.kind = kind;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

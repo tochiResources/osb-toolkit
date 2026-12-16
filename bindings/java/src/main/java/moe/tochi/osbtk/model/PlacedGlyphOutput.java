@@ -76,6 +76,21 @@ public class PlacedGlyphOutput {
   public PlacedGlyphOutput() {
   }
 
+  /**
+   * Creates a new {@code PlacedGlyphOutput} with its required fields populated.
+   *
+   * @param character the character value
+   * @param position the position value
+   * @param size the size value
+   * @param sprite the sprite value
+   */
+  public PlacedGlyphOutput(String character, List<Double> position, List<Double> size, String sprite) {
+    this.character = java.util.Objects.requireNonNull(character, "character");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public PlacedGlyphOutput character(@javax.annotation.Nonnull String character) {
     this.character = character;
     return this;

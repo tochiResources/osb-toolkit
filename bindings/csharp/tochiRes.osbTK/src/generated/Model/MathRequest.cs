@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of MathRequest with its required fields.
+        /// </summary>
+        /// <param name="Name">The Name value.</param>
+        public MathRequest(string Name)
+        {
+            this.Name = Name;
+        }
+
+        /// <summary>
         /// The positional arguments (numbers, vectors, matrices, quaternions, ...).
         /// </summary>
         /// <value>The positional arguments (numbers, vectors, matrices, quaternions, ...).</value>

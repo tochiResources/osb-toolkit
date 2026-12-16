@@ -60,6 +60,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EllipseRequest with its required fields.
+        /// </summary>
+        /// <param name="Center">The Center value.</param>
+        /// <param name="RadiusX">The RadiusX value.</param>
+        /// <param name="RadiusY">The RadiusY value.</param>
+        public EllipseRequest(Vector2 Center, double RadiusX, double RadiusY)
+        {
+            this.Center = Center;
+            this.RadiusX = RadiusX;
+            this.RadiusY = RadiusY;
+        }
+
+        /// <summary>
         /// The ellipse centre.
         /// </summary>
         /// <value>The ellipse centre.</value>

@@ -22,6 +22,16 @@ public final class TimelineMergeOptions {
     }
 
     /**
+     * Creates options for `TimelineMergeOptions` with positional values.
+     */
+    public TimelineMergeOptions(TimelineTree other, TimelineTree timeline) {
+        java.util.Objects.requireNonNull(other, "other");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.other = other;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

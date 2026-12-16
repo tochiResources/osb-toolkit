@@ -59,6 +59,15 @@ public class SeedResult {
   public SeedResult() {
   }
 
+  /**
+   * Creates a new {@code SeedResult} with its required fields populated.
+   *
+   * @param seed the seed value
+   */
+  public SeedResult(Long seed) {
+    this.seed = java.util.Objects.requireNonNull(seed, "seed");
+  }
+
   public SeedResult seed(@javax.annotation.Nonnull Long seed) {
     this.seed = seed;
     return this;

@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class SpriteWriteOsbRequest(BaseModel):
     """
     Write one sprite to its `.osb` text form with writer settings.
@@ -41,6 +44,19 @@ class SpriteWriteOsbRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        sprite: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if layer is not _MODEL_FIELD_UNSET:
+            data["layer"] = layer
+        if sprite is not _MODEL_FIELD_UNSET:
+            data["sprite"] = sprite
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

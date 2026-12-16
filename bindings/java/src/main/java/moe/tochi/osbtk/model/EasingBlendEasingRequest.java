@@ -76,6 +76,19 @@ public class EasingBlendEasingRequest {
   public EasingBlendEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingBlendEasingRequest} with its required fields populated.
+   *
+   * @param a the a value
+   * @param b the b value
+   * @param t the t value
+   */
+  public EasingBlendEasingRequest(Easing a, Easing b, Double t) {
+    this.a = java.util.Objects.requireNonNull(a, "a");
+    this.b = java.util.Objects.requireNonNull(b, "b");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public EasingBlendEasingRequest a(@javax.annotation.Nonnull Easing a) {
     this.a = a;
     return this;

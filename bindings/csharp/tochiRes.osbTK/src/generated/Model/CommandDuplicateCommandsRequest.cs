@@ -58,6 +58,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CommandDuplicateCommandsRequest with its required fields.
+        /// </summary>
+        /// <param name="Commands">The Commands value.</param>
+        public CommandDuplicateCommandsRequest(List<StoryboardCommand> Commands)
+        {
+            this.Commands = Commands;
+        }
+
+        /// <summary>
         /// The input commands.
         /// </summary>
         /// <value>The input commands.</value>

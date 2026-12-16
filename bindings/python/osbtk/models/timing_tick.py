@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class TimingTick(BaseModel):
     """
     A timing tick emitted by `ForEachTick`/`Beatmap.timingTicks`.
@@ -41,6 +44,25 @@ class TimingTick(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        beat_count: StrictInt = _MODEL_FIELD_UNSET,
+        tick_count: StrictInt = _MODEL_FIELD_UNSET,
+        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        timing_point: ControlPoint = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if beat_count is not _MODEL_FIELD_UNSET:
+            data["beat_count"] = beat_count
+        if tick_count is not _MODEL_FIELD_UNSET:
+            data["tick_count"] = tick_count
+        if time is not _MODEL_FIELD_UNSET:
+            data["time"] = time
+        if timing_point is not _MODEL_FIELD_UNSET:
+            data["timing_point"] = timing_point
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

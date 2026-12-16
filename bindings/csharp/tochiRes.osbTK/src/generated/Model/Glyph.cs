@@ -64,6 +64,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Glyph with its required fields.
+        /// </summary>
+        /// <param name="Sprite">The Sprite value.</param>
+        public Glyph(string Sprite)
+        {
+            this.Sprite = Sprite;
+        }
+
+        /// <summary>
         /// The horizontal advance.
         /// </summary>
         /// <value>The horizontal advance.</value>

@@ -76,6 +76,21 @@ public class OriginResolveAnchorRequest {
   public OriginResolveAnchorRequest() {
   }
 
+  /**
+   * Creates a new {@code OriginResolveAnchorRequest} with its required fields populated.
+   *
+   * @param anchor the anchor value
+   * @param height the height value
+   * @param origin the origin value
+   * @param width the width value
+   */
+  public OriginResolveAnchorRequest(Vector2 anchor, Double height, OsbOrigin origin, Double width) {
+    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public OriginResolveAnchorRequest anchor(@javax.annotation.Nonnull Vector2 anchor) {
     this.anchor = anchor;
     return this;

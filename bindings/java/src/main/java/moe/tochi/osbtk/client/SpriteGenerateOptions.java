@@ -44,6 +44,24 @@ public final class SpriteGenerateOptions {
     }
 
     /**
+     * Creates options for `SpriteGenerateOptions` with positional values.
+     */
+    public SpriteGenerateOptions(List<Double> anchor, Vector2 bitmapSize, ProjectionContext context, String outDir, SpriteProjection projection, String sourcePath) {
+        java.util.Objects.requireNonNull(anchor, "anchor");
+        java.util.Objects.requireNonNull(bitmapSize, "bitmapSize");
+        java.util.Objects.requireNonNull(context, "context");
+        java.util.Objects.requireNonNull(outDir, "outDir");
+        java.util.Objects.requireNonNull(projection, "projection");
+        java.util.Objects.requireNonNull(sourcePath, "sourcePath");
+        this.anchor = anchor;
+        this.bitmapSize = bitmapSize;
+        this.context = context;
+        this.outDir = outDir;
+        this.projection = projection;
+        this.sourcePath = sourcePath;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -60,6 +60,15 @@ public class ColorComplementRequest {
   public ColorComplementRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorComplementRequest} with its required fields populated.
+   *
+   * @param color the color value
+   */
+  public ColorComplementRequest(Color4 color) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorComplementRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

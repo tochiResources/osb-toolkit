@@ -73,6 +73,17 @@ public class Keyframe2d {
   public Keyframe2d() {
   }
 
+  /**
+   * Creates a new {@code Keyframe2d} with its required fields populated.
+   *
+   * @param time the time value
+   * @param value the value value
+   */
+  public Keyframe2d(Double time, List<Double> value) {
+    this.time = java.util.Objects.requireNonNull(time, "time");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public Keyframe2d easing(@javax.annotation.Nullable Easing easing) {
     this.easing = easing;
     return this;

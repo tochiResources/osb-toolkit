@@ -72,6 +72,15 @@ public class OszManifest {
   public OszManifest() {
   }
 
+  /**
+   * Creates a new {@code OszManifest} with its required fields populated.
+   *
+   * @param files the files value
+   */
+  public OszManifest(List<String> files) {
+    this.files = java.util.Objects.requireNonNull(files, "files");
+  }
+
   public OszManifest files(@javax.annotation.Nonnull List<String> files) {
     this.files = files;
     return this;

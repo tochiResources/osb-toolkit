@@ -60,6 +60,15 @@ public class ColorGrayscaleRequest {
   public ColorGrayscaleRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorGrayscaleRequest} with its required fields populated.
+   *
+   * @param color the color value
+   */
+  public ColorGrayscaleRequest(Color4 color) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorGrayscaleRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

@@ -21,6 +21,30 @@ public final class GeneratorCamera2dCreateOptions {
     }
 
     /**
+     * Creates options for `GeneratorCamera2dCreateOptions` with positional values.
+     */
+    public GeneratorCamera2dCreateOptions() {
+        this.index = null;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `GeneratorCamera2dCreateOptions` with positional values.
+     */
+    public GeneratorCamera2dCreateOptions(Long index) {
+        this.index = index;
+        this.name = null;
+    }
+
+    /**
+     * Creates options for `GeneratorCamera2dCreateOptions` with positional values.
+     */
+    public GeneratorCamera2dCreateOptions(Long index, String name) {
+        this.index = index;
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -14,6 +14,21 @@ public final class GeneratorOptions extends GeneratorContextOptions {
         this.configuration = builder.configuration;
     }
 
+    /** Creates options with default context values. */
+    public GeneratorOptions() {
+        this(builder());
+    }
+
+    /** Creates options with the given width and height in pixels. */
+    public GeneratorOptions(double width, double height) {
+        this(builder().width(width).height(height));
+    }
+
+    /** Creates options with the given width and the default height (480 pixels). */
+    public GeneratorOptions(double width) {
+        this(width, 480.0);
+    }
+
     /**
      * Creates a new builder for these options.
      *

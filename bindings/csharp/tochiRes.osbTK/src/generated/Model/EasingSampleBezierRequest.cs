@@ -57,6 +57,21 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of EasingSampleBezierRequest with its required fields.
+        /// </summary>
+        /// <param name="X1">The X1 value.</param>
+        /// <param name="X2">The X2 value.</param>
+        /// <param name="Y1">The Y1 value.</param>
+        /// <param name="Y2">The Y2 value.</param>
+        public EasingSampleBezierRequest(double X1, double X2, double Y1, double Y2)
+        {
+            this.X1 = X1;
+            this.X2 = X2;
+            this.Y1 = Y1;
+            this.Y2 = Y2;
+        }
+
+        /// <summary>
         /// The sample count (default &#x60;8&#x60;).
         /// </summary>
         /// <value>The sample count (default &#x60;8&#x60;).</value>

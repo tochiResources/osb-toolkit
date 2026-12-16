@@ -31,6 +31,56 @@ public final class TimelineContextCreateOptions {
     }
 
     /**
+     * Creates options for `TimelineContextCreateOptions` with positional values.
+     */
+    public TimelineContextCreateOptions() {
+        this.endTime = null;
+        this.index = null;
+        this.name = null;
+        this.startTime = null;
+    }
+
+    /**
+     * Creates options for `TimelineContextCreateOptions` with positional values.
+     */
+    public TimelineContextCreateOptions(Double endTime) {
+        this.endTime = endTime;
+        this.index = null;
+        this.name = null;
+        this.startTime = null;
+    }
+
+    /**
+     * Creates options for `TimelineContextCreateOptions` with positional values.
+     */
+    public TimelineContextCreateOptions(Double endTime, Long index) {
+        this.endTime = endTime;
+        this.index = index;
+        this.name = null;
+        this.startTime = null;
+    }
+
+    /**
+     * Creates options for `TimelineContextCreateOptions` with positional values.
+     */
+    public TimelineContextCreateOptions(Double endTime, Long index, String name) {
+        this.endTime = endTime;
+        this.index = index;
+        this.name = name;
+        this.startTime = null;
+    }
+
+    /**
+     * Creates options for `TimelineContextCreateOptions` with positional values.
+     */
+    public TimelineContextCreateOptions(Double endTime, Long index, String name, Double startTime) {
+        this.endTime = endTime;
+        this.index = index;
+        this.name = name;
+        this.startTime = startTime;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

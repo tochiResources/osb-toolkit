@@ -59,6 +59,15 @@ public class StringResult {
   public StringResult() {
   }
 
+  /**
+   * Creates a new {@code StringResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public StringResult(String value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public StringResult value(@javax.annotation.Nonnull String value) {
     this.value = value;
     return this;

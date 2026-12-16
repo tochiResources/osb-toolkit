@@ -73,6 +73,17 @@ public class CommandScaleCommandsRequest {
   public CommandScaleCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandScaleCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   * @param factor the factor value
+   */
+  public CommandScaleCommandsRequest(List<StoryboardCommand> commands, Double factor) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.factor = java.util.Objects.requireNonNull(factor, "factor");
+  }
+
   public CommandScaleCommandsRequest anchor(@javax.annotation.Nullable Double anchor) {
     this.anchor = anchor;
     return this;

@@ -23,6 +23,16 @@ public final class Scene3dAddCameraOptions {
     }
 
     /**
+     * Creates options for `Scene3dAddCameraOptions` with positional values.
+     */
+    public Scene3dAddCameraOptions(Camera3d camera, Scene3d scene) {
+        java.util.Objects.requireNonNull(camera, "camera");
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.camera = camera;
+        this.scene = scene;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

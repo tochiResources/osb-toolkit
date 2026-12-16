@@ -17,6 +17,14 @@ public final class ControlPointValueOptions {
     }
 
     /**
+     * Creates options for `ControlPointValueOptions` with positional values.
+     */
+    public ControlPointValueOptions(ControlPoint controlPoint) {
+        java.util.Objects.requireNonNull(controlPoint, "controlPoint");
+        this.controlPoint = controlPoint;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

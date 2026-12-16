@@ -17,6 +17,20 @@ public final class SampleWriteOsbOptions {
     }
 
     /**
+     * Creates options for `SampleWriteOsbOptions` with positional values.
+     */
+    public SampleWriteOsbOptions() {
+        this.exportSettings = null;
+    }
+
+    /**
+     * Creates options for `SampleWriteOsbOptions` with positional values.
+     */
+    public SampleWriteOsbOptions(ExportSettings exportSettings) {
+        this.exportSettings = exportSettings;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

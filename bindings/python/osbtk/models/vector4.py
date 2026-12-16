@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Vector4(BaseModel):
     """
     A 4D vector.
@@ -40,6 +43,25 @@ class Vector4(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        w: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        x: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        y: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        z: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if w is not _MODEL_FIELD_UNSET:
+            data["w"] = w
+        if x is not _MODEL_FIELD_UNSET:
+            data["x"] = x
+        if y is not _MODEL_FIELD_UNSET:
+            data["y"] = y
+        if z is not _MODEL_FIELD_UNSET:
+            data["z"] = z
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -16,6 +16,14 @@ public final class PathOptions {
     }
 
     /**
+     * Creates options for `PathOptions` with positional values.
+     */
+    public PathOptions(String path) {
+        java.util.Objects.requireNonNull(path, "path");
+        this.path = path;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -67,6 +67,17 @@ public class EasingRemapEasingRequest {
   public EasingRemapEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingRemapEasingRequest} with its required fields populated.
+   *
+   * @param segments the segments value
+   * @param t the t value
+   */
+  public EasingRemapEasingRequest(List<EasingSegment> segments, Double t) {
+    this.segments = java.util.Objects.requireNonNull(segments, "segments");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public EasingRemapEasingRequest segments(@javax.annotation.Nonnull List<EasingSegment> segments) {
     this.segments = segments;
     return this;

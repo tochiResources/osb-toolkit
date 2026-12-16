@@ -21,6 +21,16 @@ public final class OszExportOptions {
     }
 
     /**
+     * Creates options for `OszExportOptions` with positional values.
+     */
+    public OszExportOptions(List<String> files, String output) {
+        java.util.Objects.requireNonNull(files, "files");
+        java.util.Objects.requireNonNull(output, "output");
+        this.files = files;
+        this.output = output;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

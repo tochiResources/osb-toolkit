@@ -60,6 +60,15 @@ public class CurveRequest {
   public CurveRequest() {
   }
 
+  /**
+   * Creates a new {@code CurveRequest} with its required fields populated.
+   *
+   * @param curve the curve value
+   */
+  public CurveRequest(CurveSpec curve) {
+    this.curve = java.util.Objects.requireNonNull(curve, "curve");
+  }
+
   public CurveRequest curve(@javax.annotation.Nonnull CurveSpec curve) {
     this.curve = curve;
     return this;

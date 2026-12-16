@@ -60,6 +60,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorSetComponentRequest with its required fields.
+        /// </summary>
+        /// <param name="Color">The Color value.</param>
+        /// <param name="Component">The Component value.</param>
+        /// <param name="Value">The Value value.</param>
+        public ColorSetComponentRequest(Color4 Color, int Component, double Value)
+        {
+            this.Color = Color;
+            this.Component = Component;
+            this.Value = Value;
+        }
+
+        /// <summary>
         /// The input color.
         /// </summary>
         /// <value>The input color.</value>

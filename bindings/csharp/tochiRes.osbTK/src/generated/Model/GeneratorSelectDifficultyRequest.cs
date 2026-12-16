@@ -58,6 +58,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of GeneratorSelectDifficultyRequest with its required fields.
+        /// </summary>
+        /// <param name="Difficulty">The Difficulty value.</param>
+        public GeneratorSelectDifficultyRequest(string Difficulty)
+        {
+            this.Difficulty = Difficulty;
+        }
+
+        /// <summary>
         /// The difficulty name (&#x60;.osu&#x60; &#x60;version&#x60;) to activate.
         /// </summary>
         /// <value>The difficulty name (&#x60;.osu&#x60; &#x60;version&#x60;) to activate.</value>

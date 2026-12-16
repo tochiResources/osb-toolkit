@@ -66,6 +66,17 @@ public class WorldAddCameraRequest {
   public WorldAddCameraRequest() {
   }
 
+  /**
+   * Creates a new {@code WorldAddCameraRequest} with its required fields populated.
+   *
+   * @param camera the camera value
+   * @param world the world value
+   */
+  public WorldAddCameraRequest(SceneCameraValue camera, World world) {
+    this.camera = java.util.Objects.requireNonNull(camera, "camera");
+    this.world = java.util.Objects.requireNonNull(world, "world");
+  }
+
   public WorldAddCameraRequest camera(@javax.annotation.Nonnull SceneCameraValue camera) {
     this.camera = camera;
     return this;

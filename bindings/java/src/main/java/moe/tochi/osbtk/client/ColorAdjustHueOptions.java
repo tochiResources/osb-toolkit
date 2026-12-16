@@ -22,6 +22,16 @@ public final class ColorAdjustHueOptions {
     }
 
     /**
+     * Creates options for `ColorAdjustHueOptions` with positional values.
+     */
+    public ColorAdjustHueOptions(Color4 color, Double degrees) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(degrees, "degrees");
+        this.color = color;
+        this.degrees = degrees;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

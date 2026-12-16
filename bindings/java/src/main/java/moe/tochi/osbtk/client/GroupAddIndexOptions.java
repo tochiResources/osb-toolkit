@@ -16,6 +16,14 @@ public final class GroupAddIndexOptions {
     }
 
     /**
+     * Creates options for `GroupAddIndexOptions` with positional values.
+     */
+    public GroupAddIndexOptions(Double index) {
+        java.util.Objects.requireNonNull(index, "index");
+        this.index = index;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -12,6 +12,11 @@ type ApplyEasingOptions struct {
 	T float64
 }
 
+// NewApplyEasingOptions creates ApplyEasingOptions with its required fields populated.
+func NewApplyEasingOptions(easing osbtk.Easing, t float64) ApplyEasingOptions {
+	return ApplyEasingOptions{Easing: easing, T: t}
+}
+
 // A circular-arc sampling request.
 type ArcOptions struct {
 	// The arc centre.
@@ -26,6 +31,11 @@ type ArcOptions struct {
 	SweepAngle float64
 }
 
+// NewArcOptions creates ArcOptions with its required fields populated.
+func NewArcOptions(center osbtk.Vector2, radius float64, startAngle float64, sweepAngle float64) ArcOptions {
+	return ArcOptions{Center: center, Radius: radius, StartAngle: startAngle, SweepAngle: sweepAngle}
+}
+
 // A sprite-atlas packing request.
 type AtlasOptions struct {
 	// The maximum atlas width in pixels.
@@ -38,10 +48,20 @@ type AtlasOptions struct {
 	Paths []string
 }
 
+// NewAtlasOptions creates AtlasOptions with its required fields populated.
+func NewAtlasOptions(maxWidth int32, output string, paths []string) AtlasOptions {
+	return AtlasOptions{MaxWidth: maxWidth, Output: output, Paths: paths}
+}
+
 // A request naming a beatmap difficulty.
 type BeatmapNameOptions struct {
 	// The beatmap difficulty name (`version`).
 	Name string
+}
+
+// NewBeatmapNameOptions creates BeatmapNameOptions with its required fields populated.
+func NewBeatmapNameOptions(name string) BeatmapNameOptions {
+	return BeatmapNameOptions{Name: name}
 }
 
 // A timing query against a beatmap model.
@@ -52,10 +72,20 @@ type BeatmapTimeOptions struct {
 	Time float64
 }
 
+// NewBeatmapTimeOptions creates BeatmapTimeOptions with its required fields populated.
+func NewBeatmapTimeOptions(beatmap osbtk.Beatmap, time float64) BeatmapTimeOptions {
+	return BeatmapTimeOptions{Beatmap: beatmap, Time: time}
+}
+
 // A request that carries a beatmap model for property inspection.
 type BeatmapValueOptions struct {
 	// The beatmap model.
 	Beatmap osbtk.Beatmap
+}
+
+// NewBeatmapValueOptions creates BeatmapValueOptions with its required fields populated.
+func NewBeatmapValueOptions(beatmap osbtk.Beatmap) BeatmapValueOptions {
+	return BeatmapValueOptions{Beatmap: beatmap}
 }
 
 // A polygon boolean request.
@@ -68,12 +98,22 @@ type BooleanOptions struct {
 	Subject []osbtk.Vector2
 }
 
+// NewBooleanOptions creates BooleanOptions with its required fields populated.
+func NewBooleanOptions(clip []osbtk.Vector2, operation osbtk.BooleanOperation, subject []osbtk.Vector2) BooleanOptions {
+	return BooleanOptions{Clip: clip, Operation: operation, Subject: subject}
+}
+
 // A request to sample a 2D camera.
 type Camera2dStateOptions struct {
 	// The camera to sample.
 	Camera osbtk.Camera2d
 	// The sample time in milliseconds.
 	Time float64
+}
+
+// NewCamera2dStateOptions creates Camera2dStateOptions with its required fields populated.
+func NewCamera2dStateOptions(camera osbtk.Camera2d, time float64) Camera2dStateOptions {
+	return Camera2dStateOptions{Camera: camera, Time: time}
 }
 
 // Create an empty 3D camera value of the requested kind.
@@ -90,6 +130,11 @@ type Camera3dLinearizeZOptions struct {
 	Z float64
 }
 
+// NewCamera3dLinearizeZOptions creates Camera3dLinearizeZOptions with its required fields populated.
+func NewCamera3dLinearizeZOptions(camera osbtk.Camera3dState, z float64) Camera3dLinearizeZOptions {
+	return Camera3dLinearizeZOptions{Camera: camera, Z: z}
+}
+
 // Evaluate the camera's near/far distance fade opacity at a depth.
 type Camera3dOpacityAtOptions struct {
 	// The sampled camera state.
@@ -98,12 +143,22 @@ type Camera3dOpacityAtOptions struct {
 	Distance float64
 }
 
+// NewCamera3dOpacityAtOptions creates Camera3dOpacityAtOptions with its required fields populated.
+func NewCamera3dOpacityAtOptions(camera osbtk.Camera3dState, distance float64) Camera3dOpacityAtOptions {
+	return Camera3dOpacityAtOptions{Camera: camera, Distance: distance}
+}
+
 // A request to sample a 3D camera.
 type Camera3dStateOptions struct {
 	// The camera to sample.
 	Camera osbtk.Camera3d
 	// The sample time in milliseconds.
 	Time float64
+}
+
+// NewCamera3dStateOptions creates Camera3dStateOptions with its required fields populated.
+func NewCamera3dStateOptions(camera osbtk.Camera3d, time float64) Camera3dStateOptions {
+	return Camera3dStateOptions{Camera: camera, Time: time}
 }
 
 // Project a 3D point through the camera into screen-space x, y, depth and w.
@@ -116,12 +171,22 @@ type Camera3dToScreenSpaceOptions struct {
 	Transform osbtk.Matrix4
 }
 
+// NewCamera3dToScreenSpaceOptions creates Camera3dToScreenSpaceOptions with its required fields populated.
+func NewCamera3dToScreenSpaceOptions(camera osbtk.Camera3dState, point osbtk.Vector3, transform osbtk.Matrix4) Camera3dToScreenSpaceOptions {
+	return Camera3dToScreenSpaceOptions{Camera: camera, Point: point, Transform: transform}
+}
+
 // Rotate a color's HSL hue by the given angle in degrees.
 type ColorAdjustHueOptions struct {
 	// The input color.
 	Color osbtk.Color4
 	// The hue rotation in degrees.
 	Degrees float64
+}
+
+// NewColorAdjustHueOptions creates ColorAdjustHueOptions with its required fields populated.
+func NewColorAdjustHueOptions(color osbtk.Color4, degrees float64) ColorAdjustHueOptions {
+	return ColorAdjustHueOptions{Color: color, Degrees: degrees}
 }
 
 // Apply a named color operation to every keyframe in a color channel.
@@ -148,6 +213,11 @@ type ColorApplyChannelOptions struct {
 	Weight *float64
 }
 
+// NewColorApplyChannelOptions creates ColorApplyChannelOptions with its required fields populated.
+func NewColorApplyChannelOptions(channel osbtk.Channel2d, op string) ColorApplyChannelOptions {
+	return ColorApplyChannelOptions{Channel: channel, Op: op}
+}
+
 // Apply a named color operation to a single color.
 type ColorApplyOptions struct {
 	// The target alpha.
@@ -172,10 +242,20 @@ type ColorApplyOptions struct {
 	Weight *float64
 }
 
+// NewColorApplyOptions creates ColorApplyOptions with its required fields populated.
+func NewColorApplyOptions(color osbtk.Color4, op string) ColorApplyOptions {
+	return ColorApplyOptions{Color: color, Op: op}
+}
+
 // Return the color with its HSL hue rotated by 180 degrees.
 type ColorComplementOptions struct {
 	// The input color.
 	Color osbtk.Color4
+}
+
+// NewColorComplementOptions creates ColorComplementOptions with its required fields populated.
+func NewColorComplementOptions(color osbtk.Color4) ColorComplementOptions {
+	return ColorComplementOptions{Color: color}
 }
 
 // Reduce a color's HSL lightness by the given amount.
@@ -186,12 +266,22 @@ type ColorDarkenOptions struct {
 	Color osbtk.Color4
 }
 
+// NewColorDarkenOptions creates ColorDarkenOptions with its required fields populated.
+func NewColorDarkenOptions(amount float64, color osbtk.Color4) ColorDarkenOptions {
+	return ColorDarkenOptions{Amount: amount, Color: color}
+}
+
 // Reduce a color's HSL saturation by the given amount.
 type ColorDesaturateOptions struct {
 	// The operation amount.
 	Amount float64
 	// The input color.
 	Color osbtk.Color4
+}
+
+// NewColorDesaturateOptions creates ColorDesaturateOptions with its required fields populated.
+func NewColorDesaturateOptions(amount float64, color osbtk.Color4) ColorDesaturateOptions {
+	return ColorDesaturateOptions{Amount: amount, Color: color}
 }
 
 // Raise a color's alpha channel by the given amount.
@@ -202,12 +292,22 @@ type ColorFadeInOptions struct {
 	Color osbtk.Color4
 }
 
+// NewColorFadeInOptions creates ColorFadeInOptions with its required fields populated.
+func NewColorFadeInOptions(amount float64, color osbtk.Color4) ColorFadeInOptions {
+	return ColorFadeInOptions{Amount: amount, Color: color}
+}
+
 // Lower a color's alpha channel by the given amount.
 type ColorFadeOutOptions struct {
 	// The operation amount.
 	Amount float64
 	// The input color.
 	Color osbtk.Color4
+}
+
+// NewColorFadeOutOptions creates ColorFadeOutOptions with its required fields populated.
+func NewColorFadeOutOptions(amount float64, color osbtk.Color4) ColorFadeOutOptions {
+	return ColorFadeOutOptions{Amount: amount, Color: color}
 }
 
 // Set a color's alpha channel to the given alpha value.
@@ -218,12 +318,22 @@ type ColorFadeOptions struct {
 	Color osbtk.Color4
 }
 
+// NewColorFadeOptions creates ColorFadeOptions with its required fields populated.
+func NewColorFadeOptions(alpha float64, color osbtk.Color4) ColorFadeOptions {
+	return ColorFadeOptions{Alpha: alpha, Color: color}
+}
+
 // Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 type ColorFromSpaceOptions struct {
 	// The color space (default `rgb`).
 	Space *string
 	// The color components in the source space.
 	Value []float64
+}
+
+// NewColorFromSpaceOptions creates ColorFromSpaceOptions with its required fields populated.
+func NewColorFromSpaceOptions(value []float64) ColorFromSpaceOptions {
+	return ColorFromSpaceOptions{Value: value}
 }
 
 // Build a color keyframe channel by sampling a gradient across a time range.
@@ -242,6 +352,11 @@ type ColorGradientChannelOptions struct {
 	Stops []osbtk.ColorStop
 }
 
+// NewColorGradientChannelOptions creates ColorGradientChannelOptions with its required fields populated.
+func NewColorGradientChannelOptions(stops []osbtk.ColorStop) ColorGradientChannelOptions {
+	return ColorGradientChannelOptions{Stops: stops}
+}
+
 // Sample a multi-stop gradient at a normalized time in the chosen color space.
 type ColorGradientOptions struct {
 	// Whether the gradient repeats.
@@ -254,10 +369,20 @@ type ColorGradientOptions struct {
 	T float64
 }
 
+// NewColorGradientOptions creates ColorGradientOptions with its required fields populated.
+func NewColorGradientOptions(stops []osbtk.ColorStop, t float64) ColorGradientOptions {
+	return ColorGradientOptions{Stops: stops, T: t}
+}
+
 // Drop HSL saturation to zero while preserving lightness and alpha.
 type ColorGrayscaleOptions struct {
 	// The input color.
 	Color osbtk.Color4
+}
+
+// NewColorGrayscaleOptions creates ColorGrayscaleOptions with its required fields populated.
+func NewColorGrayscaleOptions(color osbtk.Color4) ColorGrayscaleOptions {
+	return ColorGrayscaleOptions{Color: color}
 }
 
 // Invert RGB channels while keeping alpha unchanged.
@@ -266,12 +391,22 @@ type ColorInvertOptions struct {
 	Color osbtk.Color4
 }
 
+// NewColorInvertOptions creates ColorInvertOptions with its required fields populated.
+func NewColorInvertOptions(color osbtk.Color4) ColorInvertOptions {
+	return ColorInvertOptions{Color: color}
+}
+
 // Raise a color's HSL lightness by the given amount.
 type ColorLightenOptions struct {
 	// The operation amount.
 	Amount float64
 	// The input color.
 	Color osbtk.Color4
+}
+
+// NewColorLightenOptions creates ColorLightenOptions with its required fields populated.
+func NewColorLightenOptions(amount float64, color osbtk.Color4) ColorLightenOptions {
+	return ColorLightenOptions{Amount: amount, Color: color}
 }
 
 // Blend two colors using a weighted mix that accounts for alpha.
@@ -286,6 +421,11 @@ type ColorMixOptions struct {
 	Weight *float64
 }
 
+// NewColorMixOptions creates ColorMixOptions with its required fields populated.
+func NewColorMixOptions(color osbtk.Color4, other osbtk.Color4) ColorMixOptions {
+	return ColorMixOptions{Color: color, Other: other}
+}
+
 // Offset every keyframe in a color channel by a per-component delta.
 type ColorOffsetChannelOptions struct {
 	// The color keyframe channel.
@@ -294,6 +434,11 @@ type ColorOffsetChannelOptions struct {
 	Delta []float64
 	// The color space (default `rgb`).
 	Space *string
+}
+
+// NewColorOffsetChannelOptions creates ColorOffsetChannelOptions with its required fields populated.
+func NewColorOffsetChannelOptions(channel osbtk.Channel2d, delta []float64) ColorOffsetChannelOptions {
+	return ColorOffsetChannelOptions{Channel: channel, Delta: delta}
 }
 
 // Add a per-component (x, y, z, w) delta to a color in the chosen color space.
@@ -306,12 +451,22 @@ type ColorOffsetOptions struct {
 	Space *string
 }
 
+// NewColorOffsetOptions creates ColorOffsetOptions with its required fields populated.
+func NewColorOffsetOptions(color osbtk.Color4, delta []float64) ColorOffsetOptions {
+	return ColorOffsetOptions{Color: color, Delta: delta}
+}
+
 // Increase a color's alpha channel by the given amount.
 type ColorOpacifyOptions struct {
 	// The operation amount.
 	Amount float64
 	// The input color.
 	Color osbtk.Color4
+}
+
+// NewColorOpacifyOptions creates ColorOpacifyOptions with its required fields populated.
+func NewColorOpacifyOptions(amount float64, color osbtk.Color4) ColorOpacifyOptions {
+	return ColorOpacifyOptions{Amount: amount, Color: color}
 }
 
 // Jitter every keyframe of a color channel within seeded per-component ranges.
@@ -328,6 +483,11 @@ type ColorRandomizeChannelOptions struct {
 	Space *string
 }
 
+// NewColorRandomizeChannelOptions creates ColorRandomizeChannelOptions with its required fields populated.
+func NewColorRandomizeChannelOptions(channel osbtk.Channel2d) ColorRandomizeChannelOptions {
+	return ColorRandomizeChannelOptions{Channel: channel}
+}
+
 // Jitter a color's components within seeded per-component ranges in the chosen space.
 type ColorRandomizeOptions struct {
 	// The input color.
@@ -342,6 +502,11 @@ type ColorRandomizeOptions struct {
 	Space *string
 }
 
+// NewColorRandomizeOptions creates ColorRandomizeOptions with its required fields populated.
+func NewColorRandomizeOptions(color osbtk.Color4) ColorRandomizeOptions {
+	return ColorRandomizeOptions{Color: color}
+}
+
 // Rotate a color's HSL hue by the given angle in degrees.
 type ColorRotateHueOptions struct {
 	// The input color.
@@ -350,12 +515,22 @@ type ColorRotateHueOptions struct {
 	Degrees float64
 }
 
+// NewColorRotateHueOptions creates ColorRotateHueOptions with its required fields populated.
+func NewColorRotateHueOptions(color osbtk.Color4, degrees float64) ColorRotateHueOptions {
+	return ColorRotateHueOptions{Color: color, Degrees: degrees}
+}
+
 // Raise a color's HSL saturation by the given amount.
 type ColorSaturateOptions struct {
 	// The operation amount.
 	Amount float64
 	// The input color.
 	Color osbtk.Color4
+}
+
+// NewColorSaturateOptions creates ColorSaturateOptions with its required fields populated.
+func NewColorSaturateOptions(amount float64, color osbtk.Color4) ColorSaturateOptions {
+	return ColorSaturateOptions{Amount: amount, Color: color}
 }
 
 // Multiply every keyframe of a color channel by a per-component factor.
@@ -368,6 +543,11 @@ type ColorScaleChannelOptions struct {
 	Space *string
 }
 
+// NewColorScaleChannelOptions creates ColorScaleChannelOptions with its required fields populated.
+func NewColorScaleChannelOptions(channel osbtk.Channel2d, factor []float64) ColorScaleChannelOptions {
+	return ColorScaleChannelOptions{Channel: channel, Factor: factor}
+}
+
 // Multiply a color's components by a per-component factor in the chosen color space.
 type ColorScaleOptions struct {
 	// The input color.
@@ -376,6 +556,11 @@ type ColorScaleOptions struct {
 	Factor []float64
 	// The color space (default `rgb`).
 	Space *string
+}
+
+// NewColorScaleOptions creates ColorScaleOptions with its required fields populated.
+func NewColorScaleOptions(color osbtk.Color4, factor []float64) ColorScaleOptions {
+	return ColorScaleOptions{Color: color, Factor: factor}
 }
 
 // Replace one component of a color in the chosen color space.
@@ -390,6 +575,11 @@ type ColorSetComponentOptions struct {
 	Value float64
 }
 
+// NewColorSetComponentOptions creates ColorSetComponentOptions with its required fields populated.
+func NewColorSetComponentOptions(color osbtk.Color4, component int32, value float64) ColorSetComponentOptions {
+	return ColorSetComponentOptions{Color: color, Component: component, Value: value}
+}
+
 // Mix a color toward black by the given weight.
 type ColorShadeOptions struct {
 	// The input color.
@@ -398,6 +588,11 @@ type ColorShadeOptions struct {
 	Space *string
 	// The shade weight (default `0.5`).
 	Weight *float64
+}
+
+// NewColorShadeOptions creates ColorShadeOptions with its required fields populated.
+func NewColorShadeOptions(color osbtk.Color4) ColorShadeOptions {
+	return ColorShadeOptions{Color: color}
 }
 
 // Mix a color toward white by the given weight.
@@ -410,12 +605,22 @@ type ColorTintOptions struct {
 	Weight *float64
 }
 
+// NewColorTintOptions creates ColorTintOptions with its required fields populated.
+func NewColorTintOptions(color osbtk.Color4) ColorTintOptions {
+	return ColorTintOptions{Color: color}
+}
+
 // Convert a color to an (x, y, z, w) tuple in the chosen color space.
 type ColorToSpaceOptions struct {
 	// The input color.
 	Color osbtk.Color4
 	// The color space (default `rgb`).
 	Space *string
+}
+
+// NewColorToSpaceOptions creates ColorToSpaceOptions with its required fields populated.
+func NewColorToSpaceOptions(color osbtk.Color4) ColorToSpaceOptions {
+	return ColorToSpaceOptions{Color: color}
 }
 
 // Decrease a color's alpha channel by the given amount.
@@ -426,12 +631,22 @@ type ColorTransparentizeOptions struct {
 	Color osbtk.Color4
 }
 
+// NewColorTransparentizeOptions creates ColorTransparentizeOptions with its required fields populated.
+func NewColorTransparentizeOptions(amount float64, color osbtk.Color4) ColorTransparentizeOptions {
+	return ColorTransparentizeOptions{Amount: amount, Color: color}
+}
+
 // Return a color with its alpha channel set to the given value.
 type ColorWithAlphaOptions struct {
 	// The target alpha.
 	Alpha float64
 	// The input color.
 	Color osbtk.Color4
+}
+
+// NewColorWithAlphaOptions creates ColorWithAlphaOptions with its required fields populated.
+func NewColorWithAlphaOptions(alpha float64, color osbtk.Color4) ColorWithAlphaOptions {
+	return ColorWithAlphaOptions{Alpha: alpha, Color: color}
 }
 
 // Snap command times to a beat grid and quantize scalar values to a step.
@@ -446,6 +661,11 @@ type CommandAlignCommandsOptions struct {
 	Subdivision *int32
 	// The value quantization step.
 	ValueStep *float64
+}
+
+// NewCommandAlignCommandsOptions creates CommandAlignCommandsOptions with its required fields populated.
+func NewCommandAlignCommandsOptions(commands []osbtk.StoryboardCommand) CommandAlignCommandsOptions {
+	return CommandAlignCommandsOptions{Commands: commands}
 }
 
 // Re-ease command spans using a cubic-bezier control curve.
@@ -466,6 +686,11 @@ type CommandApplyBezierOptions struct {
 	Y2 float64
 }
 
+// NewCommandApplyBezierOptions creates CommandApplyBezierOptions with its required fields populated.
+func NewCommandApplyBezierOptions(commands []osbtk.StoryboardCommand, kind osbtk.StoryboardCommandKind, x1 float64, x2 float64, y1 float64, y2 float64) CommandApplyBezierOptions {
+	return CommandApplyBezierOptions{Commands: commands, Kind: kind, X1: x1, X2: x2, Y1: y1, Y2: y2}
+}
+
 // Re-ease command spans using the requested easing function.
 type CommandApplyEasingOptions struct {
 	// The input commands.
@@ -478,6 +703,11 @@ type CommandApplyEasingOptions struct {
 	Samples *int32
 }
 
+// NewCommandApplyEasingOptions creates CommandApplyEasingOptions with its required fields populated.
+func NewCommandApplyEasingOptions(commands []osbtk.StoryboardCommand, easing osbtk.Easing, kind osbtk.StoryboardCommandKind) CommandApplyEasingOptions {
+	return CommandApplyEasingOptions{Commands: commands, Easing: easing, Kind: kind}
+}
+
 // Clone a command set several times, shifting each copy by an offset in milliseconds.
 type CommandDuplicateCommandsOptions struct {
 	// The input commands.
@@ -486,6 +716,11 @@ type CommandDuplicateCommandsOptions struct {
 	Count *int32
 	// The duplication time offset.
 	Offset *float64
+}
+
+// NewCommandDuplicateCommandsOptions creates CommandDuplicateCommandsOptions with its required fields populated.
+func NewCommandDuplicateCommandsOptions(commands []osbtk.StoryboardCommand) CommandDuplicateCommandsOptions {
+	return CommandDuplicateCommandsOptions{Commands: commands}
 }
 
 // Keep only commands matching the kind or time range.
@@ -500,6 +735,11 @@ type CommandFilterCommandsOptions struct {
 	Start *float64
 }
 
+// NewCommandFilterCommandsOptions creates CommandFilterCommandsOptions with its required fields populated.
+func NewCommandFilterCommandsOptions(commands []osbtk.StoryboardCommand) CommandFilterCommandsOptions {
+	return CommandFilterCommandsOptions{Commands: commands}
+}
+
 // Collapse commands to a single constant span using the chosen flatten mode.
 type CommandFlattenCommandsOptions struct {
 	// The input commands.
@@ -512,6 +752,11 @@ type CommandFlattenCommandsOptions struct {
 	Value *float64
 }
 
+// NewCommandFlattenCommandsOptions creates CommandFlattenCommandsOptions with its required fields populated.
+func NewCommandFlattenCommandsOptions(commands []osbtk.StoryboardCommand) CommandFlattenCommandsOptions {
+	return CommandFlattenCommandsOptions{Commands: commands}
+}
+
 // Map scalar command values through a scale and offset transform.
 type CommandMapCommandsOptions struct {
 	// The input commands.
@@ -522,12 +767,22 @@ type CommandMapCommandsOptions struct {
 	ValueScale *float64
 }
 
+// NewCommandMapCommandsOptions creates CommandMapCommandsOptions with its required fields populated.
+func NewCommandMapCommandsOptions(commands []osbtk.StoryboardCommand) CommandMapCommandsOptions {
+	return CommandMapCommandsOptions{Commands: commands}
+}
+
 // Merge adjacent continuous commands of the same kind within a tolerance.
 type CommandMergeCommandsOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
 	// The merge tolerance.
 	Tolerance *float64
+}
+
+// NewCommandMergeCommandsOptions creates CommandMergeCommandsOptions with its required fields populated.
+func NewCommandMergeCommandsOptions(commands []osbtk.StoryboardCommand) CommandMergeCommandsOptions {
+	return CommandMergeCommandsOptions{Commands: commands}
 }
 
 // Round command times and scalar values to the requested steps.
@@ -538,6 +793,11 @@ type CommandQuantizeCommandsOptions struct {
 	TimeStep *float64
 	// The value quantization step.
 	ValueStep *float64
+}
+
+// NewCommandQuantizeCommandsOptions creates CommandQuantizeCommandsOptions with its required fields populated.
+func NewCommandQuantizeCommandsOptions(commands []osbtk.StoryboardCommand) CommandQuantizeCommandsOptions {
+	return CommandQuantizeCommandsOptions{Commands: commands}
 }
 
 // Add seeded jitter to command endpoint values within a range.
@@ -552,6 +812,11 @@ type CommandRandomizeCommandsOptions struct {
 	Seed *int64
 }
 
+// NewCommandRandomizeCommandsOptions creates CommandRandomizeCommandsOptions with its required fields populated.
+func NewCommandRandomizeCommandsOptions(commands []osbtk.StoryboardCommand) CommandRandomizeCommandsOptions {
+	return CommandRandomizeCommandsOptions{Commands: commands}
+}
+
 // Remove commands matching the kind or time range.
 type CommandRemoveCommandsOptions struct {
 	// The input commands.
@@ -562,6 +827,11 @@ type CommandRemoveCommandsOptions struct {
 	Kind *osbtk.StoryboardCommandKind
 	// The range start.
 	Start *float64
+}
+
+// NewCommandRemoveCommandsOptions creates CommandRemoveCommandsOptions with its required fields populated.
+func NewCommandRemoveCommandsOptions(commands []osbtk.StoryboardCommand) CommandRemoveCommandsOptions {
+	return CommandRemoveCommandsOptions{Commands: commands}
 }
 
 // A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
@@ -591,6 +861,11 @@ type CommandOptions struct {
 	StartValue *osbtk.CommandValue
 }
 
+// NewCommandOptions creates CommandOptions with its required fields populated.
+func NewCommandOptions(kind string, startTime float64, endTime float64, easing osbtk.Easing) CommandOptions {
+	return CommandOptions{Kind: kind, StartTime: startTime, EndTime: endTime, Easing: easing}
+}
+
 // Reverse command order and values in time about a span.
 type CommandReverseCommandsOptions struct {
 	// The input commands.
@@ -601,6 +876,11 @@ type CommandReverseCommandsOptions struct {
 	Start float64
 }
 
+// NewCommandReverseCommandsOptions creates CommandReverseCommandsOptions with its required fields populated.
+func NewCommandReverseCommandsOptions(commands []osbtk.StoryboardCommand, end float64, start float64) CommandReverseCommandsOptions {
+	return CommandReverseCommandsOptions{Commands: commands, End: end, Start: start}
+}
+
 // Scale command times about an anchor by a factor.
 type CommandScaleCommandsOptions struct {
 	// The scaling anchor time.
@@ -609,6 +889,11 @@ type CommandScaleCommandsOptions struct {
 	Commands []osbtk.StoryboardCommand
 	// The scaling factor.
 	Factor float64
+}
+
+// NewCommandScaleCommandsOptions creates CommandScaleCommandsOptions with its required fields populated.
+func NewCommandScaleCommandsOptions(commands []osbtk.StoryboardCommand, factor float64) CommandScaleCommandsOptions {
+	return CommandScaleCommandsOptions{Commands: commands, Factor: factor}
 }
 
 // Select commands matching a kind and/or time range without mutating the input.
@@ -623,12 +908,22 @@ type CommandSelectCommandsOptions struct {
 	Start *float64
 }
 
+// NewCommandSelectCommandsOptions creates CommandSelectCommandsOptions with its required fields populated.
+func NewCommandSelectCommandsOptions(commands []osbtk.StoryboardCommand) CommandSelectCommandsOptions {
+	return CommandSelectCommandsOptions{Commands: commands}
+}
+
 // Set the easing function on every command in the set.
 type CommandSetEasingOptions struct {
 	// The input commands.
 	Commands []osbtk.StoryboardCommand
 	// The easing function.
 	Easing osbtk.Easing
+}
+
+// NewCommandSetEasingOptions creates CommandSetEasingOptions with its required fields populated.
+func NewCommandSetEasingOptions(commands []osbtk.StoryboardCommand, easing osbtk.Easing) CommandSetEasingOptions {
+	return CommandSetEasingOptions{Commands: commands, Easing: easing}
 }
 
 // Shift every command's start and end time by a delta in milliseconds.
@@ -639,6 +934,11 @@ type CommandShiftCommandsOptions struct {
 	Delta float64
 }
 
+// NewCommandShiftCommandsOptions creates CommandShiftCommandsOptions with its required fields populated.
+func NewCommandShiftCommandsOptions(commands []osbtk.StoryboardCommand, delta float64) CommandShiftCommandsOptions {
+	return CommandShiftCommandsOptions{Commands: commands, Delta: delta}
+}
+
 // Split commands spanning a time into two linear pieces.
 type CommandSplitCommandsOptions struct {
 	// The split time.
@@ -647,10 +947,20 @@ type CommandSplitCommandsOptions struct {
 	Commands []osbtk.StoryboardCommand
 }
 
+// NewCommandSplitCommandsOptions creates CommandSplitCommandsOptions with its required fields populated.
+func NewCommandSplitCommandsOptions(at float64, commands []osbtk.StoryboardCommand) CommandSplitCommandsOptions {
+	return CommandSplitCommandsOptions{At: at, Commands: commands}
+}
+
 // A property query against a control point.
 type ControlPointValueOptions struct {
 	// The control point whose properties are queried.
 	ControlPoint osbtk.ControlPoint
+}
+
+// NewControlPointValueOptions creates ControlPointValueOptions with its required fields populated.
+func NewControlPointValueOptions(controlPoint osbtk.ControlPoint) ControlPointValueOptions {
+	return ControlPointValueOptions{ControlPoint: controlPoint}
 }
 
 // Create an animation sprite.
@@ -671,6 +981,11 @@ type CreateAnimationOptions struct {
 	Position osbtk.Vector2
 }
 
+// NewCreateAnimationOptions creates CreateAnimationOptions with its required fields populated.
+func NewCreateAnimationOptions(path string, frames int32, frameDelay float64, loopType osbtk.OsbLoopType, origin osbtk.OsbOrigin, position osbtk.Vector2) CreateAnimationOptions {
+	return CreateAnimationOptions{Path: path, Frames: frames, FrameDelay: frameDelay, LoopType: loopType, Origin: origin, Position: position}
+}
+
 // Create a sound sample on a layer.
 type CreateSampleOptions struct {
 	// The target layer name.
@@ -681,6 +996,11 @@ type CreateSampleOptions struct {
 	Time float64
 	// The sample volume (`0..=100`).
 	Volume *float64
+}
+
+// NewCreateSampleOptions creates CreateSampleOptions with its required fields populated.
+func NewCreateSampleOptions(path string, time float64) CreateSampleOptions {
+	return CreateSampleOptions{Path: path, Time: time}
 }
 
 // Create a sprite.
@@ -695,6 +1015,11 @@ type CreateSpriteOptions struct {
 	Position *osbtk.Vector2
 }
 
+// NewCreateSpriteOptions creates CreateSpriteOptions with its required fields populated.
+func NewCreateSpriteOptions(path string, origin osbtk.OsbOrigin) CreateSpriteOptions {
+	return CreateSpriteOptions{Path: path, Origin: origin}
+}
+
 // A curve hit-test request.
 type CurveDistanceOptions struct {
 	// The curve.
@@ -703,12 +1028,22 @@ type CurveDistanceOptions struct {
 	Point osbtk.Vector2
 }
 
+// NewCurveDistanceOptions creates CurveDistanceOptions with its required fields populated.
+func NewCurveDistanceOptions(curve osbtk.CurveSpec, point osbtk.Vector2) CurveDistanceOptions {
+	return CurveDistanceOptions{Curve: curve, Point: point}
+}
+
 // A curve offset request.
 type CurveOffsetOptions struct {
 	// The curve.
 	Curve osbtk.CurveSpec
 	// The signed offset along the curve's local normal.
 	Distance float64
+}
+
+// NewCurveOffsetOptions creates CurveOffsetOptions with its required fields populated.
+func NewCurveOffsetOptions(curve osbtk.CurveSpec, distance float64) CurveOffsetOptions {
+	return CurveOffsetOptions{Curve: curve, Distance: distance}
 }
 
 // A curve query at a parametric or arc-length position.
@@ -721,10 +1056,20 @@ type CurvePointOptions struct {
 	T float64
 }
 
+// NewCurvePointOptions creates CurvePointOptions with its required fields populated.
+func NewCurvePointOptions(curve osbtk.CurveSpec, t float64) CurvePointOptions {
+	return CurvePointOptions{Curve: curve, T: t}
+}
+
 // A curve query.
 type CurveOptions struct {
 	// The curve.
 	Curve osbtk.CurveSpec
+}
+
+// NewCurveOptions creates CurveOptions with its required fields populated.
+func NewCurveOptions(curve osbtk.CurveSpec) CurveOptions {
+	return CurveOptions{Curve: curve}
 }
 
 // A curve sampling request.
@@ -737,16 +1082,31 @@ type CurveSampleOptions struct {
 	Curve osbtk.CurveSpec
 }
 
+// NewCurveSampleOptions creates CurveSampleOptions with its required fields populated.
+func NewCurveSampleOptions(count int32, curve osbtk.CurveSpec) CurveSampleOptions {
+	return CurveSampleOptions{Count: count, Curve: curve}
+}
+
 // A diagnostics request for the beatmap model.
 type DiagnoseBeatmapOptions struct {
 	// The beatmap model.
 	Beatmap osbtk.Beatmap
 }
 
+// NewDiagnoseBeatmapOptions creates DiagnoseBeatmapOptions with its required fields populated.
+func NewDiagnoseBeatmapOptions(beatmap osbtk.Beatmap) DiagnoseBeatmapOptions {
+	return DiagnoseBeatmapOptions{Beatmap: beatmap}
+}
+
 // A diagnostics request for the storyboard model.
 type DiagnoseStoryboardOptions struct {
 	// The storyboard model.
 	Storyboard osbtk.Storyboard
+}
+
+// NewDiagnoseStoryboardOptions creates DiagnoseStoryboardOptions with its required fields populated.
+func NewDiagnoseStoryboardOptions(storyboard osbtk.Storyboard) DiagnoseStoryboardOptions {
+	return DiagnoseStoryboardOptions{Storyboard: storyboard}
 }
 
 // Scale a difficulty setting between min, mid and max across difficulty 0..10.
@@ -759,6 +1119,11 @@ type DifficultyRangeOptions struct {
 	Mid float64
 	// The output value at difficulty `0`.
 	Min float64
+}
+
+// NewDifficultyRangeOptions creates DifficultyRangeOptions with its required fields populated.
+func NewDifficultyRangeOptions(difficulty float64, max float64, mid float64, min float64) DifficultyRangeOptions {
+	return DifficultyRangeOptions{Difficulty: difficulty, Max: max, Mid: mid, Min: min}
 }
 
 // Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
@@ -777,6 +1142,11 @@ type EasingAmplifyBezierOptions struct {
 	Y2 float64
 }
 
+// NewEasingAmplifyBezierOptions creates EasingAmplifyBezierOptions with its required fields populated.
+func NewEasingAmplifyBezierOptions(t float64, x1 float64, x2 float64, y1 float64, y2 float64) EasingAmplifyBezierOptions {
+	return EasingAmplifyBezierOptions{T: t, X1: x1, X2: x2, Y1: y1, Y2: y2}
+}
+
 // Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 type EasingAmplifyEasingOptions struct {
 	// The amplification amount.
@@ -785,6 +1155,11 @@ type EasingAmplifyEasingOptions struct {
 	Easing osbtk.Easing
 	// The normalized time.
 	T float64
+}
+
+// NewEasingAmplifyEasingOptions creates EasingAmplifyEasingOptions with its required fields populated.
+func NewEasingAmplifyEasingOptions(amount float64, easing osbtk.Easing, t float64) EasingAmplifyEasingOptions {
+	return EasingAmplifyEasingOptions{Amount: amount, Easing: easing, T: t}
 }
 
 // Evaluate a cubic-bezier easing curve at normalized time t.
@@ -801,6 +1176,11 @@ type EasingBezierValueOptions struct {
 	Y2 float64
 }
 
+// NewEasingBezierValueOptions creates EasingBezierValueOptions with its required fields populated.
+func NewEasingBezierValueOptions(t float64, x1 float64, x2 float64, y1 float64, y2 float64) EasingBezierValueOptions {
+	return EasingBezierValueOptions{T: t, X1: x1, X2: x2, Y1: y1, Y2: y2}
+}
+
 // Blend the outputs of two easing functions by an amount in 0..1.
 type EasingBlendEasingOptions struct {
 	// The first easing.
@@ -813,6 +1193,11 @@ type EasingBlendEasingOptions struct {
 	T float64
 }
 
+// NewEasingBlendEasingOptions creates EasingBlendEasingOptions with its required fields populated.
+func NewEasingBlendEasingOptions(a osbtk.Easing, b osbtk.Easing, t float64) EasingBlendEasingOptions {
+	return EasingBlendEasingOptions{A: a, B: b, T: t}
+}
+
 // Compose two easing functions as outer(inner(t)).
 type EasingComposeEasingOptions struct {
 	// The inner easing.
@@ -823,12 +1208,22 @@ type EasingComposeEasingOptions struct {
 	T float64
 }
 
+// NewEasingComposeEasingOptions creates EasingComposeEasingOptions with its required fields populated.
+func NewEasingComposeEasingOptions(inner osbtk.Easing, outer osbtk.Easing, t float64) EasingComposeEasingOptions {
+	return EasingComposeEasingOptions{Inner: inner, Outer: outer, T: t}
+}
+
 // Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 type EasingMirrorEasingOptions struct {
 	// The easing function.
 	Easing osbtk.Easing
 	// The normalized time.
 	T float64
+}
+
+// NewEasingMirrorEasingOptions creates EasingMirrorEasingOptions with its required fields populated.
+func NewEasingMirrorEasingOptions(easing osbtk.Easing, t float64) EasingMirrorEasingOptions {
+	return EasingMirrorEasingOptions{Easing: easing, T: t}
 }
 
 // Run an easing forward over the first half and backward over the second.
@@ -839,12 +1234,22 @@ type EasingPingPongEasingOptions struct {
 	T float64
 }
 
+// NewEasingPingPongEasingOptions creates EasingPingPongEasingOptions with its required fields populated.
+func NewEasingPingPongEasingOptions(easing osbtk.Easing, t float64) EasingPingPongEasingOptions {
+	return EasingPingPongEasingOptions{Easing: easing, T: t}
+}
+
 // Evaluate a piecewise easing remap defined by segments.
 type EasingRemapEasingOptions struct {
 	// The piecewise remap segments.
 	Segments []osbtk.EasingSegment
 	// The normalized time.
 	T float64
+}
+
+// NewEasingRemapEasingOptions creates EasingRemapEasingOptions with its required fields populated.
+func NewEasingRemapEasingOptions(segments []osbtk.EasingSegment, t float64) EasingRemapEasingOptions {
+	return EasingRemapEasingOptions{Segments: segments, T: t}
 }
 
 // Tile an easing function a number of times across normalized time.
@@ -857,12 +1262,22 @@ type EasingRepeatEasingOptions struct {
 	T float64
 }
 
+// NewEasingRepeatEasingOptions creates EasingRepeatEasingOptions with its required fields populated.
+func NewEasingRepeatEasingOptions(easing osbtk.Easing, t float64) EasingRepeatEasingOptions {
+	return EasingRepeatEasingOptions{Easing: easing, T: t}
+}
+
 // Time-reverse an easing function while keeping the endpoints fixed.
 type EasingReverseEasingOptions struct {
 	// The easing function.
 	Easing osbtk.Easing
 	// The normalized time.
 	T float64
+}
+
+// NewEasingReverseEasingOptions creates EasingReverseEasingOptions with its required fields populated.
+func NewEasingReverseEasingOptions(easing osbtk.Easing, t float64) EasingReverseEasingOptions {
+	return EasingReverseEasingOptions{Easing: easing, T: t}
 }
 
 // Sample a cubic-bezier easing curve into a list of values.
@@ -879,6 +1294,11 @@ type EasingSampleBezierOptions struct {
 	Y2 float64
 }
 
+// NewEasingSampleBezierOptions creates EasingSampleBezierOptions with its required fields populated.
+func NewEasingSampleBezierOptions(x1 float64, x2 float64, y1 float64, y2 float64) EasingSampleBezierOptions {
+	return EasingSampleBezierOptions{X1: x1, X2: x2, Y1: y1, Y2: y2}
+}
+
 // Sample a named easing function into a list of evenly spaced values.
 type EasingSampleEasingOptions struct {
 	// The sample count (default `8`).
@@ -887,12 +1307,22 @@ type EasingSampleEasingOptions struct {
 	Easing osbtk.Easing
 }
 
+// NewEasingSampleEasingOptions creates EasingSampleEasingOptions with its required fields populated.
+func NewEasingSampleEasingOptions(easing osbtk.Easing) EasingSampleEasingOptions {
+	return EasingSampleEasingOptions{Easing: easing}
+}
+
 // Return the stagger offset for an element index and step.
 type EasingStaggerEasingOptions struct {
 	// The stagger index.
 	Index int32
 	// The stagger step.
 	Step float64
+}
+
+// NewEasingStaggerEasingOptions creates EasingStaggerEasingOptions with its required fields populated.
+func NewEasingStaggerEasingOptions(index int32, step float64) EasingStaggerEasingOptions {
+	return EasingStaggerEasingOptions{Index: index, Step: step}
 }
 
 // Evaluate an easing over a subrange by remapping normalized time before applying it.
@@ -907,6 +1337,11 @@ type EasingStretchEasingOptions struct {
 	To float64
 }
 
+// NewEasingStretchEasingOptions creates EasingStretchEasingOptions with its required fields populated.
+func NewEasingStretchEasingOptions(easing osbtk.Easing, from float64, t float64, to float64) EasingStretchEasingOptions {
+	return EasingStretchEasingOptions{Easing: easing, From: from, T: t, To: to}
+}
+
 // A named-or-custom easing evaluation request.
 type EasingValueOptions struct {
 	// A CSS-style cubic-bezier easing.
@@ -915,6 +1350,11 @@ type EasingValueOptions struct {
 	Easing *osbtk.Easing
 	// The normalized time in `0.0..=1.0`.
 	T float64
+}
+
+// NewEasingValueOptions creates EasingValueOptions with its required fields populated.
+func NewEasingValueOptions(t float64) EasingValueOptions {
+	return EasingValueOptions{T: t}
 }
 
 // An ellipse sampling request.
@@ -927,6 +1367,11 @@ type EllipseOptions struct {
 	RadiusX float64
 	// The vertical radius.
 	RadiusY float64
+}
+
+// NewEllipseOptions creates EllipseOptions with its required fields populated.
+func NewEllipseOptions(center osbtk.Vector2, radiusX float64, radiusY float64) EllipseOptions {
+	return EllipseOptions{Center: center, RadiusX: radiusX, RadiusY: radiusY}
 }
 
 // An image-sequence encoding request (frames -> video).
@@ -945,6 +1390,11 @@ type EncodeVideoOptions struct {
 	PixelFormat *string
 }
 
+// NewEncodeVideoOptions creates EncodeVideoOptions with its required fields populated.
+func NewEncodeVideoOptions(inputPattern string, output string, fps float64) EncodeVideoOptions {
+	return EncodeVideoOptions{InputPattern: inputPattern, Output: output, Fps: fps}
+}
+
 // A direct `.osb` export request from raw text.
 type ExportOsbOptions struct {
 	// Optional writer/export settings.
@@ -953,10 +1403,20 @@ type ExportOsbOptions struct {
 	Text string
 }
 
+// NewExportOsbOptions creates ExportOsbOptions with its required fields populated.
+func NewExportOsbOptions(text string) ExportOsbOptions {
+	return ExportOsbOptions{Text: text}
+}
+
 // A request to export a beatmap as `.osu` text.
 type ExportOsuOptions struct {
 	// The beatmap to serialize.
 	Beatmap osbtk.Beatmap
+}
+
+// NewExportOsuOptions creates ExportOsuOptions with its required fields populated.
+func NewExportOsuOptions(beatmap osbtk.Beatmap) ExportOsuOptions {
+	return ExportOsuOptions{Beatmap: beatmap}
 }
 
 // A direct `.osb` export request from a storyboard model.
@@ -967,12 +1427,22 @@ type ExportStoryboardOptions struct {
 	Storyboard osbtk.Storyboard
 }
 
+// NewExportStoryboardOptions creates ExportStoryboardOptions with its required fields populated.
+func NewExportStoryboardOptions(storyboard osbtk.Storyboard) ExportStoryboardOptions {
+	return ExportStoryboardOptions{Storyboard: storyboard}
+}
+
 // An audio-extraction request (media -> audio file).
 type ExtractAudioOptions struct {
 	// The input media path.
 	Input string
 	// The output audio path (its extension selects the format).
 	Output string
+}
+
+// NewExtractAudioOptions creates ExtractAudioOptions with its required fields populated.
+func NewExtractAudioOptions(input string, output string) ExtractAudioOptions {
+	return ExtractAudioOptions{Input: input, Output: output}
 }
 
 // A frame-extraction request (video -> image sequence).
@@ -995,6 +1465,11 @@ type ExtractFramesOptions struct {
 	Start *float64
 	// Scale frames to this width.
 	Width *int32
+}
+
+// NewExtractFramesOptions creates ExtractFramesOptions with its required fields populated.
+func NewExtractFramesOptions(input string, outputDir string) ExtractFramesOptions {
+	return ExtractFramesOptions{Input: input, OutputDir: outputDir}
 }
 
 // Query the FFT frequency for an audio path or custom override.
@@ -1029,12 +1504,22 @@ type FftOptions struct {
 	Time *float64
 }
 
+// NewFftOptions creates FftOptions with its required fields populated.
+func NewFftOptions(path string) FftOptions {
+	return FftOptions{Path: path}
+}
+
 // A curve-fitting request: approximate a polyline with cubic Béziers.
 type FitOptions struct {
 	// The points to fit.
 	Points []osbtk.Vector2
 	// The maximum allowed deviation.
 	Tolerance float64
+}
+
+// NewFitOptions creates FitOptions with its required fields populated.
+func NewFitOptions(points []osbtk.Vector2, tolerance float64) FitOptions {
+	return FitOptions{Points: points, Tolerance: tolerance}
 }
 
 // A generator runtime difficulty assignment request.
@@ -1049,6 +1534,11 @@ type GeneratorAssignDifficultyOptions struct {
 	Timeline *int32
 }
 
+// NewGeneratorAssignDifficultyOptions creates GeneratorAssignDifficultyOptions with its required fields populated.
+func NewGeneratorAssignDifficultyOptions(beatmap osbtk.Beatmap) GeneratorAssignDifficultyOptions {
+	return GeneratorAssignDifficultyOptions{Beatmap: beatmap}
+}
+
 // A generator runtime mapset assignment request.
 type GeneratorAssignMapsetOptions struct {
 	// The mapset to assign.
@@ -1057,6 +1547,11 @@ type GeneratorAssignMapsetOptions struct {
 	Select *bool
 	// The target timeline index (defaults to the active timeline).
 	Timeline *int32
+}
+
+// NewGeneratorAssignMapsetOptions creates GeneratorAssignMapsetOptions with its required fields populated.
+func NewGeneratorAssignMapsetOptions(mapset osbtk.Mapset) GeneratorAssignMapsetOptions {
+	return GeneratorAssignMapsetOptions{Mapset: mapset}
 }
 
 // Create a 2D camera value for a generator runtime.
@@ -1111,12 +1606,22 @@ type GeneratorSelectDifficultyOptions struct {
 	Timeline *int32
 }
 
+// NewGeneratorSelectDifficultyOptions creates GeneratorSelectDifficultyOptions with its required fields populated.
+func NewGeneratorSelectDifficultyOptions(difficulty string) GeneratorSelectDifficultyOptions {
+	return GeneratorSelectDifficultyOptions{Difficulty: difficulty}
+}
+
 // A generator runtime mapset selection request.
 type GeneratorSelectMapsetOptions struct {
 	// The mapset name to activate.
 	Name string
 	// The target timeline index (defaults to the active timeline).
 	Timeline *int32
+}
+
+// NewGeneratorSelectMapsetOptions creates GeneratorSelectMapsetOptions with its required fields populated.
+func NewGeneratorSelectMapsetOptions(name string) GeneratorSelectMapsetOptions {
+	return GeneratorSelectMapsetOptions{Name: name}
 }
 
 // Wire request for `Generator.createTimeline` with its payload fields.
@@ -1168,6 +1673,11 @@ type GetFftOptions struct {
 	Time float64
 }
 
+// NewGetFftOptions creates GetFftOptions with its required fields populated.
+func NewGetFftOptions(time float64, magnitudes int32) GetFftOptions {
+	return GetFftOptions{Time: time, Magnitudes: magnitudes}
+}
+
 // The anchor offset for an origin.
 type GetOriginVectorOptions struct {
 	// The sprite height.
@@ -1178,10 +1688,20 @@ type GetOriginVectorOptions struct {
 	Width float64
 }
 
+// NewGetOriginVectorOptions creates GetOriginVectorOptions with its required fields populated.
+func NewGetOriginVectorOptions(origin osbtk.OsbOrigin, width float64, height float64) GetOriginVectorOptions {
+	return GetOriginVectorOptions{Origin: origin, Width: width, Height: height}
+}
+
 // Record a depth index on a group.
 type GroupAddIndexOptions struct {
 	// The index to record.
 	Index float64
+}
+
+// NewGroupAddIndexOptions creates GroupAddIndexOptions with its required fields populated.
+func NewGroupAddIndexOptions(index float64) GroupAddIndexOptions {
+	return GroupAddIndexOptions{Index: index}
 }
 
 // Check whether a group's sampled bounds intersect the screen.
@@ -1196,10 +1716,20 @@ type GroupBoundsOptions struct {
 	Time float64
 }
 
+// NewGroupBoundsOptions creates GroupBoundsOptions with its required fields populated.
+func NewGroupBoundsOptions(size osbtk.Vector2, time float64) GroupBoundsOptions {
+	return GroupBoundsOptions{Size: size, Time: time}
+}
+
 // Move a group to another osu! layer (`ChangePosition`).
 type GroupChangePositionOptions struct {
 	// The destination osu! layer.
 	OsbLayer osbtk.OsbLayer
+}
+
+// NewGroupChangePositionOptions creates GroupChangePositionOptions with its required fields populated.
+func NewGroupChangePositionOptions(osbLayer osbtk.OsbLayer) GroupChangePositionOptions {
+	return GroupChangePositionOptions{OsbLayer: osbLayer}
 }
 
 // Clear commands of one kind on a group, optionally within a time range.
@@ -1212,6 +1742,11 @@ type GroupClearCommandsOptions struct {
 	Kind osbtk.StoryboardCommandKind
 	// The range end in milliseconds (unbounded when omitted).
 	ToTime *float64
+}
+
+// NewGroupClearCommandsOptions creates GroupClearCommandsOptions with its required fields populated.
+func NewGroupClearCommandsOptions(kind osbtk.StoryboardCommandKind) GroupClearCommandsOptions {
+	return GroupClearCommandsOptions{Kind: kind}
 }
 
 // Clear all commands on a group, optionally within a time range.
@@ -1250,6 +1785,11 @@ type GroupCommandOptions struct {
 	StartValue *osbtk.CommandValue
 }
 
+// NewGroupCommandOptions creates GroupCommandOptions with its required fields populated.
+func NewGroupCommandOptions(kind string, startTime float64, endTime float64, easing osbtk.Easing) GroupCommandOptions {
+	return GroupCommandOptions{Kind: kind, StartTime: startTime, EndTime: endTime, Easing: easing}
+}
+
 // Update a group's initial transform state.
 type GroupInitialStateOptions struct {
 	// The new initial additive flag.
@@ -1278,10 +1818,20 @@ type GroupReverseDepthOptions struct {
 	Value bool
 }
 
+// NewGroupReverseDepthOptions creates GroupReverseDepthOptions with its required fields populated.
+func NewGroupReverseDepthOptions(value bool) GroupReverseDepthOptions {
+	return GroupReverseDepthOptions{Value: value}
+}
+
 // Sample a group's transform at a time.
 type GroupTimeOptions struct {
 	// The sample time in milliseconds.
 	Time float64
+}
+
+// NewGroupTimeOptions creates GroupTimeOptions with its required fields populated.
+func NewGroupTimeOptions(time float64) GroupTimeOptions {
+	return GroupTimeOptions{Time: time}
 }
 
 // A motion-graphics helper call: a helper `name` plus its input.
@@ -1292,6 +1842,11 @@ type HelperOptions struct {
 	Name string
 }
 
+// NewHelperOptions creates HelperOptions with its required fields populated.
+func NewHelperOptions(name string) HelperOptions {
+	return HelperOptions{Name: name}
+}
+
 // An image processing request: read `path`, apply `options`, write `output`.
 type ImageProcessOptions struct {
 	// The processing options.
@@ -1300,6 +1855,11 @@ type ImageProcessOptions struct {
 	Output string
 	// The input file path.
 	Path string
+}
+
+// NewImageProcessOptions creates ImageProcessOptions with its required fields populated.
+func NewImageProcessOptions(options osbtk.ImageOptions, output string, path string) ImageProcessOptions {
+	return ImageProcessOptions{Options: options, Output: output, Path: path}
 }
 
 // Whether a rotated sprite's bounding box intersects the widescreen
@@ -1315,12 +1875,22 @@ type InScreenBoundsOptions struct {
 	Size osbtk.Vector2
 }
 
+// NewInScreenBoundsOptions creates InScreenBoundsOptions with its required fields populated.
+func NewInScreenBoundsOptions(position osbtk.Vector2, size osbtk.Vector2, rotation float64, origin osbtk.Vector2) InScreenBoundsOptions {
+	return InScreenBoundsOptions{Position: position, Size: size, Rotation: rotation, Origin: origin}
+}
+
 // A request to copy or rename a path.
 type IoTransferOptions struct {
 	// The source path.
 	From string
 	// The destination path.
 	To string
+}
+
+// NewIoTransferOptions creates IoTransferOptions with its required fields populated.
+func NewIoTransferOptions(from string, to string) IoTransferOptions {
+	return IoTransferOptions{From: from, To: to}
 }
 
 // A request to write raw bytes to a file.
@@ -1331,12 +1901,22 @@ type IoWriteOptions struct {
 	Path string
 }
 
+// NewIoWriteOptions creates IoWriteOptions with its required fields populated.
+func NewIoWriteOptions(content []int32, path string) IoWriteOptions {
+	return IoWriteOptions{Content: content, Path: path}
+}
+
 // A request to write UTF-8 text to a file.
 type IoWriteTextOptions struct {
 	// The UTF-8 text to write.
 	Content string
 	// The destination file path.
 	Path string
+}
+
+// NewIoWriteTextOptions creates IoWriteTextOptions with its required fields populated.
+func NewIoWriteTextOptions(content string, path string) IoWriteTextOptions {
+	return IoWriteTextOptions{Content: content, Path: path}
 }
 
 // Snap keyframe times to a beat grid with optional offset and subdivision.
@@ -1367,6 +1947,11 @@ type KeyframeEaseKeyframesOptions struct {
 	Kind *osbtk.StoryboardCommandKind
 	// The sample count.
 	Samples *int32
+}
+
+// NewKeyframeEaseKeyframesOptions creates KeyframeEaseKeyframesOptions with its required fields populated.
+func NewKeyframeEaseKeyframesOptions(easing osbtk.Easing) KeyframeEaseKeyframesOptions {
+	return KeyframeEaseKeyframesOptions{Easing: easing}
 }
 
 // Collapse a keyframe channel to a constant value using the chosen mode.
@@ -1415,6 +2000,11 @@ type KeyframeMergeKeyframesOptions struct {
 	Kind *osbtk.StoryboardCommandKind
 	// The second keyframe channel.
 	Other osbtk.Channel2d
+}
+
+// NewKeyframeMergeKeyframesOptions creates KeyframeMergeKeyframesOptions with its required fields populated.
+func NewKeyframeMergeKeyframesOptions(other osbtk.Channel2d) KeyframeMergeKeyframesOptions {
+	return KeyframeMergeKeyframesOptions{Other: other}
 }
 
 // Reflect keyframe values about a pivot value.
@@ -1539,6 +2129,11 @@ type KeyframeScaleKeyframesOptions struct {
 	Kind *osbtk.StoryboardCommandKind
 }
 
+// NewKeyframeScaleKeyframesOptions creates KeyframeScaleKeyframesOptions with its required fields populated.
+func NewKeyframeScaleKeyframesOptions(factor float64) KeyframeScaleKeyframesOptions {
+	return KeyframeScaleKeyframesOptions{Factor: factor}
+}
+
 // Generate seeded scattered 3D points around a center with a spread.
 type KeyframeScatterOptions struct {
 	// The point count.
@@ -1587,6 +2182,11 @@ type KeyframeStaggerOptions struct {
 	Step float64
 }
 
+// NewKeyframeStaggerOptions creates KeyframeStaggerOptions with its required fields populated.
+func NewKeyframeStaggerOptions(index int32, step float64) KeyframeStaggerOptions {
+	return KeyframeStaggerOptions{Index: index, Step: step}
+}
+
 // Resolve or create a layer by name or index.
 type LayerHandleOptions struct {
 	// The layer index to look up, optionally constrained by `osbLayer`.
@@ -1613,6 +2213,11 @@ type Line2dCreateOptions struct {
 	TexturePath string
 }
 
+// NewLine2dCreateOptions creates Line2dCreateOptions with its required fields populated.
+func NewLine2dCreateOptions(texturePath string) Line2dCreateOptions {
+	return Line2dCreateOptions{TexturePath: texturePath}
+}
+
 // Create a 3D line node referencing a line texture with optional origin and bitmap size.
 type Line3dCreateOptions struct {
 	// The texture size used for scale conversion.
@@ -1623,6 +2228,11 @@ type Line3dCreateOptions struct {
 	Origin *int32
 	// The line texture path.
 	TexturePath string
+}
+
+// NewLine3dCreateOptions creates Line3dCreateOptions with its required fields populated.
+func NewLine3dCreateOptions(texturePath string) Line3dCreateOptions {
+	return Line3dCreateOptions{TexturePath: texturePath}
 }
 
 // A `Line3d.createEx` request (extended line with separate start/end thickness).
@@ -1653,6 +2263,11 @@ type Line3dExCreateOptions struct {
 	TexturePath string
 }
 
+// NewLine3dExCreateOptions creates Line3dExCreateOptions with its required fields populated.
+func NewLine3dExCreateOptions(texturePath string) Line3dExCreateOptions {
+	return Line3dExCreateOptions{TexturePath: texturePath}
+}
+
 // A line-segment intersection request.
 type LineIntersectOptions struct {
 	// The first segment's start.
@@ -1663,6 +2278,11 @@ type LineIntersectOptions struct {
 	B1 osbtk.Vector2
 	// The second segment's end.
 	B2 osbtk.Vector2
+}
+
+// NewLineIntersectOptions creates LineIntersectOptions with its required fields populated.
+func NewLineIntersectOptions(a1 osbtk.Vector2, a2 osbtk.Vector2, b1 osbtk.Vector2, b2 osbtk.Vector2) LineIntersectOptions {
+	return LineIntersectOptions{A1: a1, A2: a2, B1: b1, B2: b2}
 }
 
 // Detect a repeating loop period in a channel or sample sequence.
@@ -1677,12 +2297,22 @@ type LoopDetectOptions struct {
 	Tolerance float64
 }
 
+// NewLoopDetectOptions creates LoopDetectOptions with its required fields populated.
+func NewLoopDetectOptions(maxPeriod float64, minPeriod float64, samples []osbtk.LoopSample, tolerance float64) LoopDetectOptions {
+	return LoopDetectOptions{MaxPeriod: maxPeriod, MinPeriod: minPeriod, Samples: samples, Tolerance: tolerance}
+}
+
 // A stateless math operation: a function name plus its positional arguments.
 type MathOptions struct {
 	// The positional arguments (numbers, vectors, matrices, quaternions, ...).
 	Args []interface{}
 	// The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
 	Name string
+}
+
+// NewMathOptions creates MathOptions with its required fields populated.
+func NewMathOptions(name string) MathOptions {
+	return MathOptions{Name: name}
 }
 
 // Create a 2D mesh node with optional texture, origin and bitmap size.
@@ -1711,6 +2341,11 @@ type Node2dAddChildOptions struct {
 	Node osbtk.Node2d
 }
 
+// NewNode2dAddChildOptions creates Node2dAddChildOptions with its required fields populated.
+func NewNode2dAddChildOptions(child osbtk.Node2d, node osbtk.Node2d) Node2dAddChildOptions {
+	return Node2dAddChildOptions{Child: child, Node: node}
+}
+
 // Create an empty 2D group node with an optional name and layer.
 type Node2dCreateOptions struct {
 	// The target layer: an osu! layer assignment or a storyboard layer handle.
@@ -1725,12 +2360,22 @@ type Node2dTimeRangeOptions struct {
 	Node osbtk.Node2d
 }
 
+// NewNode2dTimeRangeOptions creates Node2dTimeRangeOptions with its required fields populated.
+func NewNode2dTimeRangeOptions(node osbtk.Node2d) Node2dTimeRangeOptions {
+	return Node2dTimeRangeOptions{Node: node}
+}
+
 // Append a child node to a 3D group node and return the updated node.
 type Node3dAddChildOptions struct {
 	// The child to append.
 	Child osbtk.Node3d
 	// The node to update.
 	Node osbtk.Node3d
+}
+
+// NewNode3dAddChildOptions creates Node3dAddChildOptions with its required fields populated.
+func NewNode3dAddChildOptions(child osbtk.Node3d, node osbtk.Node3d) Node3dAddChildOptions {
+	return Node3dAddChildOptions{Child: child, Node: node}
 }
 
 // A `Node3d.create` request: an empty group node.
@@ -1747,12 +2392,22 @@ type Node3dTimeRangeOptions struct {
 	Node osbtk.Node3d
 }
 
+// NewNode3dTimeRangeOptions creates Node3dTimeRangeOptions with its required fields populated.
+func NewNode3dTimeRangeOptions(node osbtk.Node3d) Node3dTimeRangeOptions {
+	return Node3dTimeRangeOptions{Node: node}
+}
+
 // A request to sample a 2D node.
 type Object2dStateOptions struct {
 	// The node to sample.
 	Node osbtk.Node2d
 	// The sample time in milliseconds.
 	Time float64
+}
+
+// NewObject2dStateOptions creates Object2dStateOptions with its required fields populated.
+func NewObject2dStateOptions(node osbtk.Node2d, time float64) Object2dStateOptions {
+	return Object2dStateOptions{Node: node, Time: time}
 }
 
 // An `Object3d.rotationFlip` request: optionally negates a state's rotation.
@@ -1763,6 +2418,11 @@ type Object3dRotationFlipOptions struct {
 	State osbtk.Object3dState
 }
 
+// NewObject3dRotationFlipOptions creates Object3dRotationFlipOptions with its required fields populated.
+func NewObject3dRotationFlipOptions(state osbtk.Object3dState) Object3dRotationFlipOptions {
+	return Object3dRotationFlipOptions{State: state}
+}
+
 // A request to sample a 3D node.
 type Object3dStateOptions struct {
 	// The node to sample.
@@ -1771,10 +2431,20 @@ type Object3dStateOptions struct {
 	Time float64
 }
 
+// NewObject3dStateOptions creates Object3dStateOptions with its required fields populated.
+func NewObject3dStateOptions(node osbtk.Node3d, time float64) Object3dStateOptions {
+	return Object3dStateOptions{Node: node, Time: time}
+}
+
 // An `.osu` optimization request.
 type OptimizeOsuOptions struct {
 	// The `.osu` beatmap text.
 	Text string
+}
+
+// NewOptimizeOsuOptions creates OptimizeOsuOptions with its required fields populated.
+func NewOptimizeOsuOptions(text string) OptimizeOsuOptions {
+	return OptimizeOsuOptions{Text: text}
 }
 
 // An `.osb` optimization request.
@@ -1787,6 +2457,11 @@ type OptimizeRequestOptions struct {
 	Text string
 }
 
+// NewOptimizeRequestOptions creates OptimizeRequestOptions with its required fields populated.
+func NewOptimizeRequestOptions(options osbtk.OptimizeOptions, text string) OptimizeRequestOptions {
+	return OptimizeRequestOptions{Options: options, Text: text}
+}
+
 // A live-model optimization/export request.
 type OptimizeStoryboardOptions struct {
 	// Optional writer/export settings for the optimized `.osb` text.
@@ -1797,12 +2472,22 @@ type OptimizeStoryboardOptions struct {
 	Storyboard osbtk.Storyboard
 }
 
+// NewOptimizeStoryboardOptions creates OptimizeStoryboardOptions with its required fields populated.
+func NewOptimizeStoryboardOptions(options osbtk.OptimizeOptions, storyboard osbtk.Storyboard) OptimizeStoryboardOptions {
+	return OptimizeStoryboardOptions{Options: options, Storyboard: storyboard}
+}
+
 // Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 type OrientationResolveOptions struct {
 	// The projected sprite context.
 	Context osbtk.ProjectionContext
 	// The orientation algorithm.
 	Orientation osbtk.SpriteOrientation
+}
+
+// NewOrientationResolveOptions creates OrientationResolveOptions with its required fields populated.
+func NewOrientationResolveOptions(context osbtk.ProjectionContext, orientation osbtk.SpriteOrientation) OrientationResolveOptions {
+	return OrientationResolveOptions{Context: context, Orientation: orientation}
 }
 
 // Return an anchor origin's offset vector for an image size.
@@ -1813,6 +2498,11 @@ type OriginGetOriginVectorOptions struct {
 	Origin osbtk.OsbOrigin
 	// The image width.
 	Width float64
+}
+
+// NewOriginGetOriginVectorOptions creates OriginGetOriginVectorOptions with its required fields populated.
+func NewOriginGetOriginVectorOptions(height float64, origin osbtk.OsbOrigin, width float64) OriginGetOriginVectorOptions {
+	return OriginGetOriginVectorOptions{Height: height, Origin: origin, Width: width}
 }
 
 // Check whether a rotated sprite's bounds intersect the screen.
@@ -1827,6 +2517,11 @@ type OriginInScreenBoundsOptions struct {
 	Size osbtk.Vector2
 }
 
+// NewOriginInScreenBoundsOptions creates OriginInScreenBoundsOptions with its required fields populated.
+func NewOriginInScreenBoundsOptions(origin osbtk.Vector2, position osbtk.Vector2, rotation float64, size osbtk.Vector2) OriginInScreenBoundsOptions {
+	return OriginInScreenBoundsOptions{Origin: origin, Position: position, Rotation: rotation, Size: size}
+}
+
 // Resolve a 3D anchor point relative to an image size and origin.
 type OriginResolveAnchor3dOptions struct {
 	// The anchor offset in texture pixels.
@@ -1837,6 +2532,11 @@ type OriginResolveAnchor3dOptions struct {
 	Origin osbtk.OsbOrigin
 	// The image width.
 	Width float64
+}
+
+// NewOriginResolveAnchor3dOptions creates OriginResolveAnchor3dOptions with its required fields populated.
+func NewOriginResolveAnchor3dOptions(anchor osbtk.Vector3, height float64, origin osbtk.OsbOrigin, width float64) OriginResolveAnchor3dOptions {
+	return OriginResolveAnchor3dOptions{Anchor: anchor, Height: height, Origin: origin, Width: width}
 }
 
 // Resolve a 2D anchor point relative to an image size and origin.
@@ -1851,12 +2551,22 @@ type OriginResolveAnchorOptions struct {
 	Width float64
 }
 
+// NewOriginResolveAnchorOptions creates OriginResolveAnchorOptions with its required fields populated.
+func NewOriginResolveAnchorOptions(anchor osbtk.Vector2, height float64, origin osbtk.OsbOrigin, width float64) OriginResolveAnchorOptions {
+	return OriginResolveAnchorOptions{Anchor: anchor, Height: height, Origin: origin, Width: width}
+}
+
 // An `.osz` export request.
 type OszExportOptions struct {
 	// The files to pack (they are stored under their base names).
 	Files []string
 	// The output `.osz` path.
 	Output string
+}
+
+// NewOszExportOptions creates OszExportOptions with its required fields populated.
+func NewOszExportOptions(files []string, output string) OszExportOptions {
+	return OszExportOptions{Files: files, Output: output}
 }
 
 // An `.osz` import request.
@@ -1867,12 +2577,22 @@ type OszImportOptions struct {
 	Path string
 }
 
+// NewOszImportOptions creates OszImportOptions with its required fields populated.
+func NewOszImportOptions(outputDir string, path string) OszImportOptions {
+	return OszImportOptions{OutputDir: outputDir, Path: path}
+}
+
 // A binary STL/GLB parsing request.
 type ParseBytesOptions struct {
 	// The file bytes.
 	Bytes []int32
 	// Parsing/material options.
 	ParseOptions *osbtk.ObjParseOptions
+}
+
+// NewParseBytesOptions creates ParseBytesOptions with its required fields populated.
+func NewParseBytesOptions(bytes []int32) ParseBytesOptions {
+	return ParseBytesOptions{Bytes: bytes}
 }
 
 // A text-based OBJ parsing request.
@@ -1883,10 +2603,20 @@ type ParseObjOptions struct {
 	Text string
 }
 
+// NewParseObjOptions creates ParseObjOptions with its required fields populated.
+func NewParseObjOptions(text string) ParseObjOptions {
+	return ParseObjOptions{Text: text}
+}
+
 // A request carrying a single file path.
 type PathOptions struct {
 	// The input file path.
 	Path string
+}
+
+// NewPathOptions creates PathOptions with its required fields populated.
+func NewPathOptions(path string) PathOptions {
+	return PathOptions{Path: path}
 }
 
 // An integer random request (`min..max` with an exclusive upper bound).
@@ -1897,6 +2627,11 @@ type RandomIntOptions struct {
 	Min int64
 }
 
+// NewRandomIntOptions creates RandomIntOptions with its required fields populated.
+func NewRandomIntOptions(max int64, min int64) RandomIntOptions {
+	return RandomIntOptions{Max: max, Min: min}
+}
+
 // A deterministic random request.
 type RandomOptions struct {
 	// The exclusive upper bound.
@@ -1905,10 +2640,20 @@ type RandomOptions struct {
 	Min float64
 }
 
+// NewRandomOptions creates RandomOptions with its required fields populated.
+func NewRandomOptions(max float64, min float64) RandomOptions {
+	return RandomOptions{Max: max, Min: min}
+}
+
 // Set the deterministic RNG seed.
 type RandomSeedOptions struct {
 	// The new RNG seed.
 	Seed int64
+}
+
+// NewRandomSeedOptions creates RandomSeedOptions with its required fields populated.
+func NewRandomSeedOptions(seed int64) RandomSeedOptions {
+	return RandomSeedOptions{Seed: seed}
 }
 
 // A shape-rendering request: a canvas, a background and a shape list.
@@ -1927,10 +2672,20 @@ type RenderShapesOptions struct {
 	Width int32
 }
 
+// NewRenderShapesOptions creates RenderShapesOptions with its required fields populated.
+func NewRenderShapesOptions(width int32, height int32, shapes []osbtk.Shape, output string) RenderShapesOptions {
+	return RenderShapesOptions{Width: width, Height: height, Shapes: shapes, Output: output}
+}
+
 // Set a sample's excluded flag.
 type SampleExcludeOptions struct {
 	// Whether the sample is excluded from output.
 	Exclude bool
+}
+
+// NewSampleExcludeOptions creates SampleExcludeOptions with its required fields populated.
+func NewSampleExcludeOptions(exclude bool) SampleExcludeOptions {
+	return SampleExcludeOptions{Exclude: exclude}
 }
 
 // Write one sample to its `.osb` text line with writer settings.
@@ -1947,12 +2702,22 @@ type Scene2dActiveCameraOptions struct {
 	Time *float64
 }
 
+// NewScene2dActiveCameraOptions creates Scene2dActiveCameraOptions with its required fields populated.
+func NewScene2dActiveCameraOptions(scene osbtk.Scene2d) Scene2dActiveCameraOptions {
+	return Scene2dActiveCameraOptions{Scene: scene}
+}
+
 // Wire request for `Scene2d.addCamera` with its payload fields.
 type Scene2dAddCameraOptions struct {
 	// The camera to add.
 	Camera osbtk.Camera2d
 	// The scene to update.
 	Scene osbtk.Scene2d
+}
+
+// NewScene2dAddCameraOptions creates Scene2dAddCameraOptions with its required fields populated.
+func NewScene2dAddCameraOptions(camera osbtk.Camera2d, scene osbtk.Scene2d) Scene2dAddCameraOptions {
+	return Scene2dAddCameraOptions{Camera: camera, Scene: scene}
 }
 
 // A `Scene2d.addChild` request: append a node to a scene's root.
@@ -1963,12 +2728,22 @@ type Scene2dAddChildOptions struct {
 	Scene osbtk.Scene2d
 }
 
+// NewScene2dAddChildOptions creates Scene2dAddChildOptions with its required fields populated.
+func NewScene2dAddChildOptions(child osbtk.Node2d, scene osbtk.Scene2d) Scene2dAddChildOptions {
+	return Scene2dAddChildOptions{Child: child, Scene: scene}
+}
+
 // Wire request for `Scene2d.addTimeline` with its payload fields.
 type Scene2dAddTimelineOptions struct {
 	// The scene to update.
 	Scene osbtk.Scene2d
 	// The timeline to add.
 	Timeline osbtk.TimelineContext
+}
+
+// NewScene2dAddTimelineOptions creates Scene2dAddTimelineOptions with its required fields populated.
+func NewScene2dAddTimelineOptions(scene osbtk.Scene2d, timeline osbtk.TimelineContext) Scene2dAddTimelineOptions {
+	return Scene2dAddTimelineOptions{Scene: scene, Timeline: timeline}
 }
 
 // A `Scene2d.createNode` request: an empty group node.
@@ -1985,10 +2760,20 @@ type Scene2dGenerateOptions struct {
 	Input osbtk.Scene2d
 }
 
+// NewScene2dGenerateOptions creates Scene2dGenerateOptions with its required fields populated.
+func NewScene2dGenerateOptions(input osbtk.Scene2d) Scene2dGenerateOptions {
+	return Scene2dGenerateOptions{Input: input}
+}
+
 // A `Scene2d.timeRange` request: read a scene's keyframed span.
 type Scene2dTimeRangeOptions struct {
 	// The scene to inspect.
 	Scene osbtk.Scene2d
+}
+
+// NewScene2dTimeRangeOptions creates Scene2dTimeRangeOptions with its required fields populated.
+func NewScene2dTimeRangeOptions(scene osbtk.Scene2d) Scene2dTimeRangeOptions {
+	return Scene2dTimeRangeOptions{Scene: scene}
 }
 
 // Wire request for `Scene3d.activeCamera` with its payload fields.
@@ -1999,12 +2784,22 @@ type Scene3dActiveCameraOptions struct {
 	Time *float64
 }
 
+// NewScene3dActiveCameraOptions creates Scene3dActiveCameraOptions with its required fields populated.
+func NewScene3dActiveCameraOptions(scene osbtk.Scene3d) Scene3dActiveCameraOptions {
+	return Scene3dActiveCameraOptions{Scene: scene}
+}
+
 // Wire request for `Scene3d.addCamera` with its payload fields.
 type Scene3dAddCameraOptions struct {
 	// The camera to add.
 	Camera osbtk.Camera3d
 	// The scene to update.
 	Scene osbtk.Scene3d
+}
+
+// NewScene3dAddCameraOptions creates Scene3dAddCameraOptions with its required fields populated.
+func NewScene3dAddCameraOptions(camera osbtk.Camera3d, scene osbtk.Scene3d) Scene3dAddCameraOptions {
+	return Scene3dAddCameraOptions{Camera: camera, Scene: scene}
 }
 
 // A `Scene3d.addChild` request: append a node to a scene's root list.
@@ -2015,6 +2810,11 @@ type Scene3dAddChildOptions struct {
 	Scene osbtk.Scene3d
 }
 
+// NewScene3dAddChildOptions creates Scene3dAddChildOptions with its required fields populated.
+func NewScene3dAddChildOptions(child osbtk.Node3d, scene osbtk.Scene3d) Scene3dAddChildOptions {
+	return Scene3dAddChildOptions{Child: child, Scene: scene}
+}
+
 // Wire request for `Scene3d.addTimeline` with its payload fields.
 type Scene3dAddTimelineOptions struct {
 	// The scene to update.
@@ -2023,16 +2823,31 @@ type Scene3dAddTimelineOptions struct {
 	Timeline osbtk.TimelineContext
 }
 
+// NewScene3dAddTimelineOptions creates Scene3dAddTimelineOptions with its required fields populated.
+func NewScene3dAddTimelineOptions(scene osbtk.Scene3d, timeline osbtk.TimelineContext) Scene3dAddTimelineOptions {
+	return Scene3dAddTimelineOptions{Scene: scene, Timeline: timeline}
+}
+
 // A `Scene3d.generate` request: a plain 3D scene.
 type Scene3dGenerateOptions struct {
 	// The 3D scene.
 	Input osbtk.Scene3d
 }
 
+// NewScene3dGenerateOptions creates Scene3dGenerateOptions with its required fields populated.
+func NewScene3dGenerateOptions(input osbtk.Scene3d) Scene3dGenerateOptions {
+	return Scene3dGenerateOptions{Input: input}
+}
+
 // A `Scene3d.timeRange` request: read a scene's keyframed span.
 type Scene3dTimeRangeOptions struct {
 	// The scene to inspect.
 	Scene osbtk.Scene3d
+}
+
+// NewScene3dTimeRangeOptions creates Scene3dTimeRangeOptions with its required fields populated.
+func NewScene3dTimeRangeOptions(scene osbtk.Scene3d) Scene3dTimeRangeOptions {
+	return Scene3dTimeRangeOptions{Scene: scene}
 }
 
 // A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
@@ -2049,12 +2864,22 @@ type SceneGenerateOptions struct {
 	Scene osbtk.Scene
 }
 
+// NewSceneGenerateOptions creates SceneGenerateOptions with its required fields populated.
+func NewSceneGenerateOptions(scene osbtk.Scene) SceneGenerateOptions {
+	return SceneGenerateOptions{Scene: scene}
+}
+
 // A Douglas-Peucker simplification request.
 type SimplifyOptions struct {
 	// The polyline to simplify.
 	Points []osbtk.Vector2
 	// The maximum deviation to allow.
 	Tolerance float64
+}
+
+// NewSimplifyOptions creates SimplifyOptions with its required fields populated.
+func NewSimplifyOptions(points []osbtk.Vector2, tolerance float64) SimplifyOptions {
+	return SimplifyOptions{Points: points, Tolerance: tolerance}
 }
 
 // Create a 2D sprite node value.
@@ -2069,6 +2894,11 @@ type Sprite2dCreateOptions struct {
 	TexturePath string
 }
 
+// NewSprite2dCreateOptions creates Sprite2dCreateOptions with its required fields populated.
+func NewSprite2dCreateOptions(texturePath string) Sprite2dCreateOptions {
+	return Sprite2dCreateOptions{TexturePath: texturePath}
+}
+
 // Create a 3D sprite node value.
 type Sprite3dCreateOptions struct {
 	// Whether the sprite composites additively.
@@ -2079,6 +2909,11 @@ type Sprite3dCreateOptions struct {
 	Origin *int32
 	// The sprite texture path.
 	TexturePath string
+}
+
+// NewSprite3dCreateOptions creates Sprite3dCreateOptions with its required fields populated.
+func NewSprite3dCreateOptions(texturePath string) Sprite3dCreateOptions {
+	return Sprite3dCreateOptions{TexturePath: texturePath}
 }
 
 // An instance screen-bounds query.
@@ -2093,6 +2928,11 @@ type SpriteBoundsOptions struct {
 	Time float64
 }
 
+// NewSpriteBoundsOptions creates SpriteBoundsOptions with its required fields populated.
+func NewSpriteBoundsOptions(size osbtk.Vector2, time float64) SpriteBoundsOptions {
+	return SpriteBoundsOptions{Size: size, Time: time}
+}
+
 // Clear commands of one kind on a sprite, optionally within a time range.
 type SpriteClearCommandsOptions struct {
 	// Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -2103,6 +2943,11 @@ type SpriteClearCommandsOptions struct {
 	Kind osbtk.StoryboardCommandKind
 	// The range end in milliseconds (unbounded when omitted).
 	ToTime *float64
+}
+
+// NewSpriteClearCommandsOptions creates SpriteClearCommandsOptions with its required fields populated.
+func NewSpriteClearCommandsOptions(kind osbtk.StoryboardCommandKind) SpriteClearCommandsOptions {
+	return SpriteClearCommandsOptions{Kind: kind}
 }
 
 // Clear all commands on a sprite, optionally within a time range.
@@ -2121,6 +2966,11 @@ type SpriteExcludeOptions struct {
 	Exclude bool
 }
 
+// NewSpriteExcludeOptions creates SpriteExcludeOptions with its required fields populated.
+func NewSpriteExcludeOptions(exclude bool) SpriteExcludeOptions {
+	return SpriteExcludeOptions{Exclude: exclude}
+}
+
 // Generate procedural sprite resources and return the manifest of written files.
 type SpriteGenerateOptions struct {
 	// The sprite anchor in local `0..1` space.
@@ -2135,6 +2985,11 @@ type SpriteGenerateOptions struct {
 	Projection osbtk.SpriteProjection
 	// The source sprite path.
 	SourcePath string
+}
+
+// NewSpriteGenerateOptions creates SpriteGenerateOptions with its required fields populated.
+func NewSpriteGenerateOptions(anchor []float64, bitmapSize osbtk.Vector2, context osbtk.ProjectionContext, outDir string, projection osbtk.SpriteProjection, sourcePath string) SpriteGenerateOptions {
+	return SpriteGenerateOptions{Anchor: anchor, BitmapSize: bitmapSize, Context: context, OutDir: outDir, Projection: projection, SourcePath: sourcePath}
 }
 
 // Update a sprite's initial state, name or exclusion flag.
@@ -2173,10 +3028,20 @@ type SpriteNameOptions struct {
 	Name string
 }
 
+// NewSpriteNameOptions creates SpriteNameOptions with its required fields populated.
+func NewSpriteNameOptions(name string) SpriteNameOptions {
+	return SpriteNameOptions{Name: name}
+}
+
 // A sprite handle pair plus a sample time.
 type SpriteTimeOptions struct {
 	// The sample time in milliseconds.
 	Time float64
+}
+
+// NewSpriteTimeOptions creates SpriteTimeOptions with its required fields populated.
+func NewSpriteTimeOptions(time float64) SpriteTimeOptions {
+	return SpriteTimeOptions{Time: time}
 }
 
 // Write one sprite to its `.osb` text form with writer settings.
@@ -2193,6 +3058,11 @@ type StartLoopGroupOptions struct {
 	StartTime float64
 }
 
+// NewStartLoopGroupOptions creates StartLoopGroupOptions with its required fields populated.
+func NewStartLoopGroupOptions(startTime float64, count float64) StartLoopGroupOptions {
+	return StartLoopGroupOptions{StartTime: startTime, Count: count}
+}
+
 // Start a trigger group.
 type StartTriggerGroupOptions struct {
 	// The trigger end time in milliseconds.
@@ -2203,6 +3073,11 @@ type StartTriggerGroupOptions struct {
 	Name string
 	// The trigger start time in milliseconds.
 	StartTime float64
+}
+
+// NewStartTriggerGroupOptions creates StartTriggerGroupOptions with its required fields populated.
+func NewStartTriggerGroupOptions(name string, startTime float64, endTime float64, group int32) StartTriggerGroupOptions {
+	return StartTriggerGroupOptions{Name: name, StartTime: startTime, EndTime: endTime, Group: group}
 }
 
 // A storyboard-to-video export request.
@@ -2235,6 +3110,11 @@ type StoryboardVideoOptions struct {
 	Width int32
 }
 
+// NewStoryboardVideoOptions creates StoryboardVideoOptions with its required fields populated.
+func NewStoryboardVideoOptions(height int32, output string, resourceDir string, text string, width int32) StoryboardVideoOptions {
+	return StoryboardVideoOptions{Height: height, Output: output, ResourceDir: resourceDir, Text: text, Width: width}
+}
+
 // A polyline stroking request.
 type StrokeOptions struct {
 	// Whether the centreline is closed (default `false`).
@@ -2243,6 +3123,11 @@ type StrokeOptions struct {
 	Points []osbtk.Vector2
 	// The total stroke width.
 	Width float64
+}
+
+// NewStrokeOptions creates StrokeOptions with its required fields populated.
+func NewStrokeOptions(points []osbtk.Vector2, width float64) StrokeOptions {
+	return StrokeOptions{Points: points, Width: width}
 }
 
 // Subdivide a sprite into cells across a grid for rendering or spatial indexing.
@@ -2257,6 +3142,11 @@ type SubdivisionOptions struct {
 	Projection osbtk.SpriteProjection
 }
 
+// NewSubdivisionOptions creates SubdivisionOptions with its required fields populated.
+func NewSubdivisionOptions(anchor []float64, bitmapSize osbtk.Vector2, context osbtk.ProjectionContext, projection osbtk.SpriteProjection) SubdivisionOptions {
+	return SubdivisionOptions{Anchor: anchor, BitmapSize: bitmapSize, Context: context, Projection: projection}
+}
+
 // A text layout/plane request.
 type TextLayoutOptions struct {
 	// The glyph atlas.
@@ -2267,16 +3157,31 @@ type TextLayoutOptions struct {
 	Text string
 }
 
+// NewTextLayoutOptions creates TextLayoutOptions with its required fields populated.
+func NewTextLayoutOptions(atlas osbtk.GlyphAtlas, text string) TextLayoutOptions {
+	return TextLayoutOptions{Atlas: atlas, Text: text}
+}
+
 // A request carrying a block of text (an effect script, `.osu` or `.osb`).
 type TextRequestOptions struct {
 	// The text payload.
 	Text string
 }
 
+// NewTextRequestOptions creates TextRequestOptions with its required fields populated.
+func NewTextRequestOptions(text string) TextRequestOptions {
+	return TextRequestOptions{Text: text}
+}
+
 // A time query.
 type TimeOptions struct {
 	// The time in milliseconds.
 	Time float64
+}
+
+// NewTimeOptions creates TimeOptions with its required fields populated.
+func NewTimeOptions(time float64) TimeOptions {
+	return TimeOptions{Time: time}
 }
 
 // Add a keyframe channel clip to a timeline at a start time.
@@ -2289,10 +3194,20 @@ type TimelineAddOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
+// NewTimelineAddOptions creates TimelineAddOptions with its required fields populated.
+func NewTimelineAddOptions(channel osbtk.Channel2d, timeline osbtk.TimelineTree) TimelineAddOptions {
+	return TimelineAddOptions{Channel: channel, Timeline: timeline}
+}
+
 // Return every clip in a timeline tree in shared time coordinates.
 type TimelineAllClipsOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
+}
+
+// NewTimelineAllClipsOptions creates TimelineAllClipsOptions with its required fields populated.
+func NewTimelineAllClipsOptions(timeline osbtk.TimelineTree) TimelineAllClipsOptions {
+	return TimelineAllClipsOptions{Timeline: timeline}
 }
 
 // Return the number of direct child timelines.
@@ -2301,10 +3216,20 @@ type TimelineChildCountOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
+// NewTimelineChildCountOptions creates TimelineChildCountOptions with its required fields populated.
+func NewTimelineChildCountOptions(timeline osbtk.TimelineTree) TimelineChildCountOptions {
+	return TimelineChildCountOptions{Timeline: timeline}
+}
+
 // Return the total number of clips across a timeline tree.
 type TimelineClipCountOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
+}
+
+// NewTimelineClipCountOptions creates TimelineClipCountOptions with its required fields populated.
+func NewTimelineClipCountOptions(timeline osbtk.TimelineTree) TimelineClipCountOptions {
+	return TimelineClipCountOptions{Timeline: timeline}
 }
 
 // Wire request for `TimelineContext.addCamera` with its payload fields.
@@ -2315,12 +3240,22 @@ type TimelineContextAddCameraOptions struct {
 	Timeline osbtk.TimelineContext
 }
 
+// NewTimelineContextAddCameraOptions creates TimelineContextAddCameraOptions with its required fields populated.
+func NewTimelineContextAddCameraOptions(camera osbtk.SceneCameraValue, timeline osbtk.TimelineContext) TimelineContextAddCameraOptions {
+	return TimelineContextAddCameraOptions{Camera: camera, Timeline: timeline}
+}
+
 // Wire request for `TimelineContext.addScene` with its payload fields.
 type TimelineContextAddSceneOptions struct {
 	// The scene to add.
 	Scene osbtk.Scene
 	// The timeline to update.
 	Timeline osbtk.TimelineContext
+}
+
+// NewTimelineContextAddSceneOptions creates TimelineContextAddSceneOptions with its required fields populated.
+func NewTimelineContextAddSceneOptions(scene osbtk.Scene, timeline osbtk.TimelineContext) TimelineContextAddSceneOptions {
+	return TimelineContextAddSceneOptions{Scene: scene, Timeline: timeline}
 }
 
 // Wire request for `TimelineContext.assignDifficulty` with its payload fields.
@@ -2335,6 +3270,11 @@ type TimelineContextAssignDifficultyOptions struct {
 	Timeline osbtk.TimelineContext
 }
 
+// NewTimelineContextAssignDifficultyOptions creates TimelineContextAssignDifficultyOptions with its required fields populated.
+func NewTimelineContextAssignDifficultyOptions(beatmap osbtk.Beatmap, timeline osbtk.TimelineContext) TimelineContextAssignDifficultyOptions {
+	return TimelineContextAssignDifficultyOptions{Beatmap: beatmap, Timeline: timeline}
+}
+
 // Wire request for `TimelineContext.assignMapset` with its payload fields.
 type TimelineContextAssignMapsetOptions struct {
 	// The mapset to assign (replaces a same-named mapset).
@@ -2343,6 +3283,11 @@ type TimelineContextAssignMapsetOptions struct {
 	Select *bool
 	// The timeline to update.
 	Timeline osbtk.TimelineContext
+}
+
+// NewTimelineContextAssignMapsetOptions creates TimelineContextAssignMapsetOptions with its required fields populated.
+func NewTimelineContextAssignMapsetOptions(mapset osbtk.Mapset, timeline osbtk.TimelineContext) TimelineContextAssignMapsetOptions {
+	return TimelineContextAssignMapsetOptions{Mapset: mapset, Timeline: timeline}
 }
 
 // Wire request for `TimelineContext.create` with its payload fields.
@@ -2363,6 +3308,11 @@ type TimelineContextOptions struct {
 	Timeline osbtk.TimelineContext
 }
 
+// NewTimelineContextOptions creates TimelineContextOptions with its required fields populated.
+func NewTimelineContextOptions(timeline osbtk.TimelineContext) TimelineContextOptions {
+	return TimelineContextOptions{Timeline: timeline}
+}
+
 // Wire request for `TimelineContext.selectDifficulty` with its payload fields.
 type TimelineContextSelectDifficultyOptions struct {
 	// The difficulty name (`.osu` `version`) to activate.
@@ -2373,12 +3323,22 @@ type TimelineContextSelectDifficultyOptions struct {
 	Timeline osbtk.TimelineContext
 }
 
+// NewTimelineContextSelectDifficultyOptions creates TimelineContextSelectDifficultyOptions with its required fields populated.
+func NewTimelineContextSelectDifficultyOptions(difficulty string, timeline osbtk.TimelineContext) TimelineContextSelectDifficultyOptions {
+	return TimelineContextSelectDifficultyOptions{Difficulty: difficulty, Timeline: timeline}
+}
+
 // Wire request for `TimelineContext.selectMapset` with its payload fields.
 type TimelineContextSelectMapsetOptions struct {
 	// The mapset name to activate.
 	Name string
 	// The timeline to update.
 	Timeline osbtk.TimelineContext
+}
+
+// NewTimelineContextSelectMapsetOptions creates TimelineContextSelectMapsetOptions with its required fields populated.
+func NewTimelineContextSelectMapsetOptions(name string, timeline osbtk.TimelineContext) TimelineContextSelectMapsetOptions {
+	return TimelineContextSelectMapsetOptions{Name: name, Timeline: timeline}
 }
 
 // A timeline context info query at a time.
@@ -2389,16 +3349,31 @@ type TimelineContextTimeOptions struct {
 	Timeline osbtk.TimelineContext
 }
 
+// NewTimelineContextTimeOptions creates TimelineContextTimeOptions with its required fields populated.
+func NewTimelineContextTimeOptions(timeline osbtk.TimelineContext) TimelineContextTimeOptions {
+	return TimelineContextTimeOptions{Timeline: timeline}
+}
+
 // Return a timeline tree's latest clip end time.
 type TimelineDurationOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
 }
 
+// NewTimelineDurationOptions creates TimelineDurationOptions with its required fields populated.
+func NewTimelineDurationOptions(timeline osbtk.TimelineTree) TimelineDurationOptions {
+	return TimelineDurationOptions{Timeline: timeline}
+}
+
 // Flatten a timeline tree and resolve every clip to absolute time.
 type TimelineFlushOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
+}
+
+// NewTimelineFlushOptions creates TimelineFlushOptions with its required fields populated.
+func NewTimelineFlushOptions(timeline osbtk.TimelineTree) TimelineFlushOptions {
+	return TimelineFlushOptions{Timeline: timeline}
 }
 
 // Add a child timeline group and return the updated timeline.
@@ -2409,12 +3384,22 @@ type TimelineGroupOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
+// NewTimelineGroupOptions creates TimelineGroupOptions with its required fields populated.
+func NewTimelineGroupOptions(timeline osbtk.TimelineTree) TimelineGroupOptions {
+	return TimelineGroupOptions{Timeline: timeline}
+}
+
 // Overlay another timeline's clips and children onto a timeline.
 type TimelineMergeOptions struct {
 	// The other timeline.
 	Other osbtk.TimelineTree
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
+}
+
+// NewTimelineMergeOptions creates TimelineMergeOptions with its required fields populated.
+func NewTimelineMergeOptions(other osbtk.TimelineTree, timeline osbtk.TimelineTree) TimelineMergeOptions {
+	return TimelineMergeOptions{Other: other, Timeline: timeline}
 }
 
 // Tile a timeline several times, optionally ping-ponging alternate copies.
@@ -2427,6 +3412,11 @@ type TimelineRepeatOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
+// NewTimelineRepeatOptions creates TimelineRepeatOptions with its required fields populated.
+func NewTimelineRepeatOptions(timeline osbtk.TimelineTree) TimelineRepeatOptions {
+	return TimelineRepeatOptions{Timeline: timeline}
+}
+
 // Reverse a timeline in time about a start and end time.
 type TimelineReverseOptions struct {
 	// The range end.
@@ -2435,6 +3425,11 @@ type TimelineReverseOptions struct {
 	Start *float64
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
+}
+
+// NewTimelineReverseOptions creates TimelineReverseOptions with its required fields populated.
+func NewTimelineReverseOptions(timeline osbtk.TimelineTree) TimelineReverseOptions {
+	return TimelineReverseOptions{Timeline: timeline}
 }
 
 // Scale a timeline in time about an anchor by a factor.
@@ -2447,12 +3442,22 @@ type TimelineScaleOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
+// NewTimelineScaleOptions creates TimelineScaleOptions with its required fields populated.
+func NewTimelineScaleOptions(factor float64, timeline osbtk.TimelineTree) TimelineScaleOptions {
+	return TimelineScaleOptions{Factor: factor, Timeline: timeline}
+}
+
 // Shift a timeline and its children by a delta in milliseconds.
 type TimelineShiftOptions struct {
 	// The shift delta.
 	Delta float64
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
+}
+
+// NewTimelineShiftOptions creates TimelineShiftOptions with its required fields populated.
+func NewTimelineShiftOptions(delta float64, timeline osbtk.TimelineTree) TimelineShiftOptions {
+	return TimelineShiftOptions{Delta: delta, Timeline: timeline}
 }
 
 // Extract a sub-timeline over a time range and rebase it to zero.
@@ -2465,6 +3470,11 @@ type TimelineSliceOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
+// NewTimelineSliceOptions creates TimelineSliceOptions with its required fields populated.
+func NewTimelineSliceOptions(start float64, timeline osbtk.TimelineTree) TimelineSliceOptions {
+	return TimelineSliceOptions{Start: start, Timeline: timeline}
+}
+
 // Offset each clip in a timeline by an index times a step.
 type TimelineStaggerOptions struct {
 	// The stagger step.
@@ -2473,10 +3483,20 @@ type TimelineStaggerOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
+// NewTimelineStaggerOptions creates TimelineStaggerOptions with its required fields populated.
+func NewTimelineStaggerOptions(step float64, timeline osbtk.TimelineTree) TimelineStaggerOptions {
+	return TimelineStaggerOptions{Step: step, Timeline: timeline}
+}
+
 // Return a timeline's occupied start and end time, or null when empty.
 type TimelineTimeRangeOptions struct {
 	// The timeline tree.
 	Timeline osbtk.TimelineTree
+}
+
+// NewTimelineTimeRangeOptions creates TimelineTimeRangeOptions with its required fields populated.
+func NewTimelineTimeRangeOptions(timeline osbtk.TimelineTree) TimelineTimeRangeOptions {
+	return TimelineTimeRangeOptions{Timeline: timeline}
 }
 
 // A stateless `Beatmap.timingTicks` request.
@@ -2491,6 +3511,11 @@ type TimingTickOptions struct {
 	StartTime float64
 }
 
+// NewTimingTickOptions creates TimingTickOptions with its required fields populated.
+func NewTimingTickOptions(beatmap osbtk.Beatmap, endTime float64, snapDivisor int32, startTime float64) TimingTickOptions {
+	return TimingTickOptions{Beatmap: beatmap, EndTime: endTime, SnapDivisor: snapDivisor, StartTime: startTime}
+}
+
 // A runtime `Generator.timingTicks` request against the active beatmap.
 type TimingTickSpanOptions struct {
 	// The range end time in milliseconds.
@@ -2499,6 +3524,11 @@ type TimingTickSpanOptions struct {
 	SnapDivisor int32
 	// The range start time in milliseconds.
 	StartTime float64
+}
+
+// NewTimingTickSpanOptions creates TimingTickSpanOptions with its required fields populated.
+func NewTimingTickSpanOptions(endTime float64, snapDivisor int32, startTime float64) TimingTickSpanOptions {
+	return TimingTickSpanOptions{EndTime: endTime, SnapDivisor: snapDivisor, StartTime: startTime}
 }
 
 // Create a 2D triangle node with optional texture, origin and bitmap size.
@@ -2513,6 +3543,11 @@ type Triangle2dCreateOptions struct {
 	TexturePath string
 }
 
+// NewTriangle2dCreateOptions creates Triangle2dCreateOptions with its required fields populated.
+func NewTriangle2dCreateOptions(texturePath string) Triangle2dCreateOptions {
+	return Triangle2dCreateOptions{TexturePath: texturePath}
+}
+
 // Create a 3D triangle node with optional texture, origin and bitmap size.
 type Triangle3dCreateOptions struct {
 	// The texture size used for scale conversion.
@@ -2525,12 +3560,22 @@ type Triangle3dCreateOptions struct {
 	TexturePath string
 }
 
+// NewTriangle3dCreateOptions creates Triangle3dCreateOptions with its required fields populated.
+func NewTriangle3dCreateOptions(texturePath string) Triangle3dCreateOptions {
+	return Triangle3dCreateOptions{TexturePath: texturePath}
+}
+
 // Wire request for `World.addCamera` with its payload fields.
 type WorldAddCameraOptions struct {
 	// The camera to add.
 	Camera osbtk.SceneCameraValue
 	// The world to update.
 	World osbtk.World
+}
+
+// NewWorldAddCameraOptions creates WorldAddCameraOptions with its required fields populated.
+func NewWorldAddCameraOptions(camera osbtk.SceneCameraValue, world osbtk.World) WorldAddCameraOptions {
+	return WorldAddCameraOptions{Camera: camera, World: world}
 }
 
 // Wire request for `World.addScene` with its payload fields.
@@ -2541,12 +3586,22 @@ type WorldAddSceneOptions struct {
 	World osbtk.World
 }
 
+// NewWorldAddSceneOptions creates WorldAddSceneOptions with its required fields populated.
+func NewWorldAddSceneOptions(scene osbtk.Scene, world osbtk.World) WorldAddSceneOptions {
+	return WorldAddSceneOptions{Scene: scene, World: world}
+}
+
 // Wire request for `World.addTimeline` with its payload fields.
 type WorldAddTimelineOptions struct {
 	// The timeline to add.
 	Timeline osbtk.TimelineContext
 	// The world to update.
 	World osbtk.World
+}
+
+// NewWorldAddTimelineOptions creates WorldAddTimelineOptions with its required fields populated.
+func NewWorldAddTimelineOptions(timeline osbtk.TimelineContext, world osbtk.World) WorldAddTimelineOptions {
+	return WorldAddTimelineOptions{Timeline: timeline, World: world}
 }
 
 // Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -2567,6 +3622,11 @@ type WorldDistanceOptions struct {
 	World osbtk.World
 }
 
+// NewWorldDistanceOptions creates WorldDistanceOptions with its required fields populated.
+func NewWorldDistanceOptions(distance float64, world osbtk.World) WorldDistanceOptions {
+	return WorldDistanceOptions{Distance: distance, World: world}
+}
+
 // Wire request for `World.generate` with its payload fields.
 type WorldGenerateOptions struct {
 	// The bake options.
@@ -2575,10 +3635,20 @@ type WorldGenerateOptions struct {
 	World osbtk.World
 }
 
+// NewWorldGenerateOptions creates WorldGenerateOptions with its required fields populated.
+func NewWorldGenerateOptions(world osbtk.World) WorldGenerateOptions {
+	return WorldGenerateOptions{World: world}
+}
+
 // A world inspection request.
 type WorldOptions struct {
 	// The world to inspect.
 	World osbtk.World
+}
+
+// NewWorldOptions creates WorldOptions with its required fields populated.
+func NewWorldOptions(world osbtk.World) WorldOptions {
+	return WorldOptions{World: world}
 }
 
 // A world active-selection query at a time.
@@ -2589,6 +3659,11 @@ type WorldTimeOptions struct {
 	World osbtk.World
 }
 
+// NewWorldTimeOptions creates WorldTimeOptions with its required fields populated.
+func NewWorldTimeOptions(world osbtk.World) WorldTimeOptions {
+	return WorldTimeOptions{World: world}
+}
+
 // Global options for a Generator runtime.
 type GeneratorOptions struct {
 	GeneratorContextOptions
@@ -2596,11 +3671,21 @@ type GeneratorOptions struct {
 	Configuration *osbtk.Configuration
 }
 
+// NewGeneratorOptions returns generator options with the given storyboard resolution.
+func NewGeneratorOptions(width, height float64) GeneratorOptions {
+	return GeneratorOptions{GeneratorContextOptions: GeneratorContextOptions{Width: &width, Height: &height}}
+}
+
 // Global options for a scoped storyboard runtime.
 type StoryboardOptions struct {
 	GeneratorContextOptions
 	// Whether to close the runtime after the callback completes (default true).
 	Dispose *bool
+}
+
+// NewStoryboardOptions returns storyboard options with the given storyboard resolution.
+func NewStoryboardOptions(width, height float64) StoryboardOptions {
+	return StoryboardOptions{GeneratorContextOptions: GeneratorContextOptions{Width: &width, Height: &height}}
 }
 
 // DefaultStoryboardOptions returns storyboard options with the default 640x480 resolution.

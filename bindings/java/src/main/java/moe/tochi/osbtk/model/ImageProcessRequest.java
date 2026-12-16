@@ -70,6 +70,19 @@ public class ImageProcessRequest {
   public ImageProcessRequest() {
   }
 
+  /**
+   * Creates a new {@code ImageProcessRequest} with its required fields populated.
+   *
+   * @param options the options value
+   * @param output the output value
+   * @param path the path value
+   */
+  public ImageProcessRequest(ImageOptions options, String output, String path) {
+    this.options = java.util.Objects.requireNonNull(options, "options");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
+
   public ImageProcessRequest options(@javax.annotation.Nonnull ImageOptions options) {
     this.options = options;
     return this;

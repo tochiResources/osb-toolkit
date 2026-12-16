@@ -65,6 +65,17 @@ public class TimelineMergeRequest {
   public TimelineMergeRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineMergeRequest} with its required fields populated.
+   *
+   * @param other the other value
+   * @param timeline the timeline value
+   */
+  public TimelineMergeRequest(TimelineTree other, TimelineTree timeline) {
+    this.other = java.util.Objects.requireNonNull(other, "other");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineMergeRequest other(@javax.annotation.Nonnull TimelineTree other) {
     this.other = other;
     return this;

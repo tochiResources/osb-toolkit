@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Scene2dActiveCameraRequest with its required fields.
+        /// </summary>
+        /// <param name="Scene">The Scene value.</param>
+        public Scene2dActiveCameraRequest(Scene2d Scene)
+        {
+            this.Scene = Scene;
+        }
+
+        /// <summary>
         /// The scene to inspect.
         /// </summary>
         /// <value>The scene to inspect.</value>

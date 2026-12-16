@@ -88,6 +88,23 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of StoryboardVideoRequest with its required fields.
+        /// </summary>
+        /// <param name="Height">The Height value.</param>
+        /// <param name="Output">The Output value.</param>
+        /// <param name="ResourceDir">The ResourceDir value.</param>
+        /// <param name="Text">The Text value.</param>
+        /// <param name="Width">The Width value.</param>
+        public StoryboardVideoRequest(int Height, string Output, string ResourceDir, string Text, int Width)
+        {
+            this.Height = Height;
+            this.Output = Output;
+            this.ResourceDir = ResourceDir;
+            this.Text = Text;
+            this.Width = Width;
+        }
+
+        /// <summary>
         /// An optional audio track to mux.
         /// </summary>
         /// <value>An optional audio track to mux.</value>

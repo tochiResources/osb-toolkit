@@ -100,6 +100,17 @@ public class ExtractFramesRequest {
   public ExtractFramesRequest() {
   }
 
+  /**
+   * Creates a new {@code ExtractFramesRequest} with its required fields populated.
+   *
+   * @param input the input value
+   * @param outputDir the outputDir value
+   */
+  public ExtractFramesRequest(String input, String outputDir) {
+    this.input = java.util.Objects.requireNonNull(input, "input");
+    this.outputDir = java.util.Objects.requireNonNull(outputDir, "outputDir");
+  }
+
   public ExtractFramesRequest count(@javax.annotation.Nullable Integer count) {
     this.count = count;
     return this;

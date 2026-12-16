@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class OptimizeStats(BaseModel):
     """
     The effect of an optimization pass.
@@ -47,6 +50,43 @@ class OptimizeStats(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        commands_after: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        commands_before: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        deduplicated: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        loops_flattened: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        merged: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        removed: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        split: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        sprites_deduplicated: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        sprites_sorted: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        triggers_flattened: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if commands_after is not _MODEL_FIELD_UNSET:
+            data["commands_after"] = commands_after
+        if commands_before is not _MODEL_FIELD_UNSET:
+            data["commands_before"] = commands_before
+        if deduplicated is not _MODEL_FIELD_UNSET:
+            data["deduplicated"] = deduplicated
+        if loops_flattened is not _MODEL_FIELD_UNSET:
+            data["loops_flattened"] = loops_flattened
+        if merged is not _MODEL_FIELD_UNSET:
+            data["merged"] = merged
+        if removed is not _MODEL_FIELD_UNSET:
+            data["removed"] = removed
+        if split is not _MODEL_FIELD_UNSET:
+            data["split"] = split
+        if sprites_deduplicated is not _MODEL_FIELD_UNSET:
+            data["sprites_deduplicated"] = sprites_deduplicated
+        if sprites_sorted is not _MODEL_FIELD_UNSET:
+            data["sprites_sorted"] = sprites_sorted
+        if triggers_flattened is not _MODEL_FIELD_UNSET:
+            data["triggers_flattened"] = triggers_flattened
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

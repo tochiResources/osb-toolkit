@@ -17,6 +17,14 @@ public final class GroupChangePositionOptions {
     }
 
     /**
+     * Creates options for `GroupChangePositionOptions` with positional values.
+     */
+    public GroupChangePositionOptions(OsbLayer osbLayer) {
+        java.util.Objects.requireNonNull(osbLayer, "osbLayer");
+        this.osbLayer = osbLayer;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

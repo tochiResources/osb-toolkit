@@ -67,6 +67,15 @@ public class ParseBytesRequest {
   public ParseBytesRequest() {
   }
 
+  /**
+   * Creates a new {@code ParseBytesRequest} with its required fields populated.
+   *
+   * @param bytes the bytes value
+   */
+  public ParseBytesRequest(List<Integer> bytes) {
+    this.bytes = java.util.Objects.requireNonNull(bytes, "bytes");
+  }
+
   public ParseBytesRequest bytes(@javax.annotation.Nonnull List<Integer> bytes) {
     this.bytes = bytes;
     return this;

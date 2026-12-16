@@ -27,6 +27,28 @@ public final class TimelineContextSelectDifficultyOptions {
     }
 
     /**
+     * Creates options for `TimelineContextSelectDifficultyOptions` with positional values.
+     */
+    public TimelineContextSelectDifficultyOptions(String difficulty, TimelineContext timeline) {
+        java.util.Objects.requireNonNull(difficulty, "difficulty");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.difficulty = difficulty;
+        this.mapset = null;
+        this.timeline = timeline;
+    }
+
+    /**
+     * Creates options for `TimelineContextSelectDifficultyOptions` with positional values.
+     */
+    public TimelineContextSelectDifficultyOptions(String difficulty, TimelineContext timeline, String mapset) {
+        java.util.Objects.requireNonNull(difficulty, "difficulty");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.difficulty = difficulty;
+        this.mapset = mapset;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

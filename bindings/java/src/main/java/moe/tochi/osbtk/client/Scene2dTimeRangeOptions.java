@@ -17,6 +17,14 @@ public final class Scene2dTimeRangeOptions {
     }
 
     /**
+     * Creates options for `Scene2dTimeRangeOptions` with positional values.
+     */
+    public Scene2dTimeRangeOptions(Scene2d scene) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.scene = scene;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

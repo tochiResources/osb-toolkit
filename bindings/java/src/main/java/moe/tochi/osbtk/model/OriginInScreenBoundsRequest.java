@@ -75,6 +75,21 @@ public class OriginInScreenBoundsRequest {
   public OriginInScreenBoundsRequest() {
   }
 
+  /**
+   * Creates a new {@code OriginInScreenBoundsRequest} with its required fields populated.
+   *
+   * @param origin the origin value
+   * @param position the position value
+   * @param rotation the rotation value
+   * @param size the size value
+   */
+  public OriginInScreenBoundsRequest(Vector2 origin, Vector2 position, Double rotation, Vector2 size) {
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+  }
+
   public OriginInScreenBoundsRequest origin(@javax.annotation.Nonnull Vector2 origin) {
     this.origin = origin;
     return this;

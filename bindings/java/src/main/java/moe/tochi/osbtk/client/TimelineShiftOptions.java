@@ -22,6 +22,16 @@ public final class TimelineShiftOptions {
     }
 
     /**
+     * Creates options for `TimelineShiftOptions` with positional values.
+     */
+    public TimelineShiftOptions(Double delta, TimelineTree timeline) {
+        java.util.Objects.requireNonNull(delta, "delta");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.delta = delta;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

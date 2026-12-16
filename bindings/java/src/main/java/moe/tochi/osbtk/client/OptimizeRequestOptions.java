@@ -28,6 +28,28 @@ public final class OptimizeRequestOptions {
     }
 
     /**
+     * Creates options for `OptimizeRequestOptions` with positional values.
+     */
+    public OptimizeRequestOptions(OptimizeOptions options, String text) {
+        java.util.Objects.requireNonNull(options, "options");
+        java.util.Objects.requireNonNull(text, "text");
+        this.exportSettings = null;
+        this.options = options;
+        this.text = text;
+    }
+
+    /**
+     * Creates options for `OptimizeRequestOptions` with positional values.
+     */
+    public OptimizeRequestOptions(OptimizeOptions options, String text, ExportSettings exportSettings) {
+        java.util.Objects.requireNonNull(options, "options");
+        java.util.Objects.requireNonNull(text, "text");
+        this.exportSettings = exportSettings;
+        this.options = options;
+        this.text = text;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -22,6 +22,16 @@ public final class Camera3dLinearizeZOptions {
     }
 
     /**
+     * Creates options for `Camera3dLinearizeZOptions` with positional values.
+     */
+    public Camera3dLinearizeZOptions(Camera3dState camera, Double z) {
+        java.util.Objects.requireNonNull(camera, "camera");
+        java.util.Objects.requireNonNull(z, "z");
+        this.camera = camera;
+        this.z = z;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

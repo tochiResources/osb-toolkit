@@ -26,6 +26,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class StoryboardLayer(BaseModel):
     """
     A layer or group with its sprites and samples.
@@ -44,6 +47,28 @@ class StoryboardLayer(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        identifier: StrictStr = _MODEL_FIELD_UNSET,
+        osb_layer: OsbLayer = _MODEL_FIELD_UNSET,
+        reverse_depth: StrictBool = _MODEL_FIELD_UNSET,
+        samples: List[StoryboardSample] = _MODEL_FIELD_UNSET,
+        sprites: List[StoryboardSprite] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if identifier is not _MODEL_FIELD_UNSET:
+            data["identifier"] = identifier
+        if osb_layer is not _MODEL_FIELD_UNSET:
+            data["osb_layer"] = osb_layer
+        if reverse_depth is not _MODEL_FIELD_UNSET:
+            data["reverse_depth"] = reverse_depth
+        if samples is not _MODEL_FIELD_UNSET:
+            data["samples"] = samples
+        if sprites is not _MODEL_FIELD_UNSET:
+            data["sprites"] = sprites
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -2091,6 +2091,6 @@ mod tests {
         ))
         .unwrap();
         assert_eq!(memory_read["value"], "in-memory");
-        assert!(std::path::Path::new(&memory_path).exists() == false);
+        assert!(!std::path::Path::new(&memory_path).exists());
     }
 }

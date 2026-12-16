@@ -64,6 +64,17 @@ public class ParseOsbResult {
   public ParseOsbResult() {
   }
 
+  /**
+   * Creates a new {@code ParseOsbResult} with its required fields populated.
+   *
+   * @param layerCount the layerCount value
+   * @param spriteCount the spriteCount value
+   */
+  public ParseOsbResult(Integer layerCount, Integer spriteCount) {
+    this.layerCount = java.util.Objects.requireNonNull(layerCount, "layerCount");
+    this.spriteCount = java.util.Objects.requireNonNull(spriteCount, "spriteCount");
+  }
+
   public ParseOsbResult layerCount(@javax.annotation.Nonnull Integer layerCount) {
     this.layerCount = layerCount;
     return this;

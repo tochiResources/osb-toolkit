@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineContextAssignMapsetRequest with its required fields.
+        /// </summary>
+        /// <param name="Mapset">The Mapset value.</param>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineContextAssignMapsetRequest(Mapset Mapset, TimelineContext Timeline)
+        {
+            this.Mapset = Mapset;
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The mapset to assign (replaces a same-named mapset).
         /// </summary>
         /// <value>The mapset to assign (replaces a same-named mapset).</value>

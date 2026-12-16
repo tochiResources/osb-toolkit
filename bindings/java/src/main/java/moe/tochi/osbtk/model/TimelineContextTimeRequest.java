@@ -66,6 +66,15 @@ public class TimelineContextTimeRequest {
   public TimelineContextTimeRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextTimeRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   */
+  public TimelineContextTimeRequest(TimelineContext timeline) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineContextTimeRequest time(@javax.annotation.Nullable Double time) {
     this.time = time;
     return this;

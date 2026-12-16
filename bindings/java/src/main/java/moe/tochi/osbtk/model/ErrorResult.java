@@ -59,6 +59,15 @@ public class ErrorResult {
   public ErrorResult() {
   }
 
+  /**
+   * Creates a new {@code ErrorResult} with its required fields populated.
+   *
+   * @param error the error value
+   */
+  public ErrorResult(String error) {
+    this.error = java.util.Objects.requireNonNull(error, "error");
+  }
+
   public ErrorResult error(@javax.annotation.Nonnull String error) {
     this.error = error;
     return this;

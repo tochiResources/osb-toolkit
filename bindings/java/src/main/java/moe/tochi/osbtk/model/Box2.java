@@ -65,6 +65,17 @@ public class Box2 {
   public Box2() {
   }
 
+  /**
+   * Creates a new {@code Box2} with its required fields populated.
+   *
+   * @param max the max value
+   * @param min the min value
+   */
+  public Box2(Vector2 max, Vector2 min) {
+    this.max = java.util.Objects.requireNonNull(max, "max");
+    this.min = java.util.Objects.requireNonNull(min, "min");
+  }
+
   public Box2 max(@javax.annotation.Nonnull Vector2 max) {
     this.max = max;
     return this;

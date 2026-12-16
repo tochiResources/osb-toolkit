@@ -57,6 +57,21 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of LodSampleResult with its required fields.
+        /// </summary>
+        /// <param name="DetailScale">The DetailScale value.</param>
+        /// <param name="Distance">The Distance value.</param>
+        /// <param name="Level">The Level value.</param>
+        /// <param name="Ratio">The Ratio value.</param>
+        public LodSampleResult(double DetailScale, double Distance, int Level, double Ratio)
+        {
+            this.DetailScale = DetailScale;
+            this.Distance = Distance;
+            this.Level = Level;
+            this.Ratio = Ratio;
+        }
+
+        /// <summary>
         /// The detail scale for the selected level.
         /// </summary>
         /// <value>The detail scale for the selected level.</value>

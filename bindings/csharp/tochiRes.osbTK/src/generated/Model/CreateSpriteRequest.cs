@@ -69,6 +69,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CreateSpriteRequest with its required fields.
+        /// </summary>
+        /// <param name="Origin">The Origin value.</param>
+        /// <param name="Path">The Path value.</param>
+        public CreateSpriteRequest(OsbOrigin Origin, string Path)
+        {
+            this.Origin = Origin;
+            this.Path = Path;
+        }
+
+        /// <summary>
         /// The target layer name.
         /// </summary>
         /// <value>The target layer name.</value>

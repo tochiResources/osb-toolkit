@@ -76,6 +76,17 @@ public class ColorMixRequest {
   public ColorMixRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorMixRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param other the other value
+   */
+  public ColorMixRequest(Color4 color, Color4 other) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.other = java.util.Objects.requireNonNull(other, "other");
+  }
+
   public ColorMixRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

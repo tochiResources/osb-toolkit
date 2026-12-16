@@ -107,6 +107,17 @@ public class ColorApplyChannelRequest {
   public ColorApplyChannelRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorApplyChannelRequest} with its required fields populated.
+   *
+   * @param channel the channel value
+   * @param op the op value
+   */
+  public ColorApplyChannelRequest(Channel2d channel, String op) {
+    this.channel = java.util.Objects.requireNonNull(channel, "channel");
+    this.op = java.util.Objects.requireNonNull(op, "op");
+  }
+
   public ColorApplyChannelRequest alpha(@javax.annotation.Nullable Double alpha) {
     this.alpha = alpha;
     return this;

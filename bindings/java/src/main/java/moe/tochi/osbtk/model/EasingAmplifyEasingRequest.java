@@ -70,6 +70,19 @@ public class EasingAmplifyEasingRequest {
   public EasingAmplifyEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingAmplifyEasingRequest} with its required fields populated.
+   *
+   * @param amount the amount value
+   * @param easing the easing value
+   * @param t the t value
+   */
+  public EasingAmplifyEasingRequest(Double amount, Easing easing, Double t) {
+    this.amount = java.util.Objects.requireNonNull(amount, "amount");
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public EasingAmplifyEasingRequest amount(@javax.annotation.Nonnull Double amount) {
     this.amount = amount;
     return this;

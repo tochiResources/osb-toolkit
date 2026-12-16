@@ -77,6 +77,12 @@ int main() {
     if (custom != 0) {
         return fail("create_storyboard options");
     }
+    int positioned = osbtk::sdk::create_storyboard(lib, 320.0, 240.0, [](osbtk::sdk::Runtime& sb) {
+        return sb.sprite_count();
+    });
+    if (positioned != 0) {
+        return fail("create_storyboard positional overload");
+    }
     osbtk::sdk::StoryboardOptions keep_options;
     keep_options.dispose = false;
     osbtk::sdk::Runtime* kept_runtime = nullptr;

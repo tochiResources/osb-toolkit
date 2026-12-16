@@ -27,6 +27,28 @@ public final class EasingRepeatEasingOptions {
     }
 
     /**
+     * Creates options for `EasingRepeatEasingOptions` with positional values.
+     */
+    public EasingRepeatEasingOptions(Easing easing, Double t) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        java.util.Objects.requireNonNull(t, "t");
+        this.count = null;
+        this.easing = easing;
+        this.t = t;
+    }
+
+    /**
+     * Creates options for `EasingRepeatEasingOptions` with positional values.
+     */
+    public EasingRepeatEasingOptions(Easing easing, Double t, Integer count) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        java.util.Objects.requireNonNull(t, "t");
+        this.count = count;
+        this.easing = easing;
+        this.t = t;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

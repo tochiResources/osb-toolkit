@@ -115,6 +115,37 @@ public class ControlPoint {
   public ControlPoint() {
   }
 
+  /**
+   * Creates a new {@code ControlPoint} with its required fields populated.
+   *
+   * @param beatDuration the beatDuration value
+   * @param beatPerMeasure the beatPerMeasure value
+   * @param bpm the bpm value
+   * @param customSampleSet the customSampleSet value
+   * @param effectFlags the effectFlags value
+   * @param isKiai the isKiai value
+   * @param omitFirstBarLine the omitFirstBarLine value
+   * @param sampleSet the sampleSet value
+   * @param speedMultiplier the speedMultiplier value
+   * @param time the time value
+   * @param timingChange the timingChange value
+   * @param volume the volume value
+   */
+  public ControlPoint(Double beatDuration, Integer beatPerMeasure, Double bpm, Integer customSampleSet, Integer effectFlags, Boolean isKiai, Boolean omitFirstBarLine, SampleSet sampleSet, Double speedMultiplier, Double time, Boolean timingChange, Double volume) {
+    this.beatDuration = java.util.Objects.requireNonNull(beatDuration, "beatDuration");
+    this.beatPerMeasure = java.util.Objects.requireNonNull(beatPerMeasure, "beatPerMeasure");
+    this.bpm = java.util.Objects.requireNonNull(bpm, "bpm");
+    this.customSampleSet = java.util.Objects.requireNonNull(customSampleSet, "customSampleSet");
+    this.effectFlags = java.util.Objects.requireNonNull(effectFlags, "effectFlags");
+    this.isKiai = java.util.Objects.requireNonNull(isKiai, "isKiai");
+    this.omitFirstBarLine = java.util.Objects.requireNonNull(omitFirstBarLine, "omitFirstBarLine");
+    this.sampleSet = java.util.Objects.requireNonNull(sampleSet, "sampleSet");
+    this.speedMultiplier = java.util.Objects.requireNonNull(speedMultiplier, "speedMultiplier");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+    this.timingChange = java.util.Objects.requireNonNull(timingChange, "timingChange");
+    this.volume = java.util.Objects.requireNonNull(volume, "volume");
+  }
+
   public ControlPoint beatDuration(@javax.annotation.Nonnull Double beatDuration) {
     this.beatDuration = beatDuration;
     return this;

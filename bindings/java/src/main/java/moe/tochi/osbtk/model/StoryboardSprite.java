@@ -154,6 +154,47 @@ public class StoryboardSprite {
   public StoryboardSprite() {
   }
 
+  /**
+   * Creates a new {@code StoryboardSprite} with its required fields populated.
+   *
+   * @param additive the additive value
+   * @param anchor the anchor value
+   * @param color the color value
+   * @param commandSplitThreshold the commandSplitThreshold value
+   * @param commands the commands value
+   * @param exclude the exclude value
+   * @param flipH the flipH value
+   * @param flipV the flipV value
+   * @param loops the loops value
+   * @param name the name value
+   * @param opacity the opacity value
+   * @param origin the origin value
+   * @param position the position value
+   * @param rotation the rotation value
+   * @param scale the scale value
+   * @param texturePath the texturePath value
+   * @param triggers the triggers value
+   */
+  public StoryboardSprite(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, List<StoryboardCommand> commands, Boolean exclude, Boolean flipH, Boolean flipV, List<StoryboardLoop> loops, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale, String texturePath, List<StoryboardTrigger> triggers) {
+    this.additive = java.util.Objects.requireNonNull(additive, "additive");
+    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.commandSplitThreshold = java.util.Objects.requireNonNull(commandSplitThreshold, "commandSplitThreshold");
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
+    this.flipH = java.util.Objects.requireNonNull(flipH, "flipH");
+    this.flipV = java.util.Objects.requireNonNull(flipV, "flipV");
+    this.loops = java.util.Objects.requireNonNull(loops, "loops");
+    this.name = java.util.Objects.requireNonNull(name, "name");
+    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.scale = java.util.Objects.requireNonNull(scale, "scale");
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+    this.triggers = java.util.Objects.requireNonNull(triggers, "triggers");
+  }
+
   public StoryboardSprite additive(@javax.annotation.Nonnull Boolean additive) {
     this.additive = additive;
     return this;

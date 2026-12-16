@@ -71,6 +71,15 @@ public class TimelineRepeatRequest {
   public TimelineRepeatRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineRepeatRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   */
+  public TimelineRepeatRequest(TimelineTree timeline) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineRepeatRequest count(@javax.annotation.Nullable Integer count) {
     this.count = count;
     return this;

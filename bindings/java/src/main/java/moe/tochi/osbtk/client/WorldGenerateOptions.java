@@ -23,6 +23,24 @@ public final class WorldGenerateOptions {
     }
 
     /**
+     * Creates options for `WorldGenerateOptions` with positional values.
+     */
+    public WorldGenerateOptions(World world) {
+        java.util.Objects.requireNonNull(world, "world");
+        this.options = null;
+        this.world = world;
+    }
+
+    /**
+     * Creates options for `WorldGenerateOptions` with positional values.
+     */
+    public WorldGenerateOptions(World world, BakeOptions options) {
+        java.util.Objects.requireNonNull(world, "world");
+        this.options = options;
+        this.world = world;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

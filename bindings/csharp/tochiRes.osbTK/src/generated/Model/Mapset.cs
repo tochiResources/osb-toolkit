@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Mapset with its required fields.
+        /// </summary>
+        /// <param name="Name">The Name value.</param>
+        public Mapset(string Name)
+        {
+            this.Name = Name;
+        }
+
+        /// <summary>
         /// The &#x60;.osu&#x60; difficulties in this mapset.
         /// </summary>
         /// <value>The &#x60;.osu&#x60; difficulties in this mapset.</value>

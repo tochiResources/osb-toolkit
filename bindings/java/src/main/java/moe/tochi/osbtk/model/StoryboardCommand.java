@@ -94,6 +94,25 @@ public class StoryboardCommand {
   public StoryboardCommand() {
   }
 
+  /**
+   * Creates a new {@code StoryboardCommand} with its required fields populated.
+   *
+   * @param easing the easing value
+   * @param end the end value
+   * @param endTime the endTime value
+   * @param kind the kind value
+   * @param start the start value
+   * @param startTime the startTime value
+   */
+  public StoryboardCommand(Easing easing, CommandValue end, Double endTime, StoryboardCommandKind kind, CommandValue start, Double startTime) {
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+    this.end = java.util.Objects.requireNonNull(end, "end");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.start = java.util.Objects.requireNonNull(start, "start");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public StoryboardCommand cubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
     this.cubicBezier = cubicBezier;
     return this;

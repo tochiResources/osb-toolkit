@@ -74,6 +74,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CommandApplyEasingRequest with its required fields.
+        /// </summary>
+        /// <param name="Commands">The Commands value.</param>
+        /// <param name="Easing">The Easing value.</param>
+        /// <param name="Kind">The Kind value.</param>
+        public CommandApplyEasingRequest(List<StoryboardCommand> Commands, Easing Easing, StoryboardCommandKind Kind)
+        {
+            this.Commands = Commands;
+            this.Easing = Easing;
+            this.Kind = Kind;
+        }
+
+        /// <summary>
         /// The input commands.
         /// </summary>
         /// <value>The input commands.</value>

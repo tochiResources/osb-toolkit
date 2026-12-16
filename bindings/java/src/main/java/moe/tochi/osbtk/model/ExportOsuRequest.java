@@ -60,6 +60,15 @@ public class ExportOsuRequest {
   public ExportOsuRequest() {
   }
 
+  /**
+   * Creates a new {@code ExportOsuRequest} with its required fields populated.
+   *
+   * @param beatmap the beatmap value
+   */
+  public ExportOsuRequest(Beatmap beatmap) {
+    this.beatmap = java.util.Objects.requireNonNull(beatmap, "beatmap");
+  }
+
   public ExportOsuRequest beatmap(@javax.annotation.Nonnull Beatmap beatmap) {
     this.beatmap = beatmap;
     return this;

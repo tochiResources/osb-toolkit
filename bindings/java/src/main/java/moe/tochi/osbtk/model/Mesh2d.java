@@ -92,6 +92,15 @@ public class Mesh2d {
   public Mesh2d() {
   }
 
+  /**
+   * Creates a new {@code Mesh2d} with its required fields populated.
+   *
+   * @param origin the origin value
+   */
+  public Mesh2d(OsbOrigin origin) {
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+  }
+
   public Mesh2d bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;
     return this;

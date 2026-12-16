@@ -84,6 +84,25 @@ public class ImageInfo {
   public ImageInfo() {
   }
 
+  /**
+   * Creates a new {@code ImageInfo} with its required fields populated.
+   *
+   * @param alpha the alpha value
+   * @param color the color value
+   * @param format the format value
+   * @param frames the frames value
+   * @param height the height value
+   * @param width the width value
+   */
+  public ImageInfo(Boolean alpha, String color, String format, Integer frames, Integer height, Integer width) {
+    this.alpha = java.util.Objects.requireNonNull(alpha, "alpha");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.format = java.util.Objects.requireNonNull(format, "format");
+    this.frames = java.util.Objects.requireNonNull(frames, "frames");
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public ImageInfo alpha(@javax.annotation.Nonnull Boolean alpha) {
     this.alpha = alpha;
     return this;

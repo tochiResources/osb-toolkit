@@ -22,6 +22,16 @@ public final class FitOptions {
     }
 
     /**
+     * Creates options for `FitOptions` with positional values.
+     */
+    public FitOptions(List<Vector2> points, Double tolerance) {
+        java.util.Objects.requireNonNull(points, "points");
+        java.util.Objects.requireNonNull(tolerance, "tolerance");
+        this.points = points;
+        this.tolerance = tolerance;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

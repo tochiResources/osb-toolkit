@@ -17,6 +17,14 @@ public final class Node2dTimeRangeOptions {
     }
 
     /**
+     * Creates options for `Node2dTimeRangeOptions` with positional values.
+     */
+    public Node2dTimeRangeOptions(Node2d node) {
+        java.util.Objects.requireNonNull(node, "node");
+        this.node = node;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

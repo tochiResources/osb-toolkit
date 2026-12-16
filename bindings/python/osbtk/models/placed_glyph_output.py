@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class PlacedGlyphOutput(BaseModel):
     """
     One laid-out glyph.
@@ -40,6 +43,25 @@ class PlacedGlyphOutput(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        character: StrictStr = _MODEL_FIELD_UNSET,
+        position: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        size: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        sprite: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if character is not _MODEL_FIELD_UNSET:
+            data["character"] = character
+        if position is not _MODEL_FIELD_UNSET:
+            data["position"] = position
+        if size is not _MODEL_FIELD_UNSET:
+            data["size"] = size
+        if sprite is not _MODEL_FIELD_UNSET:
+            data["sprite"] = sprite
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

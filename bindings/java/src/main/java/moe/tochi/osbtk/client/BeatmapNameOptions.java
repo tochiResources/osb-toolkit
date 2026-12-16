@@ -16,6 +16,14 @@ public final class BeatmapNameOptions {
     }
 
     /**
+     * Creates options for `BeatmapNameOptions` with positional values.
+     */
+    public BeatmapNameOptions(String name) {
+        java.util.Objects.requireNonNull(name, "name");
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

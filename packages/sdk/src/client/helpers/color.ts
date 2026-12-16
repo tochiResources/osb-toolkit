@@ -40,7 +40,16 @@ export abstract class ColorHelpers {
    * Adds a per-component `delta` in `space`.
    */
 
-  static offset(c: Color4, options: { space?: ColorSpace; delta: number[] }): Promise<Color4> {
+  static offset(c: Color4, delta: number[], space?: ColorSpace): Promise<Color4>;
+  static offset(c: Color4, options: { space?: ColorSpace; delta: number[] }): Promise<Color4>;
+  static offset(
+    c: Color4,
+    optionsOrDelta: { space?: ColorSpace; delta: number[] } | number[],
+    space?: ColorSpace
+  ): Promise<Color4> {
+    const options = Array.isArray(optionsOrDelta)
+      ? { delta: optionsOrDelta, space }
+      : optionsOrDelta;
     return callHelper('color.offset', { color: c, ...options });
   }
 
@@ -48,7 +57,16 @@ export abstract class ColorHelpers {
    * Multiplies each component by a per-component `factor` in `space`.
    */
 
-  static scale(c: Color4, options: { space?: ColorSpace; factor: number[] }): Promise<Color4> {
+  static scale(c: Color4, factor: number[], space?: ColorSpace): Promise<Color4>;
+  static scale(c: Color4, options: { space?: ColorSpace; factor: number[] }): Promise<Color4>;
+  static scale(
+    c: Color4,
+    optionsOrFactor: { space?: ColorSpace; factor: number[] } | number[],
+    space?: ColorSpace
+  ): Promise<Color4> {
+    const options = Array.isArray(optionsOrFactor)
+      ? { factor: optionsOrFactor, space }
+      : optionsOrFactor;
     return callHelper('color.scale', { color: c, ...options });
   }
 
@@ -160,10 +178,19 @@ export abstract class ColorHelpers {
    * Offsets a whole color channel in `space`.
    */
 
+  static offsetChannel(channel: Channel, delta: number[], space?: ColorSpace): Promise<Channel>;
   static offsetChannel(
     channel: Channel,
     options: { space?: ColorSpace; delta: number[] }
+  ): Promise<Channel>;
+  static offsetChannel(
+    channel: Channel,
+    optionsOrDelta: { space?: ColorSpace; delta: number[] } | number[],
+    space?: ColorSpace
   ): Promise<Channel> {
+    const options = Array.isArray(optionsOrDelta)
+      ? { delta: optionsOrDelta, space }
+      : optionsOrDelta;
     return callHelper('color.offsetChannel', { channel, ...options });
   }
 
@@ -171,10 +198,19 @@ export abstract class ColorHelpers {
    * Scales a whole color channel in `space`.
    */
 
+  static scaleChannel(channel: Channel, factor: number[], space?: ColorSpace): Promise<Channel>;
   static scaleChannel(
     channel: Channel,
     options: { space?: ColorSpace; factor: number[] }
+  ): Promise<Channel>;
+  static scaleChannel(
+    channel: Channel,
+    optionsOrFactor: { space?: ColorSpace; factor: number[] } | number[],
+    space?: ColorSpace
   ): Promise<Channel> {
+    const options = Array.isArray(optionsOrFactor)
+      ? { factor: optionsOrFactor, space }
+      : optionsOrFactor;
     return callHelper('color.scaleChannel', { channel, ...options });
   }
 

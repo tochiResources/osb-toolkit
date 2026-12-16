@@ -77,6 +77,21 @@ public class DiagnosticReport {
   public DiagnosticReport() {
   }
 
+  /**
+   * Creates a new {@code DiagnosticReport} with its required fields populated.
+   *
+   * @param diagnostics the diagnostics value
+   * @param errorCount the errorCount value
+   * @param infoCount the infoCount value
+   * @param warningCount the warningCount value
+   */
+  public DiagnosticReport(List<Diagnostic> diagnostics, Integer errorCount, Integer infoCount, Integer warningCount) {
+    this.diagnostics = java.util.Objects.requireNonNull(diagnostics, "diagnostics");
+    this.errorCount = java.util.Objects.requireNonNull(errorCount, "errorCount");
+    this.infoCount = java.util.Objects.requireNonNull(infoCount, "infoCount");
+    this.warningCount = java.util.Objects.requireNonNull(warningCount, "warningCount");
+  }
+
   public DiagnosticReport diagnostics(@javax.annotation.Nonnull List<Diagnostic> diagnostics) {
     this.diagnostics = diagnostics;
     return this;

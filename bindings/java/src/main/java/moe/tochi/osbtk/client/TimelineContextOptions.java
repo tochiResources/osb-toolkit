@@ -17,6 +17,14 @@ public final class TimelineContextOptions {
     }
 
     /**
+     * Creates options for `TimelineContextOptions` with positional values.
+     */
+    public TimelineContextOptions(TimelineContext timeline) {
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

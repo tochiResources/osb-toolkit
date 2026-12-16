@@ -72,6 +72,15 @@ public class TimelineKey {
   public TimelineKey() {
   }
 
+  /**
+   * Creates a new {@code TimelineKey} with its required fields populated.
+   *
+   * @param time the time value
+   */
+  public TimelineKey(Double time) {
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
+
   public TimelineKey easing(@javax.annotation.Nullable Integer easing) {
     this.easing = easing;
     return this;

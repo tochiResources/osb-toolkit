@@ -60,6 +60,15 @@ public class TimelineFlushRequest {
   public TimelineFlushRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineFlushRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   */
+  public TimelineFlushRequest(TimelineTree timeline) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineFlushRequest timeline(@javax.annotation.Nonnull TimelineTree timeline) {
     this.timeline = timeline;
     return this;

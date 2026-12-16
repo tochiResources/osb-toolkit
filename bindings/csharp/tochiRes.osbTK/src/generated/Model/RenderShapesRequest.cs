@@ -69,6 +69,21 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of RenderShapesRequest with its required fields.
+        /// </summary>
+        /// <param name="Height">The Height value.</param>
+        /// <param name="Output">The Output value.</param>
+        /// <param name="Shapes">The Shapes value.</param>
+        /// <param name="Width">The Width value.</param>
+        public RenderShapesRequest(int Height, string Output, List<Shape> Shapes, int Width)
+        {
+            this.Height = Height;
+            this.Output = Output;
+            this.Shapes = Shapes;
+            this.Width = Width;
+        }
+
+        /// <summary>
         /// The background colour (default transparent).
         /// </summary>
         /// <value>The background colour (default transparent).</value>

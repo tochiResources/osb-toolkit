@@ -29,6 +29,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class HitObject(BaseModel):
     """
     A single beatmap hit object.
@@ -63,6 +66,73 @@ class HitObject(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        additions: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        additions_sample_set: SampleSet = _MODEL_FIELD_UNSET,
+        color: Color4 = _MODEL_FIELD_UNSET,
+        color_index: StrictInt = _MODEL_FIELD_UNSET,
+        combo_index: StrictInt = _MODEL_FIELD_UNSET,
+        combo_offset: StrictInt = _MODEL_FIELD_UNSET,
+        custom_sample_set: StrictInt = _MODEL_FIELD_UNSET,
+        end_position: Vector2 = _MODEL_FIELD_UNSET,
+        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        flags: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        kind: HitObjectKind = _MODEL_FIELD_UNSET,
+        new_combo: StrictBool = _MODEL_FIELD_UNSET,
+        sample_path: StrictStr = _MODEL_FIELD_UNSET,
+        sample_set: SampleSet = _MODEL_FIELD_UNSET,
+        stack_height: StrictInt = _MODEL_FIELD_UNSET,
+        stack_offset: Vector2 = _MODEL_FIELD_UNSET,
+        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        volume: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        x: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        y: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if additions is not _MODEL_FIELD_UNSET:
+            data["additions"] = additions
+        if additions_sample_set is not _MODEL_FIELD_UNSET:
+            data["additions_sample_set"] = additions_sample_set
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if color_index is not _MODEL_FIELD_UNSET:
+            data["color_index"] = color_index
+        if combo_index is not _MODEL_FIELD_UNSET:
+            data["combo_index"] = combo_index
+        if combo_offset is not _MODEL_FIELD_UNSET:
+            data["combo_offset"] = combo_offset
+        if custom_sample_set is not _MODEL_FIELD_UNSET:
+            data["custom_sample_set"] = custom_sample_set
+        if end_position is not _MODEL_FIELD_UNSET:
+            data["end_position"] = end_position
+        if end_time is not _MODEL_FIELD_UNSET:
+            data["end_time"] = end_time
+        if flags is not _MODEL_FIELD_UNSET:
+            data["flags"] = flags
+        if kind is not _MODEL_FIELD_UNSET:
+            data["kind"] = kind
+        if new_combo is not _MODEL_FIELD_UNSET:
+            data["new_combo"] = new_combo
+        if sample_path is not _MODEL_FIELD_UNSET:
+            data["sample_path"] = sample_path
+        if sample_set is not _MODEL_FIELD_UNSET:
+            data["sample_set"] = sample_set
+        if stack_height is not _MODEL_FIELD_UNSET:
+            data["stack_height"] = stack_height
+        if stack_offset is not _MODEL_FIELD_UNSET:
+            data["stack_offset"] = stack_offset
+        if start_time is not _MODEL_FIELD_UNSET:
+            data["start_time"] = start_time
+        if volume is not _MODEL_FIELD_UNSET:
+            data["volume"] = volume
+        if x is not _MODEL_FIELD_UNSET:
+            data["x"] = x
+        if y is not _MODEL_FIELD_UNSET:
+            data["y"] = y
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

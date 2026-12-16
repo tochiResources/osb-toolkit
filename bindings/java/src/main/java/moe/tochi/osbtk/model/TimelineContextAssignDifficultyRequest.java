@@ -77,6 +77,17 @@ public class TimelineContextAssignDifficultyRequest {
   public TimelineContextAssignDifficultyRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextAssignDifficultyRequest} with its required fields populated.
+   *
+   * @param beatmap the beatmap value
+   * @param timeline the timeline value
+   */
+  public TimelineContextAssignDifficultyRequest(Beatmap beatmap, TimelineContext timeline) {
+    this.beatmap = java.util.Objects.requireNonNull(beatmap, "beatmap");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineContextAssignDifficultyRequest beatmap(@javax.annotation.Nonnull Beatmap beatmap) {
     this.beatmap = beatmap;
     return this;

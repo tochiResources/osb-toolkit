@@ -85,6 +85,19 @@ public class EncodeVideoRequest {
   public EncodeVideoRequest() {
   }
 
+  /**
+   * Creates a new {@code EncodeVideoRequest} with its required fields populated.
+   *
+   * @param fps the fps value
+   * @param inputPattern the inputPattern value
+   * @param output the output value
+   */
+  public EncodeVideoRequest(Double fps, String inputPattern, String output) {
+    this.fps = java.util.Objects.requireNonNull(fps, "fps");
+    this.inputPattern = java.util.Objects.requireNonNull(inputPattern, "inputPattern");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+  }
+
   public EncodeVideoRequest codec(@javax.annotation.Nullable String codec) {
     this.codec = codec;
     return this;

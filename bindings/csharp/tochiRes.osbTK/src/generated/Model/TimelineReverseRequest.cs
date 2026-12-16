@@ -58,6 +58,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineReverseRequest with its required fields.
+        /// </summary>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineReverseRequest(TimelineTree Timeline)
+        {
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The range end.
         /// </summary>
         /// <value>The range end.</value>

@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class SpriteCommandStats(BaseModel):
     """
     Command counts, costs, bounds and diagnostics for a sprite.
@@ -57,6 +60,70 @@ class SpriteCommandStats(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        by_kind: List[CommandKindStats] = _MODEL_FIELD_UNSET,
+        command_cost: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        command_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        has_anchor_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_color_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_fade_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_incompatible_commands: StrictBool = _MODEL_FIELD_UNSET,
+        has_move_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_move_x_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_move_y_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_overlapped_commands: StrictBool = _MODEL_FIELD_UNSET,
+        has_parameter_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_rotate_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_scale_command: StrictBool = _MODEL_FIELD_UNSET,
+        has_scale_vec_command: StrictBool = _MODEL_FIELD_UNSET,
+        loop_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        trigger_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if by_kind is not _MODEL_FIELD_UNSET:
+            data["by_kind"] = by_kind
+        if command_cost is not _MODEL_FIELD_UNSET:
+            data["command_cost"] = command_cost
+        if command_count is not _MODEL_FIELD_UNSET:
+            data["command_count"] = command_count
+        if end_time is not _MODEL_FIELD_UNSET:
+            data["end_time"] = end_time
+        if has_anchor_command is not _MODEL_FIELD_UNSET:
+            data["has_anchor_command"] = has_anchor_command
+        if has_color_command is not _MODEL_FIELD_UNSET:
+            data["has_color_command"] = has_color_command
+        if has_fade_command is not _MODEL_FIELD_UNSET:
+            data["has_fade_command"] = has_fade_command
+        if has_incompatible_commands is not _MODEL_FIELD_UNSET:
+            data["has_incompatible_commands"] = has_incompatible_commands
+        if has_move_command is not _MODEL_FIELD_UNSET:
+            data["has_move_command"] = has_move_command
+        if has_move_x_command is not _MODEL_FIELD_UNSET:
+            data["has_move_x_command"] = has_move_x_command
+        if has_move_y_command is not _MODEL_FIELD_UNSET:
+            data["has_move_y_command"] = has_move_y_command
+        if has_overlapped_commands is not _MODEL_FIELD_UNSET:
+            data["has_overlapped_commands"] = has_overlapped_commands
+        if has_parameter_command is not _MODEL_FIELD_UNSET:
+            data["has_parameter_command"] = has_parameter_command
+        if has_rotate_command is not _MODEL_FIELD_UNSET:
+            data["has_rotate_command"] = has_rotate_command
+        if has_scale_command is not _MODEL_FIELD_UNSET:
+            data["has_scale_command"] = has_scale_command
+        if has_scale_vec_command is not _MODEL_FIELD_UNSET:
+            data["has_scale_vec_command"] = has_scale_vec_command
+        if loop_count is not _MODEL_FIELD_UNSET:
+            data["loop_count"] = loop_count
+        if start_time is not _MODEL_FIELD_UNSET:
+            data["start_time"] = start_time
+        if trigger_count is not _MODEL_FIELD_UNSET:
+            data["trigger_count"] = trigger_count
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

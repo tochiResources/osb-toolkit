@@ -59,6 +59,15 @@ public class PathRequest {
   public PathRequest() {
   }
 
+  /**
+   * Creates a new {@code PathRequest} with its required fields populated.
+   *
+   * @param path the path value
+   */
+  public PathRequest(String path) {
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
+
   public PathRequest path(@javax.annotation.Nonnull String path) {
     this.path = path;
     return this;

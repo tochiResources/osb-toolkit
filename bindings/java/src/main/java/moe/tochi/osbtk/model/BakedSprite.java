@@ -92,6 +92,27 @@ public class BakedSprite {
   public BakedSprite() {
   }
 
+  /**
+   * Creates a new {@code BakedSprite} with its required fields populated.
+   *
+   * @param additive the additive value
+   * @param commands the commands value
+   * @param depth the depth value
+   * @param layer the layer value
+   * @param origin the origin value
+   * @param spritePath the spritePath value
+   * @param zDepth the zDepth value
+   */
+  public BakedSprite(Boolean additive, List<BakedCommand> commands, Double depth, Integer layer, Integer origin, String spritePath, Double zDepth) {
+    this.additive = java.util.Objects.requireNonNull(additive, "additive");
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.depth = java.util.Objects.requireNonNull(depth, "depth");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.spritePath = java.util.Objects.requireNonNull(spritePath, "spritePath");
+    this.zDepth = java.util.Objects.requireNonNull(zDepth, "zDepth");
+  }
+
   public BakedSprite additive(@javax.annotation.Nonnull Boolean additive) {
     this.additive = additive;
     return this;

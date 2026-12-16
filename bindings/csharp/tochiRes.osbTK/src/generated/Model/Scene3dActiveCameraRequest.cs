@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Scene3dActiveCameraRequest with its required fields.
+        /// </summary>
+        /// <param name="Scene">The Scene value.</param>
+        public Scene3dActiveCameraRequest(Scene3d Scene)
+        {
+            this.Scene = Scene;
+        }
+
+        /// <summary>
         /// The scene to inspect.
         /// </summary>
         /// <value>The scene to inspect.</value>

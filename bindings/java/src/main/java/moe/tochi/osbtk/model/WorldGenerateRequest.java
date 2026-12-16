@@ -66,6 +66,15 @@ public class WorldGenerateRequest {
   public WorldGenerateRequest() {
   }
 
+  /**
+   * Creates a new {@code WorldGenerateRequest} with its required fields populated.
+   *
+   * @param world the world value
+   */
+  public WorldGenerateRequest(World world) {
+    this.world = java.util.Objects.requireNonNull(world, "world");
+  }
+
   public WorldGenerateRequest options(@javax.annotation.Nullable BakeOptions options) {
     this.options = options;
     return this;

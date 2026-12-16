@@ -119,6 +119,51 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteInfo with its required fields.
+        /// </summary>
+        /// <param name="Additive">The Additive value.</param>
+        /// <param name="Color">The Color value.</param>
+        /// <param name="CommandSplitThreshold">The CommandSplitThreshold value.</param>
+        /// <param name="EndTime">The EndTime value.</param>
+        /// <param name="Exclude">The Exclude value.</param>
+        /// <param name="FlipH">The FlipH value.</param>
+        /// <param name="FlipV">The FlipV value.</param>
+        /// <param name="Layer">The Layer value.</param>
+        /// <param name="LoopCount">The LoopCount value.</param>
+        /// <param name="Name">The Name value.</param>
+        /// <param name="Opacity">The Opacity value.</param>
+        /// <param name="Origin">The Origin value.</param>
+        /// <param name="Position">The Position value.</param>
+        /// <param name="Rotation">The Rotation value.</param>
+        /// <param name="Scale">The Scale value.</param>
+        /// <param name="Sprite">The Sprite value.</param>
+        /// <param name="StartTime">The StartTime value.</param>
+        /// <param name="TexturePath">The TexturePath value.</param>
+        /// <param name="TriggerCount">The TriggerCount value.</param>
+        public SpriteInfo(bool Additive, Color4 Color, double CommandSplitThreshold, double EndTime, bool Exclude, bool FlipH, bool FlipV, int Layer, int LoopCount, string Name, double Opacity, OsbOrigin Origin, Vector2 Position, double Rotation, Vector2 Scale, int Sprite, double StartTime, string TexturePath, int TriggerCount)
+        {
+            this.Additive = Additive;
+            this.Color = Color;
+            this.CommandSplitThreshold = CommandSplitThreshold;
+            this.EndTime = EndTime;
+            this.Exclude = Exclude;
+            this.FlipH = FlipH;
+            this.FlipV = FlipV;
+            this.Layer = Layer;
+            this.LoopCount = LoopCount;
+            this.Name = Name;
+            this.Opacity = Opacity;
+            this.Origin = Origin;
+            this.Position = Position;
+            this.Rotation = Rotation;
+            this.Scale = Scale;
+            this.Sprite = Sprite;
+            this.StartTime = StartTime;
+            this.TexturePath = TexturePath;
+            this.TriggerCount = TriggerCount;
+        }
+
+        /// <summary>
         /// Whether the sprite starts additive.
         /// </summary>
         /// <value>Whether the sprite starts additive.</value>

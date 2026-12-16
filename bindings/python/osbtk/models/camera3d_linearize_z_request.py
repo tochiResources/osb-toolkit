@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Camera3dLinearizeZRequest(BaseModel):
     """
     Linearize a normalized device depth value through the camera's clip planes.
@@ -39,6 +42,19 @@ class Camera3dLinearizeZRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        camera: Camera3dState = _MODEL_FIELD_UNSET,
+        z: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if camera is not _MODEL_FIELD_UNSET:
+            data["camera"] = camera
+        if z is not _MODEL_FIELD_UNSET:
+            data["z"] = z
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -59,6 +59,15 @@ public class VersionResult {
   public VersionResult() {
   }
 
+  /**
+   * Creates a new {@code VersionResult} with its required fields populated.
+   *
+   * @param version the version value
+   */
+  public VersionResult(String version) {
+    this.version = java.util.Objects.requireNonNull(version, "version");
+  }
+
   public VersionResult version(@javax.annotation.Nonnull String version) {
     this.version = version;
     return this;

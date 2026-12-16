@@ -64,6 +64,17 @@ public class OszImportRequest {
   public OszImportRequest() {
   }
 
+  /**
+   * Creates a new {@code OszImportRequest} with its required fields populated.
+   *
+   * @param outputDir the outputDir value
+   * @param path the path value
+   */
+  public OszImportRequest(String outputDir, String path) {
+    this.outputDir = java.util.Objects.requireNonNull(outputDir, "outputDir");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
+
   public OszImportRequest outputDir(@javax.annotation.Nonnull String outputDir) {
     this.outputDir = outputDir;
     return this;

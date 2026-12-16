@@ -62,6 +62,15 @@ public class TimingPointsResult {
   public TimingPointsResult() {
   }
 
+  /**
+   * Creates a new {@code TimingPointsResult} with its required fields populated.
+   *
+   * @param timingPoints the timingPoints value
+   */
+  public TimingPointsResult(List<ControlPoint> timingPoints) {
+    this.timingPoints = java.util.Objects.requireNonNull(timingPoints, "timingPoints");
+  }
+
   public TimingPointsResult timingPoints(@javax.annotation.Nonnull List<ControlPoint> timingPoints) {
     this.timingPoints = timingPoints;
     return this;

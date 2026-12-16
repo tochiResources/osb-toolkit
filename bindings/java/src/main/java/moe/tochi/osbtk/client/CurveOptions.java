@@ -17,6 +17,14 @@ public final class CurveOptions {
     }
 
     /**
+     * Creates options for `CurveOptions` with positional values.
+     */
+    public CurveOptions(CurveSpec curve) {
+        java.util.Objects.requireNonNull(curve, "curve");
+        this.curve = curve;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

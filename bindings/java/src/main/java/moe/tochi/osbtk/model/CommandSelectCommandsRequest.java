@@ -79,6 +79,15 @@ public class CommandSelectCommandsRequest {
   public CommandSelectCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandSelectCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandSelectCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandSelectCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

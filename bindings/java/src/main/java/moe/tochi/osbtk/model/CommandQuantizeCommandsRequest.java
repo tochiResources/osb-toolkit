@@ -73,6 +73,15 @@ public class CommandQuantizeCommandsRequest {
   public CommandQuantizeCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandQuantizeCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandQuantizeCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandQuantizeCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

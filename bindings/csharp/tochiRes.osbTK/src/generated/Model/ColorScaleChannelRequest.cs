@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorScaleChannelRequest with its required fields.
+        /// </summary>
+        /// <param name="Channel">The Channel value.</param>
+        /// <param name="Factor">The Factor value.</param>
+        public ColorScaleChannelRequest(Channel2d Channel, List<double> Factor)
+        {
+            this.Channel = Channel;
+            this.Factor = Factor;
+        }
+
+        /// <summary>
         /// The color keyframe channel.
         /// </summary>
         /// <value>The color keyframe channel.</value>

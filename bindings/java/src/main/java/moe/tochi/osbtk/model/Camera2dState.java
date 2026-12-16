@@ -75,6 +75,21 @@ public class Camera2dState {
   public Camera2dState() {
   }
 
+  /**
+   * Creates a new {@code Camera2dState} with its required fields populated.
+   *
+   * @param anchor the anchor value
+   * @param position the position value
+   * @param rotation the rotation value
+   * @param zoom the zoom value
+   */
+  public Camera2dState(Vector2 anchor, Vector2 position, Double rotation, Vector2 zoom) {
+    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
+    this.position = java.util.Objects.requireNonNull(position, "position");
+    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
+    this.zoom = java.util.Objects.requireNonNull(zoom, "zoom");
+  }
+
   public Camera2dState anchor(@javax.annotation.Nonnull Vector2 anchor) {
     this.anchor = anchor;
     return this;

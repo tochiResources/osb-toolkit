@@ -36,6 +36,22 @@ public final class EasingBezierValueOptions {
     }
 
     /**
+     * Creates options for `EasingBezierValueOptions` with positional values.
+     */
+    public EasingBezierValueOptions(Double t, Double x1, Double x2, Double y1, Double y2) {
+        java.util.Objects.requireNonNull(t, "t");
+        java.util.Objects.requireNonNull(x1, "x1");
+        java.util.Objects.requireNonNull(x2, "x2");
+        java.util.Objects.requireNonNull(y1, "y1");
+        java.util.Objects.requireNonNull(y2, "y2");
+        this.t = t;
+        this.x1 = x1;
+        this.x2 = x2;
+        this.y1 = y1;
+        this.y2 = y2;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

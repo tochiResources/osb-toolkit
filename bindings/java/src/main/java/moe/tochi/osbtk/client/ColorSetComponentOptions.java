@@ -32,6 +32,32 @@ public final class ColorSetComponentOptions {
     }
 
     /**
+     * Creates options for `ColorSetComponentOptions` with positional values.
+     */
+    public ColorSetComponentOptions(Color4 color, Integer component, Double value) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(component, "component");
+        java.util.Objects.requireNonNull(value, "value");
+        this.color = color;
+        this.component = component;
+        this.space = null;
+        this.value = value;
+    }
+
+    /**
+     * Creates options for `ColorSetComponentOptions` with positional values.
+     */
+    public ColorSetComponentOptions(Color4 color, Integer component, Double value, String space) {
+        java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(component, "component");
+        java.util.Objects.requireNonNull(value, "value");
+        this.color = color;
+        this.component = component;
+        this.space = space;
+        this.value = value;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

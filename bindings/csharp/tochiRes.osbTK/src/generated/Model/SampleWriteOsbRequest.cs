@@ -53,6 +53,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SampleWriteOsbRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        /// <param name="Sample">The Sample value.</param>
+        public SampleWriteOsbRequest(int Layer, int Sample)
+        {
+            this.Layer = Layer;
+            this.Sample = Sample;
+        }
+
+        /// <summary>
         /// Optional writer/export settings.
         /// </summary>
         /// <value>Optional writer/export settings.</value>

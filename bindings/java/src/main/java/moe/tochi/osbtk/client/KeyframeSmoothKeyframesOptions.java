@@ -34,6 +34,56 @@ public final class KeyframeSmoothKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeSmoothKeyframesOptions` with positional values.
+     */
+    public KeyframeSmoothKeyframesOptions() {
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.window = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSmoothKeyframesOptions` with positional values.
+     */
+    public KeyframeSmoothKeyframesOptions(Channel2d channel) {
+        this.channel = channel;
+        this.commands = null;
+        this.kind = null;
+        this.window = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSmoothKeyframesOptions` with positional values.
+     */
+    public KeyframeSmoothKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands) {
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = null;
+        this.window = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSmoothKeyframesOptions` with positional values.
+     */
+    public KeyframeSmoothKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.window = null;
+    }
+
+    /**
+     * Creates options for `KeyframeSmoothKeyframesOptions` with positional values.
+     */
+    public KeyframeSmoothKeyframesOptions(Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer window) {
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.window = window;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

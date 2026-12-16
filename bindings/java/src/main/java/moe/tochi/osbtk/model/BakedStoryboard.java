@@ -62,6 +62,15 @@ public class BakedStoryboard {
   public BakedStoryboard() {
   }
 
+  /**
+   * Creates a new {@code BakedStoryboard} with its required fields populated.
+   *
+   * @param sprites the sprites value
+   */
+  public BakedStoryboard(List<BakedSprite> sprites) {
+    this.sprites = java.util.Objects.requireNonNull(sprites, "sprites");
+  }
+
   public BakedStoryboard sprites(@javax.annotation.Nonnull List<BakedSprite> sprites) {
     this.sprites = sprites;
     return this;

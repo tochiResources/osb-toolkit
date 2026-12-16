@@ -96,6 +96,15 @@ public class Scene3d {
   public Scene3d() {
   }
 
+  /**
+   * Creates a new {@code Scene3d} with its required fields populated.
+   *
+   * @param nodes the nodes value
+   */
+  public Scene3d(List<Node3d> nodes) {
+    this.nodes = java.util.Objects.requireNonNull(nodes, "nodes");
+  }
+
   public Scene3d camera(@javax.annotation.Nullable Camera3d camera) {
     this.camera = camera;
     return this;

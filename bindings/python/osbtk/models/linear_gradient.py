@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class LinearGradient(BaseModel):
     """
     A two-colour linear gradient.
@@ -40,6 +43,22 @@ class LinearGradient(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        angle: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        var_from: RgbaColor = _MODEL_FIELD_UNSET,
+        to: RgbaColor = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if angle is not _MODEL_FIELD_UNSET:
+            data["angle"] = angle
+        if var_from is not _MODEL_FIELD_UNSET:
+            data["var_from"] = var_from
+        if to is not _MODEL_FIELD_UNSET:
+            data["to"] = to
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

@@ -65,6 +65,17 @@ public class TimelineContextSelectMapsetRequest {
   public TimelineContextSelectMapsetRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextSelectMapsetRequest} with its required fields populated.
+   *
+   * @param name the name value
+   * @param timeline the timeline value
+   */
+  public TimelineContextSelectMapsetRequest(String name, TimelineContext timeline) {
+    this.name = java.util.Objects.requireNonNull(name, "name");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineContextSelectMapsetRequest name(@javax.annotation.Nonnull String name) {
     this.name = name;
     return this;

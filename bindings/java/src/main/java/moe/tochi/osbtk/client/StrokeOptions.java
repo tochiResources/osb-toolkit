@@ -27,6 +27,28 @@ public final class StrokeOptions {
     }
 
     /**
+     * Creates options for `StrokeOptions` with positional values.
+     */
+    public StrokeOptions(List<Vector2> points, Double width) {
+        java.util.Objects.requireNonNull(points, "points");
+        java.util.Objects.requireNonNull(width, "width");
+        this.closed = null;
+        this.points = points;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StrokeOptions` with positional values.
+     */
+    public StrokeOptions(List<Vector2> points, Double width, Boolean closed) {
+        java.util.Objects.requireNonNull(points, "points");
+        java.util.Objects.requireNonNull(width, "width");
+        this.closed = closed;
+        this.points = points;
+        this.width = width;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

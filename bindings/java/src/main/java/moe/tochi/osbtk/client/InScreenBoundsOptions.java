@@ -33,6 +33,20 @@ public final class InScreenBoundsOptions {
     }
 
     /**
+     * Creates options for `InScreenBoundsOptions` with positional values.
+     */
+    public InScreenBoundsOptions(Vector2 position, Vector2 size, Double rotation, Vector2 origin) {
+        java.util.Objects.requireNonNull(position, "position");
+        java.util.Objects.requireNonNull(size, "size");
+        java.util.Objects.requireNonNull(rotation, "rotation");
+        java.util.Objects.requireNonNull(origin, "origin");
+        this.origin = origin;
+        this.position = position;
+        this.rotation = rotation;
+        this.size = size;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

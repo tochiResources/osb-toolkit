@@ -74,6 +74,21 @@ public class StartLoopGroupRequest {
   public StartLoopGroupRequest() {
   }
 
+  /**
+   * Creates a new {@code StartLoopGroupRequest} with its required fields populated.
+   *
+   * @param count the count value
+   * @param layer the layer value
+   * @param sprite the sprite value
+   * @param startTime the startTime value
+   */
+  public StartLoopGroupRequest(Double count, Integer layer, Integer sprite, Double startTime) {
+    this.count = java.util.Objects.requireNonNull(count, "count");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public StartLoopGroupRequest count(@javax.annotation.Nonnull Double count) {
     this.count = count;
     return this;

@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class EllipseRequest(BaseModel):
     """
     An ellipse sampling request.
@@ -42,6 +45,22 @@ class EllipseRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        center: Vector2 = _MODEL_FIELD_UNSET,
+        radius_x: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        radius_y: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if center is not _MODEL_FIELD_UNSET:
+            data["center"] = center
+        if radius_x is not _MODEL_FIELD_UNSET:
+            data["radius_x"] = radius_x
+        if radius_y is not _MODEL_FIELD_UNSET:
+            data["radius_y"] = radius_y
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

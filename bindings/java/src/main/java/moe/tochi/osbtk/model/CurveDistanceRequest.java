@@ -66,6 +66,17 @@ public class CurveDistanceRequest {
   public CurveDistanceRequest() {
   }
 
+  /**
+   * Creates a new {@code CurveDistanceRequest} with its required fields populated.
+   *
+   * @param curve the curve value
+   * @param point the point value
+   */
+  public CurveDistanceRequest(CurveSpec curve, Vector2 point) {
+    this.curve = java.util.Objects.requireNonNull(curve, "curve");
+    this.point = java.util.Objects.requireNonNull(point, "point");
+  }
+
   public CurveDistanceRequest curve(@javax.annotation.Nonnull CurveSpec curve) {
     this.curve = curve;
     return this;

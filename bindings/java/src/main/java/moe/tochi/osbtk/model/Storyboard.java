@@ -62,6 +62,15 @@ public class Storyboard {
   public Storyboard() {
   }
 
+  /**
+   * Creates a new {@code Storyboard} with its required fields populated.
+   *
+   * @param layers the layers value
+   */
+  public Storyboard(List<StoryboardLayer> layers) {
+    this.layers = java.util.Objects.requireNonNull(layers, "layers");
+  }
+
   public Storyboard layers(@javax.annotation.Nonnull List<StoryboardLayer> layers) {
     this.layers = layers;
     return this;

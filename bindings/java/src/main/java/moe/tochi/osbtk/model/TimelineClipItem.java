@@ -65,6 +65,17 @@ public class TimelineClipItem {
   public TimelineClipItem() {
   }
 
+  /**
+   * Creates a new {@code TimelineClipItem} with its required fields populated.
+   *
+   * @param channel the channel value
+   * @param start the start value
+   */
+  public TimelineClipItem(Channel2d channel, Double start) {
+    this.channel = java.util.Objects.requireNonNull(channel, "channel");
+    this.start = java.util.Objects.requireNonNull(start, "start");
+  }
+
   public TimelineClipItem channel(@javax.annotation.Nonnull Channel2d channel) {
     this.channel = channel;
     return this;

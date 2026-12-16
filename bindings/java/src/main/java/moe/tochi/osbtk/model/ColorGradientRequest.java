@@ -78,6 +78,17 @@ public class ColorGradientRequest {
   public ColorGradientRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorGradientRequest} with its required fields populated.
+   *
+   * @param stops the stops value
+   * @param t the t value
+   */
+  public ColorGradientRequest(List<ColorStop> stops, Double t) {
+    this.stops = java.util.Objects.requireNonNull(stops, "stops");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public ColorGradientRequest repeat(@javax.annotation.Nullable Boolean repeat) {
     this.repeat = repeat;
     return this;

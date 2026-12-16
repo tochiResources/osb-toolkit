@@ -22,6 +22,16 @@ public final class Camera3dStateOptions {
     }
 
     /**
+     * Creates options for `Camera3dStateOptions` with positional values.
+     */
+    public Camera3dStateOptions(Camera3d camera, Double time) {
+        java.util.Objects.requireNonNull(camera, "camera");
+        java.util.Objects.requireNonNull(time, "time");
+        this.camera = camera;
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

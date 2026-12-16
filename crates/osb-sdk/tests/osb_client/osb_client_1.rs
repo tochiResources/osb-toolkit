@@ -12,6 +12,18 @@ fn drives_the_osb_client_core_and_library_clients() {
         .unwrap(),
         0.25
     );
+    assert_eq!(
+        Core::apply_easing(ApplyEasingOptions::new(models::Easing::InQuad, 0.5)).unwrap(),
+        0.25
+    );
+    assert_eq!(
+        Core::apply_easing((models::Easing::InQuad, 0.5)).unwrap(),
+        0.25
+    );
+    assert_eq!(
+        create_storyboard_with((320.0, 240.0), |sb| sb.sprite_count()).unwrap(),
+        0
+    );
 
     let curve = models::CurveSpec {
         kind: models::CurveKind::Linear,

@@ -16,6 +16,14 @@ public final class OptimizeOsuOptions {
     }
 
     /**
+     * Creates options for `OptimizeOsuOptions` with positional values.
+     */
+    public OptimizeOsuOptions(String text) {
+        java.util.Objects.requireNonNull(text, "text");
+        this.text = text;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

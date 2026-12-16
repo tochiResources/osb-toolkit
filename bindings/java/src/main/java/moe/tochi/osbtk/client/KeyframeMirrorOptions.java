@@ -39,6 +39,72 @@ public final class KeyframeMirrorOptions {
     }
 
     /**
+     * Creates options for `KeyframeMirrorOptions` with positional values.
+     */
+    public KeyframeMirrorOptions() {
+        this.axis = null;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.pivot = null;
+    }
+
+    /**
+     * Creates options for `KeyframeMirrorOptions` with positional values.
+     */
+    public KeyframeMirrorOptions(String axis) {
+        this.axis = axis;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.pivot = null;
+    }
+
+    /**
+     * Creates options for `KeyframeMirrorOptions` with positional values.
+     */
+    public KeyframeMirrorOptions(String axis, Channel2d channel) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = null;
+        this.kind = null;
+        this.pivot = null;
+    }
+
+    /**
+     * Creates options for `KeyframeMirrorOptions` with positional values.
+     */
+    public KeyframeMirrorOptions(String axis, Channel2d channel, List<StoryboardCommand> commands) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = null;
+        this.pivot = null;
+    }
+
+    /**
+     * Creates options for `KeyframeMirrorOptions` with positional values.
+     */
+    public KeyframeMirrorOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.pivot = null;
+    }
+
+    /**
+     * Creates options for `KeyframeMirrorOptions` with positional values.
+     */
+    public KeyframeMirrorOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double pivot) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.pivot = pivot;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

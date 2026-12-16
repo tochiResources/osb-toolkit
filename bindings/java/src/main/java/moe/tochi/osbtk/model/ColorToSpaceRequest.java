@@ -66,6 +66,15 @@ public class ColorToSpaceRequest {
   public ColorToSpaceRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorToSpaceRequest} with its required fields populated.
+   *
+   * @param color the color value
+   */
+  public ColorToSpaceRequest(Color4 color) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorToSpaceRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

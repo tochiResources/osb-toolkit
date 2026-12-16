@@ -65,6 +65,17 @@ public class ColorLightenRequest {
   public ColorLightenRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorLightenRequest} with its required fields populated.
+   *
+   * @param amount the amount value
+   * @param color the color value
+   */
+  public ColorLightenRequest(Double amount, Color4 color) {
+    this.amount = java.util.Objects.requireNonNull(amount, "amount");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorLightenRequest amount(@javax.annotation.Nonnull Double amount) {
     this.amount = amount;
     return this;

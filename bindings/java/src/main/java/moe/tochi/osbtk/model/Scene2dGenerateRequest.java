@@ -60,6 +60,15 @@ public class Scene2dGenerateRequest {
   public Scene2dGenerateRequest() {
   }
 
+  /**
+   * Creates a new {@code Scene2dGenerateRequest} with its required fields populated.
+   *
+   * @param input the input value
+   */
+  public Scene2dGenerateRequest(Scene2d input) {
+    this.input = java.util.Objects.requireNonNull(input, "input");
+  }
+
   public Scene2dGenerateRequest input(@javax.annotation.Nonnull Scene2d input) {
     this.input = input;
     return this;

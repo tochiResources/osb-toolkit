@@ -16,6 +16,14 @@ public final class SpriteNameOptions {
     }
 
     /**
+     * Creates options for `SpriteNameOptions` with positional values.
+     */
+    public SpriteNameOptions(String name) {
+        java.util.Objects.requireNonNull(name, "name");
+        this.name = name;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

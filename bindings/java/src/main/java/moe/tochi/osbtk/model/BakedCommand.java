@@ -81,6 +81,23 @@ public class BakedCommand {
   public BakedCommand() {
   }
 
+  /**
+   * Creates a new {@code BakedCommand} with its required fields populated.
+   *
+   * @param end the end value
+   * @param endTime the endTime value
+   * @param kind the kind value
+   * @param start the start value
+   * @param startTime the startTime value
+   */
+  public BakedCommand(BakedValue end, Double endTime, CommandKind kind, BakedValue start, Double startTime) {
+    this.end = java.util.Objects.requireNonNull(end, "end");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.start = java.util.Objects.requireNonNull(start, "start");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public BakedCommand end(@javax.annotation.Nonnull BakedValue end) {
     this.end = end;
     return this;

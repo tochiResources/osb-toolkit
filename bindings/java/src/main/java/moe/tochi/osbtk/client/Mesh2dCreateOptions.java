@@ -32,6 +32,56 @@ public final class Mesh2dCreateOptions {
     }
 
     /**
+     * Creates options for `Mesh2dCreateOptions` with positional values.
+     */
+    public Mesh2dCreateOptions() {
+        this.bitmapSize = null;
+        this.name = null;
+        this.origin = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `Mesh2dCreateOptions` with positional values.
+     */
+    public Mesh2dCreateOptions(List<Double> bitmapSize) {
+        this.bitmapSize = bitmapSize;
+        this.name = null;
+        this.origin = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `Mesh2dCreateOptions` with positional values.
+     */
+    public Mesh2dCreateOptions(List<Double> bitmapSize, String name) {
+        this.bitmapSize = bitmapSize;
+        this.name = name;
+        this.origin = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `Mesh2dCreateOptions` with positional values.
+     */
+    public Mesh2dCreateOptions(List<Double> bitmapSize, String name, OsbOrigin origin) {
+        this.bitmapSize = bitmapSize;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `Mesh2dCreateOptions` with positional values.
+     */
+    public Mesh2dCreateOptions(List<Double> bitmapSize, String name, OsbOrigin origin, String texturePath) {
+        this.bitmapSize = bitmapSize;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

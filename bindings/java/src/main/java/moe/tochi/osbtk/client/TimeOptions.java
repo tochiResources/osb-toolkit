@@ -16,6 +16,14 @@ public final class TimeOptions {
     }
 
     /**
+     * Creates options for `TimeOptions` with positional values.
+     */
+    public TimeOptions(Double time) {
+        java.util.Objects.requireNonNull(time, "time");
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

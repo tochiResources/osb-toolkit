@@ -60,6 +60,15 @@ public class ColorResult {
   public ColorResult() {
   }
 
+  /**
+   * Creates a new {@code ColorResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public ColorResult(Color4 value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public ColorResult value(@javax.annotation.Nonnull Color4 value) {
     this.value = value;
     return this;

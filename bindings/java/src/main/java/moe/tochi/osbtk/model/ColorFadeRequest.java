@@ -65,6 +65,17 @@ public class ColorFadeRequest {
   public ColorFadeRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorFadeRequest} with its required fields populated.
+   *
+   * @param alpha the alpha value
+   * @param color the color value
+   */
+  public ColorFadeRequest(Double alpha, Color4 color) {
+    this.alpha = java.util.Objects.requireNonNull(alpha, "alpha");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorFadeRequest alpha(@javax.annotation.Nonnull Double alpha) {
     this.alpha = alpha;
     return this;

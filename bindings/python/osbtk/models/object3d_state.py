@@ -26,6 +26,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Object3dState(BaseModel):
     """
     A sampled 3D object state.
@@ -47,6 +50,37 @@ class Object3dState(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        color: Color4 = _MODEL_FIELD_UNSET,
+        determinant: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        opacity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        rotation_before: Vector3 = _MODEL_FIELD_UNSET,
+        rotation_xyz: Vector3 = _MODEL_FIELD_UNSET,
+        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        world_transform: Matrix4 = _MODEL_FIELD_UNSET,
+        z_depth: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if determinant is not _MODEL_FIELD_UNSET:
+            data["determinant"] = determinant
+        if opacity is not _MODEL_FIELD_UNSET:
+            data["opacity"] = opacity
+        if rotation_before is not _MODEL_FIELD_UNSET:
+            data["rotation_before"] = rotation_before
+        if rotation_xyz is not _MODEL_FIELD_UNSET:
+            data["rotation_xyz"] = rotation_xyz
+        if time is not _MODEL_FIELD_UNSET:
+            data["time"] = time
+        if world_transform is not _MODEL_FIELD_UNSET:
+            data["world_transform"] = world_transform
+        if z_depth is not _MODEL_FIELD_UNSET:
+            data["z_depth"] = z_depth
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

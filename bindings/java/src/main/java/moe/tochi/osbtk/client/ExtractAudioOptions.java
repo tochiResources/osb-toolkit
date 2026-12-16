@@ -21,6 +21,16 @@ public final class ExtractAudioOptions {
     }
 
     /**
+     * Creates options for `ExtractAudioOptions` with positional values.
+     */
+    public ExtractAudioOptions(String input, String output) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(output, "output");
+        this.input = input;
+        this.output = output;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

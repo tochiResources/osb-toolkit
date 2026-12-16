@@ -68,6 +68,15 @@ public class CommandMergeCommandsRequest {
   public CommandMergeCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandMergeCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandMergeCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandMergeCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

@@ -65,6 +65,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of AtlasRequest with its required fields.
+        /// </summary>
+        /// <param name="MaxWidth">The MaxWidth value.</param>
+        /// <param name="Output">The Output value.</param>
+        /// <param name="Paths">The Paths value.</param>
+        public AtlasRequest(int MaxWidth, string Output, List<string> Paths)
+        {
+            this.MaxWidth = MaxWidth;
+            this.Output = Output;
+            this.Paths = Paths;
+        }
+
+        /// <summary>
         /// The maximum atlas width in pixels.
         /// </summary>
         /// <value>The maximum atlas width in pixels.</value>

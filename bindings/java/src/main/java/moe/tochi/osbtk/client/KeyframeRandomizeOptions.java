@@ -54,6 +54,132 @@ public final class KeyframeRandomizeOptions {
     }
 
     /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions() {
+        this.axis = null;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions(String axis) {
+        this.axis = axis;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions(String axis, Channel2d channel) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = null;
+        this.kind = null;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = null;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.max = max;
+        this.min = null;
+        this.seed = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.max = max;
+        this.min = min;
+        this.seed = null;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+        this.step = null;
+    }
+
+    /**
+     * Creates options for `KeyframeRandomizeOptions` with positional values.
+     */
+    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed, Double step) {
+        this.axis = axis;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+        this.step = step;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

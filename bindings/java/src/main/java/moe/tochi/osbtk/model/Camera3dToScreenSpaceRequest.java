@@ -72,6 +72,19 @@ public class Camera3dToScreenSpaceRequest {
   public Camera3dToScreenSpaceRequest() {
   }
 
+  /**
+   * Creates a new {@code Camera3dToScreenSpaceRequest} with its required fields populated.
+   *
+   * @param camera the camera value
+   * @param point the point value
+   * @param transform the transform value
+   */
+  public Camera3dToScreenSpaceRequest(Camera3dState camera, Vector3 point, Matrix4 transform) {
+    this.camera = java.util.Objects.requireNonNull(camera, "camera");
+    this.point = java.util.Objects.requireNonNull(point, "point");
+    this.transform = java.util.Objects.requireNonNull(transform, "transform");
+  }
+
   public Camera3dToScreenSpaceRequest camera(@javax.annotation.Nonnull Camera3dState camera) {
     this.camera = camera;
     return this;

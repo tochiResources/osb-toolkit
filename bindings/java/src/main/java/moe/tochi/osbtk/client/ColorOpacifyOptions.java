@@ -22,6 +22,16 @@ public final class ColorOpacifyOptions {
     }
 
     /**
+     * Creates options for `ColorOpacifyOptions` with positional values.
+     */
+    public ColorOpacifyOptions(Double amount, Color4 color) {
+        java.util.Objects.requireNonNull(amount, "amount");
+        java.util.Objects.requireNonNull(color, "color");
+        this.amount = amount;
+        this.color = color;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

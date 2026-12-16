@@ -96,6 +96,17 @@ public class TimelineContextInfo {
   public TimelineContextInfo() {
   }
 
+  /**
+   * Creates a new {@code TimelineContextInfo} with its required fields populated.
+   *
+   * @param difficultyCount the difficultyCount value
+   * @param mapsetCount the mapsetCount value
+   */
+  public TimelineContextInfo(Integer difficultyCount, Integer mapsetCount) {
+    this.difficultyCount = java.util.Objects.requireNonNull(difficultyCount, "difficultyCount");
+    this.mapsetCount = java.util.Objects.requireNonNull(mapsetCount, "mapsetCount");
+  }
+
   public TimelineContextInfo activeDifficulty(@javax.annotation.Nullable String activeDifficulty) {
     this.activeDifficulty = activeDifficulty;
     return this;

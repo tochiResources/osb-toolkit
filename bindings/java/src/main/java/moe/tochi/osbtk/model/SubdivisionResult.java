@@ -72,6 +72,19 @@ public class SubdivisionResult {
   public SubdivisionResult() {
   }
 
+  /**
+   * Creates a new {@code SubdivisionResult} with its required fields populated.
+   *
+   * @param cells the cells value
+   * @param reason the reason value
+   * @param subdivided the subdivided value
+   */
+  public SubdivisionResult(List<SubSpriteOutput> cells, String reason, Boolean subdivided) {
+    this.cells = java.util.Objects.requireNonNull(cells, "cells");
+    this.reason = java.util.Objects.requireNonNull(reason, "reason");
+    this.subdivided = java.util.Objects.requireNonNull(subdivided, "subdivided");
+  }
+
   public SubdivisionResult cells(@javax.annotation.Nonnull List<SubSpriteOutput> cells) {
     this.cells = cells;
     return this;

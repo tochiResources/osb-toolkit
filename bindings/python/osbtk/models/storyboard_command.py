@@ -27,6 +27,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class StoryboardCommand(BaseModel):
     """
     A single time-based command on a sprite timeline.
@@ -47,6 +50,31 @@ class StoryboardCommand(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        easing: Easing = _MODEL_FIELD_UNSET,
+        end: CommandValue = _MODEL_FIELD_UNSET,
+        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        kind: StoryboardCommandKind = _MODEL_FIELD_UNSET,
+        start: CommandValue = _MODEL_FIELD_UNSET,
+        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if easing is not _MODEL_FIELD_UNSET:
+            data["easing"] = easing
+        if end is not _MODEL_FIELD_UNSET:
+            data["end"] = end
+        if end_time is not _MODEL_FIELD_UNSET:
+            data["end_time"] = end_time
+        if kind is not _MODEL_FIELD_UNSET:
+            data["kind"] = kind
+        if start is not _MODEL_FIELD_UNSET:
+            data["start"] = start
+        if start_time is not _MODEL_FIELD_UNSET:
+            data["start_time"] = start_time
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

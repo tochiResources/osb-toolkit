@@ -71,6 +71,15 @@ public class TimelineReverseRequest {
   public TimelineReverseRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineReverseRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   */
+  public TimelineReverseRequest(TimelineTree timeline) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineReverseRequest end(@javax.annotation.Nullable Double end) {
     this.end = end;
     return this;

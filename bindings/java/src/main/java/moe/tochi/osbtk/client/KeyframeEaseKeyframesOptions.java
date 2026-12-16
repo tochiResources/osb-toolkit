@@ -40,6 +40,66 @@ public final class KeyframeEaseKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
+     */
+    public KeyframeEaseKeyframesOptions(Easing easing) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.channel = null;
+        this.commands = null;
+        this.easing = easing;
+        this.kind = null;
+        this.samples = null;
+    }
+
+    /**
+     * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
+     */
+    public KeyframeEaseKeyframesOptions(Easing easing, Channel2d channel) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.channel = channel;
+        this.commands = null;
+        this.easing = easing;
+        this.kind = null;
+        this.samples = null;
+    }
+
+    /**
+     * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
+     */
+    public KeyframeEaseKeyframesOptions(Easing easing, Channel2d channel, List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.channel = channel;
+        this.commands = commands;
+        this.easing = easing;
+        this.kind = null;
+        this.samples = null;
+    }
+
+    /**
+     * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
+     */
+    public KeyframeEaseKeyframesOptions(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.channel = channel;
+        this.commands = commands;
+        this.easing = easing;
+        this.kind = kind;
+        this.samples = null;
+    }
+
+    /**
+     * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
+     */
+    public KeyframeEaseKeyframesOptions(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.channel = channel;
+        this.commands = commands;
+        this.easing = easing;
+        this.kind = kind;
+        this.samples = samples;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

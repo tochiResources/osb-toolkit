@@ -22,6 +22,16 @@ public final class CommandShiftCommandsOptions {
     }
 
     /**
+     * Creates options for `CommandShiftCommandsOptions` with positional values.
+     */
+    public CommandShiftCommandsOptions(List<StoryboardCommand> commands, Double delta) {
+        java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(delta, "delta");
+        this.commands = commands;
+        this.delta = delta;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

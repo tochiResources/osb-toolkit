@@ -75,6 +75,21 @@ public class TimingTick {
   public TimingTick() {
   }
 
+  /**
+   * Creates a new {@code TimingTick} with its required fields populated.
+   *
+   * @param beatCount the beatCount value
+   * @param tickCount the tickCount value
+   * @param time the time value
+   * @param timingPoint the timingPoint value
+   */
+  public TimingTick(Integer beatCount, Integer tickCount, Double time, ControlPoint timingPoint) {
+    this.beatCount = java.util.Objects.requireNonNull(beatCount, "beatCount");
+    this.tickCount = java.util.Objects.requireNonNull(tickCount, "tickCount");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+    this.timingPoint = java.util.Objects.requireNonNull(timingPoint, "timingPoint");
+  }
+
   public TimingTick beatCount(@javax.annotation.Nonnull Integer beatCount) {
     this.beatCount = beatCount;
     return this;

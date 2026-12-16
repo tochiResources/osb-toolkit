@@ -71,6 +71,17 @@ public class TimelineScaleRequest {
   public TimelineScaleRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineScaleRequest} with its required fields populated.
+   *
+   * @param factor the factor value
+   * @param timeline the timeline value
+   */
+  public TimelineScaleRequest(Double factor, TimelineTree timeline) {
+    this.factor = java.util.Objects.requireNonNull(factor, "factor");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineScaleRequest anchor(@javax.annotation.Nullable Double anchor) {
     this.anchor = anchor;
     return this;

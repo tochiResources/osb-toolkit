@@ -79,6 +79,17 @@ public class Sprite2d {
   public Sprite2d() {
   }
 
+  /**
+   * Creates a new {@code Sprite2d} with its required fields populated.
+   *
+   * @param origin the origin value
+   * @param texturePath the texturePath value
+   */
+  public Sprite2d(OsbOrigin origin, String texturePath) {
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+  }
+
   public Sprite2d additive(@javax.annotation.Nullable Boolean additive) {
     this.additive = additive;
     return this;

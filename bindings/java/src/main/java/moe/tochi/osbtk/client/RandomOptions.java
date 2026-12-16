@@ -21,6 +21,16 @@ public final class RandomOptions {
     }
 
     /**
+     * Creates options for `RandomOptions` with positional values.
+     */
+    public RandomOptions(Double max, Double min) {
+        java.util.Objects.requireNonNull(max, "max");
+        java.util.Objects.requireNonNull(min, "min");
+        this.max = max;
+        this.min = min;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

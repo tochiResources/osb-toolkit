@@ -77,6 +77,15 @@ public class Line3dCreateRequest {
   public Line3dCreateRequest() {
   }
 
+  /**
+   * Creates a new {@code Line3dCreateRequest} with its required fields populated.
+   *
+   * @param texturePath the texturePath value
+   */
+  public Line3dCreateRequest(String texturePath) {
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+  }
+
   public Line3dCreateRequest bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;
     return this;

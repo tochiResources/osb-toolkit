@@ -37,6 +37,36 @@ public final class ArcOptions {
     }
 
     /**
+     * Creates options for `ArcOptions` with positional values.
+     */
+    public ArcOptions(Vector2 center, Double radius, Double startAngle, Double sweepAngle) {
+        java.util.Objects.requireNonNull(center, "center");
+        java.util.Objects.requireNonNull(radius, "radius");
+        java.util.Objects.requireNonNull(startAngle, "startAngle");
+        java.util.Objects.requireNonNull(sweepAngle, "sweepAngle");
+        this.center = center;
+        this.count = null;
+        this.radius = radius;
+        this.startAngle = startAngle;
+        this.sweepAngle = sweepAngle;
+    }
+
+    /**
+     * Creates options for `ArcOptions` with positional values.
+     */
+    public ArcOptions(Vector2 center, Double radius, Double startAngle, Double sweepAngle, Integer count) {
+        java.util.Objects.requireNonNull(center, "center");
+        java.util.Objects.requireNonNull(radius, "radius");
+        java.util.Objects.requireNonNull(startAngle, "startAngle");
+        java.util.Objects.requireNonNull(sweepAngle, "sweepAngle");
+        this.center = center;
+        this.count = count;
+        this.radius = radius;
+        this.startAngle = startAngle;
+        this.sweepAngle = sweepAngle;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

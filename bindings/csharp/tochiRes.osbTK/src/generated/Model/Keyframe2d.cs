@@ -65,6 +65,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Keyframe2d with its required fields.
+        /// </summary>
+        /// <param name="Time">The Time value.</param>
+        /// <param name="Value">The Value value.</param>
+        public Keyframe2d(double Time, List<double> Value)
+        {
+            this.Time = Time;
+            this.Value = Value;
+        }
+
+        /// <summary>
         /// The keyframe time in milliseconds.
         /// </summary>
         /// <value>The keyframe time in milliseconds.</value>

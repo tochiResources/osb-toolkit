@@ -64,6 +64,17 @@ public class Handle {
   public Handle() {
   }
 
+  /**
+   * Creates a new {@code Handle} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param sprite the sprite value
+   */
+  public Handle(Integer layer, Integer sprite) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public Handle layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

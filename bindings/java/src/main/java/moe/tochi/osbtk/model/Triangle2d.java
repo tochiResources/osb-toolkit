@@ -79,6 +79,17 @@ public class Triangle2d {
   public Triangle2d() {
   }
 
+  /**
+   * Creates a new {@code Triangle2d} with its required fields populated.
+   *
+   * @param origin the origin value
+   * @param texturePath the texturePath value
+   */
+  public Triangle2d(OsbOrigin origin, String texturePath) {
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+  }
+
   public Triangle2d bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;
     return this;

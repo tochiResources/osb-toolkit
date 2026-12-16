@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ExtractFramesRequest(BaseModel):
     """
     A frame-extraction request (video -> image sequence).
@@ -46,6 +49,19 @@ class ExtractFramesRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        input: StrictStr = _MODEL_FIELD_UNSET,
+        output_dir: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if input is not _MODEL_FIELD_UNSET:
+            data["input"] = input
+        if output_dir is not _MODEL_FIELD_UNSET:
+            data["output_dir"] = output_dir
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

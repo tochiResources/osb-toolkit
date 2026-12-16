@@ -71,6 +71,15 @@ public class ColorTintRequest {
   public ColorTintRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorTintRequest} with its required fields populated.
+   *
+   * @param color the color value
+   */
+  public ColorTintRequest(Color4 color) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorTintRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

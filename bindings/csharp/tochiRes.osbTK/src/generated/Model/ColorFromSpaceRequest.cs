@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ColorFromSpaceRequest with its required fields.
+        /// </summary>
+        /// <param name="Value">The Value value.</param>
+        public ColorFromSpaceRequest(List<double> Value)
+        {
+            this.Value = Value;
+        }
+
+        /// <summary>
         /// The color space (default &#x60;rgb&#x60;).
         /// </summary>
         /// <value>The color space (default &#x60;rgb&#x60;).</value>

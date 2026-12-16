@@ -135,6 +135,47 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of StoryboardSprite with its required fields.
+        /// </summary>
+        /// <param name="Additive">The Additive value.</param>
+        /// <param name="Anchor">The Anchor value.</param>
+        /// <param name="Color">The Color value.</param>
+        /// <param name="CommandSplitThreshold">The CommandSplitThreshold value.</param>
+        /// <param name="Commands">The Commands value.</param>
+        /// <param name="Exclude">The Exclude value.</param>
+        /// <param name="FlipH">The FlipH value.</param>
+        /// <param name="FlipV">The FlipV value.</param>
+        /// <param name="Loops">The Loops value.</param>
+        /// <param name="Name">The Name value.</param>
+        /// <param name="Opacity">The Opacity value.</param>
+        /// <param name="Origin">The Origin value.</param>
+        /// <param name="Position">The Position value.</param>
+        /// <param name="Rotation">The Rotation value.</param>
+        /// <param name="Scale">The Scale value.</param>
+        /// <param name="TexturePath">The TexturePath value.</param>
+        /// <param name="Triggers">The Triggers value.</param>
+        public StoryboardSprite(bool Additive, Vector2 Anchor, Color4 Color, double CommandSplitThreshold, List<StoryboardCommand> Commands, bool Exclude, bool FlipH, bool FlipV, List<StoryboardLoop> Loops, string Name, double Opacity, OsbOrigin Origin, Vector2 Position, double Rotation, Vector2 Scale, string TexturePath, List<StoryboardTrigger> Triggers)
+        {
+            this.Additive = Additive;
+            this.Anchor = Anchor;
+            this.Color = Color;
+            this.CommandSplitThreshold = CommandSplitThreshold;
+            this.Commands = Commands;
+            this.Exclude = Exclude;
+            this.FlipH = FlipH;
+            this.FlipV = FlipV;
+            this.Loops = Loops;
+            this.Name = Name;
+            this.Opacity = Opacity;
+            this.Origin = Origin;
+            this.Position = Position;
+            this.Rotation = Rotation;
+            this.Scale = Scale;
+            this.TexturePath = TexturePath;
+            this.Triggers = Triggers;
+        }
+
+        /// <summary>
         /// Whether the sprite starts additive.
         /// </summary>
         /// <value>Whether the sprite starts additive.</value>

@@ -194,9 +194,50 @@ function emitJavaOptions(dir: string, contract: Contract): void {
           `            java.util.Objects.requireNonNull(${property.name}, "${property.name}");`
       )
       .join('\n');
+    const order = orderedProperties(option);
+    const requiredCount = order.filter(property => property.required).length;
+    const constructors: string[] = [];
+    for (
+      let arity = Math.max(requiredCount === 0 ? 0 : requiredCount, 0);
+      arity <= order.length;
+      arity++
+    ) {
+      if (arity === 0 && requiredCount > 0) continue;
+      const subset = order.slice(0, arity);
+      const parameters = subset
+        .map(property => {
+          const type = javaType({
+            name: property.name,
+            property: property.schema,
+            required: property.required,
+          });
+          return `${type} ${property.name}`;
+        })
+        .join(', ');
+      const included = new Set(subset.map(property => property.name));
+      const body = [
+        ...subset
+          .filter(property => property.required)
+          .map(
+            property =>
+              `        java.util.Objects.requireNonNull(${property.name}, "${property.name}");`
+          ),
+        ...option.properties.map(property =>
+          included.has(property.name)
+            ? `        this.${property.name} = ${property.name};`
+            : `        this.${property.name} = null;`
+        ),
+      ].join('\n');
+      constructors.push(
+        `${javaDoc(
+          `Creates options for \`${option.name}\` with positional values.`,
+          '    '
+        )}    public ${option.name}(${parameters}) {\n${body}\n    }`
+      );
+    }
     const text = `package moe.tochi.osbtk.client;\n\n${imports.join('\n')}\n\n${javaDoc(
       option.description ?? `A \`${option.name}\` request.`
-    )}public ${extensible ? '' : 'final '}class ${option.name} {\n${fields}\n\n${extensible ? '    /**\n     * Creates options from a builder.\n     *\n     * @param builder the options builder\n     */\n' : ''}    ${extensible ? 'protected' : 'private'} ${option.name}(Builder builder) {\n${assignments}\n    }\n\n    /**\n     * Creates a new builder for these options.\n     *\n     * @return a new builder\n     */\n    public static Builder builder() {\n        return new Builder();\n    }\n\n    /**\n     * Builder for {@link ${option.name}}.\n     */\n    public static ${extensible ? '' : 'final '}class Builder {\n${builderFields}\n\n${builderSetters}\n\n        /**\n         * Builds the options.\n         *\n         * @return the built options\n         */\n        public ${option.name} build() {\n${required ? `${required}\n` : ''}            return new ${option.name}(this);\n        }\n    }\n}\n`;
+    )}public ${extensible ? '' : 'final '}class ${option.name} {\n${fields}\n\n${extensible ? '    /**\n     * Creates options from a builder.\n     *\n     * @param builder the options builder\n     */\n' : ''}    ${extensible ? 'protected' : 'private'} ${option.name}(Builder builder) {\n${assignments}\n    }\n\n${constructors.join('\n\n')}\n\n    /**\n     * Creates a new builder for these options.\n     *\n     * @return a new builder\n     */\n    public static Builder builder() {\n        return new Builder();\n    }\n\n    /**\n     * Builder for {@link ${option.name}}.\n     */\n    public static ${extensible ? '' : 'final '}class Builder {\n${builderFields}\n\n${builderSetters}\n\n        /**\n         * Builds the options.\n         *\n         * @return the built options\n         */\n        public ${option.name} build() {\n${required ? `${required}\n` : ''}            return new ${option.name}(this);\n        }\n    }\n}\n`;
     writeFileSync(join(dir, `${option.name}.java`), text, 'utf8');
     if (extensible) {
       const overrides = option.properties
@@ -230,6 +271,21 @@ public final class GeneratorOptions extends GeneratorContextOptions {
     private GeneratorOptions(Builder builder) {
         super(builder);
         this.configuration = builder.configuration;
+    }
+
+    /** Creates options with default context values. */
+    public GeneratorOptions() {
+        this(builder());
+    }
+
+    /** Creates options with the given width and height in pixels. */
+    public GeneratorOptions(double width, double height) {
+        this(builder().width(width).height(height));
+    }
+
+    /** Creates options with the given width and the default height (480 pixels). */
+    public GeneratorOptions(double width) {
+        this(width, 480.0);
     }
 
     /**

@@ -59,6 +59,15 @@ public class TextRequest {
   public TextRequest() {
   }
 
+  /**
+   * Creates a new {@code TextRequest} with its required fields populated.
+   *
+   * @param text the text value
+   */
+  public TextRequest(String text) {
+    this.text = java.util.Objects.requireNonNull(text, "text");
+  }
+
   public TextRequest text(@javax.annotation.Nonnull String text) {
     this.text = text;
     return this;

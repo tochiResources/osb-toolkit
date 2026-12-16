@@ -87,6 +87,25 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CreateAnimationRequest with its required fields.
+        /// </summary>
+        /// <param name="FrameDelay">The FrameDelay value.</param>
+        /// <param name="Frames">The Frames value.</param>
+        /// <param name="LoopType">The LoopType value.</param>
+        /// <param name="Origin">The Origin value.</param>
+        /// <param name="Path">The Path value.</param>
+        /// <param name="Position">The Position value.</param>
+        public CreateAnimationRequest(double FrameDelay, int Frames, OsbLoopType LoopType, OsbOrigin Origin, string Path, Vector2 Position)
+        {
+            this.FrameDelay = FrameDelay;
+            this.Frames = Frames;
+            this.LoopType = LoopType;
+            this.Origin = Origin;
+            this.Path = Path;
+            this.Position = Position;
+        }
+
+        /// <summary>
         /// Delay between frames, in milliseconds.
         /// </summary>
         /// <value>Delay between frames, in milliseconds.</value>

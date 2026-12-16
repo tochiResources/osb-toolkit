@@ -65,6 +65,17 @@ public class TimelineStaggerRequest {
   public TimelineStaggerRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineStaggerRequest} with its required fields populated.
+   *
+   * @param step the step value
+   * @param timeline the timeline value
+   */
+  public TimelineStaggerRequest(Double step, TimelineTree timeline) {
+    this.step = java.util.Objects.requireNonNull(step, "step");
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineStaggerRequest step(@javax.annotation.Nonnull Double step) {
     this.step = step;
     return this;

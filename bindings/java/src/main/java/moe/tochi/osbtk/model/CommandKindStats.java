@@ -70,6 +70,19 @@ public class CommandKindStats {
   public CommandKindStats() {
   }
 
+  /**
+   * Creates a new {@code CommandKindStats} with its required fields populated.
+   *
+   * @param cost the cost value
+   * @param count the count value
+   * @param kind the kind value
+   */
+  public CommandKindStats(Double cost, Integer count, StoryboardCommandKind kind) {
+    this.cost = java.util.Objects.requireNonNull(cost, "cost");
+    this.count = java.util.Objects.requireNonNull(count, "count");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+  }
+
   public CommandKindStats cost(@javax.annotation.Nonnull Double cost) {
     this.cost = cost;
     return this;

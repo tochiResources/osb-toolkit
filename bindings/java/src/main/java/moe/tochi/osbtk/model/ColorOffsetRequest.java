@@ -73,6 +73,17 @@ public class ColorOffsetRequest {
   public ColorOffsetRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorOffsetRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param delta the delta value
+   */
+  public ColorOffsetRequest(Color4 color, List<Double> delta) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.delta = java.util.Objects.requireNonNull(delta, "delta");
+  }
+
   public ColorOffsetRequest color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

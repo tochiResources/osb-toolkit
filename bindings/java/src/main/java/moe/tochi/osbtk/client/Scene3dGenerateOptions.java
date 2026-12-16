@@ -17,6 +17,14 @@ public final class Scene3dGenerateOptions {
     }
 
     /**
+     * Creates options for `Scene3dGenerateOptions` with positional values.
+     */
+    public Scene3dGenerateOptions(Scene3d input) {
+        java.util.Objects.requireNonNull(input, "input");
+        this.input = input;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

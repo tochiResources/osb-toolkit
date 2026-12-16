@@ -1,8 +1,10 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export { protectTransport as protectPythonTransport } from './accessors';
 export { emitPythonClient } from '../../osb_client';
+
+import { specPath } from '../../shared';
 
 /** The command endpoint is a scalar, vector or color; pydantic must accept any. */
 export function relaxCommandValues(modelsDir: string): void {
@@ -49,4 +51,56 @@ export function addCubicBezierConstructor(modelsDir: string): void {
 `;
   text = text.replace(marker, constructor + marker, 1);
   writeFileSync(path, text, 'utf8');
+}
+
+/** Adds positional required-field constructors to generated Python pydantic models. */
+export function addRequiredModelConstructors(modelsDir: string): void {
+  const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+    components: { schemas: Record<string, { required?: string[] }> };
+  };
+  for (const file of readdirSync(modelsDir).filter(file => file.endsWith('.py'))) {
+    let text = readFileSync(join(modelsDir, file), 'utf8');
+    const classMatch = /^class (\w+)\(BaseModel\):/m.exec(text);
+    if (!classMatch) continue;
+    const name = classMatch[1]!;
+    const required = [...(spec.components.schemas[name]?.required ?? [])].sort();
+    if (required.length === 0 || text.includes('    def __init__(')) continue;
+    const fields = new Map<string, { name: string; type: string }>();
+    for (const match of text.matchAll(/^    ([A-Za-z_]\w*): (.+?) = Field\((.+)\)\s*$/gm)) {
+      const [, fieldName, fieldType, fieldArgs] = match;
+      const entry = { name: fieldName!, type: fieldType!.trim() };
+      fields.set(fieldName!, entry);
+      const alias = /alias=["']([^"']+)["']/.exec(fieldArgs!);
+      if (alias) fields.set(alias[1]!, entry);
+    }
+    if (required.some(property => !fields.has(property))) continue;
+    const selected = required.map(property => fields.get(property)!);
+    const parameters = selected
+      .map(field => `        ${field.name}: ${field.type} = _MODEL_FIELD_UNSET,`)
+      .join('\n');
+    const updates = selected
+      .map(
+        field =>
+          `        if ${field.name} is not _MODEL_FIELD_UNSET:\n            data[${JSON.stringify(field.name)}] = ${field.name}`
+      )
+      .join('\n');
+    const constructor = [
+      '    def __init__(',
+      '        self,',
+      parameters,
+      '        **data: Any,',
+      '    ) -> None:',
+      '        """Initializes the model with its required fields populated."""',
+      updates,
+      '        super().__init__(**data)',
+      '',
+      '',
+    ].join('\n');
+    const marker = '    def to_str(self) -> str:';
+    const classMarker = `class ${name}(BaseModel):`;
+    if (!text.includes(marker) || !text.includes(classMarker)) continue;
+    text = text.replace(marker, constructor + marker);
+    text = text.replace(classMarker, '_MODEL_FIELD_UNSET: Any = object()\n\n\n' + classMarker);
+    writeFileSync(join(modelsDir, file), text, 'utf8');
+  }
 }

@@ -62,6 +62,15 @@ public class CommandListResult {
   public CommandListResult() {
   }
 
+  /**
+   * Creates a new {@code CommandListResult} with its required fields populated.
+   *
+   * @param value the value value
+   */
+  public CommandListResult(List<StoryboardCommand> value) {
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public CommandListResult value(@javax.annotation.Nonnull List<StoryboardCommand> value) {
     this.value = value;
     return this;

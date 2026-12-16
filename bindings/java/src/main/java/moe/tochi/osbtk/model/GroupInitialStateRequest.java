@@ -107,6 +107,15 @@ public class GroupInitialStateRequest {
   public GroupInitialStateRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupInitialStateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public GroupInitialStateRequest(Integer layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
+
   public GroupInitialStateRequest additive(@javax.annotation.Nullable Boolean additive) {
     this.additive = additive;
     return this;

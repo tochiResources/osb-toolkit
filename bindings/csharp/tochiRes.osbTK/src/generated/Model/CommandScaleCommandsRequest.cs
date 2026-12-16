@@ -58,6 +58,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CommandScaleCommandsRequest with its required fields.
+        /// </summary>
+        /// <param name="Commands">The Commands value.</param>
+        /// <param name="Factor">The Factor value.</param>
+        public CommandScaleCommandsRequest(List<StoryboardCommand> Commands, double Factor)
+        {
+            this.Commands = Commands;
+            this.Factor = Factor;
+        }
+
+        /// <summary>
         /// The scaling anchor time.
         /// </summary>
         /// <value>The scaling anchor time.</value>

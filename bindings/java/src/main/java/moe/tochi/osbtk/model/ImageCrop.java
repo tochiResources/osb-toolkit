@@ -74,6 +74,21 @@ public class ImageCrop {
   public ImageCrop() {
   }
 
+  /**
+   * Creates a new {@code ImageCrop} with its required fields populated.
+   *
+   * @param height the height value
+   * @param width the width value
+   * @param x the x value
+   * @param y the y value
+   */
+  public ImageCrop(Integer height, Integer width, Integer x, Integer y) {
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+  }
+
   public ImageCrop height(@javax.annotation.Nonnull Integer height) {
     this.height = height;
     return this;

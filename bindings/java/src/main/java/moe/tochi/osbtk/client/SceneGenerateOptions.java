@@ -17,6 +17,14 @@ public final class SceneGenerateOptions {
     }
 
     /**
+     * Creates options for `SceneGenerateOptions` with positional values.
+     */
+    public SceneGenerateOptions(Scene scene) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.scene = scene;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -61,6 +61,15 @@ public class Matrix4 {
   public Matrix4() {
   }
 
+  /**
+   * Creates a new {@code Matrix4} with its required fields populated.
+   *
+   * @param m the m value
+   */
+  public Matrix4(List<Double> m) {
+    this.m = java.util.Objects.requireNonNull(m, "m");
+  }
+
   public Matrix4 m(@javax.annotation.Nonnull List<Double> m) {
     this.m = m;
     return this;

@@ -36,6 +36,72 @@ public final class KeyframeScatterOptions {
     }
 
     /**
+     * Creates options for `KeyframeScatterOptions` with positional values.
+     */
+    public KeyframeScatterOptions() {
+        this.count = null;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.spread = null;
+    }
+
+    /**
+     * Creates options for `KeyframeScatterOptions` with positional values.
+     */
+    public KeyframeScatterOptions(Integer count) {
+        this.count = count;
+        this.max = null;
+        this.min = null;
+        this.seed = null;
+        this.spread = null;
+    }
+
+    /**
+     * Creates options for `KeyframeScatterOptions` with positional values.
+     */
+    public KeyframeScatterOptions(Integer count, List<Double> max) {
+        this.count = count;
+        this.max = max;
+        this.min = null;
+        this.seed = null;
+        this.spread = null;
+    }
+
+    /**
+     * Creates options for `KeyframeScatterOptions` with positional values.
+     */
+    public KeyframeScatterOptions(Integer count, List<Double> max, List<Double> min) {
+        this.count = count;
+        this.max = max;
+        this.min = min;
+        this.seed = null;
+        this.spread = null;
+    }
+
+    /**
+     * Creates options for `KeyframeScatterOptions` with positional values.
+     */
+    public KeyframeScatterOptions(Integer count, List<Double> max, List<Double> min, Long seed) {
+        this.count = count;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+        this.spread = null;
+    }
+
+    /**
+     * Creates options for `KeyframeScatterOptions` with positional values.
+     */
+    public KeyframeScatterOptions(Integer count, List<Double> max, List<Double> min, Long seed, Double spread) {
+        this.count = count;
+        this.max = max;
+        this.min = min;
+        this.seed = seed;
+        this.spread = spread;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

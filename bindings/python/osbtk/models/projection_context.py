@@ -27,6 +27,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ProjectionContext(BaseModel):
     """
     The projected sprite context used by subdivision and orientation.
@@ -46,6 +49,31 @@ class ProjectionContext(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        camera: Camera3dState = _MODEL_FIELD_UNSET,
+        rotation_xyz: Vector3 = _MODEL_FIELD_UNSET,
+        sprite_scale: Vector2 = _MODEL_FIELD_UNSET,
+        w: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        world_scale: Vector3 = _MODEL_FIELD_UNSET,
+        wvp: Matrix4 = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if camera is not _MODEL_FIELD_UNSET:
+            data["camera"] = camera
+        if rotation_xyz is not _MODEL_FIELD_UNSET:
+            data["rotation_xyz"] = rotation_xyz
+        if sprite_scale is not _MODEL_FIELD_UNSET:
+            data["sprite_scale"] = sprite_scale
+        if w is not _MODEL_FIELD_UNSET:
+            data["w"] = w
+        if world_scale is not _MODEL_FIELD_UNSET:
+            data["world_scale"] = world_scale
+        if wvp is not _MODEL_FIELD_UNSET:
+            data["wvp"] = wvp
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

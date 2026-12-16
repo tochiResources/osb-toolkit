@@ -21,6 +21,16 @@ public final class StartLoopGroupOptions {
     }
 
     /**
+     * Creates options for `StartLoopGroupOptions` with positional values.
+     */
+    public StartLoopGroupOptions(Double startTime, Double count) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(count, "count");
+        this.count = count;
+        this.startTime = startTime;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

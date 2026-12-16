@@ -59,6 +59,15 @@ public class OptimizeOsuRequest {
   public OptimizeOsuRequest() {
   }
 
+  /**
+   * Creates a new {@code OptimizeOsuRequest} with its required fields populated.
+   *
+   * @param text the text value
+   */
+  public OptimizeOsuRequest(String text) {
+    this.text = java.util.Objects.requireNonNull(text, "text");
+  }
+
   public OptimizeOsuRequest text(@javax.annotation.Nonnull String text) {
     this.text = text;
     return this;

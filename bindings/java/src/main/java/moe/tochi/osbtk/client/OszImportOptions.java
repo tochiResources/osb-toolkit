@@ -21,6 +21,16 @@ public final class OszImportOptions {
     }
 
     /**
+     * Creates options for `OszImportOptions` with positional values.
+     */
+    public OszImportOptions(String outputDir, String path) {
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        java.util.Objects.requireNonNull(path, "path");
+        this.outputDir = outputDir;
+        this.path = path;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

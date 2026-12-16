@@ -64,6 +64,21 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of MediaInfo with its required fields.
+        /// </summary>
+        /// <param name="Duration">The Duration value.</param>
+        /// <param name="Format">The Format value.</param>
+        /// <param name="Height">The Height value.</param>
+        /// <param name="Width">The Width value.</param>
+        public MediaInfo(double Duration, string Format, int Height, int Width)
+        {
+            this.Duration = Duration;
+            this.Format = Format;
+            this.Height = Height;
+            this.Width = Width;
+        }
+
+        /// <summary>
         /// The audio codec name, when present.
         /// </summary>
         /// <value>The audio codec name, when present.</value>

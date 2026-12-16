@@ -67,6 +67,17 @@ public class BeatmapsResult {
   public BeatmapsResult() {
   }
 
+  /**
+   * Creates a new {@code BeatmapsResult} with its required fields populated.
+   *
+   * @param beatmaps the beatmaps value
+   * @param count the count value
+   */
+  public BeatmapsResult(List<Beatmap> beatmaps, Integer count) {
+    this.beatmaps = java.util.Objects.requireNonNull(beatmaps, "beatmaps");
+    this.count = java.util.Objects.requireNonNull(count, "count");
+  }
+
   public BeatmapsResult beatmaps(@javax.annotation.Nonnull List<Beatmap> beatmaps) {
     this.beatmaps = beatmaps;
     return this;

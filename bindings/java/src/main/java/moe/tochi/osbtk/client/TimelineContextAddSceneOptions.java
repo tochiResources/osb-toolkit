@@ -23,6 +23,16 @@ public final class TimelineContextAddSceneOptions {
     }
 
     /**
+     * Creates options for `TimelineContextAddSceneOptions` with positional values.
+     */
+    public TimelineContextAddSceneOptions(Scene scene, TimelineContext timeline) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.scene = scene;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

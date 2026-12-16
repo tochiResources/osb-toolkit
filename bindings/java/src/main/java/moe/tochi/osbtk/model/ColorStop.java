@@ -65,6 +65,17 @@ public class ColorStop {
   public ColorStop() {
   }
 
+  /**
+   * Creates a new {@code ColorStop} with its required fields populated.
+   *
+   * @param color the color value
+   * @param offset the offset value
+   */
+  public ColorStop(Color4 color, Double offset) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.offset = java.util.Objects.requireNonNull(offset, "offset");
+  }
+
   public ColorStop color(@javax.annotation.Nonnull Color4 color) {
     this.color = color;
     return this;

@@ -24,6 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class GetOriginVectorRequest(BaseModel):
     """
     The anchor offset for an origin.
@@ -40,6 +43,22 @@ class GetOriginVectorRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        height: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        origin: OsbOrigin = _MODEL_FIELD_UNSET,
+        width: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if height is not _MODEL_FIELD_UNSET:
+            data["height"] = height
+        if origin is not _MODEL_FIELD_UNSET:
+            data["origin"] = origin
+        if width is not _MODEL_FIELD_UNSET:
+            data["width"] = width
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

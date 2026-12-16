@@ -64,6 +64,17 @@ public class LoopSample {
   public LoopSample() {
   }
 
+  /**
+   * Creates a new {@code LoopSample} with its required fields populated.
+   *
+   * @param time the time value
+   * @param value the value value
+   */
+  public LoopSample(Double time, Double value) {
+    this.time = java.util.Objects.requireNonNull(time, "time");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
+
   public LoopSample time(@javax.annotation.Nonnull Double time) {
     this.time = time;
     return this;

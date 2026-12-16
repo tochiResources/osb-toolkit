@@ -66,6 +66,17 @@ public class Scene3dAddChildRequest {
   public Scene3dAddChildRequest() {
   }
 
+  /**
+   * Creates a new {@code Scene3dAddChildRequest} with its required fields populated.
+   *
+   * @param child the child value
+   * @param scene the scene value
+   */
+  public Scene3dAddChildRequest(Node3d child, Scene3d scene) {
+    this.child = java.util.Objects.requireNonNull(child, "child");
+    this.scene = java.util.Objects.requireNonNull(scene, "scene");
+  }
+
   public Scene3dAddChildRequest child(@javax.annotation.Nonnull Node3d child) {
     this.child = child;
     return this;

@@ -59,6 +59,15 @@ public class OkResult {
   public OkResult() {
   }
 
+  /**
+   * Creates a new {@code OkResult} with its required fields populated.
+   *
+   * @param ok the ok value
+   */
+  public OkResult(Boolean ok) {
+    this.ok = java.util.Objects.requireNonNull(ok, "ok");
+  }
+
   public OkResult ok(@javax.annotation.Nonnull Boolean ok) {
     this.ok = ok;
     return this;

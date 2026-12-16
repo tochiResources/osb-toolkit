@@ -67,6 +67,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CurveSpec with its required fields.
+        /// </summary>
+        /// <param name="Kind">The Kind value.</param>
+        /// <param name="Points">The Points value.</param>
+        public CurveSpec(CurveKind Kind, List<Vector2> Points)
+        {
+            this.Kind = Kind;
+            this.Points = Points;
+        }
+
+        /// <summary>
         /// The B-spline/NURBS degree (default &#x60;3&#x60;, clamped to &#x60;points - 1&#x60;).
         /// </summary>
         /// <value>The B-spline/NURBS degree (default &#x60;3&#x60;, clamped to &#x60;points - 1&#x60;).</value>

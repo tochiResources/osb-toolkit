@@ -83,6 +83,15 @@ public class CommandAlignCommandsRequest {
   public CommandAlignCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandAlignCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   */
+  public CommandAlignCommandsRequest(List<StoryboardCommand> commands) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+  }
+
   public CommandAlignCommandsRequest beat(@javax.annotation.Nullable Double beat) {
     this.beat = beat;
     return this;

@@ -65,6 +65,15 @@ public class GeneratorSelectMapsetRequest {
   public GeneratorSelectMapsetRequest() {
   }
 
+  /**
+   * Creates a new {@code GeneratorSelectMapsetRequest} with its required fields populated.
+   *
+   * @param name the name value
+   */
+  public GeneratorSelectMapsetRequest(String name) {
+    this.name = java.util.Objects.requireNonNull(name, "name");
+  }
+
   public GeneratorSelectMapsetRequest name(@javax.annotation.Nonnull String name) {
     this.name = name;
     return this;

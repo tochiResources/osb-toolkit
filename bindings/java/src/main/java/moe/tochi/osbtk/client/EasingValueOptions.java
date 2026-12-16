@@ -28,6 +28,36 @@ public final class EasingValueOptions {
     }
 
     /**
+     * Creates options for `EasingValueOptions` with positional values.
+     */
+    public EasingValueOptions(Double t) {
+        java.util.Objects.requireNonNull(t, "t");
+        this.cubicBezier = null;
+        this.easing = null;
+        this.t = t;
+    }
+
+    /**
+     * Creates options for `EasingValueOptions` with positional values.
+     */
+    public EasingValueOptions(Double t, Easing easing) {
+        java.util.Objects.requireNonNull(t, "t");
+        this.cubicBezier = null;
+        this.easing = easing;
+        this.t = t;
+    }
+
+    /**
+     * Creates options for `EasingValueOptions` with positional values.
+     */
+    public EasingValueOptions(Double t, Easing easing, CubicBezierEasing cubicBezier) {
+        java.util.Objects.requireNonNull(t, "t");
+        this.cubicBezier = cubicBezier;
+        this.easing = easing;
+        this.t = t;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -60,6 +60,15 @@ public class TimelineClipCountRequest {
   public TimelineClipCountRequest() {
   }
 
+  /**
+   * Creates a new {@code TimelineClipCountRequest} with its required fields populated.
+   *
+   * @param timeline the timeline value
+   */
+  public TimelineClipCountRequest(TimelineTree timeline) {
+    this.timeline = java.util.Objects.requireNonNull(timeline, "timeline");
+  }
+
   public TimelineClipCountRequest timeline(@javax.annotation.Nonnull TimelineTree timeline) {
     this.timeline = timeline;
     return this;

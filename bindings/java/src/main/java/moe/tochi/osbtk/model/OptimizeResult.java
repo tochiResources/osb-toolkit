@@ -65,6 +65,17 @@ public class OptimizeResult {
   public OptimizeResult() {
   }
 
+  /**
+   * Creates a new {@code OptimizeResult} with its required fields populated.
+   *
+   * @param osb the osb value
+   * @param stats the stats value
+   */
+  public OptimizeResult(String osb, OptimizeStats stats) {
+    this.osb = java.util.Objects.requireNonNull(osb, "osb");
+    this.stats = java.util.Objects.requireNonNull(stats, "stats");
+  }
+
   public OptimizeResult osb(@javax.annotation.Nonnull String osb) {
     this.osb = osb;
     return this;

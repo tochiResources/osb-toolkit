@@ -73,6 +73,25 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of CommandApplyBezierRequest with its required fields.
+        /// </summary>
+        /// <param name="Commands">The Commands value.</param>
+        /// <param name="Kind">The Kind value.</param>
+        /// <param name="X1">The X1 value.</param>
+        /// <param name="X2">The X2 value.</param>
+        /// <param name="Y1">The Y1 value.</param>
+        /// <param name="Y2">The Y2 value.</param>
+        public CommandApplyBezierRequest(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, double X1, double X2, double Y1, double Y2)
+        {
+            this.Commands = Commands;
+            this.Kind = Kind;
+            this.X1 = X1;
+            this.X2 = X2;
+            this.Y1 = Y1;
+            this.Y2 = Y2;
+        }
+
+        /// <summary>
         /// The input commands.
         /// </summary>
         /// <value>The input commands.</value>

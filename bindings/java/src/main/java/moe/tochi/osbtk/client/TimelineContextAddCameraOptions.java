@@ -23,6 +23,16 @@ public final class TimelineContextAddCameraOptions {
     }
 
     /**
+     * Creates options for `TimelineContextAddCameraOptions` with positional values.
+     */
+    public TimelineContextAddCameraOptions(SceneCameraValue camera, TimelineContext timeline) {
+        java.util.Objects.requireNonNull(camera, "camera");
+        java.util.Objects.requireNonNull(timeline, "timeline");
+        this.camera = camera;
+        this.timeline = timeline;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

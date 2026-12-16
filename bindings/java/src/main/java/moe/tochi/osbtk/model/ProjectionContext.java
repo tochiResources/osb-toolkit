@@ -88,6 +88,25 @@ public class ProjectionContext {
   public ProjectionContext() {
   }
 
+  /**
+   * Creates a new {@code ProjectionContext} with its required fields populated.
+   *
+   * @param camera the camera value
+   * @param rotationXyz the rotationXyz value
+   * @param spriteScale the spriteScale value
+   * @param w the w value
+   * @param worldScale the worldScale value
+   * @param wvp the wvp value
+   */
+  public ProjectionContext(Camera3dState camera, Vector3 rotationXyz, Vector2 spriteScale, Double w, Vector3 worldScale, Matrix4 wvp) {
+    this.camera = java.util.Objects.requireNonNull(camera, "camera");
+    this.rotationXyz = java.util.Objects.requireNonNull(rotationXyz, "rotationXyz");
+    this.spriteScale = java.util.Objects.requireNonNull(spriteScale, "spriteScale");
+    this.w = java.util.Objects.requireNonNull(w, "w");
+    this.worldScale = java.util.Objects.requireNonNull(worldScale, "worldScale");
+    this.wvp = java.util.Objects.requireNonNull(wvp, "wvp");
+  }
+
   public ProjectionContext camera(@javax.annotation.Nonnull Camera3dState camera) {
     this.camera = camera;
     return this;

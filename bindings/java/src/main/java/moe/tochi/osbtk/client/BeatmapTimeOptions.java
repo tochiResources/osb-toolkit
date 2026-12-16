@@ -22,6 +22,16 @@ public final class BeatmapTimeOptions {
     }
 
     /**
+     * Creates options for `BeatmapTimeOptions` with positional values.
+     */
+    public BeatmapTimeOptions(Beatmap beatmap, Double time) {
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
+        java.util.Objects.requireNonNull(time, "time");
+        this.beatmap = beatmap;
+        this.time = time;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -39,6 +39,66 @@ public final class KeyframeMergeKeyframesOptions {
     }
 
     /**
+     * Creates options for `KeyframeMergeKeyframesOptions` with positional values.
+     */
+    public KeyframeMergeKeyframesOptions(Channel2d other) {
+        java.util.Objects.requireNonNull(other, "other");
+        this.amount = null;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.other = other;
+    }
+
+    /**
+     * Creates options for `KeyframeMergeKeyframesOptions` with positional values.
+     */
+    public KeyframeMergeKeyframesOptions(Channel2d other, Double amount) {
+        java.util.Objects.requireNonNull(other, "other");
+        this.amount = amount;
+        this.channel = null;
+        this.commands = null;
+        this.kind = null;
+        this.other = other;
+    }
+
+    /**
+     * Creates options for `KeyframeMergeKeyframesOptions` with positional values.
+     */
+    public KeyframeMergeKeyframesOptions(Channel2d other, Double amount, Channel2d channel) {
+        java.util.Objects.requireNonNull(other, "other");
+        this.amount = amount;
+        this.channel = channel;
+        this.commands = null;
+        this.kind = null;
+        this.other = other;
+    }
+
+    /**
+     * Creates options for `KeyframeMergeKeyframesOptions` with positional values.
+     */
+    public KeyframeMergeKeyframesOptions(Channel2d other, Double amount, Channel2d channel, List<StoryboardCommand> commands) {
+        java.util.Objects.requireNonNull(other, "other");
+        this.amount = amount;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = null;
+        this.other = other;
+    }
+
+    /**
+     * Creates options for `KeyframeMergeKeyframesOptions` with positional values.
+     */
+    public KeyframeMergeKeyframesOptions(Channel2d other, Double amount, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+        java.util.Objects.requireNonNull(other, "other");
+        this.amount = amount;
+        this.channel = channel;
+        this.commands = commands;
+        this.kind = kind;
+        this.other = other;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

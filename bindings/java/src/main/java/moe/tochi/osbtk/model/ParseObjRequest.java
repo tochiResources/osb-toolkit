@@ -65,6 +65,15 @@ public class ParseObjRequest {
   public ParseObjRequest() {
   }
 
+  /**
+   * Creates a new {@code ParseObjRequest} with its required fields populated.
+   *
+   * @param text the text value
+   */
+  public ParseObjRequest(String text) {
+    this.text = java.util.Objects.requireNonNull(text, "text");
+  }
+
   public ParseObjRequest parseOptions(@javax.annotation.Nullable ObjParseOptions parseOptions) {
     this.parseOptions = parseOptions;
     return this;

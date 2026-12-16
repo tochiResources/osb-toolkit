@@ -53,6 +53,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteWriteOsbRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        /// <param name="Sprite">The Sprite value.</param>
+        public SpriteWriteOsbRequest(int Layer, int Sprite)
+        {
+            this.Layer = Layer;
+            this.Sprite = Sprite;
+        }
+
+        /// <summary>
         /// Optional writer/export settings.
         /// </summary>
         /// <value>Optional writer/export settings.</value>

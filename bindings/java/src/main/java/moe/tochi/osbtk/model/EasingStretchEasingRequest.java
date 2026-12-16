@@ -75,6 +75,21 @@ public class EasingStretchEasingRequest {
   public EasingStretchEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingStretchEasingRequest} with its required fields populated.
+   *
+   * @param easing the easing value
+   * @param from the from value
+   * @param t the t value
+   * @param to the to value
+   */
+  public EasingStretchEasingRequest(Easing easing, Double from, Double t, Double to) {
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+    this.from = java.util.Objects.requireNonNull(from, "from");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+    this.to = java.util.Objects.requireNonNull(to, "to");
+  }
+
   public EasingStretchEasingRequest easing(@javax.annotation.Nonnull Easing easing) {
     this.easing = easing;
     return this;

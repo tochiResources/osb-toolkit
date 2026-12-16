@@ -69,6 +69,19 @@ public class SpriteNameRequest {
   public SpriteNameRequest() {
   }
 
+  /**
+   * Creates a new {@code SpriteNameRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param name the name value
+   * @param sprite the sprite value
+   */
+  public SpriteNameRequest(Integer layer, String name, Integer sprite) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.name = java.util.Objects.requireNonNull(name, "name");
+    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
+  }
+
   public SpriteNameRequest layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

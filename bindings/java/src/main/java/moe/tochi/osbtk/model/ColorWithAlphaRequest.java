@@ -65,6 +65,17 @@ public class ColorWithAlphaRequest {
   public ColorWithAlphaRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorWithAlphaRequest} with its required fields populated.
+   *
+   * @param alpha the alpha value
+   * @param color the color value
+   */
+  public ColorWithAlphaRequest(Double alpha, Color4 color) {
+    this.alpha = java.util.Objects.requireNonNull(alpha, "alpha");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+  }
+
   public ColorWithAlphaRequest alpha(@javax.annotation.Nonnull Double alpha) {
     this.alpha = alpha;
     return this;

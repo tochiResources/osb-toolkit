@@ -22,6 +22,24 @@ public final class ParseBytesOptions {
     }
 
     /**
+     * Creates options for `ParseBytesOptions` with positional values.
+     */
+    public ParseBytesOptions(List<Integer> bytes) {
+        java.util.Objects.requireNonNull(bytes, "bytes");
+        this.bytes = bytes;
+        this.parseOptions = null;
+    }
+
+    /**
+     * Creates options for `ParseBytesOptions` with positional values.
+     */
+    public ParseBytesOptions(List<Integer> bytes, ObjParseOptions parseOptions) {
+        java.util.Objects.requireNonNull(bytes, "bytes");
+        this.bytes = bytes;
+        this.parseOptions = parseOptions;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

@@ -65,6 +65,17 @@ public class GroupChangePositionRequest {
   public GroupChangePositionRequest() {
   }
 
+  /**
+   * Creates a new {@code GroupChangePositionRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   * @param osbLayer the osbLayer value
+   */
+  public GroupChangePositionRequest(Integer layer, OsbLayer osbLayer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.osbLayer = java.util.Objects.requireNonNull(osbLayer, "osbLayer");
+  }
+
   public GroupChangePositionRequest layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;

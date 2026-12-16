@@ -83,6 +83,15 @@ public class ColorRandomizeChannelRequest {
   public ColorRandomizeChannelRequest() {
   }
 
+  /**
+   * Creates a new {@code ColorRandomizeChannelRequest} with its required fields populated.
+   *
+   * @param channel the channel value
+   */
+  public ColorRandomizeChannelRequest(Channel2d channel) {
+    this.channel = java.util.Objects.requireNonNull(channel, "channel");
+  }
+
   public ColorRandomizeChannelRequest channel(@javax.annotation.Nonnull Channel2d channel) {
     this.channel = channel;
     return this;

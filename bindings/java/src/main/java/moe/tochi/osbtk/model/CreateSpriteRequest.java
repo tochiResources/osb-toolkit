@@ -82,6 +82,17 @@ public class CreateSpriteRequest {
   public CreateSpriteRequest() {
   }
 
+  /**
+   * Creates a new {@code CreateSpriteRequest} with its required fields populated.
+   *
+   * @param origin the origin value
+   * @param path the path value
+   */
+  public CreateSpriteRequest(OsbOrigin origin, String path) {
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
+
   public CreateSpriteRequest layer(@javax.annotation.Nullable String layer) {
     this.layer = layer;
     return this;

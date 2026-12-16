@@ -71,6 +71,17 @@ public class EasingRepeatEasingRequest {
   public EasingRepeatEasingRequest() {
   }
 
+  /**
+   * Creates a new {@code EasingRepeatEasingRequest} with its required fields populated.
+   *
+   * @param easing the easing value
+   * @param t the t value
+   */
+  public EasingRepeatEasingRequest(Easing easing, Double t) {
+    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+    this.t = java.util.Objects.requireNonNull(t, "t");
+  }
+
   public EasingRepeatEasingRequest count(@javax.annotation.Nullable Integer count) {
     this.count = count;
     return this;

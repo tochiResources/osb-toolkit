@@ -67,6 +67,17 @@ public class CommandShiftCommandsRequest {
   public CommandShiftCommandsRequest() {
   }
 
+  /**
+   * Creates a new {@code CommandShiftCommandsRequest} with its required fields populated.
+   *
+   * @param commands the commands value
+   * @param delta the delta value
+   */
+  public CommandShiftCommandsRequest(List<StoryboardCommand> commands, Double delta) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.delta = java.util.Objects.requireNonNull(delta, "delta");
+  }
+
   public CommandShiftCommandsRequest commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

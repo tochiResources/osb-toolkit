@@ -62,6 +62,21 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of ArcRequest with its required fields.
+        /// </summary>
+        /// <param name="Center">The Center value.</param>
+        /// <param name="Radius">The Radius value.</param>
+        /// <param name="StartAngle">The StartAngle value.</param>
+        /// <param name="SweepAngle">The SweepAngle value.</param>
+        public ArcRequest(Vector2 Center, double Radius, double StartAngle, double SweepAngle)
+        {
+            this.Center = Center;
+            this.Radius = Radius;
+            this.StartAngle = StartAngle;
+            this.SweepAngle = SweepAngle;
+        }
+
+        /// <summary>
         /// The arc centre.
         /// </summary>
         /// <value>The arc centre.</value>

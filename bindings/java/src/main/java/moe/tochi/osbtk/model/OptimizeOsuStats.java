@@ -69,6 +69,19 @@ public class OptimizeOsuStats {
   public OptimizeOsuStats() {
   }
 
+  /**
+   * Creates a new {@code OptimizeOsuStats} with its required fields populated.
+   *
+   * @param timingPointsAfter the timingPointsAfter value
+   * @param timingPointsBefore the timingPointsBefore value
+   * @param timingPointsRemoved the timingPointsRemoved value
+   */
+  public OptimizeOsuStats(Integer timingPointsAfter, Integer timingPointsBefore, Integer timingPointsRemoved) {
+    this.timingPointsAfter = java.util.Objects.requireNonNull(timingPointsAfter, "timingPointsAfter");
+    this.timingPointsBefore = java.util.Objects.requireNonNull(timingPointsBefore, "timingPointsBefore");
+    this.timingPointsRemoved = java.util.Objects.requireNonNull(timingPointsRemoved, "timingPointsRemoved");
+  }
+
   public OptimizeOsuStats timingPointsAfter(@javax.annotation.Nonnull Integer timingPointsAfter) {
     this.timingPointsAfter = timingPointsAfter;
     return this;

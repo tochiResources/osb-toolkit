@@ -56,6 +56,142 @@ public final class ExtractFramesOptions {
     }
 
     /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = null;
+        this.end = null;
+        this.fps = null;
+        this.height = null;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = null;
+        this.start = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir, Integer count) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = count;
+        this.end = null;
+        this.fps = null;
+        this.height = null;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = null;
+        this.start = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = count;
+        this.end = end;
+        this.fps = null;
+        this.height = null;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = null;
+        this.start = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = count;
+        this.end = end;
+        this.fps = fps;
+        this.height = null;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = null;
+        this.start = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = count;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = null;
+        this.start = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = count;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = pixelFormat;
+        this.start = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = count;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = pixelFormat;
+        this.start = start;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start, Integer width) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = count;
+        this.end = end;
+        this.fps = fps;
+        this.height = height;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = pixelFormat;
+        this.start = start;
+        this.width = width;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

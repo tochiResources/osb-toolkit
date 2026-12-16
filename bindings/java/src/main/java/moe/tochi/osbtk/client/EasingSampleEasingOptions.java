@@ -22,6 +22,24 @@ public final class EasingSampleEasingOptions {
     }
 
     /**
+     * Creates options for `EasingSampleEasingOptions` with positional values.
+     */
+    public EasingSampleEasingOptions(Easing easing) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.count = null;
+        this.easing = easing;
+    }
+
+    /**
+     * Creates options for `EasingSampleEasingOptions` with positional values.
+     */
+    public EasingSampleEasingOptions(Easing easing, Integer count) {
+        java.util.Objects.requireNonNull(easing, "easing");
+        this.count = count;
+        this.easing = easing;
+    }
+
+    /**
      * Creates a new builder for these options.
      *
      * @return a new builder

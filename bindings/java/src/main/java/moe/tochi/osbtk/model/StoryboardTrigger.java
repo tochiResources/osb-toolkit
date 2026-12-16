@@ -82,6 +82,23 @@ public class StoryboardTrigger {
   public StoryboardTrigger() {
   }
 
+  /**
+   * Creates a new {@code StoryboardTrigger} with its required fields populated.
+   *
+   * @param commands the commands value
+   * @param endTime the endTime value
+   * @param group the group value
+   * @param name the name value
+   * @param startTime the startTime value
+   */
+  public StoryboardTrigger(List<StoryboardCommand> commands, Double endTime, Integer group, String name, Double startTime) {
+    this.commands = java.util.Objects.requireNonNull(commands, "commands");
+    this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
+    this.group = java.util.Objects.requireNonNull(group, "group");
+    this.name = java.util.Objects.requireNonNull(name, "name");
+    this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
+  }
+
   public StoryboardTrigger commands(@javax.annotation.Nonnull List<StoryboardCommand> commands) {
     this.commands = commands;
     return this;

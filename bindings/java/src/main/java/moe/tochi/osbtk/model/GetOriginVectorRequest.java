@@ -70,6 +70,19 @@ public class GetOriginVectorRequest {
   public GetOriginVectorRequest() {
   }
 
+  /**
+   * Creates a new {@code GetOriginVectorRequest} with its required fields populated.
+   *
+   * @param height the height value
+   * @param origin the origin value
+   * @param width the width value
+   */
+  public GetOriginVectorRequest(Double height, OsbOrigin origin, Double width) {
+    this.height = java.util.Objects.requireNonNull(height, "height");
+    this.origin = java.util.Objects.requireNonNull(origin, "origin");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+  }
+
   public GetOriginVectorRequest height(@javax.annotation.Nonnull Double height) {
     this.height = height;
     return this;

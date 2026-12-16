@@ -67,6 +67,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Sprite2d with its required fields.
+        /// </summary>
+        /// <param name="Origin">The Origin value.</param>
+        /// <param name="TexturePath">The TexturePath value.</param>
+        public Sprite2d(OsbOrigin Origin, string TexturePath)
+        {
+            this.Origin = Origin;
+            this.TexturePath = TexturePath;
+        }
+
+        /// <summary>
         /// Whether the sprite composites additively.
         /// </summary>
         /// <value>Whether the sprite composites additively.</value>

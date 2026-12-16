@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class Vector2(BaseModel):
     """
     A 2D point or vector in osu! storyboard pixels.
@@ -38,6 +41,19 @@ class Vector2(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        x: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        y: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if x is not _MODEL_FIELD_UNSET:
+            data["x"] = x
+        if y is not _MODEL_FIELD_UNSET:
+            data["y"] = y
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""

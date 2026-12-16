@@ -65,6 +65,17 @@ public class Node2dAddChildRequest {
   public Node2dAddChildRequest() {
   }
 
+  /**
+   * Creates a new {@code Node2dAddChildRequest} with its required fields populated.
+   *
+   * @param child the child value
+   * @param node the node value
+   */
+  public Node2dAddChildRequest(Node2d child, Node2d node) {
+    this.child = java.util.Objects.requireNonNull(child, "child");
+    this.node = java.util.Objects.requireNonNull(node, "node");
+  }
+
   public Node2dAddChildRequest child(@javax.annotation.Nonnull Node2d child) {
     this.child = child;
     return this;

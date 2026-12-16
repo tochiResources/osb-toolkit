@@ -63,6 +63,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of TimelineContextSelectDifficultyRequest with its required fields.
+        /// </summary>
+        /// <param name="Difficulty">The Difficulty value.</param>
+        /// <param name="Timeline">The Timeline value.</param>
+        public TimelineContextSelectDifficultyRequest(string Difficulty, TimelineContext Timeline)
+        {
+            this.Difficulty = Difficulty;
+            this.Timeline = Timeline;
+        }
+
+        /// <summary>
         /// The difficulty name (&#x60;.osu&#x60; &#x60;version&#x60;) to activate.
         /// </summary>
         /// <value>The difficulty name (&#x60;.osu&#x60; &#x60;version&#x60;) to activate.</value>

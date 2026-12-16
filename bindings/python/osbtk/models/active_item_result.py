@@ -25,6 +25,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class ActiveItemResult(BaseModel):
     """
     The active item and selection metadata for cameras, scenes or timelines.
@@ -46,6 +49,22 @@ class ActiveItemResult(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        active_commands: StrictBool = _MODEL_FIELD_UNSET,
+        found: StrictBool = _MODEL_FIELD_UNSET,
+        kind: StrictStr = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if active_commands is not _MODEL_FIELD_UNSET:
+            data["active_commands"] = active_commands
+        if found is not _MODEL_FIELD_UNSET:
+            data["found"] = found
+        if kind is not _MODEL_FIELD_UNSET:
+            data["kind"] = kind
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
