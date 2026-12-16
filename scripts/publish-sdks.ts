@@ -273,13 +273,9 @@ function publishNpm(
     console.log(`==> npm: skip ${packageName}@${version} (tag ${tag} exists)`);
     return false;
   }
-  const token = envValue('NODE_AUTH_TOKEN');
   const tarball = findNpmTarball(packageName, fallbackTarball);
-  console.log(`==> npm: publish ${packageName}@${version}`);
-  run('npm', ['publish', tarball, '--access', 'public'], {
-    env: { NODE_AUTH_TOKEN: token },
-    redact: redaction(token),
-  });
+  console.log(`==> npm: publish ${packageName}@${version} via OIDC trusted publishing`);
+  run('npm', ['publish', tarball, '--access', 'public']);
   createTag(tag);
   return true;
 }
@@ -396,13 +392,12 @@ function publishJava(version: string, targets: NativeTarget[]): boolean {
   return true;
 }
 
-function publishPython(version: string, targets: NativeTarget[]): boolean {
+function preparePython(version: string, targets: NativeTarget[]): boolean {
   const tag = `python-v${version}`;
   if (tagExists(tag)) {
     console.log(`==> python: skip ${version} (tag ${tag} exists)`);
     return false;
   }
-  const token = envValue('PYPI_API_TOKEN');
   const releaseDir = join(root, 'artifacts', 'release', 'python');
   const stage = join(releaseDir, 'stage');
   const wheelsDir = join(releaseDir, 'wheels');
@@ -419,31 +414,18 @@ function publishPython(version: string, targets: NativeTarget[]): boolean {
     }
   }
   console.log(
-    `==> python: build wheel ${version} (${targets.map(target => target.id).join(', ')})`
+    `==> python: prepare wheel ${version} (${targets.map(target => target.id).join(', ')})`
   );
   run('python', ['-m', 'build', '--wheel', '--outdir', wheelsDir], {
     cwd: dryRun ? root : stage,
   });
-  const wheelName = `osbtk_sdk-${version}-py3-none-any.whl`;
-  const wheelPath = dryRun ? join(wheelsDir, wheelName) : firstWheel(wheelsDir);
-  run('python', ['-m', 'twine', 'check', wheelPath]);
-  run('python', ['-m', 'twine', 'upload', wheelPath], {
-    env: { TWINE_USERNAME: '__token__', TWINE_PASSWORD: token },
-    redact: redaction(token),
-  });
-  createTag(tag);
+  if (dryRun) {
+    const wheelName = `osbtk_sdk-${version}-py3-none-any.whl`;
+    console.log(`[dry-run] pypa/gh-action-pypi-publish packages-dir=${join(wheelsDir, wheelName)}`);
+  } else {
+    writeFileSync(join(releaseDir, 'version.txt'), `${version}\n`, 'utf8');
+  }
   return true;
-}
-
-function firstWheel(wheelsDir: string): string {
-  const wheels = existsSync(wheelsDir)
-    ? readdirSync(wheelsDir)
-        .filter(file => file.endsWith('.whl'))
-        .sort()
-        .map(file => join(wheelsDir, file))
-    : [];
-  if (wheels.length === 0) throw new Error(`No Python wheel produced in ${wheelsDir}`);
-  return wheels[0]!;
 }
 
 function sleep(milliseconds: number): void {
@@ -580,10 +562,10 @@ function main(): void {
   );
 
   const published: string[] = [];
-  if (publishRust(current.rust)) published.push('rust crates');
   if (publishCsharp(current.dotnet, targets)) published.push('csharp');
+  if (publishRust(current.rust)) published.push('rust crates');
   if (publishJava(current.java, targets)) published.push('java');
-  if (publishPython(current.python, targets)) published.push('python');
+  if (preparePython(current.python, targets)) published.push('python wheel prepared');
   if (publishGo(current.go)) published.push('go');
   const cppResult = publishCpp(current.cpp, targets);
   if (cppResult.changed) published.push('cpp');

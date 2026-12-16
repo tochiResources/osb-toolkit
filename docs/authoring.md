@@ -123,7 +123,11 @@ that PR (or dispatching the workflow with `publish: true`) builds and tests the
 staged SDK artifacts across Windows, Linux, macOS and WASM, then runs
 `yarn sdk:publish` (`scripts/publish-sdks.ts`). Publishing is gated by per-SDK
 version tags, so unchanged SDKs are skipped; use `yarn sdk:publish --dry-run` to
-preview the planned publishes locally.
+preview the planned publishes locally. The publish job uses GitHub OIDC trusted
+publishing for npm, NuGet, PyPI and crates.io (plus the built-in `GITHUB_TOKEN`
+for Go tags and the GitHub Release); Maven Central currently still requires
+Central Portal and GPG signing credentials as repository secrets. Setup details
+are in `osbTK-PUBLISHING.md`.
 
 Clean client classes are split by runtime-ness and category:
 

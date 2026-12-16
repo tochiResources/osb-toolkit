@@ -262,14 +262,14 @@ gh pr create --base dev --head "$branch" --title "release: $version" --body "$no
                 needs: ['build-sdks'],
                 'runs-on': 'ubuntu-latest',
                 if: releasePublishCondition,
-                permissions: { contents: 'write', packages: 'write' },
+                permissions: {
+                    contents: 'write',
+                    packages: 'write',
+                    'id-token': 'write',
+                },
                 env: {
                     GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}',
                     GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}',
-                    NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}',
-                    NUGET_API_KEY: '${{ secrets.NUGET_API_KEY }}',
-                    PYPI_API_TOKEN: '${{ secrets.PYPI_API_TOKEN }}',
-                    CARGO_REGISTRY_TOKEN: '${{ secrets.CARGO_REGISTRY_TOKEN }}',
                     MAVEN_CENTRAL_USERNAME: '${{ secrets.MAVEN_CENTRAL_USERNAME }}',
                     MAVEN_CENTRAL_PASSWORD: '${{ secrets.MAVEN_CENTRAL_PASSWORD }}',
                     MAVEN_GPG_PRIVATE_KEY: '${{ secrets.MAVEN_GPG_PRIVATE_KEY }}',
@@ -288,12 +288,17 @@ gh pr create --base dev --head "$branch" --title "release: $version" --body "$no
                     {
                         name: 'Setup Vite+',
                         uses: 'voidzero-dev/setup-vp@v1.22.0',
-                        with: { 'node-version': '22', cache: true },
+                        with: { 'node-version': '24', cache: true },
                     },
                     { name: 'Install JavaScript dependencies', run: 'yarn install --immutable' },
                     {
                         name: 'Install Rust toolchain',
                         uses: 'dtolnay/rust-toolchain@stable',
+                    },
+                    {
+                        name: 'Authenticate with crates.io (OIDC)',
+                        id: 'crates-auth',
+                        uses: 'rust-lang/crates-io-auth-action@v1',
                     },
                     {
                         name: 'Setup .NET',
@@ -317,7 +322,7 @@ gh pr create --base dev --head "$branch" --title "release: $version" --body "$no
                     },
                     {
                         name: 'Install Python build dependencies',
-                        run: 'python -m pip install --upgrade pip build setuptools wheel twine',
+                        run: 'python -m pip install --upgrade pip build setuptools wheel',
                     },
                     {
                         name: 'Download built SDK artifacts',
@@ -327,11 +332,6 @@ gh pr create --base dev --head "$branch" --title "release: $version" --body "$no
                             path: 'dist/sdk',
                             'merge-multiple': true,
                         },
-                    },
-                    {
-                        name: 'Configure npm authentication',
-                        env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' },
-                        run: 'if [ -n "$NODE_AUTH_TOKEN" ]; then echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc; fi',
                     },
                     {
                         name: 'Configure Maven Central credentials',
@@ -360,8 +360,37 @@ EOF`,
                         run: 'if [ -n "$MAVEN_GPG_PRIVATE_KEY" ]; then printf "%s" "$MAVEN_GPG_PRIVATE_KEY" | gpg --batch --import; fi',
                     },
                     {
+                        name: 'Authenticate with NuGet (OIDC)',
+                        id: 'nuget-login',
+                        uses: 'NuGet/login@v1',
+                        with: { user: '${{ vars.NUGET_USER }}' },
+                    },
+                    {
                         name: 'Publish SDKs',
                         run: 'yarn sdk:publish',
+                        env: {
+                            NUGET_API_KEY: '${{ steps.nuget-login.outputs.NUGET_API_KEY }}',
+                            CARGO_REGISTRY_TOKEN: '${{ steps.crates-auth.outputs.token }}',
+                        },
+                    },
+                    {
+                        name: 'Publish Python package to PyPI',
+                        if: "hashFiles('artifacts/release/python/wheels/*.whl') != ''",
+                        uses: 'pypa/gh-action-pypi-publish@release/v1',
+                        with: {
+                            'packages-dir': 'artifacts/release/python/wheels',
+                            'skip-existing': true,
+                        },
+                    },
+                    {
+                        name: 'Tag Python release',
+                        if: "hashFiles('artifacts/release/python/version.txt') != ''",
+                        run: `set -euo pipefail
+version="$(cat artifacts/release/python/version.txt)"
+tag="python-v$version"
+if git tag --list "$tag" | grep -q .; then exit 0; fi
+git tag "$tag"
+git push origin "$tag"`,
                     },
                 ],
             },
