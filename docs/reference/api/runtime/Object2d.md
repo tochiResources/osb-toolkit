@@ -10,20 +10,40 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-Append a child to a 2D object node and return the updated node.
+Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
 
 ```ts
-static addChild(child: Node2d, node: Node2d): Node2d
+static addChild(child: Node2dChild, node: Node2d): Node2d
 static addChild(options: Node2dAddChildOptions): Node2d
 ```
 
 **Options — `Node2dAddChildOptions`**
 
-Append a child node to a 2D group node and return the updated node.
+Append a child node, sprite or sprite group to a 2D group node and return
+the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `child` | `Node2d` | yes | The child to append. |
+| `child` | `Node2dChild` | yes | The child node, storyboard sprite or storyboard layer/group to append. |
+| `node` | `Node2d` | yes | The node to update. |
+
+### `addChildren`
+
+Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+
+```ts
+static addChildren(children: Node2dChild[], node: Node2d): Node2d
+static addChildren(options: Node2dAddChildrenOptions): Node2d
+```
+
+**Options — `Node2dAddChildrenOptions`**
+
+Append several child nodes, sprites and sprite groups to a 2D group node and
+return the updated node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `children` | `Node2dChild[]` | yes | The child nodes, storyboard sprites and storyboard layers/groups to append. |
 | `node` | `Node2d` | yes | The node to update. |
 
 ### `stateAt`

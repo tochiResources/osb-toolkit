@@ -53,18 +53,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         name: Some("root".to_string()),
     })?;
     let mut scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
-        child: sprite,
+        child: sprite.into(),
         scene: osb_sdk::models::Scene2d {
             root: Some(Box::new(root)),
             ..Default::default()
         },
     })?;
-    scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions { child: line, scene })?;
     scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
-        child: triangle,
+        child: line.into(), scene })?;
+    scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
+        child: triangle.into(),
         scene,
     })?;
-    scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions { child: mesh, scene })?;
+    scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
+        child: mesh.into(), scene })?;
 
     let range = osb_sdk::osb_client::Scene2d::time_range(Scene2dTimeRangeOptions {
         scene: scene.clone(),

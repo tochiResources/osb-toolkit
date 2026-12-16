@@ -8,9 +8,11 @@ import moe.tochi.osbtk.api.Scene2dAPI;
 import moe.tochi.osbtk.model.Line2dCreateRequest;
 import moe.tochi.osbtk.model.Mesh2dCreateRequest;
 import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Node2dChild;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Scene2dAddChildRequest;
+import moe.tochi.osbtk.model.Scene2dAddChildrenRequest;
 import moe.tochi.osbtk.model.Scene2dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene2dCreateNodeRequest;
 import moe.tochi.osbtk.model.Scene2dGenerateRequest;
@@ -23,6 +25,7 @@ import moe.tochi.osbtk.model.Triangle2dCreateRequest;
 import moe.tochi.osbtk.client.Line2dCreateOptions;
 import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Scene2dAddChildOptions;
+import moe.tochi.osbtk.client.Scene2dAddChildrenOptions;
 import moe.tochi.osbtk.client.Scene2dAddTimelineOptions;
 import moe.tochi.osbtk.client.Scene2dCreateNodeOptions;
 import moe.tochi.osbtk.client.Scene2dGenerateOptions;
@@ -54,27 +57,76 @@ public class Scene2d {
     }
 
     /**
-     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
      *
-     * @param child The node to append.
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
      * @param scene The scene to update.
      *
      * @return The updated scene
      */
-    public static moe.tochi.osbtk.model.Scene2d addChild(Node2d child, moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2d addChild(moe.tochi.osbtk.model.StoryboardSprite child, moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
         return addChild(Scene2dAddChildOptions.builder().child(child).scene(scene).build());
     }
 
     /**
-     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
      *
-     * @param options A `Scene2d.addChild` request: append a node to a scene's root.
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
+     * @param scene The scene to update.
+     *
+     * @return The updated scene
+     */
+    public static moe.tochi.osbtk.model.Scene2d addChild(moe.tochi.osbtk.model.StoryboardLayer child, moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
+        return addChild(Scene2dAddChildOptions.builder().child(child).scene(scene).build());
+    }
+
+    /**
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
+     *
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
+     * @param scene The scene to update.
+     *
+     * @return The updated scene
+     */
+    public static moe.tochi.osbtk.model.Scene2d addChild(moe.tochi.osbtk.model.Node2d child, moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
+        return addChild(Scene2dAddChildOptions.builder().child(child).scene(scene).build());
+    }
+
+    /**
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
+     *
+     * @param options A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
      *
      * @return The updated scene
      */
     public static moe.tochi.osbtk.model.Scene2d addChild(Scene2dAddChildOptions options) throws ApiException {
         return api().addChild(new Scene2dAddChildRequest()
             .child(options.child)
+            .scene(options.scene));
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     *
+     * @param children The child nodes, storyboard sprites and storyboard layers/groups to append.
+     * @param scene The scene to update.
+     *
+     * @return The updated scene with all children appended
+     */
+    public static moe.tochi.osbtk.model.Scene2d addChildren(List<Node2dChild> children, moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
+        return addChildren(Scene2dAddChildrenOptions.builder().children(children).scene(scene).build());
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     *
+     * @param options A `Scene2d.addChildren` request: append several children to a scene's root.
+     *
+     * @return The updated scene with all children appended
+     */
+    public static moe.tochi.osbtk.model.Scene2d addChildren(Scene2dAddChildrenOptions options) throws ApiException {
+        return api().addChildren(new Scene2dAddChildrenRequest()
+            .children(options.children)
             .scene(options.scene));
     }
 

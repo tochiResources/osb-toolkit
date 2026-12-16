@@ -322,6 +322,106 @@ int main() {
         return fail("client scene2d create node");
     }
 
+    osbtk::osb_client::StoryboardSprite generic_sprite;
+    generic_sprite.texture_path = "sb/dot.png";
+    generic_sprite.origin = osbtk::sdk::OsbOrigin::Centre;
+    generic_sprite.position = {10.0, 20.0};
+    generic_sprite.scale = {1.0, 1.0};
+    generic_sprite.opacity = 1.0;
+    generic_sprite.color = {1.0, 1.0, 1.0, 1.0};
+    osbtk::osb_client::StoryboardSprite second_sprite = generic_sprite;
+    second_sprite.texture_path = "sb/second.png";
+    osbtk::osb_client::StoryboardLayer generic_layer;
+    generic_layer.identifier = "Group";
+    generic_layer.osb_layer = osbtk::sdk::OsbLayer::Overlay;
+    generic_layer.reverse_depth = true;
+    generic_layer.sprites = {generic_sprite, second_sprite};
+
+    osbtk::osb_client::Scene2dAddChildrenOptions scene2d_children;
+    scene2d_children.children = {generic_sprite, generic_layer};
+    scene2d_children.scene.root = osbtk::osb_client::Node2dModel{};
+    osbtk::sdk::Json added_scene2d =
+        osbtk::osb_client::Scene2d::add_children(scene2d_children);
+    const std::vector<osbtk::sdk::Json>& scene2d_children_json =
+        added_scene2d.at("root").at("children").array();
+    if (scene2d_children_json.size() != 2 ||
+        scene2d_children_json[0].at("index").number() != 0 ||
+        scene2d_children_json[0].at("sprite").at("texturePath").string() != "sb/dot.png" ||
+        scene2d_children_json[1].at("index").number() != 1 ||
+        scene2d_children_json[1].at("layer").string() != "Overlay" ||
+        scene2d_children_json[1].at("children").array().size() != 2 ||
+        scene2d_children_json[1].at("children").array()[0].at("sprite").at("texturePath").string() !=
+            "sb/second.png") {
+        return fail("client scene2d add children conversion");
+    }
+    osbtk::osb_client::Node2dAddChildrenOptions node2d_children;
+    node2d_children.children = {generic_sprite};
+    osbtk::osb_client::Node2dModel node2d_root;
+    node2d_root.name = "root";
+    node2d_children.node = node2d_root;
+    osbtk::sdk::Json added_node2d = osbtk::osb_client::Node2d::add_children(node2d_children);
+    if (added_node2d.at("children").array().size() != 1 ||
+        added_node2d.at("children").array()[0].at("sprite").at("texturePath").string() !=
+            "sb/dot.png") {
+        return fail("client node2d add children conversion");
+    }
+    osbtk::osb_client::Node2dAddChildOptions node2d_child;
+    node2d_child.child = generic_layer;
+    node2d_child.node = node2d_root;
+    osbtk::sdk::Json added_object2d = osbtk::osb_client::Object2d::add_child(node2d_child);
+    if (added_object2d.at("children").array()[0].at("layer").string() != "Overlay") {
+        return fail("client object2d add child conversion");
+    }
+
+    osbtk::osb_client::Scene3dAddChildrenOptions scene3d_children;
+    scene3d_children.children = {generic_sprite, generic_layer};
+    scene3d_children.scene.nodes = {};
+    osbtk::sdk::Json added_scene3d =
+        osbtk::osb_client::Scene3d::add_children(scene3d_children);
+    const std::vector<osbtk::sdk::Json>& scene3d_nodes =
+        added_scene3d.at("nodes").array();
+    if (scene3d_nodes.size() != 2 ||
+        scene3d_nodes[0].at("kind").string() != "sprite" ||
+        scene3d_nodes[0].at("sprite").string() != "sb/dot.png" ||
+        scene3d_nodes[1].at("kind").string() != "group" ||
+        scene3d_nodes[1].at("layer").string() != "Overlay" ||
+        scene3d_nodes[1].at("childrenInheritLayer").boolean() != true ||
+        scene3d_nodes[1].at("children").array().size() != 2 ||
+        scene3d_nodes[1].at("children").array()[0].at("sprite").string() != "sb/second.png") {
+        return fail("client scene3d add children conversion");
+    }
+    osbtk::osb_client::Node3dAddChildrenOptions node3d_children;
+    node3d_children.children = {generic_sprite};
+    osbtk::osb_client::Node3dModel node3d_root;
+    node3d_root.kind = "group";
+    node3d_children.node = node3d_root;
+    osbtk::sdk::Json added_node3d = osbtk::osb_client::Node3d::add_children(node3d_children);
+    if (added_node3d.at("children").array().size() != 1 ||
+        added_node3d.at("children").array()[0].at("kind").string() != "sprite") {
+        return fail("client node3d add children conversion");
+    }
+    osbtk::osb_client::Node3dAddChildOptions node3d_child;
+    node3d_child.child = generic_layer;
+    node3d_child.node = node3d_root;
+    osbtk::sdk::Json added_object3d = osbtk::osb_client::Object3d::add_child(node3d_child);
+    if (added_object3d.at("children").array()[0].at("kind").string() != "group") {
+        return fail("client object3d add child conversion");
+    }
+    osbtk::osb_client::Node3dModel camera_child;
+    camera_child.is_camera = true;
+    osbtk::osb_client::Node3dAddChildrenOptions invalid_children;
+    invalid_children.children = {camera_child};
+    invalid_children.node = node3d_root;
+    bool rejected = false;
+    try {
+        osbtk::osb_client::Node3d::add_children(invalid_children);
+    } catch (const std::runtime_error&) {
+        rejected = true;
+    }
+    if (!rejected) {
+        return fail("client node3d add children camera rejection");
+    }
+
     osbtk::osb_client::Sprite3dCreateOptions node3d_options;
     node3d_options.texture_path = "sb/3d.png";
     node3d_options.origin = 4;

@@ -9,9 +9,11 @@ import moe.tochi.osbtk.model.BakedStoryboard;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.Node3dChild;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene3dAddChildRequest;
+import moe.tochi.osbtk.model.Scene3dAddChildrenRequest;
 import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
@@ -23,6 +25,7 @@ import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
 import moe.tochi.osbtk.client.Scene3dAddChildOptions;
+import moe.tochi.osbtk.client.Scene3dAddChildrenOptions;
 import moe.tochi.osbtk.client.Scene3dAddTimelineOptions;
 import moe.tochi.osbtk.client.Scene3dGenerateOptions;
 import moe.tochi.osbtk.client.Scene3dTimeRangeOptions;
@@ -53,27 +56,76 @@ public class Scene3d {
     }
 
     /**
-     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
      *
-     * @param child The node to append.
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
      * @param scene The scene to update.
      *
      * @return The updated scene
      */
-    public static moe.tochi.osbtk.model.Scene3d addChild(Node3d child, moe.tochi.osbtk.model.Scene3d scene) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene3d addChild(moe.tochi.osbtk.model.StoryboardSprite child, moe.tochi.osbtk.model.Scene3d scene) throws ApiException {
         return addChild(Scene3dAddChildOptions.builder().child(child).scene(scene).build());
     }
 
     /**
-     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
      *
-     * @param options A `Scene3d.addChild` request: append a node to a scene's root list.
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
+     * @param scene The scene to update.
+     *
+     * @return The updated scene
+     */
+    public static moe.tochi.osbtk.model.Scene3d addChild(moe.tochi.osbtk.model.StoryboardLayer child, moe.tochi.osbtk.model.Scene3d scene) throws ApiException {
+        return addChild(Scene3dAddChildOptions.builder().child(child).scene(scene).build());
+    }
+
+    /**
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
+     *
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
+     * @param scene The scene to update.
+     *
+     * @return The updated scene
+     */
+    public static moe.tochi.osbtk.model.Scene3d addChild(moe.tochi.osbtk.model.Node3d child, moe.tochi.osbtk.model.Scene3d scene) throws ApiException {
+        return addChild(Scene3dAddChildOptions.builder().child(child).scene(scene).build());
+    }
+
+    /**
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
+     *
+     * @param options A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
      *
      * @return The updated scene
      */
     public static moe.tochi.osbtk.model.Scene3d addChild(Scene3dAddChildOptions options) throws ApiException {
         return api().addChild(new Scene3dAddChildRequest()
             .child(options.child)
+            .scene(options.scene));
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     *
+     * @param children The child nodes, storyboard sprites and storyboard layers/groups to append.
+     * @param scene The scene to update.
+     *
+     * @return The updated scene with all children appended
+     */
+    public static moe.tochi.osbtk.model.Scene3d addChildren(List<Node3dChild> children, moe.tochi.osbtk.model.Scene3d scene) throws ApiException {
+        return addChildren(Scene3dAddChildrenOptions.builder().children(children).scene(scene).build());
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     *
+     * @param options A `Scene3d.addChildren` request: append several children to a scene's root list.
+     *
+     * @return The updated scene with all children appended
+     */
+    public static moe.tochi.osbtk.model.Scene3d addChildren(Scene3dAddChildrenOptions options) throws ApiException {
+        return api().addChildren(new Scene3dAddChildrenRequest()
+            .children(options.children)
             .scene(options.scene));
     }
 

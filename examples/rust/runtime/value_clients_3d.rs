@@ -26,11 +26,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     let scene = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
-        child: node,
+        child: node.into(),
         scene: Scene3d::default(),
     })?;
     let scene = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
-        child: sprite,
+        child: sprite.into(),
         scene,
     })?;
     let scene = Scene3d {

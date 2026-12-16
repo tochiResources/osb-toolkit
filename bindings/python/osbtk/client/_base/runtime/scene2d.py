@@ -4,10 +4,12 @@ from ....api.scene2d_api import Scene2dAPI
 from ....models.line2d_create_request import Line2dCreateRequest
 from ....models.mesh2d_create_request import Mesh2dCreateRequest
 from ....models.node2d import Node2d
+from ....models.node2d_child import Node2dChild
 from ....models.osb_layer import OsbLayer
 from ....models.osb_origin import OsbOrigin
 from ....models.scene2d import Scene2d
 from ....models.scene2d_add_child_request import Scene2dAddChildRequest
+from ....models.scene2d_add_children_request import Scene2dAddChildrenRequest
 from ....models.scene2d_add_timeline_request import Scene2dAddTimelineRequest
 from ....models.scene2d_create_node_request import Scene2dCreateNodeRequest
 from ....models.scene2d_generate_request import Scene2dGenerateRequest
@@ -17,7 +19,7 @@ from ....models.sprite2d_create_request import Sprite2dCreateRequest
 from ....models.storyboard import Storyboard
 from ....models.timeline_context import TimelineContext
 from ....models.triangle2d_create_request import Triangle2dCreateRequest
-from ...options import Line2dCreateOptions, Mesh2dCreateOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions, to_kwargs
+from ...options import Line2dCreateOptions, Mesh2dCreateOptions, Scene2dAddChildOptions, Scene2dAddChildrenOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -37,11 +39,11 @@ class Scene2d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node2d, scene: Scene2d) -> Scene2d:
-        """Append a child node to a 2D scene and return the updated scene.
+    def add_child(cls, child: Union[StoryboardSprite, StoryboardLayer, Node2d], scene: Scene2d) -> Scene2d:
+        """Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
 
         Args:
-            child: The node to append.
+            child: The child node, storyboard sprite or storyboard layer/group to append.
             scene: The scene to update.
 
         Returns:
@@ -52,10 +54,10 @@ class Scene2d:
     @overload
     @classmethod
     def add_child(cls, options: Scene2dAddChildOptions) -> Scene2d:
-        """Append a child node to a 2D scene and return the updated scene.
+        """Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
 
         Args:
-            options: A `Scene2d.addChild` request: append a node to a scene's root.
+            options: A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
 
         Returns:
             The updated scene
@@ -64,13 +66,50 @@ class Scene2d:
 
     @classmethod
     def add_child(cls, *args: object, **kwargs: object) -> Scene2d:
-        """Append a child node to a 2D scene and return the updated scene.
+        """Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
 
         Returns:
             The updated scene
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddChildOptions) else Scene2dAddChildOptions(*args, **kwargs)
         return cls._api().add_child(Scene2dAddChildRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def add_children(cls, children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]], scene: Scene2d) -> Scene2d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+
+        Args:
+            children: The child nodes, storyboard sprites and storyboard layers/groups to append.
+            scene: The scene to update.
+
+        Returns:
+            The updated scene with all children appended
+        """
+        ...
+
+    @overload
+    @classmethod
+    def add_children(cls, options: Scene2dAddChildrenOptions) -> Scene2d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+
+        Args:
+            options: A `Scene2d.addChildren` request: append several children to a scene's root.
+
+        Returns:
+            The updated scene with all children appended
+        """
+        ...
+
+    @classmethod
+    def add_children(cls, *args: object, **kwargs: object) -> Scene2d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+
+        Returns:
+            The updated scene with all children appended
+        """
+        options = args[0] if args and isinstance(args[0], Scene2dAddChildrenOptions) else Scene2dAddChildrenOptions(*args, **kwargs)
+        return cls._api().add_children(Scene2dAddChildrenRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

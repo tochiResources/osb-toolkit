@@ -8,10 +8,17 @@ import { invoke } from '../wasm.js';
  */
 export class Scene3d {
   /**
-   * Append a child node to a 3D scene and return the updated scene.
+   * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
    */
   static addChild(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Scene3d.addChild' });
+  }
+
+  /**
+   * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+   */
+  static addChildren(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Scene3d.addChildren' });
   }
 
   /**

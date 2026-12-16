@@ -110,20 +110,22 @@ use crate::scene_ops::{
     Camera3dOpacityAtRequest, Camera3dStateRequest, Camera3dToScreenSpaceRequest,
     GeneratorCamera2dCreateRequest, GeneratorCamera3dCreateRequest, Line2dCreateRequest,
     Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
-    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
-    Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState, Object2dStateRequest,
-    Object3dRotationFlipRequest, Object3dState, Object3dStateRequest, Scene, SceneCameraValue,
-    SceneCreateRequest, SceneGenerateRequest, Sprite2dCreateRequest, Sprite3dCreateRequest,
-    TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
+    Node2dAddChildRequest, Node2dAddChildrenRequest, Node2dCreateRequest, Node2dTimeRangeRequest,
+    Node3dAddChildRequest, Node3dAddChildrenRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
+    Object2dState, Object2dStateRequest, Object3dRotationFlipRequest, Object3dState,
+    Object3dStateRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
+    Sprite2dCreateRequest, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
+    Triangle3dCreateRequest,
 };
 use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard};
 use crate::storyboarding2d::{
-    Camera2d, Node2d, Scene2d, Scene2dAddChildRequest, Scene2dCreateNodeRequest,
-    Scene2dGenerateRequest, Scene2dTimeRangeRequest, Scene2dTimeRangeResult,
+    Camera2d, Node2d, Scene2d, Scene2dAddChildRequest, Scene2dAddChildrenRequest,
+    Scene2dCreateNodeRequest, Scene2dGenerateRequest, Scene2dTimeRangeRequest,
+    Scene2dTimeRangeResult,
 };
 use crate::storyboarding3d::{
-    BakedStoryboard, Camera3d, Node3d, Scene3d, Scene3dAddChildRequest, Scene3dTimeRangeRequest,
-    Scene3dTimeRangeResult,
+    BakedStoryboard, Camera3d, Node3d, Scene3d, Scene3dAddChildRequest, Scene3dAddChildrenRequest,
+    Scene3dTimeRangeRequest, Scene3dTimeRangeResult,
 };
 use crate::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
@@ -382,12 +384,24 @@ pub(crate) fn create_scene2d_mesh() {}
     path = "/bridge/Scene2d.addChild",
     tag = "Scene2d",
     operation_id = "Scene2d.addChild",
-    description = "Append a child node to a 2D scene and return the updated scene.",
+    description = "Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.",
     request_body = Scene2dAddChildRequest,
     responses((status = 200, description = "The updated scene", body = Scene2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn add_scene2d_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.addChildren",
+    tag = "Scene2d",
+    operation_id = "Scene2d.addChildren",
+    description = "Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.",
+    request_body = Scene2dAddChildrenRequest,
+    responses((status = 200, description = "The updated scene with all children appended", body = Scene2d))
+)]
+#[allow(dead_code)]
+pub(crate) fn add_scene2d_children() {}
 
 #[utoipa::path(
     post,
@@ -442,12 +456,24 @@ pub(crate) fn create_scene3d_sprite() {}
     path = "/bridge/Scene3d.addChild",
     tag = "Scene3d",
     operation_id = "Scene3d.addChild",
-    description = "Append a child node to a 3D scene and return the updated scene.",
+    description = "Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.",
     request_body = Scene3dAddChildRequest,
     responses((status = 200, description = "The updated scene", body = Scene3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn add_scene3d_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.addChildren",
+    tag = "Scene3d",
+    operation_id = "Scene3d.addChildren",
+    description = "Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.",
+    request_body = Scene3dAddChildrenRequest,
+    responses((status = 200, description = "The updated scene with all children appended", body = Scene3d))
+)]
+#[allow(dead_code)]
+pub(crate) fn add_scene3d_children() {}
 
 #[utoipa::path(
     post,
@@ -2443,12 +2469,24 @@ pub(crate) fn generator_timing_ticks() {}
     path = "/bridge/Object3d.addChild",
     tag = "Object3d",
     operation_id = "Object3d.addChild",
-    description = "Append a child to a 3D object node and return the updated node.",
+    description = "Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.",
     request_body = Node3dAddChildRequest,
     responses((status = 200, description = "The updated 3D node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn object3d_add_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object3d.addChildren",
+    tag = "Object3d",
+    operation_id = "Object3d.addChildren",
+    description = "Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.",
+    request_body = Node3dAddChildrenRequest,
+    responses((status = 200, description = "The updated 3D node with all children appended", body = Node3d))
+)]
+#[allow(dead_code)]
+pub(crate) fn object3d_add_children() {}
 
 #[utoipa::path(
     post,
@@ -2467,12 +2505,24 @@ pub(crate) fn node3d_create() {}
     path = "/bridge/Node3d.addChild",
     tag = "Node3d",
     operation_id = "Node3d.addChild",
-    description = "Append a child node to a 3D group node and return the updated node.",
+    description = "Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.",
     request_body = Node3dAddChildRequest,
     responses((status = 200, description = "The updated 3D node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn node3d_add_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Node3d.addChildren",
+    tag = "Node3d",
+    operation_id = "Node3d.addChildren",
+    description = "Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.",
+    request_body = Node3dAddChildrenRequest,
+    responses((status = 200, description = "The updated 3D node with all children appended", body = Node3d))
+)]
+#[allow(dead_code)]
+pub(crate) fn node3d_add_children() {}
 
 #[utoipa::path(
     post,
@@ -2659,12 +2709,24 @@ pub(crate) fn scene3d_create_mesh() {}
     path = "/bridge/Object2d.addChild",
     tag = "Object2d",
     operation_id = "Object2d.addChild",
-    description = "Append a child to a 2D object node and return the updated node.",
+    description = "Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.",
     request_body = Node2dAddChildRequest,
     responses((status = 200, description = "The updated 2D node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn object2d_add_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object2d.addChildren",
+    tag = "Object2d",
+    operation_id = "Object2d.addChildren",
+    description = "Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.",
+    request_body = Node2dAddChildrenRequest,
+    responses((status = 200, description = "The updated 2D node with all children appended", body = Node2d))
+)]
+#[allow(dead_code)]
+pub(crate) fn object2d_add_children() {}
 
 #[utoipa::path(
     post,
@@ -2683,12 +2745,24 @@ pub(crate) fn node2d_create() {}
     path = "/bridge/Node2d.addChild",
     tag = "Node2d",
     operation_id = "Node2d.addChild",
-    description = "Append a child node to a 2D group node and return the updated node.",
+    description = "Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.",
     request_body = Node2dAddChildRequest,
     responses((status = 200, description = "The updated 2D node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn node2d_add_child() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Node2d.addChildren",
+    tag = "Node2d",
+    operation_id = "Node2d.addChildren",
+    description = "Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.",
+    request_body = Node2dAddChildrenRequest,
+    responses((status = 200, description = "The updated 2D node with all children appended", body = Node2d))
+)]
+#[allow(dead_code)]
+pub(crate) fn node2d_add_children() {}
 
 #[utoipa::path(
     post,

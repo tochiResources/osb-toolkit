@@ -369,6 +369,40 @@ const values = await createStoryboard(async generator => {
 `Scene3d.generate` bakes through a default camera. Use `World.generate` to bake
 through a camera hosted by a world.
 
+### Generic storyboard sprites and sprite groups as children
+
+Every child operation accepts an existing scene node, a generic
+`StoryboardSprite`, or a `StoryboardLayer` (a layer or sprite group):
+`Node2d`/`Object2d`/`Scene2d` `addChild` and `addChildren`, and
+`Node3d`/`Object3d`/`Scene3d` `addChild` and `addChildren` (union schemas
+`Node2dChild` and `Node3dChild`).
+
+- A `StoryboardSprite` becomes a 2D sprite node (a `Sprite2d` leaf plus
+  `Transform2d` channels) or a 3D sprite node (`kind: "sprite"` with
+  `position`, `spriteScale`, `spriteRotation`, `opacity`, `color` and `pivot`
+  keyframes). Its transform commands are converted into node channels
+  (move/moveX/moveY, scale/scaleVec, rotate, fade, color, anchor), loops and
+  triggers are flattened into the channel timeline, initial horizontal/vertical
+  flips are applied as the scale sign, and remaining parameter/`colorHsb`
+  commands stay on the 2D sprite leaf. Animation metadata expands to 3D sprite
+  frames.
+- A `StoryboardLayer` becomes a group node named after the layer with its
+  `osbLayer`; its sprites are converted recursively and `reverseDepth` reverses
+  their order. 3D groups set `childrenInheritLayer` so leaves inherit the group
+  layer like other 3D parent/child trees.
+- An existing `Node2d`/`Node3d` is appended unchanged.
+
+`addChildren` appends children in array order and reindexes existing and new
+children, so `index` always matches sibling position. 3D operations reject
+camera and scene children: cameras and scenes belong to worlds and timelines.
+The runtime traits also provide bulk `add_children` helpers mirroring the
+reference toolkit's `Add(children)` node API.
+
+```ts
+const scene = await client.scene2d.addChildren([sprite, storyboardLayer], { root });
+const scene3d = await client.scene3d.addChildren([sprite, storyboardLayer], { nodes: [] });
+```
+
 `Object3d.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
 `Procedural.generate` and `Text.layout`/`plane` are generated library classes.
 Generator-level helpers are also generated (`getLayer`, `createGroup`,

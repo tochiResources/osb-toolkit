@@ -49,6 +49,11 @@ import {
     Scene3dAddChildRequestToJSON,
 } from '../models/Scene3dAddChildRequest';
 import {
+    type Scene3dAddChildrenRequest,
+    Scene3dAddChildrenRequestFromJSON,
+    Scene3dAddChildrenRequestToJSON,
+} from '../models/Scene3dAddChildrenRequest';
+import {
     type Scene3dAddTimelineRequest,
     Scene3dAddTimelineRequestFromJSON,
     Scene3dAddTimelineRequestToJSON,
@@ -84,6 +89,13 @@ export interface ApiScene3dAPIAddChildRequest {
      * 
      */
     scene3dAddChildRequest: Scene3dAddChildRequest;
+}
+
+export interface ApiScene3dAPIAddChildrenRequest {
+    /**
+     * 
+     */
+    scene3dAddChildrenRequest: Scene3dAddChildrenRequest;
 }
 
 export interface ApiScene3dAPIAddTimelineRequest {
@@ -177,8 +189,8 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child node to a 3D scene and return the updated scene.
-     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
      */
     protected async _addChildRaw(requestParameters: ApiScene3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -188,11 +200,60 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child node to a 3D scene and return the updated scene.
-     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
      */
     async addChild(scene3dAddChildRequest: Scene3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3d> {
         const response = await this._addChildRaw({ scene3dAddChildRequest: scene3dAddChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for addChildren without sending the request
+     */
+    protected async _addChildrenRequestOpts(requestParameters: ApiScene3dAPIAddChildrenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dAddChildrenRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dAddChildrenRequest',
+                'Required parameter "scene3dAddChildrenRequest" was null or undefined when calling addChildren().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene3d.addChildren`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dAddChildrenRequestToJSON(requestParameters['scene3dAddChildrenRequest']),
+        };
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     */
+    protected async _addChildrenRaw(requestParameters: ApiScene3dAPIAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3d>> {
+        const requestOptions = await this._addChildrenRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     */
+    async addChildren(scene3dAddChildrenRequest: Scene3dAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3d> {
+        const response = await this._addChildrenRaw({ scene3dAddChildrenRequest: scene3dAddChildrenRequest }, initOverrides);
         return await response.value();
     }
 

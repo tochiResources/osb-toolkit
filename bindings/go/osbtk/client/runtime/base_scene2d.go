@@ -15,15 +15,26 @@ func (c scene2dBase) api() *osbtk.Scene2dService {
 	return osbtk.StatelessAPI().Scene2dAPI
 }
 
-// AddChild: Append a child node to a 2D scene and return the updated scene.
+// AddChild: Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
 //
 // ctx: The request context.
-// options: A `Scene2d.addChild` request: append a node to a scene's root.
+// options: A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
 //
 // returns: The updated scene
 func (c scene2dBase) AddChild(ctx context.Context, options osbClient.Scene2dAddChildOptions) (*osbtk.Scene2d, *http.Response, error) {
 	body := osbtk.NewScene2dAddChildRequest(options.Child, options.Scene)
 	return c.api().AddChild(ctx).Scene2dAddChildRequest(*body).Execute()
+}
+
+// AddChildren: Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+//
+// ctx: The request context.
+// options: A `Scene2d.addChildren` request: append several children to a scene's root.
+//
+// returns: The updated scene with all children appended
+func (c scene2dBase) AddChildren(ctx context.Context, options osbClient.Scene2dAddChildrenOptions) (*osbtk.Scene2d, *http.Response, error) {
+	body := osbtk.NewScene2dAddChildrenRequest(options.Children, options.Scene)
+	return c.api().AddChildren(ctx).Scene2dAddChildrenRequest(*body).Execute()
 }
 
 // AddTimeline: Add a timeline context to a 2D scene and return the updated scene.

@@ -64,7 +64,7 @@ func TestComposedScene2dClient(t *testing.T) {
 	scene, _, err := client.Scene2d.AddChild(
 		context.Background(),
 		osbClient.Scene2dAddChildOptions{
-			Child: *sprite,
+			Child: osbtk.Node2dAsNode2dChild(sprite),
 			Scene: osbtk.Scene2d{Root: root},
 		},
 	)

@@ -11,20 +11,20 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Scene3dAddChildRequest : A `Scene3d.addChild` request: append a node to a scene's root list.
+/// Scene3dAddChildRequest : A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scene3dAddChildRequest {
-    /// The node to append.
+    /// The child node, storyboard sprite or storyboard layer/group to append.
     #[serde(rename = "child")]
-    pub child: Box<models::Node3d>,
+    pub child: Box<models::Node3dChild>,
     /// The scene to update.
     #[serde(rename = "scene")]
     pub scene: Box<models::Scene3d>,
 }
 
 impl Scene3dAddChildRequest {
-    /// A `Scene3d.addChild` request: append a node to a scene's root list.
-    pub fn new(child: models::Node3d, scene: models::Scene3d) -> Scene3dAddChildRequest {
+    /// A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
+    pub fn new(child: models::Node3dChild, scene: models::Scene3d) -> Scene3dAddChildRequest {
         Scene3dAddChildRequest {
             child: Box::new(child),
             scene: Box::new(scene),

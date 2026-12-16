@@ -64,9 +64,26 @@ pub fn add_child(value: &Value) -> String {
             Err(error) => return error_json(&error.to_string()),
         };
     let mut scene = request.scene;
-    let mut child = request.child;
+    let mut child = osb_api::convert_node2d_child(request.child);
     child.reindex(scene.root.children.len());
     scene.root.children.push(child);
+    scene.reindex_nodes();
+    to_json(&scene)
+}
+
+/// `Scene2d.addChildren`: append multiple children to the scene's root node.
+pub fn add_children(value: &Value) -> String {
+    let request: osb_api::storyboarding2d::Scene2dAddChildrenRequest =
+        match serde_json::from_value(value.clone()) {
+            Ok(request) => request,
+            Err(error) => return error_json(&error.to_string()),
+        };
+    let mut scene = request.scene;
+    for child in request.children {
+        let mut child = osb_api::convert_node2d_child(child);
+        child.reindex(scene.root.children.len());
+        scene.root.children.push(child);
+    }
     scene.reindex_nodes();
     to_json(&scene)
 }
@@ -186,6 +203,107 @@ mod tests {
         let output = generate_scene2d(&value);
         assert!(!output.contains("\"error\""), "output: {output}");
         assert!(output.contains("sb/tri.png"), "output: {output}");
+    }
+
+    #[test]
+    fn add_children_converts_sprites_and_groups_and_bakes_inheritance() {
+        let value = serde_json::json!({
+            "scene": {
+                "root": {
+                    "transform": {
+                        "position": {
+                            "keys": [{ "time": 0, "value": [5, 5] }]
+                        }
+                    }
+                }
+            },
+            "children": [
+                {
+                    "texturePath": "sb/sprite.png",
+                    "origin": "Centre",
+                    "position": { "x": 10, "y": 20 },
+                    "commands": [{
+                        "kind": "move",
+                        "startTime": 0,
+                        "endTime": 100,
+                        "easing": "OutQuad",
+                        "start": { "kind": "vector2", "value": { "x": 10, "y": 20 } },
+                        "end": { "kind": "vector2", "value": { "x": 110, "y": 20 } }
+                    }]
+                },
+                {
+                    "identifier": "Group",
+                    "osbLayer": "Overlay",
+                    "reverseDepth": false,
+                    "sprites": [{
+                        "texturePath": "sb/group.png",
+                        "origin": "Centre"
+                    }],
+                    "samples": []
+                },
+                { "name": "plain" }
+            ]
+        });
+        let output: Value = serde_json::from_str(&add_children(&value)).unwrap();
+        let children = output["root"]["children"].as_array().unwrap();
+        assert_eq!(children.len(), 3);
+        assert_eq!(children[0]["index"], 0);
+        assert_eq!(children[0]["sprite"]["texturePath"], "sb/sprite.png");
+        assert_eq!(children[1]["index"], 1);
+        assert_eq!(children[1]["name"], "Group");
+        assert_eq!(children[1]["layer"], "Overlay");
+        assert_eq!(children[1]["children"][0]["index"], 0);
+        assert_eq!(
+            children[1]["children"][0]["sprite"]["texturePath"],
+            "sb/group.png"
+        );
+        assert_eq!(children[2]["index"], 2);
+        assert_eq!(children[2]["name"], "plain");
+
+        let generated: Value = serde_json::from_str(&generate_scene2d(&json!({
+            "input": {
+                "root": output["root"],
+                "startTime": 0,
+                "endTime": 100
+            }
+        })))
+        .unwrap();
+        let sprites: Vec<&Value> = generated["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|layer| layer["sprites"].as_array().unwrap())
+            .collect();
+        let sprite = sprites
+            .iter()
+            .find(|sprite| sprite["texturePath"] == "sb/sprite.png")
+            .expect("converted sprite baked");
+        let move_command = sprite["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|command| command["kind"] == "move")
+            .expect("move command");
+        assert_eq!(move_command["start"]["value"]["x"], 15.0);
+        assert_eq!(move_command["start"]["value"]["y"], 25.0);
+        let group = sprites
+            .iter()
+            .find(|sprite| sprite["texturePath"] == "sb/group.png")
+            .expect("group sprite baked");
+        let layer = generated["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|layer| {
+                layer["sprites"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|sprite| sprite["texturePath"] == "sb/group.png")
+            })
+            .unwrap();
+        assert_eq!(layer["osbLayer"], "Overlay");
+        assert_eq!(group["texturePath"], "sb/group.png");
     }
 
     #[test]

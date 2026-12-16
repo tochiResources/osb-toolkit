@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { Node3dChild } from './Node3dChild';
+import {
+    Node3dChildFromJSON,
+    Node3dChildFromJSONTyped,
+    Node3dChildToJSON,
+    Node3dChildToJSONTyped,
+} from './Node3dChild';
 import type { Node3d } from './Node3d';
 import {
     Node3dFromJSON,
@@ -22,15 +29,16 @@ import {
 } from './Node3d';
 
 /**
- * Append a child node to a 3D group node and return the updated node.
+ * Append a child node, sprite or sprite group to a 3D group node and return
+ * the updated node.
  * @export
  * @interface Node3dAddChildRequest
  */
 export interface Node3dAddChildRequest {
     /**
-     * The child to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    child: Node3d;
+    child: Node3dChild;
     /**
      * The node to update.
      */
@@ -62,7 +70,7 @@ export function Node3dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'child': Node3dFromJSON(json['child']),
+        'child': Node3dChildFromJSON(json['child']),
         'node': Node3dFromJSON(json['node']),
     };
 }
@@ -84,7 +92,7 @@ export function Node3dAddChildRequestToJSONTyped(value?: Node3dAddChildRequest |
 
     return {
         
-        'child': Node3dToJSON(value['child']),
+        'child': Node3dChildToJSON(value['child']),
         'node': Node3dToJSON(value['node']),
     };
 }

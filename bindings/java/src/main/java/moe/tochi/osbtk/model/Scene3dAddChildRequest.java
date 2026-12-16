@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.Node3dChild;
 import moe.tochi.osbtk.model.Scene3d;
 
 import com.google.gson.Gson;
@@ -49,14 +49,14 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Scene3d.addChild&#x60; request: append a node to a scene&#39;s root list.
+ * A &#x60;Scene3d.addChild&#x60; request: append a child node, sprite or group to a scene&#39;s root list.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Scene3dAddChildRequest {
   public static final String SERIALIZED_NAME_CHILD = "child";
   @SerializedName(SERIALIZED_NAME_CHILD)
   @javax.annotation.Nonnull
-  private Node3d child;
+  private Node3dChild child;
 
   public static final String SERIALIZED_NAME_SCENE = "scene";
   @SerializedName(SERIALIZED_NAME_SCENE)
@@ -72,26 +72,26 @@ public class Scene3dAddChildRequest {
    * @param child the child value
    * @param scene the scene value
    */
-  public Scene3dAddChildRequest(Node3d child, Scene3d scene) {
+  public Scene3dAddChildRequest(Node3dChild child, Scene3d scene) {
     this.child = java.util.Objects.requireNonNull(child, "child");
     this.scene = java.util.Objects.requireNonNull(scene, "scene");
   }
 
-  public Scene3dAddChildRequest child(@javax.annotation.Nonnull Node3d child) {
+  public Scene3dAddChildRequest child(@javax.annotation.Nonnull Node3dChild child) {
     this.child = child;
     return this;
   }
 
   /**
-   * The node to append.
+   * The child node, storyboard sprite or storyboard layer/group to append.
    * @return child
    */
   @javax.annotation.Nonnull
-  public Node3d getChild() {
+  public Node3dChild getChild() {
     return child;
   }
 
-  public void setChild(@javax.annotation.Nonnull Node3d child) {
+  public void setChild(@javax.annotation.Nonnull Node3dChild child) {
     this.child = child;
   }
 
@@ -193,7 +193,7 @@ public class Scene3dAddChildRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `child`
-      Node3d.validateJsonElement(jsonObj.get("child"));
+      Node3dChild.validateJsonElement(jsonObj.get("child"));
       // validate the required field `scene`
       Scene3d.validateJsonElement(jsonObj.get("scene"));
   }

@@ -24,6 +24,11 @@ import {
     Node2dAddChildRequestToJSON,
 } from '../models/Node2dAddChildRequest';
 import {
+    type Node2dAddChildrenRequest,
+    Node2dAddChildrenRequestFromJSON,
+    Node2dAddChildrenRequestToJSON,
+} from '../models/Node2dAddChildrenRequest';
+import {
     type Node2dCreateRequest,
     Node2dCreateRequestFromJSON,
     Node2dCreateRequestToJSON,
@@ -44,6 +49,13 @@ export interface ApiNode2dAPIAddChildRequest {
      * 
      */
     node2dAddChildRequest: Node2dAddChildRequest;
+}
+
+export interface ApiNode2dAPIAddChildrenRequest {
+    /**
+     * 
+     */
+    node2dAddChildrenRequest: Node2dAddChildrenRequest;
 }
 
 export interface ApiNode2dAPICreateRequest {
@@ -95,8 +107,8 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child node to a 2D group node and return the updated node.
-     * Append a child node to a 2D group node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
+     * Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
      */
     protected async _addChildRaw(requestParameters: ApiNode2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -106,11 +118,60 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child node to a 2D group node and return the updated node.
-     * Append a child node to a 2D group node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
+     * Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
      */
     async addChild(node2dAddChildRequest: Node2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
         const response = await this._addChildRaw({ node2dAddChildRequest: node2dAddChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for addChildren without sending the request
+     */
+    protected async _addChildrenRequestOpts(requestParameters: ApiNode2dAPIAddChildrenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node2dAddChildrenRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node2dAddChildrenRequest',
+                'Required parameter "node2dAddChildrenRequest" was null or undefined when calling addChildren().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Node2d.addChildren`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node2dAddChildrenRequestToJSON(requestParameters['node2dAddChildrenRequest']),
+        };
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+     */
+    protected async _addChildrenRaw(requestParameters: ApiNode2dAPIAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._addChildrenRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+     */
+    async addChildren(node2dAddChildrenRequest: Node2dAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._addChildrenRaw({ node2dAddChildrenRequest: node2dAddChildrenRequest }, initOverrides);
         return await response.value();
     }
 

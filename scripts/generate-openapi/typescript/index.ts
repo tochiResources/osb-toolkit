@@ -20,6 +20,68 @@ import {
   protectTransport,
 } from './post-process';
 
+/** Makes the child oneOf unions dispatch by JSON shape instead of required-field guards. */
+function fixChildUnionModels(modelsDir: string): void {
+  const unions: { name: string; node: string; label: string }[] = [
+    { name: 'Node2dChild', node: 'Node2d', label: '2D' },
+    { name: 'Node3dChild', node: 'Node3d', label: '3D' },
+  ];
+  for (const union of unions) {
+    const path = join(modelsDir, `${union.name}.ts`);
+    let text: string;
+    try {
+      text = readFileSync(path, 'utf8');
+    } catch {
+      continue;
+    }
+    const fromMarker = `export function ${union.name}FromJSONTyped(json: any, ignoreDiscriminator: boolean): ${union.name} {`;
+    const toMarker = `export function ${union.name}ToJSONTyped(value?: ${union.name} | null, ignoreDiscriminator: boolean = false): any {`;
+    const fromStart = text.indexOf(fromMarker);
+    const toStart = text.indexOf(toMarker);
+    if (fromStart < 0 || toStart < 0) continue;
+    const fromEnd = text.indexOf('\n}\n', fromStart);
+    const toEnd = text.indexOf('\n}\n', toStart);
+    if (fromEnd < 0 || toEnd < 0) continue;
+    const fromBody = `${fromMarker}
+    if (json == null) {
+        return json;
+    }
+    if (typeof json !== 'object') {
+        return json;
+    }
+    if ('texturePath' in json) {
+        return StoryboardSpriteFromJSONTyped(json, true);
+    }
+    if ('sprites' in json || 'identifier' in json) {
+        return StoryboardLayerFromJSONTyped(json, true);
+    }
+    return ${union.node}FromJSONTyped(json, true);
+}`;
+    const toBody = `${toMarker}
+    if (value == null) {
+        return value;
+    }
+    if (typeof value !== 'object') {
+        return value;
+    }
+    if ('texturePath' in value) {
+        return StoryboardSpriteToJSON(value as StoryboardSprite);
+    }
+    if ('sprites' in value || 'identifier' in value) {
+        return StoryboardLayerToJSON(value as StoryboardLayer);
+    }
+    return ${union.node}ToJSON(value as ${union.node});
+}`;
+    text = `${text.slice(0, fromStart)}${fromBody}${text.slice(fromEnd + 3)}`;
+    const shiftedToStart = text.indexOf(toMarker);
+    const shiftedToEnd = text.indexOf('\n}\n', shiftedToStart);
+    if (shiftedToStart >= 0 && shiftedToEnd >= 0) {
+      text = `${text.slice(0, shiftedToStart)}${toBody}${text.slice(shiftedToEnd + 3)}`;
+    }
+    writeFileSync(path, text, 'utf8');
+  }
+}
+
 /** Generates the TypeScript SDK and normalizes its folder/barrel names. */
 export function generateTypeScript(): void {
   const out = mkdtempSync(join(tmpdir(), 'osbtk-ogen-ts-'));
@@ -73,6 +135,7 @@ export function generateTypeScript(): void {
       'utf8'
     );
     documentTypeScriptModels(join(targets.typescript, 'models'));
+    fixChildUnionModels(join(targets.typescript, 'models'));
     protectTransport(join(targets.typescript, 'api'));
     extendTypeScriptErrors(join(targets.typescript, 'runtime.ts'));
     emitTypeScriptClient();

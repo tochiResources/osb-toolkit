@@ -6,6 +6,7 @@ use utoipa::ToSchema;
 
 use crate::enums::OsbLayer;
 use crate::math::{Color4, Vector2, Vector3};
+use crate::storyboard::{StoryboardLayer, StoryboardSprite};
 use crate::storyboarding2d::{Scene2d, Timeline};
 
 /// A keyframed RGBA colour.
@@ -144,7 +145,7 @@ pub struct TransformTimeline3d {
 /// A sprite-only node (`sprite` plus optional sprite fields) remains the
 /// compatibility shape. Set `kind` or the corresponding primitive fields to
 /// build a group, line, triangle or mesh.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3d {
     /// The node's zero-based index among its parent's children (`0` for a root node).
@@ -342,6 +343,41 @@ impl Node3d {
     }
 }
 
+/// A child accepted by the 3D scene node operations (`addChild`/`addChildren`).
+///
+/// A generic storyboard sprite is converted into a 3D sprite node and a
+/// storyboard layer/group becomes a group node containing its converted
+/// sprites.
+#[allow(clippy::large_enum_variant)]
+#[derive(Debug, Clone, PartialEq, Serialize, ToSchema)]
+#[serde(untagged)]
+pub enum Node3dChild {
+    /// A generic storyboard sprite, converted into a 3D sprite node.
+    StoryboardSprite(StoryboardSprite),
+    /// A storyboard layer or sprite group, converted into a 3D group node.
+    StoryboardLayer(StoryboardLayer),
+    /// An existing 3D scene node.
+    Node3d(Node3d),
+}
+
+impl From<Node3d> for Node3dChild {
+    fn from(node: Node3d) -> Self {
+        Node3dChild::Node3d(node)
+    }
+}
+
+impl From<StoryboardSprite> for Node3dChild {
+    fn from(sprite: StoryboardSprite) -> Self {
+        Node3dChild::StoryboardSprite(sprite)
+    }
+}
+
+impl From<StoryboardLayer> for Node3dChild {
+    fn from(layer: StoryboardLayer) -> Self {
+        Node3dChild::StoryboardLayer(layer)
+    }
+}
+
 /// A keyframed 3D camera node (perspective or orthographic). Cameras extend
 /// nodes so they can carry a transform timeline, opacities and child nodes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
@@ -503,14 +539,25 @@ impl Scene3d {
     }
 }
 
-/// A `Scene3d.addChild` request: append a node to a scene's root list.
+/// A `Scene3d.addChild` request: append a child node, sprite or group to a
+/// scene's root list.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dAddChildRequest {
     /// The scene to update.
     pub scene: Scene3d,
-    /// The node to append.
-    pub child: Node3d,
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: Node3dChild,
+}
+
+/// A `Scene3d.addChildren` request: append several children to a scene's root list.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene3dAddChildrenRequest {
+    /// The scene to update.
+    pub scene: Scene3d,
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<Node3dChild>,
 }
 
 /// A `Scene3d.timeRange` request: read a scene's keyframed span.

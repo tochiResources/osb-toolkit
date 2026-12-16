@@ -21,20 +21,36 @@ public class Object2d
         new Object2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
-    /// Append a child to a 2D object node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
     /// </summary>
-    /// <param name="Child">The child to append.</param>
+    /// <param name="Child">The child node, storyboard sprite or storyboard layer/group to append.</param>
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 2D node</returns>
-    public static Model.Node2d AddChild(Model.Node2d Child, Model.Node2d Node) =>
+    public static Model.Node2d AddChild(Model.Node2dChild Child, Model.Node2d Node) =>
         AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
-    /// Append a child to a 2D object node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
     /// </summary>
-    /// <param name="options">Append a child node to a 2D group node and return the updated node.</param>
+    /// <param name="options">Append a child node, sprite or sprite group to a 2D group node and return the updated node.</param>
     /// <returns>The updated 2D node</returns>
     public static Model.Node2d AddChild(Node2dAddChildOptions options) => Api.AddChild(new Model.Node2dAddChildRequest(options.Child, options.Node));
+
+    /// <summary>
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    /// </summary>
+    /// <param name="Children">The child nodes, storyboard sprites and storyboard layers/groups to append.</param>
+    /// <param name="Node">The node to update.</param>
+    /// <returns>The updated 2D node with all children appended</returns>
+    public static Model.Node2d AddChildren(List<Model.Node2dChild> Children, Model.Node2d Node) =>
+        AddChildren(new Node2dAddChildrenOptions { Children = Children, Node = Node });
+
+    /// <summary>
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    /// </summary>
+    /// <param name="options">Append several child nodes, sprites and sprite groups to a 2D group node and return the updated node.</param>
+    /// <returns>The updated 2D node with all children appended</returns>
+    public static Model.Node2d AddChildren(Node2dAddChildrenOptions options) => Api.AddChildren(new Model.Node2dAddChildrenRequest(options.Children, options.Node));
 
     /// <summary>
     /// Sample a 2D object node's transform, opacity and color state at a time.

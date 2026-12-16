@@ -39,6 +39,11 @@ import {
     Scene2dAddChildRequestToJSON,
 } from '../models/Scene2dAddChildRequest';
 import {
+    type Scene2dAddChildrenRequest,
+    Scene2dAddChildrenRequestFromJSON,
+    Scene2dAddChildrenRequestToJSON,
+} from '../models/Scene2dAddChildrenRequest';
+import {
     type Scene2dAddTimelineRequest,
     Scene2dAddTimelineRequestFromJSON,
     Scene2dAddTimelineRequestToJSON,
@@ -84,6 +89,13 @@ export interface ApiScene2dAPIAddChildRequest {
      * 
      */
     scene2dAddChildRequest: Scene2dAddChildRequest;
+}
+
+export interface ApiScene2dAPIAddChildrenRequest {
+    /**
+     * 
+     */
+    scene2dAddChildrenRequest: Scene2dAddChildrenRequest;
 }
 
 export interface ApiScene2dAPIAddTimelineRequest {
@@ -177,8 +189,8 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child node to a 2D scene and return the updated scene.
-     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
      */
     protected async _addChildRaw(requestParameters: ApiScene2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -188,11 +200,60 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child node to a 2D scene and return the updated scene.
-     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
      */
     async addChild(scene2dAddChildRequest: Scene2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2d> {
         const response = await this._addChildRaw({ scene2dAddChildRequest: scene2dAddChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for addChildren without sending the request
+     */
+    protected async _addChildrenRequestOpts(requestParameters: ApiScene2dAPIAddChildrenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene2dAddChildrenRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene2dAddChildrenRequest',
+                'Required parameter "scene2dAddChildrenRequest" was null or undefined when calling addChildren().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.addChildren`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene2dAddChildrenRequestToJSON(requestParameters['scene2dAddChildrenRequest']),
+        };
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     */
+    protected async _addChildrenRaw(requestParameters: ApiScene2dAPIAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2d>> {
+        const requestOptions = await this._addChildrenRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     */
+    async addChildren(scene2dAddChildrenRequest: Scene2dAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2d> {
+        const response = await this._addChildrenRaw({ scene2dAddChildrenRequest: scene2dAddChildrenRequest }, initOverrides);
         return await response.value();
     }
 

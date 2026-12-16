@@ -11,20 +11,20 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Scene2dAddChildRequest : A `Scene2d.addChild` request: append a node to a scene's root.
+/// Scene2dAddChildRequest : A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scene2dAddChildRequest {
-    /// The node to append.
+    /// The child node, storyboard sprite or storyboard layer/group to append.
     #[serde(rename = "child")]
-    pub child: Box<models::Node2d>,
+    pub child: Box<models::Node2dChild>,
     /// The scene to update.
     #[serde(rename = "scene")]
     pub scene: Box<models::Scene2d>,
 }
 
 impl Scene2dAddChildRequest {
-    /// A `Scene2d.addChild` request: append a node to a scene's root.
-    pub fn new(child: models::Node2d, scene: models::Scene2d) -> Scene2dAddChildRequest {
+    /// A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
+    pub fn new(child: models::Node2dChild, scene: models::Scene2d) -> Scene2dAddChildRequest {
         Scene2dAddChildRequest {
             child: Box::new(child),
             scene: Box::new(scene),

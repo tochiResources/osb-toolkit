@@ -1022,22 +1022,22 @@ fn apply_transform(node: &mut Node2d, value: Option<&Value>) -> Result<(), Strin
     let Some(value) = value else {
         return Ok(());
     };
-    if let Some(channel) = value.get("position") {
+    if let Some(channel) = value.get("position").filter(|value| !value.is_null()) {
         node.position = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("scale") {
+    if let Some(channel) = value.get("scale").filter(|value| !value.is_null()) {
         node.scale = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("rotation") {
+    if let Some(channel) = value.get("rotation").filter(|value| !value.is_null()) {
         node.rotation = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("opacity") {
+    if let Some(channel) = value.get("opacity").filter(|value| !value.is_null()) {
         node.opacity = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("color") {
+    if let Some(channel) = value.get("color").filter(|value| !value.is_null()) {
         node.color = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("anchor") {
+    if let Some(channel) = value.get("anchor").filter(|value| !value.is_null()) {
         node.anchor = parse_channel(channel)?;
     }
     Ok(())

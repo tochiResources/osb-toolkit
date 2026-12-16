@@ -77,7 +77,7 @@ func main() {
 		panic(err)
 	}
 	node3dWithChild, _, err := client.Node3d.AddChild(ctx, options.Node3dAddChildOptions{
-		Child: *sprite3d,
+		Child: osbtk.Node3dAsNode3dChild(sprite3d),
 		Node:  *node3d,
 	})
 	if err != nil {
@@ -90,7 +90,7 @@ func main() {
 		panic(err)
 	}
 	object3dWithChild, _, err := client.Object3d.AddChild(ctx, options.Node3dAddChildOptions{
-		Child: *sprite3d,
+		Child: osbtk.Node3dAsNode3dChild(sprite3d),
 		Node:  *node3d,
 	})
 	if err != nil {

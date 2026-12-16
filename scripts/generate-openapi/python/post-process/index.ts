@@ -23,6 +23,108 @@ export function relaxCommandValues(modelsDir: string): void {
   }
 }
 
+/** Allows request models to accept raw branch models for oneOf child fields. */
+export function coerceChildUnionFields(modelsDir: string): void {
+  const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+    components: {
+      schemas: Record<
+        string,
+        {
+          required?: string[];
+          properties?: Record<string, any>;
+          oneOf?: any[];
+        }
+      >;
+    };
+  };
+  const snake = (name: string) =>
+    name
+      .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+      .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+      .toLowerCase();
+  const refName = (schema: any): string | undefined => schema?.$ref?.split('/').pop();
+  const unionBranches = (ref: string): string[] =>
+    (spec.components.schemas[ref]?.oneOf ?? [])
+      .map((part: any) => refName(part))
+      .filter((name: string | undefined): name is string => Boolean(name));
+  for (const [schemaName, schema] of Object.entries(spec.components.schemas)) {
+    if (!schemaName.endsWith('Request')) continue;
+    const unions: { field: string; union: string; branches: string[]; list: boolean }[] = [];
+    for (const [property, definition] of Object.entries(schema.properties ?? {})) {
+      const inner = definition?.oneOf?.find((part: any) => part.type !== 'null') ?? definition;
+      let ref = refName(inner);
+      let list = false;
+      if (
+        !ref &&
+        (Array.isArray(inner?.type) ? inner.type.includes('array') : inner?.type === 'array')
+      ) {
+        ref = refName(inner.items);
+        list = true;
+      }
+      if (!ref) continue;
+      const branches = unionBranches(ref);
+      if (branches.length === 0) continue;
+      unions.push({ field: snake(property), union: ref, branches, list });
+    }
+    if (unions.length === 0) continue;
+    const path = join(modelsDir, `${snake(schemaName)}.py`);
+    let text: string;
+    try {
+      text = readFileSync(path, 'utf8');
+    } catch {
+      continue;
+    }
+    if (text.includes('coerce_child_union')) continue;
+    for (const union of unions) {
+      const needed = [union.union, ...union.branches];
+      for (const type of needed) {
+        const importLine = `from osbtk.models.${snake(type)} import ${type}`;
+        if (!text.includes(importLine)) {
+          text = `${text.replace(/\nclass /, `\n${importLine}\nclass `)}`;
+        }
+      }
+    }
+    if (/from pydantic import ([^\n]+)/.test(text)) {
+      text = text.replace(/from pydantic import ([^\n]+)/, (match, imports) =>
+        /\bfield_validator\b/.test(imports)
+          ? match
+          : `from pydantic import ${imports}, field_validator`
+      );
+    }
+    const validators = unions
+      .map(union => {
+        if (union.list) {
+          return `    @field_validator(${JSON.stringify(union.field)}, mode='before')
+    @classmethod
+    def _coerce_child_union_${union.field}(cls, value):
+        if value is None:
+            return value
+        return [
+            item
+            if isinstance(item, ${union.union}) or not isinstance(item, (${union.branches.join(', ')}))
+            else ${union.union}(item)
+            for item in value
+        ]
+`;
+        }
+        return `    @field_validator(${JSON.stringify(union.field)}, mode='before')
+    @classmethod
+    def _coerce_child_union_${union.field}(cls, value):
+        if value is None or isinstance(value, ${union.union}):
+            return value
+        if isinstance(value, (${union.branches.join(', ')})):
+            return ${union.union}(value)
+        return value
+`;
+      })
+      .join('\n');
+    const marker = /^    def (?:__init__|to_str)\(/m;
+    if (!marker.test(text)) continue;
+    text = text.replace(marker, `${validators}\n$&`);
+    writeFileSync(path, text, 'utf8');
+  }
+}
+
 /** Adds a positional `CubicBezierEasing(x1, y1, x2, y2, amplify?)` constructor. */
 export function addCubicBezierConstructor(modelsDir: string): void {
   const path = join(modelsDir, 'cubic_bezier_easing.py');

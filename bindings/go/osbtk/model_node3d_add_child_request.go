@@ -19,10 +19,10 @@ import (
 // checks if the Node3dAddChildRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Node3dAddChildRequest{}
 
-// Node3dAddChildRequest Append a child node to a 3D group node and return the updated node.
+// Node3dAddChildRequest Append a child node, sprite or sprite group to a 3D group node and return the updated node.
 type Node3dAddChildRequest struct {
-	// The child to append.
-	Child Node3d `json:"child"`
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child Node3dChild `json:"child"`
 	// The node to update.
 	Node Node3d `json:"node"`
 }
@@ -33,7 +33,7 @@ type _Node3dAddChildRequest Node3dAddChildRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNode3dAddChildRequest(child Node3d, node Node3d) *Node3dAddChildRequest {
+func NewNode3dAddChildRequest(child Node3dChild, node Node3d) *Node3dAddChildRequest {
 	this := Node3dAddChildRequest{}
 	this.Child = child
 	this.Node = node
@@ -49,9 +49,9 @@ func NewNode3dAddChildRequestWithDefaults() *Node3dAddChildRequest {
 }
 
 // GetChild returns the Child field value
-func (o *Node3dAddChildRequest) GetChild() Node3d {
+func (o *Node3dAddChildRequest) GetChild() Node3dChild {
 	if o == nil {
-		var ret Node3d
+		var ret Node3dChild
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Node3dAddChildRequest) GetChild() Node3d {
 
 // GetChildOk returns a tuple with the Child field value
 // and a boolean to check if the value has been set.
-func (o *Node3dAddChildRequest) GetChildOk() (*Node3d, bool) {
+func (o *Node3dAddChildRequest) GetChildOk() (*Node3dChild, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *Node3dAddChildRequest) GetChildOk() (*Node3d, bool) {
 }
 
 // SetChild sets field value
-func (o *Node3dAddChildRequest) SetChild(v Node3d) {
+func (o *Node3dAddChildRequest) SetChild(v Node3dChild) {
 	o.Child = v
 }
 

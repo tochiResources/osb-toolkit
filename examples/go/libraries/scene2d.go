@@ -52,11 +52,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: *sprite, Scene: osbtk.Scene2d{Root: root}})
+	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: osbtk.Node2dAsNode2dChild(sprite), Scene: osbtk.Scene2d{Root: root}})
 	if err != nil {
 		panic(err)
 	}
-	withLine, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: *line, Scene: *withSprite})
+	withLine, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: osbtk.Node2dAsNode2dChild(line), Scene: *withSprite})
 	if err != nil {
 		panic(err)
 	}

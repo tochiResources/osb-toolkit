@@ -110,7 +110,35 @@ function pythonType(property: { name: string; property: any; required: boolean }
   return optional && !base.startsWith('Optional[') ? `Optional[${base}]` : base;
 }
 
+function pythonUnionBranches(contract: Contract, schema: any): string[] {
+  const inner = schema?.oneOf?.find((part: any) => part.type !== 'null') ?? schema;
+  const ref = refName(inner);
+  if (!ref) return [];
+  const target = contract.schemas[ref];
+  if (!Array.isArray(target?.oneOf)) return [];
+  return target.oneOf
+    .map((part: any) => refName(part))
+    .filter((name: string | undefined): name is string => Boolean(name));
+}
+
+function pythonSchemaRefs(contract: Contract, schema: any): string[] {
+  if (!schema) return [];
+  const refs: string[] = [];
+  const inner = schema.oneOf?.find((part: any) => part.type !== 'null') ?? schema;
+  const ref = refName(inner);
+  if (ref) {
+    refs.push(ref);
+    for (const branch of pythonUnionBranches(contract, schema)) refs.push(branch);
+  }
+  const types = Array.isArray(inner.type) ? inner.type : [inner.type];
+  if (types.includes('array') && inner.items) {
+    refs.push(...pythonSchemaRefs(contract, inner.items));
+  }
+  return refs;
+}
+
 function pythonOptionType(
+  contract: Contract,
   option: OptionModel,
   property: { name: string; schema: any; required: boolean }
 ): string {
@@ -125,6 +153,22 @@ function pythonOptionType(
     property.name === 'cubicBezier'
   ) {
     return 'Optional[Union[CubicBezierEasing, List[float]]]';
+  }
+  const inner =
+    property.schema?.oneOf?.find((part: any) => part.type !== 'null') ?? property.schema;
+  const types = Array.isArray(inner?.type) ? inner.type : [inner?.type];
+  const branches = pythonUnionBranches(contract, property.schema);
+  if (branches.length > 0) {
+    const union = `Union[${branches.join(', ')}]`;
+    return property.required ? union : `Optional[${union}]`;
+  }
+  if (types.includes('array') && inner?.items) {
+    const itemBranches = pythonUnionBranches(contract, inner.items);
+    if (itemBranches.length > 0) {
+      const item = `Union[${itemBranches.join(', ')}]`;
+      const value = `List[${item}]`;
+      return property.required ? value : `Optional[${value}]`;
+    }
   }
   return pythonType({
     name: property.name,
@@ -169,6 +213,7 @@ function emitPythonOptions(dir: string, contract: Contract): void {
   for (const option of contract.options.values()) {
     for (const property of option.properties) {
       for (const ref of property.refs) refs.add(ref);
+      for (const ref of pythonSchemaRefs(contract, property.schema)) refs.add(ref);
     }
   }
   const fieldNames = new Map<string, string>();
@@ -183,7 +228,7 @@ function emitPythonOptions(dir: string, contract: Contract): void {
     .map(option => {
       const properties = orderedProperties(option)
         .map(property => {
-          const type = pythonOptionType(option, {
+          const type = pythonOptionType(contract, option, {
             name: property.name,
             schema: property.schema,
             required: property.required,
@@ -715,7 +760,7 @@ function emitPython(contract: Contract): void {
           const subset = overload.slice(0, arity);
           const parameters = subset
             .map(property => {
-              const type = pythonOptionType(option, {
+              const type = pythonOptionType(contract, option, {
                 name: property.name,
                 schema: property.schema,
                 required: property.required,

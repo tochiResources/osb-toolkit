@@ -9,7 +9,7 @@ use utoipa::ToSchema;
 
 use crate::enums::{Easing, OsbLayer, OsbOrigin};
 use crate::math::Vector2;
-use crate::storyboard::StoryboardCommand;
+use crate::storyboard::{StoryboardCommand, StoryboardLayer, StoryboardSprite};
 use crate::storyboarding3d::MeshFace;
 
 /// A keyframe with a scalar, vector or color value.
@@ -258,6 +258,41 @@ impl Node2d {
     }
 }
 
+/// A child accepted by the 2D scene node operations (`addChild`/`addChildren`).
+///
+/// A generic storyboard sprite is converted into a 2D sprite node and a
+/// storyboard layer/group becomes a group node containing its converted
+/// sprites.
+#[allow(clippy::large_enum_variant)]
+#[derive(Debug, Clone, PartialEq, Serialize, ToSchema)]
+#[serde(untagged)]
+pub enum Node2dChild {
+    /// A generic storyboard sprite, converted into a 2D sprite node.
+    StoryboardSprite(StoryboardSprite),
+    /// A storyboard layer or sprite group, converted into a 2D group node.
+    StoryboardLayer(StoryboardLayer),
+    /// An existing 2D scene node.
+    Node2d(Node2d),
+}
+
+impl From<Node2d> for Node2dChild {
+    fn from(node: Node2d) -> Self {
+        Node2dChild::Node2d(node)
+    }
+}
+
+impl From<StoryboardSprite> for Node2dChild {
+    fn from(sprite: StoryboardSprite) -> Self {
+        Node2dChild::StoryboardSprite(sprite)
+    }
+}
+
+impl From<StoryboardLayer> for Node2dChild {
+    fn from(layer: StoryboardLayer) -> Self {
+        Node2dChild::StoryboardLayer(layer)
+    }
+}
+
 /// A 2D camera node: pan, zoom, roll and anchor channels plus node-level
 /// animation, opacity, tint, timeline and children. Cameras extend nodes so
 /// they can be animated and composed like any other scene node.
@@ -365,14 +400,25 @@ pub struct Scene2dCreateNodeRequest {
     pub layer_handle: Option<usize>,
 }
 
-/// A `Scene2d.addChild` request: append a node to a scene's root.
+/// A `Scene2d.addChild` request: append a child node, sprite or group to a
+/// scene's root.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dAddChildRequest {
     /// The scene to update.
     pub scene: Scene2d,
-    /// The node to append.
-    pub child: Node2d,
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: Node2dChild,
+}
+
+/// A `Scene2d.addChildren` request: append several children to a scene's root.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dAddChildrenRequest {
+    /// The scene to update.
+    pub scene: Scene2d,
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<Node2dChild>,
 }
 
 /// A `Scene2d.timeRange` request: read a scene's keyframed span.

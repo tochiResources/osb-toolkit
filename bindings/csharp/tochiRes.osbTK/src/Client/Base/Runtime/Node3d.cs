@@ -21,20 +21,36 @@ public class Node3d
         new Node3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
-    /// Append a child node to a 3D group node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
     /// </summary>
-    /// <param name="Child">The child to append.</param>
+    /// <param name="Child">The child node, storyboard sprite or storyboard layer/group to append.</param>
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 3D node</returns>
-    public static Model.Node3d AddChild(Model.Node3d Child, Model.Node3d Node) =>
+    public static Model.Node3d AddChild(Model.Node3dChild Child, Model.Node3d Node) =>
         AddChild(new Node3dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
-    /// Append a child node to a 3D group node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
     /// </summary>
-    /// <param name="options">Append a child node to a 3D group node and return the updated node.</param>
+    /// <param name="options">Append a child node, sprite or sprite group to a 3D group node and return the updated node.</param>
     /// <returns>The updated 3D node</returns>
     public static Model.Node3d AddChild(Node3dAddChildOptions options) => Api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
+
+    /// <summary>
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+    /// </summary>
+    /// <param name="Children">The child nodes, storyboard sprites and storyboard layers/groups to append.</param>
+    /// <param name="Node">The node to update.</param>
+    /// <returns>The updated 3D node with all children appended</returns>
+    public static Model.Node3d AddChildren(List<Model.Node3dChild> Children, Model.Node3d Node) =>
+        AddChildren(new Node3dAddChildrenOptions { Children = Children, Node = Node });
+
+    /// <summary>
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+    /// </summary>
+    /// <param name="options">Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.</param>
+    /// <returns>The updated 3D node with all children appended</returns>
+    public static Model.Node3d AddChildren(Node3dAddChildrenOptions options) => Api.AddChildren(new Model.Node3dAddChildrenRequest(options.Children, options.Node));
 
     /// <summary>
     /// Create an empty 3D group node with an optional name and layer.

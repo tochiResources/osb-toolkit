@@ -21,20 +21,36 @@ public class Scene2d
         new Scene2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
-    /// Append a child node to a 2D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
     /// </summary>
-    /// <param name="Child">The node to append.</param>
+    /// <param name="Child">The child node, storyboard sprite or storyboard layer/group to append.</param>
     /// <param name="Scene">The scene to update.</param>
     /// <returns>The updated scene</returns>
-    public static Model.Scene2d AddChild(Model.Node2d Child, Model.Scene2d Scene) =>
+    public static Model.Scene2d AddChild(Model.Node2dChild Child, Model.Scene2d Scene) =>
         AddChild(new Scene2dAddChildOptions { Child = Child, Scene = Scene });
 
     /// <summary>
-    /// Append a child node to a 2D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
     /// </summary>
-    /// <param name="options">A `Scene2d.addChild` request: append a node to a scene's root.</param>
+    /// <param name="options">A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.</param>
     /// <returns>The updated scene</returns>
     public static Model.Scene2d AddChild(Scene2dAddChildOptions options) => Api.AddChild(new Model.Scene2dAddChildRequest(options.Child, options.Scene));
+
+    /// <summary>
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+    /// </summary>
+    /// <param name="Children">The child nodes, storyboard sprites and storyboard layers/groups to append.</param>
+    /// <param name="Scene">The scene to update.</param>
+    /// <returns>The updated scene with all children appended</returns>
+    public static Model.Scene2d AddChildren(List<Model.Node2dChild> Children, Model.Scene2d Scene) =>
+        AddChildren(new Scene2dAddChildrenOptions { Children = Children, Scene = Scene });
+
+    /// <summary>
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+    /// </summary>
+    /// <param name="options">A `Scene2d.addChildren` request: append several children to a scene's root.</param>
+    /// <returns>The updated scene with all children appended</returns>
+    public static Model.Scene2d AddChildren(Scene2dAddChildrenOptions options) => Api.AddChildren(new Model.Scene2dAddChildrenRequest(options.Children, options.Scene));
 
     /// <summary>
     /// Add a timeline context to a 2D scene and return the updated scene.

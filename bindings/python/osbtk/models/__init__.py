@@ -284,10 +284,14 @@ from osbtk.models.mesh3d_create_request import Mesh3dCreateRequest
 from osbtk.models.mesh_face import MeshFace
 from osbtk.models.node2d import Node2d
 from osbtk.models.node2d_add_child_request import Node2dAddChildRequest
+from osbtk.models.node2d_add_children_request import Node2dAddChildrenRequest
+from osbtk.models.node2d_child import Node2dChild
 from osbtk.models.node2d_create_request import Node2dCreateRequest
 from osbtk.models.node2d_time_range_request import Node2dTimeRangeRequest
 from osbtk.models.node3d import Node3d
 from osbtk.models.node3d_add_child_request import Node3dAddChildRequest
+from osbtk.models.node3d_add_children_request import Node3dAddChildrenRequest
+from osbtk.models.node3d_child import Node3dChild
 from osbtk.models.node3d_create_request import Node3dCreateRequest
 from osbtk.models.node3d_kind import Node3dKind
 from osbtk.models.node3d_time_range_request import Node3dTimeRangeRequest
@@ -354,6 +358,7 @@ from osbtk.models.scalar_result import ScalarResult
 from osbtk.models.scene import Scene
 from osbtk.models.scene2d import Scene2d
 from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
+from osbtk.models.scene2d_add_children_request import Scene2dAddChildrenRequest
 from osbtk.models.scene2d_add_timeline_request import Scene2dAddTimelineRequest
 from osbtk.models.scene2d_create_node_request import Scene2dCreateNodeRequest
 from osbtk.models.scene2d_generate_request import Scene2dGenerateRequest
@@ -361,6 +366,7 @@ from osbtk.models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from osbtk.models.scene2d_time_range_result import Scene2dTimeRangeResult
 from osbtk.models.scene3d import Scene3d
 from osbtk.models.scene3d_add_child_request import Scene3dAddChildRequest
+from osbtk.models.scene3d_add_children_request import Scene3dAddChildrenRequest
 from osbtk.models.scene3d_add_timeline_request import Scene3dAddTimelineRequest
 from osbtk.models.scene3d_generate_request import Scene3dGenerateRequest
 from osbtk.models.scene3d_time_range_request import Scene3dTimeRangeRequest

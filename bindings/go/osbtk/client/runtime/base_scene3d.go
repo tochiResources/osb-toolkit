@@ -15,15 +15,26 @@ func (c scene3dBase) api() *osbtk.Scene3dService {
 	return osbtk.StatelessAPI().Scene3dAPI
 }
 
-// AddChild: Append a child node to a 3D scene and return the updated scene.
+// AddChild: Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
 //
 // ctx: The request context.
-// options: A `Scene3d.addChild` request: append a node to a scene's root list.
+// options: A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
 //
 // returns: The updated scene
 func (c scene3dBase) AddChild(ctx context.Context, options osbClient.Scene3dAddChildOptions) (*osbtk.Scene3d, *http.Response, error) {
 	body := osbtk.NewScene3dAddChildRequest(options.Child, options.Scene)
 	return c.api().AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
+}
+
+// AddChildren: Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+//
+// ctx: The request context.
+// options: A `Scene3d.addChildren` request: append several children to a scene's root list.
+//
+// returns: The updated scene with all children appended
+func (c scene3dBase) AddChildren(ctx context.Context, options osbClient.Scene3dAddChildrenOptions) (*osbtk.Scene3d, *http.Response, error) {
+	body := osbtk.NewScene3dAddChildrenRequest(options.Children, options.Scene)
+	return c.api().AddChildren(ctx).Scene3dAddChildrenRequest(*body).Execute()
 }
 
 // AddTimeline: Add a timeline context to a 3D scene and return the updated scene.

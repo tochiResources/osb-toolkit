@@ -15,15 +15,26 @@ func (c object3dBase) api() *osbtk.Object3dService {
 	return osbtk.StatelessAPI().Object3dAPI
 }
 
-// AddChild: Append a child to a 3D object node and return the updated node.
+// AddChild: Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
 //
 // ctx: The request context.
-// options: Append a child node to a 3D group node and return the updated node.
+// options: Append a child node, sprite or sprite group to a 3D group node and return the updated node.
 //
 // returns: The updated 3D node
 func (c object3dBase) AddChild(ctx context.Context, options osbClient.Node3dAddChildOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewNode3dAddChildRequest(options.Child, options.Node)
 	return c.api().AddChild(ctx).Node3dAddChildRequest(*body).Execute()
+}
+
+// AddChildren: Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+//
+// ctx: The request context.
+// options: Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
+//
+// returns: The updated 3D node with all children appended
+func (c object3dBase) AddChildren(ctx context.Context, options osbClient.Node3dAddChildrenOptions) (*osbtk.Node3d, *http.Response, error) {
+	body := osbtk.NewNode3dAddChildrenRequest(options.Children, options.Node)
+	return c.api().AddChildren(ctx).Node3dAddChildrenRequest(*body).Execute()
 }
 
 // ParseGltf: Parse a glTF binary or text mesh into a 3D mesh node.

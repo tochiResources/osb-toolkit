@@ -2,14 +2,15 @@ import type { Configuration } from '../../../runtime';
 import type { Layer } from '../../runtime/Layer';
 import type { Scene2dAPI } from '../../../api/Scene2dAPI';
 import type { Node2d } from '../../../models/Node2d';
+import type { Node2dChild } from '../../../models/Node2dChild';
 import type { OsbLayer } from '../../../models/OsbLayer';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Scene2d as Scene2dModel } from '../../../models/Scene2d';
 import type { Scene2dTimeRangeResult } from '../../../models/Scene2dTimeRangeResult';
 import type { Storyboard } from '../../../models/Storyboard';
 import type { TimelineContext } from '../../../models/TimelineContext';
-import type { Line2dCreateOptions, Mesh2dCreateOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions } from '../../options';
-import { isLine2dCreateOptions, isMesh2dCreateOptions, isScene2dAddChildOptions, isScene2dAddTimelineOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions, isSprite2dCreateOptions, isTriangle2dCreateOptions } from '../../options';
+import type { Line2dCreateOptions, Mesh2dCreateOptions, Scene2dAddChildOptions, Scene2dAddChildrenOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions } from '../../options';
+import { isLine2dCreateOptions, isMesh2dCreateOptions, isScene2dAddChildOptions, isScene2dAddChildrenOptions, isScene2dAddTimelineOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions, isSprite2dCreateOptions, isTriangle2dCreateOptions } from '../../options';
 
 /**
  * The stateless osbClient `Scene2d` base client.
@@ -26,34 +27,65 @@ export class Scene2d {
     }
 
     /**
-     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
      *
-     * @param child The node to append.
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
      * @param scene The scene to update.
      *
      * @returns The updated scene
      */
-    static async addChild(child: Node2d, scene: Scene2dModel): Promise<Scene2dModel>;
+    static async addChild(child: Node2dChild, scene: Scene2dModel): Promise<Scene2dModel>;
     /**
-     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
      *
-     * @param options A `Scene2d.addChild` request: append a node to a scene's root.
+     * @param options A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
      *
      * @returns The updated scene
      */
     static async addChild(options: Scene2dAddChildOptions): Promise<Scene2dModel>;
     /**
-     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
      *
-     * @param options A `Scene2d.addChild` request: append a node to a scene's root.
+     * @param options A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
      *
      * @returns The updated scene
      */
-    static async addChild(optionsOrChild?: Scene2dAddChildOptions | Node2d, scene?: Scene2dModel): Promise<Scene2dModel> {
+    static async addChild(optionsOrChild?: Scene2dAddChildOptions | Node2dChild, scene?: Scene2dModel): Promise<Scene2dModel> {
         const options: Scene2dAddChildOptions = isScene2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, scene: scene } as Scene2dAddChildOptions);
         return this.api.addChild(options);
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     *
+     * @param children The child nodes, storyboard sprites and storyboard layers/groups to append.
+     * @param scene The scene to update.
+     *
+     * @returns The updated scene with all children appended
+     */
+    static async addChildren(children: Node2dChild[], scene: Scene2dModel): Promise<Scene2dModel>;
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     *
+     * @param options A `Scene2d.addChildren` request: append several children to a scene's root.
+     *
+     * @returns The updated scene with all children appended
+     */
+    static async addChildren(options: Scene2dAddChildrenOptions): Promise<Scene2dModel>;
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+     *
+     * @param options A `Scene2d.addChildren` request: append several children to a scene's root.
+     *
+     * @returns The updated scene with all children appended
+     */
+    static async addChildren(optionsOrChildren?: Scene2dAddChildrenOptions | Node2dChild[], scene?: Scene2dModel): Promise<Scene2dModel> {
+        const options: Scene2dAddChildrenOptions = isScene2dAddChildrenOptions(optionsOrChildren)
+            ? optionsOrChildren
+            : ({ children: optionsOrChildren, scene: scene } as Scene2dAddChildrenOptions);
+        return this.api.addChildren(options);
     }
 
     /**

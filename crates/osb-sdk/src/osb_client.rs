@@ -5307,29 +5307,57 @@ impl Mesh3dCreateOptions {
     }
 }
 
-/// Append a child node to a 2D group node and return the updated node.
+/// Append a child node, sprite or sprite group to a 2D group node and return the updated node.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dAddChildOptions {
-    /// The child to append.
-    pub child: models::Node2d,
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: models::Node2dChild,
     /// The node to update.
     pub node: models::Node2d,
 }
 
 impl Node2dAddChildOptions {
     /// Creates options with its required fields populated.
-    pub fn new(child: models::Node2d, node: models::Node2d) -> Self {
+    pub fn new(child: models::Node2dChild, node: models::Node2d) -> Self {
         Self { child, node }
     }
 }
 
-impl From<(models::Node2d, models::Node2d)> for Node2dAddChildOptions {
-    fn from(value: (models::Node2d, models::Node2d)) -> Self {
+impl From<(models::Node2dChild, models::Node2d)> for Node2dAddChildOptions {
+    fn from(value: (models::Node2dChild, models::Node2d)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
             child: value0,
+            node: value1,
+        }
+    }
+}
+
+/// Append several child nodes, sprites and sprite groups to a 2D group node and return the updated node.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<models::Node2dChild>,
+    /// The node to update.
+    pub node: models::Node2d,
+}
+
+impl Node2dAddChildrenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(children: Vec<models::Node2dChild>, node: models::Node2d) -> Self {
+        Self { children, node }
+    }
+}
+
+impl From<(Vec<models::Node2dChild>, models::Node2d)> for Node2dAddChildrenOptions {
+    fn from(value: (Vec<models::Node2dChild>, models::Node2d)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            children: value0,
             node: value1,
         }
     }
@@ -5381,29 +5409,57 @@ impl From<(models::Node2d,)> for Node2dTimeRangeOptions {
     }
 }
 
-/// Append a child node to a 3D group node and return the updated node.
+/// Append a child node, sprite or sprite group to a 3D group node and return the updated node.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dAddChildOptions {
-    /// The child to append.
-    pub child: models::Node3d,
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: models::Node3dChild,
     /// The node to update.
     pub node: models::Node3d,
 }
 
 impl Node3dAddChildOptions {
     /// Creates options with its required fields populated.
-    pub fn new(child: models::Node3d, node: models::Node3d) -> Self {
+    pub fn new(child: models::Node3dChild, node: models::Node3d) -> Self {
         Self { child, node }
     }
 }
 
-impl From<(models::Node3d, models::Node3d)> for Node3dAddChildOptions {
-    fn from(value: (models::Node3d, models::Node3d)) -> Self {
+impl From<(models::Node3dChild, models::Node3d)> for Node3dAddChildOptions {
+    fn from(value: (models::Node3dChild, models::Node3d)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
             child: value0,
+            node: value1,
+        }
+    }
+}
+
+/// Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<models::Node3dChild>,
+    /// The node to update.
+    pub node: models::Node3d,
+}
+
+impl Node3dAddChildrenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(children: Vec<models::Node3dChild>, node: models::Node3d) -> Self {
+        Self { children, node }
+    }
+}
+
+impl From<(Vec<models::Node3dChild>, models::Node3d)> for Node3dAddChildrenOptions {
+    fn from(value: (Vec<models::Node3dChild>, models::Node3d)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            children: value0,
             node: value1,
         }
     }
@@ -6137,29 +6193,57 @@ impl SampleWriteOsbOptions {
     }
 }
 
-/// A `Scene2d.addChild` request: append a node to a scene's root.
+/// A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dAddChildOptions {
-    /// The node to append.
-    pub child: models::Node2d,
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: models::Node2dChild,
     /// The scene to update.
     pub scene: models::Scene2d,
 }
 
 impl Scene2dAddChildOptions {
     /// Creates options with its required fields populated.
-    pub fn new(child: models::Node2d, scene: models::Scene2d) -> Self {
+    pub fn new(child: models::Node2dChild, scene: models::Scene2d) -> Self {
         Self { child, scene }
     }
 }
 
-impl From<(models::Node2d, models::Scene2d)> for Scene2dAddChildOptions {
-    fn from(value: (models::Node2d, models::Scene2d)) -> Self {
+impl From<(models::Node2dChild, models::Scene2d)> for Scene2dAddChildOptions {
+    fn from(value: (models::Node2dChild, models::Scene2d)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
             child: value0,
+            scene: value1,
+        }
+    }
+}
+
+/// A `Scene2d.addChildren` request: append several children to a scene's root.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<models::Node2dChild>,
+    /// The scene to update.
+    pub scene: models::Scene2d,
+}
+
+impl Scene2dAddChildrenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(children: Vec<models::Node2dChild>, scene: models::Scene2d) -> Self {
+        Self { children, scene }
+    }
+}
+
+impl From<(Vec<models::Node2dChild>, models::Scene2d)> for Scene2dAddChildrenOptions {
+    fn from(value: (Vec<models::Node2dChild>, models::Scene2d)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            children: value0,
             scene: value1,
         }
     }
@@ -6266,29 +6350,57 @@ impl From<(models::Scene2d,)> for Scene2dTimeRangeOptions {
     }
 }
 
-/// A `Scene3d.addChild` request: append a node to a scene's root list.
+/// A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dAddChildOptions {
-    /// The node to append.
-    pub child: models::Node3d,
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: models::Node3dChild,
     /// The scene to update.
     pub scene: models::Scene3d,
 }
 
 impl Scene3dAddChildOptions {
     /// Creates options with its required fields populated.
-    pub fn new(child: models::Node3d, scene: models::Scene3d) -> Self {
+    pub fn new(child: models::Node3dChild, scene: models::Scene3d) -> Self {
         Self { child, scene }
     }
 }
 
-impl From<(models::Node3d, models::Scene3d)> for Scene3dAddChildOptions {
-    fn from(value: (models::Node3d, models::Scene3d)) -> Self {
+impl From<(models::Node3dChild, models::Scene3d)> for Scene3dAddChildOptions {
+    fn from(value: (models::Node3dChild, models::Scene3d)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
             child: value0,
+            scene: value1,
+        }
+    }
+}
+
+/// A `Scene3d.addChildren` request: append several children to a scene's root list.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene3dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<models::Node3dChild>,
+    /// The scene to update.
+    pub scene: models::Scene3d,
+}
+
+impl Scene3dAddChildrenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(children: Vec<models::Node3dChild>, scene: models::Scene3d) -> Self {
+        Self { children, scene }
+    }
+}
+
+impl From<(Vec<models::Node3dChild>, models::Scene3d)> for Scene3dAddChildrenOptions {
+    fn from(value: (Vec<models::Node3dChild>, models::Scene3d)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            children: value0,
             scene: value1,
         }
     }
@@ -10464,12 +10576,24 @@ impl Mesh3d {
 pub struct Node2d;
 
 impl Node2d {
-    /// Append a child node to a 2D group node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
     pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
         let options: Node2dAddChildOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("Node2d.addChild"));
+        }
+        crate::client::call::<models::Node2d>(request)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+    pub fn add_children(
+        options: impl Into<Node2dAddChildrenOptions>,
+    ) -> Result<models::Node2d, Error> {
+        let options: Node2dAddChildrenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Node2d.addChildren"));
         }
         crate::client::call::<models::Node2d>(request)
     }
@@ -10501,12 +10625,24 @@ impl Node2d {
 pub struct Node3d;
 
 impl Node3d {
-    /// Append a child node to a 3D group node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
     pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
         let options: Node3dAddChildOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("Node3d.addChild"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+    pub fn add_children(
+        options: impl Into<Node3dAddChildrenOptions>,
+    ) -> Result<models::Node3d, Error> {
+        let options: Node3dAddChildrenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Node3d.addChildren"));
         }
         crate::client::call::<models::Node3d>(request)
     }
@@ -10538,12 +10674,24 @@ impl Node3d {
 pub struct Object2d;
 
 impl Object2d {
-    /// Append a child to a 2D object node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
     pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
         let options: Node2dAddChildOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("Object2d.addChild"));
+        }
+        crate::client::call::<models::Node2d>(request)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node2dAddChildrenOptions>,
+    ) -> Result<models::Node2d, Error> {
+        let options: Node2dAddChildrenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object2d.addChildren"));
         }
         crate::client::call::<models::Node2d>(request)
     }
@@ -10565,12 +10713,24 @@ impl Object2d {
 pub struct Object3d;
 
 impl Object3d {
-    /// Append a child to a 3D object node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
     pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
         let options: Node3dAddChildOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("Object3d.addChild"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node3dAddChildrenOptions>,
+    ) -> Result<models::Node3d, Error> {
+        let options: Node3dAddChildrenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object3d.addChildren"));
         }
         crate::client::call::<models::Node3d>(request)
     }
@@ -11050,13 +11210,25 @@ impl Procedural {
 pub struct Scene2d;
 
 impl Scene2d {
-    /// Append a child node to a 2D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
     pub fn add_child(options: impl Into<Scene2dAddChildOptions>) -> Result<models::Scene2d, Error> {
         let options: Scene2dAddChildOptions = options.into();
         crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {
             child: Box::new(options.child),
             scene: Box::new(options.scene),
         })
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+    pub fn add_children(
+        options: impl Into<Scene2dAddChildrenOptions>,
+    ) -> Result<models::Scene2d, Error> {
+        let options: Scene2dAddChildrenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scene2d.addChildren"));
+        }
+        crate::client::call::<models::Scene2d>(request)
     }
 
     /// Add a timeline context to a 2D scene and return the updated scene.
@@ -11150,13 +11322,25 @@ impl Scene2d {
 pub struct Scene3d;
 
 impl Scene3d {
-    /// Append a child node to a 3D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
     pub fn add_child(options: impl Into<Scene3dAddChildOptions>) -> Result<models::Scene3d, Error> {
         let options: Scene3dAddChildOptions = options.into();
         crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {
             child: Box::new(options.child),
             scene: Box::new(options.scene),
         })
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+    pub fn add_children(
+        options: impl Into<Scene3dAddChildrenOptions>,
+    ) -> Result<models::Scene3d, Error> {
+        let options: Scene3dAddChildrenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scene3d.addChildren"));
+        }
+        crate::client::call::<models::Scene3d>(request)
     }
 
     /// Add a timeline context to a 3D scene and return the updated scene.

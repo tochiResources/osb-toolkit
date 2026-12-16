@@ -1,16 +1,20 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Node2dChild;
+import moe.tochi.osbtk.model.StoryboardLayer;
+import moe.tochi.osbtk.model.StoryboardSprite;
 import java.util.List;
 
 /**
- * Append a child node to a 2D group node and return the updated node.
+ * Append a child node, sprite or sprite group to a 2D group node and return
+ * the updated node.
  */
 public final class Node2dAddChildOptions {
     /**
-     * The child to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    public final Node2d child;
+    public final Node2dChild child;
     /**
      * The node to update.
      */
@@ -24,7 +28,7 @@ public final class Node2dAddChildOptions {
     /**
      * Creates options for `Node2dAddChildOptions` with positional values.
      */
-    public Node2dAddChildOptions(Node2d child, Node2d node) {
+    public Node2dAddChildOptions(Node2dChild child, Node2d node) {
         java.util.Objects.requireNonNull(child, "child");
         java.util.Objects.requireNonNull(node, "node");
         this.child = child;
@@ -44,14 +48,38 @@ public final class Node2dAddChildOptions {
      * Builder for {@link Node2dAddChildOptions}.
      */
     public static final class Builder {
-        private Node2d child;
+        private Node2dChild child;
         private Node2d node;
 
         /**
-         * The child to append.
+         * The child node, storyboard sprite or storyboard layer/group to append.
+         */
+        public Builder child(Node2dChild value) {
+            this.child = value;
+            return this;
+        }
+
+        /**
+         * The child node, storyboard sprite or storyboard layer/group to append.
+         */
+        public Builder child(StoryboardSprite value) {
+            this.child = new Node2dChild(value);
+            return this;
+        }
+
+        /**
+         * The child node, storyboard sprite or storyboard layer/group to append.
+         */
+        public Builder child(StoryboardLayer value) {
+            this.child = new Node2dChild(value);
+            return this;
+        }
+
+        /**
+         * The child node, storyboard sprite or storyboard layer/group to append.
          */
         public Builder child(Node2d value) {
-            this.child = value;
+            this.child = new Node2dChild(value);
             return this;
         }
 

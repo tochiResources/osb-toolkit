@@ -137,6 +137,17 @@ function javaMethodDoc(
   return `${lines.join('\n')}\n`;
 }
 
+function javaUnionBranches(contract: Contract, property: any): string[] {
+  const inner = property?.oneOf?.find((part: any) => part.type !== 'null') ?? property;
+  const ref = refName(inner);
+  if (!ref) return [];
+  const schema = contract.schemas[ref];
+  if (!Array.isArray(schema?.oneOf)) return [];
+  return schema.oneOf
+    .map((part: any) => refName(part))
+    .filter((name: string | undefined): name is string => Boolean(name));
+}
+
 function emitJavaOptions(dir: string, contract: Contract): void {
   for (const option of contract.options.values()) {
     if (option.properties.length === 0) continue;
@@ -144,6 +155,7 @@ function emitJavaOptions(dir: string, contract: Contract): void {
     const models = new Set<string>();
     for (const property of option.properties) {
       for (const ref of property.refs) models.add(ref);
+      for (const branch of javaUnionBranches(contract, property.schema)) models.add(branch);
     }
     const imports = [
       ...[...models].sort().map(type => `import moe.tochi.osbtk.model.${type};`),
@@ -182,10 +194,18 @@ function emitJavaOptions(dir: string, contract: Contract): void {
           property: property.schema,
           required: property.required,
         });
-        return `${javaDoc(
+        const main = `${javaDoc(
           property.description ?? `The \`${property.name}\` value.`,
           '        '
         )}        public Builder ${property.name}(${type} value) {\n            this.${property.name} = value;\n            return this;\n        }`;
+        const branches = javaUnionBranches(contract, property.schema).map(
+          branch =>
+            `${javaDoc(
+              property.description ?? `The \`${property.name}\` value.`,
+              '        '
+            )}        public Builder ${property.name}(${branch} value) {\n            this.${property.name} = new ${type}(value);\n            return this;\n        }`
+        );
+        return [main, ...branches].join('\n\n');
       })
       .join('\n\n');
     const required = option.properties
@@ -783,8 +803,17 @@ function emitJava(contract: Contract): void {
           const start = requiredCount === 0 ? 0 : requiredCount;
           for (let arity = start; arity <= order.length; arity++) {
             const subset = order.slice(0, arity);
-            const parameters = subset
-              .map(property => {
+            let combos: { property: OptionProperty; type: string }[][] = [[]];
+            for (const property of subset) {
+              const branches = javaUnionBranches(contract, property.schema);
+              if (branches.length > 0) {
+                combos = combos.flatMap(combo =>
+                  branches.map(branch => [
+                    ...combo,
+                    { property, type: `moe.tochi.osbtk.model.${branch}` },
+                  ])
+                );
+              } else {
                 const rawType = javaType({
                   name: property.name,
                   property: property.schema,
@@ -794,26 +823,33 @@ function emitJava(contract: Contract): void {
                   new RegExp(`\\b${tag}\\b`, 'g'),
                   `moe.tochi.osbtk.model.${tag}`
                 );
-                return `${type} ${property.name}`;
-              })
-              .join(', ');
-            const setters = subset.map(property => `.${property.name}(${property.name})`).join('');
-            const invocation = `${name}(${option.name}.builder()${setters}.build());`;
-            const body =
-              result === 'void' ? `        ${invocation}` : `        return ${invocation}`;
-            const doc = javaMethodDoc(
-              tag,
-              op,
-              option,
-              subset.map(property => ({
-                name: property.name,
-                description: parameterDescription(property),
-              })),
-              result !== 'void'
-            );
-            overloads.push(
-              `${doc}    public ${result} ${name}(${parameters}) throws ApiException {\n${body}\n    }`
-            );
+                combos = combos.map(combo => [...combo, { property, type }]);
+              }
+            }
+            for (const combo of combos) {
+              const parameters = combo
+                .map(entry => `${entry.type} ${entry.property.name}`)
+                .join(', ');
+              const setters = combo
+                .map(entry => `.${entry.property.name}(${entry.property.name})`)
+                .join('');
+              const invocation = `${name}(${option.name}.builder()${setters}.build());`;
+              const body =
+                result === 'void' ? `        ${invocation}` : `        return ${invocation}`;
+              const doc = javaMethodDoc(
+                tag,
+                op,
+                option,
+                subset.map(property => ({
+                  name: property.name,
+                  description: parameterDescription(property),
+                })),
+                result !== 'void'
+              );
+              overloads.push(
+                `${doc}    public ${result} ${name}(${parameters}) throws ApiException {\n${body}\n    }`
+              );
+            }
           }
         }
         const docParams =

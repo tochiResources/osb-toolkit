@@ -72,7 +72,7 @@ func main() {
 		panic(err)
 	}
 	node2dWithChild, _, err := client.Node2d.AddChild(ctx, options.Node2dAddChildOptions{
-		Child: *sprite2d,
+		Child: osbtk.Node2dAsNode2dChild(sprite2d),
 		Node:  *node2d,
 	})
 	if err != nil {
@@ -85,7 +85,7 @@ func main() {
 		panic(err)
 	}
 	object2dWithChild, _, err := client.Object2d.AddChild(ctx, options.Node2dAddChildOptions{
-		Child: *sprite2d,
+		Child: osbtk.Node2dAsNode2dChild(sprite2d),
 		Node:  *node2d,
 	})
 	if err != nil {

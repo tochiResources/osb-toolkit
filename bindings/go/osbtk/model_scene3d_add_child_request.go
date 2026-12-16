@@ -19,10 +19,10 @@ import (
 // checks if the Scene3dAddChildRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Scene3dAddChildRequest{}
 
-// Scene3dAddChildRequest A `Scene3d.addChild` request: append a node to a scene's root list.
+// Scene3dAddChildRequest A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
 type Scene3dAddChildRequest struct {
-	// The node to append.
-	Child Node3d `json:"child"`
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child Node3dChild `json:"child"`
 	// The scene to update.
 	Scene Scene3d `json:"scene"`
 }
@@ -33,7 +33,7 @@ type _Scene3dAddChildRequest Scene3dAddChildRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScene3dAddChildRequest(child Node3d, scene Scene3d) *Scene3dAddChildRequest {
+func NewScene3dAddChildRequest(child Node3dChild, scene Scene3d) *Scene3dAddChildRequest {
 	this := Scene3dAddChildRequest{}
 	this.Child = child
 	this.Scene = scene
@@ -49,9 +49,9 @@ func NewScene3dAddChildRequestWithDefaults() *Scene3dAddChildRequest {
 }
 
 // GetChild returns the Child field value
-func (o *Scene3dAddChildRequest) GetChild() Node3d {
+func (o *Scene3dAddChildRequest) GetChild() Node3dChild {
 	if o == nil {
-		var ret Node3d
+		var ret Node3dChild
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Scene3dAddChildRequest) GetChild() Node3d {
 
 // GetChildOk returns a tuple with the Child field value
 // and a boolean to check if the value has been set.
-func (o *Scene3dAddChildRequest) GetChildOk() (*Node3d, bool) {
+func (o *Scene3dAddChildRequest) GetChildOk() (*Node3dChild, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *Scene3dAddChildRequest) GetChildOk() (*Node3d, bool) {
 }
 
 // SetChild sets field value
-func (o *Scene3dAddChildRequest) SetChild(v Node3d) {
+func (o *Scene3dAddChildRequest) SetChild(v Node3dChild) {
 	o.Child = v
 }
 

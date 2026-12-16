@@ -2333,17 +2333,32 @@ type Mesh3dCreateOptions struct {
 	Name *string
 }
 
-// Append a child node to a 2D group node and return the updated node.
+// Append a child node, sprite or sprite group to a 2D group node and return
+// the updated node.
 type Node2dAddChildOptions struct {
-	// The child to append.
-	Child osbtk.Node2d
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child osbtk.Node2dChild
 	// The node to update.
 	Node osbtk.Node2d
 }
 
 // NewNode2dAddChildOptions creates Node2dAddChildOptions with its required fields populated.
-func NewNode2dAddChildOptions(child osbtk.Node2d, node osbtk.Node2d) Node2dAddChildOptions {
+func NewNode2dAddChildOptions(child osbtk.Node2dChild, node osbtk.Node2d) Node2dAddChildOptions {
 	return Node2dAddChildOptions{Child: child, Node: node}
+}
+
+// Append several child nodes, sprites and sprite groups to a 2D group node and
+// return the updated node.
+type Node2dAddChildrenOptions struct {
+	// The child nodes, storyboard sprites and storyboard layers/groups to append.
+	Children []osbtk.Node2dChild
+	// The node to update.
+	Node osbtk.Node2d
+}
+
+// NewNode2dAddChildrenOptions creates Node2dAddChildrenOptions with its required fields populated.
+func NewNode2dAddChildrenOptions(children []osbtk.Node2dChild, node osbtk.Node2d) Node2dAddChildrenOptions {
+	return Node2dAddChildrenOptions{Children: children, Node: node}
 }
 
 // Create an empty 2D group node with an optional name and layer.
@@ -2365,17 +2380,32 @@ func NewNode2dTimeRangeOptions(node osbtk.Node2d) Node2dTimeRangeOptions {
 	return Node2dTimeRangeOptions{Node: node}
 }
 
-// Append a child node to a 3D group node and return the updated node.
+// Append a child node, sprite or sprite group to a 3D group node and return
+// the updated node.
 type Node3dAddChildOptions struct {
-	// The child to append.
-	Child osbtk.Node3d
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child osbtk.Node3dChild
 	// The node to update.
 	Node osbtk.Node3d
 }
 
 // NewNode3dAddChildOptions creates Node3dAddChildOptions with its required fields populated.
-func NewNode3dAddChildOptions(child osbtk.Node3d, node osbtk.Node3d) Node3dAddChildOptions {
+func NewNode3dAddChildOptions(child osbtk.Node3dChild, node osbtk.Node3d) Node3dAddChildOptions {
 	return Node3dAddChildOptions{Child: child, Node: node}
+}
+
+// Append several child nodes, sprites and sprite groups to a 3D group node and
+// return the updated node.
+type Node3dAddChildrenOptions struct {
+	// The child nodes, storyboard sprites and storyboard layers/groups to append.
+	Children []osbtk.Node3dChild
+	// The node to update.
+	Node osbtk.Node3d
+}
+
+// NewNode3dAddChildrenOptions creates Node3dAddChildrenOptions with its required fields populated.
+func NewNode3dAddChildrenOptions(children []osbtk.Node3dChild, node osbtk.Node3d) Node3dAddChildrenOptions {
+	return Node3dAddChildrenOptions{Children: children, Node: node}
 }
 
 // A `Node3d.create` request: an empty group node.
@@ -2694,17 +2724,31 @@ type SampleWriteOsbOptions struct {
 	ExportSettings *osbtk.ExportSettings
 }
 
-// A `Scene2d.addChild` request: append a node to a scene's root.
+// A `Scene2d.addChild` request: append a child node, sprite or group to a
+// scene's root.
 type Scene2dAddChildOptions struct {
-	// The node to append.
-	Child osbtk.Node2d
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child osbtk.Node2dChild
 	// The scene to update.
 	Scene osbtk.Scene2d
 }
 
 // NewScene2dAddChildOptions creates Scene2dAddChildOptions with its required fields populated.
-func NewScene2dAddChildOptions(child osbtk.Node2d, scene osbtk.Scene2d) Scene2dAddChildOptions {
+func NewScene2dAddChildOptions(child osbtk.Node2dChild, scene osbtk.Scene2d) Scene2dAddChildOptions {
 	return Scene2dAddChildOptions{Child: child, Scene: scene}
+}
+
+// A `Scene2d.addChildren` request: append several children to a scene's root.
+type Scene2dAddChildrenOptions struct {
+	// The child nodes, storyboard sprites and storyboard layers/groups to append.
+	Children []osbtk.Node2dChild
+	// The scene to update.
+	Scene osbtk.Scene2d
+}
+
+// NewScene2dAddChildrenOptions creates Scene2dAddChildrenOptions with its required fields populated.
+func NewScene2dAddChildrenOptions(children []osbtk.Node2dChild, scene osbtk.Scene2d) Scene2dAddChildrenOptions {
+	return Scene2dAddChildrenOptions{Children: children, Scene: scene}
 }
 
 // Wire request for `Scene2d.addTimeline` with its payload fields.
@@ -2750,17 +2794,31 @@ func NewScene2dTimeRangeOptions(scene osbtk.Scene2d) Scene2dTimeRangeOptions {
 	return Scene2dTimeRangeOptions{Scene: scene}
 }
 
-// A `Scene3d.addChild` request: append a node to a scene's root list.
+// A `Scene3d.addChild` request: append a child node, sprite or group to a
+// scene's root list.
 type Scene3dAddChildOptions struct {
-	// The node to append.
-	Child osbtk.Node3d
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child osbtk.Node3dChild
 	// The scene to update.
 	Scene osbtk.Scene3d
 }
 
 // NewScene3dAddChildOptions creates Scene3dAddChildOptions with its required fields populated.
-func NewScene3dAddChildOptions(child osbtk.Node3d, scene osbtk.Scene3d) Scene3dAddChildOptions {
+func NewScene3dAddChildOptions(child osbtk.Node3dChild, scene osbtk.Scene3d) Scene3dAddChildOptions {
 	return Scene3dAddChildOptions{Child: child, Scene: scene}
+}
+
+// A `Scene3d.addChildren` request: append several children to a scene's root list.
+type Scene3dAddChildrenOptions struct {
+	// The child nodes, storyboard sprites and storyboard layers/groups to append.
+	Children []osbtk.Node3dChild
+	// The scene to update.
+	Scene osbtk.Scene3d
+}
+
+// NewScene3dAddChildrenOptions creates Scene3dAddChildrenOptions with its required fields populated.
+func NewScene3dAddChildrenOptions(children []osbtk.Node3dChild, scene osbtk.Scene3d) Scene3dAddChildrenOptions {
+	return Scene3dAddChildrenOptions{Children: children, Scene: scene}
 }
 
 // Wire request for `Scene3d.addTimeline` with its payload fields.

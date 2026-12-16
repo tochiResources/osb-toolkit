@@ -8,8 +8,8 @@ use utoipa::ToSchema;
 
 use crate::enums::{OsbLayer, OsbOrigin};
 use crate::math::{Color4, Matrix4, Vector2, Vector3};
-use crate::storyboarding2d::{Camera2d, Node2d, Scene2d};
-use crate::storyboarding3d::{Camera3d, Node3d, Scene3d};
+use crate::storyboarding2d::{Camera2d, Node2d, Node2dChild, Scene2d};
+use crate::storyboarding3d::{Camera3d, Node3d, Node3dChild, Scene3d};
 
 /// The dimension of a scene, camera or node value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
@@ -165,13 +165,24 @@ pub struct Node3dCreateRequest {
     pub layer_handle: Option<usize>,
 }
 
-/// Append a child node to a 3D group node and return the updated node.
+/// Append a child node, sprite or sprite group to a 3D group node and return
+/// the updated node.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node3dAddChildRequest {
     /// The node to update.
     pub node: Node3d,
-    /// The child to append.
-    pub child: Node3d,
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: Node3dChild,
+}
+
+/// Append several child nodes, sprites and sprite groups to a 3D group node and
+/// return the updated node.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Node3dAddChildrenRequest {
+    /// The node to update.
+    pub node: Node3d,
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<Node3dChild>,
 }
 
 /// Return the 3D node subtree's keyframed time span.
@@ -483,13 +494,24 @@ pub struct Node2dCreateRequest {
     pub layer_handle: Option<usize>,
 }
 
-/// Append a child node to a 2D group node and return the updated node.
+/// Append a child node, sprite or sprite group to a 2D group node and return
+/// the updated node.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node2dAddChildRequest {
     /// The node to update.
     pub node: Node2d,
-    /// The child to append.
-    pub child: Node2d,
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: Node2dChild,
+}
+
+/// Append several child nodes, sprites and sprite groups to a 2D group node and
+/// return the updated node.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct Node2dAddChildrenRequest {
+    /// The node to update.
+    pub node: Node2d,
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<Node2dChild>,
 }
 
 /// Return the 2D node subtree's keyframed time span.

@@ -55,19 +55,19 @@ func main() {
 	scene := osbtk.Scene3d{
 		Nodes: []osbtk.Node3d{*node},
 	}
-	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *sprite, Scene: scene})
+	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osbtk.Node3dAsNode3dChild(sprite), Scene: scene})
 	if err != nil {
 		panic(err)
 	}
-	withLine, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *line, Scene: *withSprite})
+	withLine, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osbtk.Node3dAsNode3dChild(line), Scene: *withSprite})
 	if err != nil {
 		panic(err)
 	}
-	withTriangle, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *triangle, Scene: *withLine})
+	withTriangle, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osbtk.Node3dAsNode3dChild(triangle), Scene: *withLine})
 	if err != nil {
 		panic(err)
 	}
-	complete, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *mesh, Scene: *withTriangle})
+	complete, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osbtk.Node3dAsNode3dChild(mesh), Scene: *withTriangle})
 	if err != nil {
 		panic(err)
 	}

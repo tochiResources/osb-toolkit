@@ -30,10 +30,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </summary>
         /// <remarks>
-        /// Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -41,13 +41,33 @@ namespace tochiRes.osbTK.Api
         Scene2d AddChild(Scene2dAddChildRequest scene2dAddChildRequest);
 
         /// <summary>
-        /// Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </summary>
         /// <remarks>
-        /// Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
+        /// <returns>ApiResponse of Scene2d</returns>
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </summary>
+        /// <remarks>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildrenRequest"></param>
+        /// <returns>Scene2d</returns>
+        Scene2d AddChildren(Scene2dAddChildrenRequest scene2dAddChildrenRequest);
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </summary>
+        /// <remarks>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildrenRequest"></param>
         /// <returns>ApiResponse of Scene2d</returns>
         /// <summary>
         /// Add a timeline context to a 2D scene and return the updated scene.
@@ -219,10 +239,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </summary>
         /// <remarks>
-        /// Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -231,13 +251,35 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Scene2d> AddChildAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </summary>
         /// <remarks>
-        /// Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Scene2d)</returns>
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </summary>
+        /// <remarks>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildrenRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Scene2d</returns>
+        System.Threading.Tasks.Task<Scene2d> AddChildrenAsync(Scene2dAddChildrenRequest scene2dAddChildrenRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </summary>
+        /// <remarks>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildrenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene2d)</returns>
         /// <summary>
@@ -630,7 +672,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child node to a 2D scene and return the updated scene. Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node. Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -642,7 +684,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child node to a 2D scene and return the updated scene. Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node. Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -686,7 +728,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child node to a 2D scene and return the updated scene. Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node. Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -699,7 +741,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child node to a 2D scene and return the updated scene. Append a child node to a 2D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node. Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -740,6 +782,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AddChild", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call. Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildrenRequest"></param>
+        /// <returns>Scene2d</returns>
+        public Scene2d AddChildren(Scene2dAddChildrenRequest scene2dAddChildrenRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Scene2d> localVarResponse = _AddChildrenWithHttpInfo(scene2dAddChildrenRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call. Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildrenRequest"></param>
+        /// <returns>ApiResponse of Scene2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene2d> _AddChildrenWithHttpInfo(Scene2dAddChildrenRequest scene2dAddChildrenRequest)
+        {
+            // verify the required parameter 'scene2dAddChildrenRequest' is set
+            if (scene2dAddChildrenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dAddChildrenRequest' when calling Scene2dAPI->AddChildren");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dAddChildrenRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Scene2d>("/bridge/Scene2d.addChildren", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AddChildren", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call. Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildrenRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Scene2d</returns>
+        public async System.Threading.Tasks.Task<Scene2d> AddChildrenAsync(Scene2dAddChildrenRequest scene2dAddChildrenRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Scene2d> localVarResponse = await _AddChildrenWithHttpInfoAsync(scene2dAddChildrenRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call. Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene2dAddChildrenRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Scene2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2d>> _AddChildrenWithHttpInfoAsync(Scene2dAddChildrenRequest scene2dAddChildrenRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scene2dAddChildrenRequest' is set
+            if (scene2dAddChildrenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dAddChildrenRequest' when calling Scene2dAPI->AddChildren");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene2dAddChildrenRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2d>("/bridge/Scene2d.addChildren", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AddChildren", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

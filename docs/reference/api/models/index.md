@@ -270,10 +270,14 @@
 - [Mesh3dCreateRequest](./Mesh3dCreateRequest.md)
 - [MeshFace](./MeshFace.md)
 - [Node2dAddChildRequest](./Node2dAddChildRequest.md)
+- [Node2dAddChildrenRequest](./Node2dAddChildrenRequest.md)
+- [Node2dChild](./Node2dChild.md)
 - [Node2dCreateRequest](./Node2dCreateRequest.md)
 - [Node2dTimeRangeRequest](./Node2dTimeRangeRequest.md)
 - [Node2d](./Node2d.md)
 - [Node3dAddChildRequest](./Node3dAddChildRequest.md)
+- [Node3dAddChildrenRequest](./Node3dAddChildrenRequest.md)
+- [Node3dChild](./Node3dChild.md)
 - [Node3dCreateRequest](./Node3dCreateRequest.md)
 - [Node3dKind](./Node3dKind.md)
 - [Node3dTimeRangeRequest](./Node3dTimeRangeRequest.md)
@@ -339,6 +343,7 @@
 - [SamplesResult](./SamplesResult.md)
 - [ScalarResult](./ScalarResult.md)
 - [Scene2dAddChildRequest](./Scene2dAddChildRequest.md)
+- [Scene2dAddChildrenRequest](./Scene2dAddChildrenRequest.md)
 - [Scene2dAddTimelineRequest](./Scene2dAddTimelineRequest.md)
 - [Scene2dCreateNodeRequest](./Scene2dCreateNodeRequest.md)
 - [Scene2dGenerateRequest](./Scene2dGenerateRequest.md)
@@ -346,6 +351,7 @@
 - [Scene2dTimeRangeResult](./Scene2dTimeRangeResult.md)
 - [Scene2d](./Scene2d.md)
 - [Scene3dAddChildRequest](./Scene3dAddChildRequest.md)
+- [Scene3dAddChildrenRequest](./Scene3dAddChildrenRequest.md)
 - [Scene3dAddTimelineRequest](./Scene3dAddTimelineRequest.md)
 - [Scene3dGenerateRequest](./Scene3dGenerateRequest.md)
 - [Scene3dTimeRangeRequest](./Scene3dTimeRangeRequest.md)
@@ -646,9 +652,11 @@ directly (shown as `—`).
 | [`MathRequest`](./MathRequest.md) | `MathOptions` | [`Core`](../core/Core.md) |
 | [`Mesh2dCreateRequest`](./Mesh2dCreateRequest.md) | `Mesh2dCreateOptions` | [`Mesh2d`](../runtime/Mesh2d.md), [`Scene2d`](../runtime/Scene2d.md) |
 | [`Mesh3dCreateRequest`](./Mesh3dCreateRequest.md) | `Mesh3dCreateOptions` | [`Mesh3d`](../runtime/Mesh3d.md), [`Scene3d`](../runtime/Scene3d.md) |
+| [`Node2dAddChildrenRequest`](./Node2dAddChildrenRequest.md) | `Node2dAddChildrenOptions` | [`Node2d`](../runtime/Node2d.md), [`Object2d`](../runtime/Object2d.md) |
 | [`Node2dAddChildRequest`](./Node2dAddChildRequest.md) | `Node2dAddChildOptions` | [`Node2d`](../runtime/Node2d.md), [`Object2d`](../runtime/Object2d.md) |
 | [`Node2dCreateRequest`](./Node2dCreateRequest.md) | `Node2dCreateOptions` | [`Node2d`](../runtime/Node2d.md), [`Generator`](../runtime/Generator.md) |
 | [`Node2dTimeRangeRequest`](./Node2dTimeRangeRequest.md) | `Node2dTimeRangeOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node3dAddChildrenRequest`](./Node3dAddChildrenRequest.md) | `Node3dAddChildrenOptions` | [`Node3d`](../runtime/Node3d.md), [`Object3d`](../runtime/Object3d.md) |
 | [`Node3dAddChildRequest`](./Node3dAddChildRequest.md) | `Node3dAddChildOptions` | [`Node3d`](../runtime/Node3d.md), [`Object3d`](../runtime/Object3d.md) |
 | [`Node3dCreateRequest`](./Node3dCreateRequest.md) | `Node3dCreateOptions` | [`Node3d`](../runtime/Node3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
 | [`Node3dTimeRangeRequest`](./Node3dTimeRangeRequest.md) | `Node3dTimeRangeOptions` | [`Node3d`](../runtime/Node3d.md) |
@@ -675,11 +683,13 @@ directly (shown as `—`).
 | [`SampleExcludeRequest`](./SampleExcludeRequest.md) | `SampleExcludeOptions` | [`Sample`](../runtime/Sample.md) |
 | [`SampleHandleRequest`](./SampleHandleRequest.md) | — | [`Sample`](../runtime/Sample.md) |
 | [`SampleWriteOsbRequest`](./SampleWriteOsbRequest.md) | `SampleWriteOsbOptions` | [`Sample`](../runtime/Sample.md) |
+| [`Scene2dAddChildrenRequest`](./Scene2dAddChildrenRequest.md) | `Scene2dAddChildrenOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dAddTimelineRequest`](./Scene2dAddTimelineRequest.md) | `Scene2dAddTimelineOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dCreateNodeRequest`](./Scene2dCreateNodeRequest.md) | `Scene2dCreateNodeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dGenerateRequest`](./Scene2dGenerateRequest.md) | `Scene2dGenerateOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dTimeRangeRequest`](./Scene2dTimeRangeRequest.md) | `Scene2dTimeRangeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
+| [`Scene3dAddChildrenRequest`](./Scene3dAddChildrenRequest.md) | `Scene3dAddChildrenOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dAddChildRequest`](./Scene3dAddChildRequest.md) | `Scene3dAddChildOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dAddTimelineRequest`](./Scene3dAddTimelineRequest.md) | `Scene3dAddTimelineOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |

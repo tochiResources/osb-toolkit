@@ -8,10 +8,17 @@ import { invoke } from '../wasm.js';
  */
 export class Node3d {
   /**
-   * Append a child node to a 3D group node and return the updated node.
+   * Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
    */
   static addChild(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Node3d.addChild' });
+  }
+
+  /**
+   * Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+   */
+  static addChildren(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Node3d.addChildren' });
   }
 
   /**

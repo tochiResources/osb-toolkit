@@ -10,20 +10,39 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-Append a child node to a 2D scene and return the updated scene.
+Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
 
 ```ts
-static addChild(child: Node2d, scene: Scene2d): Scene2dModel
+static addChild(child: Node2dChild, scene: Scene2d): Scene2dModel
 static addChild(options: Scene2dAddChildOptions): Scene2dModel
 ```
 
 **Options — `Scene2dAddChildOptions`**
 
-A `Scene2d.addChild` request: append a node to a scene's root.
+A `Scene2d.addChild` request: append a child node, sprite or group to a
+scene's root.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `child` | `Node2d` | yes | The node to append. |
+| `child` | `Node2dChild` | yes | The child node, storyboard sprite or storyboard layer/group to append. |
+| `scene` | `Scene2d` | yes | The scene to update. |
+
+### `addChildren`
+
+Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+
+```ts
+static addChildren(children: Node2dChild[], scene: Scene2d): Scene2dModel
+static addChildren(options: Scene2dAddChildrenOptions): Scene2dModel
+```
+
+**Options — `Scene2dAddChildrenOptions`**
+
+A `Scene2d.addChildren` request: append several children to a scene's root.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `children` | `Node2dChild[]` | yes | The child nodes, storyboard sprites and storyboard layers/groups to append. |
 | `scene` | `Scene2d` | yes | The scene to update. |
 
 ### `addTimeline`

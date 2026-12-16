@@ -76,15 +76,42 @@ pub fn add_child(value: &Value) -> String {
             Ok(request) => request,
             Err(error) => return error_json(&error.to_string()),
         };
-    if request.child.is_scene.unwrap_or(false) || request.child.is_camera.unwrap_or(false) {
+    let child = osb_api::convert_node3d_child(request.child);
+    if child.is_scene.unwrap_or(false) || child.is_camera.unwrap_or(false) {
         return error_json(
             "a camera or scene may only be added to a world or timeline; use World.addCamera/addScene or TimelineContext.addScene",
         );
     }
     let mut scene = request.scene;
-    let mut child = request.child;
+    let mut child = child;
     child.reindex(scene.nodes.len());
     scene.nodes.push(child);
+    scene.reindex_nodes();
+    to_json(&scene)
+}
+
+/// `Scene3d.addChildren`: append multiple children to the scene's root list.
+pub fn add_children(value: &Value) -> String {
+    let request: osb_api::storyboarding3d::Scene3dAddChildrenRequest =
+        match serde_json::from_value(value.clone()) {
+            Ok(request) => request,
+            Err(error) => return error_json(&error.to_string()),
+        };
+    let mut children = Vec::with_capacity(request.children.len());
+    for child in request.children {
+        let child = osb_api::convert_node3d_child(child);
+        if child.is_scene.unwrap_or(false) || child.is_camera.unwrap_or(false) {
+            return error_json(
+                "a camera or scene may only be added to a world or timeline; use World.addCamera/addScene or TimelineContext.addScene",
+            );
+        }
+        children.push(child);
+    }
+    let mut scene = request.scene;
+    for mut child in children {
+        child.reindex(scene.nodes.len());
+        scene.nodes.push(child);
+    }
     scene.reindex_nodes();
     to_json(&scene)
 }
@@ -174,6 +201,95 @@ mod tests {
         let output: Value = serde_json::from_str(&generate_scene3d(&value)).unwrap();
         assert_eq!(output["sprites"][0]["spritePath"], "sb/high.png");
         assert_eq!(output["sprites"][1]["spritePath"], "sb/low.png");
+    }
+
+    #[test]
+    fn add_children_converts_generic_sprites_and_groups() {
+        let value = json!({
+            "scene": { "nodes": [] },
+            "children": [
+                {
+                    "texturePath": "sb/dot.png",
+                    "origin": "Centre",
+                    "position": { "x": 10, "y": 20 },
+                    "opacity": 0.5
+                },
+                {
+                    "identifier": "Group",
+                    "osbLayer": "Overlay",
+                    "sprites": [{
+                        "texturePath": "sb/group.png",
+                        "origin": "Centre"
+                    }]
+                },
+                { "name": "plain", "kind": "group" }
+            ]
+        });
+        let output: Value = serde_json::from_str(&add_children(&value)).unwrap();
+        let nodes = output["nodes"].as_array().unwrap();
+        assert_eq!(nodes.len(), 3);
+        assert_eq!(nodes[0]["index"], 0);
+        assert_eq!(nodes[0]["kind"], "sprite");
+        assert_eq!(nodes[0]["sprite"], "sb/dot.png");
+        assert_eq!(nodes[0]["origin"], 4);
+        assert_eq!(nodes[0]["position"][0]["value"][0], 10.0);
+        assert_eq!(nodes[0]["opacity"][0]["value"], 0.5);
+        assert_eq!(nodes[1]["index"], 1);
+        assert_eq!(nodes[1]["kind"], "group");
+        assert_eq!(nodes[1]["layer"], "Overlay");
+        assert_eq!(nodes[1]["childrenInheritLayer"], true);
+        assert_eq!(nodes[1]["children"][0]["index"], 0);
+        assert_eq!(nodes[1]["children"][0]["sprite"], "sb/group.png");
+        assert_eq!(nodes[2]["index"], 2);
+        assert_eq!(nodes[2]["name"], "plain");
+
+        let baked: Value = serde_json::from_str(&generate_scene3d(&json!({
+            "input": {
+                "nodes": output["nodes"],
+                "options": { "endTime": 0 }
+            }
+        })))
+        .unwrap();
+        let paths: Vec<&str> = baked["sprites"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|sprite| sprite["spritePath"].as_str().unwrap())
+            .collect();
+        assert!(paths.contains(&"sb/dot.png"), "paths: {paths:?}");
+        assert!(paths.contains(&"sb/group.png"), "paths: {paths:?}");
+    }
+
+    #[test]
+    fn converted_children_inherit_parent_transform() {
+        let child = json!({
+            "texturePath": "sb/dot.png",
+            "origin": "Centre"
+        });
+        let bake = |parent_x: f64| {
+            let request = json!({
+                "node": {
+                    "kind": "group",
+                    "position": [{ "time": 0, "value": [parent_x, 0, 0] }]
+                },
+                "child": child
+            });
+            let parent: Value =
+                serde_json::from_str(&crate::scene_ops::node3d_add_child(&request)).unwrap();
+            let baked = generate_scene3d(&json!({
+                "input": {
+                    "nodes": [parent],
+                    "options": { "endTime": 0 }
+                }
+            }));
+            let value: Value = serde_json::from_str(&baked).unwrap();
+            value["sprites"][0]["commands"][0]["start"]["value"]["x"]
+                .as_f64()
+                .unwrap()
+        };
+        let base_x = bake(0.0);
+        let moved_x = bake(100.0);
+        assert!(moved_x > base_x + 1.0, "{base_x} -> {moved_x}");
     }
 
     #[test]

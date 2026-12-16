@@ -21,20 +21,36 @@ public class Scene3d
         new Scene3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
-    /// Append a child node to a 3D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
     /// </summary>
-    /// <param name="Child">The node to append.</param>
+    /// <param name="Child">The child node, storyboard sprite or storyboard layer/group to append.</param>
     /// <param name="Scene">The scene to update.</param>
     /// <returns>The updated scene</returns>
-    public static Model.Scene3d AddChild(Model.Node3d Child, Model.Scene3d Scene) =>
+    public static Model.Scene3d AddChild(Model.Node3dChild Child, Model.Scene3d Scene) =>
         AddChild(new Scene3dAddChildOptions { Child = Child, Scene = Scene });
 
     /// <summary>
-    /// Append a child node to a 3D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
     /// </summary>
-    /// <param name="options">A `Scene3d.addChild` request: append a node to a scene's root list.</param>
+    /// <param name="options">A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.</param>
     /// <returns>The updated scene</returns>
     public static Model.Scene3d AddChild(Scene3dAddChildOptions options) => Api.AddChild(new Model.Scene3dAddChildRequest(options.Child, options.Scene));
+
+    /// <summary>
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+    /// </summary>
+    /// <param name="Children">The child nodes, storyboard sprites and storyboard layers/groups to append.</param>
+    /// <param name="Scene">The scene to update.</param>
+    /// <returns>The updated scene with all children appended</returns>
+    public static Model.Scene3d AddChildren(List<Model.Node3dChild> Children, Model.Scene3d Scene) =>
+        AddChildren(new Scene3dAddChildrenOptions { Children = Children, Scene = Scene });
+
+    /// <summary>
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+    /// </summary>
+    /// <param name="options">A `Scene3d.addChildren` request: append several children to a scene's root list.</param>
+    /// <returns>The updated scene with all children appended</returns>
+    public static Model.Scene3d AddChildren(Scene3dAddChildrenOptions options) => Api.AddChildren(new Model.Scene3dAddChildrenRequest(options.Children, options.Scene));
 
     /// <summary>
     /// Add a timeline context to a 3D scene and return the updated scene.

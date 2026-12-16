@@ -321,6 +321,74 @@ public partial class SdkTests
     }
 
     [Fact]
+    public void AddsGenericStoryboardSpritesAndLayersAsChildren()
+    {
+        using Client.Runtime.Generator sb = new();
+        Layer runtimeLayer = sb.GetLayer("Foreground");
+        runtimeLayer.CreateSprite("sb/dot.png", OsbOrigin.Centre);
+        Storyboard storyboard = sb.Storyboard();
+        StoryboardLayer genericLayer = storyboard.Layers.Single(entry => entry.Identifier == "Foreground");
+        StoryboardSprite genericSprite = genericLayer.Sprites[0];
+
+        Scene2d scene2d = tochiRes.osbTK.Client.Runtime.Scene2d.AddChildren(
+            new List<Node2dChild> { genericSprite, genericLayer },
+            new Scene2d(root: new Node2d(name: "root"))
+        );
+        Assert.Equal(new[] { 0, 1 }, scene2d.Root.Children.Select(child => child.Index).ToArray());
+        Assert.Equal("sb/dot.png", scene2d.Root.Children[0].Sprite.TexturePath);
+        Assert.Equal(OsbLayer.Foreground, scene2d.Root.Children[1].Layer);
+        Assert.Single(scene2d.Root.Children[1].Children);
+        Storyboard baked2d = tochiRes.osbTK.Client.Runtime.Scene2d.Generate(scene2d);
+        Assert.Contains(
+            baked2d.Layers.SelectMany(entry => entry.Sprites),
+            entry => entry.TexturePath == "sb/dot.png"
+        );
+
+        Node2d node2d = tochiRes.osbTK.Client.Runtime.Node2d.AddChild(
+            genericSprite,
+            new Node2d(name: "root")
+        );
+        Assert.Single(node2d.Children);
+        Node2d object2d = tochiRes.osbTK.Client.Runtime.Object2d.AddChildren(
+            new List<Node2dChild> { genericLayer },
+            new Node2d(name: "object")
+        );
+        Assert.Single(object2d.Children[0].Children);
+
+        Scene3d scene3d = tochiRes.osbTK.Client.Runtime.Scene3d.AddChildren(
+            new List<Node3dChild> { genericSprite, genericLayer },
+            new Scene3d(nodes: [])
+        );
+        Assert.Equal(2, scene3d.Nodes.Count);
+        Assert.Equal(Node3dKind.Sprite, scene3d.Nodes[0].Kind);
+        Assert.Equal("sb/dot.png", scene3d.Nodes[0].Sprite);
+        Assert.Equal(Node3dKind.Group, scene3d.Nodes[1].Kind);
+        Assert.True(scene3d.Nodes[1].ChildrenInheritLayer.GetValueOrDefault());
+        Assert.Single(scene3d.Nodes[1].Children);
+        BakedStoryboard baked3d = tochiRes.osbTK.Client.Runtime.Scene3d.Generate(
+            new Scene3d(nodes: scene3d.Nodes, options: new BakeOptions(endTime: 0))
+        );
+        Assert.Contains(baked3d.Sprites, entry => entry.SpritePath == "sb/dot.png");
+
+        Node3d node3d = tochiRes.osbTK.Client.Runtime.Node3d.AddChildren(
+            new List<Node3dChild> { genericSprite },
+            new Node3d(kind: Node3dKind.Group)
+        );
+        Assert.Equal(Node3dKind.Sprite, node3d.Children[0].Kind);
+        Node3d object3d = tochiRes.osbTK.Client.Runtime.Object3d.AddChild(
+            genericLayer,
+            new Node3d()
+        );
+        Assert.Equal(Node3dKind.Group, object3d.Children[0].Kind);
+        Assert.ThrowsAny<Exception>(() =>
+            tochiRes.osbTK.Client.Runtime.Node3d.AddChildren(
+                new List<Node3dChild> { new Node3d(isCamera: true) },
+                new Node3d()
+            )
+        );
+    }
+
+    [Fact]
     public void ExposesReadOnlyIndexesAndSortIndex()
     {
         using Client.Runtime.Generator sb = new();

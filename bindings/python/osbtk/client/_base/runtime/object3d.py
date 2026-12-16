@@ -3,13 +3,15 @@ from __future__ import annotations
 from ....api.object3d_api import Object3dAPI
 from ....models.node3d import Node3d
 from ....models.node3d_add_child_request import Node3dAddChildRequest
+from ....models.node3d_add_children_request import Node3dAddChildrenRequest
+from ....models.node3d_child import Node3dChild
 from ....models.obj_parse_options import ObjParseOptions
 from ....models.object3d_rotation_flip_request import Object3dRotationFlipRequest
 from ....models.object3d_state import Object3dState
 from ....models.object3d_state_request import Object3dStateRequest
 from ....models.parse_bytes_request import ParseBytesRequest
 from ....models.parse_obj_request import ParseObjRequest
-from ...options import Node3dAddChildOptions, Object3dRotationFlipOptions, Object3dStateOptions, ParseBytesOptions, ParseObjOptions, to_kwargs
+from ...options import Node3dAddChildOptions, Node3dAddChildrenOptions, Object3dRotationFlipOptions, Object3dStateOptions, ParseBytesOptions, ParseObjOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -29,11 +31,11 @@ class Object3d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node3d, node: Node3d) -> Node3d:
-        """Append a child to a 3D object node and return the updated node.
+    def add_child(cls, child: Union[StoryboardSprite, StoryboardLayer, Node3d], node: Node3d) -> Node3d:
+        """Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
 
         Args:
-            child: The child to append.
+            child: The child node, storyboard sprite or storyboard layer/group to append.
             node: The node to update.
 
         Returns:
@@ -44,10 +46,10 @@ class Object3d:
     @overload
     @classmethod
     def add_child(cls, options: Node3dAddChildOptions) -> Node3d:
-        """Append a child to a 3D object node and return the updated node.
+        """Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
 
         Args:
-            options: Append a child node to a 3D group node and return the updated node.
+            options: Append a child node, sprite or sprite group to a 3D group node and return the updated node.
 
         Returns:
             The updated 3D node
@@ -56,13 +58,50 @@ class Object3d:
 
     @classmethod
     def add_child(cls, *args: object, **kwargs: object) -> Node3d:
-        """Append a child to a 3D object node and return the updated node.
+        """Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
 
         Returns:
             The updated 3D node
         """
         options = args[0] if args and isinstance(args[0], Node3dAddChildOptions) else Node3dAddChildOptions(*args, **kwargs)
         return cls._api().add_child(Node3dAddChildRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def add_children(cls, children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]], node: Node3d) -> Node3d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+
+        Args:
+            children: The child nodes, storyboard sprites and storyboard layers/groups to append.
+            node: The node to update.
+
+        Returns:
+            The updated 3D node with all children appended
+        """
+        ...
+
+    @overload
+    @classmethod
+    def add_children(cls, options: Node3dAddChildrenOptions) -> Node3d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+
+        Args:
+            options: Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
+
+        Returns:
+            The updated 3D node with all children appended
+        """
+        ...
+
+    @classmethod
+    def add_children(cls, *args: object, **kwargs: object) -> Node3d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+
+        Returns:
+            The updated 3D node with all children appended
+        """
+        options = args[0] if args and isinstance(args[0], Node3dAddChildrenOptions) else Node3dAddChildrenOptions(*args, **kwargs)
+        return cls._api().add_children(Node3dAddChildrenRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

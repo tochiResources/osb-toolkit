@@ -10,20 +10,39 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-Append a child node to a 3D scene and return the updated scene.
+Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
 
 ```ts
-static addChild(child: Node3d, scene: Scene3d): Scene3dModel
+static addChild(child: Node3dChild, scene: Scene3d): Scene3dModel
 static addChild(options: Scene3dAddChildOptions): Scene3dModel
 ```
 
 **Options — `Scene3dAddChildOptions`**
 
-A `Scene3d.addChild` request: append a node to a scene's root list.
+A `Scene3d.addChild` request: append a child node, sprite or group to a
+scene's root list.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `child` | `Node3d` | yes | The node to append. |
+| `child` | `Node3dChild` | yes | The child node, storyboard sprite or storyboard layer/group to append. |
+| `scene` | `Scene3d` | yes | The scene to update. |
+
+### `addChildren`
+
+Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+
+```ts
+static addChildren(children: Node3dChild[], scene: Scene3d): Scene3dModel
+static addChildren(options: Scene3dAddChildrenOptions): Scene3dModel
+```
+
+**Options — `Scene3dAddChildrenOptions`**
+
+A `Scene3d.addChildren` request: append several children to a scene's root list.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `children` | `Node3dChild[]` | yes | The child nodes, storyboard sprites and storyboard layers/groups to append. |
 | `scene` | `Scene3d` | yes | The scene to update. |
 
 ### `addTimeline`

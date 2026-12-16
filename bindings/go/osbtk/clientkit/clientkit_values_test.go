@@ -234,7 +234,7 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	}
 	_ = sb
 	subtree, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
-		Child: *leaf,
+		Child: osbtk.Node2dAsNode2dChild(leaf),
 		Scene: osbtk.Scene2d{},
 	})
 	if err != nil {
@@ -250,7 +250,7 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	node3d := *node
 	node3d.Scene2d = *osbtk.NewNullableScene2d(subtree)
 	scene, _, err := client.Scene3d.AddChild(ctx, osbClient.Scene3dAddChildOptions{
-		Child: node3d,
+		Child: osbtk.Node3dAsNode3dChild(&node3d),
 		Scene: osbtk.Scene3d{Nodes: []osbtk.Node3d{}},
 	})
 	if err != nil {

@@ -49,6 +49,8 @@ import moe.tochi.osbtk.model.ImageInfo;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.Node3dChild;
+import moe.tochi.osbtk.model.Node3dKind;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -61,6 +63,7 @@ import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
 import moe.tochi.osbtk.model.Scene3d;
 import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Node2dChild;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
 import moe.tochi.osbtk.model.Sprite2d;
@@ -71,6 +74,7 @@ import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.StoryboardLayer;
+import moe.tochi.osbtk.model.StoryboardSprite;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.model.Vector3;
 import okhttp3.OkHttpClient;
@@ -81,6 +85,85 @@ import static moe.tochi.osbtk.SdkTestSupport.*;
 
 /** The Java SDK (Scenes): generated models and clients driven through the native bridge. */
 class OsbTKSdkScenesTest {
+    @Test
+    void addsGenericStoryboardSpritesAndLayersAsChildren() throws Exception {
+        try (Generator sb = new Generator()) {
+            Layer runtimeLayer = sb.getLayer("Foreground");
+            runtimeLayer.createSprite("sb/dot.png", OsbOrigin.CENTRE);
+            Storyboard storyboard = sb.storyboard();
+            StoryboardLayer genericLayer =
+                    storyboard.getLayers().stream()
+                            .filter(entry -> "Foreground".equals(entry.getIdentifier()))
+                            .findFirst()
+                            .orElseThrow();
+            StoryboardSprite genericSprite = genericLayer.getSprites().get(0);
+
+            Scene2d scene2d =
+                    osb.Scene2d.addChildren(
+                            List.of(
+                                    new Node2dChild(genericSprite),
+                                    new Node2dChild(genericLayer)),
+                            new Scene2d().root(new Node2d().name("root")));
+            List<Node2d> children2d = scene2d.getRoot().getChildren();
+            assertEquals(2, children2d.size());
+            assertEquals(0, children2d.get(0).getIndex());
+            assertEquals("sb/dot.png", children2d.get(0).getSprite().getTexturePath());
+            assertEquals(1, children2d.get(1).getIndex());
+            assertEquals(OsbLayer.FOREGROUND, children2d.get(1).getLayer());
+            assertEquals(1, children2d.get(1).getChildren().size());
+            Storyboard baked2d = osb.Scene2d.generate(scene2d);
+            assertTrue(
+                    baked2d.getLayers().stream()
+                            .flatMap(layer -> layer.getSprites().stream())
+                            .anyMatch(sprite -> "sb/dot.png".equals(sprite.getTexturePath())));
+            Node2d node2d =
+                    moe.tochi.osbtk.client.runtime.Node2d.addChild(
+                            genericSprite, new Node2d().name("root"));
+            assertEquals(1, node2d.getChildren().size());
+            Node2d object2d =
+                    moe.tochi.osbtk.client.runtime.Object2d.addChildren(
+                            List.of(new Node2dChild(genericLayer)),
+                            new Node2d().name("object"));
+            assertEquals(1, object2d.getChildren().get(0).getChildren().size());
+
+            Scene3d scene3d =
+                    osb.Scene3d.addChildren(
+                            List.of(
+                                    new Node3dChild(genericSprite),
+                                    new Node3dChild(genericLayer)),
+                            new Scene3d().nodes(List.of()));
+            assertEquals(2, scene3d.getNodes().size());
+            assertEquals(Node3dKind.SPRITE, scene3d.getNodes().get(0).getKind());
+            assertEquals("sb/dot.png", scene3d.getNodes().get(0).getSprite());
+            assertEquals(Node3dKind.GROUP, scene3d.getNodes().get(1).getKind());
+            assertEquals(true, scene3d.getNodes().get(1).getChildrenInheritLayer());
+            assertEquals(1, scene3d.getNodes().get(1).getChildren().size());
+            BakedStoryboard baked3d =
+                    osb.Scene3d.generate(
+                            new Scene3d()
+                                    .nodes(scene3d.getNodes())
+                                    .options(new BakeOptions().endTime(0.0)));
+            assertTrue(
+                    baked3d.getSprites().stream()
+                            .anyMatch(sprite -> "sb/dot.png".equals(sprite.getSpritePath())));
+            Node3d node3d =
+                    moe.tochi.osbtk.client.runtime.Node3d.addChildren(
+                            List.of(new Node3dChild(genericSprite)),
+                            new Node3d().kind(Node3dKind.GROUP));
+            assertEquals(Node3dKind.SPRITE, node3d.getChildren().get(0).getKind());
+            Node3d object3d =
+                    moe.tochi.osbtk.client.runtime.Object3d.addChild(
+                            genericLayer, new Node3d());
+            assertEquals(Node3dKind.GROUP, object3d.getChildren().get(0).getKind());
+            assertThrows(
+                    Exception.class,
+                    () ->
+                            moe.tochi.osbtk.client.runtime.Node3d.addChildren(
+                                    List.of(new Node3dChild(new Node3d().isCamera(true))),
+                                    new Node3d()));
+        }
+    }
+
     @Test
     void manipulatesEasingsTimelinesAndDepthAnchors() throws Exception {
         // InQuad at 0.5 is 0.25; amplifying about linear gives 0.5 + (0.25-0.5)*2.

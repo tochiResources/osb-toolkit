@@ -8,10 +8,17 @@ import { invoke } from '../wasm.js';
  */
 export class Node2d {
   /**
-   * Append a child node to a 2D group node and return the updated node.
+   * Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
    */
   static addChild(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Node2d.addChild' });
+  }
+
+  /**
+   * Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+   */
+  static addChildren(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Node2d.addChildren' });
   }
 
   /**

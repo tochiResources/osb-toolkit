@@ -29,7 +29,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ..Default::default()
     };
     let scene2d = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
-        child: sprite,
+        child: sprite.into(),
         scene: osb_sdk::models::Scene2d {
             root: Some(Box::new(root)),
             ..Default::default()
@@ -49,11 +49,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ..Default::default()
     };
     let world = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
-        child: node,
+        child: node.into(),
         scene: Scene3d::default(),
     })?;
     let world = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
-        child: world_sprite,
+        child: world_sprite.into(),
         scene: world,
     })?;
     let world = Scene3d {

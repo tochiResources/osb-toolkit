@@ -40,6 +40,12 @@ pub trait Object2d: std::fmt::Debug + Send + Sync {
         self.children_mut().push(child);
     }
 
+    /// Adds several child objects in one call (mirrors the reference toolkit's
+    /// bulk `Add(children)` node API).
+    fn add_children(&mut self, children: Vec<Box<dyn Object2d>>) {
+        self.children_mut().extend(children);
+    }
+
     /// The sprite leaf attached to this object, if any.
     fn sprite(&self) -> Option<&Sprite2d> {
         None
@@ -2056,6 +2062,18 @@ mod tests {
         let mut sprite = Sprite2d::new(texture, OsbOrigin::Centre);
         sprite.node.position = ramp_position(from, to, end);
         Box::new(sprite)
+    }
+
+    #[test]
+    fn bulk_add_children_appends_in_order() {
+        let mut root = Node2d::new("root");
+        root.add_children(vec![
+            Box::new(Node2d::new("first")) as Box<dyn Object2d>,
+            Box::new(Node2d::new("second")) as Box<dyn Object2d>,
+        ]);
+        assert_eq!(root.children.len(), 2);
+        assert_eq!(root.children[0].name(), "first");
+        assert_eq!(root.children[1].name(), "second");
     }
 
     #[test]

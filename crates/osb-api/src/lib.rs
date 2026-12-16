@@ -23,6 +23,7 @@ pub mod optimize;
 pub mod request;
 pub mod response;
 pub mod runtime_classes;
+pub mod scene_convert;
 pub mod scene_ops;
 pub mod storyboard;
 pub mod storyboarding2d;
@@ -113,15 +114,20 @@ pub use runtime_classes::{
     OptionalControlPointResult, TimingPointsResult, TimingTick, TimingTickRequest,
     TimingTickSpanRequest, TimingTicksResult,
 };
+pub use scene_convert::{
+    convert_node2d_child, convert_node3d_child, layer_to_node2d, layer_to_node3d, sprite_to_node2d,
+    sprite_to_node3d,
+};
 pub use scene_ops::{
     Camera3dCreateRequest, Camera3dLinearizeZRequest, Camera3dOpacityAtRequest,
     Camera3dToScreenSpaceRequest, DimensionKind, GeneratorCamera2dCreateRequest,
     GeneratorCamera3dCreateRequest, Line2dCreateRequest, Line3dCreateRequest,
     Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
-    Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
-    Node3dTimeRangeRequest, Object3dRotationFlipRequest, Scene, SceneCameraValue,
-    SceneCreateRequest, SceneGenerateRequest, Sprite2dCreateRequest, Sprite3dCreateRequest,
-    TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
+    Node2dAddChildrenRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
+    Node3dAddChildrenRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
+    Object3dRotationFlipRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
+    Sprite2dCreateRequest, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
+    Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandKindStats, CommandValue, ParameterValue, SpriteCommandStats, SpriteCommandsResult,
@@ -129,16 +135,16 @@ pub use storyboard::{
     StoryboardSample, StoryboardSprite, StoryboardTrigger,
 };
 pub use storyboarding2d::{
-    Camera2d, Channel2d, Keyframe2d, Line2d, Mesh2d, Node2d, Scene2d, Scene2dAddChildRequest,
-    Scene2dCreateNodeRequest, Scene2dGenerateRequest, Scene2dTimeRangeRequest,
-    Scene2dTimeRangeResult, Sprite2d, Timeline, TimelineClip, TimelineKey, Transform2d,
-    TransformTimeline2d, Triangle2d,
+    Camera2d, Channel2d, Keyframe2d, Line2d, Mesh2d, Node2d, Node2dChild, Scene2d,
+    Scene2dAddChildRequest, Scene2dAddChildrenRequest, Scene2dCreateNodeRequest,
+    Scene2dGenerateRequest, Scene2dTimeRangeRequest, Scene2dTimeRangeResult, Sprite2d, Timeline,
+    TimelineClip, TimelineKey, Transform2d, TransformTimeline2d, Triangle2d,
 };
 pub use storyboarding3d::{
     BakeOptions, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3d, Camera3dKind,
-    CommandKind, Keyframe1, Keyframe2, Keyframe3, Keyframe4, MeshFace, Node3d, Node3dKind, Scene3d,
-    Scene3dAddChildRequest, Scene3dTimeRangeRequest, Scene3dTimeRangeResult, SorterType,
-    TransformTimeline3d,
+    CommandKind, Keyframe1, Keyframe2, Keyframe3, Keyframe4, MeshFace, Node3d, Node3dChild,
+    Node3dKind, Scene3d, Scene3dAddChildRequest, Scene3dAddChildrenRequest,
+    Scene3dTimeRangeRequest, Scene3dTimeRangeResult, SorterType, TransformTimeline3d,
 };
 pub use world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,

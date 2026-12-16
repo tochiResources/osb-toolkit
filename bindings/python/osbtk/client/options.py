@@ -32,7 +32,9 @@ from ..models.loop_sample import LoopSample
 from ..models.mapset import Mapset
 from ..models.matrix4 import Matrix4
 from ..models.node2d import Node2d
+from ..models.node2d_child import Node2dChild
 from ..models.node3d import Node3d
+from ..models.node3d_child import Node3dChild
 from ..models.obj_parse_options import ObjParseOptions
 from ..models.object3d_state import Object3dState
 from ..models.optimize_options import OptimizeOptions
@@ -52,6 +54,8 @@ from ..models.sprite_projection import SpriteProjection
 from ..models.storyboard import Storyboard
 from ..models.storyboard_command import StoryboardCommand
 from ..models.storyboard_command_kind import StoryboardCommandKind
+from ..models.storyboard_layer import StoryboardLayer
+from ..models.storyboard_sprite import StoryboardSprite
 from ..models.text_options import TextOptions
 from ..models.timeline_context import TimelineContext
 from ..models.timeline_tree import TimelineTree
@@ -1762,9 +1766,19 @@ class Mesh3dCreateOptions:
 
 @dataclass
 class Node2dAddChildOptions:
-    """Append a child node to a 2D group node and return the updated node."""
-    # The child to append.
-    child: Node2d
+    """Append a child node, sprite or sprite group to a 2D group node and return
+the updated node."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
+    # The node to update.
+    node: Node2d
+
+@dataclass
+class Node2dAddChildrenOptions:
+    """Append several child nodes, sprites and sprite groups to a 2D group node and
+return the updated node."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
     # The node to update.
     node: Node2d
 
@@ -1784,9 +1798,19 @@ class Node2dTimeRangeOptions:
 
 @dataclass
 class Node3dAddChildOptions:
-    """Append a child node to a 3D group node and return the updated node."""
-    # The child to append.
-    child: Node3d
+    """Append a child node, sprite or sprite group to a 3D group node and return
+the updated node."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
+    # The node to update.
+    node: Node3d
+
+@dataclass
+class Node3dAddChildrenOptions:
+    """Append several child nodes, sprites and sprite groups to a 3D group node and
+return the updated node."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
     # The node to update.
     node: Node3d
 
@@ -1998,9 +2022,18 @@ class SampleWriteOsbOptions:
 
 @dataclass
 class Scene2dAddChildOptions:
-    """A `Scene2d.addChild` request: append a node to a scene's root."""
-    # The node to append.
-    child: Node2d
+    """A `Scene2d.addChild` request: append a child node, sprite or group to a
+scene's root."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
+    # The scene to update.
+    scene: Scene2d
+
+@dataclass
+class Scene2dAddChildrenOptions:
+    """A `Scene2d.addChildren` request: append several children to a scene's root."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
     # The scene to update.
     scene: Scene2d
 
@@ -2034,9 +2067,18 @@ class Scene2dTimeRangeOptions:
 
 @dataclass
 class Scene3dAddChildOptions:
-    """A `Scene3d.addChild` request: append a node to a scene's root list."""
-    # The node to append.
-    child: Node3d
+    """A `Scene3d.addChild` request: append a child node, sprite or group to a
+scene's root list."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
+    # The scene to update.
+    scene: Scene3d
+
+@dataclass
+class Scene3dAddChildrenOptions:
+    """A `Scene3d.addChildren` request: append several children to a scene's root list."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
     # The scene to update.
     scene: Scene3d
 

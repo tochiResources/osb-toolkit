@@ -957,11 +957,35 @@ public final class osb {
             return moe.tochi.osbtk.client.runtime.Scene2d.createNode(layer, name);
         }
 
-        /** Appends a child node to a scene's root. */
+        /** Appends a generic storyboard sprite, layer/group or node child to a scene's root. */
+        public static moe.tochi.osbtk.model.Scene2d addChild(
+                moe.tochi.osbtk.model.StoryboardSprite child,
+                moe.tochi.osbtk.model.Scene2d scene)
+                throws ApiException {
+            return moe.tochi.osbtk.client.runtime.Scene2d.addChild(child, scene);
+        }
+
+        /** Appends a generic storyboard sprite, layer/group or node child to a scene's root. */
+        public static moe.tochi.osbtk.model.Scene2d addChild(
+                moe.tochi.osbtk.model.StoryboardLayer child,
+                moe.tochi.osbtk.model.Scene2d scene)
+                throws ApiException {
+            return moe.tochi.osbtk.client.runtime.Scene2d.addChild(child, scene);
+        }
+
+        /** Appends a generic storyboard sprite, layer/group or node child to a scene's root. */
         public static moe.tochi.osbtk.model.Scene2d addChild(
                 moe.tochi.osbtk.model.Node2d child, moe.tochi.osbtk.model.Scene2d scene)
                 throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene2d.addChild(child, scene);
+        }
+
+        /** Appends several child nodes, sprites and sprite groups to a scene's root. */
+        public static moe.tochi.osbtk.model.Scene2d addChildren(
+                List<moe.tochi.osbtk.model.Node2dChild> children,
+                moe.tochi.osbtk.model.Scene2d scene)
+                throws ApiException {
+            return moe.tochi.osbtk.client.runtime.Scene2d.addChildren(children, scene);
         }
 
         /** Reads a scene's keyframed span. */
@@ -1071,11 +1095,35 @@ public final class osb {
             return moe.tochi.osbtk.client.runtime.Scene3d.createNode();
         }
 
-        /** Appends a child node to a scene's root list. */
+        /** Appends a generic storyboard sprite, layer/group or node child to a scene's root list. */
+        public static moe.tochi.osbtk.model.Scene3d addChild(
+                moe.tochi.osbtk.model.StoryboardSprite child,
+                moe.tochi.osbtk.model.Scene3d scene)
+                throws ApiException {
+            return moe.tochi.osbtk.client.runtime.Scene3d.addChild(child, scene);
+        }
+
+        /** Appends a generic storyboard sprite, layer/group or node child to a scene's root list. */
+        public static moe.tochi.osbtk.model.Scene3d addChild(
+                moe.tochi.osbtk.model.StoryboardLayer child,
+                moe.tochi.osbtk.model.Scene3d scene)
+                throws ApiException {
+            return moe.tochi.osbtk.client.runtime.Scene3d.addChild(child, scene);
+        }
+
+        /** Appends a generic storyboard sprite, layer/group or node child to a scene's root list. */
         public static moe.tochi.osbtk.model.Scene3d addChild(
                 moe.tochi.osbtk.model.Node3d child, moe.tochi.osbtk.model.Scene3d scene)
                 throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene3d.addChild(child, scene);
+        }
+
+        /** Appends several child nodes, sprites and sprite groups to a scene's root list. */
+        public static moe.tochi.osbtk.model.Scene3d addChildren(
+                List<moe.tochi.osbtk.model.Node3dChild> children,
+                moe.tochi.osbtk.model.Scene3d scene)
+                throws ApiException {
+            return moe.tochi.osbtk.client.runtime.Scene3d.addChildren(children, scene);
         }
 
         /** Reads a scene's keyframed span. */

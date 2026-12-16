@@ -11,20 +11,20 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Node3dAddChildRequest : Append a child node to a 3D group node and return the updated node.
+/// Node3dAddChildRequest : Append a child node, sprite or sprite group to a 3D group node and return the updated node.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node3dAddChildRequest {
-    /// The child to append.
+    /// The child node, storyboard sprite or storyboard layer/group to append.
     #[serde(rename = "child")]
-    pub child: Box<models::Node3d>,
+    pub child: Box<models::Node3dChild>,
     /// The node to update.
     #[serde(rename = "node")]
     pub node: Box<models::Node3d>,
 }
 
 impl Node3dAddChildRequest {
-    /// Append a child node to a 3D group node and return the updated node.
-    pub fn new(child: models::Node3d, node: models::Node3d) -> Node3dAddChildRequest {
+    /// Append a child node, sprite or sprite group to a 3D group node and return the updated node.
+    pub fn new(child: models::Node3dChild, node: models::Node3d) -> Node3dAddChildRequest {
         Node3dAddChildRequest {
             child: Box::new(child),
             node: Box::new(node),

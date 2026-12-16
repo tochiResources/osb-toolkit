@@ -29,7 +29,9 @@ import type { LoopSample } from '../models/LoopSample';
 import type { Mapset } from '../models/Mapset';
 import type { Matrix4 } from '../models/Matrix4';
 import type { Node2d } from '../models/Node2d';
+import type { Node2dChild } from '../models/Node2dChild';
 import type { Node3d } from '../models/Node3d';
+import type { Node3dChild } from '../models/Node3dChild';
 import type { ObjParseOptions } from '../models/ObjParseOptions';
 import type { Object3dState } from '../models/Object3dState';
 import type { OptimizeOptions } from '../models/OptimizeOptions';
@@ -3902,13 +3904,14 @@ export function isMesh3dCreateOptions(value: unknown): value is Mesh3dCreateOpti
 }
 
 /**
- * Append a child node to a 2D group node and return the updated node.
+ * Append a child node, sprite or sprite group to a 2D group node and return
+ * the updated node.
  */
 export interface Node2dAddChildOptions {
     /**
-     * The child to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    child: Node2d;
+    child: Node2dChild;
     /**
      * The node to update.
      */
@@ -3918,6 +3921,26 @@ export interface Node2dAddChildOptions {
 /** Type guard for {@link Node2dAddChildOptions}. */
 export function isNode2dAddChildOptions(value: unknown): value is Node2dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'node' in value);
+}
+
+/**
+ * Append several child nodes, sprites and sprite groups to a 2D group node and
+ * return the updated node.
+ */
+export interface Node2dAddChildrenOptions {
+    /**
+     * The child nodes, storyboard sprites and storyboard layers/groups to append.
+     */
+    children: Node2dChild[];
+    /**
+     * The node to update.
+     */
+    node: Node2d;
+}
+
+/** Type guard for {@link Node2dAddChildrenOptions}. */
+export function isNode2dAddChildrenOptions(value: unknown): value is Node2dAddChildrenOptions {
+    return typeof value === 'object' && value !== null && ('children' in value && 'node' in value);
 }
 
 /**
@@ -3955,13 +3978,14 @@ export function isNode2dTimeRangeOptions(value: unknown): value is Node2dTimeRan
 }
 
 /**
- * Append a child node to a 3D group node and return the updated node.
+ * Append a child node, sprite or sprite group to a 3D group node and return
+ * the updated node.
  */
 export interface Node3dAddChildOptions {
     /**
-     * The child to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    child: Node3d;
+    child: Node3dChild;
     /**
      * The node to update.
      */
@@ -3971,6 +3995,26 @@ export interface Node3dAddChildOptions {
 /** Type guard for {@link Node3dAddChildOptions}. */
 export function isNode3dAddChildOptions(value: unknown): value is Node3dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'node' in value);
+}
+
+/**
+ * Append several child nodes, sprites and sprite groups to a 3D group node and
+ * return the updated node.
+ */
+export interface Node3dAddChildrenOptions {
+    /**
+     * The child nodes, storyboard sprites and storyboard layers/groups to append.
+     */
+    children: Node3dChild[];
+    /**
+     * The node to update.
+     */
+    node: Node3d;
+}
+
+/** Type guard for {@link Node3dAddChildrenOptions}. */
+export function isNode3dAddChildrenOptions(value: unknown): value is Node3dAddChildrenOptions {
+    return typeof value === 'object' && value !== null && ('children' in value && 'node' in value);
 }
 
 /**
@@ -4458,13 +4502,14 @@ export function isSampleWriteOsbOptions(value: unknown): value is SampleWriteOsb
 }
 
 /**
- * A `Scene2d.addChild` request: append a node to a scene's root.
+ * A `Scene2d.addChild` request: append a child node, sprite or group to a
+ * scene's root.
  */
 export interface Scene2dAddChildOptions {
     /**
-     * The node to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    child: Node2d;
+    child: Node2dChild;
     /**
      * The scene to update.
      */
@@ -4474,6 +4519,25 @@ export interface Scene2dAddChildOptions {
 /** Type guard for {@link Scene2dAddChildOptions}. */
 export function isScene2dAddChildOptions(value: unknown): value is Scene2dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
+}
+
+/**
+ * A `Scene2d.addChildren` request: append several children to a scene's root.
+ */
+export interface Scene2dAddChildrenOptions {
+    /**
+     * The child nodes, storyboard sprites and storyboard layers/groups to append.
+     */
+    children: Node2dChild[];
+    /**
+     * The scene to update.
+     */
+    scene: Scene2d;
+}
+
+/** Type guard for {@link Scene2dAddChildrenOptions}. */
+export function isScene2dAddChildrenOptions(value: unknown): value is Scene2dAddChildrenOptions {
+    return typeof value === 'object' && value !== null && ('children' in value && 'scene' in value);
 }
 
 /**
@@ -4545,13 +4609,14 @@ export function isScene2dTimeRangeOptions(value: unknown): value is Scene2dTimeR
 }
 
 /**
- * A `Scene3d.addChild` request: append a node to a scene's root list.
+ * A `Scene3d.addChild` request: append a child node, sprite or group to a
+ * scene's root list.
  */
 export interface Scene3dAddChildOptions {
     /**
-     * The node to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    child: Node3d;
+    child: Node3dChild;
     /**
      * The scene to update.
      */
@@ -4561,6 +4626,25 @@ export interface Scene3dAddChildOptions {
 /** Type guard for {@link Scene3dAddChildOptions}. */
 export function isScene3dAddChildOptions(value: unknown): value is Scene3dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
+}
+
+/**
+ * A `Scene3d.addChildren` request: append several children to a scene's root list.
+ */
+export interface Scene3dAddChildrenOptions {
+    /**
+     * The child nodes, storyboard sprites and storyboard layers/groups to append.
+     */
+    children: Node3dChild[];
+    /**
+     * The scene to update.
+     */
+    scene: Scene3d;
+}
+
+/** Type guard for {@link Scene3dAddChildrenOptions}. */
+export function isScene3dAddChildrenOptions(value: unknown): value is Scene3dAddChildrenOptions {
+    return typeof value === 'object' && value !== null && ('children' in value && 'scene' in value);
 }
 
 /**

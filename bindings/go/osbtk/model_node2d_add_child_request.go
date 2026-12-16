@@ -19,10 +19,10 @@ import (
 // checks if the Node2dAddChildRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Node2dAddChildRequest{}
 
-// Node2dAddChildRequest Append a child node to a 2D group node and return the updated node.
+// Node2dAddChildRequest Append a child node, sprite or sprite group to a 2D group node and return the updated node.
 type Node2dAddChildRequest struct {
-	// The child to append.
-	Child Node2d `json:"child"`
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child Node2dChild `json:"child"`
 	// The node to update.
 	Node Node2d `json:"node"`
 }
@@ -33,7 +33,7 @@ type _Node2dAddChildRequest Node2dAddChildRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNode2dAddChildRequest(child Node2d, node Node2d) *Node2dAddChildRequest {
+func NewNode2dAddChildRequest(child Node2dChild, node Node2d) *Node2dAddChildRequest {
 	this := Node2dAddChildRequest{}
 	this.Child = child
 	this.Node = node
@@ -49,9 +49,9 @@ func NewNode2dAddChildRequestWithDefaults() *Node2dAddChildRequest {
 }
 
 // GetChild returns the Child field value
-func (o *Node2dAddChildRequest) GetChild() Node2d {
+func (o *Node2dAddChildRequest) GetChild() Node2dChild {
 	if o == nil {
-		var ret Node2d
+		var ret Node2dChild
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Node2dAddChildRequest) GetChild() Node2d {
 
 // GetChildOk returns a tuple with the Child field value
 // and a boolean to check if the value has been set.
-func (o *Node2dAddChildRequest) GetChildOk() (*Node2d, bool) {
+func (o *Node2dAddChildRequest) GetChildOk() (*Node2dChild, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *Node2dAddChildRequest) GetChildOk() (*Node2d, bool) {
 }
 
 // SetChild sets field value
-func (o *Node2dAddChildRequest) SetChild(v Node2d) {
+func (o *Node2dAddChildRequest) SetChild(v Node2dChild) {
 	o.Child = v
 }
 

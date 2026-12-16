@@ -96,6 +96,40 @@ export function generateRust(): void {
       writeFileSync(path, text, 'utf8');
     }
 
+    // Child unions accept their branch models directly through `From`.
+    for (const [union, node] of [
+      ['Node2dChild', 'Node2d'],
+      ['Node3dChild', 'Node3d'],
+    ] as const) {
+      const childPath = join(
+        targets.rust,
+        `${union.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase()}.rs`
+      );
+      const childText = readFileSync(childPath, 'utf8');
+      if (!childText.includes('impl From<models::StoryboardSprite>')) {
+        const additions = `
+impl From<models::StoryboardSprite> for ${union} {
+    fn from(value: models::StoryboardSprite) -> Self {
+        Self::StoryboardSprite(Box::new(value))
+    }
+}
+
+impl From<models::StoryboardLayer> for ${union} {
+    fn from(value: models::StoryboardLayer) -> Self {
+        Self::StoryboardLayer(Box::new(value))
+    }
+}
+
+impl From<models::${node}> for ${union} {
+    fn from(value: models::${node}) -> Self {
+        Self::${node}(Box::new(value))
+    }
+}
+`;
+        writeFileSync(childPath, `${childText}${additions}`, 'utf8');
+      }
+    }
+
     // `Box2` only wraps two `Vector2` values; keep them inline so the public
     // convention bounds can be `const`s without heap allocation.
     const box2Path = join(targets.rust, 'box2.rs');

@@ -30,10 +30,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </summary>
         /// <remarks>
-        /// Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -41,13 +41,33 @@ namespace tochiRes.osbTK.Api
         Scene3d AddChild(Scene3dAddChildRequest scene3dAddChildRequest);
 
         /// <summary>
-        /// Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </summary>
         /// <remarks>
-        /// Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
+        /// <returns>ApiResponse of Scene3d</returns>
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </summary>
+        /// <remarks>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene3dAddChildrenRequest"></param>
+        /// <returns>Scene3d</returns>
+        Scene3d AddChildren(Scene3dAddChildrenRequest scene3dAddChildrenRequest);
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </summary>
+        /// <remarks>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene3dAddChildrenRequest"></param>
         /// <returns>ApiResponse of Scene3d</returns>
         /// <summary>
         /// Add a timeline context to a 3D scene and return the updated scene.
@@ -219,10 +239,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </summary>
         /// <remarks>
-        /// Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -231,13 +251,35 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Scene3d> AddChildAsync(Scene3dAddChildRequest scene3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </summary>
         /// <remarks>
-        /// Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Scene3d)</returns>
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </summary>
+        /// <remarks>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene3dAddChildrenRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Scene3d</returns>
+        System.Threading.Tasks.Task<Scene3d> AddChildrenAsync(Scene3dAddChildrenRequest scene3dAddChildrenRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </summary>
+        /// <remarks>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene3dAddChildrenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene3d)</returns>
         /// <summary>
@@ -630,7 +672,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child node to a 3D scene and return the updated scene. Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node. Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -642,7 +684,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child node to a 3D scene and return the updated scene. Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node. Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -686,7 +728,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child node to a 3D scene and return the updated scene. Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node. Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -699,7 +741,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child node to a 3D scene and return the updated scene. Append a child node to a 3D scene and return the updated scene.
+        /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node. Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -740,6 +782,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AddChild", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call. Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene3dAddChildrenRequest"></param>
+        /// <returns>Scene3d</returns>
+        public Scene3d AddChildren(Scene3dAddChildrenRequest scene3dAddChildrenRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Scene3d> localVarResponse = _AddChildrenWithHttpInfo(scene3dAddChildrenRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call. Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene3dAddChildrenRequest"></param>
+        /// <returns>ApiResponse of Scene3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene3d> _AddChildrenWithHttpInfo(Scene3dAddChildrenRequest scene3dAddChildrenRequest)
+        {
+            // verify the required parameter 'scene3dAddChildrenRequest' is set
+            if (scene3dAddChildrenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dAddChildrenRequest' when calling Scene3dAPI->AddChildren");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene3dAddChildrenRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Scene3d>("/bridge/Scene3d.addChildren", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AddChildren", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call. Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene3dAddChildrenRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Scene3d</returns>
+        public async System.Threading.Tasks.Task<Scene3d> AddChildrenAsync(Scene3dAddChildrenRequest scene3dAddChildrenRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Scene3d> localVarResponse = await _AddChildrenWithHttpInfoAsync(scene3dAddChildrenRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call. Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene3dAddChildrenRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Scene3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene3d>> _AddChildrenWithHttpInfoAsync(Scene3dAddChildrenRequest scene3dAddChildrenRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'scene3dAddChildrenRequest' is set
+            if (scene3dAddChildrenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dAddChildrenRequest' when calling Scene3dAPI->AddChildren");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = scene3dAddChildrenRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene3d>("/bridge/Scene3d.addChildren", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AddChildren", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

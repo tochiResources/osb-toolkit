@@ -95,6 +95,36 @@ export function relaxCSharpReadOnlyFields(modelDir: string): void {
   }
 }
 
+/** Adds implicit conversions so the oneOf child wrappers accept their branch models directly. */
+export function addChildUnionImplicitConversions(modelDir: string): void {
+  const unions: Record<string, string[]> = {
+    Node2dChild: ['StoryboardSprite', 'StoryboardLayer', 'Node2d'],
+    Node3dChild: ['StoryboardSprite', 'StoryboardLayer', 'Node3d'],
+  };
+  for (const [union, branches] of Object.entries(unions)) {
+    const path = join(modelDir, `${union}.cs`);
+    let text: string;
+    try {
+      text = readFileSync(path, 'utf8');
+    } catch {
+      continue;
+    }
+    if (text.includes(`implicit operator ${union}(`)) continue;
+    const marker =
+      '        /// <summary>\n        /// Returns the string presentation of the object';
+    if (!text.includes(marker)) continue;
+    const operators = branches
+      .map(
+        branch =>
+          `        /// <summary>\n        /// Converts a <see cref="${branch}" /> to a <see cref="${union}" />.\n        /// </summary>\n` +
+          `        public static implicit operator ${union}(${branch} value) => new ${union}(value);\n`
+      )
+      .join('\n');
+    text = text.replace(marker, `${operators}\n${marker}`);
+    writeFileSync(path, text, 'utf8');
+  }
+}
+
 /** Adds required-field positional constructor overloads to generated C# model classes. */
 export function addRequiredModelConstructors(modelDir: string): void {
   const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {

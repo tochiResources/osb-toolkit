@@ -6,6 +6,7 @@ import { runGenerator, targets } from '../shared';
 import {
   addCubicBezierConstructor,
   addRequiredModelConstructors,
+  coerceChildUnionFields,
   emitPythonClient,
   protectPythonTransport,
   defaultReadOnlyFields,
@@ -43,6 +44,7 @@ export function generatePython(): void {
     }
     protectPythonTransport(join(targets.python, 'api'));
     relaxCommandValues(join(targets.python, 'models'));
+    coerceChildUnionFields(join(targets.python, 'models'));
     defaultReadOnlyFields(join(targets.python, 'models'));
     addCubicBezierConstructor(join(targets.python, 'models'));
     addRequiredModelConstructors(join(targets.python, 'models'));

@@ -5,11 +5,11 @@ use osb_api::scene_ops::{
     Camera3dOpacityAtRequest, Camera3dStateRequest, Camera3dToScreenSpaceRequest,
     GeneratorCamera2dCreateRequest, GeneratorCamera3dCreateRequest, Line2dCreateRequest,
     Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
-    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
-    Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState, Object2dStateRequest,
-    Object3dRotationFlipRequest, Object3dState, Object3dStateRequest, SceneCreateRequest,
-    SceneGenerateRequest, Sprite2dCreateRequest, Sprite3dCreateRequest, TimeRangeResult,
-    Triangle2dCreateRequest, Triangle3dCreateRequest,
+    Node2dAddChildRequest, Node2dAddChildrenRequest, Node2dCreateRequest, Node2dTimeRangeRequest,
+    Node3dAddChildRequest, Node3dAddChildrenRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
+    Object2dState, Object2dStateRequest, Object3dRotationFlipRequest, Object3dState,
+    Object3dStateRequest, SceneCreateRequest, SceneGenerateRequest, Sprite2dCreateRequest,
+    Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 use osb_api::storyboarding2d::{Line2d, Mesh2d, Triangle2d};
 use osb_api::storyboarding3d::{Camera3d, Node3d, Scene3d};
@@ -116,21 +116,53 @@ pub fn node3d_create(value: &Value) -> String {
     to_json(&Value::Object(object))
 }
 
+fn validate_node3d_child(child: &Node3d) -> Result<(), String> {
+    if child.is_scene.unwrap_or(false) || child.is_camera.unwrap_or(false) {
+        return Err(
+            "a camera or scene may only be added to a world, scene or timeline, not to another node"
+                .to_string(),
+        );
+    }
+    Ok(())
+}
+
 pub fn node3d_add_child(value: &Value) -> String {
     let request: Node3dAddChildRequest = match parse(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    if request.child.is_scene.unwrap_or(false) || request.child.is_camera.unwrap_or(false) {
-        return error_json(
-            "a camera or scene may only be added to a world, scene or timeline, not to another node",
-        );
+    let child = osb_api::convert_node3d_child(request.child);
+    if let Err(error) = validate_node3d_child(&child) {
+        return error_json(&error);
     }
     let mut node = request.node;
     node.reindex_children();
-    let mut child = request.child;
+    let mut child = child;
     child.reindex(node.children.len());
     node.children.push(child);
+    to_json(&node)
+}
+
+pub fn node3d_add_children(value: &Value) -> String {
+    let request: Node3dAddChildrenRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut children = Vec::with_capacity(request.children.len());
+    for child in request.children {
+        let child = osb_api::convert_node3d_child(child);
+        if let Err(error) = validate_node3d_child(&child) {
+            return error_json(&error);
+        }
+        children.push(child);
+    }
+    let mut node = request.node;
+    node.reindex_children();
+    for mut child in children {
+        child.reindex(node.children.len());
+        node.children.push(child);
+    }
+    node.reindex_children();
     to_json(&node)
 }
 
@@ -481,9 +513,25 @@ pub fn node2d_add_child(value: &Value) -> String {
     };
     let mut node = request.node;
     node.reindex_children();
-    let mut child = request.child;
+    let mut child = osb_api::convert_node2d_child(request.child);
     child.reindex(node.children.len());
     node.children.push(child);
+    to_json(&node)
+}
+
+pub fn node2d_add_children(value: &Value) -> String {
+    let request: Node2dAddChildrenRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut node = request.node;
+    node.reindex_children();
+    for child in request.children {
+        let mut child = osb_api::convert_node2d_child(child);
+        child.reindex(node.children.len());
+        node.children.push(child);
+    }
+    node.reindex_children();
     to_json(&node)
 }
 
@@ -831,6 +879,105 @@ pub fn object3d_add_child(value: &Value) -> String {
     node3d_add_child(value)
 }
 
+pub fn object3d_add_children(value: &Value) -> String {
+    node3d_add_children(value)
+}
+
 pub fn object2d_add_child(value: &Value) -> String {
     node2d_add_child(value)
+}
+
+pub fn object2d_add_children(value: &Value) -> String {
+    node2d_add_children(value)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn node_add_child_converts_sprites_and_groups() {
+        let value = json!({
+            "node": { "name": "root" },
+            "child": {
+                "texturePath": "sb/dot.png",
+                "origin": "Centre",
+                "position": { "x": 3, "y": 4 }
+            }
+        });
+        let output: Value = serde_json::from_str(&node2d_add_child(&value)).unwrap();
+        assert_eq!(output["children"][0]["index"], 0);
+        assert_eq!(output["children"][0]["sprite"]["texturePath"], "sb/dot.png");
+        assert_eq!(
+            output["children"][0]["transform"]["position"]["keys"][0]["value"][0],
+            3.0
+        );
+
+        let value = json!({
+            "node": { "name": "root" },
+            "child": {
+                "identifier": "Group",
+                "osbLayer": "Foreground",
+                "sprites": [{ "texturePath": "sb/a.png", "origin": "Centre" }]
+            }
+        });
+        let output: Value = serde_json::from_str(&node2d_add_child(&value)).unwrap();
+        assert_eq!(output["children"][0]["layer"], "Foreground");
+        assert_eq!(output["children"][0]["children"][0]["index"], 0);
+        assert_eq!(
+            output["children"][0]["children"][0]["sprite"]["texturePath"],
+            "sb/a.png"
+        );
+
+        let value = json!({
+            "node": { "name": "root" },
+            "children": [
+                { "name": "native" },
+                { "texturePath": "sb/b.png", "origin": "Centre" }
+            ]
+        });
+        let output: Value = serde_json::from_str(&node2d_add_children(&value)).unwrap();
+        let children = output["children"].as_array().unwrap();
+        assert_eq!(children.len(), 2);
+        assert_eq!(children[0]["index"], 0);
+        assert_eq!(children[1]["index"], 1);
+        assert_eq!(children[1]["sprite"]["texturePath"], "sb/b.png");
+    }
+
+    #[test]
+    fn node3d_add_children_converts_generic_children_and_rejects_cameras() {
+        let value = json!({
+            "node": { "name": "root", "kind": "group" },
+            "children": [
+                {
+                    "texturePath": "sb/dot.png",
+                    "origin": "TopLeft",
+                    "additive": true
+                },
+                {
+                    "identifier": "Group",
+                    "osbLayer": "Pass",
+                    "sprites": [{ "texturePath": "sb/group.png", "origin": "Centre" }]
+                }
+            ]
+        });
+        let output: Value = serde_json::from_str(&node3d_add_children(&value)).unwrap();
+        let children = output["children"].as_array().unwrap();
+        assert_eq!(children.len(), 2);
+        assert_eq!(children[0]["index"], 0);
+        assert_eq!(children[0]["kind"], "sprite");
+        assert_eq!(children[0]["sprite"], "sb/dot.png");
+        assert_eq!(children[0]["origin"], 0);
+        assert_eq!(children[0]["additive"], true);
+        assert_eq!(children[1]["index"], 1);
+        assert_eq!(children[1]["kind"], "group");
+        assert_eq!(children[1]["children"][0]["sprite"], "sb/group.png");
+
+        let invalid = json!({
+            "node": { "name": "root", "kind": "group" },
+            "children": [{ "name": "camera", "isCamera": true }]
+        });
+        let output: Value = serde_json::from_str(&node3d_add_children(&invalid)).unwrap();
+        assert!(output["error"].is_string());
+    }
 }

@@ -76,7 +76,7 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
         ..Default::default()
     };
     let scene2d = Scene2d::add_child(Scene2dAddChildOptions {
-        child: sprite,
+        child: sprite.into(),
         scene: models::Scene2d::default(),
     })
     .unwrap();
@@ -103,6 +103,139 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
 }
 
 #[test]
+fn adds_generic_storyboard_sprites_and_groups_as_children() {
+    let _client = Client::new();
+    let mut generator = Generator::new((640.0, 480.0));
+    {
+        let mut layer = generator
+            .get_layer(LayerHandleOptions {
+                name: Some("Foreground".to_string()),
+                index: None,
+                osb_layer: None,
+            })
+            .unwrap();
+        layer
+            .create_sprite(CreateSpriteOptions {
+                path: "sb/dot.png".to_string(),
+                origin: models::OsbOrigin::Centre,
+                position: Some(models::Vector2 { x: 10.0, y: 20.0 }),
+                layer: None,
+            })
+            .unwrap();
+    }
+    let storyboard = generator.storyboard().unwrap();
+    let foreground = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Foreground")
+        .unwrap()
+        .clone();
+    let sprite = foreground.sprites[0].clone();
+
+    let scene2d = Scene2d::add_children(Scene2dAddChildrenOptions {
+        children: vec![sprite.clone().into(), foreground.clone().into()],
+        scene: models::Scene2d::default(),
+    })
+    .unwrap();
+    let children = scene2d.root.as_ref().unwrap().children.as_ref().unwrap();
+    assert_eq!(children.len(), 2);
+    assert_eq!(children[0].index, 0);
+    assert_eq!(
+        children[0]
+            .sprite
+            .as_ref()
+            .unwrap()
+            .as_ref()
+            .unwrap()
+            .texture_path,
+        "sb/dot.png"
+    );
+    assert_eq!(children[1].index, 1);
+    assert_eq!(
+        children[1].name.as_ref().and_then(|name| name.as_deref()),
+        Some("Foreground")
+    );
+    assert_eq!(children[1].layer, Some(Some(models::OsbLayer::Foreground)));
+    assert_eq!(children[1].children.as_ref().unwrap().len(), 1);
+
+    let scene3d = Scene3d::add_children(Scene3dAddChildrenOptions {
+        children: vec![sprite.clone().into(), foreground.clone().into()],
+        scene: models::Scene3d::default(),
+    })
+    .unwrap();
+    let nodes = scene3d.nodes;
+    assert_eq!(nodes.len(), 2);
+    assert_eq!(nodes[0].index, 0);
+    assert_eq!(nodes[0].kind, Some(Some(models::Node3dKind::Sprite)));
+    assert_eq!(nodes[0].sprite.as_deref(), Some("sb/dot.png"));
+    assert_eq!(nodes[1].index, 1);
+    assert_eq!(nodes[1].kind, Some(Some(models::Node3dKind::Group)));
+    assert_eq!(
+        nodes[1].name.as_ref().and_then(|name| name.as_deref()),
+        Some("Foreground")
+    );
+    assert_eq!(nodes[1].children.as_ref().unwrap().len(), 1);
+    assert_eq!(nodes[1].children_inherit_layer, Some(Some(true)));
+
+    let root2d = Node2d::add_children(Node2dAddChildrenOptions {
+        children: vec![sprite.clone().into(), foreground.clone().into()],
+        node: models::Node2d {
+            name: Some(Some("root".to_string())),
+            ..Default::default()
+        },
+    })
+    .unwrap();
+    let nested2d = root2d.children.unwrap();
+    assert_eq!(nested2d.len(), 2);
+    assert_eq!(nested2d[0].index, 0);
+    assert_eq!(nested2d[1].index, 1);
+    assert_eq!(
+        nested2d[1].children.as_ref().unwrap()[0]
+            .sprite
+            .as_ref()
+            .unwrap()
+            .as_ref()
+            .unwrap()
+            .texture_path,
+        "sb/dot.png"
+    );
+
+    let same_root2d = Object2d::add_children(Node2dAddChildrenOptions {
+        children: vec![sprite.clone().into()],
+        node: models::Node2d::default(),
+    })
+    .unwrap();
+    assert_eq!(same_root2d.children.unwrap().len(), 1);
+
+    let root3d = Node3d::add_children(Node3dAddChildrenOptions {
+        children: vec![sprite.clone().into(), foreground.clone().into()],
+        node: models::Node3d::default(),
+    })
+    .unwrap();
+    let nested3d = root3d.children.unwrap();
+    assert_eq!(nested3d.len(), 2);
+    assert_eq!(nested3d[0].kind, Some(Some(models::Node3dKind::Sprite)));
+    assert_eq!(nested3d[1].kind, Some(Some(models::Node3dKind::Group)));
+
+    let same_root3d = Object3d::add_child(Node3dAddChildOptions {
+        child: sprite.into(),
+        node: models::Node3d::default(),
+    })
+    .unwrap();
+    assert_eq!(same_root3d.children.unwrap().len(), 1);
+
+    let camera = models::Node3d {
+        is_camera: Some(Some(true)),
+        ..Default::default()
+    };
+    let rejected = Node3d::add_children(Node3dAddChildrenOptions {
+        children: vec![camera.into()],
+        node: models::Node3d::default(),
+    });
+    assert!(rejected.is_err());
+}
+
+#[test]
 fn builds_a_3d_scene_with_value_ops() {
     let _client = Client::new();
     let node = Scene3d::create_node(Node3dCreateOptions {
@@ -118,7 +251,7 @@ fn builds_a_3d_scene_with_value_ops() {
         ..Default::default()
     };
     let scene = Scene3d::add_child(Scene3dAddChildOptions {
-        child: sprite,
+        child: sprite.into(),
         scene: models::Scene3d::default(),
     })
     .unwrap();
@@ -264,16 +397,20 @@ fn builds_a_2d_scene_with_value_ops() {
     .unwrap();
     assert!(mesh.mesh.is_some());
     let scene = Scene2d::add_child(Scene2dAddChildOptions {
-        child: sprite,
+        child: sprite.into(),
         scene: models::Scene2d {
             root: Some(Box::new(root)),
             ..Default::default()
         },
     })
     .unwrap();
-    let scene = Scene2d::add_child(Scene2dAddChildOptions { child: line, scene }).unwrap();
     let scene = Scene2d::add_child(Scene2dAddChildOptions {
-        child: triangle,
+        child: line.into(),
+        scene,
+    })
+    .unwrap();
+    let scene = Scene2d::add_child(Scene2dAddChildOptions {
+        child: triangle.into(),
         scene,
     })
     .unwrap();

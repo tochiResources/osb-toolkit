@@ -120,6 +120,17 @@ impl Client {
         }))
     }
 
+    /// Appends children to a 3D scene's root list.
+    pub fn scene3d_add_children(
+        request: crate::models::Scene3dAddChildrenRequest,
+    ) -> Result<crate::models::Scene3d, Error> {
+        call(json!({
+            "op": "Scene3d.addChildren",
+            "scene": request.scene,
+            "children": request.children,
+        }))
+    }
+
     /// Reads a 3D scene's keyframed span.
     pub fn scene3d_time_range(
         request: crate::models::Scene3dTimeRangeRequest,
@@ -146,6 +157,17 @@ impl Client {
             "op": "Scene2d.addChild",
             "scene": request.scene,
             "child": request.child,
+        }))
+    }
+
+    /// Appends children to a 2D scene's root.
+    pub fn scene2d_add_children(
+        request: crate::models::Scene2dAddChildrenRequest,
+    ) -> Result<crate::models::Scene2d, Error> {
+        call(json!({
+            "op": "Scene2d.addChildren",
+            "scene": request.scene,
+            "children": request.children,
         }))
     }
 

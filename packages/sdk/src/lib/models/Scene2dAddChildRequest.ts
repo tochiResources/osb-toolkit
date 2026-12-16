@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Node2d } from './Node2d';
-import {
-    Node2dFromJSON,
-    Node2dFromJSONTyped,
-    Node2dToJSON,
-    Node2dToJSONTyped,
-} from './Node2d';
 import type { Scene2d } from './Scene2d';
 import {
     Scene2dFromJSON,
@@ -27,17 +20,25 @@ import {
     Scene2dToJSON,
     Scene2dToJSONTyped,
 } from './Scene2d';
+import type { Node2dChild } from './Node2dChild';
+import {
+    Node2dChildFromJSON,
+    Node2dChildFromJSONTyped,
+    Node2dChildToJSON,
+    Node2dChildToJSONTyped,
+} from './Node2dChild';
 
 /**
- * A `Scene2d.addChild` request: append a node to a scene's root.
+ * A `Scene2d.addChild` request: append a child node, sprite or group to a
+ * scene's root.
  * @export
  * @interface Scene2dAddChildRequest
  */
 export interface Scene2dAddChildRequest {
     /**
-     * The node to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    child: Node2d;
+    child: Node2dChild;
     /**
      * The scene to update.
      */
@@ -69,7 +70,7 @@ export function Scene2dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'child': Node2dFromJSON(json['child']),
+        'child': Node2dChildFromJSON(json['child']),
         'scene': Scene2dFromJSON(json['scene']),
     };
 }
@@ -91,7 +92,7 @@ export function Scene2dAddChildRequestToJSONTyped(value?: Scene2dAddChildRequest
 
     return {
         
-        'child': Node2dToJSON(value['child']),
+        'child': Node2dChildToJSON(value['child']),
         'scene': Scene2dToJSON(value['scene']),
     };
 }

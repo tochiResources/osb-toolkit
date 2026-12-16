@@ -1448,6 +1448,42 @@ struct WorldModel {
     std::optional<std::vector<Keyframe1>> z_depth;
 };
 
+/// A Node2dChild value: a storyboard sprite, a storyboard layer/group or a scene node.
+struct Node2dChild {
+    /// A generic storyboard sprite.
+    std::optional<StoryboardSprite> storyboard_sprite;
+    /// A storyboard layer or sprite group.
+    std::optional<StoryboardLayer> storyboard_layer;
+    /// An existing scene node.
+    std::optional<Node2dModel> node2d;
+    /// Creates an empty child union.
+    Node2dChild() = default;
+    /// Creates a child union holding a generic storyboard sprite.
+    Node2dChild(const StoryboardSprite& value) : storyboard_sprite(value) {}
+    /// Creates a child union holding a storyboard layer or sprite group.
+    Node2dChild(const StoryboardLayer& value) : storyboard_layer(value) {}
+    /// Creates a child union holding an existing scene node.
+    Node2dChild(const Node2dModel& value) : node2d(value) {}
+};
+
+/// A Node3dChild value: a storyboard sprite, a storyboard layer/group or a scene node.
+struct Node3dChild {
+    /// A generic storyboard sprite.
+    std::optional<StoryboardSprite> storyboard_sprite;
+    /// A storyboard layer or sprite group.
+    std::optional<StoryboardLayer> storyboard_layer;
+    /// An existing scene node.
+    std::optional<Node3dModel> node3d;
+    /// Creates an empty child union.
+    Node3dChild() = default;
+    /// Creates a child union holding a generic storyboard sprite.
+    Node3dChild(const StoryboardSprite& value) : storyboard_sprite(value) {}
+    /// Creates a child union holding a storyboard layer or sprite group.
+    Node3dChild(const StoryboardLayer& value) : storyboard_layer(value) {}
+    /// Creates a child union holding an existing scene node.
+    Node3dChild(const Node3dModel& value) : node3d(value) {}
+};
+
 /// An easing evaluation request.
 struct ApplyEasingOptions {
     /// The easing function.
@@ -3128,10 +3164,18 @@ struct Mesh3dCreateOptions {
     std::optional<std::string> name;
 };
 
-/// Append a child node to a 2D group node and return the updated node.
+/// Append a child node, sprite or sprite group to a 2D group node and return the updated node.
 struct Node2dAddChildOptions {
-    /// The child to append.
-    Node2dModel child = {};
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    Node2dChild child = {};
+    /// The node to update.
+    Node2dModel node = {};
+};
+
+/// Append several child nodes, sprites and sprite groups to a 2D group node and return the updated node.
+struct Node2dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    std::vector<Node2dChild> children = {};
     /// The node to update.
     Node2dModel node = {};
 };
@@ -3150,10 +3194,18 @@ struct Node2dTimeRangeOptions {
     Node2dModel node = {};
 };
 
-/// Append a child node to a 3D group node and return the updated node.
+/// Append a child node, sprite or sprite group to a 3D group node and return the updated node.
 struct Node3dAddChildOptions {
-    /// The child to append.
-    Node3dModel child = {};
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    Node3dChild child = {};
+    /// The node to update.
+    Node3dModel node = {};
+};
+
+/// Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
+struct Node3dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    std::vector<Node3dChild> children = {};
     /// The node to update.
     Node3dModel node = {};
 };
@@ -3374,12 +3426,20 @@ struct SampleWriteOsbOptions {
     std::optional<ExportSettings> export_settings;
 };
 
-/// A `Scene2d.addChild` request: append a node to a scene's root.
+/// A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
 struct Scene2dAddChildOptions {
     /// The scene as JSON.
     std::string scene_json = "{}";
     /// The child node as JSON.
     std::string child_json = "{}";
+};
+
+/// A `Scene2d.addChildren` request: append several children to a scene's root.
+struct Scene2dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    std::vector<Node2dChild> children = {};
+    /// The scene to update.
+    Scene2dModel scene = {};
 };
 
 /// Wire request for `Scene2d.addTimeline` with its payload fields.
@@ -3410,12 +3470,20 @@ struct Scene2dTimeRangeOptions {
     std::string scene_json = "{}";
 };
 
-/// A `Scene3d.addChild` request: append a node to a scene's root list.
+/// A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
 struct Scene3dAddChildOptions {
     /// The scene as JSON.
     std::string scene_json = "{}";
     /// The child node as JSON.
     std::string child_json = "{}";
+};
+
+/// A `Scene3d.addChildren` request: append several children to a scene's root list.
+struct Scene3dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    std::vector<Node3dChild> children = {};
+    /// The scene to update.
+    Scene3dModel scene = {};
 };
 
 /// Wire request for `Scene3d.addTimeline` with its payload fields.
@@ -4093,6 +4161,8 @@ inline std::string json(const TimelineTree& value);
 inline std::string json(const SceneCameraValue& value);
 inline std::string json(const WorldSpace& value);
 inline std::string json(const WorldModel& value);
+inline std::string json(const Node2dChild& value);
+inline std::string json(const Node3dChild& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
 inline std::string json(const std::vector<double>& value);
 inline std::string json(const std::vector<BeatmapBreak>& value);
@@ -4131,7 +4201,23 @@ inline std::string json(const std::vector<TimelineContextModel>& value);
 inline std::string json(const std::vector<ColorStop>& value);
 inline std::string json(const std::vector<EasingSegment>& value);
 inline std::string json(const std::vector<LoopSample>& value);
+inline std::string json(const std::vector<Node2dChild>& value);
+inline std::string json(const std::vector<Node3dChild>& value);
 inline std::string json(const std::vector<Shape>& value);
+
+inline std::string json(const Node2dChild& value) {
+    if (value.storyboard_sprite) return json(*value.storyboard_sprite);
+    if (value.storyboard_layer) return json(*value.storyboard_layer);
+    if (value.node2d) return json(*value.node2d);
+    return "{}";
+}
+
+inline std::string json(const Node3dChild& value) {
+    if (value.storyboard_sprite) return json(*value.storyboard_sprite);
+    if (value.storyboard_layer) return json(*value.storyboard_layer);
+    if (value.node3d) return json(*value.node3d);
+    return "{}";
+}
 
 inline std::string json(const sdk::Color4& value) {
         return "{\"r\":" + sdk::detail::number(value.r) + ",\"g\":" + sdk::detail::number(value.g) + ",\"b\":" + sdk::detail::number(value.b) + ",\"a\":" + sdk::detail::number(value.a) + "}";
@@ -5707,6 +5793,18 @@ inline std::string json(const std::vector<EasingSegment>& value) {
 
 inline std::string json(const std::vector<LoopSample>& value) {
     return detail::array_json(value, [](const LoopSample& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Node2dChild>& value) {
+    return detail::array_json(value, [](const Node2dChild& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Node3dChild>& value) {
+    return detail::array_json(value, [](const Node3dChild& item) {
         return json(item);
     });
 }
@@ -7724,6 +7822,20 @@ inline std::string request_json(const Node2dAddChildOptions& value) {
     return body;
 }
 
+inline std::string request_json(const Node2dAddChildrenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("children", json(value.children));
+    add("node", json(value.node));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const Node2dCreateOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -7760,6 +7872,20 @@ inline std::string request_json(const Node3dAddChildOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("child", json(value.child));
+    add("node", json(value.node));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dAddChildrenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("children", json(value.children));
     add("node", json(value.node));
     body += "}";
     return body;
@@ -8024,6 +8150,20 @@ inline std::string request_json(const SampleWriteOsbOptions& value) {
     return body;
 }
 
+inline std::string request_json(const Scene2dAddChildrenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("children", json(value.children));
+    add("scene", json(value.scene));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const Scene2dAddTimelineOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -8034,6 +8174,20 @@ inline std::string request_json(const Scene2dAddTimelineOptions& value) {
     };
     add("scene", json(value.scene));
     add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Scene3dAddChildrenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("children", json(value.children));
+    add("scene", json(value.scene));
     body += "}";
     return body;
 }
@@ -11191,11 +11345,17 @@ protected:
 /// The stateless osb_client `Scene2d` base client.
 class Scene2dBase {
 public:
-    /// Append a child node to a 2D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
     static Json add_child(const Scene2dAddChildOptions& options);
 
-    /// Append a child node to a 2D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
     static Json add_child(std::string child, std::string scene);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+    static Json add_children(const Scene2dAddChildrenOptions& options);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
+    static Json add_children(std::vector<Node2dChild> children, Scene2dModel scene);
 
     /// Add a timeline context to a 2D scene and return the updated scene.
     static Json add_timeline(const Scene2dAddTimelineOptions& options);
@@ -11298,11 +11458,17 @@ protected:
 /// The stateless osb_client `Scene3d` base client.
 class Scene3dBase {
 public:
-    /// Append a child node to a 3D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
     static Json add_child(const Scene3dAddChildOptions& options);
 
-    /// Append a child node to a 3D scene and return the updated scene.
+    /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
     static Json add_child(std::string child, std::string scene);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+    static Json add_children(const Scene3dAddChildrenOptions& options);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+    static Json add_children(std::vector<Node3dChild> children, Scene3dModel scene);
 
     /// Add a timeline context to a 3D scene and return the updated scene.
     static Json add_timeline(const Scene3dAddTimelineOptions& options);
@@ -11524,11 +11690,17 @@ protected:
 /// The stateless osb_client `Node2d` base client.
 class Node2dBase {
 public:
-    /// Append a child node to a 2D group node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
     static Json add_child(const Node2dAddChildOptions& options);
 
-    /// Append a child node to a 2D group node and return the updated node.
-    static Json add_child(Node2dModel child, Node2dModel node);
+    /// Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
+    static Json add_child(Node2dChild child, Node2dModel node);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+    static Json add_children(const Node2dAddChildrenOptions& options);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+    static Json add_children(std::vector<Node2dChild> children, Node2dModel node);
 
     /// Create an empty 2D group node with an optional name and layer.
     static Json create(const Node2dCreateOptions& options);
@@ -11556,11 +11728,17 @@ protected:
 /// The stateless osb_client `Node3d` base client.
 class Node3dBase {
 public:
-    /// Append a child node to a 3D group node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
     static Json add_child(const Node3dAddChildOptions& options);
 
-    /// Append a child node to a 3D group node and return the updated node.
-    static Json add_child(Node3dModel child, Node3dModel node);
+    /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
+    static Json add_child(Node3dChild child, Node3dModel node);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+    static Json add_children(const Node3dAddChildrenOptions& options);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+    static Json add_children(std::vector<Node3dChild> children, Node3dModel node);
 
     /// Create an empty 3D group node with an optional name and layer.
     static Json create(const Node3dCreateOptions& options);
@@ -11588,11 +11766,17 @@ protected:
 /// The stateless osb_client `Object2d` base client.
 class Object2dBase {
 public:
-    /// Append a child to a 2D object node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
     static Json add_child(const Node2dAddChildOptions& options);
 
-    /// Append a child to a 2D object node and return the updated node.
-    static Json add_child(Node2dModel child, Node2dModel node);
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
+    static Json add_child(Node2dChild child, Node2dModel node);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    static Json add_children(const Node2dAddChildrenOptions& options);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    static Json add_children(std::vector<Node2dChild> children, Node2dModel node);
 
     /// Sample a 2D object node's transform, opacity and color state at a time.
     static Json state_at(const Object2dStateOptions& options);
@@ -11608,11 +11792,17 @@ protected:
 /// The stateless osb_client `Object3d` base client.
 class Object3dBase {
 public:
-    /// Append a child to a 3D object node and return the updated node.
+    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
     static Json add_child(const Node3dAddChildOptions& options);
 
-    /// Append a child to a 3D object node and return the updated node.
-    static Json add_child(Node3dModel child, Node3dModel node);
+    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+    static Json add_child(Node3dChild child, Node3dModel node);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+    static Json add_children(const Node3dAddChildrenOptions& options);
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+    static Json add_children(std::vector<Node3dChild> children, Node3dModel node);
 
     /// Parse a glTF binary or text mesh into a 3D mesh node.
     static Json parse_gltf(const ParseBytesOptions& options);
@@ -18030,6 +18220,17 @@ inline Json Scene2dBase::add_child(std::string child, std::string scene) {
     return add_child(positional_options);
 }
 
+inline Json Scene2dBase::add_children(const Scene2dAddChildrenOptions& options) {
+    return detail::call(configuration(), "Scene2d.addChildren", request_json(options));
+}
+
+inline Json Scene2dBase::add_children(std::vector<Node2dChild> children, Scene2dModel scene) {
+    Scene2dAddChildrenOptions positional_options;
+    positional_options.children = children;
+    positional_options.scene = scene;
+    return add_children(positional_options);
+}
+
 inline Json Scene2dBase::add_timeline(const Scene2dAddTimelineOptions& options) {
     return detail::call(configuration(), "Scene2d.addTimeline", request_json(options));
 }
@@ -18233,6 +18434,17 @@ inline Json Scene3dBase::add_child(std::string child, std::string scene) {
     positional_options.child_json = child;
     positional_options.scene_json = scene;
     return add_child(positional_options);
+}
+
+inline Json Scene3dBase::add_children(const Scene3dAddChildrenOptions& options) {
+    return detail::call(configuration(), "Scene3d.addChildren", request_json(options));
+}
+
+inline Json Scene3dBase::add_children(std::vector<Node3dChild> children, Scene3dModel scene) {
+    Scene3dAddChildrenOptions positional_options;
+    positional_options.children = children;
+    positional_options.scene = scene;
+    return add_children(positional_options);
 }
 
 inline Json Scene3dBase::add_timeline(const Scene3dAddTimelineOptions& options) {
@@ -18673,11 +18885,22 @@ inline Json Node2dBase::add_child(const Node2dAddChildOptions& options) {
     return detail::call(configuration(), "Node2d.addChild", request_json(options));
 }
 
-inline Json Node2dBase::add_child(Node2dModel child, Node2dModel node) {
+inline Json Node2dBase::add_child(Node2dChild child, Node2dModel node) {
     Node2dAddChildOptions positional_options;
     positional_options.child = child;
     positional_options.node = node;
     return add_child(positional_options);
+}
+
+inline Json Node2dBase::add_children(const Node2dAddChildrenOptions& options) {
+    return detail::call(configuration(), "Node2d.addChildren", request_json(options));
+}
+
+inline Json Node2dBase::add_children(std::vector<Node2dChild> children, Node2dModel node) {
+    Node2dAddChildrenOptions positional_options;
+    positional_options.children = children;
+    positional_options.node = node;
+    return add_children(positional_options);
 }
 
 inline Json Node2dBase::create(const Node2dCreateOptions& options) {
@@ -18716,11 +18939,22 @@ inline Json Node3dBase::add_child(const Node3dAddChildOptions& options) {
     return detail::call(configuration(), "Node3d.addChild", request_json(options));
 }
 
-inline Json Node3dBase::add_child(Node3dModel child, Node3dModel node) {
+inline Json Node3dBase::add_child(Node3dChild child, Node3dModel node) {
     Node3dAddChildOptions positional_options;
     positional_options.child = child;
     positional_options.node = node;
     return add_child(positional_options);
+}
+
+inline Json Node3dBase::add_children(const Node3dAddChildrenOptions& options) {
+    return detail::call(configuration(), "Node3d.addChildren", request_json(options));
+}
+
+inline Json Node3dBase::add_children(std::vector<Node3dChild> children, Node3dModel node) {
+    Node3dAddChildrenOptions positional_options;
+    positional_options.children = children;
+    positional_options.node = node;
+    return add_children(positional_options);
 }
 
 inline Json Node3dBase::create(const Node3dCreateOptions& options) {
@@ -18759,11 +18993,22 @@ inline Json Object2dBase::add_child(const Node2dAddChildOptions& options) {
     return detail::call(configuration(), "Object2d.addChild", request_json(options));
 }
 
-inline Json Object2dBase::add_child(Node2dModel child, Node2dModel node) {
+inline Json Object2dBase::add_child(Node2dChild child, Node2dModel node) {
     Node2dAddChildOptions positional_options;
     positional_options.child = child;
     positional_options.node = node;
     return add_child(positional_options);
+}
+
+inline Json Object2dBase::add_children(const Node2dAddChildrenOptions& options) {
+    return detail::call(configuration(), "Object2d.addChildren", request_json(options));
+}
+
+inline Json Object2dBase::add_children(std::vector<Node2dChild> children, Node2dModel node) {
+    Node2dAddChildrenOptions positional_options;
+    positional_options.children = children;
+    positional_options.node = node;
+    return add_children(positional_options);
 }
 
 inline Json Object2dBase::state_at(const Object2dStateOptions& options) {
@@ -18781,11 +19026,22 @@ inline Json Object3dBase::add_child(const Node3dAddChildOptions& options) {
     return detail::call(configuration(), "Object3d.addChild", request_json(options));
 }
 
-inline Json Object3dBase::add_child(Node3dModel child, Node3dModel node) {
+inline Json Object3dBase::add_child(Node3dChild child, Node3dModel node) {
     Node3dAddChildOptions positional_options;
     positional_options.child = child;
     positional_options.node = node;
     return add_child(positional_options);
+}
+
+inline Json Object3dBase::add_children(const Node3dAddChildrenOptions& options) {
+    return detail::call(configuration(), "Object3d.addChildren", request_json(options));
+}
+
+inline Json Object3dBase::add_children(std::vector<Node3dChild> children, Node3dModel node) {
+    Node3dAddChildrenOptions positional_options;
+    positional_options.children = children;
+    positional_options.node = node;
+    return add_children(positional_options);
 }
 
 inline Json Object3dBase::parse_gltf(const ParseBytesOptions& options) {

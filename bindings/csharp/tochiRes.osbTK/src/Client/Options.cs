@@ -8744,14 +8744,15 @@ public sealed class Mesh3dCreateOptions
 }
 
 /// <summary>
-/// Append a child node to a 2D group node and return the updated node.
+/// Append a child node, sprite or sprite group to a 2D group node and return
+/// the updated node.
 /// </summary>
 public sealed class Node2dAddChildOptions
 {
     /// <summary>
-    /// The child to append.
+    /// The child node, storyboard sprite or storyboard layer/group to append.
     /// </summary>
-    public Node2d Child { get; set; }
+    public Node2dChild Child { get; set; }
 
     /// <summary>
     /// The node to update.
@@ -8766,9 +8767,40 @@ public sealed class Node2dAddChildOptions
     /// <summary>
     /// Initializes a new instance of Node2dAddChildOptions with positional values.
     /// </summary>
-    public Node2dAddChildOptions(Node2d Child, Node2d Node)
+    public Node2dAddChildOptions(Node2dChild Child, Node2d Node)
     {
         this.Child = Child;
+        this.Node = Node;
+    }
+}
+
+/// <summary>
+/// Append several child nodes, sprites and sprite groups to a 2D group node and
+/// return the updated node.
+/// </summary>
+public sealed class Node2dAddChildrenOptions
+{
+    /// <summary>
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    /// </summary>
+    public List<Node2dChild> Children { get; set; }
+
+    /// <summary>
+    /// The node to update.
+    /// </summary>
+    public Node2d Node { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dAddChildrenOptions.
+    /// </summary>
+    public Node2dAddChildrenOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dAddChildrenOptions with positional values.
+    /// </summary>
+    public Node2dAddChildrenOptions(List<Node2dChild> Children, Node2d Node)
+    {
+        this.Children = Children;
         this.Node = Node;
     }
 }
@@ -8836,14 +8868,15 @@ public sealed class Node2dTimeRangeOptions
 }
 
 /// <summary>
-/// Append a child node to a 3D group node and return the updated node.
+/// Append a child node, sprite or sprite group to a 3D group node and return
+/// the updated node.
 /// </summary>
 public sealed class Node3dAddChildOptions
 {
     /// <summary>
-    /// The child to append.
+    /// The child node, storyboard sprite or storyboard layer/group to append.
     /// </summary>
-    public Node3d Child { get; set; }
+    public Node3dChild Child { get; set; }
 
     /// <summary>
     /// The node to update.
@@ -8858,9 +8891,40 @@ public sealed class Node3dAddChildOptions
     /// <summary>
     /// Initializes a new instance of Node3dAddChildOptions with positional values.
     /// </summary>
-    public Node3dAddChildOptions(Node3d Child, Node3d Node)
+    public Node3dAddChildOptions(Node3dChild Child, Node3d Node)
     {
         this.Child = Child;
+        this.Node = Node;
+    }
+}
+
+/// <summary>
+/// Append several child nodes, sprites and sprite groups to a 3D group node and
+/// return the updated node.
+/// </summary>
+public sealed class Node3dAddChildrenOptions
+{
+    /// <summary>
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    /// </summary>
+    public List<Node3dChild> Children { get; set; }
+
+    /// <summary>
+    /// The node to update.
+    /// </summary>
+    public Node3d Node { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dAddChildrenOptions.
+    /// </summary>
+    public Node3dAddChildrenOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dAddChildrenOptions with positional values.
+    /// </summary>
+    public Node3dAddChildrenOptions(List<Node3dChild> Children, Node3d Node)
+    {
+        this.Children = Children;
         this.Node = Node;
     }
 }
@@ -9701,14 +9765,15 @@ public sealed class SampleWriteOsbOptions
 }
 
 /// <summary>
-/// A `Scene2d.addChild` request: append a node to a scene's root.
+/// A `Scene2d.addChild` request: append a child node, sprite or group to a
+/// scene's root.
 /// </summary>
 public sealed class Scene2dAddChildOptions
 {
     /// <summary>
-    /// The node to append.
+    /// The child node, storyboard sprite or storyboard layer/group to append.
     /// </summary>
-    public Node2d Child { get; set; }
+    public Node2dChild Child { get; set; }
 
     /// <summary>
     /// The scene to update.
@@ -9723,9 +9788,39 @@ public sealed class Scene2dAddChildOptions
     /// <summary>
     /// Initializes a new instance of Scene2dAddChildOptions with positional values.
     /// </summary>
-    public Scene2dAddChildOptions(Node2d Child, Scene2d Scene)
+    public Scene2dAddChildOptions(Node2dChild Child, Scene2d Scene)
     {
         this.Child = Child;
+        this.Scene = Scene;
+    }
+}
+
+/// <summary>
+/// A `Scene2d.addChildren` request: append several children to a scene's root.
+/// </summary>
+public sealed class Scene2dAddChildrenOptions
+{
+    /// <summary>
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    /// </summary>
+    public List<Node2dChild> Children { get; set; }
+
+    /// <summary>
+    /// The scene to update.
+    /// </summary>
+    public Scene2d Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dAddChildrenOptions.
+    /// </summary>
+    public Scene2dAddChildrenOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dAddChildrenOptions with positional values.
+    /// </summary>
+    public Scene2dAddChildrenOptions(List<Node2dChild> Children, Scene2d Scene)
+    {
+        this.Children = Children;
         this.Scene = Scene;
     }
 }
@@ -9847,14 +9942,15 @@ public sealed class Scene2dTimeRangeOptions
 }
 
 /// <summary>
-/// A `Scene3d.addChild` request: append a node to a scene's root list.
+/// A `Scene3d.addChild` request: append a child node, sprite or group to a
+/// scene's root list.
 /// </summary>
 public sealed class Scene3dAddChildOptions
 {
     /// <summary>
-    /// The node to append.
+    /// The child node, storyboard sprite or storyboard layer/group to append.
     /// </summary>
-    public Node3d Child { get; set; }
+    public Node3dChild Child { get; set; }
 
     /// <summary>
     /// The scene to update.
@@ -9869,9 +9965,39 @@ public sealed class Scene3dAddChildOptions
     /// <summary>
     /// Initializes a new instance of Scene3dAddChildOptions with positional values.
     /// </summary>
-    public Scene3dAddChildOptions(Node3d Child, Scene3d Scene)
+    public Scene3dAddChildOptions(Node3dChild Child, Scene3d Scene)
     {
         this.Child = Child;
+        this.Scene = Scene;
+    }
+}
+
+/// <summary>
+/// A `Scene3d.addChildren` request: append several children to a scene's root list.
+/// </summary>
+public sealed class Scene3dAddChildrenOptions
+{
+    /// <summary>
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    /// </summary>
+    public List<Node3dChild> Children { get; set; }
+
+    /// <summary>
+    /// The scene to update.
+    /// </summary>
+    public Scene3d Scene { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dAddChildrenOptions.
+    /// </summary>
+    public Scene3dAddChildrenOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dAddChildrenOptions with positional values.
+    /// </summary>
+    public Scene3dAddChildrenOptions(List<Node3dChild> Children, Scene3d Scene)
+    {
+        this.Children = Children;
         this.Scene = Scene;
     }
 }

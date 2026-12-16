@@ -29,6 +29,7 @@ import java.io.IOException;
 
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Node2dAddChildRequest;
+import moe.tochi.osbtk.model.Node2dAddChildrenRequest;
 import moe.tochi.osbtk.model.Object2dState;
 import moe.tochi.osbtk.model.Object2dStateRequest;
 
@@ -145,8 +146,8 @@ public class Object2dAPI {
     }
 
     /**
-     * Append a child to a 2D object node and return the updated node.
-     * Append a child to a 2D object node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
+     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
      * @param node2dAddChildRequest  (required)
      * @return Node2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -163,8 +164,8 @@ public class Object2dAPI {
     }
 
     /**
-     * Append a child to a 2D object node and return the updated node.
-     * Append a child to a 2D object node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
+     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
      * @param node2dAddChildRequest  (required)
      * @return ApiResponse&lt;Node2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -182,8 +183,8 @@ public class Object2dAPI {
     }
 
     /**
-     * Append a child to a 2D object node and return the updated node. (asynchronously)
-     * Append a child to a 2D object node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node. (asynchronously)
+     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
      * @param node2dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -198,6 +199,133 @@ public class Object2dAPI {
     public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest, final ApiCallback<Node2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addChildValidateBeforeCall(node2dAddChildRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for addChildren
+     * @param node2dAddChildrenRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated 2D node with all children appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addChildrenCall(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node2dAddChildrenRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Object2d.addChildren";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call addChildrenValidateBeforeCall(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dAddChildrenRequest' is set
+        if (node2dAddChildrenRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dAddChildrenRequest' when calling addChildren(Async)");
+        }
+
+        return addChildrenCall(node2dAddChildrenRequest, _callback);
+
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+     * @param node2dAddChildrenRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated 2D node with all children appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d addChildren(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _addChildrenWithHttpInfo(node2dAddChildrenRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+     * @param node2dAddChildrenRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated 2D node with all children appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _addChildrenWithHttpInfo(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest) throws ApiException {
+        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(node2dAddChildrenRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call. (asynchronously)
+     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+     * @param node2dAddChildrenRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated 2D node with all children appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addChildrenAsync(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(node2dAddChildrenRequest, _callback);
         Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

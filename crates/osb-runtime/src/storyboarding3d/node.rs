@@ -94,6 +94,12 @@ pub trait Object3d: std::fmt::Debug + Send + Sync {
         self.children_mut().push(child);
     }
 
+    /// Adds several child objects in one call (mirrors the reference toolkit's
+    /// bulk `Add(children)` node API).
+    fn add_children(&mut self, children: Vec<Box<dyn Object3d>>) {
+        self.children_mut().extend(children);
+    }
+
     // -- transform contributions (identity by default; `Node3d` overrides) --
 
     /// This object's local transform at `time`.
@@ -1677,6 +1683,24 @@ mod tests {
             .transform_at(0.0)
             .transform_vec4(Vec4::new(point.x, point.y, point.z, 1.0));
         Vec3::new(v.x, v.y, v.z)
+    }
+
+    #[test]
+    fn bulk_add_children_appends_in_order() {
+        let mut root = Node3d::default();
+        root.add_children(vec![
+            Box::new(Node3d {
+                name: "first".to_string(),
+                ..Node3d::default()
+            }) as Box<dyn Object3d>,
+            Box::new(Sprite3d::new("sb/dot.png", OsbOrigin::Centre)) as Box<dyn Object3d>,
+        ]);
+        assert_eq!(root.children.len(), 2);
+        assert_eq!(root.children[0].name(), "first");
+        let mut leaves = Vec::new();
+        root.children[1].leaves(&mut leaves);
+        assert_eq!(leaves.len(), 1);
+        assert_eq!(leaves[0].sprite_path, "sb/dot.png");
     }
 
     #[test]

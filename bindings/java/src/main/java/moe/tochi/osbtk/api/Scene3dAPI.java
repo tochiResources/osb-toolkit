@@ -34,6 +34,7 @@ import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.Scene3d;
 import moe.tochi.osbtk.model.Scene3dAddChildRequest;
+import moe.tochi.osbtk.model.Scene3dAddChildrenRequest;
 import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
@@ -154,8 +155,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Append a child node to a 3D scene and return the updated scene.
-     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
      * @param scene3dAddChildRequest  (required)
      * @return Scene3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -172,8 +173,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Append a child node to a 3D scene and return the updated scene.
-     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
      * @param scene3dAddChildRequest  (required)
      * @return ApiResponse&lt;Scene3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -191,8 +192,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Append a child node to a 3D scene and return the updated scene. (asynchronously)
-     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node. (asynchronously)
+     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
      * @param scene3dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -207,6 +208,133 @@ public class Scene3dAPI {
     public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest, final ApiCallback<Scene3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addChildValidateBeforeCall(scene3dAddChildRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for addChildren
+     * @param scene3dAddChildrenRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene with all children appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addChildrenCall(@javax.annotation.Nonnull Scene3dAddChildrenRequest scene3dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene3dAddChildrenRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene3d.addChildren";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call addChildrenValidateBeforeCall(@javax.annotation.Nonnull Scene3dAddChildrenRequest scene3dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene3dAddChildrenRequest' is set
+        if (scene3dAddChildrenRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene3dAddChildrenRequest' when calling addChildren(Async)");
+        }
+
+        return addChildrenCall(scene3dAddChildrenRequest, _callback);
+
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     * @param scene3dAddChildrenRequest  (required)
+     * @return Scene3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene with all children appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene3d addChildren(@javax.annotation.Nonnull Scene3dAddChildrenRequest scene3dAddChildrenRequest) throws ApiException {
+        ApiResponse<Scene3d> localVarResp = _addChildrenWithHttpInfo(scene3dAddChildrenRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     * @param scene3dAddChildrenRequest  (required)
+     * @return ApiResponse&lt;Scene3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene with all children appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene3d> _addChildrenWithHttpInfo(@javax.annotation.Nonnull Scene3dAddChildrenRequest scene3dAddChildrenRequest) throws ApiException {
+        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(scene3dAddChildrenRequest, null);
+        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call. (asynchronously)
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+     * @param scene3dAddChildrenRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated scene with all children appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addChildrenAsync(@javax.annotation.Nonnull Scene3dAddChildrenRequest scene3dAddChildrenRequest, final ApiCallback<Scene3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(scene3dAddChildrenRequest, _callback);
         Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

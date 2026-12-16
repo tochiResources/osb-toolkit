@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Node3d } from './Node3d';
+import type { Node3dChild } from './Node3dChild';
 import {
-    Node3dFromJSON,
-    Node3dFromJSONTyped,
-    Node3dToJSON,
-    Node3dToJSONTyped,
-} from './Node3d';
+    Node3dChildFromJSON,
+    Node3dChildFromJSONTyped,
+    Node3dChildToJSON,
+    Node3dChildToJSONTyped,
+} from './Node3dChild';
 import type { Scene3d } from './Scene3d';
 import {
     Scene3dFromJSON,
@@ -29,15 +29,16 @@ import {
 } from './Scene3d';
 
 /**
- * A `Scene3d.addChild` request: append a node to a scene's root list.
+ * A `Scene3d.addChild` request: append a child node, sprite or group to a
+ * scene's root list.
  * @export
  * @interface Scene3dAddChildRequest
  */
 export interface Scene3dAddChildRequest {
     /**
-     * The node to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    child: Node3d;
+    child: Node3dChild;
     /**
      * The scene to update.
      */
@@ -69,7 +70,7 @@ export function Scene3dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'child': Node3dFromJSON(json['child']),
+        'child': Node3dChildFromJSON(json['child']),
         'scene': Scene3dFromJSON(json['scene']),
     };
 }
@@ -91,7 +92,7 @@ export function Scene3dAddChildRequestToJSONTyped(value?: Scene3dAddChildRequest
 
     return {
         
-        'child': Node3dToJSON(value['child']),
+        'child': Node3dChildToJSON(value['child']),
         'scene': Scene3dToJSON(value['scene']),
     };
 }

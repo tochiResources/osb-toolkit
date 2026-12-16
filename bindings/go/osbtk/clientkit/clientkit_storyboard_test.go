@@ -147,7 +147,7 @@ func TestScene2dValueOps(t *testing.T) {
 	}
 	_ = sb
 	scene, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
-		Child: *sprite,
+		Child: osbtk.Node2dAsNode2dChild(sprite),
 		Scene: osbtk.Scene2d{Root: root},
 	})
 	if err != nil {
@@ -166,6 +166,165 @@ func TestScene2dValueOps(t *testing.T) {
 	}
 	if sprites != 1 {
 		t.Fatalf("2D sprites: %d", sprites)
+	}
+}
+
+func TestAddChildrenWithGenericStoryboardSpritesAndLayers(t *testing.T) {
+	client := newClient(t)
+	ctx := context.Background()
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	createdLayer, _, err := sb.GetLayer(ctx, osbClient.LayerHandleOptions{Name: stringPtr("Foreground")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	origin := osbtk.OSBORIGIN_CENTRE
+	if _, _, err := createdLayer.CreateSprite(ctx, osbClient.CreateSpriteOptions{
+		Path:   "sb/dot.png",
+		Origin: origin,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	storyboard, _, err := sb.Storyboard(ctx)
+	sb.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var genericLayer osbtk.StoryboardLayer
+	for _, candidate := range storyboard.Layers {
+		if candidate.Identifier == "Foreground" {
+			genericLayer = candidate
+			break
+		}
+	}
+	if len(genericLayer.Sprites) != 1 {
+		t.Fatalf("generic sprites: %+v", genericLayer.Sprites)
+	}
+	genericSprite := genericLayer.Sprites[0]
+	node2dChild := osbtk.StoryboardSpriteAsNode2dChild(&genericSprite)
+	layer2dChild := osbtk.StoryboardLayerAsNode2dChild(&genericLayer)
+	node3dChild := osbtk.StoryboardSpriteAsNode3dChild(&genericSprite)
+	layer3dChild := osbtk.StoryboardLayerAsNode3dChild(&genericLayer)
+
+	rootName := "root"
+	scene2d, _, err := client.Scene2d.AddChildren(ctx, osbClient.Scene2dAddChildrenOptions{
+		Children: []osbtk.Node2dChild{node2dChild, layer2dChild},
+		Scene:    osbtk.Scene2d{Root: &osbtk.Node2d{Name: *osbtk.NewNullableString(&rootName)}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if scene2d.Root == nil || len(scene2d.Root.Children) != 2 {
+		t.Fatalf("scene2d children: %+v", scene2d.Root)
+	}
+	if scene2d.Root.Children[0].Index != 0 || scene2d.Root.Children[1].Index != 1 {
+		t.Fatalf("scene2d indexes: %+v", scene2d.Root.Children)
+	}
+	if scene2d.Root.Children[0].GetSprite().TexturePath != "sb/dot.png" {
+		t.Fatalf("scene2d sprite: %+v", scene2d.Root.Children[0])
+	}
+	if scene2d.Root.Children[1].GetLayer() != osbtk.OSBLAYER_FOREGROUND ||
+		len(scene2d.Root.Children[1].Children) != 1 {
+		t.Fatalf("scene2d group: %+v", scene2d.Root.Children[1])
+	}
+	baked2d, _, err := client.Scene2d.Generate(ctx, osbClient.Scene2dGenerateOptions{Input: *scene2d})
+	if err != nil {
+		t.Fatal(err)
+	}
+	found2d := false
+	for _, layer := range baked2d.Layers {
+		for _, sprite := range layer.Sprites {
+			found2d = found2d || sprite.TexturePath == "sb/dot.png"
+		}
+	}
+	if !found2d {
+		t.Fatalf("baked 2d sprites: %+v", baked2d.Layers)
+	}
+	node2d, _, err := client.Node2d.AddChild(ctx, osbClient.Node2dAddChildOptions{
+		Child: node2dChild,
+		Node:  osbtk.Node2d{Name: *osbtk.NewNullableString(&rootName)},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(node2d.Children) != 1 {
+		t.Fatalf("node2d children: %+v", node2d.Children)
+	}
+	object2d, _, err := client.Object2d.AddChildren(ctx, osbClient.Node2dAddChildrenOptions{
+		Children: []osbtk.Node2dChild{layer2dChild},
+		Node:     osbtk.Node2d{Name: *osbtk.NewNullableString(&rootName)},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(object2d.Children) != 1 || len(object2d.Children[0].Children) != 1 {
+		t.Fatalf("object2d children: %+v", object2d.Children)
+	}
+
+	scene3d, _, err := client.Scene3d.AddChildren(ctx, osbClient.Scene3dAddChildrenOptions{
+		Children: []osbtk.Node3dChild{node3dChild, layer3dChild},
+		Scene:    osbtk.Scene3d{Nodes: []osbtk.Node3d{}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(scene3d.Nodes) != 2 {
+		t.Fatalf("scene3d nodes: %+v", scene3d.Nodes)
+	}
+	if scene3d.Nodes[0].Index != 0 || scene3d.Nodes[0].GetKind() != osbtk.NODE3DKIND_SPRITE ||
+		scene3d.Nodes[0].GetSprite() != "sb/dot.png" {
+		t.Fatalf("scene3d sprite: %+v", scene3d.Nodes[0])
+	}
+	if scene3d.Nodes[1].GetKind() != osbtk.NODE3DKIND_GROUP ||
+		scene3d.Nodes[1].GetLayer() != osbtk.OSBLAYER_FOREGROUND ||
+		!scene3d.Nodes[1].GetChildrenInheritLayer() ||
+		len(scene3d.Nodes[1].Children) != 1 {
+		t.Fatalf("scene3d group: %+v", scene3d.Nodes[1])
+	}
+	bakeOptions := osbtk.NewBakeOptions()
+	bakeOptions.SetEndTime(0)
+	baked3d, _, err := client.Scene3d.Generate(ctx, osbClient.Scene3dGenerateOptions{
+		Input: osbtk.Scene3d{Nodes: scene3d.Nodes, Options: bakeOptions},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	found3d := false
+	for _, sprite := range baked3d.Sprites {
+		found3d = found3d || sprite.SpritePath == "sb/dot.png"
+	}
+	if !found3d {
+		t.Fatalf("baked 3d sprites: %+v", baked3d.Sprites)
+	}
+	node3d, _, err := client.Node3d.AddChildren(ctx, osbClient.Node3dAddChildrenOptions{
+		Children: []osbtk.Node3dChild{node3dChild},
+		Node:     osbtk.Node3d{},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(node3d.Children) != 1 || node3d.Children[0].GetKind() != osbtk.NODE3DKIND_SPRITE {
+		t.Fatalf("node3d children: %+v", node3d.Children)
+	}
+	object3d, _, err := client.Object3d.AddChild(ctx, osbClient.Node3dAddChildOptions{
+		Child: layer3dChild,
+		Node:  osbtk.Node3d{},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(object3d.Children) != 1 || object3d.Children[0].GetKind() != osbtk.NODE3DKIND_GROUP {
+		t.Fatalf("object3d children: %+v", object3d.Children)
+	}
+	camera := osbtk.Node3d{}
+	camera.SetIsCamera(true)
+	if _, _, err := client.Scene3d.AddChildren(ctx, osbClient.Scene3dAddChildrenOptions{
+		Children: []osbtk.Node3dChild{osbtk.Node3dAsNode3dChild(&camera)},
+		Scene:    osbtk.Scene3d{Nodes: []osbtk.Node3d{}},
+	}); err == nil {
+		t.Fatal("expected camera child rejection")
 	}
 }
 

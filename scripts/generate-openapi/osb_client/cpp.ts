@@ -633,10 +633,16 @@ interface TypedField {
 }
 
 /** Maps a contract schema to the C++ type that carries it. */
+const cppChildUnions = new Map<string, { node: string; nodeModel: string }>([
+  ['Node2dChild', { node: 'Node2d', nodeModel: 'Node2dModel' }],
+  ['Node3dChild', { node: 'Node3d', nodeModel: 'Node3dModel' }],
+]);
+
 function typedType(schema: any, contract: Contract): TypedType {
   const inner = schema?.oneOf?.find((part: any) => part.type !== 'null') ?? schema ?? {};
   if (inner.$ref) {
     const name = refName(inner)!;
+    if (cppChildUnions.has(name)) return { base: name, kind: 'model', model: name };
     if (sdkEnums.has(name)) return { base: `sdk::${name}`, kind: 'enum', model: name };
     if (sdkModels.has(name)) return { base: `sdk::${name}`, kind: 'model', model: name };
     const target = contract.schemas[name];
@@ -965,6 +971,7 @@ function cppType(property: OptionProperty): string {
   const inner = schema?.oneOf?.find((part: any) => part.type !== 'null') ?? schema;
   if (inner?.$ref) {
     const name = refName(inner)!;
+    if (cppChildUnions.has(name)) return name;
     return name === 'Easing' ? 'std::string' : `sdk::${name}`;
   }
   const types = Array.isArray(inner?.type)
@@ -2235,17 +2242,56 @@ export function emitCppOsbClient(): void {
     }
   }
 
-  const modelText = modelNames.map(name => emitModelStruct(name, contract)).join('\n\n');
+  const childUnionModelText = [...cppChildUnions.entries()]
+    .map(([name, info]) => {
+      return `/// A ${name} value: a storyboard sprite, a storyboard layer/group or a scene node.
+struct ${name} {
+    /// A generic storyboard sprite.
+    std::optional<StoryboardSprite> storyboard_sprite;
+    /// A storyboard layer or sprite group.
+    std::optional<StoryboardLayer> storyboard_layer;
+    /// An existing scene node.
+    std::optional<${info.nodeModel}> ${snake(info.node)};
+    /// Creates an empty child union.
+    ${name}() = default;
+    /// Creates a child union holding a generic storyboard sprite.
+    ${name}(const StoryboardSprite& value) : storyboard_sprite(value) {}
+    /// Creates a child union holding a storyboard layer or sprite group.
+    ${name}(const StoryboardLayer& value) : storyboard_layer(value) {}
+    /// Creates a child union holding an existing scene node.
+    ${name}(const ${info.nodeModel}& value) : ${snake(info.node)}(value) {}
+};`;
+    })
+    .join('\n\n');
+  const modelText = [
+    modelNames.map(name => emitModelStruct(name, contract)).join('\n\n'),
+    childUnionModelText,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
   const optionText = optionList
     .map(option => emitOptions(option, contract, useTypedSources))
     .join('\n\n');
   const serializerDecls = [
     ...modelNames.map(name => `inline std::string json(const ${cppModelName(name)}& value);`),
+    ...[...cppChildUnions.keys()].map(name => `inline std::string json(const ${name}& value);`),
     ...[...vectorItems.values()].map(
       item => `inline std::string json(const std::vector<${item.base}>& value);`
     ),
   ].join('\n');
+  const childUnionSerializerText = [...cppChildUnions.entries()]
+    .map(([name, info]) => {
+      const field = snake(info.node);
+      return `inline std::string json(const ${name}& value) {
+    if (value.storyboard_sprite) return json(*value.storyboard_sprite);
+    if (value.storyboard_layer) return json(*value.storyboard_layer);
+    if (value.${field}) return json(*value.${field});
+    return "{}";
+}`;
+    })
+    .join('\n\n');
   const serializerText = [
+    childUnionSerializerText,
     'inline std::string json(const sdk::Color4& value) {\n        return "{\\"r\\":" + sdk::detail::number(value.r) + ",\\"g\\":" + sdk::detail::number(value.g) + ",\\"b\\":" + sdk::detail::number(value.b) + ",\\"a\\":" + sdk::detail::number(value.a) + "}";\n    }',
     'inline std::string json(const sdk::Vector3& value) {\n        return "{\\"x\\":" + sdk::detail::number(value.x) + ",\\"y\\":" + sdk::detail::number(value.y) + ",\\"z\\":" + sdk::detail::number(value.z) + "}";\n    }',
     'inline std::string json(const sdk::Vector4& value) {\n        return "{\\"x\\":" + sdk::detail::number(value.x) + ",\\"y\\":" + sdk::detail::number(value.y) + ",\\"z\\":" + sdk::detail::number(value.z) + ",\\"w\\":" + sdk::detail::number(value.w) + "}";\n    }',

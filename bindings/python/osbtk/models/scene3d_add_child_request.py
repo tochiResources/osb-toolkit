@@ -17,22 +17,25 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.node3d import Node3d
+from osbtk.models.node3d_child import Node3dChild
 from osbtk.models.scene3d import Scene3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+from osbtk.models.storyboard_sprite import StoryboardSprite
+from osbtk.models.storyboard_layer import StoryboardLayer
+from osbtk.models.node3d import Node3d
 _MODEL_FIELD_UNSET: Any = object()
 
 
 class Scene3dAddChildRequest(BaseModel):
     """
-    A `Scene3d.addChild` request: append a node to a scene's root list.
+    A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
     """ # noqa: E501
-    child: Node3d = Field(description="The node to append.")
+    child: Node3dChild = Field(description="The child node, storyboard sprite or storyboard layer/group to append.")
     scene: Scene3d = Field(description="The scene to update.")
     __properties: ClassVar[List[str]] = ["child", "scene"]
 
@@ -44,9 +47,18 @@ class Scene3dAddChildRequest(BaseModel):
     )
 
 
+    @field_validator("child", mode='before')
+    @classmethod
+    def _coerce_child_union_child(cls, value):
+        if value is None or isinstance(value, Node3dChild):
+            return value
+        if isinstance(value, (StoryboardSprite, StoryboardLayer, Node3d)):
+            return Node3dChild(value)
+        return value
+
     def __init__(
         self,
-        child: Node3d = _MODEL_FIELD_UNSET,
+        child: Node3dChild = _MODEL_FIELD_UNSET,
         scene: Scene3d = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -106,7 +118,7 @@ class Scene3dAddChildRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "child": Node3d.from_dict(obj["child"]) if obj.get("child") is not None else None,
+            "child": Node3dChild.from_dict(obj["child"]) if obj.get("child") is not None else None,
             "scene": Scene3d.from_dict(obj["scene"]) if obj.get("scene") is not None else None
         })
         return _obj

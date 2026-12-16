@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// Append a child node to a 2D group node and return the updated node.
+    /// Append a child node, sprite or sprite group to a 2D group node and return the updated node.
     /// </summary>
     [DataContract(Name = "Node2dAddChildRequest")]
     public partial class Node2dAddChildRequest : IValidatableObject
@@ -42,9 +42,9 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Node2dAddChildRequest" /> class.
         /// </summary>
-        /// <param name="child">The child to append. (required).</param>
+        /// <param name="child">The child node, storyboard sprite or storyboard layer/group to append. (required).</param>
         /// <param name="node">The node to update. (required).</param>
-        public Node2dAddChildRequest(Node2d child = default, Node2d node = default)
+        public Node2dAddChildRequest(Node2dChild child = default, Node2d node = default)
         {
             // to ensure "child" is required (not null)
             if (child == null)
@@ -61,11 +61,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The child to append.
+        /// The child node, storyboard sprite or storyboard layer/group to append.
         /// </summary>
-        /// <value>The child to append.</value>
+        /// <value>The child node, storyboard sprite or storyboard layer/group to append.</value>
         [DataMember(Name = "child", IsRequired = true, EmitDefaultValue = true)]
-        public Node2d Child { get; set; }
+        public Node2dChild Child { get; set; }
 
         /// <summary>
         /// The node to update.

@@ -53,3 +53,80 @@ mod sdk_2;
 mod sdk_3;
 #[path = "sdk/sdk_4.rs"]
 mod sdk_4;
+
+#[test]
+fn appends_scene_children_through_the_raw_client() {
+    use osb_sdk::models::{
+        Scene2dAddChildRequest, Scene2dAddChildrenRequest, Scene3dAddChildRequest,
+        Scene3dAddChildrenRequest,
+    };
+    let storyboard = osb_sdk::create_storyboard(|sb| {
+        sb.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
+        sb.storyboard()
+    })
+    .unwrap();
+    let layer = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Foreground")
+        .unwrap()
+        .clone();
+    let sprite = layer.sprites[0].clone();
+
+    let first = Client::scene2d_add_child(Scene2dAddChildRequest::new(
+        sprite.clone().into(),
+        Default::default(),
+    ))
+    .unwrap();
+    assert_eq!(
+        first
+            .root
+            .as_ref()
+            .unwrap()
+            .children
+            .as_ref()
+            .unwrap()
+            .len(),
+        1
+    );
+    let scene2d = Client::scene2d_add_children(Scene2dAddChildrenRequest::new(
+        vec![sprite.clone().into(), layer.clone().into()],
+        first,
+    ))
+    .unwrap();
+    let children2d = scene2d.root.as_ref().unwrap().children.as_ref().unwrap();
+    assert_eq!(children2d.len(), 3);
+    assert_eq!(children2d[0].index, 0);
+    assert_eq!(children2d[2].index, 2);
+    assert_eq!(
+        children2d[1]
+            .sprite
+            .as_ref()
+            .unwrap()
+            .as_ref()
+            .unwrap()
+            .texture_path,
+        "sb/dot.png"
+    );
+
+    let first3d = Client::scene3d_add_child(Scene3dAddChildRequest::new(
+        sprite.clone().into(),
+        Default::default(),
+    ))
+    .unwrap();
+    assert_eq!(first3d.nodes.len(), 1);
+    let scene3d = Client::scene3d_add_children(Scene3dAddChildrenRequest::new(
+        vec![sprite.into(), layer.into()],
+        first3d,
+    ))
+    .unwrap();
+    assert_eq!(scene3d.nodes.len(), 3);
+    assert_eq!(
+        scene3d.nodes[1].kind,
+        Some(Some(osb_sdk::models::Node3dKind::Sprite))
+    );
+    assert_eq!(
+        scene3d.nodes[2].kind,
+        Some(Some(osb_sdk::models::Node3dKind::Group))
+    );
+}

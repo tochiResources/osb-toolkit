@@ -7,6 +7,8 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Object3dAPI;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dAddChildRequest;
+import moe.tochi.osbtk.model.Node3dAddChildrenRequest;
+import moe.tochi.osbtk.model.Node3dChild;
 import moe.tochi.osbtk.model.ObjParseOptions;
 import moe.tochi.osbtk.model.Object3dRotationFlipRequest;
 import moe.tochi.osbtk.model.Object3dState;
@@ -14,6 +16,7 @@ import moe.tochi.osbtk.model.Object3dStateRequest;
 import moe.tochi.osbtk.model.ParseBytesRequest;
 import moe.tochi.osbtk.model.ParseObjRequest;
 import moe.tochi.osbtk.client.Node3dAddChildOptions;
+import moe.tochi.osbtk.client.Node3dAddChildrenOptions;
 import moe.tochi.osbtk.client.Object3dRotationFlipOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
 import moe.tochi.osbtk.client.ParseBytesOptions;
@@ -43,27 +46,76 @@ public class Object3d {
     }
 
     /**
-     * Append a child to a 3D object node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
      *
-     * @param child The child to append.
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
      * @param node The node to update.
      *
      * @return The updated 3D node
      */
-    public static moe.tochi.osbtk.model.Node3d addChild(Node3d child, Node3d node) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d addChild(moe.tochi.osbtk.model.StoryboardSprite child, Node3d node) throws ApiException {
         return addChild(Node3dAddChildOptions.builder().child(child).node(node).build());
     }
 
     /**
-     * Append a child to a 3D object node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
      *
-     * @param options Append a child node to a 3D group node and return the updated node.
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
+     * @param node The node to update.
+     *
+     * @return The updated 3D node
+     */
+    public static moe.tochi.osbtk.model.Node3d addChild(moe.tochi.osbtk.model.StoryboardLayer child, Node3d node) throws ApiException {
+        return addChild(Node3dAddChildOptions.builder().child(child).node(node).build());
+    }
+
+    /**
+     * Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+     *
+     * @param child The child node, storyboard sprite or storyboard layer/group to append.
+     * @param node The node to update.
+     *
+     * @return The updated 3D node
+     */
+    public static moe.tochi.osbtk.model.Node3d addChild(moe.tochi.osbtk.model.Node3d child, Node3d node) throws ApiException {
+        return addChild(Node3dAddChildOptions.builder().child(child).node(node).build());
+    }
+
+    /**
+     * Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+     *
+     * @param options Append a child node, sprite or sprite group to a 3D group node and return the updated node.
      *
      * @return The updated 3D node
      */
     public static moe.tochi.osbtk.model.Node3d addChild(Node3dAddChildOptions options) throws ApiException {
         return api().addChild(new Node3dAddChildRequest()
             .child(options.child)
+            .node(options.node));
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+     *
+     * @param children The child nodes, storyboard sprites and storyboard layers/groups to append.
+     * @param node The node to update.
+     *
+     * @return The updated 3D node with all children appended
+     */
+    public static moe.tochi.osbtk.model.Node3d addChildren(List<Node3dChild> children, Node3d node) throws ApiException {
+        return addChildren(Node3dAddChildrenOptions.builder().children(children).node(node).build());
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+     *
+     * @param options Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
+     *
+     * @return The updated 3D node with all children appended
+     */
+    public static moe.tochi.osbtk.model.Node3d addChildren(Node3dAddChildrenOptions options) throws ApiException {
+        return api().addChildren(new Node3dAddChildrenRequest()
+            .children(options.children)
             .node(options.node));
     }
 

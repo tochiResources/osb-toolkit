@@ -20,17 +20,25 @@ import {
     Node2dToJSON,
     Node2dToJSONTyped,
 } from './Node2d';
+import type { Node2dChild } from './Node2dChild';
+import {
+    Node2dChildFromJSON,
+    Node2dChildFromJSONTyped,
+    Node2dChildToJSON,
+    Node2dChildToJSONTyped,
+} from './Node2dChild';
 
 /**
- * Append a child node to a 2D group node and return the updated node.
+ * Append a child node, sprite or sprite group to a 2D group node and return
+ * the updated node.
  * @export
  * @interface Node2dAddChildRequest
  */
 export interface Node2dAddChildRequest {
     /**
-     * The child to append.
+     * The child node, storyboard sprite or storyboard layer/group to append.
      */
-    child: Node2d;
+    child: Node2dChild;
     /**
      * The node to update.
      */
@@ -62,7 +70,7 @@ export function Node2dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'child': Node2dFromJSON(json['child']),
+        'child': Node2dChildFromJSON(json['child']),
         'node': Node2dFromJSON(json['node']),
     };
 }
@@ -84,7 +92,7 @@ export function Node2dAddChildRequestToJSONTyped(value?: Node2dAddChildRequest |
 
     return {
         
-        'child': Node2dToJSON(value['child']),
+        'child': Node2dChildToJSON(value['child']),
         'node': Node2dToJSON(value['node']),
     };
 }

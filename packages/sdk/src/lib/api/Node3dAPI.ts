@@ -24,6 +24,11 @@ import {
     Node3dAddChildRequestToJSON,
 } from '../models/Node3dAddChildRequest';
 import {
+    type Node3dAddChildrenRequest,
+    Node3dAddChildrenRequestFromJSON,
+    Node3dAddChildrenRequestToJSON,
+} from '../models/Node3dAddChildrenRequest';
+import {
     type Node3dCreateRequest,
     Node3dCreateRequestFromJSON,
     Node3dCreateRequestToJSON,
@@ -44,6 +49,13 @@ export interface ApiNode3dAPIAddChildRequest {
      * 
      */
     node3dAddChildRequest: Node3dAddChildRequest;
+}
+
+export interface ApiNode3dAPIAddChildrenRequest {
+    /**
+     * 
+     */
+    node3dAddChildrenRequest: Node3dAddChildrenRequest;
 }
 
 export interface ApiNode3dAPICreateRequest {
@@ -95,8 +107,8 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child node to a 3D group node and return the updated node.
-     * Append a child node to a 3D group node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
+     * Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
      */
     protected async _addChildRaw(requestParameters: ApiNode3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -106,11 +118,60 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child node to a 3D group node and return the updated node.
-     * Append a child node to a 3D group node and return the updated node.
+     * Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
+     * Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
      */
     async addChild(node3dAddChildRequest: Node3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._addChildRaw({ node3dAddChildRequest: node3dAddChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for addChildren without sending the request
+     */
+    protected async _addChildrenRequestOpts(requestParameters: ApiNode3dAPIAddChildrenRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dAddChildrenRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dAddChildrenRequest',
+                'Required parameter "node3dAddChildrenRequest" was null or undefined when calling addChildren().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Node3d.addChildren`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dAddChildrenRequestToJSON(requestParameters['node3dAddChildrenRequest']),
+        };
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+     */
+    protected async _addChildrenRaw(requestParameters: ApiNode3dAPIAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._addChildrenRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+     * Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
+     */
+    async addChildren(node3dAddChildrenRequest: Node3dAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._addChildrenRaw({ node3dAddChildrenRequest: node3dAddChildrenRequest }, initOverrides);
         return await response.value();
     }
 

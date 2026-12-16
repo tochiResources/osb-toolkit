@@ -9063,11 +9063,11 @@
         "type": "object"
       },
       "Node2dAddChildRequest": {
-        "description": "Append a child node to a 2D group node and return the updated node.",
+        "description": "Append a child node, sprite or sprite group to a 2D group node and return\nthe updated node.",
         "properties": {
           "child": {
-            "$ref": "#/components/schemas/Node2d",
-            "description": "The child to append."
+            "$ref": "#/components/schemas/Node2dChild",
+            "description": "The child node, storyboard sprite or storyboard layer/group to append."
           },
           "node": {
             "$ref": "#/components/schemas/Node2d",
@@ -9079,6 +9079,44 @@
           "child"
         ],
         "type": "object"
+      },
+      "Node2dAddChildrenRequest": {
+        "description": "Append several child nodes, sprites and sprite groups to a 2D group node and\nreturn the updated node.",
+        "properties": {
+          "children": {
+            "description": "The child nodes, storyboard sprites and storyboard layers/groups to append.",
+            "items": {
+              "$ref": "#/components/schemas/Node2dChild"
+            },
+            "type": "array"
+          },
+          "node": {
+            "$ref": "#/components/schemas/Node2d",
+            "description": "The node to update."
+          }
+        },
+        "required": [
+          "node",
+          "children"
+        ],
+        "type": "object"
+      },
+      "Node2dChild": {
+        "description": "A child accepted by the 2D scene node operations (`addChild`/`addChildren`).\n\nA generic storyboard sprite is converted into a 2D sprite node and a\nstoryboard layer/group becomes a group node containing its converted\nsprites.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/StoryboardSprite",
+            "description": "A generic storyboard sprite, converted into a 2D sprite node."
+          },
+          {
+            "$ref": "#/components/schemas/StoryboardLayer",
+            "description": "A storyboard layer or sprite group, converted into a 2D group node."
+          },
+          {
+            "$ref": "#/components/schemas/Node2d",
+            "description": "An existing 2D scene node."
+          }
+        ]
       },
       "Node2dCreateRequest": {
         "description": "Create an empty 2D group node with an optional name and layer.",
@@ -9573,11 +9611,11 @@
         "type": "object"
       },
       "Node3dAddChildRequest": {
-        "description": "Append a child node to a 3D group node and return the updated node.",
+        "description": "Append a child node, sprite or sprite group to a 3D group node and return\nthe updated node.",
         "properties": {
           "child": {
-            "$ref": "#/components/schemas/Node3d",
-            "description": "The child to append."
+            "$ref": "#/components/schemas/Node3dChild",
+            "description": "The child node, storyboard sprite or storyboard layer/group to append."
           },
           "node": {
             "$ref": "#/components/schemas/Node3d",
@@ -9589,6 +9627,44 @@
           "child"
         ],
         "type": "object"
+      },
+      "Node3dAddChildrenRequest": {
+        "description": "Append several child nodes, sprites and sprite groups to a 3D group node and\nreturn the updated node.",
+        "properties": {
+          "children": {
+            "description": "The child nodes, storyboard sprites and storyboard layers/groups to append.",
+            "items": {
+              "$ref": "#/components/schemas/Node3dChild"
+            },
+            "type": "array"
+          },
+          "node": {
+            "$ref": "#/components/schemas/Node3d",
+            "description": "The node to update."
+          }
+        },
+        "required": [
+          "node",
+          "children"
+        ],
+        "type": "object"
+      },
+      "Node3dChild": {
+        "description": "A child accepted by the 3D scene node operations (`addChild`/`addChildren`).\n\nA generic storyboard sprite is converted into a 3D sprite node and a\nstoryboard layer/group becomes a group node containing its converted\nsprites.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/StoryboardSprite",
+            "description": "A generic storyboard sprite, converted into a 3D sprite node."
+          },
+          {
+            "$ref": "#/components/schemas/StoryboardLayer",
+            "description": "A storyboard layer or sprite group, converted into a 3D group node."
+          },
+          {
+            "$ref": "#/components/schemas/Node3d",
+            "description": "An existing 3D scene node."
+          }
+        ]
       },
       "Node3dCreateRequest": {
         "description": "A `Node3d.create` request: an empty group node.",
@@ -11159,11 +11235,11 @@
         "type": "object"
       },
       "Scene2dAddChildRequest": {
-        "description": "A `Scene2d.addChild` request: append a node to a scene's root.",
+        "description": "A `Scene2d.addChild` request: append a child node, sprite or group to a\nscene's root.",
         "properties": {
           "child": {
-            "$ref": "#/components/schemas/Node2d",
-            "description": "The node to append."
+            "$ref": "#/components/schemas/Node2dChild",
+            "description": "The child node, storyboard sprite or storyboard layer/group to append."
           },
           "scene": {
             "$ref": "#/components/schemas/Scene2d",
@@ -11173,6 +11249,27 @@
         "required": [
           "scene",
           "child"
+        ],
+        "type": "object"
+      },
+      "Scene2dAddChildrenRequest": {
+        "description": "A `Scene2d.addChildren` request: append several children to a scene's root.",
+        "properties": {
+          "children": {
+            "description": "The child nodes, storyboard sprites and storyboard layers/groups to append.",
+            "items": {
+              "$ref": "#/components/schemas/Node2dChild"
+            },
+            "type": "array"
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene2d",
+            "description": "The scene to update."
+          }
+        },
+        "required": [
+          "scene",
+          "children"
         ],
         "type": "object"
       },
@@ -11318,11 +11415,11 @@
         "type": "object"
       },
       "Scene3dAddChildRequest": {
-        "description": "A `Scene3d.addChild` request: append a node to a scene's root list.",
+        "description": "A `Scene3d.addChild` request: append a child node, sprite or group to a\nscene's root list.",
         "properties": {
           "child": {
-            "$ref": "#/components/schemas/Node3d",
-            "description": "The node to append."
+            "$ref": "#/components/schemas/Node3dChild",
+            "description": "The child node, storyboard sprite or storyboard layer/group to append."
           },
           "scene": {
             "$ref": "#/components/schemas/Scene3d",
@@ -11332,6 +11429,27 @@
         "required": [
           "scene",
           "child"
+        ],
+        "type": "object"
+      },
+      "Scene3dAddChildrenRequest": {
+        "description": "A `Scene3d.addChildren` request: append several children to a scene's root list.",
+        "properties": {
+          "children": {
+            "description": "The child nodes, storyboard sprites and storyboard layers/groups to append.",
+            "items": {
+              "$ref": "#/components/schemas/Node3dChild"
+            },
+            "type": "array"
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene3d",
+            "description": "The scene to update."
+          }
+        },
+        "required": [
+          "scene",
+          "children"
         ],
         "type": "object"
       },
@@ -20951,7 +21069,7 @@
     },
     "/bridge/Node2d.addChild": {
       "post": {
-        "description": "Append a child node to a 2D group node and return the updated node.",
+        "description": "Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.",
         "operationId": "Node2d.addChild",
         "requestBody": {
           "content": {
@@ -20978,7 +21096,39 @@
         "tags": [
           "Node2d"
         ],
-        "summary": "Append a child node to a 2D group node and return the updated node."
+        "summary": "Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node."
+      }
+    },
+    "/bridge/Node2d.addChildren": {
+      "post": {
+        "description": "Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.",
+        "operationId": "Node2d.addChildren",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node2dAddChildrenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "The updated 2D node with all children appended"
+          }
+        },
+        "tags": [
+          "Node2d"
+        ],
+        "summary": "Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call."
       }
     },
     "/bridge/Node2d.create": {
@@ -21047,7 +21197,7 @@
     },
     "/bridge/Node3d.addChild": {
       "post": {
-        "description": "Append a child node to a 3D group node and return the updated node.",
+        "description": "Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.",
         "operationId": "Node3d.addChild",
         "requestBody": {
           "content": {
@@ -21074,7 +21224,39 @@
         "tags": [
           "Node3d"
         ],
-        "summary": "Append a child node to a 3D group node and return the updated node."
+        "summary": "Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node."
+      }
+    },
+    "/bridge/Node3d.addChildren": {
+      "post": {
+        "description": "Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.",
+        "operationId": "Node3d.addChildren",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dAddChildrenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "The updated 3D node with all children appended"
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "summary": "Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call."
       }
     },
     "/bridge/Node3d.create": {
@@ -21143,7 +21325,7 @@
     },
     "/bridge/Object2d.addChild": {
       "post": {
-        "description": "Append a child to a 2D object node and return the updated node.",
+        "description": "Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.",
         "operationId": "Object2d.addChild",
         "requestBody": {
           "content": {
@@ -21170,7 +21352,39 @@
         "tags": [
           "Object2d"
         ],
-        "summary": "Append a child to a 2D object node and return the updated node."
+        "summary": "Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node."
+      }
+    },
+    "/bridge/Object2d.addChildren": {
+      "post": {
+        "description": "Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.",
+        "operationId": "Object2d.addChildren",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node2dAddChildrenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "The updated 2D node with all children appended"
+          }
+        },
+        "tags": [
+          "Object2d"
+        ],
+        "summary": "Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call."
       }
     },
     "/bridge/Object2d.stateAt": {
@@ -21207,7 +21421,7 @@
     },
     "/bridge/Object3d.addChild": {
       "post": {
-        "description": "Append a child to a 3D object node and return the updated node.",
+        "description": "Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.",
         "operationId": "Object3d.addChild",
         "requestBody": {
           "content": {
@@ -21234,7 +21448,39 @@
         "tags": [
           "Object3d"
         ],
-        "summary": "Append a child to a 3D object node and return the updated node."
+        "summary": "Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node."
+      }
+    },
+    "/bridge/Object3d.addChildren": {
+      "post": {
+        "description": "Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.",
+        "operationId": "Object3d.addChildren",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dAddChildrenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "The updated 3D node with all children appended"
+          }
+        },
+        "tags": [
+          "Object3d"
+        ],
+        "summary": "Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call."
       }
     },
     "/bridge/Object3d.parseGltf": {
@@ -22227,7 +22473,7 @@
     },
     "/bridge/Scene2d.addChild": {
       "post": {
-        "description": "Append a child node to a 2D scene and return the updated scene.",
+        "description": "Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.",
         "operationId": "Scene2d.addChild",
         "requestBody": {
           "content": {
@@ -22254,7 +22500,39 @@
         "tags": [
           "Scene2d"
         ],
-        "summary": "Append a child node to a 2D scene and return the updated scene."
+        "summary": "Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node."
+      }
+    },
+    "/bridge/Scene2d.addChildren": {
+      "post": {
+        "description": "Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.",
+        "operationId": "Scene2d.addChildren",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dAddChildrenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene2d"
+                }
+              }
+            },
+            "description": "The updated scene with all children appended"
+          }
+        },
+        "tags": [
+          "Scene2d"
+        ],
+        "summary": "Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call."
       }
     },
     "/bridge/Scene2d.addTimeline": {
@@ -22515,7 +22793,7 @@
     },
     "/bridge/Scene3d.addChild": {
       "post": {
-        "description": "Append a child node to a 3D scene and return the updated scene.",
+        "description": "Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.",
         "operationId": "Scene3d.addChild",
         "requestBody": {
           "content": {
@@ -22542,7 +22820,39 @@
         "tags": [
           "Scene3d"
         ],
-        "summary": "Append a child node to a 3D scene and return the updated scene."
+        "summary": "Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node."
+      }
+    },
+    "/bridge/Scene3d.addChildren": {
+      "post": {
+        "description": "Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.",
+        "operationId": "Scene3d.addChildren",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene3dAddChildrenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene3d"
+                }
+              }
+            },
+            "description": "The updated scene with all children appended"
+          }
+        },
+        "tags": [
+          "Scene3d"
+        ],
+        "summary": "Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call."
       }
     },
     "/bridge/Scene3d.addTimeline": {

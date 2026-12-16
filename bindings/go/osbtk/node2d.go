@@ -37,9 +37,9 @@ func (r Node2dAPIAddChildRequest) Execute() (*Node2d, *http.Response, error) {
 }
 
 /*
-AddChild Append a child node to a 2D group node and return the updated node.
+AddChild Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
 
-Append a child node to a 2D group node and return the updated node.
+Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Node2dAPIAddChildRequest
@@ -95,6 +95,117 @@ func (a *Node2dService) addChildExecute(r Node2dAPIAddChildRequest) (*Node2d, *h
 	}
 	// body params
 	localVarPostBody = r.node2dAddChildRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Node2dAPIAddChildrenRequest struct {
+	ctx                      context.Context
+	ApiService               *Node2dService
+	node2dAddChildrenRequest *Node2dAddChildrenRequest
+}
+
+func (r Node2dAPIAddChildrenRequest) Node2dAddChildrenRequest(node2dAddChildrenRequest Node2dAddChildrenRequest) Node2dAPIAddChildrenRequest {
+	r.node2dAddChildrenRequest = &node2dAddChildrenRequest
+	return r
+}
+
+func (r Node2dAPIAddChildrenRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.addChildrenExecute(r)
+}
+
+/*
+AddChildren Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+
+Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Node2dAPIAddChildrenRequest
+*/
+func (a *Node2dService) AddChildren(ctx context.Context) Node2dAPIAddChildrenRequest {
+	return Node2dAPIAddChildrenRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Node2dService) addChildrenExecute(r Node2dAPIAddChildrenRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.AddChildren")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Node2d.addChildren"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.node2dAddChildrenRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dAddChildrenRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.node2dAddChildrenRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

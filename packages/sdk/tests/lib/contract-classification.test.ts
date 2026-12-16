@@ -249,7 +249,7 @@ describe('stateless and runtime contract classification', () => {
     expect(tsScene2d).toContain(
       "import type { Scene2d as Scene2dModel } from '../../../models/Scene2d';"
     );
-    expect(tsScene2d).toContain('static async addChild(child: Node2d, scene: Scene2dModel)');
+    expect(tsScene2d).toContain('static async addChild(child: Node2dChild, scene: Scene2dModel)');
     expect(tsScene2d).toContain('static async generate(input: Scene2dModel)');
     const cpp = readFileSync(join(root, 'bindings/cpp/osbtk_osb_client.hpp'), 'utf8');
     for (const name of [
@@ -271,14 +271,14 @@ describe('stateless and runtime contract classification', () => {
       'utf8'
     );
     expect(javaScene2d).toContain(
-      'public static moe.tochi.osbtk.model.Scene2d addChild(Node2d child, moe.tochi.osbtk.model.Scene2d scene)'
+      'public static moe.tochi.osbtk.model.Scene2d addChild(moe.tochi.osbtk.model.Node2d child, moe.tochi.osbtk.model.Scene2d scene)'
     );
     const csharpScene2d = readFileSync(
       join(root, 'bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime/Scene2d.cs'),
       'utf8'
     );
     expect(csharpScene2d).toContain(
-      'public static Model.Scene2d AddChild(Model.Node2d Child, Model.Scene2d Scene)'
+      'public static Model.Scene2d AddChild(Model.Node2dChild Child, Model.Scene2d Scene)'
     );
 
     // Request-options names that collided with renamed models are disambiguated.

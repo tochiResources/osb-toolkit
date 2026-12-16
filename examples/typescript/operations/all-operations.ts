@@ -2021,6 +2021,13 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await node2d.addChild(options)',
   },
   {
+    operation: 'Node2d.addChildren',
+    tag: 'Node2d',
+    client: 'node2d',
+    method: 'addChildren',
+    call: 'await node2d.addChildren(options)',
+  },
+  {
     operation: 'Node2d.create',
     tag: 'Node2d',
     client: 'node2d',
@@ -2040,6 +2047,13 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'node3d',
     method: 'addChild',
     call: 'await node3d.addChild(options)',
+  },
+  {
+    operation: 'Node3d.addChildren',
+    tag: 'Node3d',
+    client: 'node3d',
+    method: 'addChildren',
+    call: 'await node3d.addChildren(options)',
   },
   {
     operation: 'Node3d.create',
@@ -2063,6 +2077,13 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.object2d.addChild(options)',
   },
   {
+    operation: 'Object2d.addChildren',
+    tag: 'Object2d',
+    client: 'client.object2d',
+    method: 'addChildren',
+    call: 'await client.object2d.addChildren(options)',
+  },
+  {
     operation: 'Object2d.stateAt',
     tag: 'Object2d',
     client: 'client.object2d',
@@ -2075,6 +2096,13 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'client.object3d',
     method: 'addChild',
     call: 'await client.object3d.addChild(options)',
+  },
+  {
+    operation: 'Object3d.addChildren',
+    tag: 'Object3d',
+    client: 'client.object3d',
+    method: 'addChildren',
+    call: 'await client.object3d.addChildren(options)',
   },
   {
     operation: 'Object3d.parseGltf',
@@ -2350,6 +2378,13 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.scene2d.addChild(options)',
   },
   {
+    operation: 'Scene2d.addChildren',
+    tag: 'Scene2d',
+    client: 'client.scene2d',
+    method: 'addChildren',
+    call: 'await client.scene2d.addChildren(options)',
+  },
+  {
     operation: 'Scene2d.addTimeline',
     tag: 'Scene2d',
     client: 'client.scene2d',
@@ -2411,6 +2446,13 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'client.scene3d',
     method: 'addChild',
     call: 'await client.scene3d.addChild(options)',
+  },
+  {
+    operation: 'Scene3d.addChildren',
+    tag: 'Scene3d',
+    client: 'client.scene3d',
+    method: 'addChildren',
+    call: 'await client.scene3d.addChildren(options)',
   },
   {
     operation: 'Scene3d.addTimeline',

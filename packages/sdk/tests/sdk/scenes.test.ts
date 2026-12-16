@@ -87,6 +87,65 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
     expect(sorted.sprites.map(sprite => sprite.spritePath)).toEqual(['sb/high.png', 'sb/low.png']);
   });
 
+  it('adds generic storyboard sprites and layers as 2D and 3D children', async () => {
+    const sb = new Generator();
+    try {
+      const layer = await sb.getLayer('Foreground');
+      await layer.createSprite('sb/dot.png', OsbOrigin.Centre, { x: 10, y: 20 });
+      const storyboard = await sb.storyboard();
+      const genericLayer = storyboard.layers.find(entry => entry.identifier === 'Foreground')!;
+      const genericSprite = genericLayer.sprites[0]!;
+
+      const scene2d = await client.scene2d.addChildren([genericSprite, genericLayer], {
+        root: { index: 0 },
+      });
+      const children2d = scene2d.root?.children ?? [];
+      expect(children2d.map(child => child.index)).toEqual([0, 1]);
+      expect(children2d[0]?.sprite?.texturePath).toBe('sb/dot.png');
+      expect(children2d[1]?.layer).toBe('Foreground');
+      expect(children2d[1]?.children?.[0]?.sprite?.texturePath).toBe('sb/dot.png');
+      const baked2d = await client.scene2d.generate(scene2d);
+      expect(
+        baked2d.layers
+          .flatMap(entry => entry.sprites)
+          .some(sprite => sprite.texturePath === 'sb/dot.png')
+      ).toBe(true);
+
+      const node2d = await client.node2d.addChild(genericSprite, { index: 0, name: 'root' });
+      expect(node2d.children?.[0]?.transform?.position?.keys?.[0]?.value).toEqual([10, 20]);
+      const object2d = await client.object2d.addChildren([genericLayer], {
+        index: 0,
+        name: 'object',
+      });
+      expect(object2d.children?.[0]?.children?.[0]?.sprite?.texturePath).toBe('sb/dot.png');
+
+      const scene3d = await client.scene3d.addChildren([genericSprite, genericLayer], {
+        nodes: [],
+      });
+      expect(scene3d.nodes.map(node => node.index)).toEqual([0, 1]);
+      expect(scene3d.nodes[0]?.kind).toBe('sprite');
+      expect(scene3d.nodes[0]?.sprite).toBe('sb/dot.png');
+      expect(scene3d.nodes[0]?.position?.[0]?.value).toEqual([10, 20, 0]);
+      expect(scene3d.nodes[1]?.kind).toBe('group');
+      expect(scene3d.nodes[1]?.layer).toBe('Foreground');
+      expect(scene3d.nodes[1]?.childrenInheritLayer).toBe(true);
+      expect(scene3d.nodes[1]?.children?.[0]?.sprite).toBe('sb/dot.png');
+      const baked3d = await client.scene3d.generate({ ...scene3d, options: { endTime: 0 } });
+      expect(baked3d.sprites.map(sprite => sprite.spritePath)).toContain('sb/dot.png');
+
+      const node3d = await client.node3d.addChildren([genericSprite], { index: 0, kind: 'group' });
+      expect(node3d.children?.[0]?.kind).toBe('sprite');
+      const object3d = await client.object3d.addChild(genericLayer, { index: 0, kind: 'group' });
+      expect(object3d.children?.[0]?.kind).toBe('group');
+
+      await expect(
+        client.scene3d.addChildren([{ index: 0, name: 'camera', isCamera: true }], { nodes: [] })
+      ).rejects.toThrow();
+    } finally {
+      sb.dispose();
+    }
+  });
+
   it('supports writer/export settings, command-count splitting and writeOsb', async () => {
     const sb = new Generator();
     try {

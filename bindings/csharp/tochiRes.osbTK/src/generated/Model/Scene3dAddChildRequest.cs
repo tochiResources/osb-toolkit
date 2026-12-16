@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Scene3d.addChild&#x60; request: append a node to a scene&#39;s root list.
+    /// A &#x60;Scene3d.addChild&#x60; request: append a child node, sprite or group to a scene&#39;s root list.
     /// </summary>
     [DataContract(Name = "Scene3dAddChildRequest")]
     public partial class Scene3dAddChildRequest : IValidatableObject
@@ -42,9 +42,9 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Scene3dAddChildRequest" /> class.
         /// </summary>
-        /// <param name="child">The node to append. (required).</param>
+        /// <param name="child">The child node, storyboard sprite or storyboard layer/group to append. (required).</param>
         /// <param name="scene">The scene to update. (required).</param>
-        public Scene3dAddChildRequest(Node3d child = default, Scene3d scene = default)
+        public Scene3dAddChildRequest(Node3dChild child = default, Scene3d scene = default)
         {
             // to ensure "child" is required (not null)
             if (child == null)
@@ -61,11 +61,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The node to append.
+        /// The child node, storyboard sprite or storyboard layer/group to append.
         /// </summary>
-        /// <value>The node to append.</value>
+        /// <value>The child node, storyboard sprite or storyboard layer/group to append.</value>
         [DataMember(Name = "child", IsRequired = true, EmitDefaultValue = true)]
-        public Node3d Child { get; set; }
+        public Node3dChild Child { get; set; }
 
         /// <summary>
         /// The scene to update.

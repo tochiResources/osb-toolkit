@@ -11,20 +11,20 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Node2dAddChildRequest : Append a child node to a 2D group node and return the updated node.
+/// Node2dAddChildRequest : Append a child node, sprite or sprite group to a 2D group node and return the updated node.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node2dAddChildRequest {
-    /// The child to append.
+    /// The child node, storyboard sprite or storyboard layer/group to append.
     #[serde(rename = "child")]
-    pub child: Box<models::Node2d>,
+    pub child: Box<models::Node2dChild>,
     /// The node to update.
     #[serde(rename = "node")]
     pub node: Box<models::Node2d>,
 }
 
 impl Node2dAddChildRequest {
-    /// Append a child node to a 2D group node and return the updated node.
-    pub fn new(child: models::Node2d, node: models::Node2d) -> Node2dAddChildRequest {
+    /// Append a child node, sprite or sprite group to a 2D group node and return the updated node.
+    pub fn new(child: models::Node2dChild, node: models::Node2d) -> Node2dAddChildRequest {
         Node2dAddChildRequest {
             child: Box::new(child),
             node: Box::new(node),

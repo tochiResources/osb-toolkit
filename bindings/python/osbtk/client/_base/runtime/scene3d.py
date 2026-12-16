@@ -5,10 +5,12 @@ from ....models.baked_storyboard import BakedStoryboard
 from ....models.line3d_create_request import Line3dCreateRequest
 from ....models.mesh3d_create_request import Mesh3dCreateRequest
 from ....models.node3d import Node3d
+from ....models.node3d_child import Node3dChild
 from ....models.node3d_create_request import Node3dCreateRequest
 from ....models.osb_layer import OsbLayer
 from ....models.scene3d import Scene3d
 from ....models.scene3d_add_child_request import Scene3dAddChildRequest
+from ....models.scene3d_add_children_request import Scene3dAddChildrenRequest
 from ....models.scene3d_add_timeline_request import Scene3dAddTimelineRequest
 from ....models.scene3d_generate_request import Scene3dGenerateRequest
 from ....models.scene3d_time_range_request import Scene3dTimeRangeRequest
@@ -16,7 +18,7 @@ from ....models.scene3d_time_range_result import Scene3dTimeRangeResult
 from ....models.sprite3d_create_request import Sprite3dCreateRequest
 from ....models.timeline_context import TimelineContext
 from ....models.triangle3d_create_request import Triangle3dCreateRequest
-from ...options import Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions, to_kwargs
+from ...options import Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dAddChildrenOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -36,11 +38,11 @@ class Scene3d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node3d, scene: Scene3d) -> Scene3d:
-        """Append a child node to a 3D scene and return the updated scene.
+    def add_child(cls, child: Union[StoryboardSprite, StoryboardLayer, Node3d], scene: Scene3d) -> Scene3d:
+        """Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
 
         Args:
-            child: The node to append.
+            child: The child node, storyboard sprite or storyboard layer/group to append.
             scene: The scene to update.
 
         Returns:
@@ -51,10 +53,10 @@ class Scene3d:
     @overload
     @classmethod
     def add_child(cls, options: Scene3dAddChildOptions) -> Scene3d:
-        """Append a child node to a 3D scene and return the updated scene.
+        """Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
 
         Args:
-            options: A `Scene3d.addChild` request: append a node to a scene's root list.
+            options: A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
 
         Returns:
             The updated scene
@@ -63,13 +65,50 @@ class Scene3d:
 
     @classmethod
     def add_child(cls, *args: object, **kwargs: object) -> Scene3d:
-        """Append a child node to a 3D scene and return the updated scene.
+        """Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
 
         Returns:
             The updated scene
         """
         options = args[0] if args and isinstance(args[0], Scene3dAddChildOptions) else Scene3dAddChildOptions(*args, **kwargs)
         return cls._api().add_child(Scene3dAddChildRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def add_children(cls, children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]], scene: Scene3d) -> Scene3d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+
+        Args:
+            children: The child nodes, storyboard sprites and storyboard layers/groups to append.
+            scene: The scene to update.
+
+        Returns:
+            The updated scene with all children appended
+        """
+        ...
+
+    @overload
+    @classmethod
+    def add_children(cls, options: Scene3dAddChildrenOptions) -> Scene3d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+
+        Args:
+            options: A `Scene3d.addChildren` request: append several children to a scene's root list.
+
+        Returns:
+            The updated scene with all children appended
+        """
+        ...
+
+    @classmethod
+    def add_children(cls, *args: object, **kwargs: object) -> Scene3d:
+        """Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
+
+        Returns:
+            The updated scene with all children appended
+        """
+        options = args[0] if args and isinstance(args[0], Scene3dAddChildrenOptions) else Scene3dAddChildrenOptions(*args, **kwargs)
+        return cls._api().add_children(Scene3dAddChildrenRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

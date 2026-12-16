@@ -10,20 +10,40 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
-Append a child to a 3D object node and return the updated node.
+Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
 
 ```ts
-static addChild(child: Node3d, node: Node3d): Node3d
+static addChild(child: Node3dChild, node: Node3d): Node3d
 static addChild(options: Node3dAddChildOptions): Node3d
 ```
 
 **Options — `Node3dAddChildOptions`**
 
-Append a child node to a 3D group node and return the updated node.
+Append a child node, sprite or sprite group to a 3D group node and return
+the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `child` | `Node3d` | yes | The child to append. |
+| `child` | `Node3dChild` | yes | The child node, storyboard sprite or storyboard layer/group to append. |
+| `node` | `Node3d` | yes | The node to update. |
+
+### `addChildren`
+
+Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+
+```ts
+static addChildren(children: Node3dChild[], node: Node3d): Node3d
+static addChildren(options: Node3dAddChildrenOptions): Node3d
+```
+
+**Options — `Node3dAddChildrenOptions`**
+
+Append several child nodes, sprites and sprite groups to a 3D group node and
+return the updated node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `children` | `Node3dChild[]` | yes | The child nodes, storyboard sprites and storyboard layers/groups to append. |
 | `node` | `Node3d` | yes | The node to update. |
 
 ### `parseGltf`
