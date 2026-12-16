@@ -154,6 +154,15 @@ if (!rustOnly && !incrementalOnly) {
   remove('packages/java/target');
   remove('packages/cpp/test/build');
 
+  // Example build outputs (including the standalone Rust example workspace).
+  remove('examples/rust/target');
+  remove('examples/cpp/build');
+  remove('examples/csharp/bin');
+  remove('examples/csharp/obj');
+  removeNestedChildren('examples/csharp', new Set(['bin', 'obj']));
+  remove('examples/java/target');
+  removeNamedRecursive('examples/python', '__pycache__');
+
   // .NET helper and test projects outside the bindings tree.
   removeNestedChildren('tools', new Set(['bin', 'obj']));
 
@@ -161,12 +170,21 @@ if (!rustOnly && !incrementalOnly) {
   removeNestedChildren('packages', new Set(['dist']));
   removeNestedChildren('apps', new Set(['dist']));
   remove('dist/sdk');
+  remove('dist');
+  remove('artifacts');
   remove('docs/dist');
   remove('docs/.vitepress/dist');
   remove('docs/.vitepress/cache');
   remove('.turbo');
   remove('node_modules/.vite');
   remove('.yarn/install-state.gz');
+
+  // Stray top-level compiler artifacts (for example from C++ example builds).
+  for (const entry of existsSync(root) ? readdirSync(root, { withFileTypes: true }) : []) {
+    if (entry.isFile() && /\.(?:obj|pdb)$/i.test(entry.name)) {
+      remove(entry.name);
+    }
+  }
 
   // Python bytecode caches.
   removeNamedRecursive('packages/python', '__pycache__');
