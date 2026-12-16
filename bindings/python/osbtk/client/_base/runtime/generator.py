@@ -8,50 +8,50 @@ from ....models.beatmap import Beatmap
 from ....models.beatmap_name_request import BeatmapNameRequest
 from ....models.beatmaps_result import BeatmapsResult
 from ....models.bitmap_info import BitmapInfo
+from ....models.camera2d import Camera2d
+from ....models.camera3d import Camera3d
 from ....models.camera3d_kind import Camera3dKind
 from ....models.control_point import ControlPoint
 from ....models.control_points_result import ControlPointsResult
+from ....models.dimension_kind import DimensionKind
 from ....models.easing import Easing
 from ....models.fft_frequency_request import FftFrequencyRequest
 from ....models.fft_result import FftResult
 from ....models.generator_assign_difficulty_request import GeneratorAssignDifficultyRequest
 from ....models.generator_assign_mapset_request import GeneratorAssignMapsetRequest
-from ....models.generator_camera_create_request import GeneratorCameraCreateRequest
+from ....models.generator_camera2d_create_request import GeneratorCamera2dCreateRequest
+from ....models.generator_camera3d_create_request import GeneratorCamera3dCreateRequest
 from ....models.generator_context_info import GeneratorContextInfo
 from ....models.generator_context_request import GeneratorContextRequest
-from ....models.generator_group_request import GeneratorGroupRequest
-from ....models.generator_node_create_request import GeneratorNodeCreateRequest
 from ....models.generator_object_request import GeneratorObjectRequest
 from ....models.generator_select_difficulty_request import GeneratorSelectDifficultyRequest
 from ....models.generator_select_mapset_request import GeneratorSelectMapsetRequest
-from ....models.generator_sprite_create_request import GeneratorSpriteCreateRequest
 from ....models.generator_timeline_create_request import GeneratorTimelineCreateRequest
 from ....models.generator_timeline_info_request import GeneratorTimelineInfoRequest
 from ....models.generator_timeline_select_request import GeneratorTimelineSelectRequest
 from ....models.get_fft_request import GetFftRequest
 from ....models.hit_objects_result import HitObjectsResult
 from ....models.int_result import IntResult
-from ....models.layer_handle import LayerHandle
 from ....models.layer_handle_request import LayerHandleRequest
-from ....models.line3d_create_request import Line3dCreateRequest
 from ....models.load_beatmap_result import LoadBeatmapResult
 from ....models.mapset import Mapset
-from ....models.mesh3d_create_request import Mesh3dCreateRequest
+from ....models.node2d import Node2d
+from ....models.node2d_create_request import Node2dCreateRequest
 from ....models.node3d import Node3d
+from ....models.node3d_create_request import Node3dCreateRequest
 from ....models.optional_world_result import OptionalWorldResult
 from ....models.osb_layer import OsbLayer
-from ....models.osb_origin import OsbOrigin
 from ....models.path_request import PathRequest
 from ....models.random_int_request import RandomIntRequest
 from ....models.random_request import RandomRequest
 from ....models.random_seed_request import RandomSeedRequest
 from ....models.scene import Scene
+from ....models.scene2d import Scene2d
+from ....models.scene3d import Scene3d
 from ....models.scene_camera_value import SceneCameraValue
 from ....models.scene_create_request import SceneCreateRequest
 from ....models.scene_generate_request import SceneGenerateRequest
-from ....models.scene_kind import SceneKind
 from ....models.scene_list_result import SceneListResult
-from ....models.scene_node_value import SceneNodeValue
 from ....models.seed_result import SeedResult
 from ....models.storyboard import Storyboard
 from ....models.text_request import TextRequest
@@ -61,12 +61,11 @@ from ....models.timeline_context_info import TimelineContextInfo
 from ....models.timing_points_result import TimingPointsResult
 from ....models.timing_tick_span_request import TimingTickSpanRequest
 from ....models.timing_ticks_result import TimingTicksResult
-from ....models.triangle3d_create_request import Triangle3dCreateRequest
 from ....models.world import World
 from ....models.world_create_request import WorldCreateRequest
 from ....models.world_space import WorldSpace
 from ....client_support import Disposable
-from ...options import BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions, to_kwargs
+from ...options import BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 from typing import TYPE_CHECKING
@@ -779,86 +778,135 @@ class Generator(Disposable, ABC):
         return self._create_audio_client()
 
     @overload
-    def create_camera(self, dimension: SceneKind) -> SceneCameraValue:
-        """Create a 2D or 3D camera reference value for use in a scene.
-
-        Args:
-            dimension: The scene dimension.
+    def create_camera2d(self) -> Camera2d:
+        """Create an empty 2D camera value for use in a scene.
 
         Returns:
-            A new 2D or 3D camera value
+            A new 2D camera value
         """
         ...
 
     @overload
-    def create_camera(self, dimension: SceneKind, index: Optional[int]) -> SceneCameraValue:
-        """Create a 2D or 3D camera reference value for use in a scene.
+    def create_camera2d(self, index: Optional[int]) -> Camera2d:
+        """Create an empty 2D camera value for use in a scene.
 
         Args:
-            dimension: The scene dimension.
             index: An optional camera selection index.
 
         Returns:
-            A new 2D or 3D camera value
+            A new 2D camera value
         """
         ...
 
     @overload
-    def create_camera(self, dimension: SceneKind, index: Optional[int], kind: Optional[Camera3dKind]) -> SceneCameraValue:
-        """Create a 2D or 3D camera reference value for use in a scene.
+    def create_camera2d(self, index: Optional[int], name: Optional[str]) -> Camera2d:
+        """Create an empty 2D camera value for use in a scene.
 
         Args:
-            dimension: The scene dimension.
             index: An optional camera selection index.
-            kind: The 3D projection kind (ignored for 2D cameras).
-
-        Returns:
-            A new 2D or 3D camera value
-        """
-        ...
-
-    @overload
-    def create_camera(self, dimension: SceneKind, index: Optional[int], kind: Optional[Camera3dKind], name: Optional[str]) -> SceneCameraValue:
-        """Create a 2D or 3D camera reference value for use in a scene.
-
-        Args:
-            dimension: The scene dimension.
-            index: An optional camera selection index.
-            kind: The 3D projection kind (ignored for 2D cameras).
             name: An optional camera name for generator lookups.
 
         Returns:
-            A new 2D or 3D camera value
+            A new 2D camera value
         """
         ...
 
     @overload
-    def create_camera(self, options: GeneratorCameraCreateOptions) -> SceneCameraValue:
-        """Create a 2D or 3D camera reference value for use in a scene.
+    def create_camera2d(self, options: GeneratorCamera2dCreateOptions) -> Camera2d:
+        """Create an empty 2D camera value for use in a scene.
 
         Args:
-            options: Create a 2D or 3D camera reference value for use in a scene.
+            options: Create a 2D camera value for a generator runtime.
 
         Returns:
-            A new 2D or 3D camera value
+            A new 2D camera value
         """
         ...
 
-    def create_camera(self, *args: object, **kwargs: object) -> SceneCameraValue:
-        """Create a 2D or 3D camera reference value for use in a scene.
+    def create_camera2d(self, *args: object, **kwargs: object) -> Camera2d:
+        """Create an empty 2D camera value for use in a scene.
 
         Returns:
-            A new 2D or 3D camera value
+            A new 2D camera value
         """
-        options = args[0] if args and isinstance(args[0], GeneratorCameraCreateOptions) else GeneratorCameraCreateOptions(*args, **kwargs)
-        return self._api.create_camera(GeneratorCameraCreateRequest(**to_kwargs(options)))
+        options = args[0] if args and isinstance(args[0], GeneratorCamera2dCreateOptions) else GeneratorCamera2dCreateOptions(*args, **kwargs)
+        return self._api.create_camera2d(GeneratorCamera2dCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_group(self, parent: LayerHandle) -> Group:
-        """Create an anonymous nested child group beneath the specified parent layer or group.
+    def create_camera3d(self) -> Camera3d:
+        """Create an empty 3D camera value for use in a scene.
+
+        Returns:
+            A new 3D camera value
+        """
+        ...
+
+    @overload
+    def create_camera3d(self, index: Optional[int]) -> Camera3d:
+        """Create an empty 3D camera value for use in a scene.
 
         Args:
-            parent: The parent layer or group handle.
+            index: An optional camera selection index.
+
+        Returns:
+            A new 3D camera value
+        """
+        ...
+
+    @overload
+    def create_camera3d(self, index: Optional[int], kind: Optional[Camera3dKind]) -> Camera3d:
+        """Create an empty 3D camera value for use in a scene.
+
+        Args:
+            index: An optional camera selection index.
+            kind: The 3D projection kind (default perspective).
+
+        Returns:
+            A new 3D camera value
+        """
+        ...
+
+    @overload
+    def create_camera3d(self, index: Optional[int], kind: Optional[Camera3dKind], name: Optional[str]) -> Camera3d:
+        """Create an empty 3D camera value for use in a scene.
+
+        Args:
+            index: An optional camera selection index.
+            kind: The 3D projection kind (default perspective).
+            name: An optional camera name for generator lookups.
+
+        Returns:
+            A new 3D camera value
+        """
+        ...
+
+    @overload
+    def create_camera3d(self, options: GeneratorCamera3dCreateOptions) -> Camera3d:
+        """Create an empty 3D camera value for use in a scene.
+
+        Args:
+            options: Create a 3D camera value for a generator runtime.
+
+        Returns:
+            A new 3D camera value
+        """
+        ...
+
+    def create_camera3d(self, *args: object, **kwargs: object) -> Camera3d:
+        """Create an empty 3D camera value for use in a scene.
+
+        Returns:
+            A new 3D camera value
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorCamera3dCreateOptions) else GeneratorCamera3dCreateOptions(*args, **kwargs)
+        return self._api.create_camera3d(GeneratorCamera3dCreateRequest(**to_kwargs(options)))
+
+    @overload
+    def create_group(self, name: str) -> Group:
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        Args:
+            name: The layer name.
 
         Returns:
             The created group handle
@@ -866,11 +914,49 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_group(self, options: GeneratorGroupOptions) -> Group:
-        """Create an anonymous nested child group beneath the specified parent layer or group.
+    def create_group(self, name: str, osbLayer: Optional[OsbLayer]) -> Group:
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
 
         Args:
-            options: Create an anonymous nested child group beneath the specified parent layer or group.
+            name: The layer name.
+            osbLayer: The osu! layer assignment applied on first creation.
+
+        Returns:
+            The created group handle
+        """
+        ...
+
+    @overload
+    def create_group(self, index: int) -> Group:
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        Args:
+            index: The layer index to look up.
+
+        Returns:
+            The created group handle
+        """
+        ...
+
+    @overload
+    def create_group(self, index: int, osbLayer: Optional[OsbLayer]) -> Group:
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        Args:
+            index: The layer index to look up.
+            osbLayer: Optional osu! layer filter that constrains the index search.
+
+        Returns:
+            The created group handle
+        """
+        ...
+
+    @overload
+    def create_group(self, options: LayerHandleOptions) -> Group:
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        Args:
+            options: Resolve or create a layer by name or index.
 
         Returns:
             The created group handle
@@ -878,347 +964,254 @@ class Generator(Disposable, ABC):
         ...
 
     def create_group(self, *args: object, **kwargs: object) -> Group:
-        """Create an anonymous nested child group beneath the specified parent layer or group.
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        Args:
+            options: Resolve or create a layer by name or index.
 
         Returns:
             The created group handle
         """
-        options = args[0] if args and isinstance(args[0], GeneratorGroupOptions) else GeneratorGroupOptions(*args, **kwargs)
-        handle = self._api.create_group(GeneratorGroupRequest(**to_kwargs(options)))
+        if args and isinstance(args[0], LayerHandleOptions):
+            options = args[0]
+        else:
+            values = dict(kwargs)
+            if "osb_layer" in values and "osbLayer" not in values:
+                values["osbLayer"] = values.pop("osb_layer")
+            if args:
+                first = args[0]
+                if isinstance(first, bool):
+                    raise TypeError("A layer name or index is required")
+                if isinstance(first, int):
+                    values.setdefault("index", first)
+                elif first is not None:
+                    values.setdefault("name", first)
+                if len(args) > 1 and args[1] is not None:
+                    values.setdefault("osbLayer", args[1])
+            options = LayerHandleOptions(**values)
+        resolved = self._api.get_layer(LayerHandleRequest(**to_kwargs(options)))
+        handle = self._api.create_group(LayerHandleRequest(layer_handle=resolved.layer, **to_kwargs(options)))
         return self._create_group_client(handle.layer)
 
     @overload
-    def create_line(self, texturePath: str) -> Node3d:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
-
-        Args:
-            texturePath: The line texture path.
+    def create_node2d(self) -> Node2d:
+        """Create an empty 2D group node with an optional layer and name.
 
         Returns:
-            A new 3D line node
+            A new 2D group node value
         """
         ...
 
     @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3d:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
+    def create_node2d(self, layer: Optional[OsbLayer]) -> Node2d:
+        """Create an empty 2D group node with an optional layer and name.
 
         Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
 
         Returns:
-            A new 3D line node
+            A new 2D group node value
         """
         ...
 
     @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3d:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
+    def create_node2d(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node2d:
+        """Create an empty 2D group node with an optional layer and name.
 
         Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional line node name for generator lookups.
-
-        Returns:
-            A new 3D line node
-        """
-        ...
-
-    @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3d:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional line node name for generator lookups.
-            origin: The line anchor origin id (`0..8`).
-
-        Returns:
-            A new 3D line node
-        """
-        ...
-
-    @overload
-    def create_line(self, options: Line3dCreateOptions) -> Node3d:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
-
-        Args:
-            options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
-
-        Returns:
-            A new 3D line node
-        """
-        ...
-
-    def create_line(self, *args: object, **kwargs: object) -> Node3d:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
-
-        Returns:
-            A new 3D line node
-        """
-        options = args[0] if args and isinstance(args[0], Line3dCreateOptions) else Line3dCreateOptions(*args, **kwargs)
-        return self._api.create_line(Line3dCreateRequest(**to_kwargs(options)))
-
-    @overload
-    def create_mesh(self) -> Node3d:
-        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-        Returns:
-            A new 3D mesh node
-        """
-        ...
-
-    @overload
-    def create_mesh(self, name: Optional[str]) -> Node3d:
-        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-        Args:
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
             name: A label for debugging.
 
         Returns:
-            A new 3D mesh node
+            A new 2D group node value
         """
         ...
 
     @overload
-    def create_mesh(self, options: Mesh3dCreateOptions) -> Node3d:
-        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
+    def create_node2d(self, options: Node2dCreateOptions) -> Node2d:
+        """Create an empty 2D group node with an optional layer and name.
 
         Args:
-            options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
+            options: Create an empty 2D group node with an optional name and layer.
 
         Returns:
-            A new 3D mesh node
+            A new 2D group node value
         """
         ...
 
-    def create_mesh(self, *args: object, **kwargs: object) -> Node3d:
-        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
+    def create_node2d(self, *args: object, **kwargs: object) -> Node2d:
+        """Create an empty 2D group node with an optional layer and name.
 
         Returns:
-            A new 3D mesh node
+            A new 2D group node value
         """
-        options = args[0] if args and isinstance(args[0], Mesh3dCreateOptions) else Mesh3dCreateOptions(*args, **kwargs)
-        return self._api.create_mesh(Mesh3dCreateRequest(**to_kwargs(options)))
+        options = args[0] if args and isinstance(args[0], Node2dCreateOptions) else Node2dCreateOptions(*args, **kwargs)
+        return self._api.create_node2d(Node2dCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_node(self, dimension: SceneKind) -> SceneNodeValue:
-        """Create a 2D or 3D scene node value of the requested dimension.
-
-        Args:
-            dimension: The scene dimension.
+    def create_node3d(self) -> Node3d:
+        """Create an empty 3D group node with an optional layer and name.
 
         Returns:
-            A new 2D or 3D node value
+            A new 3D group node value
         """
         ...
 
     @overload
-    def create_node(self, dimension: SceneKind, layer: Optional[OsbLayer]) -> SceneNodeValue:
-        """Create a 2D or 3D scene node value of the requested dimension.
+    def create_node3d(self, layer: Optional[OsbLayer]) -> Node3d:
+        """Create an empty 3D group node with an optional layer and name.
 
         Args:
-            dimension: The scene dimension.
-            layer: The osu! layer.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
 
         Returns:
-            A new 2D or 3D node value
+            A new 3D group node value
         """
         ...
 
     @overload
-    def create_node(self, dimension: SceneKind, layer: Optional[OsbLayer], name: Optional[str]) -> SceneNodeValue:
-        """Create a 2D or 3D scene node value of the requested dimension.
+    def create_node3d(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node3d:
+        """Create an empty 3D group node with an optional layer and name.
 
         Args:
-            dimension: The scene dimension.
-            layer: The osu! layer.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
             name: A label for debugging.
 
         Returns:
-            A new 2D or 3D node value
+            A new 3D group node value
         """
         ...
 
     @overload
-    def create_node(self, options: GeneratorNodeCreateOptions) -> SceneNodeValue:
-        """Create a 2D or 3D scene node value of the requested dimension.
+    def create_node3d(self, options: Node3dCreateOptions) -> Node3d:
+        """Create an empty 3D group node with an optional layer and name.
 
         Args:
-            options: Create a 2D or 3D scene node value of the requested dimension.
+            options: A `Node3d.create` request: an empty group node.
 
         Returns:
-            A new 2D or 3D node value
+            A new 3D group node value
         """
         ...
 
-    def create_node(self, *args: object, **kwargs: object) -> SceneNodeValue:
-        """Create a 2D or 3D scene node value of the requested dimension.
+    def create_node3d(self, *args: object, **kwargs: object) -> Node3d:
+        """Create an empty 3D group node with an optional layer and name.
 
         Returns:
-            A new 2D or 3D node value
+            A new 3D group node value
         """
-        options = args[0] if args and isinstance(args[0], GeneratorNodeCreateOptions) else GeneratorNodeCreateOptions(*args, **kwargs)
-        return self._api.create_node(GeneratorNodeCreateRequest(**to_kwargs(options)))
+        options = args[0] if args and isinstance(args[0], Node3dCreateOptions) else Node3dCreateOptions(*args, **kwargs)
+        return self._api.create_node3d(Node3dCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_scene(self, kind: SceneKind) -> Scene:
-        """Create an empty 2D or 3D scene value for building a baked storyboard.
-
-        Args:
-            kind: The dimension of the empty scene.
+    def create_scene2d(self) -> Scene2d:
+        """Create an empty 2D scene value for building a baked storyboard.
 
         Returns:
-            An empty scene value
+            A new empty 2D scene value
         """
         ...
 
     @overload
-    def create_scene(self, kind: SceneKind, index: Optional[int]) -> Scene:
-        """Create an empty 2D or 3D scene value for building a baked storyboard.
+    def create_scene2d(self, index: Optional[int]) -> Scene2d:
+        """Create an empty 2D scene value for building a baked storyboard.
 
         Args:
-            kind: The dimension of the empty scene.
             index: An optional scene selection index.
 
         Returns:
-            An empty scene value
+            A new empty 2D scene value
         """
         ...
 
     @overload
-    def create_scene(self, kind: SceneKind, index: Optional[int], name: Optional[str]) -> Scene:
-        """Create an empty 2D or 3D scene value for building a baked storyboard.
+    def create_scene2d(self, index: Optional[int], name: Optional[str]) -> Scene2d:
+        """Create an empty 2D scene value for building a baked storyboard.
 
         Args:
-            kind: The dimension of the empty scene.
             index: An optional scene selection index.
             name: An optional scene name for generator lookups.
 
         Returns:
-            An empty scene value
+            A new empty 2D scene value
         """
         ...
 
     @overload
-    def create_scene(self, options: SceneCreateOptions) -> Scene:
-        """Create an empty 2D or 3D scene value for building a baked storyboard.
+    def create_scene2d(self, options: SceneCreateOptions) -> Scene2d:
+        """Create an empty 2D scene value for building a baked storyboard.
 
         Args:
-            options: A `Generator.createScene` request: the scene dimension and optional metadata.
+            options: A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 
         Returns:
-            An empty scene value
+            A new empty 2D scene value
         """
         ...
 
-    def create_scene(self, *args: object, **kwargs: object) -> Scene:
-        """Create an empty 2D or 3D scene value for building a baked storyboard.
+    def create_scene2d(self, *args: object, **kwargs: object) -> Scene2d:
+        """Create an empty 2D scene value for building a baked storyboard.
 
         Returns:
-            An empty scene value
+            A new empty 2D scene value
         """
         options = args[0] if args and isinstance(args[0], SceneCreateOptions) else SceneCreateOptions(*args, **kwargs)
-        return self._api.create_scene(SceneCreateRequest(**to_kwargs(options)))
+        return self._api.create_scene2d(SceneCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_sprite(self, dimension: SceneKind, texturePath: str) -> SceneNodeValue:
-        """Create a 2D or 3D sprite node value of the requested dimension.
-
-        Args:
-            dimension: The scene dimension.
-            texturePath: The sprite texture path.
+    def create_scene3d(self) -> Scene3d:
+        """Create an empty 3D scene value for building a baked storyboard.
 
         Returns:
-            A new 2D or 3D sprite node value
+            A new empty 3D scene value
         """
         ...
 
     @overload
-    def create_sprite(self, dimension: SceneKind, texturePath: str, additive: Optional[bool]) -> SceneNodeValue:
-        """Create a 2D or 3D sprite node value of the requested dimension.
+    def create_scene3d(self, index: Optional[int]) -> Scene3d:
+        """Create an empty 3D scene value for building a baked storyboard.
 
         Args:
-            dimension: The scene dimension.
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
+            index: An optional scene selection index.
 
         Returns:
-            A new 2D or 3D sprite node value
+            A new empty 3D scene value
         """
         ...
 
     @overload
-    def create_sprite(self, dimension: SceneKind, texturePath: str, additive: Optional[bool], name: Optional[str]) -> SceneNodeValue:
-        """Create a 2D or 3D sprite node value of the requested dimension.
+    def create_scene3d(self, index: Optional[int], name: Optional[str]) -> Scene3d:
+        """Create an empty 3D scene value for building a baked storyboard.
 
         Args:
-            dimension: The scene dimension.
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            name: An optional sprite node name for generator lookups.
+            index: An optional scene selection index.
+            name: An optional scene name for generator lookups.
 
         Returns:
-            A new 2D or 3D sprite node value
+            A new empty 3D scene value
         """
         ...
 
     @overload
-    def create_sprite(self, dimension: SceneKind, texturePath: str, additive: Optional[bool], name: Optional[str], origin: Optional[OsbOrigin]) -> SceneNodeValue:
-        """Create a 2D or 3D sprite node value of the requested dimension.
+    def create_scene3d(self, options: SceneCreateOptions) -> Scene3d:
+        """Create an empty 3D scene value for building a baked storyboard.
 
         Args:
-            dimension: The scene dimension.
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            name: An optional sprite node name for generator lookups.
-            origin: The 2D anchor origin (used for `scene2d`).
+            options: A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 
         Returns:
-            A new 2D or 3D sprite node value
+            A new empty 3D scene value
         """
         ...
 
-    @overload
-    def create_sprite(self, dimension: SceneKind, texturePath: str, additive: Optional[bool], name: Optional[str], origin: Optional[OsbOrigin], origin3d: Optional[int]) -> SceneNodeValue:
-        """Create a 2D or 3D sprite node value of the requested dimension.
-
-        Args:
-            dimension: The scene dimension.
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            name: An optional sprite node name for generator lookups.
-            origin: The 2D anchor origin (used for `scene2d`).
-            origin3d: The 3D anchor origin id (used for `scene3d`).
+    def create_scene3d(self, *args: object, **kwargs: object) -> Scene3d:
+        """Create an empty 3D scene value for building a baked storyboard.
 
         Returns:
-            A new 2D or 3D sprite node value
+            A new empty 3D scene value
         """
-        ...
-
-    @overload
-    def create_sprite(self, options: GeneratorSpriteCreateOptions) -> SceneNodeValue:
-        """Create a 2D or 3D sprite node value of the requested dimension.
-
-        Args:
-            options: Create a 2D or 3D sprite node value of the requested dimension.
-
-        Returns:
-            A new 2D or 3D sprite node value
-        """
-        ...
-
-    def create_sprite(self, *args: object, **kwargs: object) -> SceneNodeValue:
-        """Create a 2D or 3D sprite node value of the requested dimension.
-
-        Returns:
-            A new 2D or 3D sprite node value
-        """
-        options = args[0] if args and isinstance(args[0], GeneratorSpriteCreateOptions) else GeneratorSpriteCreateOptions(*args, **kwargs)
-        return self._api.create_sprite(GeneratorSpriteCreateRequest(**to_kwargs(options)))
+        options = args[0] if args and isinstance(args[0], SceneCreateOptions) else SceneCreateOptions(*args, **kwargs)
+        return self._api.create_scene3d(SceneCreateRequest(**to_kwargs(options)))
 
     @overload
     def create_timeline(self) -> TimelineContext:
@@ -1276,81 +1269,6 @@ class Generator(Disposable, ABC):
         return self._api.create_timeline(GeneratorTimelineCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_triangle(self, texturePath: str) -> Node3d:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Args:
-            texturePath: The triangle texture path.
-
-        Returns:
-            A new 3D triangle node
-        """
-        ...
-
-    @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3d:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            A new 3D triangle node
-        """
-        ...
-
-    @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3d:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional triangle node name for generator lookups.
-
-        Returns:
-            A new 3D triangle node
-        """
-        ...
-
-    @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3d:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional triangle node name for generator lookups.
-            origin: The triangle anchor origin id (`0..8`).
-
-        Returns:
-            A new 3D triangle node
-        """
-        ...
-
-    @overload
-    def create_triangle(self, options: Triangle3dCreateOptions) -> Node3d:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Args:
-            options: Create a 3D triangle node with optional texture, origin and bitmap size.
-
-        Returns:
-            A new 3D triangle node
-        """
-        ...
-
-    def create_triangle(self, *args: object, **kwargs: object) -> Node3d:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Returns:
-            A new 3D triangle node
-        """
-        options = args[0] if args and isinstance(args[0], Triangle3dCreateOptions) else Triangle3dCreateOptions(*args, **kwargs)
-        return self._api.create_triangle(Triangle3dCreateRequest(**to_kwargs(options)))
-
-    @overload
     def create_world(self) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
@@ -1360,7 +1278,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[SceneKind]) -> World:
+    def create_world(self, kind: Optional[DimensionKind]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
@@ -1372,7 +1290,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[SceneKind], name: Optional[str]) -> World:
+    def create_world(self, kind: Optional[DimensionKind], name: Optional[str]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
@@ -1385,7 +1303,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpace]) -> World:
+    def create_world(self, kind: Optional[DimensionKind], name: Optional[str], space: Optional[WorldSpace]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
@@ -1531,7 +1449,7 @@ class Generator(Disposable, ABC):
         """Find a generator or scene camera by index or name.
 
         Args:
-            index: The object index to look up.
+            index: The Camera index to look up.
 
         Returns:
             The matching camera value
@@ -1543,7 +1461,7 @@ class Generator(Disposable, ABC):
         """Find a generator or scene camera by index or name.
 
         Args:
-            name: The object name to look up.
+            name: The Camera name to look up.
 
         Returns:
             The matching camera value
@@ -1554,7 +1472,7 @@ class Generator(Disposable, ABC):
         """Find a generator or scene camera by index or name.
 
         Args:
-            indexOrName: The object index or name to look up.
+            indexOrName: The Camera index or name to look up.
 
         Returns:
             The matching camera value
@@ -1570,6 +1488,96 @@ class Generator(Disposable, ABC):
                 values.setdefault("name", first)
         request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
         return self._api.get_camera(request)
+
+    @overload
+    def get_camera2d(self, index: int) -> Camera2d:
+        """Find a 2D generator or scene camera by index or name.
+
+        Args:
+            index: The Camera2d index to look up.
+
+        Returns:
+            The matching 2D camera value
+        """
+        ...
+
+    @overload
+    def get_camera2d(self, name: str) -> Camera2d:
+        """Find a 2D generator or scene camera by index or name.
+
+        Args:
+            name: The Camera2d name to look up.
+
+        Returns:
+            The matching 2D camera value
+        """
+        ...
+
+    def get_camera2d(self, *args: object, **kwargs: object) -> Camera2d:
+        """Find a 2D generator or scene camera by index or name.
+
+        Args:
+            indexOrName: The Camera2d index or name to look up.
+
+        Returns:
+            The matching 2D camera value
+        """
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_camera2d(request)
+
+    @overload
+    def get_camera3d(self, index: int) -> Camera3d:
+        """Find a 3D generator or scene camera by index or name.
+
+        Args:
+            index: The Camera3d index to look up.
+
+        Returns:
+            The matching 3D camera value
+        """
+        ...
+
+    @overload
+    def get_camera3d(self, name: str) -> Camera3d:
+        """Find a 3D generator or scene camera by index or name.
+
+        Args:
+            name: The Camera3d name to look up.
+
+        Returns:
+            The matching 3D camera value
+        """
+        ...
+
+    def get_camera3d(self, *args: object, **kwargs: object) -> Camera3d:
+        """Find a 3D generator or scene camera by index or name.
+
+        Args:
+            indexOrName: The Camera3d index or name to look up.
+
+        Returns:
+            The matching 3D camera value
+        """
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_camera3d(request)
 
     @overload
     def get_fft(self, time: float, magnitudes: int) -> FftResult:
@@ -1801,6 +1809,52 @@ class Generator(Disposable, ABC):
         return self._api.get_fft_frequency(FftFrequencyRequest(**to_kwargs(options))).value
 
     @overload
+    def get_group(self, index: int) -> Group:
+        """Find a storyboard group by index or name.
+
+        Args:
+            index: The Group index to look up.
+
+        Returns:
+            The matching group handle
+        """
+        ...
+
+    @overload
+    def get_group(self, name: str) -> Group:
+        """Find a storyboard group by index or name.
+
+        Args:
+            name: The Group name to look up.
+
+        Returns:
+            The matching group handle
+        """
+        ...
+
+    def get_group(self, *args: object, **kwargs: object) -> Group:
+        """Find a storyboard group by index or name.
+
+        Args:
+            indexOrName: The Group index or name to look up.
+
+        Returns:
+            The matching group handle
+        """
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        handle = self._api.get_group(request)
+        return self._create_group_client(handle.layer)
+
+    @overload
     def get_layer(self, name: str) -> Layer:
         """Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
@@ -1891,51 +1945,6 @@ class Generator(Disposable, ABC):
         return self._create_layer_client(self._api.get_layer(LayerHandleRequest(**to_kwargs(options))).layer)
 
     @overload
-    def get_line(self, index: int) -> Node3d:
-        """Find a created or scene-contained line node by index or name.
-
-        Args:
-            index: The object index to look up.
-
-        Returns:
-            The matching line node
-        """
-        ...
-
-    @overload
-    def get_line(self, name: str) -> Node3d:
-        """Find a created or scene-contained line node by index or name.
-
-        Args:
-            name: The object name to look up.
-
-        Returns:
-            The matching line node
-        """
-        ...
-
-    def get_line(self, *args: object, **kwargs: object) -> Node3d:
-        """Find a created or scene-contained line node by index or name.
-
-        Args:
-            indexOrName: The object index or name to look up.
-
-        Returns:
-            The matching line node
-        """
-        values = dict(kwargs)
-        if args:
-            first = args[0]
-            if isinstance(first, bool):
-                raise TypeError("An index or name is required")
-            if isinstance(first, int):
-                values.setdefault("index", first)
-            elif first is not None:
-                values.setdefault("name", first)
-        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
-        return self._api.get_line(request)
-
-    @overload
     def get_mapset_bitmap(self, path: str) -> BitmapInfo:
         """Read image dimensions from a path relative to the mapset root.
 
@@ -1969,37 +1978,37 @@ class Generator(Disposable, ABC):
         return self._api.get_mapset_bitmap(PathRequest(**to_kwargs(options)))
 
     @overload
-    def get_mesh(self, index: int) -> Node3d:
-        """Find a created or scene-contained mesh node by index or name.
+    def get_node(self, index: int) -> Node3d:
+        """Find a generator or scene node by index or name.
 
         Args:
-            index: The object index to look up.
+            index: The Node index to look up.
 
         Returns:
-            The matching mesh node
+            The matching node value
         """
         ...
 
     @overload
-    def get_mesh(self, name: str) -> Node3d:
-        """Find a created or scene-contained mesh node by index or name.
+    def get_node(self, name: str) -> Node3d:
+        """Find a generator or scene node by index or name.
 
         Args:
-            name: The object name to look up.
+            name: The Node name to look up.
 
         Returns:
-            The matching mesh node
+            The matching node value
         """
         ...
 
-    def get_mesh(self, *args: object, **kwargs: object) -> Node3d:
-        """Find a created or scene-contained mesh node by index or name.
+    def get_node(self, *args: object, **kwargs: object) -> Node3d:
+        """Find a generator or scene node by index or name.
 
         Args:
-            indexOrName: The object index or name to look up.
+            indexOrName: The Node index or name to look up.
 
         Returns:
-            The matching mesh node
+            The matching node value
         """
         values = dict(kwargs)
         if args:
@@ -2011,7 +2020,97 @@ class Generator(Disposable, ABC):
             elif first is not None:
                 values.setdefault("name", first)
         request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
-        return self._api.get_mesh(request)
+        return self._api.get_node(request)
+
+    @overload
+    def get_node2d(self, index: int) -> Node2d:
+        """Find a generator or 2D scene node by index or name.
+
+        Args:
+            index: The Node2d index to look up.
+
+        Returns:
+            The matching 2D node value
+        """
+        ...
+
+    @overload
+    def get_node2d(self, name: str) -> Node2d:
+        """Find a generator or 2D scene node by index or name.
+
+        Args:
+            name: The Node2d name to look up.
+
+        Returns:
+            The matching 2D node value
+        """
+        ...
+
+    def get_node2d(self, *args: object, **kwargs: object) -> Node2d:
+        """Find a generator or 2D scene node by index or name.
+
+        Args:
+            indexOrName: The Node2d index or name to look up.
+
+        Returns:
+            The matching 2D node value
+        """
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_node2d(request)
+
+    @overload
+    def get_node3d(self, index: int) -> Node3d:
+        """Find a generator or 3D scene node by index or name.
+
+        Args:
+            index: The Node3d index to look up.
+
+        Returns:
+            The matching 3D node value
+        """
+        ...
+
+    @overload
+    def get_node3d(self, name: str) -> Node3d:
+        """Find a generator or 3D scene node by index or name.
+
+        Args:
+            name: The Node3d name to look up.
+
+        Returns:
+            The matching 3D node value
+        """
+        ...
+
+    def get_node3d(self, *args: object, **kwargs: object) -> Node3d:
+        """Find a generator or 3D scene node by index or name.
+
+        Args:
+            indexOrName: The Node3d index or name to look up.
+
+        Returns:
+            The matching 3D node value
+        """
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_node3d(request)
 
     @overload
     def get_project_bitmap(self, path: str) -> BitmapInfo:
@@ -2051,7 +2150,7 @@ class Generator(Disposable, ABC):
         """Find a generator scene by index or name.
 
         Args:
-            index: The object index to look up.
+            index: The Scene index to look up.
 
         Returns:
             The matching scene value
@@ -2063,7 +2162,7 @@ class Generator(Disposable, ABC):
         """Find a generator scene by index or name.
 
         Args:
-            name: The object name to look up.
+            name: The Scene name to look up.
 
         Returns:
             The matching scene value
@@ -2074,7 +2173,7 @@ class Generator(Disposable, ABC):
         """Find a generator scene by index or name.
 
         Args:
-            indexOrName: The object index or name to look up.
+            indexOrName: The Scene index or name to look up.
 
         Returns:
             The matching scene value
@@ -2092,37 +2191,46 @@ class Generator(Disposable, ABC):
         return self._api.get_scene(request)
 
     @overload
-    def get_sprite(self, index: int) -> Sprite:
-        """Find a storyboard sprite by global index or name across all layers.
-
-        Args:
-            index: The object index to look up.
+    def get_world(self) -> World:
+        """Find the generator runtime's world by index or name.
 
         Returns:
-            The matching sprite handle
+            The matching world value
         """
         ...
 
     @overload
-    def get_sprite(self, name: str) -> Sprite:
-        """Find a storyboard sprite by global index or name across all layers.
+    def get_world(self, index: int) -> World:
+        """Find the generator runtime's world by index or name.
 
         Args:
-            name: The object name to look up.
+            index: The World index to look up.
 
         Returns:
-            The matching sprite handle
+            The matching world value
         """
         ...
 
-    def get_sprite(self, *args: object, **kwargs: object) -> Sprite:
-        """Find a storyboard sprite by global index or name across all layers.
+    @overload
+    def get_world(self, name: str) -> World:
+        """Find the generator runtime's world by index or name.
 
         Args:
-            indexOrName: The object index or name to look up.
+            name: The World name to look up.
 
         Returns:
-            The matching sprite handle
+            The matching world value
+        """
+        ...
+
+    def get_world(self, *args: object, **kwargs: object) -> World:
+        """Find the generator runtime's world by index or name.
+
+        Args:
+            indexOrName: The World index or name to look up.
+
+        Returns:
+            The matching world value
         """
         values = dict(kwargs)
         if args:
@@ -2134,53 +2242,7 @@ class Generator(Disposable, ABC):
             elif first is not None:
                 values.setdefault("name", first)
         request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
-        handle = self._api.get_sprite(request)
-        return self._create_sprite_client(handle.layer, handle.sprite)
-
-    @overload
-    def get_triangle(self, index: int) -> Node3d:
-        """Find a created or scene-contained triangle node by index or name.
-
-        Args:
-            index: The object index to look up.
-
-        Returns:
-            The matching triangle node
-        """
-        ...
-
-    @overload
-    def get_triangle(self, name: str) -> Node3d:
-        """Find a created or scene-contained triangle node by index or name.
-
-        Args:
-            name: The object name to look up.
-
-        Returns:
-            The matching triangle node
-        """
-        ...
-
-    def get_triangle(self, *args: object, **kwargs: object) -> Node3d:
-        """Find a created or scene-contained triangle node by index or name.
-
-        Args:
-            indexOrName: The object index or name to look up.
-
-        Returns:
-            The matching triangle node
-        """
-        values = dict(kwargs)
-        if args:
-            first = args[0]
-            if isinstance(first, bool):
-                raise TypeError("An index or name is required")
-            if isinstance(first, int):
-                values.setdefault("index", first)
-            elif first is not None:
-                values.setdefault("name", first)
-        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
-        return self._api.get_triangle(request)
+        return self._api.get_world(request)
 
     def hit_objects(self) -> HitObjectsResult:
         """Return the hit objects from the loaded beatmap.

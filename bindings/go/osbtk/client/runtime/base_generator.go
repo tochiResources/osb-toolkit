@@ -307,14 +307,31 @@ func (c *generatorBase) CreateAudio(ctx context.Context) (*Audio, *http.Response
 	return newAudioFromSession(c.session, false), resp, nil
 }
 
-// CreateCamera: Create a 2D or 3D camera reference value for use in a scene.
+// CreateCamera2d: Create an empty 2D camera value for use in a scene.
 //
 // ctx: The request context.
-// options: Create a 2D or 3D camera reference value for use in a scene.
+// options: Create a 2D camera value for a generator runtime.
 //
-// returns: A new 2D or 3D camera value
-func (c *generatorBase) CreateCamera(ctx context.Context, options osbClient.GeneratorCameraCreateOptions) (*osbtk.SceneCameraValue, *http.Response, error) {
-	body := osbtk.NewGeneratorCameraCreateRequest(options.Dimension)
+// returns: A new 2D camera value
+func (c *generatorBase) CreateCamera2d(ctx context.Context, options osbClient.GeneratorCamera2dCreateOptions) (*osbtk.Camera2d, *http.Response, error) {
+	body := osbtk.NewGeneratorCamera2dCreateRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.CreateCamera2d(ctx).GeneratorCamera2dCreateRequest(*body).Execute()
+}
+
+// CreateCamera3d: Create an empty 3D camera value for use in a scene.
+//
+// ctx: The request context.
+// options: Create a 3D camera value for a generator runtime.
+//
+// returns: A new 3D camera value
+func (c *generatorBase) CreateCamera3d(ctx context.Context, options osbClient.GeneratorCamera3dCreateOptions) (*osbtk.Camera3d, *http.Response, error) {
+	body := osbtk.NewGeneratorCamera3dCreateRequest()
 	if options.Index != nil {
 		body.SetIndex(*options.Index)
 	}
@@ -324,113 +341,99 @@ func (c *generatorBase) CreateCamera(ctx context.Context, options osbClient.Gene
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
-	return c.api.CreateCamera(ctx).GeneratorCameraCreateRequest(*body).Execute()
+	return c.api.CreateCamera3d(ctx).GeneratorCamera3dCreateRequest(*body).Execute()
 }
 
-// CreateGroup: Create an anonymous nested child group beneath the specified parent layer or group.
+// CreateGroup: Create an anonymous nested child group beneath a layer selected like getLayer.
 //
 // ctx: The request context.
-// options: Create an anonymous nested child group beneath the specified parent layer or group.
+// options: Resolve or create a layer by name or index.
 //
 // returns: The created group handle
-func (c *generatorBase) CreateGroup(ctx context.Context, options osbClient.GeneratorGroupOptions) (*Group, *http.Response, error) {
-	body := osbtk.NewGeneratorGroupRequest(options.Parent)
-	handle, resp, err := c.api.CreateGroup(ctx).GeneratorGroupRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newGroupFromSession(c.session, handle.Layer, false), resp, nil
-}
-
-// CreateLine: Create a 3D line node referencing a line texture and optional thickness metadata.
-//
-// ctx: The request context.
-// options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
-//
-// returns: A new 3D line node
-func (c *generatorBase) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
-	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	return c.api.CreateLine(ctx).Line3dCreateRequest(*body).Execute()
-}
-
-// CreateMesh: Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-//
-// ctx: The request context.
-// options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
-//
-// returns: A new 3D mesh node
-func (c *generatorBase) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
-	body := osbtk.NewMesh3dCreateRequest()
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	return c.api.CreateMesh(ctx).Mesh3dCreateRequest(*body).Execute()
-}
-
-// CreateNode: Create a 2D or 3D scene node value of the requested dimension.
-//
-// ctx: The request context.
-// options: Create a 2D or 3D scene node value of the requested dimension.
-//
-// returns: A new 2D or 3D node value
-func (c *generatorBase) CreateNode(ctx context.Context, options osbClient.GeneratorNodeCreateOptions) (*osbtk.SceneNodeValue, *http.Response, error) {
-	body := osbtk.NewGeneratorNodeCreateRequest(options.Dimension)
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	return c.api.CreateNode(ctx).GeneratorNodeCreateRequest(*body).Execute()
-}
-
-// CreateScene: Create an empty 2D or 3D scene value for building a baked storyboard.
-//
-// ctx: The request context.
-// options: A `Generator.createScene` request: the scene dimension and optional metadata.
-//
-// returns: An empty scene value
-func (c *generatorBase) CreateScene(ctx context.Context, options osbClient.SceneCreateOptions) (*osbtk.Scene, *http.Response, error) {
-	body := osbtk.NewSceneCreateRequest(options.Kind)
+func (c *generatorBase) CreateGroup(ctx context.Context, options osbClient.LayerHandleOptions) (*Group, *http.Response, error) {
+	body := osbtk.NewLayerHandleRequest()
 	if options.Index != nil {
 		body.SetIndex(*options.Index)
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
-	return c.api.CreateScene(ctx).SceneCreateRequest(*body).Execute()
+	if options.OsbLayer != nil {
+		body.SetOsbLayer(*options.OsbLayer)
+	}
+	handle, resp, err := c.api.CreateGroup(ctx).LayerHandleRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newGroupFromSession(c.session, handle.Layer, false), resp, nil
 }
 
-// CreateSprite: Create a 2D or 3D sprite node value of the requested dimension.
+// CreateNode2d: Create an empty 2D group node with an optional layer and name.
 //
 // ctx: The request context.
-// options: Create a 2D or 3D sprite node value of the requested dimension.
+// options: Create an empty 2D group node with an optional name and layer.
 //
-// returns: A new 2D or 3D sprite node value
-func (c *generatorBase) CreateSprite(ctx context.Context, options osbClient.GeneratorSpriteCreateOptions) (*osbtk.SceneNodeValue, *http.Response, error) {
-	body := osbtk.NewGeneratorSpriteCreateRequest(options.Dimension, options.TexturePath)
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
+// returns: A new 2D group node value
+func (c *generatorBase) CreateNode2d(ctx context.Context, options osbClient.Node2dCreateOptions) (*osbtk.Node2d, *http.Response, error) {
+	body := osbtk.NewNode2dCreateRequest()
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
+	return c.api.CreateNode2d(ctx).Node2dCreateRequest(*body).Execute()
+}
+
+// CreateNode3d: Create an empty 3D group node with an optional layer and name.
+//
+// ctx: The request context.
+// options: A `Node3d.create` request: an empty group node.
+//
+// returns: A new 3D group node value
+func (c *generatorBase) CreateNode3d(ctx context.Context, options osbClient.Node3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
+	body := osbtk.NewNode3dCreateRequest()
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
 	}
-	if options.Origin3d != nil {
-		body.SetOrigin3d(*options.Origin3d)
+	if options.Name != nil {
+		body.SetName(*options.Name)
 	}
-	return c.api.CreateSprite(ctx).GeneratorSpriteCreateRequest(*body).Execute()
+	return c.api.CreateNode3d(ctx).Node3dCreateRequest(*body).Execute()
+}
+
+// CreateScene2d: Create an empty 2D scene value for building a baked storyboard.
+//
+// ctx: The request context.
+// options: A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
+//
+// returns: A new empty 2D scene value
+func (c *generatorBase) CreateScene2d(ctx context.Context, options osbClient.SceneCreateOptions) (*osbtk.Scene2d, *http.Response, error) {
+	body := osbtk.NewSceneCreateRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.CreateScene2d(ctx).SceneCreateRequest(*body).Execute()
+}
+
+// CreateScene3d: Create an empty 3D scene value for building a baked storyboard.
+//
+// ctx: The request context.
+// options: A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
+//
+// returns: A new empty 3D scene value
+func (c *generatorBase) CreateScene3d(ctx context.Context, options osbClient.SceneCreateOptions) (*osbtk.Scene3d, *http.Response, error) {
+	body := osbtk.NewSceneCreateRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.CreateScene3d(ctx).SceneCreateRequest(*body).Execute()
 }
 
 // CreateTimeline: Create a timeline context and append it to the runtime's world when one exists.
@@ -448,26 +451,6 @@ func (c *generatorBase) CreateTimeline(ctx context.Context, options osbClient.Ge
 		body.SetName(*options.Name)
 	}
 	return c.api.CreateTimeline(ctx).GeneratorTimelineCreateRequest(*body).Execute()
-}
-
-// CreateTriangle: Create a 3D triangle node referencing a triangle texture.
-//
-// ctx: The request context.
-// options: Create a 3D triangle node with optional texture, origin and bitmap size.
-//
-// returns: A new 3D triangle node
-func (c *generatorBase) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
-	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	return c.api.CreateTriangle(ctx).Triangle3dCreateRequest(*body).Execute()
 }
 
 // CreateWorld: Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -535,7 +518,7 @@ func (c *generatorBase) GetBitmap(ctx context.Context, options osbClient.PathOpt
 // GetCamera: Find a generator or scene camera by index or name.
 //
 // ctx: The request context.
-// lookup: The object index (int or int32) or object name (string).
+// lookup: The Camera name to look up (string) or Camera index (int or int32).
 //
 // returns: The matching camera value
 func (c *generatorBase) GetCamera(ctx context.Context, lookup any) (*osbtk.SceneCameraValue, *http.Response, error) {
@@ -551,6 +534,48 @@ func (c *generatorBase) GetCamera(ctx context.Context, lookup any) (*osbtk.Scene
 		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
 	return c.api.GetCamera(ctx).GeneratorObjectRequest(*body).Execute()
+}
+
+// GetCamera2d: Find a 2D generator or scene camera by index or name.
+//
+// ctx: The request context.
+// lookup: The Camera2d name to look up (string) or Camera2d index (int or int32).
+//
+// returns: The matching 2D camera value
+func (c *generatorBase) GetCamera2d(ctx context.Context, lookup any) (*osbtk.Camera2d, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
+	}
+	return c.api.GetCamera2d(ctx).GeneratorObjectRequest(*body).Execute()
+}
+
+// GetCamera3d: Find a 3D generator or scene camera by index or name.
+//
+// ctx: The request context.
+// lookup: The Camera3d name to look up (string) or Camera3d index (int or int32).
+//
+// returns: The matching 3D camera value
+func (c *generatorBase) GetCamera3d(ctx context.Context, lookup any) (*osbtk.Camera3d, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
+	}
+	return c.api.GetCamera3d(ctx).GeneratorObjectRequest(*body).Execute()
 }
 
 // GetFft: Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
@@ -609,6 +634,31 @@ func (c *generatorBase) GetFftFrequency(ctx context.Context, options osbClient.F
 	return value.Value, resp, nil
 }
 
+// GetGroup: Find a storyboard group by index or name.
+//
+// ctx: The request context.
+// lookup: The Group name to look up (string) or Group index (int or int32).
+//
+// returns: The matching group handle
+func (c *generatorBase) GetGroup(ctx context.Context, lookup any) (*Group, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
+	}
+	handle, resp, err := c.api.GetGroup(ctx).GeneratorObjectRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newGroupFromSession(c.session, handle.Layer, false), resp, nil
+}
+
 // GetLayer: Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 //
 // ctx: The request context.
@@ -633,27 +683,6 @@ func (c *generatorBase) GetLayer(ctx context.Context, options osbClient.LayerHan
 	return newLayerFromSession(c.session, handle.Layer, false), resp, nil
 }
 
-// GetLine: Find a created or scene-contained line node by index or name.
-//
-// ctx: The request context.
-// lookup: The object index (int or int32) or object name (string).
-//
-// returns: The matching line node
-func (c *generatorBase) GetLine(ctx context.Context, lookup any) (*osbtk.Node3d, *http.Response, error) {
-	body := osbtk.NewGeneratorObjectRequest()
-	switch value := lookup.(type) {
-	case int:
-		body.SetIndex(int32(value))
-	case int32:
-		body.SetIndex(value)
-	case string:
-		body.SetName(value)
-	default:
-		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
-	}
-	return c.api.GetLine(ctx).GeneratorObjectRequest(*body).Execute()
-}
-
 // GetMapsetBitmap: Read image dimensions from a path relative to the mapset root.
 //
 // ctx: The request context.
@@ -665,13 +694,13 @@ func (c *generatorBase) GetMapsetBitmap(ctx context.Context, options osbClient.P
 	return c.api.GetMapsetBitmap(ctx).PathRequest(*body).Execute()
 }
 
-// GetMesh: Find a created or scene-contained mesh node by index or name.
+// GetNode: Find a generator or scene node by index or name.
 //
 // ctx: The request context.
-// lookup: The object index (int or int32) or object name (string).
+// lookup: The Node name to look up (string) or Node index (int or int32).
 //
-// returns: The matching mesh node
-func (c *generatorBase) GetMesh(ctx context.Context, lookup any) (*osbtk.Node3d, *http.Response, error) {
+// returns: The matching node value
+func (c *generatorBase) GetNode(ctx context.Context, lookup any) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
 	switch value := lookup.(type) {
 	case int:
@@ -683,7 +712,49 @@ func (c *generatorBase) GetMesh(ctx context.Context, lookup any) (*osbtk.Node3d,
 	default:
 		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
-	return c.api.GetMesh(ctx).GeneratorObjectRequest(*body).Execute()
+	return c.api.GetNode(ctx).GeneratorObjectRequest(*body).Execute()
+}
+
+// GetNode2d: Find a generator or 2D scene node by index or name.
+//
+// ctx: The request context.
+// lookup: The Node2d name to look up (string) or Node2d index (int or int32).
+//
+// returns: The matching 2D node value
+func (c *generatorBase) GetNode2d(ctx context.Context, lookup any) (*osbtk.Node2d, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
+	}
+	return c.api.GetNode2d(ctx).GeneratorObjectRequest(*body).Execute()
+}
+
+// GetNode3d: Find a generator or 3D scene node by index or name.
+//
+// ctx: The request context.
+// lookup: The Node3d name to look up (string) or Node3d index (int or int32).
+//
+// returns: The matching 3D node value
+func (c *generatorBase) GetNode3d(ctx context.Context, lookup any) (*osbtk.Node3d, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
+	}
+	return c.api.GetNode3d(ctx).GeneratorObjectRequest(*body).Execute()
 }
 
 // GetProjectBitmap: Read image dimensions from a path relative to the project root.
@@ -700,7 +771,7 @@ func (c *generatorBase) GetProjectBitmap(ctx context.Context, options osbClient.
 // GetScene: Find a generator scene by index or name.
 //
 // ctx: The request context.
-// lookup: The object index (int or int32) or object name (string).
+// lookup: The Scene name to look up (string) or Scene index (int or int32).
 //
 // returns: The matching scene value
 func (c *generatorBase) GetScene(ctx context.Context, lookup any) (*osbtk.Scene, *http.Response, error) {
@@ -718,13 +789,13 @@ func (c *generatorBase) GetScene(ctx context.Context, lookup any) (*osbtk.Scene,
 	return c.api.GetScene(ctx).GeneratorObjectRequest(*body).Execute()
 }
 
-// GetSprite: Find a storyboard sprite by global index or name across all layers.
+// GetWorld: Find the generator runtime's world by index or name.
 //
 // ctx: The request context.
-// lookup: The object index (int or int32) or object name (string).
+// lookup: The World name to look up (string) or World index (int or int32).
 //
-// returns: The matching sprite handle
-func (c *generatorBase) GetSprite(ctx context.Context, lookup any) (*Sprite, *http.Response, error) {
+// returns: The matching world value
+func (c *generatorBase) GetWorld(ctx context.Context, lookup any) (*osbtk.World, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
 	switch value := lookup.(type) {
 	case int:
@@ -736,32 +807,7 @@ func (c *generatorBase) GetSprite(ctx context.Context, lookup any) (*Sprite, *ht
 	default:
 		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
-	handle, resp, err := c.api.GetSprite(ctx).GeneratorObjectRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newSpriteFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil
-}
-
-// GetTriangle: Find a created or scene-contained triangle node by index or name.
-//
-// ctx: The request context.
-// lookup: The object index (int or int32) or object name (string).
-//
-// returns: The matching triangle node
-func (c *generatorBase) GetTriangle(ctx context.Context, lookup any) (*osbtk.Node3d, *http.Response, error) {
-	body := osbtk.NewGeneratorObjectRequest()
-	switch value := lookup.(type) {
-	case int:
-		body.SetIndex(int32(value))
-	case int32:
-		body.SetIndex(value)
-	case string:
-		body.SetName(value)
-	default:
-		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
-	}
-	return c.api.GetTriangle(ctx).GeneratorObjectRequest(*body).Execute()
+	return c.api.GetWorld(ctx).GeneratorObjectRequest(*body).Execute()
 }
 
 // HitObjects: Return the hit objects from the loaded beatmap.

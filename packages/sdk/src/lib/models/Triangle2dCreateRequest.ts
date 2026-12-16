@@ -32,6 +32,10 @@ export interface Triangle2dCreateRequest {
      */
     bitmapSize?: Array<number> | null;
     /**
+     * An optional triangle node name for generator lookups.
+     */
+    name?: string | null;
+    /**
      * The triangle anchor origin.
      */
     origin?: OsbOrigin | null;
@@ -68,6 +72,7 @@ export function Triangle2dCreateRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
         'texturePath': json['texturePath'],
     };
@@ -91,6 +96,7 @@ export function Triangle2dCreateRequestToJSONTyped(value?: Triangle2dCreateReque
     return {
         
         'bitmapSize': value['bitmapSize'],
+        'name': value['name'],
         'origin': OsbOriginToJSON(value['origin']),
         'texturePath': value['texturePath'],
     };

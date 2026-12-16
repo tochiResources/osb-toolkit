@@ -3,29 +3,15 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/value-clients-3d.ts
 
-import {
-  createStoryboard,
-  Line3d,
-  Mesh3d,
-  Node3d,
-  Object3d,
-  OsbLayer,
-  SceneKind,
-  Triangle3d,
-} from '@tochii/osb-sdk-js';
+import { client, Line3d, Mesh3d, Node3d, Object3d, OsbLayer, Triangle3d } from '@tochii/osb-sdk-js';
 
 import { attempt } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const sprite3d = (
-    await createStoryboard(async generator =>
-      generator.createSprite({
-        dimension: SceneKind.Scene3d,
-        texturePath: 'sb/3d.png',
-        origin3d: 4,
-      })
-    )
-  ).node3d!;
+  const sprite3d = await client.scene3d.createSprite({
+    texturePath: 'sb/3d.png',
+    origin: 4,
+  });
   const triangle3d = await Triangle3d.create({
     texturePath: 'sb/tri3d.png',
   });

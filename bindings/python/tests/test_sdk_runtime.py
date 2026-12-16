@@ -32,7 +32,6 @@ from osbtk.client.options import (
     CreateSampleOptions,
     CreateSpriteOptions,
     EasingStretchEasingOptions,
-    GeneratorSpriteCreateOptions,
     SpriteTimeOptions,
     to_kwargs,
 )
@@ -53,7 +52,6 @@ from osbtk.models import (
     RgbaColor,
     Scene2d,
     Scene3d,
-    SceneKind,
     Sprite2d,
     Shape,
     ShapeKind,
@@ -117,12 +115,8 @@ class SdkTestsRuntime(unittest.TestCase):
             self.assertEqual(indexed.sprite, 0)
             self.assertEqual(named.sprite, 1)
             named.set_name("named-dot")
-            found = sb.get_sprite("named-dot")
-            self.assertEqual((found.layer, found.sprite), (named.layer, named.sprite))
-            self.assertEqual(
-                sb.get_sprite(0).sprite,
-                0,
-            )
+            self.assertEqual((named.layer, named.sprite), (indexed.layer, indexed.sprite + 1))
+            self.assertNotIn("get_sprite", dir(Generator))
         finally:
             sb.close()
 
@@ -242,14 +236,8 @@ class SdkTestsRuntime(unittest.TestCase):
 
     def test_bakes_a_typed_2d_scene(self) -> None:
         root = client.scene2d.create_node(None, "root")
-        sprite = create_storyboard(
-            lambda generator: generator.create_sprite(
-                GeneratorSpriteCreateOptions(
-                    dimension=SceneKind.SCENE2D,
-                    texturePath="sb/dot.png",
-                    origin=OsbOrigin.CENTRE,
-                )
-            ).node2d
+        sprite = client.scene2d.create_sprite(
+            texturePath="sb/dot.png", origin=OsbOrigin.CENTRE
         )
         line = client.line2d.create("sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT)
         self.assertIsNotNone(line.line)

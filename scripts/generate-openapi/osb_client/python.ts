@@ -392,12 +392,15 @@ function pythonGroupExtras(): string {
 }
 
 const pythonGeneratorGetterNames = new Set([
-  'getSprite',
-  'getLine',
-  'getTriangle',
-  'getMesh',
+  'getWorld',
+  'getGroup',
+  'getNode',
+  'getNode2d',
+  'getNode3d',
   'getScene',
   'getCamera',
+  'getCamera2d',
+  'getCamera3d',
 ]);
 
 function pythonGeneratorGetterMethod(
@@ -407,13 +410,20 @@ function pythonGeneratorGetterMethod(
   clientType: (name: string) => string = name => name
 ): string | undefined {
   if (tag !== 'Generator') return undefined;
-  if (op.name !== 'getLayer' && !pythonGeneratorGetterNames.has(op.name)) return undefined;
+  if (
+    op.name !== 'getLayer' &&
+    op.name !== 'createGroup' &&
+    !pythonGeneratorGetterNames.has(op.name)
+  )
+    return undefined;
   const method = snake(op.name);
   const result = pythonResult(tag, op.name, op, clientType);
   const doc = (params: { name: string; description: string }[]) =>
     pythonMethodDoc(tag, op, option, params);
-  if (op.name === 'getLayer') {
+  if (op.name === 'getLayer' || op.name === 'createGroup') {
     if (!option) return undefined;
+    const isGroup = op.name === 'createGroup';
+    const methodName = isGroup ? 'create_group' : 'get_layer';
     const signatures = [
       `${doc([{ name: 'name', description: 'The layer name.' }])}        ...`,
       `${doc([
@@ -440,12 +450,12 @@ function pythonGeneratorGetterMethod(
     const overloads = signatures
       .map(
         (body, index) =>
-          `    @overload\n    def ${method}(self, ${params[index]}) -> ${result}:\n${body}`
+          `    @overload\n    def ${methodName}(self, ${params[index]}) -> ${result}:\n${body}`
       )
       .join('\n\n');
     return `${overloads}
 
-    def ${method}(self, *args: object, **kwargs: object) -> ${result}:
+    def ${methodName}(self, *args: object, **kwargs: object) -> ${result}:
 ${doc([{ name: 'options', description: optionsDescription(option) }])}        if args and isinstance(args[0], ${option.name}):
             options = args[0]
         else:
@@ -463,28 +473,37 @@ ${doc([{ name: 'options', description: optionsDescription(option) }])}        if
                 if len(args) > 1 and args[1] is not None:
                     values.setdefault("osbLayer", args[1])
             options = ${option.name}(**values)
-        return self._create_layer_client(self._api.${method}(LayerHandleRequest(**to_kwargs(options))).layer)`;
+        ${isGroup ? 'resolved = self._api.get_layer(LayerHandleRequest(**to_kwargs(options)))\n        handle = self._api.create_group(LayerHandleRequest(layer_handle=resolved.layer, **to_kwargs(options)))\n        return self._create_group_client(handle.layer)' : 'return self._create_layer_client(self._api.get_layer(LayerHandleRequest(**to_kwargs(options))).layer)'}`;
   }
-  const params = ['index: int', 'name: str'];
-  const docs = [
-    [{ name: 'index', description: 'The object index to look up.' }],
-    [{ name: 'name', description: 'The object name to look up.' }],
-  ];
+  const noun = op.name.slice(3);
+  const params =
+    op.name === 'getWorld' ? ['', 'index: int', 'name: str'] : ['index: int', 'name: str'];
+  const docs =
+    op.name === 'getWorld'
+      ? [
+          [],
+          [{ name: 'index', description: `The ${noun} index to look up.` }],
+          [{ name: 'name', description: `The ${noun} name to look up.` }],
+        ]
+      : [
+          [{ name: 'index', description: `The ${noun} index to look up.` }],
+          [{ name: 'name', description: `The ${noun} name to look up.` }],
+        ];
   const overloads = params
     .map(
       (param, index) =>
-        `    @overload\n    def ${method}(self, ${param}) -> ${result}:\n${doc(docs[index]!)}        ...`
+        `    @overload\n    def ${method}(self${param ? `, ${param}` : ''}) -> ${result}:\n${doc(docs[index]!)}        ...`
     )
     .join('\n\n');
   const body =
-    op.name === 'getSprite'
-      ? `handle = self._api.get_sprite(request)
-        return self._create_sprite_client(handle.layer, handle.sprite)`
+    op.name === 'getGroup'
+      ? `handle = self._api.get_group(request)
+        return self._create_group_client(handle.layer)`
       : `return self._api.${method}(request)`;
   return `${overloads}
 
     def ${method}(self, *args: object, **kwargs: object) -> ${result}:
-${doc([{ name: 'indexOrName', description: 'The object index or name to look up.' }])}        values = dict(kwargs)
+${doc([{ name: 'indexOrName', description: `The ${noun} index or name to look up.` }])}        values = dict(kwargs)
         if args:
             first = args[0]
             if isinstance(first, bool):

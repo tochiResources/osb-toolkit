@@ -66,6 +66,22 @@ class Line2d:
 
     @overload
     @classmethod
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin], name: Optional[str]) -> Node2d:
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
+
+        Args:
+            texturePath: The line texture path.
+            bitmapSize: The texture size used for scale conversion.
+            origin: The line anchor origin.
+            name: An optional line node name for generator lookups.
+
+        Returns:
+            A new 2D line node
+        """
+        ...
+
+    @overload
+    @classmethod
     def create(cls, options: Line2dCreateOptions) -> Node2d:
         """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 

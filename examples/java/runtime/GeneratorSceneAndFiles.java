@@ -5,10 +5,8 @@ import java.nio.file.Path;
 
 import moe.tochi.osbtk.StoryboardOptions;
 import moe.tochi.osbtk.osb;
-import moe.tochi.osbtk.client.GeneratorGroupOptions;
 import moe.tochi.osbtk.model.BeatmapsResult;
 import moe.tochi.osbtk.model.BitmapInfo;
-import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Storyboard;
 import shared.Examples;
@@ -38,14 +36,9 @@ public final class GeneratorSceneAndFiles {
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
                     sb -> {
                         Storyboard generated = sb.generate();
-                        int layerHandle = sb.getLayer("Foreground").handle();
-                        int groupHandle =
-                                sb
-                                        .createGroup(
-                                                GeneratorGroupOptions.builder()
-                                                        .parent(new LayerHandle().layer(layerHandle))
-                                                        .build())
-                                        .handle();
+                        var foreground = sb.getLayer("Foreground");
+                        int layerHandle = foreground.handle();
+                        int groupHandle = sb.createGroup(foreground).handle();
                         int createdLayer = sb.getLayer("Lyrics", OsbLayer.OVERLAY).handle();
                         int gotLayer = sb.getLayer(createdLayer).handle();
                         int imported =

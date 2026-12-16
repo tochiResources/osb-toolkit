@@ -1617,12 +1617,15 @@ function cppRuntimeHooks(tag: string): string {
 }
 
 const cppGeneratorLookupNames = new Set([
-  'getSprite',
-  'getLine',
-  'getTriangle',
-  'getMesh',
+  'getWorld',
+  'getGroup',
+  'getNode',
+  'getNode2d',
+  'getNode3d',
   'getScene',
   'getCamera',
+  'getCamera2d',
+  'getCamera3d',
 ]);
 
 function isCppGeneratorLookup(tag: string, op: Operation): boolean {
@@ -1653,22 +1656,26 @@ function emitBaseClass(
     Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
     /// Resolve a layer by index with an optional osu! layer filter.
     Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
-    /// Find a storyboard sprite by global index.
-    Sprite get_sprite(int index);
-    /// Find a storyboard sprite by name.
-    Sprite get_sprite(const std::string& name);
-    /// Find a generated line node by index.
-    Json get_line(int index);
-    /// Find a generated line node by name.
-    Json get_line(const std::string& name);
-    /// Find a generated triangle node by index.
-    Json get_triangle(int index);
-    /// Find a generated triangle node by name.
-    Json get_triangle(const std::string& name);
-    /// Find a generated mesh node by index.
-    Json get_mesh(int index);
-    /// Find a generated mesh node by name.
-    Json get_mesh(const std::string& name);
+    /// Find a generator world by index.
+    Json get_world(int index);
+    /// Find a generator world by name.
+    Json get_world(const std::string& name);
+    /// Find a storyboard group by index.
+    Group get_group(int index);
+    /// Find a storyboard group by name.
+    Group get_group(const std::string& name);
+    /// Find a generator node by index.
+    Json get_node(int index);
+    /// Find a generator node by name.
+    Json get_node(const std::string& name);
+    /// Find a 2D generator node by index.
+    Json get_node2d(int index);
+    /// Find a 2D generator node by name.
+    Json get_node2d(const std::string& name);
+    /// Find a 3D generator node by index.
+    Json get_node3d(int index);
+    /// Find a 3D generator node by name.
+    Json get_node3d(const std::string& name);
     /// Find a generator scene by index.
     Json get_scene(int index);
     /// Find a generator scene by name.
@@ -1676,7 +1683,15 @@ function emitBaseClass(
     /// Find a generator or scene camera by index.
     Json get_camera(int index);
     /// Find a generator or scene camera by name.
-    Json get_camera(const std::string& name);`
+    Json get_camera(const std::string& name);
+    /// Find a 2D camera by index.
+    Json get_camera2d(int index);
+    /// Find a 2D camera by name.
+    Json get_camera2d(const std::string& name);
+    /// Find a 3D camera by index.
+    Json get_camera3d(int index);
+    /// Find a 3D camera by name.
+    Json get_camera3d(const std::string& name);`
       : '';
   const accessors =
     tag === 'Sprite' || tag === 'Animation'
@@ -1909,6 +1924,29 @@ function emitBaseDefinitions(
     })
     .join('\n\n');
   if (tag !== 'Generator') return methods;
+  const lookupOps = [
+    'getWorld',
+    'getNode',
+    'getNode2d',
+    'getNode3d',
+    'getScene',
+    'getCamera',
+    'getCamera2d',
+    'getCamera3d',
+  ]
+    .map(name => {
+      const snakeName = name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
+      return `inline Json GeneratorBase::${snakeName}(int index) {
+    std::string body = "{\\"index\\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.${name}", body);
+}
+
+inline Json GeneratorBase::${snakeName}(const std::string& name) {
+    std::string body = "{\\"name\\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.${name}", body);
+}`;
+    })
+    .join('\n\n');
   const overloads = `inline Layer GeneratorBase::get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
     LayerHandleOptions options;
     options.name = name;
@@ -1923,59 +1961,20 @@ inline Layer GeneratorBase::get_layer(int index, std::optional<sdk::OsbLayer> os
     return get_layer(options);
 }
 
-inline Sprite GeneratorBase::get_sprite(int index) {
+inline Group GeneratorBase::get_group(int index) {
     std::string body = "{\\"index\\":" + std::to_string(index) + "}";
-    sdk::Json handle = sb_->exec("Generator.getSprite", body);
-    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
-                                static_cast<int>(handle.at("sprite").number()));
+    sdk::Json handle = sb_->exec("Generator.getGroup", body);
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-inline Sprite GeneratorBase::get_sprite(const std::string& name) {
+inline Group GeneratorBase::get_group(const std::string& name) {
     std::string body = "{\\"name\\":" + sdk::detail::quote(name) + "}";
-    sdk::Json handle = sb_->exec("Generator.getSprite", body);
-    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
-                                static_cast<int>(handle.at("sprite").number()));
+    sdk::Json handle = sb_->exec("Generator.getGroup", body);
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-inline Json GeneratorBase::get_line(int index) {
-    return sb_->exec("Generator.getLine", "{\\"index\\":" + std::to_string(index) + "}");
-}
-
-inline Json GeneratorBase::get_line(const std::string& name) {
-    return sb_->exec("Generator.getLine", "{\\"name\\":" + sdk::detail::quote(name) + "}");
-}
-
-inline Json GeneratorBase::get_triangle(int index) {
-    return sb_->exec("Generator.getTriangle", "{\\"index\\":" + std::to_string(index) + "}");
-}
-
-inline Json GeneratorBase::get_triangle(const std::string& name) {
-    return sb_->exec("Generator.getTriangle", "{\\"name\\":" + sdk::detail::quote(name) + "}");
-}
-
-inline Json GeneratorBase::get_mesh(int index) {
-    return sb_->exec("Generator.getMesh", "{\\"index\\":" + std::to_string(index) + "}");
-}
-
-inline Json GeneratorBase::get_mesh(const std::string& name) {
-    return sb_->exec("Generator.getMesh", "{\\"name\\":" + sdk::detail::quote(name) + "}");
-}
-
-inline Json GeneratorBase::get_scene(int index) {
-    return sb_->exec("Generator.getScene", "{\\"index\\":" + std::to_string(index) + "}");
-}
-
-inline Json GeneratorBase::get_scene(const std::string& name) {
-    return sb_->exec("Generator.getScene", "{\\"name\\":" + sdk::detail::quote(name) + "}");
-}
-
-inline Json GeneratorBase::get_camera(int index) {
-    return sb_->exec("Generator.getCamera", "{\\"index\\":" + std::to_string(index) + "}");
-}
-
-inline Json GeneratorBase::get_camera(const std::string& name) {
-    return sb_->exec("Generator.getCamera", "{\\"name\\":" + sdk::detail::quote(name) + "}");
-}`;
+${lookupOps}
+`;
   return `${methods}\n\n${overloads}`;
 }
 

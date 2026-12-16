@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SceneKind } from './SceneKind';
+import type { DimensionKind } from './DimensionKind';
 import {
-    SceneKindFromJSON,
-    SceneKindFromJSONTyped,
-    SceneKindToJSON,
-    SceneKindToJSONTyped,
-} from './SceneKind';
+    DimensionKindFromJSON,
+    DimensionKindFromJSONTyped,
+    DimensionKindToJSON,
+    DimensionKindToJSONTyped,
+} from './DimensionKind';
 import type { WorldSpace } from './WorldSpace';
 import {
     WorldSpaceFromJSON,
@@ -37,7 +37,7 @@ export interface WorldCreateRequest {
     /**
      * Optionally create an initial empty scene of this dimension in the world.
      */
-    kind?: SceneKind | null;
+    kind?: DimensionKind | null;
     /**
      * An optional label for the world.
      */
@@ -73,7 +73,7 @@ export function WorldCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : SceneKindFromJSON(json['kind']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : DimensionKindFromJSON(json['kind']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'space': json['space'] === undefined ? undefined : json['space'] === null ? null : WorldSpaceFromJSON(json['space']),
     };
@@ -96,7 +96,7 @@ export function WorldCreateRequestToJSONTyped(value?: WorldCreateRequest | null,
 
     return {
         
-        'kind': SceneKindToJSON(value['kind']),
+        'kind': DimensionKindToJSON(value['kind']),
         'name': value['name'],
         'space': WorldSpaceToJSON(value['space']),
     };

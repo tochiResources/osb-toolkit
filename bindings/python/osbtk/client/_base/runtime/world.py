@@ -3,10 +3,10 @@ from __future__ import annotations
 from ....api.world_api import WorldAPI
 from ....models.active_item_result import ActiveItemResult
 from ....models.bake_options import BakeOptions
+from ....models.dimension_kind import DimensionKind
 from ....models.lod_sample_result import LodSampleResult
 from ....models.scene import Scene
 from ....models.scene_camera_value import SceneCameraValue
-from ....models.scene_kind import SceneKind
 from ....models.storyboard import Storyboard
 from ....models.time_range_result import TimeRangeResult
 from ....models.timeline_context import TimelineContext
@@ -313,7 +313,7 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[SceneKind]) -> World:
+    def create(cls, kind: Optional[DimensionKind]) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -326,7 +326,7 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[SceneKind], name: Optional[str]) -> World:
+    def create(cls, kind: Optional[DimensionKind], name: Optional[str]) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -340,7 +340,7 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpace]) -> World:
+    def create(cls, kind: Optional[DimensionKind], name: Optional[str], space: Optional[WorldSpace]) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:

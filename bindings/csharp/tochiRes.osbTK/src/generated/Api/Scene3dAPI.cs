@@ -190,6 +190,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
+        /// Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <remarks>
+        /// Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite3dCreateRequest"></param>
+        /// <returns>Node3d</returns>
+        Node3d CreateSprite(Sprite3dCreateRequest sprite3dCreateRequest);
+
+        /// <summary>
+        /// Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <remarks>
+        /// Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite3dCreateRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        /// <summary>
         /// Create a 3D triangle node for a scene with a texture path and optional origin.
         /// </summary>
         /// <remarks>
@@ -432,6 +452,28 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        /// <summary>
+        /// Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <remarks>
+        /// Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite3dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> CreateSpriteAsync(Sprite3dCreateRequest sprite3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <remarks>
+        /// Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
@@ -1643,6 +1685,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateNode", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 3D sprite node value with a texture path, origin and optional name. Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite3dCreateRequest"></param>
+        /// <returns>Node3d</returns>
+        public Node3d CreateSprite(Sprite3dCreateRequest sprite3dCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _CreateSpriteWithHttpInfo(sprite3dCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 3D sprite node value with a texture path, origin and optional name. Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite3dCreateRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _CreateSpriteWithHttpInfo(Sprite3dCreateRequest sprite3dCreateRequest)
+        {
+            // verify the required parameter 'sprite3dCreateRequest' is set
+            if (sprite3dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sprite3dCreateRequest' when calling Scene3dAPI->CreateSprite");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = sprite3dCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Scene3d.createSprite", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 3D sprite node value with a texture path, origin and optional name. Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite3dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> CreateSpriteAsync(Sprite3dCreateRequest sprite3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _CreateSpriteWithHttpInfoAsync(sprite3dCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 3D sprite node value with a texture path, origin and optional name. Create a 3D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite3dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _CreateSpriteWithHttpInfoAsync(Sprite3dCreateRequest sprite3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'sprite3dCreateRequest' is set
+            if (sprite3dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sprite3dCreateRequest' when calling Scene3dAPI->CreateSprite");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = sprite3dCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Scene3d.createSprite", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

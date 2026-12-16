@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.SceneKind;
+import moe.tochi.osbtk.model.DimensionKind;
 import moe.tochi.osbtk.model.WorldSpace;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -57,7 +57,7 @@ public class WorldCreateRequest {
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   @javax.annotation.Nullable
-  private SceneKind kind;
+  private DimensionKind kind;
 
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -72,7 +72,7 @@ public class WorldCreateRequest {
   public WorldCreateRequest() {
   }
 
-  public WorldCreateRequest kind(@javax.annotation.Nullable SceneKind kind) {
+  public WorldCreateRequest kind(@javax.annotation.Nullable DimensionKind kind) {
     this.kind = kind;
     return this;
   }
@@ -82,11 +82,11 @@ public class WorldCreateRequest {
    * @return kind
    */
   @javax.annotation.Nullable
-  public SceneKind getKind() {
+  public DimensionKind getKind() {
     return kind;
   }
 
-  public void setKind(@javax.annotation.Nullable SceneKind kind) {
+  public void setKind(@javax.annotation.Nullable DimensionKind kind) {
     this.kind = kind;
   }
 
@@ -214,7 +214,7 @@ public class WorldCreateRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `kind`
       if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
-        SceneKind.validateJsonElement(jsonObj.get("kind"));
+        DimensionKind.validateJsonElement(jsonObj.get("kind"));
       }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));

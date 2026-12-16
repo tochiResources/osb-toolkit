@@ -111,6 +111,20 @@ export abstract class Layer implements Disposable {
     /**
      * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
+     * @param layer The target layer, existing Layer client, or osu! layer name.
+     * @param path The texture path (relative to the mapset).
+     * @param frames The number of frames.
+     * @param frameDelay Delay between frames, in milliseconds.
+     * @param loopType How the animation loops.
+     * @param origin The sprite anchor origin.
+     * @param position The initial position.
+     *
+     * @returns The new animation handle on the layer or group
+     */
+    async createAnimation(layer: Layer | OsbLayer | string, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
+    /**
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
+     *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
      * @param frameDelay Delay between frames, in milliseconds.
@@ -134,7 +148,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new animation handle on the layer or group
      */
-    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<Animation>;
+    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Layer | OsbLayer | string | null): Promise<Animation>;
     /**
      * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
@@ -150,11 +164,24 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new animation handle on the layer or group
      */
-    async createAnimation(optionsOrPath?: CreateAnimationOptions | string, frames?: number, frameDelay?: number, loopType?: OsbLoopType, origin?: OsbOrigin, position?: Vector2, layer?: string | null): Promise<Animation> {
-        const options: CreateAnimationOptions = isCreateAnimationOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath, frames: frames, frameDelay: frameDelay, loopType: loopType, origin: origin, position: position, layer: layer } as CreateAnimationOptions);
-        const handle = await this.api.createAnimation({ layerHandle: this.handle, ...options });
+    async createAnimation(optionsOrPath?: CreateAnimationOptions | Layer | string, frames?: number | string, frameDelay?: number, loopType?: OsbLoopType | number, origin?: OsbOrigin | OsbLoopType, position?: Vector2 | OsbOrigin, layer?: Layer | OsbLayer | string | Vector2 | null): Promise<Animation> {
+        const firstValue = optionsOrPath as unknown;
+        let options: CreateAnimationOptions;
+        if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
+            options = { layer: firstValue as Layer, path: frames as string, frames: frameDelay as number, frameDelay: loopType as number, loopType: origin as OsbLoopType, origin: position as OsbOrigin, position: layer as Vector2 } as CreateAnimationOptions;
+        } else if (typeof firstValue === 'string' && typeof frames === 'string') {
+            options = { layer: firstValue as OsbLayer | string, path: frames, frames: frameDelay as number, frameDelay: loopType as number, loopType: origin as OsbLoopType, origin: position as OsbOrigin, position: layer as Vector2 } as CreateAnimationOptions;
+        } else {
+            options = isCreateAnimationOptions(firstValue) ? firstValue : ({ path: firstValue, frames: frames as number, frameDelay: frameDelay as number, loopType: loopType as OsbLoopType, origin: origin as OsbOrigin, position: position as Vector2, layer: layer as Layer | OsbLayer | string | null } as CreateAnimationOptions);
+        }
+        const handle = await this.api.createAnimation((() => {
+            const layerValue = (options as CreateAnimationOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as CreateAnimationOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<LayerAPI['createAnimation']>[0];
+            }
+            return { layerHandle: this.handle, ...options } as unknown as Parameters<LayerAPI['createAnimation']>[0];
+        })());
         return this.createAnimationClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
@@ -168,6 +195,27 @@ export abstract class Layer implements Disposable {
         return this.createGroupClient(handle.layer ?? this.handle);
     }
 
+    /**
+     * Create a sound sample on a layer or group and return its layer/sample handle.
+     *
+     * @param layer The target layer, existing Layer client, or osu! layer name.
+     * @param path The sample path (relative to the mapset).
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The new sample handle on the layer or group
+     */
+    async createSample(layer: Layer | OsbLayer | string, path: string, time: number): Promise<Sample>;
+    /**
+     * Create a sound sample on a layer or group and return its layer/sample handle.
+     *
+     * @param layer The target layer, existing Layer client, or osu! layer name.
+     * @param path The sample path (relative to the mapset).
+     * @param time The sample time in milliseconds.
+     * @param volume The sample volume (0..=100).
+     *
+     * @returns The new sample handle on the layer or group
+     */
+    async createSample(layer: Layer | OsbLayer | string, path: string, time: number, volume: number | null): Promise<Sample>;
     /**
      * Create a sound sample on a layer or group and return its layer/sample handle.
      *
@@ -197,7 +245,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
+    async createSample(path: string, time: number, volume: number | null, layer: Layer | OsbLayer | string | null): Promise<Sample>;
     /**
      * Create a sound sample on a layer or group and return its layer/sample handle.
      *
@@ -213,14 +261,48 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<Sample> {
-        const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath, time: time, volume: volume, layer: layer } as CreateSampleOptions);
-        const handle = await this.api.createSample({ layerHandle: this.handle, ...options });
+    async createSample(optionsOrPath?: CreateSampleOptions | Layer | string, time?: number | string, volume?: number | null, layer?: Layer | OsbLayer | string | number | null): Promise<Sample> {
+        const firstValue = optionsOrPath as unknown;
+        let options: CreateSampleOptions;
+        if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
+            options = { layer: firstValue as Layer, path: time as string, time: volume as number, volume: layer as number | null } as CreateSampleOptions;
+        } else if (typeof firstValue === 'string' && typeof time === 'string') {
+            options = { layer: firstValue as OsbLayer | string, path: time, time: volume as number, volume: layer as number | null } as CreateSampleOptions;
+        } else {
+            options = isCreateSampleOptions(firstValue) ? firstValue : ({ path: firstValue, time: time as number, volume: volume as number | null, layer: layer as Layer | OsbLayer | string | null } as CreateSampleOptions);
+        }
+        const handle = await this.api.createSample((() => {
+            const layerValue = (options as CreateSampleOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as CreateSampleOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<LayerAPI['createSample']>[0];
+            }
+            return { layerHandle: this.handle, ...options } as unknown as Parameters<LayerAPI['createSample']>[0];
+        })());
         return this.createSampleClient(handle.layer ?? this.handle, handle.sample ?? 0);
     }
 
+    /**
+     * Create a sprite on a layer or group and return its layer/sprite handle.
+     *
+     * @param layer The target layer, existing Layer client, or osu! layer name.
+     * @param path The texture path (relative to the mapset).
+     * @param origin The sprite anchor origin.
+     *
+     * @returns The new sprite handle on the layer or group
+     */
+    async createSprite(layer: Layer | OsbLayer | string, path: string, origin: OsbOrigin): Promise<Sprite>;
+    /**
+     * Create a sprite on a layer or group and return its layer/sprite handle.
+     *
+     * @param layer The target layer, existing Layer client, or osu! layer name.
+     * @param path The texture path (relative to the mapset).
+     * @param origin The sprite anchor origin.
+     * @param position The initial position; omitted means the sprite default.
+     *
+     * @returns The new sprite handle on the layer or group
+     */
+    async createSprite(layer: Layer | OsbLayer | string, path: string, origin: OsbOrigin, position: Vector2 | null): Promise<Sprite>;
     /**
      * Create a sprite on a layer or group and return its layer/sprite handle.
      *
@@ -250,7 +332,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: string | null): Promise<Sprite>;
+    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: Layer | OsbLayer | string | null): Promise<Sprite>;
     /**
      * Create a sprite on a layer or group and return its layer/sprite handle.
      *
@@ -266,11 +348,24 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(optionsOrPath?: CreateSpriteOptions | string, origin?: OsbOrigin, position?: Vector2 | null, layer?: string | null): Promise<Sprite> {
-        const options: CreateSpriteOptions = isCreateSpriteOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath, origin: origin, position: position, layer: layer } as CreateSpriteOptions);
-        const handle = await this.api.createSprite({ layerHandle: this.handle, ...options });
+    async createSprite(optionsOrPath?: CreateSpriteOptions | Layer | string, origin?: OsbOrigin | string, position?: Vector2 | string | null, layer?: Layer | OsbLayer | string | Vector2 | null): Promise<Sprite> {
+        const firstValue = optionsOrPath as unknown;
+        let options: CreateSpriteOptions;
+        if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
+            options = { path: origin as string, origin: position as OsbOrigin, layer: firstValue as Layer, ...(layer != null ? { position: layer as Vector2 } : {}) } as CreateSpriteOptions;
+        } else if (typeof firstValue === 'string' && typeof origin === 'string' && typeof position === 'string') {
+            options = { layer: firstValue as OsbLayer | string, path: origin, origin: position as OsbOrigin, ...(layer != null ? { position: layer as Vector2 } : {}) } as CreateSpriteOptions;
+        } else {
+            options = isCreateSpriteOptions(firstValue) ? firstValue : ({ path: firstValue, origin: origin as OsbOrigin, position: position as Vector2 | null, layer: layer as Layer | OsbLayer | string | null } as CreateSpriteOptions);
+        }
+        const handle = await this.api.createSprite((() => {
+            const layerValue = (options as CreateSpriteOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as CreateSpriteOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<LayerAPI['createSprite']>[0];
+            }
+            return { layerHandle: this.handle, ...options } as unknown as Parameters<LayerAPI['createSprite']>[0];
+        })());
         return this.createSpriteClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 

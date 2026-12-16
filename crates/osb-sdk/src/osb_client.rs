@@ -1387,14 +1387,6 @@ pub struct GeneratorContextOptions {
     pub width: Option<f64>,
 }
 
-/// Create an anonymous nested child group beneath the specified parent layer or group.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct GeneratorGroupOptions {
-    /// The parent layer or group handle.
-    pub parent: models::LayerHandle,
-}
-
 /// An FFT request against the runtime's loaded audio.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -2047,6 +2039,9 @@ pub struct Line2dCreateOptions {
     /// The line anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// An optional line node name for generator lookups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
@@ -2187,7 +2182,7 @@ pub struct Node2dAddChildOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dCreateOptions {
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
     /// A label for debugging.
@@ -2217,7 +2212,7 @@ pub struct Node3dAddChildOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dCreateOptions {
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
     /// A label for debugging.
@@ -2504,7 +2499,7 @@ pub struct Scene2dAddTimelineOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dCreateNodeOptions {
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
     /// A label for debugging.
@@ -2593,6 +2588,40 @@ pub struct SimplifyOptions {
     pub points: Vec<models::Vector2>,
     /// The maximum deviation to allow.
     pub tolerance: f64,
+}
+
+/// Create a 2D sprite node value.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Sprite2dCreateOptions {
+    /// The sprite texture path.
+    pub texture_path: String,
+    /// Whether the sprite composites additively.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// An optional sprite node name for generator lookups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The 2D anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+}
+
+/// Create a 3D sprite node value.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Sprite3dCreateOptions {
+    /// The sprite texture path.
+    pub texture_path: String,
+    /// Whether the sprite composites additively.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// An optional sprite node name for generator lookups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The 3D anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
 }
 
 /// Generate procedural sprite resources and return the manifest of written files.
@@ -3032,6 +3061,9 @@ pub struct Triangle2dCreateOptions {
     /// The triangle anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// An optional triangle node name for generator lookups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 /// Create a 3D triangle node with optional texture, origin and bitmap size.
@@ -3087,7 +3119,7 @@ pub struct WorldAddTimelineOptions {
 pub struct WorldCreateOptions {
     /// Optionally create an initial empty scene of this dimension in the world.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub kind: Option<models::SceneKind>,
+    pub kind: Option<models::DimensionKind>,
     /// An optional label for the world.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -5172,6 +5204,7 @@ impl Line2d {
             texture_path: options.texture_path,
             origin: options.origin.map(Some),
             bitmap_size: options.bitmap_size.map(Some),
+            name: Some(options.name),
         })
     }
 }
@@ -5701,12 +5734,49 @@ impl Scene2d {
         crate::client::call::<models::Camera2d>(request)
     }
 
+    /// Create a 2D line node value referencing a line texture.
+    pub fn create_line(options: Line2dCreateOptions) -> Result<models::Node2d, Error> {
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scene2d.createLine"));
+        }
+        crate::client::call::<models::Node2d>(request)
+    }
+
+    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+    pub fn create_mesh(options: Mesh2dCreateOptions) -> Result<models::Node2d, Error> {
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scene2d.createMesh"));
+        }
+        crate::client::call::<models::Node2d>(request)
+    }
+
     /// Create a 2D group node for a scene with an optional layer and name.
     pub fn create_node(options: Scene2dCreateNodeOptions) -> Result<models::Node2d, Error> {
         crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {
             layer: Some(options.layer),
+            layer_handle: None,
             name: Some(options.name),
         })
+    }
+
+    /// Create a 2D sprite node value with a texture path, origin and optional name.
+    pub fn create_sprite(options: Sprite2dCreateOptions) -> Result<models::Node2d, Error> {
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scene2d.createSprite"));
+        }
+        crate::client::call::<models::Node2d>(request)
+    }
+
+    /// Create a 2D triangle node value referencing a triangle texture.
+    pub fn create_triangle(options: Triangle2dCreateOptions) -> Result<models::Node2d, Error> {
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scene2d.createTriangle"));
+        }
+        crate::client::call::<models::Node2d>(request)
     }
 
     /// Bake a 2D scene of animated nodes into a storyboard model.
@@ -5796,8 +5866,18 @@ impl Scene3d {
     pub fn create_node(options: Node3dCreateOptions) -> Result<models::Node3d, Error> {
         crate::Client::scene3d_create_node(models::Node3dCreateRequest {
             layer: options.layer.map(Some),
+            layer_handle: None,
             name: options.name.map(Some),
         })
+    }
+
+    /// Create a 3D sprite node value with a texture path, origin and optional name.
+    pub fn create_sprite(options: Sprite3dCreateOptions) -> Result<models::Node3d, Error> {
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scene3d.createSprite"));
+        }
+        crate::client::call::<models::Node3d>(request)
     }
 
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
@@ -6222,6 +6302,7 @@ impl Triangle2d {
             texture_path: options.texture_path,
             origin: options.origin.map(Some),
             bitmap_size: options.bitmap_size.map(Some),
+            name: Some(options.name),
         })
     }
 }
@@ -6496,11 +6577,19 @@ impl Generator {
         })
     }
 
-    /// Create an anonymous nested child group beneath the specified parent layer or group.
-    pub fn create_group(&mut self, options: GeneratorGroupOptions) -> Result<Group<'_>, Error> {
-        let result: models::LayerHandle = self
-            .sb
-            .exec(json!({ "op": "Generator.createGroup", "parent": options.parent }))?;
+    /// Create an anonymous nested child group beneath a layer selected like getLayer.
+    pub fn create_group(&mut self, options: LayerHandleOptions) -> Result<Group<'_>, Error> {
+        let mut request = json!({ "op": "Generator.createGroup" });
+        if let Some(name) = options.name {
+            request["name"] = json!(name);
+        }
+        if let Some(index) = options.index {
+            request["index"] = json!(index);
+        }
+        if let Some(osb_layer) = options.osb_layer {
+            request["osbLayer"] = json!(osb_layer);
+        }
+        let result: models::LayerHandle = self.sb.exec(request)?;
         Ok(Group {
             sb: &mut self.sb,
             handle: result,
@@ -6519,6 +6608,49 @@ impl Generator {
             crate::ObjectLookup::Name(name) => request["name"] = json!(name),
         }
         self.sb.exec(request)
+    }
+
+    /// Find a 2D generator or scene camera by index or name.
+    pub fn get_camera2d(
+        &mut self,
+        key: impl crate::IntoObjectLookup,
+    ) -> Result<models::Camera2d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = json!({ "op": "Generator.getCamera2d" });
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+        }
+        self.sb.exec(request)
+    }
+
+    /// Find a 3D generator or scene camera by index or name.
+    pub fn get_camera3d(
+        &mut self,
+        key: impl crate::IntoObjectLookup,
+    ) -> Result<models::Camera3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = json!({ "op": "Generator.getCamera3d" });
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+        }
+        self.sb.exec(request)
+    }
+
+    /// Find a storyboard group by index or name.
+    pub fn get_group(&mut self, key: impl crate::IntoObjectLookup) -> Result<Group<'_>, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = json!({ "op": "Generator.getGroup" });
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+        }
+        let handle: models::LayerHandle = self.sb.exec(request)?;
+        Ok(Group {
+            sb: &mut self.sb,
+            handle,
+        })
     }
 
     /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
@@ -6540,10 +6672,10 @@ impl Generator {
         })
     }
 
-    /// Find a created or scene-contained line node by index or name.
-    pub fn get_line(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::Node3d, Error> {
+    /// Find a generator or scene node by index or name.
+    pub fn get_node(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::Node3d, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getLine" });
+        let mut request = json!({ "op": "Generator.getNode" });
         match lookup {
             crate::ObjectLookup::Index(index) => request["index"] = json!(index),
             crate::ObjectLookup::Name(name) => request["name"] = json!(name),
@@ -6551,10 +6683,27 @@ impl Generator {
         self.sb.exec(request)
     }
 
-    /// Find a created or scene-contained mesh node by index or name.
-    pub fn get_mesh(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::Node3d, Error> {
+    /// Find a generator or 2D scene node by index or name.
+    pub fn get_node2d(
+        &mut self,
+        key: impl crate::IntoObjectLookup,
+    ) -> Result<models::Node2d, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getMesh" });
+        let mut request = json!({ "op": "Generator.getNode2d" });
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+        }
+        self.sb.exec(request)
+    }
+
+    /// Find a generator or 3D scene node by index or name.
+    pub fn get_node3d(
+        &mut self,
+        key: impl crate::IntoObjectLookup,
+    ) -> Result<models::Node3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = json!({ "op": "Generator.getNode3d" });
         match lookup {
             crate::ObjectLookup::Index(index) => request["index"] = json!(index),
             crate::ObjectLookup::Name(name) => request["name"] = json!(name),
@@ -6573,28 +6722,10 @@ impl Generator {
         self.sb.exec(request)
     }
 
-    /// Find a storyboard sprite by global index or name across all layers.
-    pub fn get_sprite(&mut self, key: impl crate::IntoObjectLookup) -> Result<Sprite<'_>, Error> {
+    /// Find the generator runtime's world by index or name.
+    pub fn get_world(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::World, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getSprite" });
-        match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
-        }
-        let handle: models::Handle = self.sb.exec(request)?;
-        Ok(Sprite {
-            sb: &mut self.sb,
-            handle,
-        })
-    }
-
-    /// Find a created or scene-contained triangle node by index or name.
-    pub fn get_triangle(
-        &mut self,
-        key: impl crate::IntoObjectLookup,
-    ) -> Result<models::Node3d, Error> {
-        let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getTriangle" });
+        let mut request = json!({ "op": "Generator.getWorld" });
         match lookup {
             crate::ObjectLookup::Index(index) => request["index"] = json!(index),
             crate::ObjectLookup::Name(name) => request["name"] = json!(name),

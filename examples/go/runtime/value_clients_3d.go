@@ -31,15 +31,14 @@ func main() {
 	}
 	defer sb.Close()
 
-	sprite3dResult, _, err := sb.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{
-		Dimension:   osbtk.SCENEKIND_SCENE3D,
+	_ = sb
+	sprite3d, _, err := client.Scene3d.CreateSprite(ctx, options.Sprite3dCreateOptions{
 		TexturePath: "sb/3d.png",
-		Origin3d:    shared.Ptr(int32(4)),
+		Origin:      shared.Ptr(int32(4)),
 	})
 	if err != nil {
 		panic(err)
 	}
-	sprite3d := sprite3dResult.GetNode3d()
 	triangle3d, _, err := client.Triangle3d.Create(ctx, options.Triangle3dCreateOptions{
 		TexturePath: "sb/tri3d.png",
 	})

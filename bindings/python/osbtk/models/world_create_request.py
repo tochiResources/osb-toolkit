@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.scene_kind import SceneKind
+from osbtk.models.dimension_kind import DimensionKind
 from osbtk.models.world_space import WorldSpace
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,7 @@ class WorldCreateRequest(BaseModel):
     """
     Wire request for `World.create` / `Generator.createWorld` with its payload fields.
     """ # noqa: E501
-    kind: Optional[SceneKind] = Field(default=None, description="Optionally create an initial empty scene of this dimension in the world.")
+    kind: Optional[DimensionKind] = Field(default=None, description="Optionally create an initial empty scene of this dimension in the world.")
     name: Optional[StrictStr] = Field(default=None, description="An optional label for the world.")
     space: Optional[WorldSpace] = Field(default=None, description="The world space configuration.")
     __properties: ClassVar[List[str]] = ["kind", "name", "space"]

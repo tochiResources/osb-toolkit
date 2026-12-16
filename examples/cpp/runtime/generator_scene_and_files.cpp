@@ -21,9 +21,7 @@ int main() {
                 foreground_options.name = "Foreground";
                 const int layer_handle = generator.get_layer(foreground_options).handle();
 
-                osbtk::osb_client::GeneratorGroupOptions group_options;
-                group_options.parent.layer = layer_handle;
-                const int group_handle = generator.create_group(group_options).handle();
+                const int group_handle = generator.create_group(foreground_options).handle();
 
                 osbtk::osb_client::LayerHandleOptions lyrics_options;
                 lyrics_options.name = "Lyrics";

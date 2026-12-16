@@ -29,32 +29,18 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Generator.createScene&#x60; request: the scene dimension and optional metadata.
+    /// A &#x60;Generator.createScene2d&#x60; / &#x60;createScene3d&#x60; request: optional scene metadata.
     /// </summary>
     [DataContract(Name = "SceneCreateRequest")]
     public partial class SceneCreateRequest : IValidatableObject
     {
-
-        /// <summary>
-        /// The dimension of the empty scene.
-        /// </summary>
-        /// <value>The dimension of the empty scene.</value>
-        [DataMember(Name = "kind", IsRequired = true, EmitDefaultValue = true)]
-        public SceneKind Kind { get; set; }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SceneCreateRequest" /> class.
-        /// </summary>
-        [JsonConstructorAttribute]
-        protected SceneCreateRequest() { }
         /// <summary>
         /// Initializes a new instance of the <see cref="SceneCreateRequest" /> class.
         /// </summary>
         /// <param name="index">An optional scene selection index..</param>
-        /// <param name="kind">The dimension of the empty scene. (required).</param>
         /// <param name="name">An optional scene name for generator lookups..</param>
-        public SceneCreateRequest(long? index = default, SceneKind kind = default, string name = default)
+        public SceneCreateRequest(long? index = default, string name = default)
         {
-            this.Kind = kind;
             this.Index = index;
             this.Name = name;
         }
@@ -82,7 +68,6 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class SceneCreateRequest {\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
-            sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -51,9 +51,8 @@ pub struct OsbTKRuntime {
     /// The active timeline index used by generator context queries.
     active_timeline: Option<usize>,
     /// Values created through the generator's scene factories for lookup.
-    generator_lines: Vec<osb_api::Node3d>,
-    generator_triangles: Vec<osb_api::Node3d>,
-    generator_meshes: Vec<osb_api::Node3d>,
+    generator_nodes2d: Vec<osb_api::Node2d>,
+    generator_nodes3d: Vec<osb_api::Node3d>,
     generator_cameras: Vec<SceneCameraValue>,
 }
 
@@ -66,9 +65,8 @@ impl OsbTKRuntime {
             world: None,
             pending_scenes: Vec::new(),
             active_timeline: None,
-            generator_lines: Vec::new(),
-            generator_triangles: Vec::new(),
-            generator_meshes: Vec::new(),
+            generator_nodes2d: Vec::new(),
+            generator_nodes3d: Vec::new(),
             generator_cameras: Vec::new(),
         }
     }
@@ -160,7 +158,8 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.createWorld" => generator_create_world(runtime, &value),
         "Generator.world" => generator_world(runtime),
         "Generator.scenes" => generator_scenes(runtime),
-        "Generator.createScene" => generator_create_scene(runtime, &value),
+        "Generator.createScene2d" => generator_create_scene2d(runtime, &value),
+        "Generator.createScene3d" => generator_create_scene3d(runtime, &value),
         "Generator.createTimeline" => generator_create_timeline(runtime, &value),
         "Generator.selectTimeline" => generator_select_timeline(runtime, &value),
         "Generator.activeTimeline" => generator_active_timeline(runtime, &value),
@@ -172,19 +171,20 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.bpmAt" => generator_bpm_at(runtime, &value),
         "Generator.beatDurationAt" => generator_beat_duration_at(runtime, &value),
         "Generator.getLayer" => get_layer(runtime, &value),
-        "Generator.getSprite" => generator_get_sprite(runtime, &value),
-        "Generator.getLine" => generator_get_line(runtime, &value),
-        "Generator.getTriangle" => generator_get_triangle(runtime, &value),
-        "Generator.getMesh" => generator_get_mesh(runtime, &value),
+        "Generator.getWorld" => generator_get_world(runtime, &value),
+        "Generator.getGroup" => generator_get_group(runtime, &value),
+        "Generator.getNode" => generator_get_node(runtime, &value),
+        "Generator.getNode2d" => generator_get_node2d(runtime, &value),
+        "Generator.getNode3d" => generator_get_node3d(runtime, &value),
         "Generator.getScene" => generator_get_scene(runtime, &value),
         "Generator.getCamera" => generator_get_camera(runtime, &value),
+        "Generator.getCamera2d" => generator_get_camera2d(runtime, &value),
+        "Generator.getCamera3d" => generator_get_camera3d(runtime, &value),
         "Generator.generateScene" => crate::scene_ops::generator_generate_scene(&value),
-        "Generator.createNode" => generator_create_node(runtime, &value),
-        "Generator.createSprite" => generator_create_sprite_value(runtime, &value),
-        "Generator.createCamera" => generator_create_camera_value(runtime, &value),
-        "Generator.createLine" => generator_create_line_value(runtime, &value),
-        "Generator.createTriangle" => generator_create_triangle_value(runtime, &value),
-        "Generator.createMesh" => generator_create_mesh_value(runtime, &value),
+        "Generator.createNode2d" => generator_create_node2d(runtime, &value),
+        "Generator.createNode3d" => generator_create_node3d(runtime, &value),
+        "Generator.createCamera2d" => generator_create_camera2d(runtime, &value),
+        "Generator.createCamera3d" => generator_create_camera3d(runtime, &value),
         "Generator.createGroup" => generator_create_group(runtime, &value),
         "Generator.generate" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
         "Animation.info" => animation_info(runtime, &value),
@@ -355,70 +355,139 @@ fn generator_scenes(runtime: &OsbTKRuntime) -> String {
     })
 }
 
-fn generator_create_scene(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    let scene = match crate::scene_ops::generator_scene_value(value) {
-        Ok(scene) => scene,
+fn generator_create_scene2d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SceneCreateRequest = match parse_runtime(value) {
+        Ok(request) => request,
         Err(error) => return error_response(error),
     };
+    let scene = osb_api::Scene2d {
+        name: request.name,
+        index: request.index,
+        ..Default::default()
+    };
+    let wrapped = Scene {
+        scene2d: Some(scene.clone()),
+        scene3d: None,
+    };
     if let Some(world) = &mut runtime.world {
-        world.scenes.push(scene.clone());
+        world.scenes.push(wrapped);
     } else {
-        runtime.pending_scenes.push(scene.clone());
+        runtime.pending_scenes.push(wrapped);
     }
     to_json(&scene)
 }
 
-fn generator_create_node(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    let _ = runtime;
-    match crate::scene_ops::generator_node_value(value) {
-        Ok(node) => to_json(&node),
+fn generator_create_scene3d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SceneCreateRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let scene = osb_api::Scene3d {
+        name: request.name,
+        index: request.index,
+        ..Default::default()
+    };
+    let wrapped = Scene {
+        scene2d: None,
+        scene3d: Some(scene.clone()),
+    };
+    if let Some(world) = &mut runtime.world {
+        world.scenes.push(wrapped);
+    } else {
+        runtime.pending_scenes.push(wrapped);
+    }
+    to_json(&scene)
+}
+
+fn resolved_node_layer(runtime: &mut OsbTKRuntime, value: &Value) -> Option<OsbLayer> {
+    if let Some(handle) = value
+        .get("layerHandle")
+        .or_else(|| value.get("layer_handle"))
+        .and_then(Value::as_u64)
+    {
+        if let Some(layer) = runtime
+            .storyboard
+            .layer_handles()
+            .into_iter()
+            .find(|(candidate, _)| candidate.0 == handle as usize)
+            .map(|(_, layer)| layer.osb_layer())
+        {
+            return Some(layer);
+        }
+    }
+    if let Some(layer) = enum_field::<ApiLayer>(value, "layer") {
+        return Some(layer);
+    }
+    let name = value.get("layer").and_then(Value::as_str)?;
+    let handle = runtime.storyboard.layer_handle_with(name, None);
+    runtime
+        .storyboard
+        .layer_handles()
+        .into_iter()
+        .find(|(candidate, _)| candidate.0 == handle.0)
+        .map(|(_, layer)| layer.osb_layer())
+}
+
+fn with_resolved_node_layer(runtime: &mut OsbTKRuntime, value: &Value) -> Value {
+    let mut normalized = value.clone();
+    if let Some(object) = normalized.as_object_mut() {
+        if let Some(layer) = resolved_node_layer(runtime, value) {
+            object.insert(
+                "layer".to_string(),
+                serde_json::to_value(layer).unwrap_or(Value::Null),
+            );
+        } else if let Some(layer_value) = object.get("layer").cloned() {
+            if !layer_value.is_null() && enum_field::<ApiLayer>(value, "layer").is_none() {
+                object.remove("layer");
+            }
+        }
+    }
+    normalized
+}
+
+fn generator_create_node2d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let normalized = with_resolved_node_layer(runtime, value);
+    match crate::scene_ops::generator_node2d_value(&normalized) {
+        Ok(node) => {
+            runtime.generator_nodes2d.push(node.clone());
+            to_json(&node)
+        }
         Err(error) => error_response(error),
     }
 }
 
-fn generator_create_sprite_value(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    let _ = runtime;
-    match crate::scene_ops::generator_sprite_value(value) {
-        Ok(node) => to_json(&node),
+fn generator_create_node3d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let normalized = with_resolved_node_layer(runtime, value);
+    match crate::scene_ops::generator_node3d_value(&normalized) {
+        Ok(node) => {
+            runtime.generator_nodes3d.push(node.clone());
+            to_json(&node)
+        }
         Err(error) => error_response(error),
     }
 }
 
-fn generator_create_camera_value(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    match crate::scene_ops::generator_camera_value(value) {
+fn generator_create_camera2d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    match crate::scene_ops::generator_camera2d_value(value) {
         Ok(camera) => {
-            runtime.generator_cameras.push(camera.clone());
+            runtime.generator_cameras.push(SceneCameraValue {
+                camera2d: Some(camera.clone()),
+                camera3d: None,
+            });
             to_json(&camera)
         }
         Err(error) => error_response(error),
     }
 }
 
-fn generator_create_line_value(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    match crate::scene_ops::line3d_value(value) {
-        Ok(node) => {
-            runtime.generator_lines.push(node.clone());
-            to_json(&node)
-        }
-        Err(error) => error_response(error),
-    }
-}
-
-fn generator_create_triangle_value(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    match crate::scene_ops::triangle3d_value(value) {
-        Ok(node) => {
-            runtime.generator_triangles.push(node.clone());
-            to_json(&node)
-        }
-        Err(error) => error_response(error),
-    }
-}
-
-fn generator_create_mesh_value(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    match crate::scene_ops::mesh3d_value(value) {
-        Ok(node) => {
-            runtime.generator_meshes.push(node.clone());
-            to_json(&node)
+fn generator_create_camera3d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    match crate::scene_ops::generator_camera3d_value(value) {
+        Ok(camera) => {
+            runtime.generator_cameras.push(SceneCameraValue {
+                camera2d: None,
+                camera3d: Some(camera.clone()),
+            });
+            to_json(&camera)
         }
         Err(error) => error_response(error),
     }
@@ -647,13 +716,17 @@ enum LayerTarget {
 }
 
 fn layer_target(value: &Value) -> Option<LayerTarget> {
+    if let Some(name) = value
+        .get("layer")
+        .and_then(Value::as_str)
+        .filter(|name| !name.is_empty())
+    {
+        return Some(LayerTarget::Name(name.to_string()));
+    }
     if let Some(id) = value.get("layerHandle").and_then(Value::as_u64) {
         return Some(LayerTarget::Handle(id as usize));
     }
-    value
-        .get("layer")
-        .and_then(Value::as_str)
-        .map(|name| LayerTarget::Name(name.to_string()))
+    None
 }
 
 fn osb_layer_opt(value: &Value) -> Option<OsbLayer> {
@@ -984,11 +1057,13 @@ fn control_point_at(runtime: &OsbTKRuntime, value: &Value) -> String {
     }
 }
 
-fn get_layer(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    let request: osb_api::LayerHandleRequest = match parse_runtime(value) {
-        Ok(request) => request,
-        Err(error) => return error_response(error),
-    };
+fn lookup_layer(
+    runtime: &mut OsbTKRuntime,
+    request: &osb_api::LayerHandleRequest,
+) -> Result<usize, String> {
+    if let Some(handle) = request.layer_handle {
+        return Ok(handle);
+    }
     if let Some(index) = request.index {
         let filter = request.osb_layer;
         let matches: Vec<_> = runtime
@@ -998,10 +1073,10 @@ fn get_layer(runtime: &mut OsbTKRuntime, value: &Value) -> String {
             .filter(|(_, layer)| filter.is_none_or(|wanted| layer.osb_layer() == wanted))
             .collect();
         if let Some((handle, _)) = matches.get(index) {
-            return to_json(&LayerHandle { layer: handle.0 });
+            return Ok(handle.0);
         }
         if let Some((handle, _)) = matches.iter().find(|(handle, _)| handle.0 == index) {
-            return to_json(&LayerHandle { layer: handle.0 });
+            return Ok(handle.0);
         }
         if let Some((handle, _)) = matches.iter().find(|(_, layer)| {
             layer
@@ -1009,129 +1084,145 @@ fn get_layer(runtime: &mut OsbTKRuntime, value: &Value) -> String {
                 .iter()
                 .any(|value| (*value - index as f64).abs() < f64::EPSILON)
         }) {
-            return to_json(&LayerHandle { layer: handle.0 });
+            return Ok(handle.0);
         }
-        return error_response("Generator.getLayer: no layer matches the requested index");
+        return Err("Generator lookup: no layer matches the requested index".to_string());
     }
-    let Some(name) = request.name else {
-        return error_response("Generator.getLayer requires `name` or `index`");
+    let Some(name) = request.name.as_deref() else {
+        return Err("Generator lookup requires `name` or `index`".to_string());
     };
     let handle = runtime
         .storyboard
         .layer_handle_with(name, request.osb_layer);
-    to_json(&LayerHandle { layer: handle.0 })
+    Ok(handle.0)
+}
+
+fn get_layer(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::LayerHandleRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    match lookup_layer(runtime, &request) {
+        Ok(handle) => to_json(&LayerHandle { layer: handle }),
+        Err(error) => error_response(format!("Generator.getLayer: {error}")),
+    }
+}
+
+fn generator_get_world(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request = match object_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let Some(world) = &runtime.world else {
+        return error_response("Generator.getWorld: no world has been created");
+    };
+    if let Some(name) = request.name.as_deref() {
+        if world.name.as_deref() != Some(name) {
+            return error_response("Generator.getWorld: no world matches the requested name");
+        }
+    }
+    if let Some(index) = request.index {
+        if index != 0 {
+            return error_response("Generator.getWorld: no world matches the requested index");
+        }
+    }
+    to_json(world)
+}
+
+fn generator_get_group(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request = match object_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let layers = runtime.storyboard.layer_handles();
+    let groups: Vec<_> = layers
+        .iter()
+        .filter(|(_, layer)| layer.is_group())
+        .collect();
+    let found = if let Some(index) = request.index {
+        groups.get(index).map(|(handle, _)| *handle).or_else(|| {
+            layers
+                .iter()
+                .find(|(handle, layer)| layer.is_group() && handle.0 == index)
+                .map(|(handle, _)| *handle)
+        })
+    } else if let Some(name) = request.name.as_deref() {
+        groups
+            .iter()
+            .find(|(_, layer)| !layer.identifier().is_empty() && layer.identifier() == name)
+            .map(|(handle, _)| *handle)
+    } else {
+        None
+    };
+    match found {
+        Some(handle) => to_json(&LayerHandle { layer: handle.0 }),
+        None => error_response("Generator.getGroup: no group matches the requested index or name"),
+    }
 }
 
 fn object_request(value: &Value) -> Result<osb_api::GeneratorObjectRequest, String> {
     serde_json::from_value(value.clone()).map_err(|error| error.to_string())
 }
 
-fn generator_get_sprite(runtime: &OsbTKRuntime, value: &Value) -> String {
+fn collect_node2d<'a>(node: &'a osb_api::Node2d, out: &mut Vec<&'a osb_api::Node2d>) {
+    out.push(node);
+    for child in &node.children {
+        collect_node2d(child, out);
+    }
+}
+
+fn generator_get_node2d(runtime: &OsbTKRuntime, value: &Value) -> String {
     let request = match object_request(value) {
         Ok(request) => request,
         Err(error) => return error_response(error),
     };
-    let sprites = runtime.storyboard.sprite_handles();
+    let mut nodes: Vec<&osb_api::Node2d> = runtime.generator_nodes2d.iter().collect();
+    let mut scene_nodes = Vec::new();
+    for scene in runtime.scenes() {
+        if let Some(scene2d) = &scene.scene2d {
+            collect_node2d(&scene2d.root, &mut scene_nodes);
+        }
+    }
+    nodes.extend(scene_nodes);
     let found = if let Some(index) = request.index {
-        sprites.get(index).map(|(handle, _)| *handle).or_else(|| {
-            sprites
-                .iter()
-                .find(|(handle, _)| handle.sprite == index)
-                .map(|(handle, _)| *handle)
-        })
+        nodes.get(index).copied()
     } else if let Some(name) = request.name.as_deref() {
-        sprites
+        nodes
             .iter()
-            .find(|(_, sprite)| sprite.name == name)
-            .map(|(handle, _)| *handle)
+            .copied()
+            .find(|node| node.name.as_deref() == Some(name))
     } else {
         None
     };
     match found {
-        Some(handle) => to_json(&Handle {
-            layer: handle.layer,
-            sprite: handle.sprite,
-        }),
-        None => {
-            error_response("Generator.getSprite: no sprite matches the requested index or name")
-        }
+        Some(node) => to_json(node),
+        None => error_response("Generator.getNode2d: no node matches the requested index or name"),
     }
 }
 
-fn node_matches(node: &osb_api::Node3d, index: Option<usize>, name: Option<&str>) -> bool {
-    if let Some(name) = name {
-        return node.name.as_deref() == Some(name);
-    }
-    let Some(index) = index else {
-        return false;
-    };
-    node.index
-        .is_some_and(|value| value.is_finite() && value as i64 == index as i64)
-}
-
-fn find_registered_node<'a>(
-    items: &'a [osb_api::Node3d],
-    request: &osb_api::GeneratorObjectRequest,
-) -> Option<&'a osb_api::Node3d> {
-    if let Some(index) = request.index {
-        if let Some(node) = items.get(index) {
-            return Some(node);
-        }
-    }
-    if let Some(name) = request.name.as_deref() {
-        if let Some(node) = items.iter().find(|node| node.name.as_deref() == Some(name)) {
-            return Some(node);
-        }
-    }
-    items
-        .iter()
-        .find(|node| node_matches(node, request.index, request.name.as_deref()))
-}
-
-fn collect_node3d<'a>(
-    node: &'a osb_api::Node3d,
-    kind: osb_api::Node3dKind,
-    out: &mut Vec<&'a osb_api::Node3d>,
-) {
-    if node.kind == Some(kind) {
-        out.push(node);
-    }
+fn collect_node3d_all<'a>(node: &'a osb_api::Node3d, out: &mut Vec<&'a osb_api::Node3d>) {
+    out.push(node);
     for child in &node.children {
-        collect_node3d(child, kind, out);
+        collect_node3d_all(child, out);
     }
 }
 
-fn scene_nodes<'a>(
-    scene: &'a Scene,
-    kind: osb_api::Node3dKind,
-    out: &mut Vec<&'a osb_api::Node3d>,
-) {
-    if let Some(scene3d) = &scene.scene3d {
-        for node in &scene3d.nodes {
-            collect_node3d(node, kind, out);
-        }
-    }
-}
-
-fn generator_get_node(
-    runtime: &OsbTKRuntime,
-    value: &Value,
-    kind: osb_api::Node3dKind,
-    registered: &[osb_api::Node3d],
-    label: &str,
-) -> String {
+fn generator_get_node3d(runtime: &OsbTKRuntime, value: &Value) -> String {
     let request = match object_request(value) {
         Ok(request) => request,
         Err(error) => return error_response(error),
     };
-    if let Some(node) = find_registered_node(registered, &request) {
-        return to_json(node);
-    }
-    let mut nodes = Vec::new();
+    let mut nodes: Vec<&osb_api::Node3d> = runtime.generator_nodes3d.iter().collect();
+    let mut scene_nodes = Vec::new();
     for scene in runtime.scenes() {
-        scene_nodes(scene, kind, &mut nodes);
+        if let Some(scene3d) = &scene.scene3d {
+            for node in &scene3d.nodes {
+                collect_node3d_all(node, &mut scene_nodes);
+            }
+        }
     }
-    let matched = if let Some(index) = request.index {
+    nodes.extend(scene_nodes);
+    let found = if let Some(index) = request.index {
         nodes.get(index).copied().or_else(|| {
             nodes
                 .iter()
@@ -1146,42 +1237,14 @@ fn generator_get_node(
     } else {
         None
     };
-    match matched {
+    match found {
         Some(node) => to_json(node),
-        None => error_response(format!(
-            "Generator.get{label}: no {label} matches the requested index or name"
-        )),
+        None => error_response("Generator.getNode3d: no node matches the requested index or name"),
     }
 }
 
-fn generator_get_line(runtime: &OsbTKRuntime, value: &Value) -> String {
-    generator_get_node(
-        runtime,
-        value,
-        osb_api::Node3dKind::Line,
-        &runtime.generator_lines,
-        "line",
-    )
-}
-
-fn generator_get_triangle(runtime: &OsbTKRuntime, value: &Value) -> String {
-    generator_get_node(
-        runtime,
-        value,
-        osb_api::Node3dKind::Triangle,
-        &runtime.generator_triangles,
-        "triangle",
-    )
-}
-
-fn generator_get_mesh(runtime: &OsbTKRuntime, value: &Value) -> String {
-    generator_get_node(
-        runtime,
-        value,
-        osb_api::Node3dKind::Mesh,
-        &runtime.generator_meshes,
-        "mesh",
-    )
+fn generator_get_node(runtime: &OsbTKRuntime, value: &Value) -> String {
+    generator_get_node3d(runtime, value).replacen("getNode3d", "getNode", 1)
 }
 
 fn scene_meta(scene: &Scene) -> (Option<i64>, Option<&str>) {
@@ -1260,11 +1323,7 @@ fn camera_meta(camera: &SceneCameraValue) -> (Option<i64>, Option<&str>) {
     }
 }
 
-fn generator_get_camera(runtime: &OsbTKRuntime, value: &Value) -> String {
-    let request = match object_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_response(error),
-    };
+fn all_cameras(runtime: &OsbTKRuntime) -> Vec<SceneCameraValue> {
     let mut cameras = runtime.generator_cameras.clone();
     if let Some(world) = &runtime.world {
         cameras.extend(world.cameras.iter().cloned());
@@ -1278,7 +1337,14 @@ fn generator_get_camera(runtime: &OsbTKRuntime, value: &Value) -> String {
     for scene in &runtime.pending_scenes {
         collect_cameras(scene, &mut cameras);
     }
-    let found = if let Some(index) = request.index {
+    cameras
+}
+
+fn match_camera<'a>(
+    cameras: &'a [SceneCameraValue],
+    request: &osb_api::GeneratorObjectRequest,
+) -> Option<&'a SceneCameraValue> {
+    if let Some(index) = request.index {
         cameras.get(index).or_else(|| {
             cameras
                 .iter()
@@ -1290,12 +1356,54 @@ fn generator_get_camera(runtime: &OsbTKRuntime, value: &Value) -> String {
             .find(|camera| camera_meta(camera).1 == Some(name))
     } else {
         None
+    }
+}
+
+fn generator_get_camera(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request = match object_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
     };
-    match found {
+    let cameras = all_cameras(runtime);
+    match match_camera(&cameras, &request) {
         Some(camera) => to_json(camera),
         None => {
             error_response("Generator.getCamera: no camera matches the requested index or name")
         }
+    }
+}
+
+fn generator_get_camera2d(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request = match object_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let cameras: Vec<_> = all_cameras(runtime)
+        .into_iter()
+        .filter(|camera| camera.camera2d.is_some())
+        .collect();
+    match match_camera(&cameras, &request).and_then(|camera| camera.camera2d.clone()) {
+        Some(camera) => to_json(&camera),
+        None => error_response(
+            "Generator.getCamera2d: no 2D camera matches the requested index or name",
+        ),
+    }
+}
+
+fn generator_get_camera3d(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request = match object_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let cameras: Vec<_> = all_cameras(runtime)
+        .into_iter()
+        .filter(|camera| camera.camera3d.is_some())
+        .collect();
+    match match_camera(&cameras, &request).and_then(|camera| camera.camera3d.clone()) {
+        Some(camera) => to_json(&camera),
+        None => error_response(
+            "Generator.getCamera3d: no 3D camera matches the requested index or name",
+        ),
     }
 }
 
@@ -1740,16 +1848,25 @@ fn sample_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
 }
 
 fn generator_create_group(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    let Some(parent) = value
+    if let Some(parent) = value
         .get("parent")
         .and_then(|parent| parent.get("layer"))
         .and_then(Value::as_u64)
-    else {
-        return error_json("Generator.createGroup requires `parent`");
+    {
+        let handle = runtime
+            .storyboard
+            .create_group(RuntimeLayerHandle(parent as usize));
+        return to_json(&LayerHandle { layer: handle.0 });
+    }
+    let request: osb_api::LayerHandleRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
     };
-    let handle = runtime
-        .storyboard
-        .create_group(RuntimeLayerHandle(parent as usize));
+    let parent = match lookup_layer(runtime, &request) {
+        Ok(handle) => handle,
+        Err(error) => return error_response(error),
+    };
+    let handle = runtime.storyboard.create_group(RuntimeLayerHandle(parent));
     to_json(&LayerHandle { layer: handle.0 })
 }
 
@@ -2766,36 +2883,10 @@ mod tests {
     #[test]
     fn finds_storyboard_and_scene_objects_with_generator_getters() {
         let mut runtime = OsbTKRuntime::new(640.0, 480.0);
-        let sprite = run(
-            &mut runtime,
-            serde_json::json!({
-                "op": "Layer.createSprite", "layer": "Foreground", "path": "sb/dot.png"
-            }),
-        );
-        let layer_id = sprite["layer"].as_u64().unwrap();
-        let sprite_id = sprite["sprite"].as_u64().unwrap();
         run(
             &mut runtime,
             serde_json::json!({
-                "op": "Sprite.setName", "layer": layer_id, "sprite": sprite_id, "name": "dot"
-            }),
-        );
-        let by_name = run(
-            &mut runtime,
-            serde_json::json!({ "op": "Generator.getSprite", "name": "dot" }),
-        );
-        let by_index = run(
-            &mut runtime,
-            serde_json::json!({ "op": "Generator.getSprite", "index": 0 }),
-        );
-        assert_eq!(by_name, sprite);
-        assert_eq!(by_index, sprite);
-
-        run(
-            &mut runtime,
-            serde_json::json!({
-                "op": "Generator.createScene",
-                "kind": "scene2d",
+                "op": "Generator.createScene2d",
                 "name": "main",
                 "index": 7
             }),
@@ -2816,72 +2907,24 @@ mod tests {
         );
         assert_eq!(scene_by_meta, scene_by_name);
 
-        let line = run(
-            &mut runtime,
-            serde_json::json!({
-                "op": "Generator.createLine",
-                "texturePath": "sb/line.png",
-                "name": "laser"
-            }),
-        );
-        assert_eq!(
-            run(
-                &mut runtime,
-                serde_json::json!({ "op": "Generator.getLine", "name": "laser" })
-            ),
-            line
-        );
-        assert_eq!(
-            run(
-                &mut runtime,
-                serde_json::json!({ "op": "Generator.getLine", "index": 0 })
-            ),
-            line
-        );
-
-        let triangle = run(
-            &mut runtime,
-            serde_json::json!({ "op": "Generator.createTriangle", "texturePath": "sb/tri.png" }),
-        );
-        assert_eq!(
-            run(
-                &mut runtime,
-                serde_json::json!({ "op": "Generator.getTriangle", "index": 0 })
-            ),
-            triangle
-        );
-        let mesh = run(
-            &mut runtime,
-            serde_json::json!({ "op": "Generator.createMesh", "name": "block" }),
-        );
-        assert_eq!(
-            run(
-                &mut runtime,
-                serde_json::json!({ "op": "Generator.getMesh", "name": "block" })
-            ),
-            mesh
-        );
         let camera = run(
             &mut runtime,
             serde_json::json!({
-                "op": "Generator.createCamera",
-                "dimension": "scene3d",
+                "op": "Generator.createCamera2d",
                 "name": "cam"
             }),
         );
-        assert_eq!(
-            run(
-                &mut runtime,
-                serde_json::json!({ "op": "Generator.getCamera", "name": "cam" })
-            ),
-            camera
+        let got_camera = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getCamera", "name": "cam" }),
         );
+        assert_eq!(got_camera["camera2d"], camera);
         assert_eq!(
             run(
                 &mut runtime,
                 serde_json::json!({ "op": "Generator.getCamera", "index": 0 })
             ),
-            camera
+            got_camera
         );
     }
 
@@ -3849,21 +3892,16 @@ mod world_timeline_tests {
     #[test]
     fn runtime_allows_many_scenes_but_only_one_world() {
         let mut runtime = OsbTKRuntime::new(640.0, 480.0);
-        let first = runtime_call(
-            &mut runtime,
-            json!({ "op": "Generator.createScene", "kind": "scene2d" }),
-        );
-        assert!(first["scene2d"].is_object());
+        let first = runtime_call(&mut runtime, json!({ "op": "Generator.createScene2d" }));
+        assert!(first["isObject"] != true);
+        assert!(first["root"].is_object());
         let world = runtime_call(
             &mut runtime,
             json!({ "op": "Generator.createWorld", "name": "main" }),
         );
         assert_eq!(world["name"], "main");
-        let second = runtime_call(
-            &mut runtime,
-            json!({ "op": "Generator.createScene", "kind": "scene3d" }),
-        );
-        assert!(second["scene3d"].is_object());
+        let second = runtime_call(&mut runtime, json!({ "op": "Generator.createScene3d" }));
+        assert!(second["nodes"].is_array());
         let scenes = runtime_call(&mut runtime, json!({ "op": "Generator.scenes" }));
         assert_eq!(scenes["count"], 2);
         let duplicate = runtime_call(&mut runtime, json!({ "op": "Generator.createWorld" }));

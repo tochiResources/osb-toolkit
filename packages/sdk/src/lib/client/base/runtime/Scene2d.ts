@@ -1,15 +1,17 @@
 import type { Configuration } from '../../../runtime';
+import type { Layer } from '../../runtime/Layer';
 import type { Scene2dAPI } from '../../../api/Scene2dAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { Camera2d } from '../../../models/Camera2d';
 import type { Node2d } from '../../../models/Node2d';
 import type { OsbLayer } from '../../../models/OsbLayer';
+import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Scene2d as Scene2dModel } from '../../../models/Scene2d';
 import type { Scene2dTimeRangeResult } from '../../../models/Scene2dTimeRangeResult';
 import type { Storyboard } from '../../../models/Storyboard';
 import type { TimelineContext } from '../../../models/TimelineContext';
-import type { Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions } from '../../options';
-import { isScene2dActiveCameraOptions, isScene2dAddCameraOptions, isScene2dAddChildOptions, isScene2dAddTimelineOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions } from '../../options';
+import type { Line2dCreateOptions, Mesh2dCreateOptions, Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions } from '../../options';
+import { isLine2dCreateOptions, isMesh2dCreateOptions, isScene2dActiveCameraOptions, isScene2dAddCameraOptions, isScene2dAddChildOptions, isScene2dAddTimelineOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions, isSprite2dCreateOptions, isTriangle2dCreateOptions } from '../../options';
 
 /**
  * The stateless osbClient `Scene2d` base client.
@@ -167,6 +169,132 @@ export class Scene2d {
     }
 
     /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param texturePath The line texture path.
+     *
+     * @returns A new 2D line node
+     */
+    static async createLine(texturePath: string): Promise<Node2d>;
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @returns A new 2D line node
+     */
+    static async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node2d>;
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin.
+     *
+     * @returns A new 2D line node
+     */
+    static async createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2d>;
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @returns A new 2D line node
+     */
+    static async createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Node2d>;
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
+     *
+     * @returns A new 2D line node
+     */
+    static async createLine(options: Line2dCreateOptions): Promise<Node2d>;
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
+     *
+     * @returns A new 2D line node
+     */
+    static async createLine(optionsOrTexturePath?: Line2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null, name?: string | null): Promise<Node2d> {
+        const options: Line2dCreateOptions = isLine2dCreateOptions(optionsOrTexturePath)
+            ? optionsOrTexturePath
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Line2dCreateOptions);
+        return this.api.createLine(options);
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @returns A new 2D mesh node
+     */
+    static async createMesh(): Promise<Node2d>;
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @returns A new 2D mesh node
+     */
+    static async createMesh(bitmapSize: number[] | null): Promise<Node2d>;
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     *
+     * @returns A new 2D mesh node
+     */
+    static async createMesh(bitmapSize: number[] | null, name: string | null): Promise<Node2d>;
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     * @param origin The texture anchor origin.
+     *
+     * @returns A new 2D mesh node
+     */
+    static async createMesh(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Promise<Node2d>;
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     * @param origin The texture anchor origin.
+     * @param texturePath The default texture path.
+     *
+     * @returns A new 2D mesh node
+     */
+    static async createMesh(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Promise<Node2d>;
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
+     *
+     * @returns A new 2D mesh node
+     */
+    static async createMesh(options: Mesh2dCreateOptions): Promise<Node2d>;
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
+     *
+     * @returns A new 2D mesh node
+     */
+    static async createMesh(optionsOrBitmapSize?: Mesh2dCreateOptions | number[] | null, name?: string | null, origin?: OsbOrigin | null, texturePath?: string | null): Promise<Node2d> {
+        const options: Mesh2dCreateOptions = isMesh2dCreateOptions(optionsOrBitmapSize)
+            ? optionsOrBitmapSize
+            : ({ bitmapSize: optionsOrBitmapSize, name: name, origin: origin, texturePath: texturePath } as Mesh2dCreateOptions);
+        return this.api.createMesh(options);
+    }
+
+    /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
      * @returns A new group node
@@ -175,20 +303,20 @@ export class Scene2d {
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
      * @returns A new group node
      */
-    static async createNode(layer: OsbLayer | null): Promise<Node2d>;
+    static async createNode(layer: Layer | OsbLayer | string | null): Promise<Node2d>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
      * @returns A new group node
      */
-    static async createNode(layer: OsbLayer | null, name: string | null): Promise<Node2d>;
+    static async createNode(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node2d>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -204,11 +332,138 @@ export class Scene2d {
      *
      * @returns A new group node
      */
-    static async createNode(optionsOrLayer?: Scene2dCreateNodeOptions | OsbLayer | null, name?: string | null): Promise<Node2d> {
+    static async createNode(optionsOrLayer?: Scene2dCreateNodeOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node2d> {
         const options: Scene2dCreateNodeOptions = isScene2dCreateNodeOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Scene2dCreateNodeOptions);
-        return this.api.createNode(options);
+        return this.api.createNode((() => {
+            const layerValue = (options as Scene2dCreateNodeOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as Scene2dCreateNodeOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<Scene2dAPI['createNode']>[0];
+            }
+            return options as unknown as Parameters<Scene2dAPI['createNode']>[0];
+        })());
+    }
+
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @returns A new 2D sprite node
+     */
+    static async createSprite(texturePath: string): Promise<Node2d>;
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @returns A new 2D sprite node
+     */
+    static async createSprite(texturePath: string, additive: boolean | null): Promise<Node2d>;
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @returns A new 2D sprite node
+     */
+    static async createSprite(texturePath: string, additive: boolean | null, name: string | null): Promise<Node2d>;
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 2D anchor origin.
+     *
+     * @returns A new 2D sprite node
+     */
+    static async createSprite(texturePath: string, additive: boolean | null, name: string | null, origin: OsbOrigin | null): Promise<Node2d>;
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param options Create a 2D sprite node value.
+     *
+     * @returns A new 2D sprite node
+     */
+    static async createSprite(options: Sprite2dCreateOptions): Promise<Node2d>;
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param options Create a 2D sprite node value.
+     *
+     * @returns A new 2D sprite node
+     */
+    static async createSprite(optionsOrTexturePath?: Sprite2dCreateOptions | string, additive?: boolean | null, name?: string | null, origin?: OsbOrigin | null): Promise<Node2d> {
+        const options: Sprite2dCreateOptions = isSprite2dCreateOptions(optionsOrTexturePath)
+            ? optionsOrTexturePath
+            : ({ texturePath: optionsOrTexturePath, additive: additive, name: name, origin: origin } as Sprite2dCreateOptions);
+        return this.api.createSprite(options);
+    }
+
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @returns A new 2D triangle node
+     */
+    static async createTriangle(texturePath: string): Promise<Node2d>;
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @returns A new 2D triangle node
+     */
+    static async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node2d>;
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin.
+     *
+     * @returns A new 2D triangle node
+     */
+    static async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2d>;
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @returns A new 2D triangle node
+     */
+    static async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Node2d>;
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
+     *
+     * @returns A new 2D triangle node
+     */
+    static async createTriangle(options: Triangle2dCreateOptions): Promise<Node2d>;
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
+     *
+     * @returns A new 2D triangle node
+     */
+    static async createTriangle(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null, name?: string | null): Promise<Node2d> {
+        const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
+            ? optionsOrTexturePath
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Triangle2dCreateOptions);
+        return this.api.createTriangle(options);
     }
 
     /**

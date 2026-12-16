@@ -227,21 +227,17 @@ SDK's `Parsing` and `Optimize` clients.
 
 ## Scene values
 
-Scenes are values and bake themselves. Generators, layers and groups are the
-only places that create sprites: the generator creates scene sprite nodes, while
-layers and groups create storyboard sprites.
+Scenes are values and bake themselves. Generators create scenes, cameras,
+worlds, groups and timelines; layers and groups create layer-bound storyboard
+sprites, animations and samples; and the 2D/3D scene value clients create their
+node leaves.
 
 ```ts
 const root = await client.scene2d.createNode({ name: 'root' });
-const sprite = (
-  await createStoryboard(async generator =>
-    generator.createSprite({
-      dimension: SceneKind.Scene2d,
-      texturePath: 'sb/dot.png',
-      origin: OsbOrigin.Centre,
-    })
-  )
-).node2d!;
+const sprite = await client.scene2d.createSprite({
+  texturePath: 'sb/dot.png',
+  origin: OsbOrigin.Centre,
+});
 const scene = await client.scene2d.addChild(sprite, { root });
 const storyboard = await client.scene2d.generate(scene); // Storyboard model
 ```
@@ -252,24 +248,16 @@ to two filled sprites, and `Mesh2d` to one or two sprites per face (honouring
 material names). Their factories are `Line2d.create`, `Triangle2d.create` and
 `Mesh2d.create` on the same entry point as the scene clients.
 
-`Scene3d` mirrors this with `createNode`, `createLine`, `createTriangle`,
-`createMesh`, `createCamera`, `addChild`, `timeRange` and `generate`; scene
-sprite nodes come from `Generator.createSprite` with `dimension:
-SceneKind.Scene3d`:
+`Scene3d` mirrors this with `createNode`, `createSprite`, `createLine`,
+`createTriangle`, `createMesh`, `createCamera`, `addChild`, `timeRange` and
+`generate`:
 
 ```ts
+const sprite = await client.scene3d.createSprite({ texturePath: 'sb/dot.png', origin: 4 });
+const node = await client.scene3d.createNode({ name: 'root' });
+const scene3d = await client.scene3d.addChild(sprite, { nodes: [node] });
 const values = await createStoryboard(async generator => {
-  const sprite = (
-    await generator.createSprite({
-      dimension: SceneKind.Scene3d,
-      texturePath: 'sb/dot.png',
-      origin3d: 4,
-    })
-  ).node3d!;
-  const node = (await generator.createNode({ dimension: SceneKind.Scene3d, name: 'root' })).node3d!;
-  const scene = await generator.generateScene({
-    scene3d: { nodes: [await client.scene3d.addChild(sprite, { nodes: [node] })], camera: {} },
-  });
+  const scene = await generator.generateScene({ scene3d: { nodes: scene3d.nodes, camera: {} } });
   return { sprite, node, scene };
 });
 ```
@@ -277,11 +265,13 @@ const values = await createStoryboard(async generator => {
 `Object3d.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
 `Procedural.generate` and `Text.layout`/`plane` are generated library classes.
 Generator-level helpers are also generated (`getLayer`, `createGroup`,
-`createScene`, `createWorld`, `createNode`, `createSprite`, `createLine`,
-`createTriangle`, `createMesh`, `createCamera`, `generateScene`,
-`beginTransaction`/`commitTransaction`/`rollbackTransaction` and
+`createScene2d`, `createScene3d`, `createWorld`, `createNode2d`,
+`createNode3d`, `createCamera2d`, `createCamera3d`, `createTimeline`,
+`generateScene`, `beginTransaction`/`commitTransaction`/`rollbackTransaction` and
 `audioDuration`). Generator getters resolve existing objects by index or name:
-`getSprite`, `getLine`, `getTriangle`, `getMesh`, `getScene` and `getCamera`.
+`getWorld`, `getGroup`, `getNode`, `getNode2d`, `getScene`, `getCamera` and
+their dimension-specific `getNode2d`/`getNode3d`, `getCamera2d`/`getCamera3d`
+counterparts.
 
 `getLayer` is the only layer get-or-create entry point. It accepts a `name`
 (resolving an existing layer or creating a named custom layer on first use with
@@ -314,7 +304,7 @@ group export with the group transform baked in.
 ## Worlds, scenes, cameras and timelines
 
 A generator runtime has **one world** and can create **multiple scenes**.
-`Generator.createWorld` fails if the runtime already has a world; `Generator.createScene`
+`Generator.createWorld` fails if the runtime already has a world; `Generator.createScene2d` / `createScene3d`
 adds another scene. A world's initial space is 20x a scene by default (configurable
 between 10x and 50x), and that world space drives camera clip defaults, depth-of-field
 and LOD thresholds (`World.space`, `World.lodAt`, `World.dofAt`).
@@ -327,7 +317,7 @@ and active scene are the active-command entries with the largest index:
 
 ```ts
 const world = await sb.createWorld({ name: 'main' });
-const scene = await sb.createScene(SceneKind.Scene2d);
+const scene = await sb.createScene2d();
 const timeline = await sb.createTimeline({ name: 'context' });
 
 const camA = await client.scene2d.createCamera();

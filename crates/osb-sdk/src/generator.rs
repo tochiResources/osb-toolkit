@@ -7,8 +7,8 @@
 
 use crate::error::Error;
 use crate::models::{
-    Beatmap, ControlPoint, FftResult, Handle, LayerHandle, Node3d, OsbLayer, OsbLoopType,
-    OsbOrigin, Scene, SceneCameraValue, Vector2,
+    Beatmap, Camera2d, Camera3d, ControlPoint, FftResult, Handle, LayerHandle, Node2d, Node3d,
+    OsbLayer, OsbLoopType, OsbOrigin, Scene, SceneCameraValue, Vector2, World,
 };
 use crate::runtime::{IntoLayerLookup, Runtime};
 
@@ -113,30 +113,28 @@ impl Generator {
         request
     }
 
-    /// Finds a storyboard sprite by global index or name.
-    pub fn get_sprite<L: IntoObjectLookup>(&mut self, key: L) -> Result<Handle, Error> {
+    /// Finds the generator runtime's world by index or name.
+    pub fn get_world<L: IntoObjectLookup>(&mut self, key: L) -> Result<World, Error> {
         self.sb
-            .call(Self::object_request("getSprite", key.into_object_lookup()))
+            .call(Self::object_request("getWorld", key.into_object_lookup()))
     }
 
-    /// Finds a generated line node by index or name.
-    pub fn get_line<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3d, Error> {
+    /// Finds a storyboard group by index or name.
+    pub fn get_group<L: IntoObjectLookup>(&mut self, key: L) -> Result<LayerHandle, Error> {
         self.sb
-            .call(Self::object_request("getLine", key.into_object_lookup()))
+            .call(Self::object_request("getGroup", key.into_object_lookup()))
     }
 
-    /// Finds a generated triangle node by index or name.
-    pub fn get_triangle<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3d, Error> {
-        self.sb.call(Self::object_request(
-            "getTriangle",
-            key.into_object_lookup(),
-        ))
+    /// Finds a generator or scene node by index or name.
+    pub fn get_node<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3d, Error> {
+        self.sb
+            .call(Self::object_request("getNode", key.into_object_lookup()))
     }
 
-    /// Finds a generated mesh node by index or name.
-    pub fn get_mesh<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3d, Error> {
+    /// Finds a 2D generator or scene node by index or name.
+    pub fn get_node2d<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node2d, Error> {
         self.sb
-            .call(Self::object_request("getMesh", key.into_object_lookup()))
+            .call(Self::object_request("getNode2d", key.into_object_lookup()))
     }
 
     /// Finds a generator scene by index or name.
@@ -149,6 +147,22 @@ impl Generator {
     pub fn get_camera<L: IntoObjectLookup>(&mut self, key: L) -> Result<SceneCameraValue, Error> {
         self.sb
             .call(Self::object_request("getCamera", key.into_object_lookup()))
+    }
+
+    /// Finds a 2D camera by index or name.
+    pub fn get_camera2d<L: IntoObjectLookup>(&mut self, key: L) -> Result<Camera2d, Error> {
+        self.sb.call(Self::object_request(
+            "getCamera2d",
+            key.into_object_lookup(),
+        ))
+    }
+
+    /// Finds a 3D camera by index or name.
+    pub fn get_camera3d<L: IntoObjectLookup>(&mut self, key: L) -> Result<Camera3d, Error> {
+        self.sb.call(Self::object_request(
+            "getCamera3d",
+            key.into_object_lookup(),
+        ))
     }
 
     /// The loaded audio duration in milliseconds.

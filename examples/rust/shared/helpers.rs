@@ -88,5 +88,5 @@ pub fn write_wav(path: &Path) -> Result<(), io::Error> {
         let sample = (phase.sin() * 12000.0).round() as i16;
         bytes.extend_from_slice(&sample.to_le_bytes());
     }
-    io::write(path, bytes)
+    io::write(path, bytes).map(|_| ())
 }

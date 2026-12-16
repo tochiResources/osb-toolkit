@@ -128,6 +128,46 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Camera2d</returns>
         /// <summary>
+        /// Create a 2D line node value referencing a line texture.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D line node value referencing a line texture.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="line2dCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        Node2d CreateLine(Line2dCreateRequest line2dCreateRequest);
+
+        /// <summary>
+        /// Create a 2D line node value referencing a line texture.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D line node value referencing a line texture.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="line2dCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        /// <summary>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mesh2dCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        Node2d CreateMesh(Mesh2dCreateRequest mesh2dCreateRequest);
+
+        /// <summary>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mesh2dCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        /// <summary>
         /// Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <remarks>
@@ -146,6 +186,46 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        /// <summary>
+        /// Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite2dCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        Node2d CreateSprite(Sprite2dCreateRequest sprite2dCreateRequest);
+
+        /// <summary>
+        /// Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite2dCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        /// <summary>
+        /// Create a 2D triangle node value referencing a triangle texture.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D triangle node value referencing a triangle texture.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="triangle2dCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        Node2d CreateTriangle(Triangle2dCreateRequest triangle2dCreateRequest);
+
+        /// <summary>
+        /// Create a 2D triangle node value referencing a triangle texture.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D triangle node value referencing a triangle texture.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="triangle2dCreateRequest"></param>
         /// <returns>ApiResponse of Node2d</returns>
         /// <summary>
         /// Bake a 2D scene of animated nodes into a storyboard model.
@@ -305,6 +385,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera2d)</returns>
         /// <summary>
+        /// Create a 2D line node value referencing a line texture.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D line node value referencing a line texture.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="line2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> CreateLineAsync(Line2dCreateRequest line2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a 2D line node value referencing a line texture.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D line node value referencing a line texture.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="line2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        /// <summary>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mesh2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> CreateMeshAsync(Mesh2dCreateRequest mesh2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mesh2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        /// <summary>
         /// Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <remarks>
@@ -324,6 +448,50 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        /// <summary>
+        /// Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> CreateSpriteAsync(Sprite2dCreateRequest sprite2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        /// <summary>
+        /// Create a 2D triangle node value referencing a triangle texture.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D triangle node value referencing a triangle texture.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="triangle2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> CreateTriangleAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a 2D triangle node value referencing a triangle texture.
+        /// </summary>
+        /// <remarks>
+        /// Create a 2D triangle node value referencing a triangle texture.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="triangle2dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node2d)</returns>
         /// <summary>
@@ -1153,6 +1321,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Create a 2D line node value referencing a line texture. Create a 2D line node value referencing a line texture.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="line2dCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        public Node2d CreateLine(Line2dCreateRequest line2dCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _CreateLineWithHttpInfo(line2dCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 2D line node value referencing a line texture. Create a 2D line node value referencing a line texture.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="line2dCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _CreateLineWithHttpInfo(Line2dCreateRequest line2dCreateRequest)
+        {
+            // verify the required parameter 'line2dCreateRequest' is set
+            if (line2dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'line2dCreateRequest' when calling Scene2dAPI->CreateLine");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = line2dCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node2d>("/bridge/Scene2d.createLine", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateLine", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 2D line node value referencing a line texture. Create a 2D line node value referencing a line texture.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="line2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> CreateLineAsync(Line2dCreateRequest line2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _CreateLineWithHttpInfoAsync(line2dCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 2D line node value referencing a line texture. Create a 2D line node value referencing a line texture.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="line2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _CreateLineWithHttpInfoAsync(Line2dCreateRequest line2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'line2dCreateRequest' is set
+            if (line2dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'line2dCreateRequest' when calling Scene2dAPI->CreateLine");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = line2dCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/bridge/Scene2d.createLine", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateLine", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size. Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mesh2dCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        public Node2d CreateMesh(Mesh2dCreateRequest mesh2dCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _CreateMeshWithHttpInfo(mesh2dCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size. Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mesh2dCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _CreateMeshWithHttpInfo(Mesh2dCreateRequest mesh2dCreateRequest)
+        {
+            // verify the required parameter 'mesh2dCreateRequest' is set
+            if (mesh2dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'mesh2dCreateRequest' when calling Scene2dAPI->CreateMesh");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = mesh2dCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node2d>("/bridge/Scene2d.createMesh", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateMesh", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size. Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mesh2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> CreateMeshAsync(Mesh2dCreateRequest mesh2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _CreateMeshWithHttpInfoAsync(mesh2dCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 2D mesh node value with an optional texture, origin and bitmap size. Create a 2D mesh node value with an optional texture, origin and bitmap size.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mesh2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _CreateMeshWithHttpInfoAsync(Mesh2dCreateRequest mesh2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'mesh2dCreateRequest' is set
+            if (mesh2dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'mesh2dCreateRequest' when calling Scene2dAPI->CreateMesh");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = mesh2dCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/bridge/Scene2d.createMesh", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateMesh", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Create a 2D group node for a scene with an optional layer and name. Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1263,6 +1665,240 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateNode", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 2D sprite node value with a texture path, origin and optional name. Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite2dCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        public Node2d CreateSprite(Sprite2dCreateRequest sprite2dCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _CreateSpriteWithHttpInfo(sprite2dCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 2D sprite node value with a texture path, origin and optional name. Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite2dCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _CreateSpriteWithHttpInfo(Sprite2dCreateRequest sprite2dCreateRequest)
+        {
+            // verify the required parameter 'sprite2dCreateRequest' is set
+            if (sprite2dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sprite2dCreateRequest' when calling Scene2dAPI->CreateSprite");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = sprite2dCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node2d>("/bridge/Scene2d.createSprite", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 2D sprite node value with a texture path, origin and optional name. Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> CreateSpriteAsync(Sprite2dCreateRequest sprite2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _CreateSpriteWithHttpInfoAsync(sprite2dCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 2D sprite node value with a texture path, origin and optional name. Create a 2D sprite node value with a texture path, origin and optional name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="sprite2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _CreateSpriteWithHttpInfoAsync(Sprite2dCreateRequest sprite2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'sprite2dCreateRequest' is set
+            if (sprite2dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sprite2dCreateRequest' when calling Scene2dAPI->CreateSprite");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = sprite2dCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/bridge/Scene2d.createSprite", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 2D triangle node value referencing a triangle texture. Create a 2D triangle node value referencing a triangle texture.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="triangle2dCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        public Node2d CreateTriangle(Triangle2dCreateRequest triangle2dCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _CreateTriangleWithHttpInfo(triangle2dCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 2D triangle node value referencing a triangle texture. Create a 2D triangle node value referencing a triangle texture.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="triangle2dCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _CreateTriangleWithHttpInfo(Triangle2dCreateRequest triangle2dCreateRequest)
+        {
+            // verify the required parameter 'triangle2dCreateRequest' is set
+            if (triangle2dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'triangle2dCreateRequest' when calling Scene2dAPI->CreateTriangle");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = triangle2dCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node2d>("/bridge/Scene2d.createTriangle", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateTriangle", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a 2D triangle node value referencing a triangle texture. Create a 2D triangle node value referencing a triangle texture.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="triangle2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> CreateTriangleAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _CreateTriangleWithHttpInfoAsync(triangle2dCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a 2D triangle node value referencing a triangle texture. Create a 2D triangle node value referencing a triangle texture.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="triangle2dCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _CreateTriangleWithHttpInfoAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'triangle2dCreateRequest' is set
+            if (triangle2dCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'triangle2dCreateRequest' when calling Scene2dAPI->CreateTriangle");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = triangle2dCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/bridge/Scene2d.createTriangle", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateTriangle", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

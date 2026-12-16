@@ -20,9 +20,7 @@ async function main(): Promise<void> {
       const generated = await generator.generate();
       const layer = await generator.getLayer('Foreground');
       const layerHandle = layer.handle;
-      const groupHandle = await generator.createGroup({
-        parent: { layer: layerHandle },
-      });
+      const groupHandle = await generator.createGroup(layer);
       const createdLayer = await generator.getLayer({
         name: 'Lyrics',
         osbLayer: OsbLayer.Overlay,

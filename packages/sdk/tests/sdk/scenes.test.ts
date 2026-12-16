@@ -9,7 +9,7 @@ import {
   OsbOrigin,
   client,
   Parsing,
-  SceneKind,
+  DimensionKind,
 } from '../../src/index';
 describe('@tochii/osb-sdk-js (scenes)', () => {
   it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
@@ -170,10 +170,13 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
 
     const sb = new Generator();
     try {
-      await sb.createWorld({ name: 'live' });
-      await sb.createScene(SceneKind.Scene2d);
-      await sb.createScene(SceneKind.Scene2d);
-      expect((await sb.scenes()).count).toBe(2);
+      await sb.createWorld({ name: 'live', kind: DimensionKind._2d });
+      const scene2d = await sb.createScene2d();
+      expect(scene2d.root).toBeDefined();
+      await sb.createScene2d();
+      const scene3d = await sb.createScene3d();
+      expect(scene3d.nodes).toEqual([]);
+      expect((await sb.scenes()).count).toBe(4);
       await sb.createTimeline({ name: 'live-context' });
       await sb.assignMapset({
         mapset: { name: 'set', beatmaps: [easy, hard] },

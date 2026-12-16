@@ -13,16 +13,8 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SceneKind } from './SceneKind';
-import {
-    SceneKindFromJSON,
-    SceneKindFromJSONTyped,
-    SceneKindToJSON,
-    SceneKindToJSONTyped,
-} from './SceneKind';
-
 /**
- * A `Generator.createScene` request: the scene dimension and optional metadata.
+ * A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
  * @export
  * @interface SceneCreateRequest
  */
@@ -32,22 +24,15 @@ export interface SceneCreateRequest {
      */
     index?: number | null;
     /**
-     * The dimension of the empty scene.
-     */
-    kind: SceneKind;
-    /**
      * An optional scene name for generator lookups.
      */
     name?: string | null;
 }
 
-
-
 /**
  * Check if a given object implements the SceneCreateRequest interface.
  */
 export function instanceOfSceneCreateRequest(value: object): value is SceneCreateRequest {
-    if (!('kind' in value) || value['kind'] === undefined) return false;
     return true;
 }
 
@@ -68,7 +53,6 @@ export function SceneCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
-        'kind': SceneKindFromJSON(json['kind']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
 }
@@ -91,7 +75,6 @@ export function SceneCreateRequestToJSONTyped(value?: SceneCreateRequest | null,
     return {
         
         'index': value['index'],
-        'kind': SceneKindToJSON(value['kind']),
         'name': value['name'],
     };
 }

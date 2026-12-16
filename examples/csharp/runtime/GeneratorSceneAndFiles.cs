@@ -31,9 +31,7 @@ public static class GeneratorSceneAndFiles
                     );
                     StoryboardModel generated = sb.Generate();
                     int layerHandle = sb.GetLayer("Foreground").Handle;
-                    int groupHandle = sb.CreateGroup(
-                        new GeneratorGroupOptions { Parent = new LayerHandle(layerHandle) }
-                    ).Handle;
+                    int groupHandle = sb.CreateGroup("Foreground").Handle;
                     int createdLayer = sb.GetLayer("Lyrics", OsbLayer.Overlay).Handle;
                     int gotLayer = sb.GetLayer(createdLayer).Handle;
                     int imported = sb.ImportOsb(

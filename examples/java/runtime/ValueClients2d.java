@@ -9,7 +9,6 @@ import moe.tochi.osbtk.api.Mesh2dAPI;
 import moe.tochi.osbtk.api.Node2dAPI;
 import moe.tochi.osbtk.api.Object2dAPI;
 import moe.tochi.osbtk.api.Triangle2dAPI;
-import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.Line2dCreateOptions;
 import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Node2dAddChildOptions;
@@ -20,7 +19,6 @@ import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Object2dState;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
-import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.TimeRangeResult;
 import shared.Examples;
 
@@ -31,15 +29,12 @@ public final class ValueClients2d {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
 
-        var generator = new moe.tochi.osbtk.client.runtime.Generator(moe.tochi.osbtk.client.GeneratorOptions.builder().configuration(client).build());
         Node2d sprite2d =
-                generator.createSprite(
-                                GeneratorSpriteCreateOptions.builder()
-                                        .dimension(SceneKind.SCENE2D)
-                                        .texturePath("sb/dot.png")
-                                        .origin(OsbOrigin.CENTRE)
-                                        .build())
-                        .getNode2d();
+                moe.tochi.osbtk.client.runtime.Scene2d.createSprite(
+                        moe.tochi.osbtk.client.Sprite2dCreateOptions.builder()
+                                .texturePath("sb/dot.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
         Node2d triangle2d =
                 moe.tochi.osbtk.client.runtime.Triangle2d
                         .create(

@@ -28,9 +28,13 @@ import {
  */
 export interface Scene2dCreateNodeRequest {
     /**
-     * The osu! layer this node writes to.
+     * The target layer: an osu! layer assignment or a storyboard layer handle.
      */
     layer?: OsbLayer | null;
+    /**
+     * An existing storyboard layer handle to bind the node to.
+     */
+    layerHandle?: number | null;
     /**
      * A label for debugging.
      */
@@ -63,6 +67,7 @@ export function Scene2dCreateNodeRequestFromJSONTyped(json: any, ignoreDiscrimin
     return {
         
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layerHandle': json['layerHandle'] === undefined ? undefined : json['layerHandle'] === null ? null : json['layerHandle'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
 }
@@ -85,6 +90,7 @@ export function Scene2dCreateNodeRequestToJSONTyped(value?: Scene2dCreateNodeReq
     return {
         
         'layer': OsbLayerToJSON(value['layer']),
+        'layerHandle': value['layerHandle'],
         'name': value['name'],
     };
 }

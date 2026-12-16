@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SceneKind } from './SceneKind';
+import type { DimensionKind } from './DimensionKind';
 import {
-    SceneKindFromJSON,
-    SceneKindFromJSONTyped,
-    SceneKindToJSON,
-    SceneKindToJSONTyped,
-} from './SceneKind';
+    DimensionKindFromJSON,
+    DimensionKindFromJSONTyped,
+    DimensionKindToJSON,
+    DimensionKindToJSONTyped,
+} from './DimensionKind';
 
 /**
  * The active item and selection metadata for cameras, scenes or timelines.
@@ -32,9 +32,9 @@ export interface ActiveItemResult {
      */
     activeCommands: boolean;
     /**
-     * The selected item's dimension (`scene2d`/`scene3d`), when applicable.
+     * The selected item's dimension (`2d`/`3d`), when applicable.
      */
-    dimension?: SceneKind | null;
+    dimension?: DimensionKind | null;
     /**
      * Whether an active item was found.
      */
@@ -90,7 +90,7 @@ export function ActiveItemResultFromJSONTyped(json: any, ignoreDiscriminator: bo
     return {
         
         'activeCommands': json['activeCommands'],
-        'dimension': json['dimension'] === undefined ? undefined : json['dimension'] === null ? null : SceneKindFromJSON(json['dimension']),
+        'dimension': json['dimension'] === undefined ? undefined : json['dimension'] === null ? null : DimensionKindFromJSON(json['dimension']),
         'found': json['found'],
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'kind': json['kind'],
@@ -118,7 +118,7 @@ export function ActiveItemResultToJSONTyped(value?: ActiveItemResult | null, ign
     return {
         
         'activeCommands': value['activeCommands'],
-        'dimension': SceneKindToJSON(value['dimension']),
+        'dimension': DimensionKindToJSON(value['dimension']),
         'found': value['found'],
         'index': value['index'],
         'kind': value['kind'],

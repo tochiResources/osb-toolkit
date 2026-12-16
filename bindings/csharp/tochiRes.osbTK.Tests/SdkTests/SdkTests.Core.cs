@@ -35,14 +35,14 @@ public partial class SdkTests
     [Fact]
     public void ExposesTheGeneratedSceneObjectAndTextSurfaces()
     {
-        SceneNodeValue sprite = Entry.Storyboarding.CreateStoryboard(sb =>
-            sb.CreateSprite(SceneKind.Scene3d, "sb/dot.png")
+        Node3d sprite = tochiRes.osbTK.Client.Runtime.Scene3d.CreateSprite(
+            new Sprite3dCreateOptions { TexturePath = "sb/dot.png", Origin = 4 }
         );
-        Assert.Equal(Node3dKind.Sprite, sprite.Node3d.Kind);
+        Assert.Equal(Node3dKind.Sprite, sprite.Kind);
         var scene = new Scene
         {
             Scene3d = new Scene3d(
-                nodes: new List<Node3d> { sprite.Node3d }
+                nodes: new List<Node3d> { sprite }
             ),
         };
         Storyboard storyboard = Entry.Storyboarding.CreateStoryboard(sb =>
@@ -140,9 +140,9 @@ public partial class SdkTests
         Assert.NotNull(indexed);
         Assert.NotNull(named);
         named.SetName("named-dot");
-        Client.Runtime.Sprite foundSprite = sb.GetSprite("named-dot");
-        Assert.Equal(1, foundSprite.SpriteIndex);
-        Assert.Equal(0, sb.GetSprite(0).SpriteIndex);
+        Assert.Equal(1, named.SpriteIndex);
+        Assert.NotNull(sb.CreateGroup("Effects"));
+        Assert.False(typeof(Client.Runtime.Generator).GetMethod("GetSprite") is not null);
     }
 
     [Fact]

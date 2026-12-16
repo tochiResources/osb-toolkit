@@ -1920,31 +1920,31 @@ func (a *GeneratorService) createAudioExecute(r GeneratorAPICreateAudioRequest) 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GeneratorAPICreateCameraRequest struct {
-	ctx                          context.Context
-	ApiService                   *GeneratorService
-	generatorCameraCreateRequest *GeneratorCameraCreateRequest
+type GeneratorAPICreateCamera2dRequest struct {
+	ctx                            context.Context
+	ApiService                     *GeneratorService
+	generatorCamera2dCreateRequest *GeneratorCamera2dCreateRequest
 }
 
-func (r GeneratorAPICreateCameraRequest) GeneratorCameraCreateRequest(generatorCameraCreateRequest GeneratorCameraCreateRequest) GeneratorAPICreateCameraRequest {
-	r.generatorCameraCreateRequest = &generatorCameraCreateRequest
+func (r GeneratorAPICreateCamera2dRequest) GeneratorCamera2dCreateRequest(generatorCamera2dCreateRequest GeneratorCamera2dCreateRequest) GeneratorAPICreateCamera2dRequest {
+	r.generatorCamera2dCreateRequest = &generatorCamera2dCreateRequest
 	return r
 }
 
-func (r GeneratorAPICreateCameraRequest) Execute() (*SceneCameraValue, *http.Response, error) {
-	return r.ApiService.createCameraExecute(r)
+func (r GeneratorAPICreateCamera2dRequest) Execute() (*Camera2d, *http.Response, error) {
+	return r.ApiService.createCamera2dExecute(r)
 }
 
 /*
-CreateCamera Create a 2D or 3D camera reference value for use in a scene.
+CreateCamera2d Create an empty 2D camera value for use in a scene.
 
-Create a 2D or 3D camera reference value for use in a scene.
+Create an empty 2D camera value for use in a scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPICreateCameraRequest
+	@return GeneratorAPICreateCamera2dRequest
 */
-func (a *GeneratorService) CreateCamera(ctx context.Context) GeneratorAPICreateCameraRequest {
-	return GeneratorAPICreateCameraRequest{
+func (a *GeneratorService) CreateCamera2d(ctx context.Context) GeneratorAPICreateCamera2dRequest {
+	return GeneratorAPICreateCamera2dRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -1952,27 +1952,27 @@ func (a *GeneratorService) CreateCamera(ctx context.Context) GeneratorAPICreateC
 
 // Execute executes the request
 //
-//	@return SceneCameraValue
-func (a *GeneratorService) createCameraExecute(r GeneratorAPICreateCameraRequest) (*SceneCameraValue, *http.Response, error) {
+//	@return Camera2d
+func (a *GeneratorService) createCamera2dExecute(r GeneratorAPICreateCamera2dRequest) (*Camera2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SceneCameraValue
+		localVarReturnValue *Camera2d
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateCamera")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateCamera2d")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/runtime/Generator.createCamera"
+	localVarPath := localBasePath + "/runtime/Generator.createCamera2d"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.generatorCameraCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("generatorCameraCreateRequest is required and must be specified")
+	if r.generatorCamera2dCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorCamera2dCreateRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1993,7 +1993,118 @@ func (a *GeneratorService) createCameraExecute(r GeneratorAPICreateCameraRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.generatorCameraCreateRequest
+	localVarPostBody = r.generatorCamera2dCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPICreateCamera3dRequest struct {
+	ctx                            context.Context
+	ApiService                     *GeneratorService
+	generatorCamera3dCreateRequest *GeneratorCamera3dCreateRequest
+}
+
+func (r GeneratorAPICreateCamera3dRequest) GeneratorCamera3dCreateRequest(generatorCamera3dCreateRequest GeneratorCamera3dCreateRequest) GeneratorAPICreateCamera3dRequest {
+	r.generatorCamera3dCreateRequest = &generatorCamera3dCreateRequest
+	return r
+}
+
+func (r GeneratorAPICreateCamera3dRequest) Execute() (*Camera3d, *http.Response, error) {
+	return r.ApiService.createCamera3dExecute(r)
+}
+
+/*
+CreateCamera3d Create an empty 3D camera value for use in a scene.
+
+Create an empty 3D camera value for use in a scene.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPICreateCamera3dRequest
+*/
+func (a *GeneratorService) CreateCamera3d(ctx context.Context) GeneratorAPICreateCamera3dRequest {
+	return GeneratorAPICreateCamera3dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera3d
+func (a *GeneratorService) createCamera3dExecute(r GeneratorAPICreateCamera3dRequest) (*Camera3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateCamera3d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.createCamera3d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorCamera3dCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorCamera3dCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorCamera3dCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2032,13 +2143,13 @@ func (a *GeneratorService) createCameraExecute(r GeneratorAPICreateCameraRequest
 }
 
 type GeneratorAPICreateGroupRequest struct {
-	ctx                   context.Context
-	ApiService            *GeneratorService
-	generatorGroupRequest *GeneratorGroupRequest
+	ctx                context.Context
+	ApiService         *GeneratorService
+	layerHandleRequest *LayerHandleRequest
 }
 
-func (r GeneratorAPICreateGroupRequest) GeneratorGroupRequest(generatorGroupRequest GeneratorGroupRequest) GeneratorAPICreateGroupRequest {
-	r.generatorGroupRequest = &generatorGroupRequest
+func (r GeneratorAPICreateGroupRequest) LayerHandleRequest(layerHandleRequest LayerHandleRequest) GeneratorAPICreateGroupRequest {
+	r.layerHandleRequest = &layerHandleRequest
 	return r
 }
 
@@ -2047,9 +2158,9 @@ func (r GeneratorAPICreateGroupRequest) Execute() (*LayerHandle, *http.Response,
 }
 
 /*
-CreateGroup Create an anonymous nested child group beneath the specified parent layer or group.
+CreateGroup Create an anonymous nested child group beneath a layer selected like getLayer.
 
-Create an anonymous nested child group beneath the specified parent layer or group.
+Create an anonymous nested child group beneath a layer selected like getLayer.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateGroupRequest
@@ -2082,8 +2193,8 @@ func (a *GeneratorService) createGroupExecute(r GeneratorAPICreateGroupRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.generatorGroupRequest == nil {
-		return localVarReturnValue, nil, reportError("generatorGroupRequest is required and must be specified")
+	if r.layerHandleRequest == nil {
+		return localVarReturnValue, nil, reportError("layerHandleRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2104,7 +2215,7 @@ func (a *GeneratorService) createGroupExecute(r GeneratorAPICreateGroupRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.generatorGroupRequest
+	localVarPostBody = r.layerHandleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2142,31 +2253,142 @@ func (a *GeneratorService) createGroupExecute(r GeneratorAPICreateGroupRequest) 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GeneratorAPICreateLineRequest struct {
+type GeneratorAPICreateNode2dRequest struct {
 	ctx                 context.Context
 	ApiService          *GeneratorService
-	line3dCreateRequest *Line3dCreateRequest
+	node2dCreateRequest *Node2dCreateRequest
 }
 
-func (r GeneratorAPICreateLineRequest) Line3dCreateRequest(line3dCreateRequest Line3dCreateRequest) GeneratorAPICreateLineRequest {
-	r.line3dCreateRequest = &line3dCreateRequest
+func (r GeneratorAPICreateNode2dRequest) Node2dCreateRequest(node2dCreateRequest Node2dCreateRequest) GeneratorAPICreateNode2dRequest {
+	r.node2dCreateRequest = &node2dCreateRequest
 	return r
 }
 
-func (r GeneratorAPICreateLineRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.createLineExecute(r)
+func (r GeneratorAPICreateNode2dRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.createNode2dExecute(r)
 }
 
 /*
-CreateLine Create a 3D line node referencing a line texture and optional thickness metadata.
+CreateNode2d Create an empty 2D group node with an optional layer and name.
 
-Create a 3D line node referencing a line texture and optional thickness metadata.
+Create an empty 2D group node with an optional layer and name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPICreateLineRequest
+	@return GeneratorAPICreateNode2dRequest
 */
-func (a *GeneratorService) CreateLine(ctx context.Context) GeneratorAPICreateLineRequest {
-	return GeneratorAPICreateLineRequest{
+func (a *GeneratorService) CreateNode2d(ctx context.Context) GeneratorAPICreateNode2dRequest {
+	return GeneratorAPICreateNode2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *GeneratorService) createNode2dExecute(r GeneratorAPICreateNode2dRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateNode2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.createNode2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.node2dCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.node2dCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPICreateNode3dRequest struct {
+	ctx                 context.Context
+	ApiService          *GeneratorService
+	node3dCreateRequest *Node3dCreateRequest
+}
+
+func (r GeneratorAPICreateNode3dRequest) Node3dCreateRequest(node3dCreateRequest Node3dCreateRequest) GeneratorAPICreateNode3dRequest {
+	r.node3dCreateRequest = &node3dCreateRequest
+	return r
+}
+
+func (r GeneratorAPICreateNode3dRequest) Execute() (*Node3d, *http.Response, error) {
+	return r.ApiService.createNode3dExecute(r)
+}
+
+/*
+CreateNode3d Create an empty 3D group node with an optional layer and name.
+
+Create an empty 3D group node with an optional layer and name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPICreateNode3dRequest
+*/
+func (a *GeneratorService) CreateNode3d(ctx context.Context) GeneratorAPICreateNode3dRequest {
+	return GeneratorAPICreateNode3dRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -2175,7 +2397,7 @@ func (a *GeneratorService) CreateLine(ctx context.Context) GeneratorAPICreateLin
 // Execute executes the request
 //
 //	@return Node3d
-func (a *GeneratorService) createLineExecute(r GeneratorAPICreateLineRequest) (*Node3d, *http.Response, error) {
+func (a *GeneratorService) createNode3dExecute(r GeneratorAPICreateNode3dRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -2183,18 +2405,18 @@ func (a *GeneratorService) createLineExecute(r GeneratorAPICreateLineRequest) (*
 		localVarReturnValue *Node3d
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateLine")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateNode3d")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/runtime/Generator.createLine"
+	localVarPath := localBasePath + "/runtime/Generator.createNode3d"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.line3dCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("line3dCreateRequest is required and must be specified")
+	if r.node3dCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("node3dCreateRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2215,7 +2437,7 @@ func (a *GeneratorService) createLineExecute(r GeneratorAPICreateLineRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.line3dCreateRequest
+	localVarPostBody = r.node3dCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2253,253 +2475,31 @@ func (a *GeneratorService) createLineExecute(r GeneratorAPICreateLineRequest) (*
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GeneratorAPICreateMeshRequest struct {
-	ctx                 context.Context
-	ApiService          *GeneratorService
-	mesh3dCreateRequest *Mesh3dCreateRequest
-}
-
-func (r GeneratorAPICreateMeshRequest) Mesh3dCreateRequest(mesh3dCreateRequest Mesh3dCreateRequest) GeneratorAPICreateMeshRequest {
-	r.mesh3dCreateRequest = &mesh3dCreateRequest
-	return r
-}
-
-func (r GeneratorAPICreateMeshRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.createMeshExecute(r)
-}
-
-/*
-CreateMesh Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPICreateMeshRequest
-*/
-func (a *GeneratorService) CreateMesh(ctx context.Context) GeneratorAPICreateMeshRequest {
-	return GeneratorAPICreateMeshRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Node3d
-func (a *GeneratorService) createMeshExecute(r GeneratorAPICreateMeshRequest) (*Node3d, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Node3d
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateMesh")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Generator.createMesh"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.mesh3dCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("mesh3dCreateRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.mesh3dCreateRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type GeneratorAPICreateNodeRequest struct {
-	ctx                        context.Context
-	ApiService                 *GeneratorService
-	generatorNodeCreateRequest *GeneratorNodeCreateRequest
-}
-
-func (r GeneratorAPICreateNodeRequest) GeneratorNodeCreateRequest(generatorNodeCreateRequest GeneratorNodeCreateRequest) GeneratorAPICreateNodeRequest {
-	r.generatorNodeCreateRequest = &generatorNodeCreateRequest
-	return r
-}
-
-func (r GeneratorAPICreateNodeRequest) Execute() (*SceneNodeValue, *http.Response, error) {
-	return r.ApiService.createNodeExecute(r)
-}
-
-/*
-CreateNode Create a 2D or 3D scene node value of the requested dimension.
-
-Create a 2D or 3D scene node value of the requested dimension.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPICreateNodeRequest
-*/
-func (a *GeneratorService) CreateNode(ctx context.Context) GeneratorAPICreateNodeRequest {
-	return GeneratorAPICreateNodeRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return SceneNodeValue
-func (a *GeneratorService) createNodeExecute(r GeneratorAPICreateNodeRequest) (*SceneNodeValue, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *SceneNodeValue
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateNode")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Generator.createNode"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.generatorNodeCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("generatorNodeCreateRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.generatorNodeCreateRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type GeneratorAPICreateSceneRequest struct {
+type GeneratorAPICreateScene2dRequest struct {
 	ctx                context.Context
 	ApiService         *GeneratorService
 	sceneCreateRequest *SceneCreateRequest
 }
 
-func (r GeneratorAPICreateSceneRequest) SceneCreateRequest(sceneCreateRequest SceneCreateRequest) GeneratorAPICreateSceneRequest {
+func (r GeneratorAPICreateScene2dRequest) SceneCreateRequest(sceneCreateRequest SceneCreateRequest) GeneratorAPICreateScene2dRequest {
 	r.sceneCreateRequest = &sceneCreateRequest
 	return r
 }
 
-func (r GeneratorAPICreateSceneRequest) Execute() (*Scene, *http.Response, error) {
-	return r.ApiService.createSceneExecute(r)
+func (r GeneratorAPICreateScene2dRequest) Execute() (*Scene2d, *http.Response, error) {
+	return r.ApiService.createScene2dExecute(r)
 }
 
 /*
-CreateScene Create an empty 2D or 3D scene value for building a baked storyboard.
+CreateScene2d Create an empty 2D scene value for building a baked storyboard.
 
-Create an empty 2D or 3D scene value for building a baked storyboard.
+Create an empty 2D scene value for building a baked storyboard.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPICreateSceneRequest
+	@return GeneratorAPICreateScene2dRequest
 */
-func (a *GeneratorService) CreateScene(ctx context.Context) GeneratorAPICreateSceneRequest {
-	return GeneratorAPICreateSceneRequest{
+func (a *GeneratorService) CreateScene2d(ctx context.Context) GeneratorAPICreateScene2dRequest {
+	return GeneratorAPICreateScene2dRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -2507,21 +2507,21 @@ func (a *GeneratorService) CreateScene(ctx context.Context) GeneratorAPICreateSc
 
 // Execute executes the request
 //
-//	@return Scene
-func (a *GeneratorService) createSceneExecute(r GeneratorAPICreateSceneRequest) (*Scene, *http.Response, error) {
+//	@return Scene2d
+func (a *GeneratorService) createScene2dExecute(r GeneratorAPICreateScene2dRequest) (*Scene2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Scene
+		localVarReturnValue *Scene2d
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateScene")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateScene2d")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/runtime/Generator.createScene"
+	localVarPath := localBasePath + "/runtime/Generator.createScene2d"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2586,31 +2586,31 @@ func (a *GeneratorService) createSceneExecute(r GeneratorAPICreateSceneRequest) 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GeneratorAPICreateSpriteRequest struct {
-	ctx                          context.Context
-	ApiService                   *GeneratorService
-	generatorSpriteCreateRequest *GeneratorSpriteCreateRequest
+type GeneratorAPICreateScene3dRequest struct {
+	ctx                context.Context
+	ApiService         *GeneratorService
+	sceneCreateRequest *SceneCreateRequest
 }
 
-func (r GeneratorAPICreateSpriteRequest) GeneratorSpriteCreateRequest(generatorSpriteCreateRequest GeneratorSpriteCreateRequest) GeneratorAPICreateSpriteRequest {
-	r.generatorSpriteCreateRequest = &generatorSpriteCreateRequest
+func (r GeneratorAPICreateScene3dRequest) SceneCreateRequest(sceneCreateRequest SceneCreateRequest) GeneratorAPICreateScene3dRequest {
+	r.sceneCreateRequest = &sceneCreateRequest
 	return r
 }
 
-func (r GeneratorAPICreateSpriteRequest) Execute() (*SceneNodeValue, *http.Response, error) {
-	return r.ApiService.createSpriteExecute(r)
+func (r GeneratorAPICreateScene3dRequest) Execute() (*Scene3d, *http.Response, error) {
+	return r.ApiService.createScene3dExecute(r)
 }
 
 /*
-CreateSprite Create a 2D or 3D sprite node value of the requested dimension.
+CreateScene3d Create an empty 3D scene value for building a baked storyboard.
 
-Create a 2D or 3D sprite node value of the requested dimension.
+Create an empty 3D scene value for building a baked storyboard.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPICreateSpriteRequest
+	@return GeneratorAPICreateScene3dRequest
 */
-func (a *GeneratorService) CreateSprite(ctx context.Context) GeneratorAPICreateSpriteRequest {
-	return GeneratorAPICreateSpriteRequest{
+func (a *GeneratorService) CreateScene3d(ctx context.Context) GeneratorAPICreateScene3dRequest {
+	return GeneratorAPICreateScene3dRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -2618,27 +2618,27 @@ func (a *GeneratorService) CreateSprite(ctx context.Context) GeneratorAPICreateS
 
 // Execute executes the request
 //
-//	@return SceneNodeValue
-func (a *GeneratorService) createSpriteExecute(r GeneratorAPICreateSpriteRequest) (*SceneNodeValue, *http.Response, error) {
+//	@return Scene3d
+func (a *GeneratorService) createScene3dExecute(r GeneratorAPICreateScene3dRequest) (*Scene3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SceneNodeValue
+		localVarReturnValue *Scene3d
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateSprite")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateScene3d")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/runtime/Generator.createSprite"
+	localVarPath := localBasePath + "/runtime/Generator.createScene3d"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.generatorSpriteCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("generatorSpriteCreateRequest is required and must be specified")
+	if r.sceneCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("sceneCreateRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2659,7 +2659,7 @@ func (a *GeneratorService) createSpriteExecute(r GeneratorAPICreateSpriteRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.generatorSpriteCreateRequest
+	localVarPostBody = r.sceneCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2771,117 +2771,6 @@ func (a *GeneratorService) createTimelineExecute(r GeneratorAPICreateTimelineReq
 	}
 	// body params
 	localVarPostBody = r.generatorTimelineCreateRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type GeneratorAPICreateTriangleRequest struct {
-	ctx                     context.Context
-	ApiService              *GeneratorService
-	triangle3dCreateRequest *Triangle3dCreateRequest
-}
-
-func (r GeneratorAPICreateTriangleRequest) Triangle3dCreateRequest(triangle3dCreateRequest Triangle3dCreateRequest) GeneratorAPICreateTriangleRequest {
-	r.triangle3dCreateRequest = &triangle3dCreateRequest
-	return r
-}
-
-func (r GeneratorAPICreateTriangleRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.createTriangleExecute(r)
-}
-
-/*
-CreateTriangle Create a 3D triangle node referencing a triangle texture.
-
-Create a 3D triangle node referencing a triangle texture.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPICreateTriangleRequest
-*/
-func (a *GeneratorService) CreateTriangle(ctx context.Context) GeneratorAPICreateTriangleRequest {
-	return GeneratorAPICreateTriangleRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Node3d
-func (a *GeneratorService) createTriangleExecute(r GeneratorAPICreateTriangleRequest) (*Node3d, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Node3d
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateTriangle")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Generator.createTriangle"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.triangle3dCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("triangle3dCreateRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.triangle3dCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3574,6 +3463,228 @@ func (a *GeneratorService) getCameraExecute(r GeneratorAPIGetCameraRequest) (*Sc
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type GeneratorAPIGetCamera2dRequest struct {
+	ctx                    context.Context
+	ApiService             *GeneratorService
+	generatorObjectRequest *GeneratorObjectRequest
+}
+
+func (r GeneratorAPIGetCamera2dRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetCamera2dRequest {
+	r.generatorObjectRequest = &generatorObjectRequest
+	return r
+}
+
+func (r GeneratorAPIGetCamera2dRequest) Execute() (*Camera2d, *http.Response, error) {
+	return r.ApiService.getCamera2dExecute(r)
+}
+
+/*
+GetCamera2d Find a 2D generator or scene camera by index or name.
+
+Find a 2D generator or scene camera by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIGetCamera2dRequest
+*/
+func (a *GeneratorService) GetCamera2d(ctx context.Context) GeneratorAPIGetCamera2dRequest {
+	return GeneratorAPIGetCamera2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera2d
+func (a *GeneratorService) getCamera2dExecute(r GeneratorAPIGetCamera2dRequest) (*Camera2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetCamera2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.getCamera2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorObjectRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorObjectRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorObjectRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPIGetCamera3dRequest struct {
+	ctx                    context.Context
+	ApiService             *GeneratorService
+	generatorObjectRequest *GeneratorObjectRequest
+}
+
+func (r GeneratorAPIGetCamera3dRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetCamera3dRequest {
+	r.generatorObjectRequest = &generatorObjectRequest
+	return r
+}
+
+func (r GeneratorAPIGetCamera3dRequest) Execute() (*Camera3d, *http.Response, error) {
+	return r.ApiService.getCamera3dExecute(r)
+}
+
+/*
+GetCamera3d Find a 3D generator or scene camera by index or name.
+
+Find a 3D generator or scene camera by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIGetCamera3dRequest
+*/
+func (a *GeneratorService) GetCamera3d(ctx context.Context) GeneratorAPIGetCamera3dRequest {
+	return GeneratorAPIGetCamera3dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera3d
+func (a *GeneratorService) getCamera3dExecute(r GeneratorAPIGetCamera3dRequest) (*Camera3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetCamera3d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.getCamera3d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorObjectRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorObjectRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorObjectRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GeneratorAPIGetFftRequest struct {
 	ctx           context.Context
 	ApiService    *GeneratorService
@@ -3796,6 +3907,117 @@ func (a *GeneratorService) getFftFrequencyExecute(r GeneratorAPIGetFftFrequencyR
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type GeneratorAPIGetGroupRequest struct {
+	ctx                    context.Context
+	ApiService             *GeneratorService
+	generatorObjectRequest *GeneratorObjectRequest
+}
+
+func (r GeneratorAPIGetGroupRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetGroupRequest {
+	r.generatorObjectRequest = &generatorObjectRequest
+	return r
+}
+
+func (r GeneratorAPIGetGroupRequest) Execute() (*LayerHandle, *http.Response, error) {
+	return r.ApiService.getGroupExecute(r)
+}
+
+/*
+GetGroup Find a storyboard group by index or name.
+
+Find a storyboard group by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIGetGroupRequest
+*/
+func (a *GeneratorService) GetGroup(ctx context.Context) GeneratorAPIGetGroupRequest {
+	return GeneratorAPIGetGroupRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LayerHandle
+func (a *GeneratorService) getGroupExecute(r GeneratorAPIGetGroupRequest) (*LayerHandle, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LayerHandle
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetGroup")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.getGroup"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorObjectRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorObjectRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorObjectRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GeneratorAPIGetLayerRequest struct {
 	ctx                context.Context
 	ApiService         *GeneratorService
@@ -3870,117 +4092,6 @@ func (a *GeneratorService) getLayerExecute(r GeneratorAPIGetLayerRequest) (*Laye
 	}
 	// body params
 	localVarPostBody = r.layerHandleRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type GeneratorAPIGetLineRequest struct {
-	ctx                    context.Context
-	ApiService             *GeneratorService
-	generatorObjectRequest *GeneratorObjectRequest
-}
-
-func (r GeneratorAPIGetLineRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetLineRequest {
-	r.generatorObjectRequest = &generatorObjectRequest
-	return r
-}
-
-func (r GeneratorAPIGetLineRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.getLineExecute(r)
-}
-
-/*
-GetLine Find a created or scene-contained line node by index or name.
-
-Find a created or scene-contained line node by index or name.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPIGetLineRequest
-*/
-func (a *GeneratorService) GetLine(ctx context.Context) GeneratorAPIGetLineRequest {
-	return GeneratorAPIGetLineRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Node3d
-func (a *GeneratorService) getLineExecute(r GeneratorAPIGetLineRequest) (*Node3d, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Node3d
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetLine")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Generator.getLine"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.generatorObjectRequest == nil {
-		return localVarReturnValue, nil, reportError("generatorObjectRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.generatorObjectRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4129,31 +4240,31 @@ func (a *GeneratorService) getMapsetBitmapExecute(r GeneratorAPIGetMapsetBitmapR
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GeneratorAPIGetMeshRequest struct {
+type GeneratorAPIGetNodeRequest struct {
 	ctx                    context.Context
 	ApiService             *GeneratorService
 	generatorObjectRequest *GeneratorObjectRequest
 }
 
-func (r GeneratorAPIGetMeshRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetMeshRequest {
+func (r GeneratorAPIGetNodeRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetNodeRequest {
 	r.generatorObjectRequest = &generatorObjectRequest
 	return r
 }
 
-func (r GeneratorAPIGetMeshRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.getMeshExecute(r)
+func (r GeneratorAPIGetNodeRequest) Execute() (*Node3d, *http.Response, error) {
+	return r.ApiService.getNodeExecute(r)
 }
 
 /*
-GetMesh Find a created or scene-contained mesh node by index or name.
+GetNode Find a generator or scene node by index or name.
 
-Find a created or scene-contained mesh node by index or name.
+Find a generator or scene node by index or name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPIGetMeshRequest
+	@return GeneratorAPIGetNodeRequest
 */
-func (a *GeneratorService) GetMesh(ctx context.Context) GeneratorAPIGetMeshRequest {
-	return GeneratorAPIGetMeshRequest{
+func (a *GeneratorService) GetNode(ctx context.Context) GeneratorAPIGetNodeRequest {
+	return GeneratorAPIGetNodeRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -4162,7 +4273,7 @@ func (a *GeneratorService) GetMesh(ctx context.Context) GeneratorAPIGetMeshReque
 // Execute executes the request
 //
 //	@return Node3d
-func (a *GeneratorService) getMeshExecute(r GeneratorAPIGetMeshRequest) (*Node3d, *http.Response, error) {
+func (a *GeneratorService) getNodeExecute(r GeneratorAPIGetNodeRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -4170,12 +4281,234 @@ func (a *GeneratorService) getMeshExecute(r GeneratorAPIGetMeshRequest) (*Node3d
 		localVarReturnValue *Node3d
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetMesh")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetNode")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/runtime/Generator.getMesh"
+	localVarPath := localBasePath + "/runtime/Generator.getNode"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorObjectRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorObjectRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorObjectRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPIGetNode2dRequest struct {
+	ctx                    context.Context
+	ApiService             *GeneratorService
+	generatorObjectRequest *GeneratorObjectRequest
+}
+
+func (r GeneratorAPIGetNode2dRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetNode2dRequest {
+	r.generatorObjectRequest = &generatorObjectRequest
+	return r
+}
+
+func (r GeneratorAPIGetNode2dRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.getNode2dExecute(r)
+}
+
+/*
+GetNode2d Find a generator or 2D scene node by index or name.
+
+Find a generator or 2D scene node by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIGetNode2dRequest
+*/
+func (a *GeneratorService) GetNode2d(ctx context.Context) GeneratorAPIGetNode2dRequest {
+	return GeneratorAPIGetNode2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *GeneratorService) getNode2dExecute(r GeneratorAPIGetNode2dRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetNode2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.getNode2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorObjectRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorObjectRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorObjectRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPIGetNode3dRequest struct {
+	ctx                    context.Context
+	ApiService             *GeneratorService
+	generatorObjectRequest *GeneratorObjectRequest
+}
+
+func (r GeneratorAPIGetNode3dRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetNode3dRequest {
+	r.generatorObjectRequest = &generatorObjectRequest
+	return r
+}
+
+func (r GeneratorAPIGetNode3dRequest) Execute() (*Node3d, *http.Response, error) {
+	return r.ApiService.getNode3dExecute(r)
+}
+
+/*
+GetNode3d Find a generator or 3D scene node by index or name.
+
+Find a generator or 3D scene node by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIGetNode3dRequest
+*/
+func (a *GeneratorService) GetNode3d(ctx context.Context) GeneratorAPIGetNode3dRequest {
+	return GeneratorAPIGetNode3dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node3d
+func (a *GeneratorService) getNode3dExecute(r GeneratorAPIGetNode3dRequest) (*Node3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetNode3d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.getNode3d"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -4462,31 +4795,31 @@ func (a *GeneratorService) getSceneExecute(r GeneratorAPIGetSceneRequest) (*Scen
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GeneratorAPIGetSpriteRequest struct {
+type GeneratorAPIGetWorldRequest struct {
 	ctx                    context.Context
 	ApiService             *GeneratorService
 	generatorObjectRequest *GeneratorObjectRequest
 }
 
-func (r GeneratorAPIGetSpriteRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetSpriteRequest {
+func (r GeneratorAPIGetWorldRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetWorldRequest {
 	r.generatorObjectRequest = &generatorObjectRequest
 	return r
 }
 
-func (r GeneratorAPIGetSpriteRequest) Execute() (*Handle, *http.Response, error) {
-	return r.ApiService.getSpriteExecute(r)
+func (r GeneratorAPIGetWorldRequest) Execute() (*World, *http.Response, error) {
+	return r.ApiService.getWorldExecute(r)
 }
 
 /*
-GetSprite Find a storyboard sprite by global index or name across all layers.
+GetWorld Find the generator runtime's world by index or name.
 
-Find a storyboard sprite by global index or name across all layers.
+Find the generator runtime's world by index or name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPIGetSpriteRequest
+	@return GeneratorAPIGetWorldRequest
 */
-func (a *GeneratorService) GetSprite(ctx context.Context) GeneratorAPIGetSpriteRequest {
-	return GeneratorAPIGetSpriteRequest{
+func (a *GeneratorService) GetWorld(ctx context.Context) GeneratorAPIGetWorldRequest {
+	return GeneratorAPIGetWorldRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -4494,132 +4827,21 @@ func (a *GeneratorService) GetSprite(ctx context.Context) GeneratorAPIGetSpriteR
 
 // Execute executes the request
 //
-//	@return Handle
-func (a *GeneratorService) getSpriteExecute(r GeneratorAPIGetSpriteRequest) (*Handle, *http.Response, error) {
+//	@return World
+func (a *GeneratorService) getWorldExecute(r GeneratorAPIGetWorldRequest) (*World, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Handle
+		localVarReturnValue *World
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetSprite")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetWorld")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/runtime/Generator.getSprite"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.generatorObjectRequest == nil {
-		return localVarReturnValue, nil, reportError("generatorObjectRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.generatorObjectRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type GeneratorAPIGetTriangleRequest struct {
-	ctx                    context.Context
-	ApiService             *GeneratorService
-	generatorObjectRequest *GeneratorObjectRequest
-}
-
-func (r GeneratorAPIGetTriangleRequest) GeneratorObjectRequest(generatorObjectRequest GeneratorObjectRequest) GeneratorAPIGetTriangleRequest {
-	r.generatorObjectRequest = &generatorObjectRequest
-	return r
-}
-
-func (r GeneratorAPIGetTriangleRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.getTriangleExecute(r)
-}
-
-/*
-GetTriangle Find a created or scene-contained triangle node by index or name.
-
-Find a created or scene-contained triangle node by index or name.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPIGetTriangleRequest
-*/
-func (a *GeneratorService) GetTriangle(ctx context.Context) GeneratorAPIGetTriangleRequest {
-	return GeneratorAPIGetTriangleRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Node3d
-func (a *GeneratorService) getTriangleExecute(r GeneratorAPIGetTriangleRequest) (*Node3d, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Node3d
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetTriangle")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Generator.getTriangle"
+	localVarPath := localBasePath + "/runtime/Generator.getWorld"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

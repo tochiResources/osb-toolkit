@@ -137,6 +137,7 @@ from osbtk.models.diagnostic_code import DiagnosticCode
 from osbtk.models.diagnostic_report import DiagnosticReport
 from osbtk.models.diagnostic_severity import DiagnosticSeverity
 from osbtk.models.difficulty_range_request import DifficultyRangeRequest
+from osbtk.models.dimension_kind import DimensionKind
 from osbtk.models.easing import Easing
 from osbtk.models.easing_amplify_bezier_request import EasingAmplifyBezierRequest
 from osbtk.models.easing_amplify_easing_request import EasingAmplifyEasingRequest
@@ -175,15 +176,13 @@ from osbtk.models.frame_result import FrameResult
 from osbtk.models.generated_sprite_output import GeneratedSpriteOutput
 from osbtk.models.generator_assign_difficulty_request import GeneratorAssignDifficultyRequest
 from osbtk.models.generator_assign_mapset_request import GeneratorAssignMapsetRequest
-from osbtk.models.generator_camera_create_request import GeneratorCameraCreateRequest
+from osbtk.models.generator_camera2d_create_request import GeneratorCamera2dCreateRequest
+from osbtk.models.generator_camera3d_create_request import GeneratorCamera3dCreateRequest
 from osbtk.models.generator_context_info import GeneratorContextInfo
 from osbtk.models.generator_context_request import GeneratorContextRequest
-from osbtk.models.generator_group_request import GeneratorGroupRequest
-from osbtk.models.generator_node_create_request import GeneratorNodeCreateRequest
 from osbtk.models.generator_object_request import GeneratorObjectRequest
 from osbtk.models.generator_select_difficulty_request import GeneratorSelectDifficultyRequest
 from osbtk.models.generator_select_mapset_request import GeneratorSelectMapsetRequest
-from osbtk.models.generator_sprite_create_request import GeneratorSpriteCreateRequest
 from osbtk.models.generator_timeline_create_request import GeneratorTimelineCreateRequest
 from osbtk.models.generator_timeline_info_request import GeneratorTimelineInfoRequest
 from osbtk.models.generator_timeline_select_request import GeneratorTimelineSelectRequest
@@ -373,9 +372,7 @@ from osbtk.models.scene3d_time_range_result import Scene3dTimeRangeResult
 from osbtk.models.scene_camera_value import SceneCameraValue
 from osbtk.models.scene_create_request import SceneCreateRequest
 from osbtk.models.scene_generate_request import SceneGenerateRequest
-from osbtk.models.scene_kind import SceneKind
 from osbtk.models.scene_list_result import SceneListResult
-from osbtk.models.scene_node_value import SceneNodeValue
 from osbtk.models.seed_result import SeedResult
 from osbtk.models.shape import Shape
 from osbtk.models.shape_kind import ShapeKind
@@ -384,6 +381,8 @@ from osbtk.models.simplify_request import SimplifyRequest
 from osbtk.models.slider_data import SliderData
 from osbtk.models.sorter_type import SorterType
 from osbtk.models.sprite2d import Sprite2d
+from osbtk.models.sprite2d_create_request import Sprite2dCreateRequest
+from osbtk.models.sprite3d_create_request import Sprite3dCreateRequest
 from osbtk.models.sprite_bounds_request import SpriteBoundsRequest
 from osbtk.models.sprite_clear_commands_request import SpriteClearCommandsRequest
 from osbtk.models.sprite_clear_request import SpriteClearRequest

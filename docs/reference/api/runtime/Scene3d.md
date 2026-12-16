@@ -157,8 +157,31 @@ A `Node3d.create` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
+| `layer` | `Layer | OsbLayer | string | null` | no | The target layer: an osu! layer assignment or a storyboard layer handle. |
 | `name` | `string | null` | no | A label for debugging. |
+
+### `createSprite`
+
+Create a 3D sprite node value with a texture path, origin and optional name.
+
+```ts
+static createSprite(texturePath: string): Node3d
+static createSprite(texturePath: string, additive: boolean | null): Node3d
+static createSprite(texturePath: string, additive: boolean | null, name: string | null): Node3d
+static createSprite(texturePath: string, additive: boolean | null, name: string | null, origin: number | null): Node3d
+static createSprite(options: Sprite3dCreateOptions): Node3d
+```
+
+**Options — `Sprite3dCreateOptions`**
+
+Create a 3D sprite node value.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The sprite texture path. |
+| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
+| `name` | `string | null` | no | An optional sprite node name for generator lookups. |
+| `origin` | `number | null` | no | The 3D anchor origin id (`0..8`). |
 
 ### `createTriangle`
 

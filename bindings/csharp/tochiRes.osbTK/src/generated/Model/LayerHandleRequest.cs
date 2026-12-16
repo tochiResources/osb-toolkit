@@ -45,11 +45,13 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="LayerHandleRequest" /> class.
         /// </summary>
         /// <param name="index">The layer index to look up, optionally constrained by &#x60;osbLayer&#x60;..</param>
+        /// <param name="layerHandle">An already-resolved layer handle supplied by clients when binding a layer value..</param>
         /// <param name="name">The layer name. When supplied without an index, the layer is created on first use..</param>
         /// <param name="osbLayer">The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;..</param>
-        public LayerHandleRequest(int? index = default, string name = default, OsbLayer? osbLayer = default)
+        public LayerHandleRequest(int? index = default, int? layerHandle = default, string name = default, OsbLayer? osbLayer = default)
         {
             this.Index = index;
+            this.LayerHandle = layerHandle;
             this.Name = name;
             this.OsbLayer = osbLayer;
         }
@@ -60,6 +62,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The layer index to look up, optionally constrained by &#x60;osbLayer&#x60;.</value>
         [DataMember(Name = "index", EmitDefaultValue = true)]
         public int? Index { get; set; }
+
+        /// <summary>
+        /// An already-resolved layer handle supplied by clients when binding a layer value.
+        /// </summary>
+        /// <value>An already-resolved layer handle supplied by clients when binding a layer value.</value>
+        [DataMember(Name = "layerHandle", EmitDefaultValue = true)]
+        public int? LayerHandle { get; set; }
 
         /// <summary>
         /// The layer name. When supplied without an index, the layer is created on first use.
@@ -77,6 +86,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class LayerHandleRequest {\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
+            sb.Append("  LayerHandle: ").Append(LayerHandle).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  OsbLayer: ").Append(OsbLayer).Append("\n");
             sb.Append("}\n");
@@ -103,6 +113,12 @@ namespace tochiRes.osbTK.Model
             if (this.Index < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+            }
+
+            // LayerHandle (int?) minimum
+            if (this.LayerHandle < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for LayerHandle, must be a value greater than or equal to 0.", new [] { "LayerHandle" });
             }
 
             yield break;

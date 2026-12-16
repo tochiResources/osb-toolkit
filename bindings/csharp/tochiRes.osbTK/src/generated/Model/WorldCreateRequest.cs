@@ -40,14 +40,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>Optionally create an initial empty scene of this dimension in the world.</value>
         [DataMember(Name = "kind", EmitDefaultValue = true)]
-        public SceneKind? Kind { get; set; }
+        public DimensionKind? Kind { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="WorldCreateRequest" /> class.
         /// </summary>
         /// <param name="kind">Optionally create an initial empty scene of this dimension in the world..</param>
         /// <param name="name">An optional label for the world..</param>
         /// <param name="space">The world space configuration..</param>
-        public WorldCreateRequest(SceneKind? kind = default, string name = default, WorldSpace space = default)
+        public WorldCreateRequest(DimensionKind? kind = default, string name = default, WorldSpace space = default)
         {
             this.Kind = kind;
             this.Name = name;

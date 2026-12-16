@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.SceneKind;
+import moe.tochi.osbtk.model.DimensionKind;
 import moe.tochi.osbtk.model.WorldSpace;
 import java.util.List;
 
@@ -11,7 +11,7 @@ public final class WorldCreateOptions {
     /**
      * Optionally create an initial empty scene of this dimension in the world.
      */
-    public final SceneKind kind;
+    public final DimensionKind kind;
     /**
      * An optional label for the world.
      */
@@ -40,14 +40,14 @@ public final class WorldCreateOptions {
      * Builder for {@link WorldCreateOptions}.
      */
     public static final class Builder {
-        private SceneKind kind;
+        private DimensionKind kind;
         private String name;
         private WorldSpace space;
 
         /**
          * Optionally create an initial empty scene of this dimension in the world.
          */
-        public Builder kind(SceneKind value) {
+        public Builder kind(DimensionKind value) {
             this.kind = value;
             return this;
         }

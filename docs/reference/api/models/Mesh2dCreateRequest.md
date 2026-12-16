@@ -1,4 +1,4 @@
-> osbClient SDK type: `Mesh2dCreateOptions` ([`Mesh2d`](../runtime/Mesh2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Mesh2dCreateOptions` ([`Mesh2d`](../runtime/Mesh2d.md), [`Scene2d`](../runtime/Scene2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Mesh2dCreateRequest
 ## Properties

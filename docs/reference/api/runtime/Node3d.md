@@ -43,7 +43,7 @@ A `Node3d.create` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
+| `layer` | `Layer | OsbLayer | string | null` | no | The target layer: an osu! layer assignment or a storyboard layer handle. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `timeRange`

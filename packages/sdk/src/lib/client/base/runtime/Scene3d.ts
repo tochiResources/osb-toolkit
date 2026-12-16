@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import type { Layer } from '../../runtime/Layer';
 import type { Scene3dAPI } from '../../../api/Scene3dAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { BakedStoryboard } from '../../../models/BakedStoryboard';
@@ -9,8 +10,8 @@ import type { OsbLayer } from '../../../models/OsbLayer';
 import type { Scene3d as Scene3dModel } from '../../../models/Scene3d';
 import type { Scene3dTimeRangeResult } from '../../../models/Scene3dTimeRangeResult';
 import type { TimelineContext } from '../../../models/TimelineContext';
-import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions } from '../../options';
-import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dActiveCameraOptions, isScene3dAddCameraOptions, isScene3dAddChildOptions, isScene3dAddTimelineOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isTriangle3dCreateOptions } from '../../options';
+import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions } from '../../options';
+import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dActiveCameraOptions, isScene3dAddCameraOptions, isScene3dAddChildOptions, isScene3dAddTimelineOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isSprite3dCreateOptions, isTriangle3dCreateOptions } from '../../options';
 
 /**
  * The stateless osbClient `Scene3d` base client.
@@ -299,20 +300,20 @@ export class Scene3d {
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
      * @returns A new 3D node
      */
-    static async createNode(layer: OsbLayer | null): Promise<Node3d>;
+    static async createNode(layer: Layer | OsbLayer | string | null): Promise<Node3d>;
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
      * @returns A new 3D node
      */
-    static async createNode(layer: OsbLayer | null, name: string | null): Promise<Node3d>;
+    static async createNode(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node3d>;
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
@@ -328,11 +329,78 @@ export class Scene3d {
      *
      * @returns A new 3D node
      */
-    static async createNode(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3d> {
+    static async createNode(optionsOrLayer?: Node3dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node3d> {
         const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
-        return this.api.createNode(options);
+        return this.api.createNode((() => {
+            const layerValue = (options as Node3dCreateOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as Node3dCreateOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<Scene3dAPI['createNode']>[0];
+            }
+            return options as unknown as Parameters<Scene3dAPI['createNode']>[0];
+        })());
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @returns A new 3D sprite node
+     */
+    static async createSprite(texturePath: string): Promise<Node3d>;
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @returns A new 3D sprite node
+     */
+    static async createSprite(texturePath: string, additive: boolean | null): Promise<Node3d>;
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @returns A new 3D sprite node
+     */
+    static async createSprite(texturePath: string, additive: boolean | null, name: string | null): Promise<Node3d>;
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 3D anchor origin id (`0..8`).
+     *
+     * @returns A new 3D sprite node
+     */
+    static async createSprite(texturePath: string, additive: boolean | null, name: string | null, origin: number | null): Promise<Node3d>;
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param options Create a 3D sprite node value.
+     *
+     * @returns A new 3D sprite node
+     */
+    static async createSprite(options: Sprite3dCreateOptions): Promise<Node3d>;
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param options Create a 3D sprite node value.
+     *
+     * @returns A new 3D sprite node
+     */
+    static async createSprite(optionsOrTexturePath?: Sprite3dCreateOptions | string, additive?: boolean | null, name?: string | null, origin?: number | null): Promise<Node3d> {
+        const options: Sprite3dCreateOptions = isSprite3dCreateOptions(optionsOrTexturePath)
+            ? optionsOrTexturePath
+            : ({ texturePath: optionsOrTexturePath, additive: additive, name: name, origin: origin } as Sprite3dCreateOptions);
+        return this.api.createSprite(options);
     }
 
     /**

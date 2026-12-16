@@ -114,16 +114,16 @@ func TestScene2dValueOps(t *testing.T) {
 		t.Fatal(err)
 	}
 	origin := osbtk.OSBORIGIN_CENTRE
-	sprite, _, err := sb.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
-		Dimension:   osbtk.SCENEKIND_SCENE2D,
+	sprite, _, err := client.Scene2d.CreateSprite(ctx, osbClient.Sprite2dCreateOptions{
 		TexturePath: "sb/dot.png",
 		Origin:      &origin,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
+	_ = sb
 	scene, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
-		Child: sprite.GetNode2d(),
+		Child: *sprite,
 		Scene: osbtk.Scene2d{Root: root},
 	})
 	if err != nil {

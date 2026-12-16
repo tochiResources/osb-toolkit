@@ -333,12 +333,15 @@ function csharpGroupExtras(): string {
 }
 
 const csharpGeneratorGetterNames = new Set([
-  'getSprite',
-  'getLine',
-  'getTriangle',
-  'getMesh',
+  'getWorld',
+  'getGroup',
+  'getNode',
+  'getNode2d',
+  'getNode3d',
   'getScene',
   'getCamera',
+  'getCamera2d',
+  'getCamera3d',
 ]);
 
 function csharpGeneratorGetterMethod(
@@ -348,7 +351,12 @@ function csharpGeneratorGetterMethod(
   clientType: (name: string) => string = name => name
 ): string | undefined {
   if (tag !== 'Generator') return undefined;
-  if (op.name !== 'getLayer' && !csharpGeneratorGetterNames.has(op.name)) return undefined;
+  if (
+    op.name !== 'getLayer' &&
+    op.name !== 'createGroup' &&
+    !csharpGeneratorGetterNames.has(op.name)
+  )
+    return undefined;
   const method = pascal(op.name);
   const result = csharpResult(tag, op.name, op, clientType);
   const docs = (params: { name: string; description: string }[]) =>
@@ -360,8 +368,15 @@ function csharpGeneratorGetterMethod(
     description:
       'The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.',
   };
-  if (op.name === 'getLayer') {
+  if (op.name === 'getLayer' || op.name === 'createGroup') {
     if (!option) return undefined;
+    const isGroup = op.name === 'createGroup';
+    const resultBody = isGroup
+      ? `        var handle = api.GetLayer(new Model.LayerHandleRequest { Index = options.Index, Name = options.Name, OsbLayer = options.OsbLayer });
+        var created = api.CreateGroup(new Model.LayerHandleRequest { Index = options.Index, Name = options.Name, OsbLayer = options.OsbLayer, LayerHandle = handle.Layer });
+        return CreateGroupClient(created.Layer);`
+      : `        var handle = api.GetLayer(new Model.LayerHandleRequest { Index = options.Index, Name = options.Name, OsbLayer = options.OsbLayer });
+        return CreateLayerClient(handle.Layer);`;
     return [
       `${docs([nameParam])}    public ${result} ${method}(string Name) =>
         this.${method}(new LayerHandleOptions { Name = Name });`,
@@ -371,13 +386,22 @@ function csharpGeneratorGetterMethod(
         this.${method}(new LayerHandleOptions { Index = Index });`,
       `${docs([indexParam, layerParam])}    public ${result} ${method}(int Index, Model.OsbLayer? OsbLayer) =>
         this.${method}(new LayerHandleOptions { Index = Index, OsbLayer = OsbLayer });`,
+      ...(isGroup
+        ? [
+            `${docs([{ name: 'layer', description: 'An existing Layer client.' }])}    public ${result} ${method}(LayerRuntime layer)
+    {
+        var handle = api.CreateGroup(new Model.LayerHandleRequest { LayerHandle = layer.Handle });
+        return CreateGroupClient(handle.Layer);
+    }`,
+          ]
+        : []),
       `${docs([{ name: 'options', description: optionsDescription(option) }])}    public ${result} ${method}(LayerHandleOptions options)
     {
-        var handle = api.${method}(new Model.LayerHandleRequest { Index = options.Index, Name = options.Name, OsbLayer = options.OsbLayer });
-        return CreateLayerClient(handle.Layer);
+${resultBody}
     }`,
     ].join('\n\n');
   }
+  const noun = op.name.slice(3);
   const lookup = (
     paramName: string,
     paramType: string,
@@ -385,18 +409,23 @@ function csharpGeneratorGetterMethod(
     docText: string
   ) => {
     const call = `api.${method}(new Model.GeneratorObjectRequest { ${field} = ${paramName} })`;
-    if (op.name === 'getSprite') {
+    if (op.name === 'getGroup') {
       return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName})
     {
         var handle = ${call};
-        return CreateSpriteClient(handle.Layer, handle.Sprite);
+        return CreateGroupClient(handle.Layer);
     }`;
     }
     return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName}) => ${call};`;
   };
   return [
-    lookup('Index', 'int', 'Index', 'The object index to look up.'),
-    lookup('Name', 'string', 'Name', 'The object name to look up.'),
+    ...(op.name === 'getWorld'
+      ? [
+          `${docs([])}    public ${result} ${method}() => api.${method}(new Model.GeneratorObjectRequest { });`,
+        ]
+      : []),
+    lookup('Index', 'int', 'Index', `The ${noun} index to look up.`),
+    lookup('Name', 'string', 'Name', `The ${noun} name to look up.`),
   ].join('\n\n');
 }
 function emitCSharp(contract: Contract): void {

@@ -50,7 +50,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A 2D-or-3D camera value returned by the common generator factories.
+ * A 2D-or-3D camera value.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class SceneCameraValue {

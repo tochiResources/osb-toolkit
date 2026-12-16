@@ -19,9 +19,10 @@ from ....models.scene3d_add_timeline_request import Scene3dAddTimelineRequest
 from ....models.scene3d_generate_request import Scene3dGenerateRequest
 from ....models.scene3d_time_range_request import Scene3dTimeRangeRequest
 from ....models.scene3d_time_range_result import Scene3dTimeRangeResult
+from ....models.sprite3d_create_request import Sprite3dCreateRequest
 from ....models.timeline_context import TimelineContext
 from ....models.triangle3d_create_request import Triangle3dCreateRequest
-from ...options import Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions, to_kwargs
+from ...options import Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -389,7 +390,7 @@ class Scene3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Args:
-            layer: The osu! layer this node writes to.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
 
         Returns:
             A new 3D node
@@ -402,7 +403,7 @@ class Scene3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Args:
-            layer: The osu! layer this node writes to.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
             name: A label for debugging.
 
         Returns:
@@ -432,6 +433,87 @@ class Scene3d:
         """
         options = args[0] if args and isinstance(args[0], Node3dCreateOptions) else Node3dCreateOptions(*args, **kwargs)
         return cls._api().create_node(Node3dCreateRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def create_sprite(cls, texturePath: str) -> Node3d:
+        """Create a 3D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            texturePath: The sprite texture path.
+
+        Returns:
+            A new 3D sprite node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_sprite(cls, texturePath: str, additive: Optional[bool]) -> Node3d:
+        """Create a 3D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            texturePath: The sprite texture path.
+            additive: Whether the sprite composites additively.
+
+        Returns:
+            A new 3D sprite node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_sprite(cls, texturePath: str, additive: Optional[bool], name: Optional[str]) -> Node3d:
+        """Create a 3D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            texturePath: The sprite texture path.
+            additive: Whether the sprite composites additively.
+            name: An optional sprite node name for generator lookups.
+
+        Returns:
+            A new 3D sprite node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_sprite(cls, texturePath: str, additive: Optional[bool], name: Optional[str], origin: Optional[int]) -> Node3d:
+        """Create a 3D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            texturePath: The sprite texture path.
+            additive: Whether the sprite composites additively.
+            name: An optional sprite node name for generator lookups.
+            origin: The 3D anchor origin id (`0..8`).
+
+        Returns:
+            A new 3D sprite node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_sprite(cls, options: Sprite3dCreateOptions) -> Node3d:
+        """Create a 3D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            options: Create a 3D sprite node value.
+
+        Returns:
+            A new 3D sprite node
+        """
+        ...
+
+    @classmethod
+    def create_sprite(cls, *args: object, **kwargs: object) -> Node3d:
+        """Create a 3D sprite node value with a texture path, origin and optional name.
+
+        Returns:
+            A new 3D sprite node
+        """
+        options = args[0] if args and isinstance(args[0], Sprite3dCreateOptions) else Sprite3dCreateOptions(*args, **kwargs)
+        return cls._api().create_sprite(Sprite3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

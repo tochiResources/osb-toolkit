@@ -108,13 +108,13 @@ use crate::runtime_classes::{
 use crate::scene_ops::{
     Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dLinearizeZRequest,
     Camera3dOpacityAtRequest, Camera3dStateRequest, Camera3dToScreenSpaceRequest,
-    GeneratorCameraCreateRequest, GeneratorGroupRequest, GeneratorNodeCreateRequest,
-    GeneratorSpriteCreateRequest, Line2dCreateRequest, Line3dCreateRequest, Line3dExCreateRequest,
-    Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest,
-    Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
-    Object2dState, Object2dStateRequest, Object3dRotationFlipRequest, Object3dState,
-    Object3dStateRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
-    SceneNodeValue, TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
+    GeneratorCamera2dCreateRequest, GeneratorCamera3dCreateRequest, Line2dCreateRequest,
+    Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
+    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
+    Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState, Object2dStateRequest,
+    Object3dRotationFlipRequest, Object3dState, Object3dStateRequest, Scene, SceneCameraValue,
+    SceneCreateRequest, SceneGenerateRequest, Sprite2dCreateRequest, Sprite3dCreateRequest,
+    TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard};
 use crate::storyboarding2d::{
@@ -179,6 +179,54 @@ pub(crate) fn create_scene2d_node() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Scene2d.createSprite",
+    tag = "Scene2d",
+    operation_id = "Scene2d.createSprite",
+    description = "Create a 2D sprite node value with a texture path, origin and optional name.",
+    request_body = Sprite2dCreateRequest,
+    responses((status = 200, description = "A new 2D sprite node", body = Node2d))
+)]
+#[allow(dead_code)]
+pub(crate) fn create_scene2d_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.createLine",
+    tag = "Scene2d",
+    operation_id = "Scene2d.createLine",
+    description = "Create a 2D line node value referencing a line texture.",
+    request_body = Line2dCreateRequest,
+    responses((status = 200, description = "A new 2D line node", body = Node2d))
+)]
+#[allow(dead_code)]
+pub(crate) fn create_scene2d_line() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.createTriangle",
+    tag = "Scene2d",
+    operation_id = "Scene2d.createTriangle",
+    description = "Create a 2D triangle node value referencing a triangle texture.",
+    request_body = Triangle2dCreateRequest,
+    responses((status = 200, description = "A new 2D triangle node", body = Node2d))
+)]
+#[allow(dead_code)]
+pub(crate) fn create_scene2d_triangle() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.createMesh",
+    tag = "Scene2d",
+    operation_id = "Scene2d.createMesh",
+    description = "Create a 2D mesh node value with an optional texture, origin and bitmap size.",
+    request_body = Mesh2dCreateRequest,
+    responses((status = 200, description = "A new 2D mesh node", body = Node2d))
+)]
+#[allow(dead_code)]
+pub(crate) fn create_scene2d_mesh() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/Scene2d.addChild",
     tag = "Scene2d",
     operation_id = "Scene2d.addChild",
@@ -224,6 +272,18 @@ pub(crate) fn generate_scene3d() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn create_scene3d_node() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.createSprite",
+    tag = "Scene3d",
+    operation_id = "Scene3d.createSprite",
+    description = "Create a 3D sprite node value with a texture path, origin and optional name.",
+    request_body = Sprite3dCreateRequest,
+    responses((status = 200, description = "A new 3D sprite node", body = Node3d))
+)]
+#[allow(dead_code)]
+pub(crate) fn create_scene3d_sprite() {}
 
 #[utoipa::path(
     post,
@@ -1853,51 +1913,63 @@ pub(crate) fn generator_get_layer() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.getSprite",
+    path = "/runtime/Generator.getWorld",
     tag = "Generator",
-    operation_id = "Generator.getSprite",
-    description = "Find a storyboard sprite by global index or name across all layers.",
+    operation_id = "Generator.getWorld",
+    description = "Find the generator runtime's world by index or name.",
     request_body = GeneratorObjectRequest,
-    responses((status = 200, description = "The matching sprite handle", body = Handle))
+    responses((status = 200, description = "The matching world value", body = World))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_get_sprite() {}
+pub(crate) fn generator_get_world() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.getLine",
+    path = "/runtime/Generator.getGroup",
     tag = "Generator",
-    operation_id = "Generator.getLine",
-    description = "Find a created or scene-contained line node by index or name.",
+    operation_id = "Generator.getGroup",
+    description = "Find a storyboard group by index or name.",
     request_body = GeneratorObjectRequest,
-    responses((status = 200, description = "The matching line node", body = Node3d))
+    responses((status = 200, description = "The matching group handle", body = LayerHandle))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_get_line() {}
+pub(crate) fn generator_get_group() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.getTriangle",
+    path = "/runtime/Generator.getNode",
     tag = "Generator",
-    operation_id = "Generator.getTriangle",
-    description = "Find a created or scene-contained triangle node by index or name.",
+    operation_id = "Generator.getNode",
+    description = "Find a generator or scene node by index or name.",
     request_body = GeneratorObjectRequest,
-    responses((status = 200, description = "The matching triangle node", body = Node3d))
+    responses((status = 200, description = "The matching node value", body = Node3d))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_get_triangle() {}
+pub(crate) fn generator_get_node() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.getMesh",
+    path = "/runtime/Generator.getNode2d",
     tag = "Generator",
-    operation_id = "Generator.getMesh",
-    description = "Find a created or scene-contained mesh node by index or name.",
+    operation_id = "Generator.getNode2d",
+    description = "Find a generator or 2D scene node by index or name.",
     request_body = GeneratorObjectRequest,
-    responses((status = 200, description = "The matching mesh node", body = Node3d))
+    responses((status = 200, description = "The matching 2D node value", body = Node2d))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_get_mesh() {}
+pub(crate) fn generator_get_node2d() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getNode3d",
+    tag = "Generator",
+    operation_id = "Generator.getNode3d",
+    description = "Find a generator or 3D scene node by index or name.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching 3D node value", body = Node3d))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_node3d() {}
 
 #[utoipa::path(
     post,
@@ -1925,11 +1997,35 @@ pub(crate) fn generator_get_camera() {}
 
 #[utoipa::path(
     post,
+    path = "/runtime/Generator.getCamera2d",
+    tag = "Generator",
+    operation_id = "Generator.getCamera2d",
+    description = "Find a 2D generator or scene camera by index or name.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching 2D camera value", body = Camera2d))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_camera2d() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getCamera3d",
+    tag = "Generator",
+    operation_id = "Generator.getCamera3d",
+    description = "Find a 3D generator or scene camera by index or name.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching 3D camera value", body = Camera3d))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_camera3d() {}
+
+#[utoipa::path(
+    post,
     path = "/runtime/Generator.createGroup",
     tag = "Generator",
     operation_id = "Generator.createGroup",
-    description = "Create an anonymous nested child group beneath the specified parent layer or group.",
-    request_body = GeneratorGroupRequest,
+    description = "Create an anonymous nested child group beneath a layer selected like getLayer.",
+    request_body = LayerHandleRequest,
     responses((status = 200, description = "The created group handle", body = LayerHandle))
 )]
 #[allow(dead_code)]
@@ -1937,15 +2033,27 @@ pub(crate) fn generator_create_group() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.createScene",
+    path = "/runtime/Generator.createScene2d",
     tag = "Generator",
-    operation_id = "Generator.createScene",
-    description = "Create an empty 2D or 3D scene value for building a baked storyboard.",
+    operation_id = "Generator.createScene2d",
+    description = "Create an empty 2D scene value for building a baked storyboard.",
     request_body = SceneCreateRequest,
-    responses((status = 200, description = "An empty scene value", body = Scene))
+    responses((status = 200, description = "A new empty 2D scene value", body = Scene2d))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_create_scene() {}
+pub(crate) fn generator_create_scene2d() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createScene3d",
+    tag = "Generator",
+    operation_id = "Generator.createScene3d",
+    description = "Create an empty 3D scene value for building a baked storyboard.",
+    request_body = SceneCreateRequest,
+    responses((status = 200, description = "A new empty 3D scene value", body = Scene3d))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_scene3d() {}
 
 #[utoipa::path(
     post,
@@ -1973,75 +2081,51 @@ pub(crate) fn generator_generate_scene() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.createNode",
+    path = "/runtime/Generator.createNode2d",
     tag = "Generator",
-    operation_id = "Generator.createNode",
-    description = "Create a 2D or 3D scene node value of the requested dimension.",
-    request_body = GeneratorNodeCreateRequest,
-    responses((status = 200, description = "A new 2D or 3D node value", body = SceneNodeValue))
+    operation_id = "Generator.createNode2d",
+    description = "Create an empty 2D group node with an optional layer and name.",
+    request_body = Node2dCreateRequest,
+    responses((status = 200, description = "A new 2D group node value", body = Node2d))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_create_node() {}
+pub(crate) fn generator_create_node2d() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.createSprite",
+    path = "/runtime/Generator.createNode3d",
     tag = "Generator",
-    operation_id = "Generator.createSprite",
-    description = "Create a 2D or 3D sprite node value of the requested dimension.",
-    request_body = GeneratorSpriteCreateRequest,
-    responses((status = 200, description = "A new 2D or 3D sprite node value", body = SceneNodeValue))
+    operation_id = "Generator.createNode3d",
+    description = "Create an empty 3D group node with an optional layer and name.",
+    request_body = Node3dCreateRequest,
+    responses((status = 200, description = "A new 3D group node value", body = Node3d))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_create_sprite() {}
+pub(crate) fn generator_create_node3d() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.createCamera",
+    path = "/runtime/Generator.createCamera2d",
     tag = "Generator",
-    operation_id = "Generator.createCamera",
-    description = "Create a 2D or 3D camera reference value for use in a scene.",
-    request_body = GeneratorCameraCreateRequest,
-    responses((status = 200, description = "A new 2D or 3D camera value", body = SceneCameraValue))
+    operation_id = "Generator.createCamera2d",
+    description = "Create an empty 2D camera value for use in a scene.",
+    request_body = GeneratorCamera2dCreateRequest,
+    responses((status = 200, description = "A new 2D camera value", body = Camera2d))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_create_camera() {}
+pub(crate) fn generator_create_camera2d() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.createLine",
+    path = "/runtime/Generator.createCamera3d",
     tag = "Generator",
-    operation_id = "Generator.createLine",
-    description = "Create a 3D line node referencing a line texture and optional thickness metadata.",
-    request_body = Line3dCreateRequest,
-    responses((status = 200, description = "A new 3D line node", body = Node3d))
+    operation_id = "Generator.createCamera3d",
+    description = "Create an empty 3D camera value for use in a scene.",
+    request_body = GeneratorCamera3dCreateRequest,
+    responses((status = 200, description = "A new 3D camera value", body = Camera3d))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_create_line() {}
-
-#[utoipa::path(
-    post,
-    path = "/runtime/Generator.createTriangle",
-    tag = "Generator",
-    operation_id = "Generator.createTriangle",
-    description = "Create a 3D triangle node referencing a triangle texture.",
-    request_body = Triangle3dCreateRequest,
-    responses((status = 200, description = "A new 3D triangle node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn generator_create_triangle() {}
-
-#[utoipa::path(
-    post,
-    path = "/runtime/Generator.createMesh",
-    tag = "Generator",
-    operation_id = "Generator.createMesh",
-    description = "Create a 3D mesh node referencing a mesh texture and optional bitmap size.",
-    request_body = Mesh3dCreateRequest,
-    responses((status = 200, description = "A new 3D mesh node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn generator_create_mesh() {}
+pub(crate) fn generator_create_camera3d() {}
 
 #[utoipa::path(
     post,

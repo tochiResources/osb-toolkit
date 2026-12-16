@@ -58,6 +58,11 @@ public class LayerHandleRequest {
   @javax.annotation.Nullable
   private Integer index;
 
+  public static final String SERIALIZED_NAME_LAYER_HANDLE = "layerHandle";
+  @SerializedName(SERIALIZED_NAME_LAYER_HANDLE)
+  @javax.annotation.Nullable
+  private Integer layerHandle;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
@@ -88,6 +93,26 @@ public class LayerHandleRequest {
 
   public void setIndex(@javax.annotation.Nullable Integer index) {
     this.index = index;
+  }
+
+
+  public LayerHandleRequest layerHandle(@javax.annotation.Nullable Integer layerHandle) {
+    this.layerHandle = layerHandle;
+    return this;
+  }
+
+  /**
+   * An already-resolved layer handle supplied by clients when binding a layer value.
+   * minimum: 0
+   * @return layerHandle
+   */
+  @javax.annotation.Nullable
+  public Integer getLayerHandle() {
+    return layerHandle;
+  }
+
+  public void setLayerHandle(@javax.annotation.Nullable Integer layerHandle) {
+    this.layerHandle = layerHandle;
   }
 
 
@@ -140,6 +165,7 @@ public class LayerHandleRequest {
     }
     LayerHandleRequest layerHandleRequest = (LayerHandleRequest) o;
     return Objects.equals(this.index, layerHandleRequest.index) &&
+        Objects.equals(this.layerHandle, layerHandleRequest.layerHandle) &&
         Objects.equals(this.name, layerHandleRequest.name) &&
         Objects.equals(this.osbLayer, layerHandleRequest.osbLayer);
   }
@@ -150,7 +176,7 @@ public class LayerHandleRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(index, name, osbLayer);
+    return Objects.hash(index, layerHandle, name, osbLayer);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -165,6 +191,7 @@ public class LayerHandleRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class LayerHandleRequest {\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
+    sb.append("    layerHandle: ").append(toIndentedString(layerHandle)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    osbLayer: ").append(toIndentedString(osbLayer)).append("\n");
     sb.append("}");
@@ -185,7 +212,7 @@ public class LayerHandleRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("index", "name", "osbLayer"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "layerHandle", "name", "osbLayer"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

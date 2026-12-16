@@ -231,13 +231,13 @@ function rustBody(tag: string, op: Operation): string {
     case 'Scene2d.generate':
       return 'crate::Client::generate_scene2d(options.input)';
     case 'Scene2d.createNode':
-      return 'crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {\n            layer: Some(options.layer),\n            name: Some(options.name),\n        })';
+      return 'crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {\n            layer: Some(options.layer),\n            layer_handle: None,\n            name: Some(options.name),\n        })';
     case 'Scene2d.addChild':
       return 'crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
     case 'Line2d.create':
-      return 'crate::Client::line2d_create(models::Line2dCreateRequest {\n            texture_path: options.texture_path,\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n        })';
+      return 'crate::Client::line2d_create(models::Line2dCreateRequest {\n            texture_path: options.texture_path,\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n            name: Some(options.name),\n        })';
     case 'Triangle2d.create':
-      return 'crate::Client::triangle2d_create(models::Triangle2dCreateRequest {\n            texture_path: options.texture_path,\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n        })';
+      return 'crate::Client::triangle2d_create(models::Triangle2dCreateRequest {\n            texture_path: options.texture_path,\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n            name: Some(options.name),\n        })';
     case 'Mesh2d.create':
       return 'crate::Client::mesh2d_create(models::Mesh2dCreateRequest {\n            name: options.name.map(Some),\n            texture_path: options.texture_path.map(Some),\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n        })';
     case 'Scene2d.timeRange':
@@ -245,7 +245,7 @@ function rustBody(tag: string, op: Operation): string {
     case 'Scene3d.generate':
       return 'crate::Client::generate_scene3d(options.input)';
     case 'Scene3d.createNode':
-      return 'crate::Client::scene3d_create_node(models::Node3dCreateRequest { layer: options.layer.map(Some), name: options.name.map(Some) })';
+      return 'crate::Client::scene3d_create_node(models::Node3dCreateRequest { layer: options.layer.map(Some), layer_handle: None, name: options.name.map(Some) })';
     case 'Scene3d.addChild':
       return 'crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
     case 'Scene3d.timeRange':
@@ -269,7 +269,7 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
     return 'Option<models::ControlPoint>';
   }
   if (tag === 'Generator' && op.name === 'getLayer') return "Layer<'_>";
-  if (tag === 'Generator' && op.name === 'getSprite') return "Sprite<'_>";
+  if (tag === 'Generator' && op.name === 'getGroup') return "Group<'_>";
   if (tag === 'Generator' && op.name === 'createGroup') return "Group<'_>";
   if (tag === 'Generator' && op.name === 'createAudio') return "Audio<'_>";
   if ((tag === 'Layer' || tag === 'Group') && op.name === 'createSprite') {
@@ -284,12 +284,15 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
 }
 
 const rustGeneratorLookupNames = new Set([
-  'getSprite',
-  'getLine',
-  'getTriangle',
-  'getMesh',
+  'getWorld',
+  'getGroup',
+  'getNode',
+  'getNode2d',
+  'getNode3d',
   'getScene',
   'getCamera',
+  'getCamera2d',
+  'getCamera3d',
 ]);
 
 function rustRuntimeBody(tag: string, op: Operation): string {
@@ -312,7 +315,11 @@ function rustRuntimeBody(tag: string, op: Operation): string {
       ].join('\n');
     case 'Generator.createGroup':
       return [
-        'let result: models::LayerHandle = self.sb.exec(json!({ "op": "Generator.createGroup", "parent": options.parent }))?;',
+        'let mut request = json!({ "op": "Generator.createGroup" });',
+        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'if let Some(index) = options.index { request["index"] = json!(index); }',
+        'if let Some(osb_layer) = options.osb_layer { request["osbLayer"] = json!(osb_layer); }',
+        'let result: models::LayerHandle = self.sb.exec(request)?;',
         'Ok(Group { sb: &mut self.sb, handle: result })',
       ].join('\n');
     case 'Generator.createAudio':
@@ -332,47 +339,26 @@ function rustRuntimeBody(tag: string, op: Operation): string {
     case 'Generator.rollbackTransaction':
       return 'let result: models::BoolResult = self.sb.exec(json!({ "op": "Generator.rollbackTransaction" }))?;\n        Ok(result.value)';
     case 'Generator.getCamera':
-      return [
-        'let lookup = key.into_object_lookup();',
-        'let mut request = json!({ "op": "Generator.getCamera" });',
-        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
-        'self.sb.exec(request)',
-      ].join('\n');
-    case 'Generator.getLine':
-      return [
-        'let lookup = key.into_object_lookup();',
-        'let mut request = json!({ "op": "Generator.getLine" });',
-        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
-        'self.sb.exec(request)',
-      ].join('\n');
-    case 'Generator.getMesh':
-      return [
-        'let lookup = key.into_object_lookup();',
-        'let mut request = json!({ "op": "Generator.getMesh" });',
-        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
-        'self.sb.exec(request)',
-      ].join('\n');
+    case 'Generator.getCamera2d':
+    case 'Generator.getCamera3d':
+    case 'Generator.getWorld':
+    case 'Generator.getNode':
+    case 'Generator.getNode2d':
+    case 'Generator.getNode3d':
     case 'Generator.getScene':
       return [
         'let lookup = key.into_object_lookup();',
-        'let mut request = json!({ "op": "Generator.getScene" });',
+        `let mut request = json!({ "op": "Generator.${op.name}" });`,
         'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
         'self.sb.exec(request)',
       ].join('\n');
-    case 'Generator.getSprite':
+    case 'Generator.getGroup':
       return [
         'let lookup = key.into_object_lookup();',
-        'let mut request = json!({ "op": "Generator.getSprite" });',
+        'let mut request = json!({ "op": "Generator.getGroup" });',
         'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
-        'let handle: models::Handle = self.sb.exec(request)?;',
-        'Ok(Sprite { sb: &mut self.sb, handle })',
-      ].join('\n');
-    case 'Generator.getTriangle':
-      return [
-        'let lookup = key.into_object_lookup();',
-        'let mut request = json!({ "op": "Generator.getTriangle" });',
-        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
-        'self.sb.exec(request)',
+        'let handle: models::LayerHandle = self.sb.exec(request)?;',
+        'Ok(Group { sb: &mut self.sb, handle })',
       ].join('\n');
     case 'Generator.loadBeatmap':
       return 'self.sb.exec(json!({ "op": "Generator.loadBeatmap", "text": options.text }))';

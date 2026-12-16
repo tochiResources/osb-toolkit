@@ -23,8 +23,8 @@ var _ MappedNullable = &ActiveItemResult{}
 type ActiveItemResult struct {
 	// Whether the selected item has active commands at `time`.
 	ActiveCommands bool `json:"activeCommands"`
-	// The selected item's dimension (`scene2d`/`scene3d`), when applicable.
-	Dimension NullableSceneKind `json:"dimension,omitempty"`
+	// The selected item's dimension (`2d`/`3d`), when applicable.
+	Dimension NullableDimensionKind `json:"dimension,omitempty"`
 	// Whether an active item was found.
 	Found bool `json:"found"`
 	// The selected item's explicit or list-position index.
@@ -86,9 +86,9 @@ func (o *ActiveItemResult) SetActiveCommands(v bool) {
 }
 
 // GetDimension returns the Dimension field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ActiveItemResult) GetDimension() SceneKind {
+func (o *ActiveItemResult) GetDimension() DimensionKind {
 	if o == nil || IsNil(o.Dimension.Get()) {
-		var ret SceneKind
+		var ret DimensionKind
 		return ret
 	}
 	return *o.Dimension.Get()
@@ -97,7 +97,7 @@ func (o *ActiveItemResult) GetDimension() SceneKind {
 // GetDimensionOk returns a tuple with the Dimension field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ActiveItemResult) GetDimensionOk() (*SceneKind, bool) {
+func (o *ActiveItemResult) GetDimensionOk() (*DimensionKind, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -113,8 +113,8 @@ func (o *ActiveItemResult) HasDimension() bool {
 	return false
 }
 
-// SetDimension gets a reference to the given NullableSceneKind and assigns it to the Dimension field.
-func (o *ActiveItemResult) SetDimension(v SceneKind) {
+// SetDimension gets a reference to the given NullableDimensionKind and assigns it to the Dimension field.
+func (o *ActiveItemResult) SetDimension(v DimensionKind) {
 	o.Dimension.Set(&v)
 }
 

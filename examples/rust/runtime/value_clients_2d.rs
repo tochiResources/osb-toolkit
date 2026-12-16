@@ -26,11 +26,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         texture_path: "sb/line.png".to_string(),
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(OsbOrigin::CentreLeft),
+        name: None,
     })?;
     let triangle = osb_sdk::osb_client::Triangle2d::create(Triangle2dCreateOptions {
         texture_path: "sb/tri.png".to_string(),
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(OsbOrigin::TopLeft),
+        name: None,
     })?;
     let mesh = osb_sdk::osb_client::Mesh2d::create(Mesh2dCreateOptions {
         bitmap_size: Some(vec![100.0, 100.0]),

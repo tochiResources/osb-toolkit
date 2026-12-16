@@ -109,30 +109,29 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	defer sb.Close()
 
 	origin := osbtk.OSBORIGIN_CENTRE
-	leaf, _, err := sb.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
-		Dimension:   osbtk.SCENEKIND_SCENE2D,
+	leaf, _, err := client.Scene2d.CreateSprite(ctx, osbClient.Sprite2dCreateOptions{
 		TexturePath: "sb/2d.png",
 		Origin:      &origin,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
+	_ = sb
 	subtree, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
-		Child: leaf.GetNode2d(),
+		Child: *leaf,
 		Scene: osbtk.Scene2d{},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	node, _, err := sb.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
-		Dimension:   osbtk.SCENEKIND_SCENE3D,
+	node, _, err := client.Scene3d.CreateSprite(ctx, osbClient.Sprite3dCreateOptions{
 		TexturePath: "sb/3d.png",
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	node3d := node.GetNode3d()
+	node3d := *node
 	node3d.Scene2d = *osbtk.NewNullableScene2d(subtree)
 	scene, _, err := client.Scene3d.AddChild(ctx, osbClient.Scene3dAddChildOptions{
 		Child: node3d,

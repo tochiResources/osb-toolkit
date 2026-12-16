@@ -72,6 +72,20 @@ public class Line2d {
     /**
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @return A new 2D line node
+     */
+    public static moe.tochi.osbtk.model.Node2d create(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) throws ApiException {
+        return create(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
+     *
      * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
      * @return A new 2D line node
@@ -79,6 +93,7 @@ public class Line2d {
     public static moe.tochi.osbtk.model.Node2d create(Line2dCreateOptions options) throws ApiException {
         return api().create(new Line2dCreateRequest()
             .bitmapSize(options.bitmapSize)
+            .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath));
     }

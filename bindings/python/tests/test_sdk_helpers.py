@@ -32,7 +32,6 @@ from osbtk.client.options import (
     CreateSampleOptions,
     CreateSpriteOptions,
     EasingStretchEasingOptions,
-    GeneratorSpriteCreateOptions,
     SpriteTimeOptions,
     to_kwargs,
 )
@@ -53,7 +52,6 @@ from osbtk.models import (
     RgbaColor,
     Scene2d,
     Scene3d,
-    SceneKind,
     Sprite2d,
     Shape,
     ShapeKind,

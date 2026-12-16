@@ -1059,13 +1059,19 @@ type GeneratorAssignMapsetOptions struct {
 	Timeline *int32
 }
 
-// Create a 2D or 3D camera reference value for use in a scene.
-type GeneratorCameraCreateOptions struct {
-	// The scene dimension.
-	Dimension osbtk.SceneKind
+// Create a 2D camera value for a generator runtime.
+type GeneratorCamera2dCreateOptions struct {
 	// An optional camera selection index.
 	Index *int64
-	// The 3D projection kind (ignored for 2D cameras).
+	// An optional camera name for generator lookups.
+	Name *string
+}
+
+// Create a 3D camera value for a generator runtime.
+type GeneratorCamera3dCreateOptions struct {
+	// An optional camera selection index.
+	Index *int64
+	// The 3D projection kind (default perspective).
 	Kind *osbtk.Camera3dKind
 	// An optional camera name for generator lookups.
 	Name *string
@@ -1095,22 +1101,6 @@ type GeneratorContextOptions struct {
 	Width *float64
 }
 
-// Create an anonymous nested child group beneath the specified parent layer or group.
-type GeneratorGroupOptions struct {
-	// The parent layer or group handle.
-	Parent osbtk.LayerHandle
-}
-
-// Create a 2D or 3D scene node value of the requested dimension.
-type GeneratorNodeCreateOptions struct {
-	// The scene dimension.
-	Dimension osbtk.SceneKind
-	// The osu! layer.
-	Layer *osbtk.OsbLayer
-	// A label for debugging.
-	Name *string
-}
-
 // A generator runtime difficulty selection request.
 type GeneratorSelectDifficultyOptions struct {
 	// The difficulty name (`.osu` `version`) to activate.
@@ -1127,22 +1117,6 @@ type GeneratorSelectMapsetOptions struct {
 	Name string
 	// The target timeline index (defaults to the active timeline).
 	Timeline *int32
-}
-
-// Create a 2D or 3D sprite node value of the requested dimension.
-type GeneratorSpriteCreateOptions struct {
-	// Whether the sprite composites additively.
-	Additive *bool
-	// The scene dimension.
-	Dimension osbtk.SceneKind
-	// An optional sprite node name for generator lookups.
-	Name *string
-	// The 2D anchor origin (used for `scene2d`).
-	Origin *osbtk.OsbOrigin
-	// The 3D anchor origin id (used for `scene3d`).
-	Origin3d *int32
-	// The sprite texture path.
-	TexturePath string
 }
 
 // Wire request for `Generator.createTimeline` with its payload fields.
@@ -1631,6 +1605,8 @@ type LayerHandleOptions struct {
 type Line2dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
+	// An optional line node name for generator lookups.
+	Name *string
 	// The line anchor origin.
 	Origin *osbtk.OsbOrigin
 	// The line texture path.
@@ -1737,7 +1713,7 @@ type Node2dAddChildOptions struct {
 
 // Create an empty 2D group node with an optional name and layer.
 type Node2dCreateOptions struct {
-	// The osu! layer this node writes to.
+	// The target layer: an osu! layer assignment or a storyboard layer handle.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
@@ -1759,7 +1735,7 @@ type Node3dAddChildOptions struct {
 
 // A `Node3d.create` request: an empty group node.
 type Node3dCreateOptions struct {
-	// The osu! layer this node writes to.
+	// The target layer: an osu! layer assignment or a storyboard layer handle.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
@@ -1997,7 +1973,7 @@ type Scene2dAddTimelineOptions struct {
 
 // A `Scene2d.createNode` request: an empty group node.
 type Scene2dCreateNodeOptions struct {
-	// The osu! layer this node writes to.
+	// The target layer: an osu! layer assignment or a storyboard layer handle.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
@@ -2059,12 +2035,10 @@ type Scene3dTimeRangeOptions struct {
 	Scene osbtk.Scene3d
 }
 
-// A `Generator.createScene` request: the scene dimension and optional metadata.
+// A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 type SceneCreateOptions struct {
 	// An optional scene selection index.
 	Index *int64
-	// The dimension of the empty scene.
-	Kind osbtk.SceneKind
 	// An optional scene name for generator lookups.
 	Name *string
 }
@@ -2081,6 +2055,30 @@ type SimplifyOptions struct {
 	Points []osbtk.Vector2
 	// The maximum deviation to allow.
 	Tolerance float64
+}
+
+// Create a 2D sprite node value.
+type Sprite2dCreateOptions struct {
+	// Whether the sprite composites additively.
+	Additive *bool
+	// An optional sprite node name for generator lookups.
+	Name *string
+	// The 2D anchor origin.
+	Origin *osbtk.OsbOrigin
+	// The sprite texture path.
+	TexturePath string
+}
+
+// Create a 3D sprite node value.
+type Sprite3dCreateOptions struct {
+	// Whether the sprite composites additively.
+	Additive *bool
+	// An optional sprite node name for generator lookups.
+	Name *string
+	// The 3D anchor origin id (`0..8`).
+	Origin *int32
+	// The sprite texture path.
+	TexturePath string
 }
 
 // An instance screen-bounds query.
@@ -2507,6 +2505,8 @@ type TimingTickSpanOptions struct {
 type Triangle2dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
+	// An optional triangle node name for generator lookups.
+	Name *string
 	// The triangle anchor origin.
 	Origin *osbtk.OsbOrigin
 	// The triangle texture path.
@@ -2552,7 +2552,7 @@ type WorldAddTimelineOptions struct {
 // Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 type WorldCreateOptions struct {
 	// Optionally create an initial empty scene of this dimension in the world.
-	Kind *osbtk.SceneKind
+	Kind *osbtk.DimensionKind
 	// An optional label for the world.
 	Name *string
 	// The world space configuration.

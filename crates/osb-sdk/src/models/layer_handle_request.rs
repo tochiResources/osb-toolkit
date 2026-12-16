@@ -22,6 +22,14 @@ pub struct LayerHandleRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub index: Option<Option<i32>>,
+    /// An already-resolved layer handle supplied by clients when binding a layer value.
+    #[serde(
+        rename = "layerHandle",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub layer_handle: Option<Option<i32>>,
     /// The layer name. When supplied without an index, the layer is created on first use.
     #[serde(
         rename = "name",
@@ -45,6 +53,7 @@ impl LayerHandleRequest {
     pub fn new() -> LayerHandleRequest {
         LayerHandleRequest {
             index: None,
+            layer_handle: None,
             name: None,
             osb_layer: None,
         }

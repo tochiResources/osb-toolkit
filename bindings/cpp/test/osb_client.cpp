@@ -230,14 +230,12 @@ int main() {
         return fail("client scene3d generate");
     }
 
-    osbtk::osb_client::GeneratorSpriteCreateOptions sprite_options;
-    sprite_options.dimension = "scene2d";
+    osbtk::osb_client::Sprite2dCreateOptions sprite_options;
     sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
     sprite_options.texture_path = "sb/dot.png";
-    osbtk::sdk::Json sprite_node = generator.create_sprite(sprite_options);
-    if (sprite_node.find("node2d") == nullptr ||
-        sprite_node.at("node2d").find("sprite") == nullptr) {
-        return fail("client generator scene2d create sprite");
+    osbtk::sdk::Json sprite_node = osbtk::osb_client::Scene2d::create_sprite(sprite_options);
+    if (sprite_node.find("sprite") == nullptr) {
+        return fail("client scene2d create sprite");
     }
 
     osbtk::sdk::Json scene2d = osbtk::osb_client::Scene2d::generate(
@@ -254,18 +252,16 @@ int main() {
         return fail("client scene2d create node");
     }
 
-    osbtk::osb_client::GeneratorSpriteCreateOptions node3d_options;
-    node3d_options.dimension = "scene3d";
+    osbtk::osb_client::Sprite3dCreateOptions node3d_options;
     node3d_options.texture_path = "sb/3d.png";
-    node3d_options.origin3d = 4;
+    node3d_options.origin = 4;
     node3d_options.additive = true;
-    osbtk::sdk::Json node3d_value = generator.create_sprite(node3d_options);
-    if (node3d_value.find("node3d") == nullptr) {
-        return fail("client generator scene3d create sprite");
+    osbtk::sdk::Json node3d = osbtk::osb_client::Scene3d::create_sprite(node3d_options);
+    if (node3d.find("sprite") == nullptr) {
+        return fail("client scene3d create sprite");
     }
-    const osbtk::sdk::Json& node3d = node3d_value.at("node3d");
     if (node3d.at("sprite").string() != "sb/3d.png" || !node3d.at("additive").boolean()) {
-        return fail("client generator scene3d create sprite content");
+        return fail("client scene3d create sprite content");
     }
 
     osbtk::sdk::Json embedded = osbtk::osb_client::Scene3d::generate(

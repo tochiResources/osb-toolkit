@@ -22,6 +22,7 @@ import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
+import moe.tochi.osbtk.model.Sprite3dCreateRequest;
 import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 import moe.tochi.osbtk.client.Camera3dCreateOptions;
@@ -34,6 +35,7 @@ import moe.tochi.osbtk.client.Scene3dAddChildOptions;
 import moe.tochi.osbtk.client.Scene3dAddTimelineOptions;
 import moe.tochi.osbtk.client.Scene3dGenerateOptions;
 import moe.tochi.osbtk.client.Scene3dTimeRangeOptions;
+import moe.tochi.osbtk.client.Sprite3dCreateOptions;
 import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
@@ -311,7 +313,7 @@ public class Scene3d {
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
      * @return A new 3D node
      */
@@ -322,7 +324,7 @@ public class Scene3d {
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
      * @return A new 3D node
@@ -341,7 +343,73 @@ public class Scene3d {
     public static moe.tochi.osbtk.model.Node3d createNode(Node3dCreateOptions options) throws ApiException {
         return api().createNode(new Node3dCreateRequest()
             .layer(options.layer)
+            .layerHandle(null)
             .name(options.name));
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @return A new 3D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node3d createSprite(String texturePath) throws ApiException {
+        return createSprite(Sprite3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @return A new 3D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node3d createSprite(String texturePath, Boolean additive) throws ApiException {
+        return createSprite(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @return A new 3D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node3d createSprite(String texturePath, Boolean additive, String name) throws ApiException {
+        return createSprite(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).name(name).build());
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 3D anchor origin id (`0..8`).
+     *
+     * @return A new 3D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node3d createSprite(String texturePath, Boolean additive, String name, Integer origin) throws ApiException {
+        return createSprite(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     *
+     * @param options Create a 3D sprite node value.
+     *
+     * @return A new 3D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node3d createSprite(Sprite3dCreateOptions options) throws ApiException {
+        return api().createSprite(new Sprite3dCreateRequest()
+            .additive(options.additive)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
     }
 
     /**

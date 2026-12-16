@@ -18,10 +18,9 @@ from osbtk.api.mesh2d_api import Mesh2dAPI
 from osbtk.api.node2d_api import Node2dAPI
 from osbtk.api.object2d_api import Object2dAPI
 from osbtk.api.triangle2d_api import Triangle2dAPI
-from osbtk import Generator
+from osbtk import client
 from osbtk.client import Line2d, Mesh2d, Node2d, Object2d, Triangle2d
 from osbtk.client.options import (
-    GeneratorSpriteCreateOptions,
     Line2dCreateOptions,
     Mesh2dCreateOptions,
     Node2dAddChildOptions,
@@ -30,19 +29,14 @@ from osbtk.client.options import (
     Object2dStateOptions,
     Triangle2dCreateOptions,
 )
-from osbtk.models import OsbLayer, OsbOrigin, SceneKind
+from osbtk.models import OsbLayer, OsbOrigin
 
 
 def main() -> None:
-    generator = Generator()
-    sprite2d = generator.create_sprite(
-        GeneratorSpriteCreateOptions(
-            dimension=SceneKind.SCENE2D,
-            texturePath="sb/dot.png",
-            origin=OsbOrigin.CENTRE,
-        )
-    ).node2d
-    generator.close()
+    sprite2d = client.scene2d.create_sprite(
+        texturePath="sb/dot.png",
+        origin=OsbOrigin.CENTRE,
+    )
     triangle2d = Triangle2d.create(
         Triangle2dCreateOptions(
             texturePath="sb/tri.png",

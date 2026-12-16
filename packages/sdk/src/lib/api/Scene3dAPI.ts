@@ -94,6 +94,11 @@ import {
     Scene3dTimeRangeResultToJSON,
 } from '../models/Scene3dTimeRangeResult';
 import {
+    type Sprite3dCreateRequest,
+    Sprite3dCreateRequestFromJSON,
+    Sprite3dCreateRequestToJSON,
+} from '../models/Sprite3dCreateRequest';
+import {
     type Triangle3dCreateRequest,
     Triangle3dCreateRequestFromJSON,
     Triangle3dCreateRequestToJSON,
@@ -153,6 +158,13 @@ export interface ApiScene3dAPICreateNodeRequest {
      * 
      */
     node3dCreateRequest: Node3dCreateRequest;
+}
+
+export interface ApiScene3dAPICreateSpriteRequest {
+    /**
+     * 
+     */
+    sprite3dCreateRequest: Sprite3dCreateRequest;
 }
 
 export interface ApiScene3dAPICreateTriangleRequest {
@@ -570,6 +582,55 @@ export class Scene3dAPI extends runtime.BaseAPI {
      */
     async createNode(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createNodeRaw({ node3dCreateRequest: node3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createSprite without sending the request
+     */
+    protected async _createSpriteRequestOpts(requestParameters: ApiScene3dAPICreateSpriteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sprite3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sprite3dCreateRequest',
+                'Required parameter "sprite3dCreateRequest" was null or undefined when calling createSprite().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene3d.createSprite`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Sprite3dCreateRequestToJSON(requestParameters['sprite3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     */
+    protected async _createSpriteRaw(requestParameters: ApiScene3dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._createSpriteRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     */
+    async createSprite(sprite3dCreateRequest: Sprite3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._createSpriteRaw({ sprite3dCreateRequest: sprite3dCreateRequest }, initOverrides);
         return await response.value();
     }
 

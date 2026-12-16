@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// Scene2dCreateNodeRequest : A `Scene2d.createNode` request: an empty group node.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scene2dCreateNodeRequest {
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     #[serde(
         rename = "layer",
         default,
@@ -22,6 +22,14 @@ pub struct Scene2dCreateNodeRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub layer: Option<Option<models::OsbLayer>>,
+    /// An existing storyboard layer handle to bind the node to.
+    #[serde(
+        rename = "layerHandle",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub layer_handle: Option<Option<i32>>,
     /// A label for debugging.
     #[serde(
         rename = "name",
@@ -37,6 +45,7 @@ impl Scene2dCreateNodeRequest {
     pub fn new() -> Scene2dCreateNodeRequest {
         Scene2dCreateNodeRequest {
             layer: None,
+            layer_handle: None,
             name: None,
         }
     }

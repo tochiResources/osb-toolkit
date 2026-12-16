@@ -43,10 +43,38 @@ export class Scene2d {
   }
 
   /**
+   * Create a 2D line node value referencing a line texture.
+   */
+  static createLine(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Scene2d.createLine' });
+  }
+
+  /**
+   * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+   */
+  static createMesh(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Scene2d.createMesh' });
+  }
+
+  /**
    * Create a 2D group node for a scene with an optional layer and name.
    */
   static createNode(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Scene2d.createNode' });
+  }
+
+  /**
+   * Create a 2D sprite node value with a texture path, origin and optional name.
+   */
+  static createSprite(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Scene2d.createSprite' });
+  }
+
+  /**
+   * Create a 2D triangle node value referencing a triangle texture.
+   */
+  static createTriangle(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Scene2d.createTriangle' });
   }
 
   /**

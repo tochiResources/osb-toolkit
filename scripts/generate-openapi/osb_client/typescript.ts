@@ -41,6 +41,14 @@ export function tsPropertyType(
   return `${modelType(property.type)}${property.nullable ? ' | null' : ''}`;
 }
 
+function isLayerCreateOption(option: OptionModel, property: OptionProperty): boolean {
+  return (
+    option.source.includes('Create') &&
+    property.name === 'layer' &&
+    (property.type === 'string' || property.type === 'OsbLayer')
+  );
+}
+
 function isCommandOptionsSource(source: string): boolean {
   return source === 'CommandRequest' || source === 'GroupCommandRequest';
 }
@@ -50,6 +58,9 @@ function tsPropertyTypeFor(
   property: OptionProperty,
   modelType: TsTypeMapper = identityType
 ): string {
+  if (isLayerCreateOption(option, property)) {
+    return `Layer | OsbLayer | string${property.nullable ? ' | null' : ''}`;
+  }
   if (isCommandOptionsSource(option.source)) {
     if (property.name === 'easing') return 'CommandEasing';
     if (property.name === 'cubicBezier') {
@@ -126,7 +137,14 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
     if (optionNames.has(model)) aliases.set(model, `${model}Model`);
   }
   const modelType = tsModelAliasResolver(aliases);
-  const imports = [...models].sort().map(type => {
+  const hasLayerUnion = [...contract.options.values()].some(
+    option =>
+      option.source.includes('Create') &&
+      option.properties.some(property => property.name === 'layer')
+  );
+  if (hasLayerUnion) models.add('OsbLayer');
+  const sortedModels = [...models].sort();
+  const imports = sortedModels.map(type => {
     const alias = aliases.get(type);
     return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '../models/${type}';`;
   });
@@ -151,6 +169,7 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
   const customImports = [
     `import type { IOContext } from '@tochii/osb-toolkit-native/types';`,
     `import type { Configuration } from '../runtime';`,
+    ...(hasLayerUnion ? [`import type { Layer } from './runtime/Layer';`] : []),
     ...imports,
   ];
   const customInterfaces = `/**
@@ -328,12 +347,15 @@ function tsApiMethodName(name: string): string {
 }
 
 const generatorGetterNames = new Set([
-  'getSprite',
-  'getLine',
-  'getTriangle',
-  'getMesh',
+  'getWorld',
+  'getGroup',
+  'getNode',
+  'getNode2d',
+  'getNode3d',
   'getScene',
   'getCamera',
+  'getCamera2d',
+  'getCamera3d',
 ]);
 
 function tsGeneratorGetterMethod(
@@ -344,14 +366,28 @@ function tsGeneratorGetterMethod(
   modelType: TsTypeMapper = identityType
 ): string | undefined {
   if (tag !== 'Generator') return undefined;
-  if (op.name !== 'getLayer' && !generatorGetterNames.has(op.name)) return undefined;
+  if (op.name !== 'getLayer' && op.name !== 'createGroup' && !generatorGetterNames.has(op.name))
+    return undefined;
   const result = tsResultType(tag, op, clientType, modelType);
-  if (op.name === 'getLayer') {
+  if (op.name === 'getLayer' || op.name === 'createGroup') {
     if (!option) return undefined;
     const options = 'LayerHandleOptions';
+    const isGroup = op.name === 'createGroup';
+    const hook = isGroup
+      ? `const resolved = await this.api.getLayer(options);
+        const handle = await this.api.createGroup({ ...options, layerHandle: resolved.layer });
+        return this.createGroupClient(handle.layer ?? 0);`
+      : `const handle = await this.api.getLayer(options);
+        return this.createLayerClient(handle.layer);`;
     const signatures = [
+      ...(isGroup
+        ? [
+            tsDoc(tag, op, option, [{ name: 'layer', description: 'An existing Layer client.' }]) +
+              `    async createGroup(layer: Layer): Promise<${result}>;`,
+          ]
+        : []),
       tsDoc(tag, op, option, [{ name: 'name', description: 'The layer name.' }]) +
-        `    async getLayer(name: string): Promise<${result}>;`,
+        `    async ${op.name}(name: string): Promise<${result}>;`,
       tsDoc(tag, op, option, [
         { name: 'name', description: 'The layer name.' },
         {
@@ -359,45 +395,70 @@ function tsGeneratorGetterMethod(
           description:
             'The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.',
         },
-      ]) + `    async getLayer(name: string, osbLayer: OsbLayer | null): Promise<${result}>;`,
+      ]) + `    async ${op.name}(name: string, osbLayer: OsbLayer | null): Promise<${result}>;`,
       tsDoc(tag, op, option, [{ name: 'index', description: 'The layer index to look up.' }]) +
-        `    async getLayer(index: number): Promise<${result}>;`,
+        `    async ${op.name}(index: number): Promise<${result}>;`,
       tsDoc(tag, op, option, [
         { name: 'index', description: 'The layer index to look up.' },
         {
           name: 'osbLayer',
           description: 'Optional osu! layer filter that constrains the index search.',
         },
-      ]) + `    async getLayer(index: number, osbLayer: OsbLayer | null): Promise<${result}>;`,
+      ]) + `    async ${op.name}(index: number, osbLayer: OsbLayer | null): Promise<${result}>;`,
       tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }]) +
-        `    async getLayer(options: ${options}): Promise<${result}>;`,
+        `    async ${op.name}(options: ${options}): Promise<${result}>;`,
     ];
     return `${signatures.join('\n')}
-${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    async getLayer(optionsOrName?: ${options} | string | number, osbLayer?: OsbLayer | null): Promise<${result}> {
+${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    async ${op.name}(optionsOrName?: ${options} | string | number | Layer, osbLayer?: OsbLayer | null): Promise<${result}> {
         const options: ${options} =
             typeof optionsOrName === 'string'
                 ? { name: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
                 : typeof optionsOrName === 'number'
                   ? { index: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
-                  : (optionsOrName ?? {});
-        const handle = await this.api.getLayer(options);
-        return this.createLayerClient(handle.layer);
+                  : typeof optionsOrName === 'object' && optionsOrName !== null && 'handle' in optionsOrName && !('name' in optionsOrName)
+                    ? ({} as LayerHandleOptions)
+                    : ((optionsOrName ?? {}) as LayerHandleOptions);${
+                      isGroup
+                        ? `
+        const handle =
+            typeof optionsOrName === 'object' &&
+            optionsOrName !== null &&
+            'handle' in optionsOrName &&
+            !('name' in optionsOrName)
+                ? await this.api.createGroup({ layerHandle: optionsOrName.handle } as Parameters<GeneratorAPI['createGroup']>[0])
+                : await this.api.createGroup(
+                      (await (async () => {
+                          const resolved = await this.api.getLayer(options);
+                          return { ...options, layerHandle: resolved.layer };
+                      })()) as Parameters<GeneratorAPI['createGroup']>[0]
+                  );
+        return this.createGroupClient(handle.layer ?? 0);`
+                        : `\n${hook}`
+                    }
     }`;
   }
+  const noun = op.name.slice(3);
   const signatures = [
-    tsDoc(tag, op, option, [{ name: 'index', description: 'The object index to look up.' }]) +
+    ...(op.name === 'getWorld'
+      ? [tsDoc(tag, op, option, []) + `    async getWorld(): Promise<${result}>;`]
+      : []),
+    tsDoc(tag, op, option, [{ name: 'index', description: `The ${noun} index to look up.` }]) +
       `    async ${op.name}(index: number): Promise<${result}>;`,
-    tsDoc(tag, op, option, [{ name: 'name', description: 'The object name to look up.' }]) +
+    tsDoc(tag, op, option, [{ name: 'name', description: `The ${noun} name to look up.` }]) +
       `    async ${op.name}(name: string): Promise<${result}>;`,
   ];
-  const request = `const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };`;
+  const request =
+    op.name === 'getWorld'
+      ? `const request = indexOrName === undefined ? {} : typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };`
+      : `const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };`;
+  const info = osbClientResultInfo(tag, op);
   const body =
-    op.name === 'getSprite'
-      ? `const handle = await this.api.getSprite(request);
-        return this.createSpriteClient(handle.layer, handle.sprite);`
+    info.kind === 'groupClient'
+      ? `const handle = await this.api.${op.name}(request);
+        return this.createGroupClient(handle.layer ?? 0);`
       : `return this.api.${op.name}(request);`;
   return `${signatures.join('\n')}
-${tsDoc(tag, op, option, [{ name: 'indexOrName', description: 'The object index or name to look up.' }])}    async ${op.name}(indexOrName: number | string): Promise<${result}> {
+${tsDoc(tag, op, option, [{ name: 'indexOrName', description: `The ${noun} index or name to look up.` }])}    async ${op.name}(indexOrName${op.name === 'getWorld' ? '?' : ''}: number | string): Promise<${result}> {
         ${request}
         ${body}
     }`;
@@ -457,6 +518,30 @@ function tsMethod(
     args = hasOptions ? `options: ${option.name}` : '';
     call = hasOptions ? 'options' : '{}';
   }
+  const layerProperty = option?.properties.find(property => property.name === 'layer');
+  const layerCreate = Boolean(
+    option &&
+    option.source.includes('Create') &&
+    layerProperty &&
+    (layerProperty.type === 'string' || layerProperty.type === 'OsbLayer')
+  );
+  if (layerCreate && option) {
+    const sourceCall = call || 'options';
+    const hasOptionsCall = sourceCall === 'options' || sourceCall.includes('...options');
+    if (hasOptionsCall) {
+      const fallback = isLayer
+        ? `{ layerHandle: this.handle, ...options } as unknown as Parameters<${tag}API['${apiMethod}']>[0]`
+        : `options as unknown as Parameters<${tag}API['${apiMethod}']>[0]`;
+      call = `(() => {
+            const layerValue = (options as ${option.name}).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as ${option.name};
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<${tag}API['${apiMethod}']>[0];
+            }
+            return ${fallback};
+        })()`;
+    }
+  }
   if (isSprite && op.name === 'command') {
     call = `({ layer: this.layer, sprite: this.sprite, ...options, ...normalizeCommandEasing(options.easing, options.cubicBezier) }) as Parameters<SpriteAPI['command']>[0]`;
   }
@@ -488,6 +573,146 @@ function tsMethod(
     statement = `        return ${info.kind === 'point' || info.nullable ? `${value} ?? null` : value};`;
   } else {
     statement = `        return ${clientApi}.${apiMethod}(${call});`;
+  }
+
+  if (
+    isLayer &&
+    layerCreate &&
+    option &&
+    ['createSprite', 'createAnimation', 'createSample'].includes(op.name)
+  ) {
+    const layerType = 'Layer | OsbLayer | string';
+    const docFor = (params: { name: string; description: string }[]) =>
+      tsDoc(tag, op, option, params);
+    const signatures: string[] = [];
+    let implementation = '';
+    let prelude = '';
+    if (op.name === 'createSprite') {
+      signatures.push(
+        docFor([
+          {
+            name: 'layer',
+            description: 'The target layer, existing Layer client, or osu! layer name.',
+          },
+          { name: 'path', description: 'The texture path (relative to the mapset).' },
+          { name: 'origin', description: 'The sprite anchor origin.' },
+        ]) +
+          `    ${methodPrefix}async createSprite(layer: ${layerType}, path: string, origin: OsbOrigin): Promise<${result}>;`,
+        docFor([
+          {
+            name: 'layer',
+            description: 'The target layer, existing Layer client, or osu! layer name.',
+          },
+          { name: 'path', description: 'The texture path (relative to the mapset).' },
+          { name: 'origin', description: 'The sprite anchor origin.' },
+          {
+            name: 'position',
+            description: 'The initial position; omitted means the sprite default.',
+          },
+        ]) +
+          `    ${methodPrefix}async createSprite(layer: ${layerType}, path: string, origin: OsbOrigin, position: Vector2 | null): Promise<${result}>;`
+      );
+      implementation = `optionsOrPath?: CreateSpriteOptions | Layer | string, origin?: OsbOrigin | string, position?: Vector2 | string | null, layer?: ${layerType} | Vector2 | null`;
+      prelude = `        const firstValue = optionsOrPath as unknown;
+        let options: CreateSpriteOptions;
+        if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
+            options = { path: origin as string, origin: position as OsbOrigin, layer: firstValue as Layer, ...(layer != null ? { position: layer as Vector2 } : {}) } as CreateSpriteOptions;
+        } else if (typeof firstValue === 'string' && typeof origin === 'string' && typeof position === 'string') {
+            options = { layer: firstValue as OsbLayer | string, path: origin, origin: position as OsbOrigin, ...(layer != null ? { position: layer as Vector2 } : {}) } as CreateSpriteOptions;
+        } else {
+            options = isCreateSpriteOptions(firstValue) ? firstValue : ({ path: firstValue, origin: origin as OsbOrigin, position: position as Vector2 | null, layer: layer as Layer | OsbLayer | string | null } as CreateSpriteOptions);
+        }`;
+    } else if (op.name === 'createAnimation') {
+      signatures.push(
+        docFor([
+          {
+            name: 'layer',
+            description: 'The target layer, existing Layer client, or osu! layer name.',
+          },
+          { name: 'path', description: 'The texture path (relative to the mapset).' },
+          { name: 'frames', description: 'The number of frames.' },
+          { name: 'frameDelay', description: 'Delay between frames, in milliseconds.' },
+          { name: 'loopType', description: 'How the animation loops.' },
+          { name: 'origin', description: 'The sprite anchor origin.' },
+          { name: 'position', description: 'The initial position.' },
+        ]) +
+          `    ${methodPrefix}async createAnimation(layer: ${layerType}, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<${result}>;`
+      );
+      implementation = `optionsOrPath?: CreateAnimationOptions | Layer | string, frames?: number | string, frameDelay?: number, loopType?: OsbLoopType | number, origin?: OsbOrigin | OsbLoopType, position?: Vector2 | OsbOrigin, layer?: ${layerType} | Vector2 | null`;
+      prelude = `        const firstValue = optionsOrPath as unknown;
+        let options: CreateAnimationOptions;
+        if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
+            options = { layer: firstValue as Layer, path: frames as string, frames: frameDelay as number, frameDelay: loopType as number, loopType: origin as OsbLoopType, origin: position as OsbOrigin, position: layer as Vector2 } as CreateAnimationOptions;
+        } else if (typeof firstValue === 'string' && typeof frames === 'string') {
+            options = { layer: firstValue as OsbLayer | string, path: frames, frames: frameDelay as number, frameDelay: loopType as number, loopType: origin as OsbLoopType, origin: position as OsbOrigin, position: layer as Vector2 } as CreateAnimationOptions;
+        } else {
+            options = isCreateAnimationOptions(firstValue) ? firstValue : ({ path: firstValue, frames: frames as number, frameDelay: frameDelay as number, loopType: loopType as OsbLoopType, origin: origin as OsbOrigin, position: position as Vector2, layer: layer as Layer | OsbLayer | string | null } as CreateAnimationOptions);
+        }`;
+    } else {
+      signatures.push(
+        docFor([
+          {
+            name: 'layer',
+            description: 'The target layer, existing Layer client, or osu! layer name.',
+          },
+          { name: 'path', description: 'The sample path (relative to the mapset).' },
+          { name: 'time', description: 'The sample time in milliseconds.' },
+        ]) +
+          `    ${methodPrefix}async createSample(layer: ${layerType}, path: string, time: number): Promise<${result}>;`,
+        docFor([
+          {
+            name: 'layer',
+            description: 'The target layer, existing Layer client, or osu! layer name.',
+          },
+          { name: 'path', description: 'The sample path (relative to the mapset).' },
+          { name: 'time', description: 'The sample time in milliseconds.' },
+          { name: 'volume', description: 'The sample volume (0..=100).' },
+        ]) +
+          `    ${methodPrefix}async createSample(layer: ${layerType}, path: string, time: number, volume: number | null): Promise<${result}>;`
+      );
+      implementation = `optionsOrPath?: CreateSampleOptions | Layer | string, time?: number | string, volume?: number | null, layer?: ${layerType} | number | null`;
+      prelude = `        const firstValue = optionsOrPath as unknown;
+        let options: CreateSampleOptions;
+        if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
+            options = { layer: firstValue as Layer, path: time as string, time: volume as number, volume: layer as number | null } as CreateSampleOptions;
+        } else if (typeof firstValue === 'string' && typeof time === 'string') {
+            options = { layer: firstValue as OsbLayer | string, path: time, time: volume as number, volume: layer as number | null } as CreateSampleOptions;
+        } else {
+            options = isCreateSampleOptions(firstValue) ? firstValue : ({ path: firstValue, time: time as number, volume: volume as number | null, layer: layer as Layer | OsbLayer | string | null } as CreateSampleOptions);
+        }`;
+    }
+    const overload = orderedProperties(option);
+    const genericSignatures: string[] = [];
+    const requiredCount = overload.filter(property => property.required).length;
+    const start = requiredCount === 0 ? 0 : requiredCount;
+    for (let arity = start; arity <= overload.length; arity++) {
+      const subset = overload.slice(0, arity);
+      const parameters = subset
+        .map(
+          property =>
+            `${tsParamName(property.name)}: ${tsPropertyTypeFor(option, property, modelType)}`
+        )
+        .join(', ');
+      const doc = tsDoc(
+        tag,
+        op,
+        option,
+        subset.map(property => ({
+          name: tsParamName(property.name),
+          description: parameterDescription(property),
+        }))
+      );
+      genericSignatures.push(
+        `${doc}    ${methodPrefix}async ${op.name}(${parameters}): Promise<${result}>;`
+      );
+    }
+    genericSignatures.push(
+      `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}async ${op.name}(options: ${option.name}): Promise<${result}>;`
+    );
+    const implementationDoc = tsDoc(tag, op, option, [
+      { name: 'options', description: optionsDescription(option) },
+    ]);
+    return `${[...signatures, ...genericSignatures].join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
   }
 
   const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
@@ -748,6 +973,13 @@ function emitTypeScript(contract: Contract): void {
         }
       }
     }
+    const usesLayerType = operations.some(op => {
+      const option = optionFor(contract, op);
+      return Boolean(
+        option && option.properties.some(property => isLayerCreateOption(option, property))
+      );
+    });
+    if (usesLayerType) results.add('OsbLayer');
     const options = new Set<string>();
     const guards = new Set<string>();
     for (const op of operations) {
@@ -755,7 +987,10 @@ function emitTypeScript(contract: Contract): void {
       if (option && option.properties.length > 0) {
         options.add(option.name);
         const specialGeneratorGetter =
-          tag === 'Generator' && (op.name === 'getLayer' || generatorGetterNames.has(op.name));
+          tag === 'Generator' &&
+          (op.name === 'getLayer' ||
+            op.name === 'createGroup' ||
+            generatorGetterNames.has(op.name));
         if (!specialGeneratorGetter) {
           guards.add(tsGuardName(option));
         }
@@ -773,6 +1008,9 @@ function emitTypeScript(contract: Contract): void {
     // ---------------------------------------------------------------------
     const baseImports = [
       `import type { Configuration } from '../../../runtime';`,
+      ...(usesLayerType && tag !== 'Layer' && !baseClientRefs.has('Layer')
+        ? [`import type { Layer } from '../../runtime/Layer';`]
+        : []),
       ...(isRuntime
         ? [`import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';`]
         : [`import type { ${tag}API } from '../../../api/${tag}API';`]),

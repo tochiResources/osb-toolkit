@@ -58,6 +58,11 @@ public class Scene2dCreateNodeRequest {
   @javax.annotation.Nullable
   private OsbLayer layer;
 
+  public static final String SERIALIZED_NAME_LAYER_HANDLE = "layerHandle";
+  @SerializedName(SERIALIZED_NAME_LAYER_HANDLE)
+  @javax.annotation.Nullable
+  private Integer layerHandle;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
@@ -72,7 +77,7 @@ public class Scene2dCreateNodeRequest {
   }
 
   /**
-   * The osu! layer this node writes to.
+   * The target layer: an osu! layer assignment or a storyboard layer handle.
    * @return layer
    */
   @javax.annotation.Nullable
@@ -82,6 +87,26 @@ public class Scene2dCreateNodeRequest {
 
   public void setLayer(@javax.annotation.Nullable OsbLayer layer) {
     this.layer = layer;
+  }
+
+
+  public Scene2dCreateNodeRequest layerHandle(@javax.annotation.Nullable Integer layerHandle) {
+    this.layerHandle = layerHandle;
+    return this;
+  }
+
+  /**
+   * An existing storyboard layer handle to bind the node to.
+   * minimum: 0
+   * @return layerHandle
+   */
+  @javax.annotation.Nullable
+  public Integer getLayerHandle() {
+    return layerHandle;
+  }
+
+  public void setLayerHandle(@javax.annotation.Nullable Integer layerHandle) {
+    this.layerHandle = layerHandle;
   }
 
 
@@ -115,6 +140,7 @@ public class Scene2dCreateNodeRequest {
     }
     Scene2dCreateNodeRequest scene2dCreateNodeRequest = (Scene2dCreateNodeRequest) o;
     return Objects.equals(this.layer, scene2dCreateNodeRequest.layer) &&
+        Objects.equals(this.layerHandle, scene2dCreateNodeRequest.layerHandle) &&
         Objects.equals(this.name, scene2dCreateNodeRequest.name);
   }
 
@@ -124,7 +150,7 @@ public class Scene2dCreateNodeRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(layer, name);
+    return Objects.hash(layer, layerHandle, name);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -139,6 +165,7 @@ public class Scene2dCreateNodeRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class Scene2dCreateNodeRequest {\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
+    sb.append("    layerHandle: ").append(toIndentedString(layerHandle)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -158,7 +185,7 @@ public class Scene2dCreateNodeRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("layer", "name"));
+    openapiFields = new HashSet<String>(Arrays.asList("layer", "layerHandle", "name"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

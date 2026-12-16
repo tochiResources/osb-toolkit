@@ -60,6 +60,11 @@ public class Line2dCreateRequest {
   @javax.annotation.Nullable
   private List<Double> bitmapSize;
 
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nullable
+  private String name;
+
   public static final String SERIALIZED_NAME_ORIGIN = "origin";
   @SerializedName(SERIALIZED_NAME_ORIGIN)
   @javax.annotation.Nullable
@@ -97,6 +102,25 @@ public class Line2dCreateRequest {
 
   public void setBitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;
+  }
+
+
+  public Line2dCreateRequest name(@javax.annotation.Nullable String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * An optional line node name for generator lookups.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nullable String name) {
+    this.name = name;
   }
 
 
@@ -149,6 +173,7 @@ public class Line2dCreateRequest {
     }
     Line2dCreateRequest line2dCreateRequest = (Line2dCreateRequest) o;
     return Objects.equals(this.bitmapSize, line2dCreateRequest.bitmapSize) &&
+        Objects.equals(this.name, line2dCreateRequest.name) &&
         Objects.equals(this.origin, line2dCreateRequest.origin) &&
         Objects.equals(this.texturePath, line2dCreateRequest.texturePath);
   }
@@ -159,7 +184,7 @@ public class Line2dCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bitmapSize, origin, texturePath);
+    return Objects.hash(bitmapSize, name, origin, texturePath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -174,6 +199,7 @@ public class Line2dCreateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class Line2dCreateRequest {\n");
     sb.append("    bitmapSize: ").append(toIndentedString(bitmapSize)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    texturePath: ").append(toIndentedString(texturePath)).append("\n");
     sb.append("}");
@@ -194,7 +220,7 @@ public class Line2dCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bitmapSize", "origin", "texturePath"));
+    openapiFields = new HashSet<String>(Arrays.asList("bitmapSize", "name", "origin", "texturePath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("texturePath"));
@@ -231,6 +257,9 @@ public class Line2dCreateRequest {
       // ensure the optional json data is an array if present
       if (jsonObj.get("bitmapSize") != null && !jsonObj.get("bitmapSize").isJsonNull() && !jsonObj.get("bitmapSize").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bitmapSize` to be an array in the JSON string but got `%s`", jsonObj.get("bitmapSize").toString()));
+      }
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
       // validate the optional field `origin`
       if (jsonObj.get("origin") != null && !jsonObj.get("origin").isJsonNull()) {

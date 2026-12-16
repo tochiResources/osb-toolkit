@@ -314,154 +314,154 @@ Create an audio client bound to this generator's runtime.
 createAudio(): Audio
 ```
 
-### `createCamera`
+### `createCamera2d`
 
-Create a 2D or 3D camera reference value for use in a scene.
+Create an empty 2D camera value for use in a scene.
 
 ```ts
-createCamera(dimension: SceneKind): SceneCameraValue
-createCamera(dimension: SceneKind, index: number | null): SceneCameraValue
-createCamera(dimension: SceneKind, index: number | null, kind: Camera3dKind | null): SceneCameraValue
-createCamera(dimension: SceneKind, index: number | null, kind: Camera3dKind | null, name: string | null): SceneCameraValue
-createCamera(options: GeneratorCameraCreateOptions): SceneCameraValue
+createCamera2d(): Camera2d
+createCamera2d(index: number | null): Camera2d
+createCamera2d(index: number | null, name: string | null): Camera2d
+createCamera2d(options: GeneratorCamera2dCreateOptions): Camera2d
 ```
 
-**Options — `GeneratorCameraCreateOptions`**
+**Options — `GeneratorCamera2dCreateOptions`**
 
-Create a 2D or 3D camera reference value for use in a scene.
+Create a 2D camera value for a generator runtime.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `dimension` | `SceneKind` | yes | The scene dimension. |
 | `index` | `number | null` | no | An optional camera selection index. |
-| `kind` | `Camera3dKind | null` | no | The 3D projection kind (ignored for 2D cameras). |
+| `name` | `string | null` | no | An optional camera name for generator lookups. |
+
+### `createCamera3d`
+
+Create an empty 3D camera value for use in a scene.
+
+```ts
+createCamera3d(): Camera3d
+createCamera3d(index: number | null): Camera3d
+createCamera3d(index: number | null, kind: Camera3dKind | null): Camera3d
+createCamera3d(index: number | null, kind: Camera3dKind | null, name: string | null): Camera3d
+createCamera3d(options: GeneratorCamera3dCreateOptions): Camera3d
+```
+
+**Options — `GeneratorCamera3dCreateOptions`**
+
+Create a 3D camera value for a generator runtime.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | An optional camera selection index. |
+| `kind` | `Camera3dKind | null` | no | The 3D projection kind (default perspective). |
 | `name` | `string | null` | no | An optional camera name for generator lookups. |
 
 ### `createGroup`
 
-Create an anonymous nested child group beneath the specified parent layer or group.
+Create an anonymous nested child group beneath a layer selected like getLayer.
 
 ```ts
-createGroup(parent: LayerHandle): Group
-createGroup(options: GeneratorGroupOptions): Group
+createGroup(layer: Layer): Group
+createGroup(name: string): Group
+createGroup(name: string, osbLayer: OsbLayer | null): Group
+createGroup(index: number): Group
+createGroup(index: number, osbLayer: OsbLayer | null): Group
+createGroup(options: LayerHandleOptions): Group
 ```
 
-**Options — `GeneratorGroupOptions`**
+**Options — `LayerHandleOptions`**
 
-Create an anonymous nested child group beneath the specified parent layer or group.
+Resolve or create a layer by name or index.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `parent` | `LayerHandle` | yes | The parent layer or group handle. |
+| `name` | `string | null` | no | The layer name. When supplied without an index, the layer is created on
+first use. |
+| `osbLayer` | `OsbLayer | null` | no | The standard osu! layer to assign when creating a custom layer, or to
+constrain an index lookup to layers on that osu! layer. When omitted,
+standard layer names keep their matching layer and custom names default
+to `Foreground`. |
+| `index` | `number | null` | no | The layer index to look up, optionally constrained by `osbLayer`. |
 
-### `createLine`
+### `createNode2d`
 
-Create a 3D line node referencing a line texture and optional thickness metadata.
+Create an empty 2D group node with an optional layer and name.
 
 ```ts
-createLine(texturePath: string): Node3d
-createLine(texturePath: string, bitmapSize: number[] | null): Node3d
-createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3d
-createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3d
-createLine(options: Line3dCreateOptions): Node3d
+createNode2d(): Node2d
+createNode2d(layer: OsbLayer | null): Node2d
+createNode2d(layer: OsbLayer | null, name: string | null): Node2d
+createNode2d(options: Node2dCreateOptions): Node2d
 ```
 
-**Options — `Line3dCreateOptions`**
+**Options — `Node2dCreateOptions`**
 
-Create a 3D line node referencing a line texture with optional origin and bitmap size.
+Create an empty 2D group node with an optional name and layer.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `texturePath` | `string` | yes | The line texture path. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `name` | `string | null` | no | An optional line node name for generator lookups. |
-| `origin` | `number | null` | no | The line anchor origin id (`0..8`). |
-
-### `createMesh`
-
-Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-```ts
-createMesh(): Node3d
-createMesh(name: string | null): Node3d
-createMesh(options: Mesh3dCreateOptions): Node3d
-```
-
-**Options — `Mesh3dCreateOptions`**
-
-Create a 3D mesh node with optional name, texture, origin and bitmap size.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
+| `layer` | `Layer | OsbLayer | string | null` | no | The target layer: an osu! layer assignment or a storyboard layer handle. |
 | `name` | `string | null` | no | A label for debugging. |
 
-### `createNode`
+### `createNode3d`
 
-Create a 2D or 3D scene node value of the requested dimension.
+Create an empty 3D group node with an optional layer and name.
 
 ```ts
-createNode(dimension: SceneKind): SceneNodeValue
-createNode(dimension: SceneKind, layer: OsbLayer | null): SceneNodeValue
-createNode(dimension: SceneKind, layer: OsbLayer | null, name: string | null): SceneNodeValue
-createNode(options: GeneratorNodeCreateOptions): SceneNodeValue
+createNode3d(): Node3d
+createNode3d(layer: OsbLayer | null): Node3d
+createNode3d(layer: OsbLayer | null, name: string | null): Node3d
+createNode3d(options: Node3dCreateOptions): Node3d
 ```
 
-**Options — `GeneratorNodeCreateOptions`**
+**Options — `Node3dCreateOptions`**
 
-Create a 2D or 3D scene node value of the requested dimension.
+A `Node3d.create` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `dimension` | `SceneKind` | yes | The scene dimension. |
-| `layer` | `OsbLayer | null` | no | The osu! layer. |
+| `layer` | `Layer | OsbLayer | string | null` | no | The target layer: an osu! layer assignment or a storyboard layer handle. |
 | `name` | `string | null` | no | A label for debugging. |
 
-### `createScene`
+### `createScene2d`
 
-Create an empty 2D or 3D scene value for building a baked storyboard.
+Create an empty 2D scene value for building a baked storyboard.
 
 ```ts
-createScene(kind: SceneKind): Scene
-createScene(kind: SceneKind, index: number | null): Scene
-createScene(kind: SceneKind, index: number | null, name: string | null): Scene
-createScene(options: SceneCreateOptions): Scene
+createScene2d(): Scene2d
+createScene2d(index: number | null): Scene2d
+createScene2d(index: number | null, name: string | null): Scene2d
+createScene2d(options: SceneCreateOptions): Scene2d
 ```
 
 **Options — `SceneCreateOptions`**
 
-A `Generator.createScene` request: the scene dimension and optional metadata.
+A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `SceneKind` | yes | The dimension of the empty scene. |
 | `index` | `number | null` | no | An optional scene selection index. |
 | `name` | `string | null` | no | An optional scene name for generator lookups. |
 
-### `createSprite`
+### `createScene3d`
 
-Create a 2D or 3D sprite node value of the requested dimension.
+Create an empty 3D scene value for building a baked storyboard.
 
 ```ts
-createSprite(dimension: SceneKind, texturePath: string): SceneNodeValue
-createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null): SceneNodeValue
-createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null): SceneNodeValue
-createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null, origin: OsbOrigin | null): SceneNodeValue
-createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null, origin: OsbOrigin | null, origin3d: number | null): SceneNodeValue
-createSprite(options: GeneratorSpriteCreateOptions): SceneNodeValue
+createScene3d(): Scene3d
+createScene3d(index: number | null): Scene3d
+createScene3d(index: number | null, name: string | null): Scene3d
+createScene3d(options: SceneCreateOptions): Scene3d
 ```
 
-**Options — `GeneratorSpriteCreateOptions`**
+**Options — `SceneCreateOptions`**
 
-Create a 2D or 3D sprite node value of the requested dimension.
+A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `dimension` | `SceneKind` | yes | The scene dimension. |
-| `texturePath` | `string` | yes | The sprite texture path. |
-| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
-| `name` | `string | null` | no | An optional sprite node name for generator lookups. |
-| `origin` | `OsbOrigin | null` | no | The 2D anchor origin (used for `scene2d`). |
-| `origin3d` | `number | null` | no | The 3D anchor origin id (used for `scene3d`). |
+| `index` | `number | null` | no | An optional scene selection index. |
+| `name` | `string | null` | no | An optional scene name for generator lookups. |
 
 ### `createTimeline`
 
@@ -483,38 +483,15 @@ Wire request for `Generator.createTimeline` with its payload fields.
 | `index` | `number | null` | no | The timeline's selection index. |
 | `name` | `string | null` | no | An optional label for the timeline. |
 
-### `createTriangle`
-
-Create a 3D triangle node referencing a triangle texture.
-
-```ts
-createTriangle(texturePath: string): Node3d
-createTriangle(texturePath: string, bitmapSize: number[] | null): Node3d
-createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3d
-createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3d
-createTriangle(options: Triangle3dCreateOptions): Node3d
-```
-
-**Options — `Triangle3dCreateOptions`**
-
-Create a 3D triangle node with optional texture, origin and bitmap size.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `texturePath` | `string` | yes | The triangle texture path. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `name` | `string | null` | no | An optional triangle node name for generator lookups. |
-| `origin` | `number | null` | no | The triangle anchor origin id (`0..8`). |
-
 ### `createWorld`
 
 Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
 ```ts
 createWorld(): World
-createWorld(kind: SceneKind | null): World
-createWorld(kind: SceneKind | null, name: string | null): World
-createWorld(kind: SceneKind | null, name: string | null, space: WorldSpace | null): World
+createWorld(kind: DimensionKind | null): World
+createWorld(kind: DimensionKind | null, name: string | null): World
+createWorld(kind: DimensionKind | null, name: string | null, space: WorldSpace | null): World
 createWorld(options: WorldCreateOptions): World
 ```
 
@@ -524,7 +501,7 @@ Wire request for `World.create` / `Generator.createWorld` with its payload field
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `SceneKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
+| `kind` | `DimensionKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
 | `name` | `string | null` | no | An optional label for the world. |
 | `space` | `WorldSpace | null` | no | The world space configuration. |
 
@@ -596,6 +573,24 @@ getCamera(index: number): SceneCameraValue
 getCamera(name: string): SceneCameraValue
 ```
 
+### `getCamera2d`
+
+Find a 2D generator or scene camera by index or name.
+
+```ts
+getCamera2d(index: number): Camera2d
+getCamera2d(name: string): Camera2d
+```
+
+### `getCamera3d`
+
+Find a 3D generator or scene camera by index or name.
+
+```ts
+getCamera3d(index: number): Camera3d
+getCamera3d(name: string): Camera3d
+```
+
 ### `getFft`
 
 Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
@@ -651,6 +646,15 @@ Query the FFT frequency for an audio path or custom override.
 | `customFrequency` | `number | null` | no | A positive custom frequency override in hertz. |
 | `path` | `string | null` | no | Optional audio path (relative to the mapset root) to inspect. |
 
+### `getGroup`
+
+Find a storyboard group by index or name.
+
+```ts
+getGroup(index: number): Group
+getGroup(name: string): Group
+```
+
 ### `getLayer`
 
 Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
@@ -677,15 +681,6 @@ standard layer names keep their matching layer and custom names default
 to `Foreground`. |
 | `index` | `number | null` | no | The layer index to look up, optionally constrained by `osbLayer`. |
 
-### `getLine`
-
-Find a created or scene-contained line node by index or name.
-
-```ts
-getLine(index: number): Node3d
-getLine(name: string): Node3d
-```
-
 ### `getMapsetBitmap`
 
 Read image dimensions from a path relative to the mapset root.
@@ -703,13 +698,31 @@ A request carrying a single file path.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The input file path. |
 
-### `getMesh`
+### `getNode`
 
-Find a created or scene-contained mesh node by index or name.
+Find a generator or scene node by index or name.
 
 ```ts
-getMesh(index: number): Node3d
-getMesh(name: string): Node3d
+getNode(index: number): Node3d
+getNode(name: string): Node3d
+```
+
+### `getNode2d`
+
+Find a generator or 2D scene node by index or name.
+
+```ts
+getNode2d(index: number): Node2d
+getNode2d(name: string): Node2d
+```
+
+### `getNode3d`
+
+Find a generator or 3D scene node by index or name.
+
+```ts
+getNode3d(index: number): Node3d
+getNode3d(name: string): Node3d
 ```
 
 ### `getProjectBitmap`
@@ -738,22 +751,14 @@ getScene(index: number): Scene
 getScene(name: string): Scene
 ```
 
-### `getSprite`
+### `getWorld`
 
-Find a storyboard sprite by global index or name across all layers.
-
-```ts
-getSprite(index: number): Sprite
-getSprite(name: string): Sprite
-```
-
-### `getTriangle`
-
-Find a created or scene-contained triangle node by index or name.
+Find the generator runtime's world by index or name.
 
 ```ts
-getTriangle(index: number): Node3d
-getTriangle(name: string): Node3d
+getWorld(): World
+getWorld(index: number): World
+getWorld(name: string): World
 ```
 
 ### `hitObjects`

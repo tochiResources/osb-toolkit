@@ -8,18 +8,18 @@ use utoipa::ToSchema;
 
 use crate::enums::{OsbLayer, OsbOrigin};
 use crate::math::{Color4, Matrix4, Vector2, Vector3};
-use crate::model::LayerHandle;
 use crate::storyboarding2d::{Camera2d, Node2d, Scene2d};
 use crate::storyboarding3d::{Camera3d, Node3d, Scene3d};
 
-/// The dimension of an empty scene created by the generator.
+/// The dimension of a scene, camera or node value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub enum SceneKind {
-    /// A 2D scene.
-    Scene2d,
-    /// A 3D scene.
-    Scene3d,
+pub enum DimensionKind {
+    /// A 2D value.
+    #[serde(rename = "2d")]
+    TwoD,
+    /// A 3D value.
+    #[serde(rename = "3d")]
+    ThreeD,
 }
 
 /// A 2D-or-3D scene value. Exactly one field is expected.
@@ -34,19 +34,10 @@ pub struct Scene {
     pub scene3d: Option<Scene3d>,
 }
 
-/// Create an anonymous nested child group beneath the specified parent layer or group.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
-pub struct GeneratorGroupRequest {
-    /// The parent layer or group handle.
-    pub parent: LayerHandle,
-}
-
-/// A `Generator.createScene` request: the scene dimension and optional metadata.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+/// A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct SceneCreateRequest {
-    /// The dimension of the empty scene.
-    pub kind: SceneKind,
     /// An optional scene name for generator lookups.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -62,19 +53,7 @@ pub struct SceneGenerateRequest {
     pub scene: Scene,
 }
 
-/// A 2D-or-3D node value returned by the common generator factories.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
-#[serde(rename_all = "camelCase")]
-pub struct SceneNodeValue {
-    /// A 2D node.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub node2d: Option<Node2d>,
-    /// A 3D node.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub node3d: Option<Node3d>,
-}
-
-/// A 2D-or-3D camera value returned by the common generator factories.
+/// A 2D-or-3D camera value.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct SceneCameraValue {
@@ -86,68 +65,80 @@ pub struct SceneCameraValue {
     pub camera3d: Option<Camera3d>,
 }
 
-/// Create a 2D or 3D scene node value of the requested dimension.
+/// Create a 3D sprite node value.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct GeneratorNodeCreateRequest {
-    /// The scene dimension.
-    pub dimension: SceneKind,
-    /// A label for debugging.
-    #[serde(default)]
-    pub name: Option<String>,
-    /// The osu! layer.
-    #[serde(default)]
-    pub layer: Option<OsbLayer>,
-}
-
-/// Create a 2D or 3D sprite node value of the requested dimension.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct GeneratorSpriteCreateRequest {
-    /// The scene dimension.
-    pub dimension: SceneKind,
+pub struct Sprite3dCreateRequest {
     /// An optional sprite node name for generator lookups.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     /// The sprite texture path.
     pub texture_path: String,
-    /// The 2D anchor origin (used for `scene2d`).
+    /// The 3D anchor origin id (`0..8`).
     #[serde(default)]
-    pub origin: Option<OsbOrigin>,
-    /// The 3D anchor origin id (used for `scene3d`).
-    #[serde(default)]
-    pub origin3d: Option<u8>,
+    pub origin: Option<u8>,
     /// Whether the sprite composites additively.
     #[serde(default)]
     pub additive: Option<bool>,
 }
 
-/// Create a 2D or 3D camera reference value for use in a scene.
+/// Create a 2D sprite node value.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct GeneratorCameraCreateRequest {
-    /// The scene dimension.
-    pub dimension: SceneKind,
+pub struct Sprite2dCreateRequest {
+    /// An optional sprite node name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The sprite texture path.
+    pub texture_path: String,
+    /// The 2D anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// Whether the sprite composites additively.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// Create a 2D camera value for a generator runtime.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorCamera2dCreateRequest {
     /// An optional camera name for generator lookups.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     /// An optional camera selection index.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub index: Option<i64>,
-    /// The 3D projection kind (ignored for 2D cameras).
+}
+
+/// Create a 3D camera value for a generator runtime.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorCamera3dCreateRequest {
+    /// An optional camera name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// An optional camera selection index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub index: Option<i64>,
+    /// The 3D projection kind (default perspective).
     #[serde(default)]
     pub kind: Option<crate::storyboarding3d::Camera3dKind>,
 }
 
 /// A `Node3d.create` request: an empty group node.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
 pub struct Node3dCreateRequest {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     #[serde(default)]
     pub layer: Option<OsbLayer>,
+    /// An existing storyboard layer handle to bind the node to.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer_handle: Option<usize>,
 }
 
 /// Append a child node to a 3D group node and return the updated node.
@@ -372,6 +363,9 @@ pub struct Camera3dOpacityAtRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Line2dCreateRequest {
+    /// An optional line node name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     /// The line texture path.
     pub texture_path: String,
     /// The line anchor origin.
@@ -386,6 +380,9 @@ pub struct Line2dCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Triangle2dCreateRequest {
+    /// An optional triangle node name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     /// The triangle texture path.
     pub texture_path: String,
     /// The triangle anchor origin.
@@ -449,13 +446,17 @@ pub struct Camera3dCreateRequest {
 
 /// Create an empty 2D group node with an optional name and layer.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
 pub struct Node2dCreateRequest {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     #[serde(default)]
     pub layer: Option<OsbLayer>,
+    /// An existing storyboard layer handle to bind the node to.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer_handle: Option<usize>,
 }
 
 /// Append a child node to a 2D group node and return the updated node.

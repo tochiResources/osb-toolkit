@@ -72,6 +72,20 @@ public class Triangle2d {
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @return A new 2D triangle node
+     */
+    public static moe.tochi.osbtk.model.Node2d create(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) throws ApiException {
+        return create(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
+     *
      * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
      *
      * @return A new 2D triangle node
@@ -79,6 +93,7 @@ public class Triangle2d {
     public static moe.tochi.osbtk.model.Node2d create(Triangle2dCreateOptions options) throws ApiException {
         return api().create(new Triangle2dCreateRequest()
             .bitmapSize(options.bitmapSize)
+            .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath));
     }

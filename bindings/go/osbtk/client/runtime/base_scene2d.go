@@ -71,6 +71,49 @@ func (c scene2dBase) CreateCamera(ctx context.Context) (*osbtk.Camera2d, *http.R
 	return c.api().CreateCamera(ctx).Execute()
 }
 
+// CreateLine: Create a 2D line node value referencing a line texture.
+//
+// ctx: The request context.
+// options: Create a 2D line node referencing a line texture with optional origin and bitmap size.
+//
+// returns: A new 2D line node
+func (c scene2dBase) CreateLine(ctx context.Context, options osbClient.Line2dCreateOptions) (*osbtk.Node2d, *http.Response, error) {
+	body := osbtk.NewLine2dCreateRequest(options.TexturePath)
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api().CreateLine(ctx).Line2dCreateRequest(*body).Execute()
+}
+
+// CreateMesh: Create a 2D mesh node value with an optional texture, origin and bitmap size.
+//
+// ctx: The request context.
+// options: Create a 2D mesh node with optional texture, origin and bitmap size.
+//
+// returns: A new 2D mesh node
+func (c scene2dBase) CreateMesh(ctx context.Context, options osbClient.Mesh2dCreateOptions) (*osbtk.Node2d, *http.Response, error) {
+	body := osbtk.NewMesh2dCreateRequest()
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	if options.TexturePath != nil {
+		body.SetTexturePath(*options.TexturePath)
+	}
+	return c.api().CreateMesh(ctx).Mesh2dCreateRequest(*body).Execute()
+}
+
 // CreateNode: Create a 2D group node for a scene with an optional layer and name.
 //
 // ctx: The request context.
@@ -86,6 +129,46 @@ func (c scene2dBase) CreateNode(ctx context.Context, options osbClient.Scene2dCr
 		body.SetName(*options.Name)
 	}
 	return c.api().CreateNode(ctx).Scene2dCreateNodeRequest(*body).Execute()
+}
+
+// CreateSprite: Create a 2D sprite node value with a texture path, origin and optional name.
+//
+// ctx: The request context.
+// options: Create a 2D sprite node value.
+//
+// returns: A new 2D sprite node
+func (c scene2dBase) CreateSprite(ctx context.Context, options osbClient.Sprite2dCreateOptions) (*osbtk.Node2d, *http.Response, error) {
+	body := osbtk.NewSprite2dCreateRequest(options.TexturePath)
+	if options.Additive != nil {
+		body.SetAdditive(*options.Additive)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api().CreateSprite(ctx).Sprite2dCreateRequest(*body).Execute()
+}
+
+// CreateTriangle: Create a 2D triangle node value referencing a triangle texture.
+//
+// ctx: The request context.
+// options: Create a 2D triangle node with optional texture, origin and bitmap size.
+//
+// returns: A new 2D triangle node
+func (c scene2dBase) CreateTriangle(ctx context.Context, options osbClient.Triangle2dCreateOptions) (*osbtk.Node2d, *http.Response, error) {
+	body := osbtk.NewTriangle2dCreateRequest(options.TexturePath)
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api().CreateTriangle(ctx).Triangle2dCreateRequest(*body).Execute()
 }
 
 // Generate: Bake a 2D scene of animated nodes into a storyboard model.

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// SceneCameraValue : A 2D-or-3D camera value returned by the common generator factories.
+/// SceneCameraValue : A 2D-or-3D camera value.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SceneCameraValue {
     /// A 2D camera.
@@ -33,7 +33,7 @@ pub struct SceneCameraValue {
 }
 
 impl SceneCameraValue {
-    /// A 2D-or-3D camera value returned by the common generator factories.
+    /// A 2D-or-3D camera value.
     pub fn new() -> SceneCameraValue {
         SceneCameraValue {
             camera2d: None,

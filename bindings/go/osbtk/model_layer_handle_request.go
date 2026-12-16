@@ -21,6 +21,8 @@ var _ MappedNullable = &LayerHandleRequest{}
 type LayerHandleRequest struct {
 	// The layer index to look up, optionally constrained by `osbLayer`.
 	Index NullableInt32 `json:"index,omitempty"`
+	// An already-resolved layer handle supplied by clients when binding a layer value.
+	LayerHandle NullableInt32 `json:"layerHandle,omitempty"`
 	// The layer name. When supplied without an index, the layer is created on first use.
 	Name NullableString `json:"name,omitempty"`
 	// The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
@@ -85,6 +87,49 @@ func (o *LayerHandleRequest) SetIndexNil() {
 // UnsetIndex ensures that no value is present for Index, not even an explicit nil
 func (o *LayerHandleRequest) UnsetIndex() {
 	o.Index.Unset()
+}
+
+// GetLayerHandle returns the LayerHandle field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LayerHandleRequest) GetLayerHandle() int32 {
+	if o == nil || IsNil(o.LayerHandle.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.LayerHandle.Get()
+}
+
+// GetLayerHandleOk returns a tuple with the LayerHandle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LayerHandleRequest) GetLayerHandleOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LayerHandle.Get(), o.LayerHandle.IsSet()
+}
+
+// HasLayerHandle returns a boolean if a field has been set.
+func (o *LayerHandleRequest) HasLayerHandle() bool {
+	if o != nil && o.LayerHandle.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLayerHandle gets a reference to the given NullableInt32 and assigns it to the LayerHandle field.
+func (o *LayerHandleRequest) SetLayerHandle(v int32) {
+	o.LayerHandle.Set(&v)
+}
+
+// SetLayerHandleNil sets the value for LayerHandle to be an explicit nil
+func (o *LayerHandleRequest) SetLayerHandleNil() {
+	o.LayerHandle.Set(nil)
+}
+
+// UnsetLayerHandle ensures that no value is present for LayerHandle, not even an explicit nil
+func (o *LayerHandleRequest) UnsetLayerHandle() {
+	o.LayerHandle.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -185,6 +230,9 @@ func (o LayerHandleRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Index.IsSet() {
 		toSerialize["index"] = o.Index.Get()
+	}
+	if o.LayerHandle.IsSet() {
+		toSerialize["layerHandle"] = o.LayerHandle.Get()
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()

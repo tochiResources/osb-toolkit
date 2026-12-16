@@ -19,10 +19,9 @@ from osbtk.api.mesh3d_api import Mesh3dAPI
 from osbtk.api.node3d_api import Node3dAPI
 from osbtk.api.object3d_api import Object3dAPI
 from osbtk.api.triangle3d_api import Triangle3dAPI
-from osbtk import Generator
+from osbtk import client
 from osbtk.client import Line3d, Mesh3d, Node3d, Object3d, Triangle3d
 from osbtk.client.options import (
-    GeneratorSpriteCreateOptions,
     Line3dCreateOptions,
     Line3dExCreateOptions,
     Mesh3dCreateOptions,
@@ -35,19 +34,14 @@ from osbtk.client.options import (
     ParseObjOptions,
     Triangle3dCreateOptions,
 )
-from osbtk.models import OsbLayer, SceneKind
+from osbtk.models import OsbLayer
 
 
 def main() -> None:
-    generator = Generator()
-    sprite3d = generator.create_sprite(
-        GeneratorSpriteCreateOptions(
-            dimension=SceneKind.SCENE3D,
-            texturePath="sb/3d.png",
-            origin3d=4,
-        )
-    ).node3d
-    generator.close()
+    sprite3d = client.scene3d.create_sprite(
+        texturePath="sb/3d.png",
+        origin=4,
+    )
     triangle3d = Triangle3d.create(
         Triangle3dCreateOptions(
             texturePath="sb/tri3d.png",

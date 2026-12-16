@@ -20,7 +20,6 @@ import moe.tochi.osbtk.client.CreateAnimationOptions;
 import moe.tochi.osbtk.client.CreateSampleOptions;
 import moe.tochi.osbtk.client.CreateSpriteOptions;
 import moe.tochi.osbtk.client.EasingStretchEasingOptions;
-import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.HelperOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.client.RandomIntOptions;
@@ -61,7 +60,6 @@ import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
 import moe.tochi.osbtk.model.Scene3d;
-import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
@@ -146,17 +144,11 @@ class OsbTKSdkRuntimeTest {
     void bakesATyped2dScene() throws Exception {
         Node2d root = osb.Scene2d.createNode(null, "root");
         Node2d sprite =
-                new Generator(
-                                moe.tochi.osbtk.client.GeneratorOptions.builder()
-                                        .configuration(statelessClient())
-                                        .build())
-                        .createSprite(
-                                GeneratorSpriteCreateOptions.builder()
-                                        .dimension(SceneKind.SCENE2D)
-                                        .texturePath("sb/dot.png")
-                                        .origin(OsbOrigin.CENTRE)
-                                        .build())
-                        .getNode2d();
+                moe.tochi.osbtk.client.runtime.Scene2d.createSprite(
+                        moe.tochi.osbtk.client.Sprite2dCreateOptions.builder()
+                                .texturePath("sb/dot.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
         Node2d line =
                 osb.Line2d.create(
                         "sb/line.png", java.util.List.of(100.0, 100.0), OsbOrigin.CENTRE_LEFT);
@@ -185,17 +177,11 @@ class OsbTKSdkRuntimeTest {
     void bakesA3dSceneThroughValueOps() throws Exception {
         Node3d node = osb.Scene3d.createNode();
         Node3d sprite =
-                new Generator(
-                                moe.tochi.osbtk.client.GeneratorOptions.builder()
-                                        .configuration(statelessClient())
-                                        .build())
-                        .createSprite(
-                                GeneratorSpriteCreateOptions.builder()
-                                        .dimension(SceneKind.SCENE3D)
-                                        .texturePath("sb/dot.png")
-                                        .origin3d(4)
-                                        .build())
-                        .getNode3d();
+                moe.tochi.osbtk.client.runtime.Scene3d.createSprite(
+                        moe.tochi.osbtk.client.Sprite3dCreateOptions.builder()
+                                .texturePath("sb/dot.png")
+                                .origin(4)
+                                .build());
         Scene3d scene =
                 osb.Scene3d.addChild(sprite, new Scene3d().nodes(List.of()));
         assertNotNull(osb.Scene3d.timeRange(scene));

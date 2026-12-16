@@ -11,14 +11,14 @@
           "dimension": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/SceneKind",
-                "description": "The selected item's dimension (`scene2d`/`scene3d`), when applicable."
+                "$ref": "#/components/schemas/DimensionKind",
+                "description": "The selected item's dimension (`2d`/`3d`), when applicable."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The selected item's dimension (`scene2d`/`scene3d`), when applicable."
+            "description": "The selected item's dimension (`2d`/`3d`), when applicable."
           },
           "found": {
             "description": "Whether an active item was found.",
@@ -3909,6 +3909,14 @@
         ],
         "type": "object"
       },
+      "DimensionKind": {
+        "description": "The dimension of a scene, camera or node value.",
+        "enum": [
+          "2d",
+          "3d"
+        ],
+        "type": "string"
+      },
       "Easing": {
         "description": "The 35 osu! storyboard easing functions.",
         "enum": [
@@ -5061,13 +5069,30 @@
         ],
         "type": "object"
       },
-      "GeneratorCameraCreateRequest": {
-        "description": "Create a 2D or 3D camera reference value for use in a scene.",
+      "GeneratorCamera2dCreateRequest": {
+        "description": "Create a 2D camera value for a generator runtime.",
         "properties": {
-          "dimension": {
-            "$ref": "#/components/schemas/SceneKind",
-            "description": "The scene dimension."
+          "index": {
+            "description": "An optional camera selection index.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
           },
+          "name": {
+            "description": "An optional camera name for generator lookups.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "GeneratorCamera3dCreateRequest": {
+        "description": "Create a 3D camera value for a generator runtime.",
+        "properties": {
           "index": {
             "description": "An optional camera selection index.",
             "format": "int64",
@@ -5080,13 +5105,13 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/Camera3dKind",
-                "description": "The 3D projection kind (ignored for 2D cameras)."
+                "description": "The 3D projection kind (default perspective)."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The 3D projection kind (ignored for 2D cameras)."
+            "description": "The 3D projection kind (default perspective)."
           },
           "name": {
             "description": "An optional camera name for generator lookups.",
@@ -5096,9 +5121,6 @@
             ]
           }
         },
-        "required": [
-          "dimension"
-        ],
         "type": "object"
       },
       "GeneratorContextInfo": {
@@ -5254,51 +5276,6 @@
         },
         "type": "object"
       },
-      "GeneratorGroupRequest": {
-        "description": "Create an anonymous nested child group beneath the specified parent layer or group.",
-        "properties": {
-          "parent": {
-            "$ref": "#/components/schemas/LayerHandle",
-            "description": "The parent layer or group handle."
-          }
-        },
-        "required": [
-          "parent"
-        ],
-        "type": "object"
-      },
-      "GeneratorNodeCreateRequest": {
-        "description": "Create a 2D or 3D scene node value of the requested dimension.",
-        "properties": {
-          "dimension": {
-            "$ref": "#/components/schemas/SceneKind",
-            "description": "The scene dimension."
-          },
-          "layer": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OsbLayer",
-                "description": "The osu! layer."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The osu! layer."
-          },
-          "name": {
-            "description": "A label for debugging.",
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "dimension"
-        ],
-        "type": "object"
-      },
       "GeneratorObjectRequest": {
         "description": "Locate a generator layer, sprite, node, scene or camera by index or name.",
         "properties": {
@@ -5366,59 +5343,6 @@
         },
         "required": [
           "name"
-        ],
-        "type": "object"
-      },
-      "GeneratorSpriteCreateRequest": {
-        "description": "Create a 2D or 3D sprite node value of the requested dimension.",
-        "properties": {
-          "additive": {
-            "description": "Whether the sprite composites additively.",
-            "type": [
-              "boolean",
-              "null"
-            ]
-          },
-          "dimension": {
-            "$ref": "#/components/schemas/SceneKind",
-            "description": "The scene dimension."
-          },
-          "name": {
-            "description": "An optional sprite node name for generator lookups.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "origin": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OsbOrigin",
-                "description": "The 2D anchor origin (used for `scene2d`)."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The 2D anchor origin (used for `scene2d`)."
-          },
-          "origin3d": {
-            "description": "The 3D anchor origin id (used for `scene3d`).",
-            "format": "int32",
-            "minimum": 0,
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "texturePath": {
-            "description": "The sprite texture path.",
-            "type": "string"
-          }
-        },
-        "required": [
-          "dimension",
-          "texturePath"
         ],
         "type": "object"
       },
@@ -8244,6 +8168,14 @@
               "null"
             ]
           },
+          "layerHandle": {
+            "description": "An already-resolved layer handle supplied by clients when binding a layer value.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "name": {
             "description": "The layer name. When supplied without an index, the layer is created on\nfirst use.",
             "type": [
@@ -8351,6 +8283,13 @@
             },
             "type": [
               "array",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "An optional line node name for generator lookups.",
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -9138,13 +9077,21 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OsbLayer",
-                "description": "The osu! layer this node writes to."
+                "description": "The target layer: an osu! layer assignment or a storyboard layer handle."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The osu! layer this node writes to."
+            "description": "The target layer: an osu! layer assignment or a storyboard layer handle."
+          },
+          "layerHandle": {
+            "description": "An existing storyboard layer handle to bind the node to.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "name": {
             "description": "A label for debugging.",
@@ -9630,13 +9577,21 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OsbLayer",
-                "description": "The osu! layer this node writes to."
+                "description": "The target layer: an osu! layer assignment or a storyboard layer handle."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The osu! layer this node writes to."
+            "description": "The target layer: an osu! layer assignment or a storyboard layer handle."
+          },
+          "layerHandle": {
+            "description": "An existing storyboard layer handle to bind the node to.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "name": {
             "description": "A label for debugging.",
@@ -11284,13 +11239,21 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OsbLayer",
-                "description": "The osu! layer this node writes to."
+                "description": "The target layer: an osu! layer assignment or a storyboard layer handle."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The osu! layer this node writes to."
+            "description": "The target layer: an osu! layer assignment or a storyboard layer handle."
+          },
+          "layerHandle": {
+            "description": "An existing storyboard layer handle to bind the node to.",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "name": {
             "description": "A label for debugging.",
@@ -11527,7 +11490,7 @@
         "type": "object"
       },
       "SceneCameraValue": {
-        "description": "A 2D-or-3D camera value returned by the common generator factories.",
+        "description": "A 2D-or-3D camera value.",
         "properties": {
           "camera2d": {
             "oneOf": [
@@ -11557,7 +11520,7 @@
         "type": "object"
       },
       "SceneCreateRequest": {
-        "description": "A `Generator.createScene` request: the scene dimension and optional metadata.",
+        "description": "A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.",
         "properties": {
           "index": {
             "description": "An optional scene selection index.",
@@ -11567,10 +11530,6 @@
               "null"
             ]
           },
-          "kind": {
-            "$ref": "#/components/schemas/SceneKind",
-            "description": "The dimension of the empty scene."
-          },
           "name": {
             "description": "An optional scene name for generator lookups.",
             "type": [
@@ -11579,9 +11538,6 @@
             ]
           }
         },
-        "required": [
-          "kind"
-        ],
         "type": "object"
       },
       "SceneGenerateRequest": {
@@ -11596,14 +11552,6 @@
           "scene"
         ],
         "type": "object"
-      },
-      "SceneKind": {
-        "description": "The dimension of an empty scene created by the generator.",
-        "enum": [
-          "scene2d",
-          "scene3d"
-        ],
-        "type": "string"
       },
       "SceneListResult": {
         "description": "A list of scenes stored in the generator runtime or a world.",
@@ -11625,36 +11573,6 @@
           "scenes",
           "count"
         ],
-        "type": "object"
-      },
-      "SceneNodeValue": {
-        "description": "A 2D-or-3D node value returned by the common generator factories.",
-        "properties": {
-          "node2d": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Node2d",
-                "description": "A 2D node."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "A 2D node."
-          },
-          "node3d": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Node3d",
-                "description": "A 3D node."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "A 3D node."
-          }
-        },
         "type": "object"
       },
       "SeedResult": {
@@ -11989,6 +11907,81 @@
         "required": [
           "texturePath",
           "origin"
+        ],
+        "type": "object"
+      },
+      "Sprite2dCreateRequest": {
+        "description": "Create a 2D sprite node value.",
+        "properties": {
+          "additive": {
+            "description": "Whether the sprite composites additively.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "An optional sprite node name for generator lookups.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbOrigin",
+                "description": "The 2D anchor origin."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The 2D anchor origin."
+          },
+          "texturePath": {
+            "description": "The sprite texture path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texturePath"
+        ],
+        "type": "object"
+      },
+      "Sprite3dCreateRequest": {
+        "description": "Create a 3D sprite node value.",
+        "properties": {
+          "additive": {
+            "description": "Whether the sprite composites additively.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "An optional sprite node name for generator lookups.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "origin": {
+            "description": "The 3D anchor origin id (`0..8`).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "texturePath": {
+            "description": "The sprite texture path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texturePath"
         ],
         "type": "object"
       },
@@ -14974,6 +14967,13 @@
               "null"
             ]
           },
+          "name": {
+            "description": "An optional triangle node name for generator lookups.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "origin": {
             "oneOf": [
               {
@@ -15299,7 +15299,7 @@
           "kind": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/SceneKind",
+                "$ref": "#/components/schemas/DimensionKind",
                 "description": "Optionally create an initial empty scene of this dimension in the world."
               },
               {
@@ -22052,6 +22052,70 @@
         "summary": "Create an empty 2D camera value for a 2D scene."
       }
     },
+    "/bridge/Scene2d.createLine": {
+      "post": {
+        "description": "Create a 2D line node value referencing a line texture.",
+        "operationId": "Scene2d.createLine",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Line2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "A new 2D line node"
+          }
+        },
+        "tags": [
+          "Scene2d"
+        ],
+        "summary": "Create a 2D line node value referencing a line texture."
+      }
+    },
+    "/bridge/Scene2d.createMesh": {
+      "post": {
+        "description": "Create a 2D mesh node value with an optional texture, origin and bitmap size.",
+        "operationId": "Scene2d.createMesh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Mesh2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "A new 2D mesh node"
+          }
+        },
+        "tags": [
+          "Scene2d"
+        ],
+        "summary": "Create a 2D mesh node value with an optional texture, origin and bitmap size."
+      }
+    },
     "/bridge/Scene2d.createNode": {
       "post": {
         "description": "Create a 2D group node for a scene with an optional layer and name.",
@@ -22082,6 +22146,70 @@
           "Scene2d"
         ],
         "summary": "Create a 2D group node for a scene with an optional layer and name."
+      }
+    },
+    "/bridge/Scene2d.createSprite": {
+      "post": {
+        "description": "Create a 2D sprite node value with a texture path, origin and optional name.",
+        "operationId": "Scene2d.createSprite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sprite2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "A new 2D sprite node"
+          }
+        },
+        "tags": [
+          "Scene2d"
+        ],
+        "summary": "Create a 2D sprite node value with a texture path, origin and optional name."
+      }
+    },
+    "/bridge/Scene2d.createTriangle": {
+      "post": {
+        "description": "Create a 2D triangle node value referencing a triangle texture.",
+        "operationId": "Scene2d.createTriangle",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Triangle2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "A new 2D triangle node"
+          }
+        },
+        "tags": [
+          "Scene2d"
+        ],
+        "summary": "Create a 2D triangle node value referencing a triangle texture."
       }
     },
     "/bridge/Scene2d.generate": {
@@ -22402,6 +22530,38 @@
           "Scene3d"
         ],
         "summary": "Create an empty 3D group node for a scene with optional layer and name."
+      }
+    },
+    "/bridge/Scene3d.createSprite": {
+      "post": {
+        "description": "Create a 3D sprite node value with a texture path, origin and optional name.",
+        "operationId": "Scene3d.createSprite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sprite3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "A new 3D sprite node"
+          }
+        },
+        "tags": [
+          "Scene3d"
+        ],
+        "summary": "Create a 3D sprite node value with a texture path, origin and optional name."
       }
     },
     "/bridge/Scene3d.createTriangle": {
@@ -24578,15 +24738,15 @@
         "summary": "Create an audio client bound to this generator's runtime."
       }
     },
-    "/runtime/Generator.createCamera": {
+    "/runtime/Generator.createCamera2d": {
       "post": {
-        "description": "Create a 2D or 3D camera reference value for use in a scene.",
-        "operationId": "Generator.createCamera",
+        "description": "Create an empty 2D camera value for use in a scene.",
+        "operationId": "Generator.createCamera2d",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GeneratorCameraCreateRequest"
+                "$ref": "#/components/schemas/GeneratorCamera2dCreateRequest"
               }
             }
           },
@@ -24597,29 +24757,62 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SceneCameraValue"
+                  "$ref": "#/components/schemas/Camera2d"
                 }
               }
             },
-            "description": "A new 2D or 3D camera value"
+            "description": "A new 2D camera value"
           }
         },
         "tags": [
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create a 2D or 3D camera reference value for use in a scene."
+        "summary": "Create an empty 2D camera value for use in a scene."
+      }
+    },
+    "/runtime/Generator.createCamera3d": {
+      "post": {
+        "description": "Create an empty 3D camera value for use in a scene.",
+        "operationId": "Generator.createCamera3d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorCamera3dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera3d"
+                }
+              }
+            },
+            "description": "A new 3D camera value"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create an empty 3D camera value for use in a scene."
       }
     },
     "/runtime/Generator.createGroup": {
       "post": {
-        "description": "Create an anonymous nested child group beneath the specified parent layer or group.",
+        "description": "Create an anonymous nested child group beneath a layer selected like getLayer.",
         "operationId": "Generator.createGroup",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GeneratorGroupRequest"
+                "$ref": "#/components/schemas/LayerHandleRequest"
               }
             }
           },
@@ -24641,18 +24834,51 @@
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create an anonymous nested child group beneath the specified parent layer or group."
+        "summary": "Create an anonymous nested child group beneath a layer selected like getLayer."
       }
     },
-    "/runtime/Generator.createLine": {
+    "/runtime/Generator.createNode2d": {
       "post": {
-        "description": "Create a 3D line node referencing a line texture and optional thickness metadata.",
-        "operationId": "Generator.createLine",
+        "description": "Create an empty 2D group node with an optional layer and name.",
+        "operationId": "Generator.createNode2d",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Line3dCreateRequest"
+                "$ref": "#/components/schemas/Node2dCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "A new 2D group node value"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create an empty 2D group node with an optional layer and name."
+      }
+    },
+    "/runtime/Generator.createNode3d": {
+      "post": {
+        "description": "Create an empty 3D group node with an optional layer and name.",
+        "operationId": "Generator.createNode3d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dCreateRequest"
               }
             }
           },
@@ -24667,86 +24893,20 @@
                 }
               }
             },
-            "description": "A new 3D line node"
+            "description": "A new 3D group node value"
           }
         },
         "tags": [
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create a 3D line node referencing a line texture and optional thickness metadata."
+        "summary": "Create an empty 3D group node with an optional layer and name."
       }
     },
-    "/runtime/Generator.createMesh": {
+    "/runtime/Generator.createScene2d": {
       "post": {
-        "description": "Create a 3D mesh node referencing a mesh texture and optional bitmap size.",
-        "operationId": "Generator.createMesh",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Mesh3dCreateRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Node3d"
-                }
-              }
-            },
-            "description": "A new 3D mesh node"
-          }
-        },
-        "tags": [
-          "Generator"
-        ],
-        "x-osbtk-runtime": true,
-        "summary": "Create a 3D mesh node referencing a mesh texture and optional bitmap size."
-      }
-    },
-    "/runtime/Generator.createNode": {
-      "post": {
-        "description": "Create a 2D or 3D scene node value of the requested dimension.",
-        "operationId": "Generator.createNode",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GeneratorNodeCreateRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SceneNodeValue"
-                }
-              }
-            },
-            "description": "A new 2D or 3D node value"
-          }
-        },
-        "tags": [
-          "Generator"
-        ],
-        "x-osbtk-runtime": true,
-        "summary": "Create a 2D or 3D scene node value of the requested dimension."
-      }
-    },
-    "/runtime/Generator.createScene": {
-      "post": {
-        "description": "Create an empty 2D or 3D scene value for building a baked storyboard.",
-        "operationId": "Generator.createScene",
+        "description": "Create an empty 2D scene value for building a baked storyboard.",
+        "operationId": "Generator.createScene2d",
         "requestBody": {
           "content": {
             "application/json": {
@@ -24762,29 +24922,29 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Scene"
+                  "$ref": "#/components/schemas/Scene2d"
                 }
               }
             },
-            "description": "An empty scene value"
+            "description": "A new empty 2D scene value"
           }
         },
         "tags": [
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create an empty 2D or 3D scene value for building a baked storyboard."
+        "summary": "Create an empty 2D scene value for building a baked storyboard."
       }
     },
-    "/runtime/Generator.createSprite": {
+    "/runtime/Generator.createScene3d": {
       "post": {
-        "description": "Create a 2D or 3D sprite node value of the requested dimension.",
-        "operationId": "Generator.createSprite",
+        "description": "Create an empty 3D scene value for building a baked storyboard.",
+        "operationId": "Generator.createScene3d",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GeneratorSpriteCreateRequest"
+                "$ref": "#/components/schemas/SceneCreateRequest"
               }
             }
           },
@@ -24795,18 +24955,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SceneNodeValue"
+                  "$ref": "#/components/schemas/Scene3d"
                 }
               }
             },
-            "description": "A new 2D or 3D sprite node value"
+            "description": "A new empty 3D scene value"
           }
         },
         "tags": [
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create a 2D or 3D sprite node value of the requested dimension."
+        "summary": "Create an empty 3D scene value for building a baked storyboard."
       }
     },
     "/runtime/Generator.createTimeline": {
@@ -24840,39 +25000,6 @@
         ],
         "x-osbtk-runtime": true,
         "summary": "Create a timeline context and append it to the runtime's world when one exists."
-      }
-    },
-    "/runtime/Generator.createTriangle": {
-      "post": {
-        "description": "Create a 3D triangle node referencing a triangle texture.",
-        "operationId": "Generator.createTriangle",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Triangle3dCreateRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Node3d"
-                }
-              }
-            },
-            "description": "A new 3D triangle node"
-          }
-        },
-        "tags": [
-          "Generator"
-        ],
-        "x-osbtk-runtime": true,
-        "summary": "Create a 3D triangle node referencing a triangle texture."
       }
     },
     "/runtime/Generator.createWorld": {
@@ -25063,6 +25190,72 @@
         "summary": "Find a generator or scene camera by index or name."
       }
     },
+    "/runtime/Generator.getCamera2d": {
+      "post": {
+        "description": "Find a 2D generator or scene camera by index or name.",
+        "operationId": "Generator.getCamera2d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera2d"
+                }
+              }
+            },
+            "description": "The matching 2D camera value"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Find a 2D generator or scene camera by index or name."
+      }
+    },
+    "/runtime/Generator.getCamera3d": {
+      "post": {
+        "description": "Find a 3D generator or scene camera by index or name.",
+        "operationId": "Generator.getCamera3d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera3d"
+                }
+              }
+            },
+            "description": "The matching 3D camera value"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Find a 3D generator or scene camera by index or name."
+      }
+    },
     "/runtime/Generator.getFft": {
       "post": {
         "description": "Sample FFT magnitudes from the loaded audio with cutoff and advanced options.",
@@ -25129,6 +25322,39 @@
         "summary": "Return the dominant or custom FFT frequency for the loaded audio."
       }
     },
+    "/runtime/Generator.getGroup": {
+      "post": {
+        "description": "Find a storyboard group by index or name.",
+        "operationId": "Generator.getGroup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LayerHandle"
+                }
+              }
+            },
+            "description": "The matching group handle"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Find a storyboard group by index or name."
+      }
+    },
     "/runtime/Generator.getLayer": {
       "post": {
         "description": "Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.",
@@ -25160,39 +25386,6 @@
         ],
         "x-osbtk-runtime": true,
         "summary": "Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer."
-      }
-    },
-    "/runtime/Generator.getLine": {
-      "post": {
-        "description": "Find a created or scene-contained line node by index or name.",
-        "operationId": "Generator.getLine",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GeneratorObjectRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Node3d"
-                }
-              }
-            },
-            "description": "The matching line node"
-          }
-        },
-        "tags": [
-          "Generator"
-        ],
-        "x-osbtk-runtime": true,
-        "summary": "Find a created or scene-contained line node by index or name."
       }
     },
     "/runtime/Generator.getMapsetBitmap": {
@@ -25228,10 +25421,10 @@
         "summary": "Read image dimensions from a path relative to the mapset root."
       }
     },
-    "/runtime/Generator.getMesh": {
+    "/runtime/Generator.getNode": {
       "post": {
-        "description": "Find a created or scene-contained mesh node by index or name.",
-        "operationId": "Generator.getMesh",
+        "description": "Find a generator or scene node by index or name.",
+        "operationId": "Generator.getNode",
         "requestBody": {
           "content": {
             "application/json": {
@@ -25251,14 +25444,80 @@
                 }
               }
             },
-            "description": "The matching mesh node"
+            "description": "The matching node value"
           }
         },
         "tags": [
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Find a created or scene-contained mesh node by index or name."
+        "summary": "Find a generator or scene node by index or name."
+      }
+    },
+    "/runtime/Generator.getNode2d": {
+      "post": {
+        "description": "Find a generator or 2D scene node by index or name.",
+        "operationId": "Generator.getNode2d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "The matching 2D node value"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Find a generator or 2D scene node by index or name."
+      }
+    },
+    "/runtime/Generator.getNode3d": {
+      "post": {
+        "description": "Find a generator or 3D scene node by index or name.",
+        "operationId": "Generator.getNode3d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "The matching 3D node value"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Find a generator or 3D scene node by index or name."
       }
     },
     "/runtime/Generator.getProjectBitmap": {
@@ -25327,10 +25586,10 @@
         "summary": "Find a generator scene by index or name."
       }
     },
-    "/runtime/Generator.getSprite": {
+    "/runtime/Generator.getWorld": {
       "post": {
-        "description": "Find a storyboard sprite by global index or name across all layers.",
-        "operationId": "Generator.getSprite",
+        "description": "Find the generator runtime's world by index or name.",
+        "operationId": "Generator.getWorld",
         "requestBody": {
           "content": {
             "application/json": {
@@ -25346,51 +25605,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Handle"
+                  "$ref": "#/components/schemas/World"
                 }
               }
             },
-            "description": "The matching sprite handle"
+            "description": "The matching world value"
           }
         },
         "tags": [
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Find a storyboard sprite by global index or name across all layers."
-      }
-    },
-    "/runtime/Generator.getTriangle": {
-      "post": {
-        "description": "Find a created or scene-contained triangle node by index or name.",
-        "operationId": "Generator.getTriangle",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GeneratorObjectRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Node3d"
-                }
-              }
-            },
-            "description": "The matching triangle node"
-          }
-        },
-        "tags": [
-          "Generator"
-        ],
-        "x-osbtk-runtime": true,
-        "summary": "Find a created or scene-contained triangle node by index or name."
+        "summary": "Find the generator runtime's world by index or name."
       }
     },
     "/runtime/Generator.hitObjects": {

@@ -347,10 +347,20 @@ const resultAdapters: Record<string, ResultAdapter> = {
   ImportOsbResult: { kind: 'int', property: 'spriteCount' },
 };
 
+/** Whether a Generator operation is a positional object getter (no options model). */
+export function isGeneratorObjectGetter(tag: string, op: Operation): boolean {
+  return (
+    tag === 'Generator' &&
+    op.body === 'GeneratorObjectRequest' &&
+    op.name.startsWith('get') &&
+    op.name !== 'getLayer'
+  );
+}
+
 export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   const layerBound = tag === 'Layer' || tag === 'Group';
   if (tag === 'Generator' && op.name === 'getLayer') return { kind: 'layerClient' };
-  if (tag === 'Generator' && op.name === 'getSprite') return { kind: 'spriteClient' };
+  if (tag === 'Generator' && op.name === 'getGroup') return { kind: 'groupClient' };
   if (tag === 'Generator' && op.name === 'createGroup') return { kind: 'groupClient' };
   if (layerBound && op.name === 'createSprite') return { kind: 'sprite' };
   if (layerBound && op.name === 'createAnimation') return { kind: 'animation' };
@@ -416,6 +426,11 @@ export function optionsDescription(option: OptionModel): string {
 /** The friendly positional order for the most-used options. */
 const preferredOrder: Record<string, string[]> = {
   LayerHandleRequest: ['name', 'osbLayer'],
+  Node2dCreateRequest: ['layer', 'name'],
+  Node3dCreateRequest: ['layer', 'name'],
+  Scene2dCreateNodeRequest: ['layer', 'name'],
+  Line2dCreateRequest: ['texturePath', 'bitmapSize', 'origin', 'name'],
+  Triangle2dCreateRequest: ['texturePath', 'bitmapSize', 'origin', 'name'],
   CreateSpriteRequest: ['path', 'origin', 'position', 'layer'],
   CreateAnimationRequest: [
     'path',

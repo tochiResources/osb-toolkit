@@ -125,9 +125,9 @@ Create an empty world value with its default 10x-50x scene-space configuration.
 
 ```ts
 static create(): WorldModel
-static create(kind: SceneKind | null): WorldModel
-static create(kind: SceneKind | null, name: string | null): WorldModel
-static create(kind: SceneKind | null, name: string | null, space: WorldSpace | null): WorldModel
+static create(kind: DimensionKind | null): WorldModel
+static create(kind: DimensionKind | null, name: string | null): WorldModel
+static create(kind: DimensionKind | null, name: string | null, space: WorldSpace | null): WorldModel
 static create(options: WorldCreateOptions): WorldModel
 ```
 
@@ -137,7 +137,7 @@ Wire request for `World.create` / `Generator.createWorld` with its payload field
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `SceneKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
+| `kind` | `DimensionKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
 | `name` | `string | null` | no | An optional label for the world. |
 | `space` | `WorldSpace | null` | no | The world space configuration. |
 

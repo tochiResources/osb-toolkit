@@ -26,7 +26,7 @@ from pydantic_core import to_jsonable_python
 
 class SceneCameraValue(BaseModel):
     """
-    A 2D-or-3D camera value returned by the common generator factories.
+    A 2D-or-3D camera value.
     """ # noqa: E501
     camera2d: Optional[Camera2d] = Field(default=None, description="A 2D camera.")
     camera3d: Optional[Camera3d] = Field(default=None, description="A 3D camera.")

@@ -21,7 +21,7 @@ pub struct WorldCreateRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub kind: Option<Option<models::SceneKind>>,
+    pub kind: Option<Option<models::DimensionKind>>,
     /// An optional label for the world.
     #[serde(
         rename = "name",

@@ -10,38 +10,34 @@ int main() {
             [&](osbtk::osb_client::Generator& sb) {
                 auto& generator = sb;
 
-                osbtk::osb_client::GeneratorSpriteCreateOptions sprite_options;
-                sprite_options.dimension = "scene2d";
+                osbtk::osb_client::Sprite2dCreateOptions sprite_options;
                 sprite_options.texture_path = "sb/dot.png";
                 sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
-                const osbtk::sdk::Json sprite = generator.create_sprite(sprite_options);
+                const osbtk::sdk::Json sprite = osbtk::osb_client::Scene2d::create_sprite(sprite_options);
 
-                osbtk::osb_client::Line3dCreateOptions line_options;
+                osbtk::osb_client::Line2dCreateOptions line_options;
                 line_options.texture_path = "sb/line.png";
-                const osbtk::sdk::Json line = generator.create_line(line_options);
+                const osbtk::sdk::Json line = osbtk::osb_client::Scene2d::create_line(line_options);
 
-                osbtk::osb_client::Triangle3dCreateOptions triangle_options;
+                osbtk::osb_client::Triangle2dCreateOptions triangle_options;
                 triangle_options.texture_path = "sb/tri.png";
-                const osbtk::sdk::Json triangle = generator.create_triangle(triangle_options);
+                const osbtk::sdk::Json triangle = osbtk::osb_client::Scene2d::create_triangle(triangle_options);
 
-                osbtk::osb_client::Mesh3dCreateOptions mesh_options;
+                osbtk::osb_client::Mesh2dCreateOptions mesh_options;
                 mesh_options.name = "mesh";
-                const osbtk::sdk::Json mesh = generator.create_mesh(mesh_options);
+                const osbtk::sdk::Json mesh = osbtk::osb_client::Scene2d::create_mesh(mesh_options);
 
-                osbtk::osb_client::GeneratorNodeCreateOptions node_options;
-                node_options.dimension = "scene3d";
+                osbtk::osb_client::Node3dCreateOptions node_options;
                 node_options.name = "root";
-                const osbtk::sdk::Json node = generator.create_node(node_options);
+                const osbtk::sdk::Json node = generator.create_node3d(node_options);
 
-                osbtk::osb_client::GeneratorCameraCreateOptions camera_options;
-                camera_options.dimension = "scene3d";
-                const osbtk::sdk::Json camera = generator.create_camera(camera_options);
+                osbtk::osb_client::GeneratorCamera3dCreateOptions camera_options;
+                const osbtk::sdk::Json camera = generator.create_camera3d(camera_options);
 
                 osbtk::osb_client::SceneCreateOptions scene_options;
-                scene_options.kind = "scene2d";
-                const osbtk::sdk::Json scene2d = generator.create_scene(scene_options);
+                const osbtk::sdk::Json scene2d = generator.create_scene2d(scene_options);
                 osbtk::osb_client::WorldCreateOptions world_options;
-                world_options.kind = "scene3d";
+                world_options.kind = "3d";
                 const osbtk::sdk::Json world = generator.create_world(world_options);
 
                 osbtk::osb_client::SceneGenerateOptions generated_options;
@@ -58,13 +54,13 @@ int main() {
                 generated_options.scene.scene2d = scene_input;
                 const osbtk::sdk::Json generated_scene = generator.generate_scene(generated_options);
 
-                examples::print_field("sprite", sprite.find("node2d") != nullptr);
-                examples::print_field("line", line.find("kind") != nullptr);
-                examples::print_field("triangle", triangle.find("kind") != nullptr);
-                examples::print_field("mesh", mesh.find("kind") != nullptr);
-                examples::print_field("node", node.find("node3d") != nullptr);
-                examples::print_field("camera", camera.find("camera3d") != nullptr);
-                examples::print_field("scene2d", scene2d.find("scene2d") != nullptr);
+                examples::print_field("sprite", sprite.find("sprite") != nullptr);
+                examples::print_field("line", line.find("line") != nullptr);
+                examples::print_field("triangle", triangle.find("triangle") != nullptr);
+                examples::print_field("mesh", mesh.find("mesh") != nullptr);
+                examples::print_field("node", node.find("name") != nullptr);
+                examples::print_field("camera", camera.is_object());
+                examples::print_field("scene2d", scene2d.find("root") != nullptr);
                 examples::print_field("world", world.find("space") != nullptr);
                 examples::print_field(
                     "generatedScene",

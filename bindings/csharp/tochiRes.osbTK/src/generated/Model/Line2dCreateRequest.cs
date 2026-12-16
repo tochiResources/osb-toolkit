@@ -50,9 +50,10 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="Line2dCreateRequest" /> class.
         /// </summary>
         /// <param name="bitmapSize">The texture size used for scale conversion..</param>
+        /// <param name="name">An optional line node name for generator lookups..</param>
         /// <param name="origin">The line anchor origin..</param>
         /// <param name="texturePath">The line texture path. (required).</param>
-        public Line2dCreateRequest(List<double> bitmapSize = default, OsbOrigin? origin = default, string texturePath = default)
+        public Line2dCreateRequest(List<double> bitmapSize = default, string name = default, OsbOrigin? origin = default, string texturePath = default)
         {
             // to ensure "texturePath" is required (not null)
             if (texturePath == null)
@@ -61,6 +62,7 @@ namespace tochiRes.osbTK.Model
             }
             this.TexturePath = texturePath;
             this.BitmapSize = bitmapSize;
+            this.Name = name;
             this.Origin = origin;
         }
 
@@ -70,6 +72,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The texture size used for scale conversion.</value>
         [DataMember(Name = "bitmapSize", EmitDefaultValue = true)]
         public List<double> BitmapSize { get; set; }
+
+        /// <summary>
+        /// An optional line node name for generator lookups.
+        /// </summary>
+        /// <value>An optional line node name for generator lookups.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// The line texture path.
@@ -87,6 +96,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Line2dCreateRequest {\n");
             sb.Append("  BitmapSize: ").Append(BitmapSize).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  TexturePath: ").Append(TexturePath).Append("\n");
             sb.Append("}\n");

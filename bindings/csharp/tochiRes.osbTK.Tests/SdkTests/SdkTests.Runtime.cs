@@ -233,16 +233,12 @@ public partial class SdkTests
     public void BakesATyped2dScene()
     {
         Node2d root = tochiRes.osbTK.Client.Runtime.Scene2d.CreateNode(new Scene2dCreateNodeOptions { Name = "root" });
-        Node2d sprite = Entry.Storyboarding.CreateStoryboard(sb =>
-            sb.CreateSprite(
-                    new GeneratorSpriteCreateOptions
-                    {
-                        Dimension = SceneKind.Scene2d,
-                        Origin = OsbOrigin.Centre,
-                        TexturePath = "sb/dot.png",
-                    }
-                )
-                .Node2d!
+        Node2d sprite = tochiRes.osbTK.Client.Runtime.Scene2d.CreateSprite(
+            new Sprite2dCreateOptions
+            {
+                Origin = OsbOrigin.Centre,
+                TexturePath = "sb/dot.png",
+            }
         );
         Scene2d withSprite = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(sprite, new Scene2d(root: root));
         Node2d line = tochiRes.osbTK.Client.Runtime.Line2d.Create(
@@ -317,16 +313,12 @@ public partial class SdkTests
     public void BakesATypedSceneAndEvaluatesCustomEasing()
     {
         Node3d node = tochiRes.osbTK.Client.Runtime.Scene3d.CreateNode();
-        Node3d sprite = Entry.Storyboarding.CreateStoryboard(sb =>
-            sb.CreateSprite(
-                    new GeneratorSpriteCreateOptions
-                    {
-                        Dimension = SceneKind.Scene3d,
-                        TexturePath = "sb/dot.png",
-                        Origin3d = 4,
-                    }
-                )
-                .Node3d!
+        Node3d sprite = tochiRes.osbTK.Client.Runtime.Scene3d.CreateSprite(
+            new Sprite3dCreateOptions
+            {
+                TexturePath = "sb/dot.png",
+                Origin = 4,
+            }
         );
         Scene3d scene = new(
             nodes: [sprite],

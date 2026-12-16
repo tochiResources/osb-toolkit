@@ -152,7 +152,7 @@ public class World
     /// </summary>
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <returns>The new world value</returns>
-    public static Model.World Create(Model.SceneKind? Kind) =>
+    public static Model.World Create(Model.DimensionKind? Kind) =>
         Create(new WorldCreateOptions { Kind = Kind });
 
     /// <summary>
@@ -161,7 +161,7 @@ public class World
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <returns>The new world value</returns>
-    public static Model.World Create(Model.SceneKind? Kind, string Name) =>
+    public static Model.World Create(Model.DimensionKind? Kind, string Name) =>
         Create(new WorldCreateOptions { Kind = Kind, Name = Name });
 
     /// <summary>
@@ -171,7 +171,7 @@ public class World
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Space">The world space configuration.</param>
     /// <returns>The new world value</returns>
-    public static Model.World Create(Model.SceneKind? Kind, string Name, Model.WorldSpace Space) =>
+    public static Model.World Create(Model.DimensionKind? Kind, string Name, Model.WorldSpace Space) =>
         Create(new WorldCreateOptions { Kind = Kind, Name = Name, Space = Space });
 
     /// <summary>

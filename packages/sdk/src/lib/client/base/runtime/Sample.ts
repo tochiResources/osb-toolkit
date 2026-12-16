@@ -1,7 +1,9 @@
 import type { Configuration } from '../../../runtime';
+import type { Layer } from '../../runtime/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { SampleAPI } from '../../../api/SampleAPI';
 import type { ExportSettings } from '../../../models/ExportSettings';
+import type { OsbLayer } from '../../../models/OsbLayer';
 import type { SampleInfo } from '../../../models/SampleInfo';
 import type { Sample as SampleRuntime } from '../../runtime/Sample';
 import type { CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions } from '../../options';
@@ -61,7 +63,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(path: string, time: number, volume: number | null, layer: string | null): Promise<SampleRuntime>;
+    async create(path: string, time: number, volume: number | null, layer: Layer | OsbLayer | string | null): Promise<SampleRuntime>;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -77,11 +79,18 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<SampleRuntime> {
+    async create(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: Layer | OsbLayer | string | null): Promise<SampleRuntime> {
         const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath, time: time, volume: volume, layer: layer } as CreateSampleOptions);
-        const handle = await this.api.create(options);
+        const handle = await this.api.create((() => {
+            const layerValue = (options as CreateSampleOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as CreateSampleOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<SampleAPI['create']>[0];
+            }
+            return options as unknown as Parameters<SampleAPI['create']>[0];
+        })());
         return this.createSampleClient(handle.layer ?? this.layer, handle.sample ?? this.sample);
     }
 

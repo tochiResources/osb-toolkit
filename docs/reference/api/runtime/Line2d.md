@@ -16,6 +16,7 @@ Create a 2D line node referencing a line texture with optional origin and bitmap
 static create(texturePath: string): Node2d
 static create(texturePath: string, bitmapSize: number[] | null): Node2d
 static create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Node2d
+static create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Node2d
 static create(options: Line2dCreateOptions): Node2d
 ```
 
@@ -28,3 +29,4 @@ Create a 2D line node referencing a line texture with optional origin and bitmap
 | `texturePath` | `string` | yes | The line texture path. |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
 | `origin` | `OsbOrigin | null` | no | The line anchor origin. |
+| `name` | `string | null` | no | An optional line node name for generator lookups. |

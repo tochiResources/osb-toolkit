@@ -8,7 +8,6 @@ import moe.tochi.osbtk.api.Line2dAPI;
 import moe.tochi.osbtk.api.Mesh2dAPI;
 import moe.tochi.osbtk.api.Scene2dAPI;
 import moe.tochi.osbtk.api.Triangle2dAPI;
-import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.Line2dCreateOptions;
 import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Triangle2dCreateOptions;
@@ -17,7 +16,6 @@ import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
-import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.Storyboard;
 import shared.Examples;
 
@@ -29,16 +27,12 @@ public final class Scene2d {
         ApiClient client = Examples.statelessClient();
 
         Node2d root = moe.tochi.osbtk.client.runtime.Scene2d.createNode(OsbLayer.FOREGROUND, "root");
-        var generator =
-                new moe.tochi.osbtk.client.runtime.Generator(moe.tochi.osbtk.client.GeneratorOptions.builder().configuration(client).build());
         Node2d sprite =
-                generator.createSprite(
-                                GeneratorSpriteCreateOptions.builder()
-                                        .dimension(SceneKind.SCENE2D)
-                                        .texturePath("sb/dot.png")
-                                        .origin(OsbOrigin.CENTRE)
-                                        .build())
-                        .getNode2d();
+                moe.tochi.osbtk.client.runtime.Scene2d.createSprite(
+                        moe.tochi.osbtk.client.Sprite2dCreateOptions.builder()
+                                .texturePath("sb/dot.png")
+                                .origin(OsbOrigin.CENTRE)
+                                .build());
         Camera2d camera = moe.tochi.osbtk.client.runtime.Scene2d.createCamera();
         Node2d line =
                 moe.tochi.osbtk.client.runtime.Line2d

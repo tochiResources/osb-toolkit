@@ -7,10 +7,10 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.WorldAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.BakeOptions;
+import moe.tochi.osbtk.model.DimensionKind;
 import moe.tochi.osbtk.model.LodSampleResult;
 import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimeRangeResult;
 import moe.tochi.osbtk.model.TimelineContext;
@@ -256,7 +256,7 @@ public class World {
      *
      * @return The new world value
      */
-    public static moe.tochi.osbtk.model.World create(SceneKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.World create(DimensionKind kind) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).build());
     }
 
@@ -268,7 +268,7 @@ public class World {
      *
      * @return The new world value
      */
-    public static moe.tochi.osbtk.model.World create(SceneKind kind, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.World create(DimensionKind kind, String name) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).name(name).build());
     }
 
@@ -281,7 +281,7 @@ public class World {
      *
      * @return The new world value
      */
-    public static moe.tochi.osbtk.model.World create(SceneKind kind, String name, WorldSpace space) throws ApiException {
+    public static moe.tochi.osbtk.model.World create(DimensionKind kind, String name, WorldSpace space) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).name(name).space(space).build());
     }
 

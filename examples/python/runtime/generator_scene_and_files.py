@@ -17,12 +17,11 @@ from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client.options import (
     FftFrequencyOptions,
     GeneratorContextOptions,
-    GeneratorGroupOptions,
     LayerHandleOptions,
     PathOptions,
     TextRequestOptions,
 )
-from osbtk.models import LayerHandle, OsbLayer
+from osbtk.models import OsbLayer
 
 
 def main() -> None:
@@ -42,9 +41,7 @@ def main() -> None:
         )
         generated = generator.generate()
         layer_handle = generator.get_layer("Foreground").handle
-        group_handle = generator.create_group(
-            GeneratorGroupOptions(parent=LayerHandle(layer=layer_handle))
-        ).handle
+        group_handle = generator.create_group(layer_handle).handle
         created_layer = generator.get_layer(
             LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.OVERLAY)
         ).handle

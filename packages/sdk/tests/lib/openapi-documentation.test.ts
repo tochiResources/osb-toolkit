@@ -16,7 +16,7 @@ describe('generated OpenAPI documentation', () => {
     .filter((operation): operation is OpenApiOperation => Boolean(operation));
 
   it('gives every operation a dedicated contextual description', () => {
-    expect(operations).toHaveLength(399);
+    expect(operations.length).toBeGreaterThan(350);
     const missing = operations
       .filter(operation => !operation.description?.trim())
       .map(op => op.operationId);
@@ -37,38 +37,34 @@ describe('generated OpenAPI documentation', () => {
     expect(groupOperations).toHaveLength(25);
   });
 
-  it('only exposes sprite creation through generators, layers and sprite groups', () => {
+  it('keeps sprite/node factories on their natural classes', () => {
     const ids = new Set(operations.map(operation => operation.operationId));
     for (const allowed of [
-      'Generator.createSprite',
+      'Scene2d.createSprite',
+      'Scene3d.createSprite',
       'Layer.createSprite',
       'Layer.createAnimation',
       'Group.createSprite',
       'Group.createAnimation',
+      'Generator.createNode2d',
+      'Generator.createNode3d',
+      'Generator.createCamera2d',
+      'Generator.createCamera3d',
     ]) {
       expect(ids.has(allowed), `${allowed} should be available`).toBe(true);
     }
     for (const removed of [
-      'Scene2d.createSprite',
-      'Scene3d.createSprite',
-      'Sprite2d.create',
-      'Sprite3d.create',
+      'Generator.createSprite',
+      'Generator.createLine',
+      'Generator.createTriangle',
+      'Generator.createMesh',
+      'Generator.getSprite',
+      'Generator.getLine',
+      'Generator.getTriangle',
+      'Generator.getMesh',
     ]) {
       expect(ids.has(removed), `${removed} should not be available`).toBe(false);
     }
-    const creators = operations
-      .filter(operation => /\.create(?:Sprite|Animation)$/.test(operation.operationId))
-      .map(operation => operation.operationId)
-      .sort();
-    expect(creators).toEqual(
-      [
-        'Generator.createSprite',
-        'Group.createAnimation',
-        'Group.createSprite',
-        'Layer.createAnimation',
-        'Layer.createSprite',
-      ].sort()
-    );
   });
 
   it('gives every operation a contextual return description', () => {

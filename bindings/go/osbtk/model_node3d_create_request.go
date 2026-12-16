@@ -19,8 +19,10 @@ var _ MappedNullable = &Node3dCreateRequest{}
 
 // Node3dCreateRequest A `Node3d.create` request: an empty group node.
 type Node3dCreateRequest struct {
-	// The osu! layer this node writes to.
+	// The target layer: an osu! layer assignment or a storyboard layer handle.
 	Layer NullableOsbLayer `json:"layer,omitempty"`
+	// An existing storyboard layer handle to bind the node to.
+	LayerHandle NullableInt32 `json:"layerHandle,omitempty"`
 	// A label for debugging.
 	Name NullableString `json:"name,omitempty"`
 }
@@ -85,6 +87,49 @@ func (o *Node3dCreateRequest) UnsetLayer() {
 	o.Layer.Unset()
 }
 
+// GetLayerHandle returns the LayerHandle field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dCreateRequest) GetLayerHandle() int32 {
+	if o == nil || IsNil(o.LayerHandle.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.LayerHandle.Get()
+}
+
+// GetLayerHandleOk returns a tuple with the LayerHandle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dCreateRequest) GetLayerHandleOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LayerHandle.Get(), o.LayerHandle.IsSet()
+}
+
+// HasLayerHandle returns a boolean if a field has been set.
+func (o *Node3dCreateRequest) HasLayerHandle() bool {
+	if o != nil && o.LayerHandle.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLayerHandle gets a reference to the given NullableInt32 and assigns it to the LayerHandle field.
+func (o *Node3dCreateRequest) SetLayerHandle(v int32) {
+	o.LayerHandle.Set(&v)
+}
+
+// SetLayerHandleNil sets the value for LayerHandle to be an explicit nil
+func (o *Node3dCreateRequest) SetLayerHandleNil() {
+	o.LayerHandle.Set(nil)
+}
+
+// UnsetLayerHandle ensures that no value is present for LayerHandle, not even an explicit nil
+func (o *Node3dCreateRequest) UnsetLayerHandle() {
+	o.LayerHandle.Unset()
+}
+
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Node3dCreateRequest) GetName() string {
 	if o == nil || IsNil(o.Name.Get()) {
@@ -140,6 +185,9 @@ func (o Node3dCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Layer.IsSet() {
 		toSerialize["layer"] = o.Layer.Get()
+	}
+	if o.LayerHandle.IsSet() {
+		toSerialize["layerHandle"] = o.LayerHandle.Get()
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()

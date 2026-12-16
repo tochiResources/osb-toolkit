@@ -22,6 +22,14 @@ pub struct Line2dCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub bitmap_size: Option<Option<Vec<f64>>>,
+    /// An optional line node name for generator lookups.
+    #[serde(
+        rename = "name",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub name: Option<Option<String>>,
     /// The line anchor origin.
     #[serde(
         rename = "origin",
@@ -40,6 +48,7 @@ impl Line2dCreateRequest {
     pub fn new(texture_path: String) -> Line2dCreateRequest {
         Line2dCreateRequest {
             bitmap_size: None,
+            name: None,
             origin: None,
             texture_path,
         }

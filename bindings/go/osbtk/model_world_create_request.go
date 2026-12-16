@@ -20,7 +20,7 @@ var _ MappedNullable = &WorldCreateRequest{}
 // WorldCreateRequest Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 type WorldCreateRequest struct {
 	// Optionally create an initial empty scene of this dimension in the world.
-	Kind NullableSceneKind `json:"kind,omitempty"`
+	Kind NullableDimensionKind `json:"kind,omitempty"`
 	// An optional label for the world.
 	Name NullableString `json:"name,omitempty"`
 	// The world space configuration.
@@ -45,9 +45,9 @@ func NewWorldCreateRequestWithDefaults() *WorldCreateRequest {
 }
 
 // GetKind returns the Kind field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorldCreateRequest) GetKind() SceneKind {
+func (o *WorldCreateRequest) GetKind() DimensionKind {
 	if o == nil || IsNil(o.Kind.Get()) {
-		var ret SceneKind
+		var ret DimensionKind
 		return ret
 	}
 	return *o.Kind.Get()
@@ -56,7 +56,7 @@ func (o *WorldCreateRequest) GetKind() SceneKind {
 // GetKindOk returns a tuple with the Kind field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorldCreateRequest) GetKindOk() (*SceneKind, bool) {
+func (o *WorldCreateRequest) GetKindOk() (*DimensionKind, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,8 +72,8 @@ func (o *WorldCreateRequest) HasKind() bool {
 	return false
 }
 
-// SetKind gets a reference to the given NullableSceneKind and assigns it to the Kind field.
-func (o *WorldCreateRequest) SetKind(v SceneKind) {
+// SetKind gets a reference to the given NullableDimensionKind and assigns it to the Kind field.
+func (o *WorldCreateRequest) SetKind(v DimensionKind) {
 	o.Kind.Set(&v)
 }
 

@@ -24,6 +24,16 @@ import {
     Camera2dToJSON,
 } from '../models/Camera2d';
 import {
+    type Line2dCreateRequest,
+    Line2dCreateRequestFromJSON,
+    Line2dCreateRequestToJSON,
+} from '../models/Line2dCreateRequest';
+import {
+    type Mesh2dCreateRequest,
+    Mesh2dCreateRequestFromJSON,
+    Mesh2dCreateRequestToJSON,
+} from '../models/Mesh2dCreateRequest';
+import {
     type Node2d,
     Node2dFromJSON,
     Node2dToJSON,
@@ -74,10 +84,20 @@ import {
     Scene2dTimeRangeResultToJSON,
 } from '../models/Scene2dTimeRangeResult';
 import {
+    type Sprite2dCreateRequest,
+    Sprite2dCreateRequestFromJSON,
+    Sprite2dCreateRequestToJSON,
+} from '../models/Sprite2dCreateRequest';
+import {
     type Storyboard,
     StoryboardFromJSON,
     StoryboardToJSON,
 } from '../models/Storyboard';
+import {
+    type Triangle2dCreateRequest,
+    Triangle2dCreateRequestFromJSON,
+    Triangle2dCreateRequestToJSON,
+} from '../models/Triangle2dCreateRequest';
 
 export interface ApiScene2dAPIActiveCameraRequest {
     /**
@@ -107,11 +127,39 @@ export interface ApiScene2dAPIAddTimelineRequest {
     scene2dAddTimelineRequest: Scene2dAddTimelineRequest;
 }
 
+export interface ApiScene2dAPICreateLineRequest {
+    /**
+     * 
+     */
+    line2dCreateRequest: Line2dCreateRequest;
+}
+
+export interface ApiScene2dAPICreateMeshRequest {
+    /**
+     * 
+     */
+    mesh2dCreateRequest: Mesh2dCreateRequest;
+}
+
 export interface ApiScene2dAPICreateNodeRequest {
     /**
      * 
      */
     scene2dCreateNodeRequest: Scene2dCreateNodeRequest;
+}
+
+export interface ApiScene2dAPICreateSpriteRequest {
+    /**
+     * 
+     */
+    sprite2dCreateRequest: Sprite2dCreateRequest;
+}
+
+export interface ApiScene2dAPICreateTriangleRequest {
+    /**
+     * 
+     */
+    triangle2dCreateRequest: Triangle2dCreateRequest;
 }
 
 export interface ApiScene2dAPIGenerateRequest {
@@ -369,6 +417,104 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createLine without sending the request
+     */
+    protected async _createLineRequestOpts(requestParameters: ApiScene2dAPICreateLineRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['line2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'line2dCreateRequest',
+                'Required parameter "line2dCreateRequest" was null or undefined when calling createLine().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.createLine`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Line2dCreateRequestToJSON(requestParameters['line2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D line node value referencing a line texture.
+     * Create a 2D line node value referencing a line texture.
+     */
+    protected async _createLineRaw(requestParameters: ApiScene2dAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._createLineRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D line node value referencing a line texture.
+     * Create a 2D line node value referencing a line texture.
+     */
+    async createLine(line2dCreateRequest: Line2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._createLineRaw({ line2dCreateRequest: line2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createMesh without sending the request
+     */
+    protected async _createMeshRequestOpts(requestParameters: ApiScene2dAPICreateMeshRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['mesh2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'mesh2dCreateRequest',
+                'Required parameter "mesh2dCreateRequest" was null or undefined when calling createMesh().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.createMesh`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Mesh2dCreateRequestToJSON(requestParameters['mesh2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     */
+    protected async _createMeshRaw(requestParameters: ApiScene2dAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._createMeshRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     */
+    async createMesh(mesh2dCreateRequest: Mesh2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._createMeshRaw({ mesh2dCreateRequest: mesh2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createNode without sending the request
      */
     protected async _createNodeRequestOpts(requestParameters: ApiScene2dAPICreateNodeRequest): Promise<runtime.RequestOpts> {
@@ -414,6 +560,104 @@ export class Scene2dAPI extends runtime.BaseAPI {
      */
     async createNode(scene2dCreateNodeRequest: Scene2dCreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
         const response = await this._createNodeRaw({ scene2dCreateNodeRequest: scene2dCreateNodeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createSprite without sending the request
+     */
+    protected async _createSpriteRequestOpts(requestParameters: ApiScene2dAPICreateSpriteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sprite2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sprite2dCreateRequest',
+                'Required parameter "sprite2dCreateRequest" was null or undefined when calling createSprite().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.createSprite`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Sprite2dCreateRequestToJSON(requestParameters['sprite2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     */
+    protected async _createSpriteRaw(requestParameters: ApiScene2dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._createSpriteRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     */
+    async createSprite(sprite2dCreateRequest: Sprite2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._createSpriteRaw({ sprite2dCreateRequest: sprite2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createTriangle without sending the request
+     */
+    protected async _createTriangleRequestOpts(requestParameters: ApiScene2dAPICreateTriangleRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['triangle2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'triangle2dCreateRequest',
+                'Required parameter "triangle2dCreateRequest" was null or undefined when calling createTriangle().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.createTriangle`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Triangle2dCreateRequestToJSON(requestParameters['triangle2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     * Create a 2D triangle node value referencing a triangle texture.
+     */
+    protected async _createTriangleRaw(requestParameters: ApiScene2dAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._createTriangleRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     * Create a 2D triangle node value referencing a triangle texture.
+     */
+    async createTriangle(triangle2dCreateRequest: Triangle2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._createTriangleRaw({ triangle2dCreateRequest: triangle2dCreateRequest }, initOverrides);
         return await response.value();
     }
 

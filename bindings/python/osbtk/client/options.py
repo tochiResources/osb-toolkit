@@ -19,12 +19,12 @@ from ..models.command_value import CommandValue
 from ..models.control_point import ControlPoint
 from ..models.cubic_bezier_easing import CubicBezierEasing
 from ..models.curve_spec import CurveSpec
+from ..models.dimension_kind import DimensionKind
 from ..models.easing import Easing
 from ..models.easing_segment import EasingSegment
 from ..models.export_settings import ExportSettings
 from ..models.glyph_atlas import GlyphAtlas
 from ..models.image_options import ImageOptions
-from ..models.layer_handle import LayerHandle
 from ..models.loop_sample import LoopSample
 from ..models.mapset import Mapset
 from ..models.matrix4 import Matrix4
@@ -43,7 +43,6 @@ from ..models.scene import Scene
 from ..models.scene2d import Scene2d
 from ..models.scene3d import Scene3d
 from ..models.scene_camera_value import SceneCameraValue
-from ..models.scene_kind import SceneKind
 from ..models.shape import Shape
 from ..models.sprite_orientation import SpriteOrientation
 from ..models.sprite_projection import SpriteProjection
@@ -1114,13 +1113,19 @@ class GeneratorAssignMapsetOptions:
     timeline: Optional[int] = None
 
 @dataclass
-class GeneratorCameraCreateOptions:
-    """Create a 2D or 3D camera reference value for use in a scene."""
-    # The scene dimension.
-    dimension: SceneKind
+class GeneratorCamera2dCreateOptions:
+    """Create a 2D camera value for a generator runtime."""
     # An optional camera selection index.
     index: Optional[int] = None
-    # The 3D projection kind (ignored for 2D cameras).
+    # An optional camera name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class GeneratorCamera3dCreateOptions:
+    """Create a 3D camera value for a generator runtime."""
+    # An optional camera selection index.
+    index: Optional[int] = None
+    # The 3D projection kind (default perspective).
     kind: Optional[Camera3dKind] = None
     # An optional camera name for generator lookups.
     name: Optional[str] = None
@@ -1150,22 +1155,6 @@ class GeneratorContextOptions:
     width: Optional[float] = None
 
 @dataclass
-class GeneratorGroupOptions:
-    """Create an anonymous nested child group beneath the specified parent layer or group."""
-    # The parent layer or group handle.
-    parent: LayerHandle
-
-@dataclass
-class GeneratorNodeCreateOptions:
-    """Create a 2D or 3D scene node value of the requested dimension."""
-    # The scene dimension.
-    dimension: SceneKind
-    # The osu! layer.
-    layer: Optional[OsbLayer] = None
-    # A label for debugging.
-    name: Optional[str] = None
-
-@dataclass
 class GeneratorSelectDifficultyOptions:
     """A generator runtime difficulty selection request."""
     # The difficulty name (`.osu` `version`) to activate.
@@ -1182,22 +1171,6 @@ class GeneratorSelectMapsetOptions:
     name: str
     # The target timeline index (defaults to the active timeline).
     timeline: Optional[int] = None
-
-@dataclass
-class GeneratorSpriteCreateOptions:
-    """Create a 2D or 3D sprite node value of the requested dimension."""
-    # The scene dimension.
-    dimension: SceneKind
-    # The sprite texture path.
-    texturePath: str
-    # Whether the sprite composites additively.
-    additive: Optional[bool] = None
-    # An optional sprite node name for generator lookups.
-    name: Optional[str] = None
-    # The 2D anchor origin (used for `scene2d`).
-    origin: Optional[OsbOrigin] = None
-    # The 3D anchor origin id (used for `scene3d`).
-    origin3d: Optional[int] = None
 
 @dataclass
 class GeneratorTimelineCreateOptions:
@@ -1690,6 +1663,8 @@ class Line2dCreateOptions:
     bitmapSize: Optional[List[float]] = None
     # The line anchor origin.
     origin: Optional[OsbOrigin] = None
+    # An optional line node name for generator lookups.
+    name: Optional[str] = None
 
 @dataclass
 class Line3dCreateOptions:
@@ -1792,7 +1767,7 @@ class Node2dAddChildOptions:
 @dataclass
 class Node2dCreateOptions:
     """Create an empty 2D group node with an optional name and layer."""
-    # The osu! layer this node writes to.
+    # The target layer: an osu! layer assignment or a storyboard layer handle.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
@@ -1814,7 +1789,7 @@ class Node3dAddChildOptions:
 @dataclass
 class Node3dCreateOptions:
     """A `Node3d.create` request: an empty group node."""
-    # The osu! layer this node writes to.
+    # The target layer: an osu! layer assignment or a storyboard layer handle.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
@@ -2052,7 +2027,7 @@ class Scene2dAddTimelineOptions:
 @dataclass
 class Scene2dCreateNodeOptions:
     """A `Scene2d.createNode` request: an empty group node."""
-    # The osu! layer this node writes to.
+    # The target layer: an osu! layer assignment or a storyboard layer handle.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
@@ -2115,9 +2090,7 @@ class Scene3dTimeRangeOptions:
 
 @dataclass
 class SceneCreateOptions:
-    """A `Generator.createScene` request: the scene dimension and optional metadata."""
-    # The dimension of the empty scene.
-    kind: SceneKind
+    """A `Generator.createScene2d` / `createScene3d` request: optional scene metadata."""
     # An optional scene selection index.
     index: Optional[int] = None
     # An optional scene name for generator lookups.
@@ -2136,6 +2109,30 @@ class SimplifyOptions:
     points: List[Vector2]
     # The maximum deviation to allow.
     tolerance: float
+
+@dataclass
+class Sprite2dCreateOptions:
+    """Create a 2D sprite node value."""
+    # The sprite texture path.
+    texturePath: str
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
+    # The 2D anchor origin.
+    origin: Optional[OsbOrigin] = None
+
+@dataclass
+class Sprite3dCreateOptions:
+    """Create a 3D sprite node value."""
+    # The sprite texture path.
+    texturePath: str
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
+    # The 3D anchor origin id (`0..8`).
+    origin: Optional[int] = None
 
 @dataclass
 class SpriteBoundsOptions:
@@ -2566,6 +2563,8 @@ class Triangle2dCreateOptions:
     bitmapSize: Optional[List[float]] = None
     # The triangle anchor origin.
     origin: Optional[OsbOrigin] = None
+    # An optional triangle node name for generator lookups.
+    name: Optional[str] = None
 
 @dataclass
 class Triangle3dCreateOptions:
@@ -2607,7 +2606,7 @@ class WorldAddTimelineOptions:
 class WorldCreateOptions:
     """Wire request for `World.create` / `Generator.createWorld` with its payload fields."""
     # Optionally create an initial empty scene of this dimension in the world.
-    kind: Optional[SceneKind] = None
+    kind: Optional[DimensionKind] = None
     # An optional label for the world.
     name: Optional[str] = None
     # The world space configuration.

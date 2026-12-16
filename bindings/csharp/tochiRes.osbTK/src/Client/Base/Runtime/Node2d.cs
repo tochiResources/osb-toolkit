@@ -46,7 +46,7 @@ public class Node2d
     /// <summary>
     /// Create an empty 2D group node with an optional name and layer.
     /// </summary>
-    /// <param name="Layer">The osu! layer this node writes to.</param>
+    /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
     /// <returns>An empty 2D group node</returns>
     public static Model.Node2d Create(Model.OsbLayer? Layer) =>
         Create(new Node2dCreateOptions { Layer = Layer });
@@ -54,7 +54,7 @@ public class Node2d
     /// <summary>
     /// Create an empty 2D group node with an optional name and layer.
     /// </summary>
-    /// <param name="Layer">The osu! layer this node writes to.</param>
+    /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>An empty 2D group node</returns>
     public static Model.Node2d Create(Model.OsbLayer? Layer, string Name) =>
@@ -65,7 +65,7 @@ public class Node2d
     /// </summary>
     /// <param name="options">Create an empty 2D group node with an optional name and layer.</param>
     /// <returns>An empty 2D group node</returns>
-    public static Model.Node2d Create(Node2dCreateOptions options) => Api.Create(new Model.Node2dCreateRequest(options.Layer, options.Name));
+    public static Model.Node2d Create(Node2dCreateOptions options) => Api.Create(new Model.Node2dCreateRequest(options.Layer, null, options.Name));
 
     /// <summary>
     /// Return the 2D node subtree's keyframed time span.

@@ -5,26 +5,28 @@ import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { Beatmap } from '../../../models/Beatmap';
 import type { BeatmapsResult } from '../../../models/BeatmapsResult';
 import type { BitmapInfo } from '../../../models/BitmapInfo';
+import type { Camera2d } from '../../../models/Camera2d';
+import type { Camera3d } from '../../../models/Camera3d';
 import type { Camera3dKind } from '../../../models/Camera3dKind';
 import type { ControlPoint } from '../../../models/ControlPoint';
 import type { ControlPointsResult } from '../../../models/ControlPointsResult';
+import type { DimensionKind } from '../../../models/DimensionKind';
 import type { Easing } from '../../../models/Easing';
 import type { FftResult } from '../../../models/FftResult';
 import type { GeneratorContextInfo } from '../../../models/GeneratorContextInfo';
 import type { HitObjectsResult } from '../../../models/HitObjectsResult';
 import type { IntResult } from '../../../models/IntResult';
-import type { LayerHandle } from '../../../models/LayerHandle';
 import type { LoadBeatmapResult } from '../../../models/LoadBeatmapResult';
 import type { Mapset } from '../../../models/Mapset';
+import type { Node2d } from '../../../models/Node2d';
 import type { Node3d } from '../../../models/Node3d';
 import type { OptionalWorldResult } from '../../../models/OptionalWorldResult';
 import type { OsbLayer } from '../../../models/OsbLayer';
-import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Scene } from '../../../models/Scene';
+import type { Scene2d } from '../../../models/Scene2d';
+import type { Scene3d } from '../../../models/Scene3d';
 import type { SceneCameraValue } from '../../../models/SceneCameraValue';
-import type { SceneKind } from '../../../models/SceneKind';
 import type { SceneListResult } from '../../../models/SceneListResult';
-import type { SceneNodeValue } from '../../../models/SceneNodeValue';
 import type { SeedResult } from '../../../models/SeedResult';
 import type { Storyboard } from '../../../models/Storyboard';
 import type { TimelineContext } from '../../../models/TimelineContext';
@@ -37,9 +39,9 @@ import type { Audio } from '../../runtime/Audio';
 import type { Group } from '../../runtime/Group';
 import type { Layer } from '../../runtime/Layer';
 import type { Sprite } from '../../runtime/Sprite';
-import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../../options';
+import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions } from '../../options';
 import type { IOContext } from '@tochii/osb-toolkit-native/types';
-import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorSpriteCreateOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../../options';
+import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCamera2dCreateOptions, isGeneratorCamera3dCreateOptions, isGeneratorContextOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isNode2dCreateOptions, isNode3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isWorldCreateOptions } from '../../options';
 
 /**
  * The abstract osbClient `Generator` base client.
@@ -628,365 +630,378 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Create a 2D or 3D camera reference value for use in a scene.
+     * Create an empty 2D camera value for use in a scene.
      *
-     * @param dimension The scene dimension.
-     *
-     * @returns A new 2D or 3D camera value
+     * @returns A new 2D camera value
      */
-    async createCamera(dimension: SceneKind): Promise<SceneCameraValue>;
+    async createCamera2d(): Promise<Camera2d>;
     /**
-     * Create a 2D or 3D camera reference value for use in a scene.
+     * Create an empty 2D camera value for use in a scene.
      *
-     * @param dimension The scene dimension.
      * @param index An optional camera selection index.
      *
-     * @returns A new 2D or 3D camera value
+     * @returns A new 2D camera value
      */
-    async createCamera(dimension: SceneKind, index: number | null): Promise<SceneCameraValue>;
+    async createCamera2d(index: number | null): Promise<Camera2d>;
     /**
-     * Create a 2D or 3D camera reference value for use in a scene.
+     * Create an empty 2D camera value for use in a scene.
      *
-     * @param dimension The scene dimension.
      * @param index An optional camera selection index.
-     * @param kind The 3D projection kind (ignored for 2D cameras).
-     *
-     * @returns A new 2D or 3D camera value
-     */
-    async createCamera(dimension: SceneKind, index: number | null, kind: Camera3dKind | null): Promise<SceneCameraValue>;
-    /**
-     * Create a 2D or 3D camera reference value for use in a scene.
-     *
-     * @param dimension The scene dimension.
-     * @param index An optional camera selection index.
-     * @param kind The 3D projection kind (ignored for 2D cameras).
      * @param name An optional camera name for generator lookups.
      *
-     * @returns A new 2D or 3D camera value
+     * @returns A new 2D camera value
      */
-    async createCamera(dimension: SceneKind, index: number | null, kind: Camera3dKind | null, name: string | null): Promise<SceneCameraValue>;
+    async createCamera2d(index: number | null, name: string | null): Promise<Camera2d>;
     /**
-     * Create a 2D or 3D camera reference value for use in a scene.
+     * Create an empty 2D camera value for use in a scene.
      *
-     * @param options Create a 2D or 3D camera reference value for use in a scene.
+     * @param options Create a 2D camera value for a generator runtime.
      *
-     * @returns A new 2D or 3D camera value
+     * @returns A new 2D camera value
      */
-    async createCamera(options: GeneratorCameraCreateOptions): Promise<SceneCameraValue>;
+    async createCamera2d(options: GeneratorCamera2dCreateOptions): Promise<Camera2d>;
     /**
-     * Create a 2D or 3D camera reference value for use in a scene.
+     * Create an empty 2D camera value for use in a scene.
      *
-     * @param options Create a 2D or 3D camera reference value for use in a scene.
+     * @param options Create a 2D camera value for a generator runtime.
      *
-     * @returns A new 2D or 3D camera value
+     * @returns A new 2D camera value
      */
-    async createCamera(optionsOrDimension?: GeneratorCameraCreateOptions | SceneKind, index?: number | null, kind?: Camera3dKind | null, name?: string | null): Promise<SceneCameraValue> {
-        const options: GeneratorCameraCreateOptions = isGeneratorCameraCreateOptions(optionsOrDimension)
-            ? optionsOrDimension
-            : ({ dimension: optionsOrDimension, index: index, kind: kind, name: name } as GeneratorCameraCreateOptions);
-        return this.api.createCamera(options);
+    async createCamera2d(optionsOrIndex?: GeneratorCamera2dCreateOptions | number | null, name?: string | null): Promise<Camera2d> {
+        const options: GeneratorCamera2dCreateOptions = isGeneratorCamera2dCreateOptions(optionsOrIndex)
+            ? optionsOrIndex
+            : ({ index: optionsOrIndex, name: name } as GeneratorCamera2dCreateOptions);
+        return this.api.createCamera2d(options);
     }
 
     /**
-     * Create an anonymous nested child group beneath the specified parent layer or group.
+     * Create an empty 3D camera value for use in a scene.
      *
-     * @param parent The parent layer or group handle.
-     *
-     * @returns The created group handle
+     * @returns A new 3D camera value
      */
-    async createGroup(parent: LayerHandle): Promise<Group>;
+    async createCamera3d(): Promise<Camera3d>;
     /**
-     * Create an anonymous nested child group beneath the specified parent layer or group.
+     * Create an empty 3D camera value for use in a scene.
      *
-     * @param options Create an anonymous nested child group beneath the specified parent layer or group.
+     * @param index An optional camera selection index.
      *
-     * @returns The created group handle
+     * @returns A new 3D camera value
      */
-    async createGroup(options: GeneratorGroupOptions): Promise<Group>;
+    async createCamera3d(index: number | null): Promise<Camera3d>;
     /**
-     * Create an anonymous nested child group beneath the specified parent layer or group.
+     * Create an empty 3D camera value for use in a scene.
      *
-     * @param options Create an anonymous nested child group beneath the specified parent layer or group.
+     * @param index An optional camera selection index.
+     * @param kind The 3D projection kind (default perspective).
+     *
+     * @returns A new 3D camera value
+     */
+    async createCamera3d(index: number | null, kind: Camera3dKind | null): Promise<Camera3d>;
+    /**
+     * Create an empty 3D camera value for use in a scene.
+     *
+     * @param index An optional camera selection index.
+     * @param kind The 3D projection kind (default perspective).
+     * @param name An optional camera name for generator lookups.
+     *
+     * @returns A new 3D camera value
+     */
+    async createCamera3d(index: number | null, kind: Camera3dKind | null, name: string | null): Promise<Camera3d>;
+    /**
+     * Create an empty 3D camera value for use in a scene.
+     *
+     * @param options Create a 3D camera value for a generator runtime.
+     *
+     * @returns A new 3D camera value
+     */
+    async createCamera3d(options: GeneratorCamera3dCreateOptions): Promise<Camera3d>;
+    /**
+     * Create an empty 3D camera value for use in a scene.
+     *
+     * @param options Create a 3D camera value for a generator runtime.
+     *
+     * @returns A new 3D camera value
+     */
+    async createCamera3d(optionsOrIndex?: GeneratorCamera3dCreateOptions | number | null, kind?: Camera3dKind | null, name?: string | null): Promise<Camera3d> {
+        const options: GeneratorCamera3dCreateOptions = isGeneratorCamera3dCreateOptions(optionsOrIndex)
+            ? optionsOrIndex
+            : ({ index: optionsOrIndex, kind: kind, name: name } as GeneratorCamera3dCreateOptions);
+        return this.api.createCamera3d(options);
+    }
+
+    /**
+     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     *
+     * @param layer An existing Layer client.
      *
      * @returns The created group handle
      */
-    async createGroup(optionsOrParent?: GeneratorGroupOptions | LayerHandle): Promise<Group> {
-        const options: GeneratorGroupOptions = isGeneratorGroupOptions(optionsOrParent)
-            ? optionsOrParent
-            : ({ parent: optionsOrParent } as GeneratorGroupOptions);
-        const handle = await this.api.createGroup(options);
+    async createGroup(layer: Layer): Promise<Group>;
+    /**
+     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     *
+     * @param name The layer name.
+     *
+     * @returns The created group handle
+     */
+    async createGroup(name: string): Promise<Group>;
+    /**
+     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     *
+     * @param name The layer name.
+     * @param osbLayer The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.
+     *
+     * @returns The created group handle
+     */
+    async createGroup(name: string, osbLayer: OsbLayer | null): Promise<Group>;
+    /**
+     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     *
+     * @param index The layer index to look up.
+     *
+     * @returns The created group handle
+     */
+    async createGroup(index: number): Promise<Group>;
+    /**
+     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     *
+     * @param index The layer index to look up.
+     * @param osbLayer Optional osu! layer filter that constrains the index search.
+     *
+     * @returns The created group handle
+     */
+    async createGroup(index: number, osbLayer: OsbLayer | null): Promise<Group>;
+    /**
+     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     *
+     * @param options Resolve or create a layer by name or index.
+     *
+     * @returns The created group handle
+     */
+    async createGroup(options: LayerHandleOptions): Promise<Group>;
+    /**
+     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     *
+     * @param options Resolve or create a layer by name or index.
+     *
+     * @returns The created group handle
+     */
+    async createGroup(optionsOrName?: LayerHandleOptions | string | number | Layer, osbLayer?: OsbLayer | null): Promise<Group> {
+        const options: LayerHandleOptions =
+            typeof optionsOrName === 'string'
+                ? { name: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
+                : typeof optionsOrName === 'number'
+                  ? { index: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
+                  : typeof optionsOrName === 'object' && optionsOrName !== null && 'handle' in optionsOrName && !('name' in optionsOrName)
+                    ? ({} as LayerHandleOptions)
+                    : ((optionsOrName ?? {}) as LayerHandleOptions);
+        const handle =
+            typeof optionsOrName === 'object' &&
+            optionsOrName !== null &&
+            'handle' in optionsOrName &&
+            !('name' in optionsOrName)
+                ? await this.api.createGroup({ layerHandle: optionsOrName.handle } as Parameters<GeneratorAPI['createGroup']>[0])
+                : await this.api.createGroup(
+                      (await (async () => {
+                          const resolved = await this.api.getLayer(options);
+                          return { ...options, layerHandle: resolved.layer };
+                      })()) as Parameters<GeneratorAPI['createGroup']>[0]
+                  );
         return this.createGroupClient(handle.layer ?? 0);
     }
 
     /**
-     * Create a 3D line node referencing a line texture and optional thickness metadata.
+     * Create an empty 2D group node with an optional layer and name.
      *
-     * @param texturePath The line texture path.
-     *
-     * @returns A new 3D line node
+     * @returns A new 2D group node value
      */
-    async createLine(texturePath: string): Promise<Node3d>;
+    async createNode2d(): Promise<Node2d>;
     /**
-     * Create a 3D line node referencing a line texture and optional thickness metadata.
+     * Create an empty 2D group node with an optional layer and name.
      *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
-     * @returns A new 3D line node
+     * @returns A new 2D group node value
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
+    async createNode2d(layer: Layer | OsbLayer | string | null): Promise<Node2d>;
     /**
-     * Create a 3D line node referencing a line texture and optional thickness metadata.
+     * Create an empty 2D group node with an optional layer and name.
      *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional line node name for generator lookups.
-     *
-     * @returns A new 3D line node
-     */
-    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3d>;
-    /**
-     * Create a 3D line node referencing a line texture and optional thickness metadata.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional line node name for generator lookups.
-     * @param origin The line anchor origin id (`0..8`).
-     *
-     * @returns A new 3D line node
-     */
-    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3d>;
-    /**
-     * Create a 3D line node referencing a line texture and optional thickness metadata.
-     *
-     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns A new 3D line node
-     */
-    async createLine(options: Line3dCreateOptions): Promise<Node3d>;
-    /**
-     * Create a 3D line node referencing a line texture and optional thickness metadata.
-     *
-     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns A new 3D line node
-     */
-    async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3d> {
-        const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
-        return this.api.createLine(options);
-    }
-
-    /**
-     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-     *
-     * @returns A new 3D mesh node
-     */
-    async createMesh(): Promise<Node3d>;
-    /**
-     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-     *
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
-     * @returns A new 3D mesh node
+     * @returns A new 2D group node value
      */
-    async createMesh(name: string | null): Promise<Node3d>;
+    async createNode2d(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node2d>;
     /**
-     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
+     * Create an empty 2D group node with an optional layer and name.
      *
-     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
+     * @param options Create an empty 2D group node with an optional name and layer.
      *
-     * @returns A new 3D mesh node
+     * @returns A new 2D group node value
      */
-    async createMesh(options: Mesh3dCreateOptions): Promise<Node3d>;
+    async createNode2d(options: Node2dCreateOptions): Promise<Node2d>;
     /**
-     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
+     * Create an empty 2D group node with an optional layer and name.
      *
-     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
+     * @param options Create an empty 2D group node with an optional name and layer.
      *
-     * @returns A new 3D mesh node
+     * @returns A new 2D group node value
      */
-    async createMesh(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3d> {
-        const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName } as Mesh3dCreateOptions);
-        return this.api.createMesh(options);
+    async createNode2d(optionsOrLayer?: Node2dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node2d> {
+        const options: Node2dCreateOptions = isNode2dCreateOptions(optionsOrLayer)
+            ? optionsOrLayer
+            : ({ layer: optionsOrLayer, name: name } as Node2dCreateOptions);
+        return this.api.createNode2d((() => {
+            const layerValue = (options as Node2dCreateOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as Node2dCreateOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GeneratorAPI['createNode2d']>[0];
+            }
+            return options as unknown as Parameters<GeneratorAPI['createNode2d']>[0];
+        })());
     }
 
     /**
-     * Create a 2D or 3D scene node value of the requested dimension.
+     * Create an empty 3D group node with an optional layer and name.
      *
-     * @param dimension The scene dimension.
-     *
-     * @returns A new 2D or 3D node value
+     * @returns A new 3D group node value
      */
-    async createNode(dimension: SceneKind): Promise<SceneNodeValue>;
+    async createNode3d(): Promise<Node3d>;
     /**
-     * Create a 2D or 3D scene node value of the requested dimension.
+     * Create an empty 3D group node with an optional layer and name.
      *
-     * @param dimension The scene dimension.
-     * @param layer The osu! layer.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
-     * @returns A new 2D or 3D node value
+     * @returns A new 3D group node value
      */
-    async createNode(dimension: SceneKind, layer: OsbLayer | null): Promise<SceneNodeValue>;
+    async createNode3d(layer: Layer | OsbLayer | string | null): Promise<Node3d>;
     /**
-     * Create a 2D or 3D scene node value of the requested dimension.
+     * Create an empty 3D group node with an optional layer and name.
      *
-     * @param dimension The scene dimension.
-     * @param layer The osu! layer.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
-     * @returns A new 2D or 3D node value
+     * @returns A new 3D group node value
      */
-    async createNode(dimension: SceneKind, layer: OsbLayer | null, name: string | null): Promise<SceneNodeValue>;
+    async createNode3d(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node3d>;
     /**
-     * Create a 2D or 3D scene node value of the requested dimension.
+     * Create an empty 3D group node with an optional layer and name.
      *
-     * @param options Create a 2D or 3D scene node value of the requested dimension.
+     * @param options A `Node3d.create` request: an empty group node.
      *
-     * @returns A new 2D or 3D node value
+     * @returns A new 3D group node value
      */
-    async createNode(options: GeneratorNodeCreateOptions): Promise<SceneNodeValue>;
+    async createNode3d(options: Node3dCreateOptions): Promise<Node3d>;
     /**
-     * Create a 2D or 3D scene node value of the requested dimension.
+     * Create an empty 3D group node with an optional layer and name.
      *
-     * @param options Create a 2D or 3D scene node value of the requested dimension.
+     * @param options A `Node3d.create` request: an empty group node.
      *
-     * @returns A new 2D or 3D node value
+     * @returns A new 3D group node value
      */
-    async createNode(optionsOrDimension?: GeneratorNodeCreateOptions | SceneKind, layer?: OsbLayer | null, name?: string | null): Promise<SceneNodeValue> {
-        const options: GeneratorNodeCreateOptions = isGeneratorNodeCreateOptions(optionsOrDimension)
-            ? optionsOrDimension
-            : ({ dimension: optionsOrDimension, layer: layer, name: name } as GeneratorNodeCreateOptions);
-        return this.api.createNode(options);
+    async createNode3d(optionsOrLayer?: Node3dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node3d> {
+        const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
+            ? optionsOrLayer
+            : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
+        return this.api.createNode3d((() => {
+            const layerValue = (options as Node3dCreateOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as Node3dCreateOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<GeneratorAPI['createNode3d']>[0];
+            }
+            return options as unknown as Parameters<GeneratorAPI['createNode3d']>[0];
+        })());
     }
 
     /**
-     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     * Create an empty 2D scene value for building a baked storyboard.
      *
-     * @param kind The dimension of the empty scene.
-     *
-     * @returns An empty scene value
+     * @returns A new empty 2D scene value
      */
-    async createScene(kind: SceneKind): Promise<Scene>;
+    async createScene2d(): Promise<Scene2d>;
     /**
-     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     * Create an empty 2D scene value for building a baked storyboard.
      *
-     * @param kind The dimension of the empty scene.
      * @param index An optional scene selection index.
      *
-     * @returns An empty scene value
+     * @returns A new empty 2D scene value
      */
-    async createScene(kind: SceneKind, index: number | null): Promise<Scene>;
+    async createScene2d(index: number | null): Promise<Scene2d>;
     /**
-     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     * Create an empty 2D scene value for building a baked storyboard.
      *
-     * @param kind The dimension of the empty scene.
      * @param index An optional scene selection index.
      * @param name An optional scene name for generator lookups.
      *
-     * @returns An empty scene value
+     * @returns A new empty 2D scene value
      */
-    async createScene(kind: SceneKind, index: number | null, name: string | null): Promise<Scene>;
+    async createScene2d(index: number | null, name: string | null): Promise<Scene2d>;
     /**
-     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     * Create an empty 2D scene value for building a baked storyboard.
      *
-     * @param options A `Generator.createScene` request: the scene dimension and optional metadata.
+     * @param options A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
      *
-     * @returns An empty scene value
+     * @returns A new empty 2D scene value
      */
-    async createScene(options: SceneCreateOptions): Promise<Scene>;
+    async createScene2d(options: SceneCreateOptions): Promise<Scene2d>;
     /**
-     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     * Create an empty 2D scene value for building a baked storyboard.
      *
-     * @param options A `Generator.createScene` request: the scene dimension and optional metadata.
+     * @param options A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
      *
-     * @returns An empty scene value
+     * @returns A new empty 2D scene value
      */
-    async createScene(optionsOrKind?: SceneCreateOptions | SceneKind, index?: number | null, name?: string | null): Promise<Scene> {
-        const options: SceneCreateOptions = isSceneCreateOptions(optionsOrKind)
-            ? optionsOrKind
-            : ({ kind: optionsOrKind, index: index, name: name } as SceneCreateOptions);
-        return this.api.createScene(options);
+    async createScene2d(optionsOrIndex?: SceneCreateOptions | number | null, name?: string | null): Promise<Scene2d> {
+        const options: SceneCreateOptions = isSceneCreateOptions(optionsOrIndex)
+            ? optionsOrIndex
+            : ({ index: optionsOrIndex, name: name } as SceneCreateOptions);
+        return this.api.createScene2d(options);
     }
 
     /**
-     * Create a 2D or 3D sprite node value of the requested dimension.
+     * Create an empty 3D scene value for building a baked storyboard.
      *
-     * @param dimension The scene dimension.
-     * @param texturePath The sprite texture path.
-     *
-     * @returns A new 2D or 3D sprite node value
+     * @returns A new empty 3D scene value
      */
-    async createSprite(dimension: SceneKind, texturePath: string): Promise<SceneNodeValue>;
+    async createScene3d(): Promise<Scene3d>;
     /**
-     * Create a 2D or 3D sprite node value of the requested dimension.
+     * Create an empty 3D scene value for building a baked storyboard.
      *
-     * @param dimension The scene dimension.
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
+     * @param index An optional scene selection index.
      *
-     * @returns A new 2D or 3D sprite node value
+     * @returns A new empty 3D scene value
      */
-    async createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null): Promise<SceneNodeValue>;
+    async createScene3d(index: number | null): Promise<Scene3d>;
     /**
-     * Create a 2D or 3D sprite node value of the requested dimension.
+     * Create an empty 3D scene value for building a baked storyboard.
      *
-     * @param dimension The scene dimension.
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param name An optional sprite node name for generator lookups.
+     * @param index An optional scene selection index.
+     * @param name An optional scene name for generator lookups.
      *
-     * @returns A new 2D or 3D sprite node value
+     * @returns A new empty 3D scene value
      */
-    async createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null): Promise<SceneNodeValue>;
+    async createScene3d(index: number | null, name: string | null): Promise<Scene3d>;
     /**
-     * Create a 2D or 3D sprite node value of the requested dimension.
+     * Create an empty 3D scene value for building a baked storyboard.
      *
-     * @param dimension The scene dimension.
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 2D anchor origin (used for `scene2d`).
+     * @param options A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
      *
-     * @returns A new 2D or 3D sprite node value
+     * @returns A new empty 3D scene value
      */
-    async createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null, origin: OsbOrigin | null): Promise<SceneNodeValue>;
+    async createScene3d(options: SceneCreateOptions): Promise<Scene3d>;
     /**
-     * Create a 2D or 3D sprite node value of the requested dimension.
+     * Create an empty 3D scene value for building a baked storyboard.
      *
-     * @param dimension The scene dimension.
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 2D anchor origin (used for `scene2d`).
-     * @param origin3d The 3D anchor origin id (used for `scene3d`).
+     * @param options A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
      *
-     * @returns A new 2D or 3D sprite node value
+     * @returns A new empty 3D scene value
      */
-    async createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null, origin: OsbOrigin | null, origin3d: number | null): Promise<SceneNodeValue>;
-    /**
-     * Create a 2D or 3D sprite node value of the requested dimension.
-     *
-     * @param options Create a 2D or 3D sprite node value of the requested dimension.
-     *
-     * @returns A new 2D or 3D sprite node value
-     */
-    async createSprite(options: GeneratorSpriteCreateOptions): Promise<SceneNodeValue>;
-    /**
-     * Create a 2D or 3D sprite node value of the requested dimension.
-     *
-     * @param options Create a 2D or 3D sprite node value of the requested dimension.
-     *
-     * @returns A new 2D or 3D sprite node value
-     */
-    async createSprite(optionsOrDimension?: GeneratorSpriteCreateOptions | SceneKind, texturePath?: string, additive?: boolean | null, name?: string | null, origin?: OsbOrigin | null, origin3d?: number | null): Promise<SceneNodeValue> {
-        const options: GeneratorSpriteCreateOptions = isGeneratorSpriteCreateOptions(optionsOrDimension)
-            ? optionsOrDimension
-            : ({ dimension: optionsOrDimension, texturePath: texturePath, additive: additive, name: name, origin: origin, origin3d: origin3d } as GeneratorSpriteCreateOptions);
-        return this.api.createSprite(options);
+    async createScene3d(optionsOrIndex?: SceneCreateOptions | number | null, name?: string | null): Promise<Scene3d> {
+        const options: SceneCreateOptions = isSceneCreateOptions(optionsOrIndex)
+            ? optionsOrIndex
+            : ({ index: optionsOrIndex, name: name } as SceneCreateOptions);
+        return this.api.createScene3d(options);
     }
 
     /**
@@ -1035,66 +1050,6 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Create a 3D triangle node referencing a triangle texture.
-     *
-     * @param texturePath The triangle texture path.
-     *
-     * @returns A new 3D triangle node
-     */
-    async createTriangle(texturePath: string): Promise<Node3d>;
-    /**
-     * Create a 3D triangle node referencing a triangle texture.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns A new 3D triangle node
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
-    /**
-     * Create a 3D triangle node referencing a triangle texture.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional triangle node name for generator lookups.
-     *
-     * @returns A new 3D triangle node
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3d>;
-    /**
-     * Create a 3D triangle node referencing a triangle texture.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional triangle node name for generator lookups.
-     * @param origin The triangle anchor origin id (`0..8`).
-     *
-     * @returns A new 3D triangle node
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3d>;
-    /**
-     * Create a 3D triangle node referencing a triangle texture.
-     *
-     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns A new 3D triangle node
-     */
-    async createTriangle(options: Triangle3dCreateOptions): Promise<Node3d>;
-    /**
-     * Create a 3D triangle node referencing a triangle texture.
-     *
-     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns A new 3D triangle node
-     */
-    async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3d> {
-        const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);
-        return this.api.createTriangle(options);
-    }
-
-    /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
      * @returns The created world value
@@ -1107,7 +1062,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(kind: SceneKind | null): Promise<World>;
+    async createWorld(kind: DimensionKind | null): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1116,7 +1071,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(kind: SceneKind | null, name: string | null): Promise<World>;
+    async createWorld(kind: DimensionKind | null, name: string | null): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1126,7 +1081,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(kind: SceneKind | null, name: string | null, space: WorldSpace | null): Promise<World>;
+    async createWorld(kind: DimensionKind | null, name: string | null, space: WorldSpace | null): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1142,7 +1097,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpace | null): Promise<World> {
+    async createWorld(optionsOrKind?: WorldCreateOptions | DimensionKind | null, name?: string | null, space?: WorldSpace | null): Promise<World> {
         const options: WorldCreateOptions = isWorldCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind, name: name, space: space } as WorldCreateOptions);
@@ -1251,7 +1206,7 @@ export abstract class Generator implements Disposable {
     /**
      * Find a generator or scene camera by index or name.
      *
-     * @param index The object index to look up.
+     * @param index The Camera index to look up.
      *
      * @returns The matching camera value
      */
@@ -1259,7 +1214,7 @@ export abstract class Generator implements Disposable {
     /**
      * Find a generator or scene camera by index or name.
      *
-     * @param name The object name to look up.
+     * @param name The Camera name to look up.
      *
      * @returns The matching camera value
      */
@@ -1267,13 +1222,69 @@ export abstract class Generator implements Disposable {
     /**
      * Find a generator or scene camera by index or name.
      *
-     * @param indexOrName The object index or name to look up.
+     * @param indexOrName The Camera index or name to look up.
      *
      * @returns The matching camera value
      */
     async getCamera(indexOrName: number | string): Promise<SceneCameraValue> {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
         return this.api.getCamera(request);
+    }
+
+    /**
+     * Find a 2D generator or scene camera by index or name.
+     *
+     * @param index The Camera2d index to look up.
+     *
+     * @returns The matching 2D camera value
+     */
+    async getCamera2d(index: number): Promise<Camera2d>;
+    /**
+     * Find a 2D generator or scene camera by index or name.
+     *
+     * @param name The Camera2d name to look up.
+     *
+     * @returns The matching 2D camera value
+     */
+    async getCamera2d(name: string): Promise<Camera2d>;
+    /**
+     * Find a 2D generator or scene camera by index or name.
+     *
+     * @param indexOrName The Camera2d index or name to look up.
+     *
+     * @returns The matching 2D camera value
+     */
+    async getCamera2d(indexOrName: number | string): Promise<Camera2d> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getCamera2d(request);
+    }
+
+    /**
+     * Find a 3D generator or scene camera by index or name.
+     *
+     * @param index The Camera3d index to look up.
+     *
+     * @returns The matching 3D camera value
+     */
+    async getCamera3d(index: number): Promise<Camera3d>;
+    /**
+     * Find a 3D generator or scene camera by index or name.
+     *
+     * @param name The Camera3d name to look up.
+     *
+     * @returns The matching 3D camera value
+     */
+    async getCamera3d(name: string): Promise<Camera3d>;
+    /**
+     * Find a 3D generator or scene camera by index or name.
+     *
+     * @param indexOrName The Camera3d index or name to look up.
+     *
+     * @returns The matching 3D camera value
+     */
+    async getCamera3d(indexOrName: number | string): Promise<Camera3d> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getCamera3d(request);
     }
 
     /**
@@ -1461,6 +1472,35 @@ export abstract class Generator implements Disposable {
     }
 
     /**
+     * Find a storyboard group by index or name.
+     *
+     * @param index The Group index to look up.
+     *
+     * @returns The matching group handle
+     */
+    async getGroup(index: number): Promise<Group>;
+    /**
+     * Find a storyboard group by index or name.
+     *
+     * @param name The Group name to look up.
+     *
+     * @returns The matching group handle
+     */
+    async getGroup(name: string): Promise<Group>;
+    /**
+     * Find a storyboard group by index or name.
+     *
+     * @param indexOrName The Group index or name to look up.
+     *
+     * @returns The matching group handle
+     */
+    async getGroup(indexOrName: number | string): Promise<Group> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        const handle = await this.api.getGroup(request);
+        return this.createGroupClient(handle.layer ?? 0);
+    }
+
+    /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
      * @param name The layer name.
@@ -1509,43 +1549,17 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(optionsOrName?: LayerHandleOptions | string | number, osbLayer?: OsbLayer | null): Promise<Layer> {
+    async getLayer(optionsOrName?: LayerHandleOptions | string | number | Layer, osbLayer?: OsbLayer | null): Promise<Layer> {
         const options: LayerHandleOptions =
             typeof optionsOrName === 'string'
                 ? { name: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
                 : typeof optionsOrName === 'number'
                   ? { index: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
-                  : (optionsOrName ?? {});
-        const handle = await this.api.getLayer(options);
+                  : typeof optionsOrName === 'object' && optionsOrName !== null && 'handle' in optionsOrName && !('name' in optionsOrName)
+                    ? ({} as LayerHandleOptions)
+                    : ((optionsOrName ?? {}) as LayerHandleOptions);
+const handle = await this.api.getLayer(options);
         return this.createLayerClient(handle.layer);
-    }
-
-    /**
-     * Find a created or scene-contained line node by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns The matching line node
-     */
-    async getLine(index: number): Promise<Node3d>;
-    /**
-     * Find a created or scene-contained line node by index or name.
-     *
-     * @param name The object name to look up.
-     *
-     * @returns The matching line node
-     */
-    async getLine(name: string): Promise<Node3d>;
-    /**
-     * Find a created or scene-contained line node by index or name.
-     *
-     * @param indexOrName The object index or name to look up.
-     *
-     * @returns The matching line node
-     */
-    async getLine(indexOrName: number | string): Promise<Node3d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        return this.api.getLine(request);
     }
 
     /**
@@ -1579,31 +1593,87 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Find a created or scene-contained mesh node by index or name.
+     * Find a generator or scene node by index or name.
      *
-     * @param index The object index to look up.
+     * @param index The Node index to look up.
      *
-     * @returns The matching mesh node
+     * @returns The matching node value
      */
-    async getMesh(index: number): Promise<Node3d>;
+    async getNode(index: number): Promise<Node3d>;
     /**
-     * Find a created or scene-contained mesh node by index or name.
+     * Find a generator or scene node by index or name.
      *
-     * @param name The object name to look up.
+     * @param name The Node name to look up.
      *
-     * @returns The matching mesh node
+     * @returns The matching node value
      */
-    async getMesh(name: string): Promise<Node3d>;
+    async getNode(name: string): Promise<Node3d>;
     /**
-     * Find a created or scene-contained mesh node by index or name.
+     * Find a generator or scene node by index or name.
      *
-     * @param indexOrName The object index or name to look up.
+     * @param indexOrName The Node index or name to look up.
      *
-     * @returns The matching mesh node
+     * @returns The matching node value
      */
-    async getMesh(indexOrName: number | string): Promise<Node3d> {
+    async getNode(indexOrName: number | string): Promise<Node3d> {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        return this.api.getMesh(request);
+        return this.api.getNode(request);
+    }
+
+    /**
+     * Find a generator or 2D scene node by index or name.
+     *
+     * @param index The Node2d index to look up.
+     *
+     * @returns The matching 2D node value
+     */
+    async getNode2d(index: number): Promise<Node2d>;
+    /**
+     * Find a generator or 2D scene node by index or name.
+     *
+     * @param name The Node2d name to look up.
+     *
+     * @returns The matching 2D node value
+     */
+    async getNode2d(name: string): Promise<Node2d>;
+    /**
+     * Find a generator or 2D scene node by index or name.
+     *
+     * @param indexOrName The Node2d index or name to look up.
+     *
+     * @returns The matching 2D node value
+     */
+    async getNode2d(indexOrName: number | string): Promise<Node2d> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getNode2d(request);
+    }
+
+    /**
+     * Find a generator or 3D scene node by index or name.
+     *
+     * @param index The Node3d index to look up.
+     *
+     * @returns The matching 3D node value
+     */
+    async getNode3d(index: number): Promise<Node3d>;
+    /**
+     * Find a generator or 3D scene node by index or name.
+     *
+     * @param name The Node3d name to look up.
+     *
+     * @returns The matching 3D node value
+     */
+    async getNode3d(name: string): Promise<Node3d>;
+    /**
+     * Find a generator or 3D scene node by index or name.
+     *
+     * @param indexOrName The Node3d index or name to look up.
+     *
+     * @returns The matching 3D node value
+     */
+    async getNode3d(indexOrName: number | string): Promise<Node3d> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getNode3d(request);
     }
 
     /**
@@ -1639,7 +1709,7 @@ export abstract class Generator implements Disposable {
     /**
      * Find a generator scene by index or name.
      *
-     * @param index The object index to look up.
+     * @param index The Scene index to look up.
      *
      * @returns The matching scene value
      */
@@ -1647,7 +1717,7 @@ export abstract class Generator implements Disposable {
     /**
      * Find a generator scene by index or name.
      *
-     * @param name The object name to look up.
+     * @param name The Scene name to look up.
      *
      * @returns The matching scene value
      */
@@ -1655,7 +1725,7 @@ export abstract class Generator implements Disposable {
     /**
      * Find a generator scene by index or name.
      *
-     * @param indexOrName The object index or name to look up.
+     * @param indexOrName The Scene index or name to look up.
      *
      * @returns The matching scene value
      */
@@ -1665,60 +1735,37 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Find a storyboard sprite by global index or name across all layers.
+     * Find the generator runtime's world by index or name.
      *
-     * @param index The object index to look up.
-     *
-     * @returns The matching sprite handle
+     * @returns The matching world value
      */
-    async getSprite(index: number): Promise<Sprite>;
+    async getWorld(): Promise<World>;
     /**
-     * Find a storyboard sprite by global index or name across all layers.
+     * Find the generator runtime's world by index or name.
      *
-     * @param name The object name to look up.
+     * @param index The World index to look up.
      *
-     * @returns The matching sprite handle
+     * @returns The matching world value
      */
-    async getSprite(name: string): Promise<Sprite>;
+    async getWorld(index: number): Promise<World>;
     /**
-     * Find a storyboard sprite by global index or name across all layers.
+     * Find the generator runtime's world by index or name.
      *
-     * @param indexOrName The object index or name to look up.
+     * @param name The World name to look up.
      *
-     * @returns The matching sprite handle
+     * @returns The matching world value
      */
-    async getSprite(indexOrName: number | string): Promise<Sprite> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const handle = await this.api.getSprite(request);
-        return this.createSpriteClient(handle.layer, handle.sprite);
-    }
-
+    async getWorld(name: string): Promise<World>;
     /**
-     * Find a created or scene-contained triangle node by index or name.
+     * Find the generator runtime's world by index or name.
      *
-     * @param index The object index to look up.
+     * @param indexOrName The World index or name to look up.
      *
-     * @returns The matching triangle node
+     * @returns The matching world value
      */
-    async getTriangle(index: number): Promise<Node3d>;
-    /**
-     * Find a created or scene-contained triangle node by index or name.
-     *
-     * @param name The object name to look up.
-     *
-     * @returns The matching triangle node
-     */
-    async getTriangle(name: string): Promise<Node3d>;
-    /**
-     * Find a created or scene-contained triangle node by index or name.
-     *
-     * @param indexOrName The object index or name to look up.
-     *
-     * @returns The matching triangle node
-     */
-    async getTriangle(indexOrName: number | string): Promise<Node3d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        return this.api.getTriangle(request);
+    async getWorld(indexOrName?: number | string): Promise<World> {
+        const request = indexOrName === undefined ? {} : typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getWorld(request);
     }
 
     /**

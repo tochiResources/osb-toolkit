@@ -35,10 +35,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := sb.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{Dimension: osbtk.SCENEKIND_SCENE3D, TexturePath: "sb/dot3d.png", Origin3d: shared.Ptr(int32(4))})
+	sprite, _, err := client.Scene3d.CreateSprite(ctx, options.Sprite3dCreateOptions{TexturePath: "sb/dot3d.png", Origin: shared.Ptr(int32(4))})
 	if err != nil {
 		panic(err)
 	}
+	_ = sb
 	line, _, err := client.Scene3d.CreateLine(ctx, options.Line3dCreateOptions{TexturePath: "sb/line3d.png"})
 	if err != nil {
 		panic(err)
@@ -60,7 +61,7 @@ func main() {
 		Nodes:  []osbtk.Node3d{*node},
 		Camera: camera,
 	}
-	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: sprite.GetNode3d(), Scene: scene})
+	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *sprite, Scene: scene})
 	if err != nil {
 		panic(err)
 	}

@@ -12,7 +12,7 @@ use utoipa::ToSchema;
 
 use crate::mapset::Beatmap;
 use crate::math::Vector3;
-use crate::scene_ops::{Scene, SceneCameraValue, SceneKind};
+use crate::scene_ops::{DimensionKind, Scene, SceneCameraValue};
 use crate::storyboarding3d::BakeOptions;
 
 /// Configuration for the world's initial space.
@@ -187,8 +187,8 @@ pub struct ActiveItemResult {
     pub position: Option<usize>,
     /// The selected item's name, when labelled.
     pub name: Option<String>,
-    /// The selected item's dimension (`scene2d`/`scene3d`), when applicable.
-    pub dimension: Option<SceneKind>,
+    /// The selected item's dimension (`2d`/`3d`), when applicable.
+    pub dimension: Option<DimensionKind>,
     /// Whether the selected item has active commands at `time`.
     pub active_commands: bool,
     /// The queried time in milliseconds, when supplied.
@@ -263,7 +263,7 @@ pub struct WorldCreateRequest {
     pub space: Option<WorldSpace>,
     /// Optionally create an initial empty scene of this dimension in the world.
     #[serde(default)]
-    pub kind: Option<SceneKind>,
+    pub kind: Option<DimensionKind>,
 }
 
 /// Wire request for `World.addScene` with its payload fields.

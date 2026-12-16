@@ -2279,35 +2279,29 @@ public:
         return Layer(sb_, "", static_cast<int>(handle.at("layer").number()));
     }
 
-    /// Finds a storyboard sprite by global index.
-    Sprite get_sprite(int index) {
-        Json handle = sb_.exec("Generator.getSprite", "{\"index\":" + std::to_string(index) + "}");
-        return Sprite(sb_, static_cast<int>(handle.at("layer").number()), static_cast<int>(handle.at("sprite").number()));
-    }
+    /// Finds the generator runtime's world by index.
+    Json get_world(int index) { return sb_.exec("Generator.getWorld", "{\"index\":" + std::to_string(index) + "}"); }
 
-    /// Finds a storyboard sprite by name.
-    Sprite get_sprite(const std::string& name) {
-        Json handle = sb_.exec("Generator.getSprite", "{\"name\":" + detail::quote(name) + "}");
-        return Sprite(sb_, static_cast<int>(handle.at("layer").number()), static_cast<int>(handle.at("sprite").number()));
-    }
+    /// Finds the generator runtime's world by name.
+    Json get_world(const std::string& name) { return sb_.exec("Generator.getWorld", "{\"name\":" + detail::quote(name) + "}"); }
 
-    /// Finds a generated line node by index.
-    Json get_line(int index) { return sb_.exec("Generator.getLine", "{\"index\":" + std::to_string(index) + "}"); }
+    /// Finds a storyboard group by index.
+    Json get_group(int index) { return sb_.exec("Generator.getGroup", "{\"index\":" + std::to_string(index) + "}"); }
 
-    /// Finds a generated line node by name.
-    Json get_line(const std::string& name) { return sb_.exec("Generator.getLine", "{\"name\":" + detail::quote(name) + "}"); }
+    /// Finds a storyboard group by name.
+    Json get_group(const std::string& name) { return sb_.exec("Generator.getGroup", "{\"name\":" + detail::quote(name) + "}"); }
 
-    /// Finds a generated triangle node by index.
-    Json get_triangle(int index) { return sb_.exec("Generator.getTriangle", "{\"index\":" + std::to_string(index) + "}"); }
+    /// Finds a generator or scene node by index.
+    Json get_node(int index) { return sb_.exec("Generator.getNode", "{\"index\":" + std::to_string(index) + "}"); }
 
-    /// Finds a generated triangle node by name.
-    Json get_triangle(const std::string& name) { return sb_.exec("Generator.getTriangle", "{\"name\":" + detail::quote(name) + "}"); }
+    /// Finds a generator or scene node by name.
+    Json get_node(const std::string& name) { return sb_.exec("Generator.getNode", "{\"name\":" + detail::quote(name) + "}"); }
 
-    /// Finds a generated mesh node by index.
-    Json get_mesh(int index) { return sb_.exec("Generator.getMesh", "{\"index\":" + std::to_string(index) + "}"); }
+    /// Finds a 2D generator or scene node by index.
+    Json get_node2d(int index) { return sb_.exec("Generator.getNode2d", "{\"index\":" + std::to_string(index) + "}"); }
 
-    /// Finds a generated mesh node by name.
-    Json get_mesh(const std::string& name) { return sb_.exec("Generator.getMesh", "{\"name\":" + detail::quote(name) + "}"); }
+    /// Finds a 2D generator or scene node by name.
+    Json get_node2d(const std::string& name) { return sb_.exec("Generator.getNode2d", "{\"name\":" + detail::quote(name) + "}"); }
 
     /// Finds a generator scene by index.
     Json get_scene(int index) { return sb_.exec("Generator.getScene", "{\"index\":" + std::to_string(index) + "}"); }
@@ -2320,6 +2314,18 @@ public:
 
     /// Finds a generator or scene camera by name.
     Json get_camera(const std::string& name) { return sb_.exec("Generator.getCamera", "{\"name\":" + detail::quote(name) + "}"); }
+
+    /// Finds a 2D camera by index.
+    Json get_camera2d(int index) { return sb_.exec("Generator.getCamera2d", "{\"index\":" + std::to_string(index) + "}"); }
+
+    /// Finds a 2D camera by name.
+    Json get_camera2d(const std::string& name) { return sb_.exec("Generator.getCamera2d", "{\"name\":" + detail::quote(name) + "}"); }
+
+    /// Finds a 3D camera by index.
+    Json get_camera3d(int index) { return sb_.exec("Generator.getCamera3d", "{\"index\":" + std::to_string(index) + "}"); }
+
+    /// Finds a 3D camera by name.
+    Json get_camera3d(const std::string& name) { return sb_.exec("Generator.getCamera3d", "{\"name\":" + detail::quote(name) + "}"); }
 
     /// The loaded audio duration in milliseconds.
     double audio_duration() { return sb_.exec("Generator.audioDuration", "{}").at("audioDuration").number(); }

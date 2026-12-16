@@ -328,9 +328,12 @@ pub struct Scene2dCreateNodeRequest {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     #[serde(default)]
     pub layer: Option<OsbLayer>,
+    /// An existing storyboard layer handle to bind the node to.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer_handle: Option<usize>,
 }
 
 /// A `Scene2d.addChild` request: append a node to a scene's root.

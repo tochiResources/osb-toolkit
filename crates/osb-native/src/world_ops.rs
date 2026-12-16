@@ -2,7 +2,7 @@
 
 use osb_api::mapset::Beatmap as ApiBeatmap;
 use osb_api::math::Vector3;
-use osb_api::scene_ops::{Scene, SceneCameraValue, SceneKind};
+use osb_api::scene_ops::{DimensionKind, Scene, SceneCameraValue};
 use osb_api::storyboarding2d::{Camera2d, Scene2d};
 use osb_api::storyboarding3d::{BakeOptions, Camera3d, Scene3d};
 use osb_api::world::{
@@ -106,11 +106,11 @@ fn timeline_has_active_commands(timeline: &TimelineContext, time: Option<f64>) -
     value_has_active_commands(&serialized, time)
 }
 
-fn camera_dimension(camera: &SceneCameraValue) -> Option<SceneKind> {
+fn camera_dimension(camera: &SceneCameraValue) -> Option<DimensionKind> {
     if camera.camera2d.is_some() {
-        Some(SceneKind::Scene2d)
+        Some(DimensionKind::TwoD)
     } else if camera.camera3d.is_some() {
-        Some(SceneKind::Scene3d)
+        Some(DimensionKind::ThreeD)
     } else {
         None
     }
@@ -139,18 +139,18 @@ fn camera_info_at(
     }
 }
 
-fn scene_meta(scene: &Scene) -> (Option<i64>, Option<String>, Option<SceneKind>) {
+fn scene_meta(scene: &Scene) -> (Option<i64>, Option<String>, Option<DimensionKind>) {
     if let Some(scene2d) = &scene.scene2d {
         (
             scene2d.index,
             scene2d.name.clone(),
-            Some(SceneKind::Scene2d),
+            Some(DimensionKind::TwoD),
         )
     } else if let Some(scene3d) = &scene.scene3d {
         (
             scene3d.index,
             scene3d.name.clone(),
-            Some(SceneKind::Scene3d),
+            Some(DimensionKind::ThreeD),
         )
     } else {
         (None, None, None)
@@ -171,7 +171,7 @@ struct ActiveEntry {
     name: Option<String>,
     active: bool,
     position: Option<usize>,
-    dimension: Option<SceneKind>,
+    dimension: Option<DimensionKind>,
 }
 
 fn pick_active(kind: &str, time: Option<f64>, entries: Vec<ActiveEntry>) -> ActiveItemResult {
@@ -268,13 +268,13 @@ fn default_world_input() -> World {
     }
 }
 
-fn empty_scene(kind: SceneKind) -> Scene {
+fn empty_scene(kind: DimensionKind) -> Scene {
     match kind {
-        SceneKind::Scene2d => Scene {
+        DimensionKind::TwoD => Scene {
             scene2d: Some(Scene2d::default()),
             scene3d: None,
         },
-        SceneKind::Scene3d => Scene {
+        DimensionKind::ThreeD => Scene {
             scene2d: None,
             scene3d: Some(Scene3d::default()),
         },
@@ -1406,7 +1406,7 @@ mod tests {
         assert_eq!(active["found"], true);
         assert_eq!(active["name"], "second");
         assert_eq!(active["index"], 6);
-        assert_eq!(active["dimension"], "scene2d");
+        assert_eq!(active["dimension"], "2d");
     }
 
     #[test]

@@ -5,7 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **layer** | [**OsbLayer**](OsbLayer.md) | The osu! layer this node writes to. | [optional] [default to null] |
+| **layer** | [**OsbLayer**](OsbLayer.md) | The target layer: an osu! layer assignment or a storyboard layer handle. | [optional] [default to null] |
+| **layerHandle** | **Integer** | An existing storyboard layer handle to bind the node to. | [optional] [default to null] |
 | **name** | **String** | A label for debugging. | [optional] [default to null] |
 
 

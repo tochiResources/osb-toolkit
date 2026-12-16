@@ -64,7 +64,6 @@ from osbtk.client import (
 from osbtk.client._base.runtime.generator import Generator as GeneratorBase
 from osbtk.client.options import (
     GeneratorContextOptions,
-    GeneratorGroupOptions,
     GeneratorOptions,
     StoryboardOptions,
 )

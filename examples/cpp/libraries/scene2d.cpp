@@ -16,11 +16,10 @@ int main() {
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
             [&](osbtk::osb_client::Generator& sb) {
                 auto& generator = sb;
-                osbtk::osb_client::GeneratorSpriteCreateOptions sprite_options;
-                sprite_options.dimension = "scene2d";
+                osbtk::osb_client::Sprite2dCreateOptions sprite_options;
                 sprite_options.texture_path = "sb/dot.png";
                 sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
-                const osbtk::sdk::Json sprite = generator.create_sprite(sprite_options).at("node2d");
+                const osbtk::sdk::Json sprite = osbtk::osb_client::Scene2d::create_sprite(sprite_options);
                 // `Scene2d.createCamera` has no options; the raw request avoids the
                 // generated wrapper passing an empty object body.
                 const osbtk::sdk::Json camera =

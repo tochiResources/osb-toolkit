@@ -2,10 +2,10 @@ import type { Configuration } from '../../../runtime';
 import type { WorldAPI } from '../../../api/WorldAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { BakeOptions } from '../../../models/BakeOptions';
+import type { DimensionKind } from '../../../models/DimensionKind';
 import type { LodSampleResult } from '../../../models/LodSampleResult';
 import type { Scene } from '../../../models/Scene';
 import type { SceneCameraValue } from '../../../models/SceneCameraValue';
-import type { SceneKind } from '../../../models/SceneKind';
 import type { Storyboard } from '../../../models/Storyboard';
 import type { TimeRangeResult } from '../../../models/TimeRangeResult';
 import type { TimelineContext } from '../../../models/TimelineContext';
@@ -253,7 +253,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(kind: SceneKind | null): Promise<WorldModel>;
+    static async create(kind: DimensionKind | null): Promise<WorldModel>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -262,7 +262,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(kind: SceneKind | null, name: string | null): Promise<WorldModel>;
+    static async create(kind: DimensionKind | null, name: string | null): Promise<WorldModel>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -272,7 +272,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(kind: SceneKind | null, name: string | null, space: WorldSpace | null): Promise<WorldModel>;
+    static async create(kind: DimensionKind | null, name: string | null, space: WorldSpace | null): Promise<WorldModel>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -288,7 +288,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpace | null): Promise<WorldModel> {
+    static async create(optionsOrKind?: WorldCreateOptions | DimensionKind | null, name?: string | null, space?: WorldSpace | null): Promise<WorldModel> {
         const options: WorldCreateOptions = isWorldCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind, name: name, space: space } as WorldCreateOptions);

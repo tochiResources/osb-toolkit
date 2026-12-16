@@ -18,33 +18,22 @@ public static class SceneValues
     {
         Storyboarding.CreateStoryboard(sb =>
         {
-            SceneNodeValue sprite = sb.CreateSprite(
-                new GeneratorSpriteCreateOptions
-                {
-                    Dimension = SceneKind.Scene2d,
-                    TexturePath = "sb/dot.png",
-                    Origin = OsbOrigin.Centre,
-                }
+            Node2d sprite = tochiRes.osbTK.Client.Runtime.Scene2d.CreateSprite(
+                new Sprite2dCreateOptions { TexturePath = "sb/dot.png", Origin = OsbOrigin.Centre }
             );
-            Node3d line = sb.CreateLine(
-                new Line3dCreateOptions { TexturePath = "sb/line.png" }
+            Node2d line = tochiRes.osbTK.Client.Runtime.Scene2d.CreateLine(
+                new Line2dCreateOptions { TexturePath = "sb/line.png" }
             );
-            Node3d triangle = sb.CreateTriangle(
-                new Triangle3dCreateOptions { TexturePath = "sb/tri.png" }
+            Node2d triangle = tochiRes.osbTK.Client.Runtime.Scene2d.CreateTriangle(
+                new Triangle2dCreateOptions { TexturePath = "sb/tri.png" }
             );
-            Node3d mesh = sb.CreateMesh(new Mesh3dCreateOptions { Name = "mesh" });
-            SceneNodeValue node = sb.CreateNode(
-                new GeneratorNodeCreateOptions { Dimension = SceneKind.Scene3d, Name = "root" }
+            Node2d mesh = tochiRes.osbTK.Client.Runtime.Scene2d.CreateMesh(
+                new Mesh2dCreateOptions { Name = "mesh" }
             );
-            SceneCameraValue camera = sb.CreateCamera(
-                new GeneratorCameraCreateOptions { Dimension = SceneKind.Scene3d }
-            );
-            Scene scene2d = sb.CreateScene(
-                new SceneCreateOptions { Kind = SceneKind.Scene2d }
-            );
-            World world = sb.CreateWorld(
-                new WorldCreateOptions { Kind = SceneKind.Scene3d }
-            );
+            Node3d node = sb.CreateNode3d(new Node3dCreateOptions { Name = "root" });
+            Camera3d camera = sb.CreateCamera3d(new GeneratorCamera3dCreateOptions());
+            Scene2d scene2d = sb.CreateScene2d(new SceneCreateOptions());
+            World world = sb.CreateWorld(new WorldCreateOptions { Kind = DimensionKind._3d });
             StoryboardModel generatedScene = sb.GenerateScene(
                 new SceneGenerateOptions
                 {
@@ -70,13 +59,13 @@ public static class SceneValues
             ExampleHelpers.Print(
                 new
                 {
-                    sprite = sprite.Node2d is not null,
-                    line = line.Kind,
-                    triangle = triangle.Kind,
-                    mesh = mesh.Kind,
-                    node = node.Node3d is not null,
-                    camera = camera.Camera3d is not null,
-                    scene2d = scene2d.Scene2d is not null,
+                    sprite = sprite.Sprite is not null,
+                    line = line.Line is not null,
+                    triangle = triangle.Triangle is not null,
+                    mesh = mesh.Mesh is not null,
+                    node = node.Name is not null,
+                    camera = camera.Index is not null || camera.Kind is null,
+                    scene2d = scene2d.Root is not null,
                     world = world.Space is not null,
                     generatedScene = generatedScene.Layers.Count,
                 }

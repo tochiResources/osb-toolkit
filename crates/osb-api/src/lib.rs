@@ -114,12 +114,13 @@ pub use runtime_classes::{
 };
 pub use scene_ops::{
     Camera3dCreateRequest, Camera3dLinearizeZRequest, Camera3dOpacityAtRequest,
-    Camera3dToScreenSpaceRequest, GeneratorGroupRequest, Line2dCreateRequest, Line3dCreateRequest,
+    Camera3dToScreenSpaceRequest, DimensionKind, GeneratorCamera2dCreateRequest,
+    GeneratorCamera3dCreateRequest, Line2dCreateRequest, Line3dCreateRequest,
     Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
     Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
-    Node3dTimeRangeRequest, Object3dRotationFlipRequest, Scene, SceneCreateRequest,
-    SceneGenerateRequest, SceneKind, TimeRangeResult, Triangle2dCreateRequest,
-    Triangle3dCreateRequest,
+    Node3dTimeRangeRequest, Object3dRotationFlipRequest, Scene, SceneCameraValue,
+    SceneCreateRequest, SceneGenerateRequest, Sprite2dCreateRequest, Sprite3dCreateRequest,
+    TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandKindStats, CommandValue, ParameterValue, SpriteCommandStats, SpriteCommandsResult,

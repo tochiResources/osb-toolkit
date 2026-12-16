@@ -4,12 +4,10 @@ import java.util.List;
 
 import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.api.Scene3dAPI;
-import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.model.BakedStoryboard;
 import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.OsbLayer;
-import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
 import shared.Examples;
 
@@ -20,19 +18,12 @@ public final class Scene3d {
     public static void main(String[] args) throws Exception {
 
         Node3d node = moe.tochi.osbtk.client.runtime.Scene3d.createNode(OsbLayer.FOREGROUND, "root3d");
-        var generator =
-                new moe.tochi.osbtk.client.runtime.Generator(
-                        moe.tochi.osbtk.client.GeneratorOptions.builder()
-                                .configuration(Examples.statelessClient())
-                                .build());
         Node3d sprite =
-                generator.createSprite(
-                                GeneratorSpriteCreateOptions.builder()
-                                        .dimension(SceneKind.SCENE3D)
-                                        .texturePath("sb/dot3d.png")
-                                        .origin3d(4)
-                                        .build())
-                        .getNode3d();
+                moe.tochi.osbtk.client.runtime.Scene3d.createSprite(
+                        moe.tochi.osbtk.client.Sprite3dCreateOptions.builder()
+                                .texturePath("sb/dot3d.png")
+                                .origin(4)
+                                .build());
         Node3d line = moe.tochi.osbtk.client.runtime.Scene3d.createLine("sb/line3d.png");
         Node3d triangle = moe.tochi.osbtk.client.runtime.Scene3d.createTriangle("sb/tri3d.png");
         Node3d mesh = moe.tochi.osbtk.client.runtime.Scene3d.createMesh("mesh3d");

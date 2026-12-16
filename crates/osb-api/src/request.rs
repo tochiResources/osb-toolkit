@@ -77,6 +77,9 @@ pub struct LayerHandleRequest {
     /// to `Foreground`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub osb_layer: Option<OsbLayer>,
+    /// An already-resolved layer handle supplied by clients when binding a layer value.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer_handle: Option<usize>,
 }
 
 /// Locate a generator layer, sprite, node, scene or camera by index or name.

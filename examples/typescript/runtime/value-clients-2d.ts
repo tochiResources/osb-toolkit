@@ -4,27 +4,21 @@
 //   yarn tsx examples/typescript/runtime/value-clients-2d.ts
 
 import {
-  createStoryboard,
+  client,
   Line2d,
   Mesh2d,
   Node2d,
   Object2d,
   OsbLayer,
   OsbOrigin,
-  SceneKind,
   Triangle2d,
 } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  const sprite2d = (
-    await createStoryboard(async generator =>
-      generator.createSprite({
-        dimension: SceneKind.Scene2d,
-        texturePath: 'sb/dot.png',
-        origin: OsbOrigin.Centre,
-      })
-    )
-  ).node2d!;
+  const sprite2d = await client.scene2d.createSprite({
+    texturePath: 'sb/dot.png',
+    origin: OsbOrigin.Centre,
+  });
   const triangle2d = await Triangle2d.create({
     texturePath: 'sb/tri.png',
     origin: OsbOrigin.TopLeft,

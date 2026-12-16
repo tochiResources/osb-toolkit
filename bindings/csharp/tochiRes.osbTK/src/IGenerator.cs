@@ -28,29 +28,38 @@ public interface IGenerator : IDisposable
     /// <summary>Resolves a layer by options.</summary>
     Client.Runtime.Layer GetLayer(Client.LayerHandleOptions options);
 
-    /// <summary>Finds a storyboard sprite by global index.</summary>
-    Client.Runtime.Sprite GetSprite(int index);
+    /// <summary>Finds the generator runtime's world.</summary>
+    World GetWorld();
 
-    /// <summary>Finds a storyboard sprite by name.</summary>
-    Client.Runtime.Sprite GetSprite(string name);
+    /// <summary>Finds the generator runtime's world by index.</summary>
+    World GetWorld(int index);
 
-    /// <summary>Finds a generated line node by index.</summary>
-    Node3d GetLine(int index);
+    /// <summary>Finds the generator runtime's world by name.</summary>
+    World GetWorld(string name);
 
-    /// <summary>Finds a generated line node by name.</summary>
-    Node3d GetLine(string name);
+    /// <summary>Finds a storyboard group by index.</summary>
+    Client.Runtime.Group GetGroup(int index);
 
-    /// <summary>Finds a generated triangle node by index.</summary>
-    Node3d GetTriangle(int index);
+    /// <summary>Finds a storyboard group by name.</summary>
+    Client.Runtime.Group GetGroup(string name);
 
-    /// <summary>Finds a generated triangle node by name.</summary>
-    Node3d GetTriangle(string name);
+    /// <summary>Finds a generator or scene node by index.</summary>
+    Node3d GetNode(int index);
 
-    /// <summary>Finds a generated mesh node by index.</summary>
-    Node3d GetMesh(int index);
+    /// <summary>Finds a generator or scene node by name.</summary>
+    Node3d GetNode(string name);
 
-    /// <summary>Finds a generated mesh node by name.</summary>
-    Node3d GetMesh(string name);
+    /// <summary>Finds a 2D generator or scene node by index.</summary>
+    Node2d GetNode2d(int index);
+
+    /// <summary>Finds a 2D generator or scene node by name.</summary>
+    Node2d GetNode2d(string name);
+
+    /// <summary>Finds a 3D generator or scene node by index.</summary>
+    Node3d GetNode3d(int index);
+
+    /// <summary>Finds a 3D generator or scene node by name.</summary>
+    Node3d GetNode3d(string name);
 
     /// <summary>Finds a generator scene by index.</summary>
     Scene GetScene(int index);
@@ -63,6 +72,18 @@ public interface IGenerator : IDisposable
 
     /// <summary>Finds a generator or scene camera by name.</summary>
     SceneCameraValue GetCamera(string name);
+
+    /// <summary>Finds a 2D camera by index.</summary>
+    Camera2d GetCamera2d(int index);
+
+    /// <summary>Finds a 2D camera by name.</summary>
+    Camera2d GetCamera2d(string name);
+
+    /// <summary>Finds a 3D camera by index.</summary>
+    Camera3d GetCamera3d(int index);
+
+    /// <summary>Finds a 3D camera by name.</summary>
+    Camera3d GetCamera3d(string name);
 
     /// <summary>The loaded audio duration in milliseconds.</summary>
     double AudioDuration();

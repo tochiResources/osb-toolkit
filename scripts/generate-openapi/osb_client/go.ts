@@ -403,12 +403,15 @@ func (c *Helpers) Text(ctx context.Context, text string, atlas map[string]any, o
 }
 
 const goGeneratorLookupNames = new Set([
-  'getSprite',
-  'getLine',
-  'getTriangle',
-  'getMesh',
+  'getWorld',
+  'getGroup',
+  'getNode',
+  'getNode2d',
+  'getNode3d',
   'getScene',
   'getCamera',
+  'getCamera2d',
+  'getCamera3d',
 ]);
 
 function emitGo(contract: Contract): void {
@@ -453,9 +456,9 @@ function emitGo(contract: Contract): void {
             '\treturn nil, nil, fmt.Errorf("osbtk: object index or name is required")',
             '}',
           ];
-          if (info.kind === 'spriteClient') {
+          if (info.kind === 'groupClient') {
             statements.push(
-              `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newSpriteFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil`
+              `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newGroupFromSession(c.session, handle.Layer, false), resp, nil`
             );
           } else {
             statements.push(`return ${call}`);
@@ -467,7 +470,7 @@ function emitGo(contract: Contract): void {
             { name: 'ctx', description: 'The request context.' },
             {
               name: 'lookup',
-              description: 'The object index (int or int32) or object name (string).',
+              description: `The ${op.name.slice(3)} name to look up (string) or ${op.name.slice(3)} index (int or int32).`,
             },
           ]);
           const receiver = isRuntime ? `(c *${baseName})` : `(c ${baseName})`;

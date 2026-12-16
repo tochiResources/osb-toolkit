@@ -17,14 +17,14 @@ pub struct ActiveItemResult {
     /// Whether the selected item has active commands at `time`.
     #[serde(rename = "activeCommands")]
     pub active_commands: bool,
-    /// The selected item's dimension (`scene2d`/`scene3d`), when applicable.
+    /// The selected item's dimension (`2d`/`3d`), when applicable.
     #[serde(
         rename = "dimension",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub dimension: Option<Option<models::SceneKind>>,
+    pub dimension: Option<Option<models::DimensionKind>>,
     /// Whether an active item was found.
     #[serde(rename = "found")]
     pub found: bool,

@@ -29,7 +29,7 @@ import {
 } from './Camera3d';
 
 /**
- * A 2D-or-3D camera value returned by the common generator factories.
+ * A 2D-or-3D camera value.
  * @export
  * @interface SceneCameraValue
  */

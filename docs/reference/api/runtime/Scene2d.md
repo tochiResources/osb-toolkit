@@ -89,6 +89,53 @@ Create an empty 2D camera value for a 2D scene.
 static createCamera(): Camera2d
 ```
 
+### `createLine`
+
+Create a 2D line node value referencing a line texture.
+
+```ts
+static createLine(texturePath: string): Node2d
+static createLine(texturePath: string, bitmapSize: number[] | null): Node2d
+static createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Node2d
+static createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Node2d
+static createLine(options: Line2dCreateOptions): Node2d
+```
+
+**Options — `Line2dCreateOptions`**
+
+Create a 2D line node referencing a line texture with optional origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The line texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `origin` | `OsbOrigin | null` | no | The line anchor origin. |
+| `name` | `string | null` | no | An optional line node name for generator lookups. |
+
+### `createMesh`
+
+Create a 2D mesh node value with an optional texture, origin and bitmap size.
+
+```ts
+static createMesh(): Node2d
+static createMesh(bitmapSize: number[] | null): Node2d
+static createMesh(bitmapSize: number[] | null, name: string | null): Node2d
+static createMesh(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Node2d
+static createMesh(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Node2d
+static createMesh(options: Mesh2dCreateOptions): Node2d
+```
+
+**Options — `Mesh2dCreateOptions`**
+
+Create a 2D mesh node with optional texture, origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `name` | `string | null` | no | A label for debugging. |
+| `origin` | `OsbOrigin | null` | no | The texture anchor origin. |
+| `texturePath` | `string | null` | no | The default texture path. |
+
 ### `createNode`
 
 Create a 2D group node for a scene with an optional layer and name.
@@ -106,8 +153,54 @@ A `Scene2d.createNode` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
+| `layer` | `Layer | OsbLayer | string | null` | no | The target layer: an osu! layer assignment or a storyboard layer handle. |
 | `name` | `string | null` | no | A label for debugging. |
+
+### `createSprite`
+
+Create a 2D sprite node value with a texture path, origin and optional name.
+
+```ts
+static createSprite(texturePath: string): Node2d
+static createSprite(texturePath: string, additive: boolean | null): Node2d
+static createSprite(texturePath: string, additive: boolean | null, name: string | null): Node2d
+static createSprite(texturePath: string, additive: boolean | null, name: string | null, origin: OsbOrigin | null): Node2d
+static createSprite(options: Sprite2dCreateOptions): Node2d
+```
+
+**Options — `Sprite2dCreateOptions`**
+
+Create a 2D sprite node value.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The sprite texture path. |
+| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
+| `name` | `string | null` | no | An optional sprite node name for generator lookups. |
+| `origin` | `OsbOrigin | null` | no | The 2D anchor origin. |
+
+### `createTriangle`
+
+Create a 2D triangle node value referencing a triangle texture.
+
+```ts
+static createTriangle(texturePath: string): Node2d
+static createTriangle(texturePath: string, bitmapSize: number[] | null): Node2d
+static createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Node2d
+static createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Node2d
+static createTriangle(options: Triangle2dCreateOptions): Node2d
+```
+
+**Options — `Triangle2dCreateOptions`**
+
+Create a 2D triangle node with optional texture, origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The triangle texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `origin` | `OsbOrigin | null` | no | The triangle anchor origin. |
+| `name` | `string | null` | no | An optional triangle node name for generator lookups. |
 
 ### `generate`
 

@@ -909,6 +909,117 @@ func (a *Scene3dService) createNodeExecute(r Scene3dAPICreateNodeRequest) (*Node
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type Scene3dAPICreateSpriteRequest struct {
+	ctx                   context.Context
+	ApiService            *Scene3dService
+	sprite3dCreateRequest *Sprite3dCreateRequest
+}
+
+func (r Scene3dAPICreateSpriteRequest) Sprite3dCreateRequest(sprite3dCreateRequest Sprite3dCreateRequest) Scene3dAPICreateSpriteRequest {
+	r.sprite3dCreateRequest = &sprite3dCreateRequest
+	return r
+}
+
+func (r Scene3dAPICreateSpriteRequest) Execute() (*Node3d, *http.Response, error) {
+	return r.ApiService.createSpriteExecute(r)
+}
+
+/*
+CreateSprite Create a 3D sprite node value with a texture path, origin and optional name.
+
+Create a 3D sprite node value with a texture path, origin and optional name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene3dAPICreateSpriteRequest
+*/
+func (a *Scene3dService) CreateSprite(ctx context.Context) Scene3dAPICreateSpriteRequest {
+	return Scene3dAPICreateSpriteRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node3d
+func (a *Scene3dService) createSpriteExecute(r Scene3dAPICreateSpriteRequest) (*Node3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.CreateSprite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Scene3d.createSprite"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sprite3dCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("sprite3dCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sprite3dCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type Scene3dAPICreateTriangleRequest struct {
 	ctx                     context.Context
 	ApiService              *Scene3dService

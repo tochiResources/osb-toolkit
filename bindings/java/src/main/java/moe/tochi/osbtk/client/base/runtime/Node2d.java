@@ -74,7 +74,7 @@ public class Node2d {
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
      * @return An empty 2D group node
      */
@@ -85,7 +85,7 @@ public class Node2d {
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
      * @return An empty 2D group node
@@ -104,6 +104,7 @@ public class Node2d {
     public static moe.tochi.osbtk.model.Node2d create(Node2dCreateOptions options) throws ApiException {
         return api().create(new Node2dCreateRequest()
             .layer(options.layer)
+            .layerHandle(null)
             .name(options.name));
     }
 

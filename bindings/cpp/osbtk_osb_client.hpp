@@ -985,12 +985,6 @@ struct Mapset {
     std::string name = "";
 };
 
-/// A stable handle to a layer in a runtime's storyboard.
-struct LayerHandle {
-    /// The layer index.
-    int layer = 0;
-};
-
 /// An axis-aligned 2D bounding box.
 struct Box2 {
     /// The maximum corner.
@@ -1269,7 +1263,7 @@ struct Shape {
     std::optional<std::string> text;
 };
 
-/// A 2D-or-3D camera value returned by the common generator factories.
+/// A 2D-or-3D camera value.
 struct SceneCameraValue {
     /// A 2D camera.
     std::optional<Camera2dModel> camera2d;
@@ -2477,13 +2471,19 @@ struct GeneratorAssignMapsetOptions {
     std::optional<int> timeline;
 };
 
-/// Create a 2D or 3D camera reference value for use in a scene.
-struct GeneratorCameraCreateOptions {
-    /// The scene dimension.
-    std::string dimension = "scene2d";
+/// Create a 2D camera value for a generator runtime.
+struct GeneratorCamera2dCreateOptions {
     /// An optional camera selection index.
     std::optional<int> index;
-    /// The 3D projection kind (ignored for 2D cameras).
+    /// An optional camera name for generator lookups.
+    std::optional<std::string> name;
+};
+
+/// Create a 3D camera value for a generator runtime.
+struct GeneratorCamera3dCreateOptions {
+    /// An optional camera selection index.
+    std::optional<int> index;
+    /// The 3D projection kind (default perspective).
     std::optional<std::string> kind;
     /// An optional camera name for generator lookups.
     std::optional<std::string> name;
@@ -2513,22 +2513,6 @@ struct GeneratorContextOptions {
     std::optional<double> width;
 };
 
-/// Create an anonymous nested child group beneath the specified parent layer or group.
-struct GeneratorGroupOptions {
-    /// The parent layer or group handle.
-    LayerHandle parent = {};
-};
-
-/// Create a 2D or 3D scene node value of the requested dimension.
-struct GeneratorNodeCreateOptions {
-    /// The scene dimension.
-    std::string dimension = "scene2d";
-    /// The osu! layer.
-    std::optional<sdk::OsbLayer> layer;
-    /// A label for debugging.
-    std::optional<std::string> name;
-};
-
 /// A generator runtime difficulty selection request.
 struct GeneratorSelectDifficultyOptions {
     /// The difficulty name (`.osu` `version`) to activate.
@@ -2545,22 +2529,6 @@ struct GeneratorSelectMapsetOptions {
     std::string name = "";
     /// The target timeline index (defaults to the active timeline).
     std::optional<int> timeline;
-};
-
-/// Create a 2D or 3D sprite node value of the requested dimension.
-struct GeneratorSpriteCreateOptions {
-    /// Whether the sprite composites additively.
-    std::optional<bool> additive;
-    /// The scene dimension.
-    std::string dimension = "scene2d";
-    /// An optional sprite node name for generator lookups.
-    std::optional<std::string> name;
-    /// The 2D anchor origin (used for `scene2d`).
-    std::optional<sdk::OsbOrigin> origin;
-    /// The 3D anchor origin id (used for `scene3d`).
-    std::optional<int> origin3d;
-    /// The sprite texture path.
-    std::string texture_path = "";
 };
 
 /// Wire request for `Generator.createTimeline` with its payload fields.
@@ -3037,6 +3005,8 @@ struct LayerHandleOptions {
 struct Line2dCreateOptions {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
+    /// An optional line node name for generator lookups.
+    std::optional<std::string> name;
     /// The line anchor origin.
     std::optional<sdk::OsbOrigin> origin;
     /// The line texture path.
@@ -3143,7 +3113,7 @@ struct Node2dAddChildOptions {
 
 /// Create an empty 2D group node with an optional name and layer.
 struct Node2dCreateOptions {
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     std::optional<sdk::OsbLayer> layer;
     /// A label for debugging.
     std::optional<std::string> name;
@@ -3165,7 +3135,7 @@ struct Node3dAddChildOptions {
 
 /// A `Node3d.create` request: an empty group node.
 struct Node3dCreateOptions {
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     sdk::OsbLayer layer = {};
     /// A label for debugging.
     std::string name = "";
@@ -3413,7 +3383,7 @@ struct Scene2dAddTimelineOptions {
 
 /// A `Scene2d.createNode` request: an empty group node.
 struct Scene2dCreateNodeOptions {
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     sdk::OsbLayer layer = {};
     /// A label for debugging.
     std::string name = "";
@@ -3475,12 +3445,10 @@ struct Scene3dTimeRangeOptions {
     std::string scene_json = "{}";
 };
 
-/// A `Generator.createScene` request: the scene dimension and optional metadata.
+/// A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 struct SceneCreateOptions {
     /// An optional scene selection index.
     std::optional<int> index;
-    /// The dimension of the empty scene.
-    std::string kind = "scene2d";
     /// An optional scene name for generator lookups.
     std::optional<std::string> name;
 };
@@ -3497,6 +3465,30 @@ struct SimplifyOptions {
     std::vector<sdk::Vector2> points = {};
     /// The maximum deviation to allow.
     double tolerance = 0.0;
+};
+
+/// Create a 2D sprite node value.
+struct Sprite2dCreateOptions {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// An optional sprite node name for generator lookups.
+    std::optional<std::string> name;
+    /// The 2D anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The sprite texture path.
+    std::string texture_path = "";
+};
+
+/// Create a 3D sprite node value.
+struct Sprite3dCreateOptions {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// An optional sprite node name for generator lookups.
+    std::optional<std::string> name;
+    /// The 3D anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The sprite texture path.
+    std::string texture_path = "";
 };
 
 /// An instance screen-bounds query.
@@ -3923,6 +3915,8 @@ struct TimingTickSpanOptions {
 struct Triangle2dCreateOptions {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
+    /// An optional triangle node name for generator lookups.
+    std::optional<std::string> name;
     /// The triangle anchor origin.
     std::optional<sdk::OsbOrigin> origin;
     /// The triangle texture path.
@@ -4059,7 +4053,6 @@ inline std::string json(const Storyboard& value);
 inline std::string json(const EasingSegment& value);
 inline std::string json(const ExportSettings& value);
 inline std::string json(const Mapset& value);
-inline std::string json(const LayerHandle& value);
 inline std::string json(const Box2& value);
 inline std::string json(const ImageColor& value);
 inline std::string json(const ImageBevel& value);
@@ -4960,19 +4953,6 @@ inline std::string json(const Mapset& value) {
     };
     if (value.beatmaps) add("beatmaps", json(*value.beatmaps));
     add("name", sdk::detail::quote(value.name));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const LayerHandle& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("layer", std::to_string(value.layer));
     body += "}";
     return body;
 }
@@ -7019,7 +6999,7 @@ inline std::string request_json(const GeneratorAssignMapsetOptions& value) {
     return body;
 }
 
-inline std::string request_json(const GeneratorCameraCreateOptions& value) {
+inline std::string request_json(const GeneratorCamera2dCreateOptions& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -7027,7 +7007,20 @@ inline std::string request_json(const GeneratorCameraCreateOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    add("dimension", sdk::detail::quote(value.dimension));
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorCamera3dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
     if (value.index) add("index", std::to_string(*value.index));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
     if (value.name) add("name", sdk::detail::quote(*value.name));
@@ -7057,34 +7050,6 @@ inline std::string request_json(const GeneratorContextOptions& value) {
     return body;
 }
 
-inline std::string request_json(const GeneratorGroupOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("parent", json(value.parent));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const GeneratorNodeCreateOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("dimension", sdk::detail::quote(value.dimension));
-    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
-    if (value.name) add("name", sdk::detail::quote(*value.name));
-    body += "}";
-    return body;
-}
-
 inline std::string request_json(const GeneratorSelectDifficultyOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -7110,24 +7075,6 @@ inline std::string request_json(const GeneratorSelectMapsetOptions& value) {
     };
     add("name", sdk::detail::quote(value.name));
     if (value.timeline) add("timeline", std::to_string(*value.timeline));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const GeneratorSpriteCreateOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
-    add("dimension", sdk::detail::quote(value.dimension));
-    if (value.name) add("name", sdk::detail::quote(*value.name));
-    if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
-    if (value.origin3d) add("origin3d", std::to_string(*value.origin3d));
-    add("texturePath", sdk::detail::quote(value.texture_path));
     body += "}";
     return body;
 }
@@ -7652,6 +7599,7 @@ inline std::string request_json(const Line2dCreateOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
     add("texturePath", sdk::detail::quote(value.texture_path));
     body += "}";
@@ -8164,7 +8112,6 @@ inline std::string request_json(const SceneCreateOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.index) add("index", std::to_string(*value.index));
-    add("kind", sdk::detail::quote(value.kind));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     body += "}";
     return body;
@@ -8179,6 +8126,38 @@ inline std::string request_json(const SceneGenerateOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("scene", json(value.scene));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Sprite2dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Sprite3dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    add("texturePath", sdk::detail::quote(value.texture_path));
     body += "}";
     return body;
 }
@@ -8748,6 +8727,7 @@ inline std::string request_json(const Triangle2dCreateOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
     add("texturePath", sdk::detail::quote(value.texture_path));
     body += "}";
@@ -9894,8 +9874,20 @@ public:
     /// Create an empty 2D camera value for a 2D scene.
     static Json create_camera();
 
+    /// Create a 2D line node value referencing a line texture.
+    static Json create_line(const Line2dCreateOptions& options);
+
+    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
+    static Json create_mesh(const Mesh2dCreateOptions& options);
+
     /// Create a 2D group node for a scene with an optional layer and name.
     static Json create_node(const Scene2dCreateNodeOptions& options);
+
+    /// Create a 2D sprite node value with a texture path, origin and optional name.
+    static Json create_sprite(const Sprite2dCreateOptions& options);
+
+    /// Create a 2D triangle node value referencing a triangle texture.
+    static Json create_triangle(const Triangle2dCreateOptions& options);
 
     /// Bake a 2D scene of animated nodes into a storyboard model.
     static Json generate(const Scene2dGenerateOptions& options);
@@ -9934,6 +9926,9 @@ public:
 
     /// Create an empty 3D group node for a scene with optional layer and name.
     static Json create_node(const Node3dCreateOptions& options);
+
+    /// Create a 3D sprite node value with a texture path, origin and optional name.
+    static Json create_sprite(const Sprite3dCreateOptions& options);
 
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
     static Json create_triangle(const Triangle3dCreateOptions& options);
@@ -10646,32 +10641,29 @@ public:
     /// Create an audio client bound to this generator's runtime.
     Audio create_audio();
 
-    /// Create a 2D or 3D camera reference value for use in a scene.
-    Json create_camera(const GeneratorCameraCreateOptions& options);
+    /// Create an empty 2D camera value for use in a scene.
+    Json create_camera2d(const GeneratorCamera2dCreateOptions& options);
 
-    /// Create an anonymous nested child group beneath the specified parent layer or group.
-    Group create_group(const GeneratorGroupOptions& options);
+    /// Create an empty 3D camera value for use in a scene.
+    Json create_camera3d(const GeneratorCamera3dCreateOptions& options);
 
-    /// Create a 3D line node referencing a line texture and optional thickness metadata.
-    Json create_line(const Line3dCreateOptions& options);
+    /// Create an anonymous nested child group beneath a layer selected like getLayer.
+    Group create_group(const LayerHandleOptions& options);
 
-    /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-    Json create_mesh(const Mesh3dCreateOptions& options);
+    /// Create an empty 2D group node with an optional layer and name.
+    Json create_node2d(const Node2dCreateOptions& options);
 
-    /// Create a 2D or 3D scene node value of the requested dimension.
-    Json create_node(const GeneratorNodeCreateOptions& options);
+    /// Create an empty 3D group node with an optional layer and name.
+    Json create_node3d(const Node3dCreateOptions& options);
 
-    /// Create an empty 2D or 3D scene value for building a baked storyboard.
-    Json create_scene(const SceneCreateOptions& options);
+    /// Create an empty 2D scene value for building a baked storyboard.
+    Json create_scene2d(const SceneCreateOptions& options);
 
-    /// Create a 2D or 3D sprite node value of the requested dimension.
-    Json create_sprite(const GeneratorSpriteCreateOptions& options);
+    /// Create an empty 3D scene value for building a baked storyboard.
+    Json create_scene3d(const SceneCreateOptions& options);
 
     /// Create a timeline context and append it to the runtime's world when one exists.
     Json create_timeline(const GeneratorTimelineCreateOptions& options);
-
-    /// Create a 3D triangle node referencing a triangle texture.
-    Json create_triangle(const Triangle3dCreateOptions& options);
 
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     Json create_world(const WorldCreateOptions& options);
@@ -10792,22 +10784,26 @@ public:
     Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
     /// Resolve a layer by index with an optional osu! layer filter.
     Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
-    /// Find a storyboard sprite by global index.
-    Sprite get_sprite(int index);
-    /// Find a storyboard sprite by name.
-    Sprite get_sprite(const std::string& name);
-    /// Find a generated line node by index.
-    Json get_line(int index);
-    /// Find a generated line node by name.
-    Json get_line(const std::string& name);
-    /// Find a generated triangle node by index.
-    Json get_triangle(int index);
-    /// Find a generated triangle node by name.
-    Json get_triangle(const std::string& name);
-    /// Find a generated mesh node by index.
-    Json get_mesh(int index);
-    /// Find a generated mesh node by name.
-    Json get_mesh(const std::string& name);
+    /// Find a generator world by index.
+    Json get_world(int index);
+    /// Find a generator world by name.
+    Json get_world(const std::string& name);
+    /// Find a storyboard group by index.
+    Group get_group(int index);
+    /// Find a storyboard group by name.
+    Group get_group(const std::string& name);
+    /// Find a generator node by index.
+    Json get_node(int index);
+    /// Find a generator node by name.
+    Json get_node(const std::string& name);
+    /// Find a 2D generator node by index.
+    Json get_node2d(int index);
+    /// Find a 2D generator node by name.
+    Json get_node2d(const std::string& name);
+    /// Find a 3D generator node by index.
+    Json get_node3d(int index);
+    /// Find a 3D generator node by name.
+    Json get_node3d(const std::string& name);
     /// Find a generator scene by index.
     Json get_scene(int index);
     /// Find a generator scene by name.
@@ -10816,6 +10812,14 @@ public:
     Json get_camera(int index);
     /// Find a generator or scene camera by name.
     Json get_camera(const std::string& name);
+    /// Find a 2D camera by index.
+    Json get_camera2d(int index);
+    /// Find a 2D camera by name.
+    Json get_camera2d(const std::string& name);
+    /// Find a 3D camera by index.
+    Json get_camera3d(int index);
+    /// Find a 3D camera by name.
+    Json get_camera3d(const std::string& name);
 
 protected:
     GeneratorBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge)
@@ -12328,8 +12332,24 @@ inline Json Scene2dBase::create_camera() {
     return detail::call(configuration(), "Scene2d.createCamera", "{}");
 }
 
+inline Json Scene2dBase::create_line(const Line2dCreateOptions& options) {
+    return detail::call(configuration(), "Scene2d.createLine", request_json(options));
+}
+
+inline Json Scene2dBase::create_mesh(const Mesh2dCreateOptions& options) {
+    return detail::call(configuration(), "Scene2d.createMesh", request_json(options));
+}
+
 inline Json Scene2dBase::create_node(const Scene2dCreateNodeOptions& options) {
     return detail::call(configuration(), "Scene2d.createNode", "{\"layer\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\"name\":" + sdk::detail::quote(options.name) + "}");
+}
+
+inline Json Scene2dBase::create_sprite(const Sprite2dCreateOptions& options) {
+    return detail::call(configuration(), "Scene2d.createSprite", request_json(options));
+}
+
+inline Json Scene2dBase::create_triangle(const Triangle2dCreateOptions& options) {
+    return detail::call(configuration(), "Scene2d.createTriangle", request_json(options));
 }
 
 inline Json Scene2dBase::generate(const Scene2dGenerateOptions& options) {
@@ -12370,6 +12390,10 @@ inline Json Scene3dBase::create_mesh(const Mesh3dCreateOptions& options) {
 
 inline Json Scene3dBase::create_node(const Node3dCreateOptions& options) {
     return detail::call(configuration(), "Scene3d.createNode", "{}");
+}
+
+inline Json Scene3dBase::create_sprite(const Sprite3dCreateOptions& options) {
+    return detail::call(configuration(), "Scene3d.createSprite", request_json(options));
 }
 
 inline Json Scene3dBase::create_triangle(const Triangle3dCreateOptions& options) {
@@ -12980,41 +13004,37 @@ inline Audio GeneratorBase::create_audio() {
     return Audio(*library_, bridge_);
 }
 
-inline Json GeneratorBase::create_camera(const GeneratorCameraCreateOptions& options) {
-    return sb_->exec("Generator.createCamera", detail::merge_json("{}", request_json(options)));
+inline Json GeneratorBase::create_camera2d(const GeneratorCamera2dCreateOptions& options) {
+    return sb_->exec("Generator.createCamera2d", detail::merge_json("{}", request_json(options)));
 }
 
-inline Group GeneratorBase::create_group(const GeneratorGroupOptions& options) {
+inline Json GeneratorBase::create_camera3d(const GeneratorCamera3dCreateOptions& options) {
+    return sb_->exec("Generator.createCamera3d", detail::merge_json("{}", request_json(options)));
+}
+
+inline Group GeneratorBase::create_group(const LayerHandleOptions& options) {
     sdk::Json handle = sb_->exec("Generator.createGroup", detail::merge_json("{}", request_json(options)));
     return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-inline Json GeneratorBase::create_line(const Line3dCreateOptions& options) {
-    return sb_->exec("Generator.createLine", detail::merge_json("{}", request_json(options)));
+inline Json GeneratorBase::create_node2d(const Node2dCreateOptions& options) {
+    return sb_->exec("Generator.createNode2d", detail::merge_json("{}", request_json(options)));
 }
 
-inline Json GeneratorBase::create_mesh(const Mesh3dCreateOptions& options) {
-    return sb_->exec("Generator.createMesh", detail::merge_json("{}", request_json(options)));
+inline Json GeneratorBase::create_node3d(const Node3dCreateOptions& options) {
+    return sb_->exec("Generator.createNode3d", detail::merge_json("{}", request_json(options)));
 }
 
-inline Json GeneratorBase::create_node(const GeneratorNodeCreateOptions& options) {
-    return sb_->exec("Generator.createNode", detail::merge_json("{}", request_json(options)));
+inline Json GeneratorBase::create_scene2d(const SceneCreateOptions& options) {
+    return sb_->exec("Generator.createScene2d", detail::merge_json("{}", request_json(options)));
 }
 
-inline Json GeneratorBase::create_scene(const SceneCreateOptions& options) {
-    return sb_->exec("Generator.createScene", detail::merge_json("{}", request_json(options)));
-}
-
-inline Json GeneratorBase::create_sprite(const GeneratorSpriteCreateOptions& options) {
-    return sb_->exec("Generator.createSprite", detail::merge_json("{}", request_json(options)));
+inline Json GeneratorBase::create_scene3d(const SceneCreateOptions& options) {
+    return sb_->exec("Generator.createScene3d", detail::merge_json("{}", request_json(options)));
 }
 
 inline Json GeneratorBase::create_timeline(const GeneratorTimelineCreateOptions& options) {
     return sb_->exec("Generator.createTimeline", detail::merge_json("{}", request_json(options)));
-}
-
-inline Json GeneratorBase::create_triangle(const Triangle3dCreateOptions& options) {
-    return sb_->exec("Generator.createTriangle", detail::merge_json("{}", request_json(options)));
 }
 
 inline Json GeneratorBase::create_world(const WorldCreateOptions& options) {
@@ -13184,59 +13204,98 @@ inline Layer GeneratorBase::get_layer(int index, std::optional<sdk::OsbLayer> os
     return get_layer(options);
 }
 
-inline Sprite GeneratorBase::get_sprite(int index) {
+inline Group GeneratorBase::get_group(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    sdk::Json handle = sb_->exec("Generator.getSprite", body);
-    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
-                                static_cast<int>(handle.at("sprite").number()));
+    sdk::Json handle = sb_->exec("Generator.getGroup", body);
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-inline Sprite GeneratorBase::get_sprite(const std::string& name) {
+inline Group GeneratorBase::get_group(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    sdk::Json handle = sb_->exec("Generator.getSprite", body);
-    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
-                                static_cast<int>(handle.at("sprite").number()));
+    sdk::Json handle = sb_->exec("Generator.getGroup", body);
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-inline Json GeneratorBase::get_line(int index) {
-    return sb_->exec("Generator.getLine", "{\"index\":" + std::to_string(index) + "}");
+inline Json GeneratorBase::get_world(int index) {
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.getWorld", body);
 }
 
-inline Json GeneratorBase::get_line(const std::string& name) {
-    return sb_->exec("Generator.getLine", "{\"name\":" + sdk::detail::quote(name) + "}");
+inline Json GeneratorBase::get_world(const std::string& name) {
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.getWorld", body);
 }
 
-inline Json GeneratorBase::get_triangle(int index) {
-    return sb_->exec("Generator.getTriangle", "{\"index\":" + std::to_string(index) + "}");
+inline Json GeneratorBase::get_node(int index) {
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.getNode", body);
 }
 
-inline Json GeneratorBase::get_triangle(const std::string& name) {
-    return sb_->exec("Generator.getTriangle", "{\"name\":" + sdk::detail::quote(name) + "}");
+inline Json GeneratorBase::get_node(const std::string& name) {
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.getNode", body);
 }
 
-inline Json GeneratorBase::get_mesh(int index) {
-    return sb_->exec("Generator.getMesh", "{\"index\":" + std::to_string(index) + "}");
+inline Json GeneratorBase::get_node2d(int index) {
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.getNode2d", body);
 }
 
-inline Json GeneratorBase::get_mesh(const std::string& name) {
-    return sb_->exec("Generator.getMesh", "{\"name\":" + sdk::detail::quote(name) + "}");
+inline Json GeneratorBase::get_node2d(const std::string& name) {
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.getNode2d", body);
+}
+
+inline Json GeneratorBase::get_node3d(int index) {
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.getNode3d", body);
+}
+
+inline Json GeneratorBase::get_node3d(const std::string& name) {
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.getNode3d", body);
 }
 
 inline Json GeneratorBase::get_scene(int index) {
-    return sb_->exec("Generator.getScene", "{\"index\":" + std::to_string(index) + "}");
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.getScene", body);
 }
 
 inline Json GeneratorBase::get_scene(const std::string& name) {
-    return sb_->exec("Generator.getScene", "{\"name\":" + sdk::detail::quote(name) + "}");
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.getScene", body);
 }
 
 inline Json GeneratorBase::get_camera(int index) {
-    return sb_->exec("Generator.getCamera", "{\"index\":" + std::to_string(index) + "}");
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.getCamera", body);
 }
 
 inline Json GeneratorBase::get_camera(const std::string& name) {
-    return sb_->exec("Generator.getCamera", "{\"name\":" + sdk::detail::quote(name) + "}");
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.getCamera", body);
 }
+
+inline Json GeneratorBase::get_camera2d(int index) {
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.getCamera2d", body);
+}
+
+inline Json GeneratorBase::get_camera2d(const std::string& name) {
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.getCamera2d", body);
+}
+
+inline Json GeneratorBase::get_camera3d(int index) {
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    return sb_->exec("Generator.getCamera3d", body);
+}
+
+inline Json GeneratorBase::get_camera3d(const std::string& name) {
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    return sb_->exec("Generator.getCamera3d", body);
+}
+
 
 /// Owns a generator runtime for one callback scope.
 struct StoryboardRuntimeGuard {

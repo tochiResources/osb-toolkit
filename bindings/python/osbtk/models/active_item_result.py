@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
-from osbtk.models.scene_kind import SceneKind
+from osbtk.models.dimension_kind import DimensionKind
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class ActiveItemResult(BaseModel):
     The active item and selection metadata for cameras, scenes or timelines.
     """ # noqa: E501
     active_commands: StrictBool = Field(description="Whether the selected item has active commands at `time`.", alias="activeCommands")
-    dimension: Optional[SceneKind] = Field(default=None, description="The selected item's dimension (`scene2d`/`scene3d`), when applicable.")
+    dimension: Optional[DimensionKind] = Field(default=None, description="The selected item's dimension (`2d`/`3d`), when applicable.")
     found: StrictBool = Field(description="Whether an active item was found.")
     index: Optional[StrictInt] = Field(default=None, description="The selected item's explicit or list-position index.")
     kind: StrictStr = Field(description="The item kind (`camera`, `scene` or `timeline`).")

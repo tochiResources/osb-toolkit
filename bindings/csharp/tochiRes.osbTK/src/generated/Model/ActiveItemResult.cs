@@ -36,11 +36,11 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The selected item&#39;s dimension (&#x60;scene2d&#x60;/&#x60;scene3d&#x60;), when applicable.
+        /// The selected item&#39;s dimension (&#x60;2d&#x60;/&#x60;3d&#x60;), when applicable.
         /// </summary>
-        /// <value>The selected item&#39;s dimension (&#x60;scene2d&#x60;/&#x60;scene3d&#x60;), when applicable.</value>
+        /// <value>The selected item&#39;s dimension (&#x60;2d&#x60;/&#x60;3d&#x60;), when applicable.</value>
         [DataMember(Name = "dimension", EmitDefaultValue = true)]
-        public SceneKind? Dimension { get; set; }
+        public DimensionKind? Dimension { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ActiveItemResult" /> class.
         /// </summary>
@@ -50,14 +50,14 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="ActiveItemResult" /> class.
         /// </summary>
         /// <param name="activeCommands">Whether the selected item has active commands at &#x60;time&#x60;. (required).</param>
-        /// <param name="dimension">The selected item&#39;s dimension (&#x60;scene2d&#x60;/&#x60;scene3d&#x60;), when applicable..</param>
+        /// <param name="dimension">The selected item&#39;s dimension (&#x60;2d&#x60;/&#x60;3d&#x60;), when applicable..</param>
         /// <param name="found">Whether an active item was found. (required).</param>
         /// <param name="index">The selected item&#39;s explicit or list-position index..</param>
         /// <param name="kind">The item kind (&#x60;camera&#x60;, &#x60;scene&#x60; or &#x60;timeline&#x60;). (required).</param>
         /// <param name="name">The selected item&#39;s name, when labelled..</param>
         /// <param name="position">The selected item&#39;s list position..</param>
         /// <param name="time">The queried time in milliseconds, when supplied..</param>
-        public ActiveItemResult(bool activeCommands = default, SceneKind? dimension = default, bool found = default, long? index = default, string kind = default, string name = default, int? position = default, double? time = default)
+        public ActiveItemResult(bool activeCommands = default, DimensionKind? dimension = default, bool found = default, long? index = default, string kind = default, string name = default, int? position = default, double? time = default)
         {
             this.ActiveCommands = activeCommands;
             this.Found = found;

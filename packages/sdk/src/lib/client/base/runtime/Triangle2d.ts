@@ -49,6 +49,17 @@ export class Triangle2d {
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @returns A new 2D triangle node
+     */
+    static async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Node2d>;
+    /**
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
+     *
      * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
      *
      * @returns A new 2D triangle node
@@ -61,10 +72,10 @@ export class Triangle2d {
      *
      * @returns A new 2D triangle node
      */
-    static async create(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2d> {
+    static async create(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null, name?: string | null): Promise<Node2d> {
         const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Triangle2dCreateOptions);
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Triangle2dCreateOptions);
         return this.api.create(options);
     }
 }

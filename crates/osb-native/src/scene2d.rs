@@ -28,7 +28,29 @@ pub fn create_node(value: &Value) -> String {
         node.insert("name".to_string(), name.clone());
     }
     if let Some(layer) = value.get("layer").filter(|layer| !layer.is_null()) {
-        node.insert("layer".to_string(), layer.clone());
+        let normalized = match layer.as_str() {
+            Some("Background") => json!("Background"),
+            Some("Fail") => json!("Fail"),
+            Some("Pass") => json!("Pass"),
+            Some("Foreground") => json!("Foreground"),
+            Some("Overlay") => json!("Overlay"),
+            Some(_) => json!("Foreground"),
+            None => layer.clone(),
+        };
+        node.insert("layer".to_string(), normalized);
+    } else if let Some(handle) = value
+        .get("layerHandle")
+        .or_else(|| value.get("layer_handle"))
+        .and_then(Value::as_u64)
+    {
+        let layer = match handle {
+            0 => "Background",
+            1 => "Fail",
+            2 => "Pass",
+            4 => "Overlay",
+            _ => "Foreground",
+        };
+        node.insert("layer".to_string(), json!(layer));
     }
     to_json(&Value::Object(node))
 }

@@ -29,17 +29,20 @@ describe('@tochii/osb-sdk-js (core)', () => {
   });
 
   it('exposes the generated scene, object and text surfaces', async () => {
-    const storyboard = await createStoryboard(async generator => {
-      const sprite = await generator.createSprite('scene3d', 'generator/dot.png');
-      expect(sprite.node3d?.kind).toBe('sprite');
-      return generator.generateScene({
+    const sprite = await client.scene3d.createSprite({
+      texturePath: 'generator/dot.png',
+      origin: 4,
+    });
+    expect(sprite.kind).toBe('sprite');
+    const storyboard = await createStoryboard(async generator =>
+      generator.generateScene({
         scene3d: {
-          nodes: [sprite.node3d!],
+          nodes: [sprite],
           camera: { position: [{ time: 0, value: [0, 0, 5] }] },
           options: { endTime: 0 },
         },
-      });
-    });
+      })
+    );
     expect(storyboard.layers.length).toBeGreaterThan(0);
 
     const mesh = await client.object3d.parseObj('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');
@@ -249,10 +252,13 @@ describe('@tochii/osb-sdk-js (core)', () => {
 
       const dot = await foregroundByIndex.createSprite('generator/named.png', OsbOrigin.Centre);
       await dot.setName('named-dot');
-      const found = await generator.getSprite('named-dot');
-      expect(found.layer).toBe((await generator.getLayer('Foreground')).handle);
-      expect(found.sprite).toBe(1);
-      expect(await generator.getSprite(0)).toMatchObject({ layer: found.layer, sprite: 0 });
+      expect((dot as unknown as { layer: number }).layer).toBe(
+        (await generator.getLayer('Foreground')).handle
+      );
+      expect((dot as unknown as { sprite: number }).sprite).toBe(1);
+      expect('getSprite' in generator).toBe(false);
+      const group = await generator.createGroup('Effects');
+      expect(group).toBeDefined();
     } finally {
       generator.dispose();
     }

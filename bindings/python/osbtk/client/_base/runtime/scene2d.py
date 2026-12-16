@@ -3,8 +3,11 @@ from __future__ import annotations
 from ....api.scene2d_api import Scene2dAPI
 from ....models.active_item_result import ActiveItemResult
 from ....models.camera2d import Camera2d
+from ....models.line2d_create_request import Line2dCreateRequest
+from ....models.mesh2d_create_request import Mesh2dCreateRequest
 from ....models.node2d import Node2d
 from ....models.osb_layer import OsbLayer
+from ....models.osb_origin import OsbOrigin
 from ....models.scene2d import Scene2d
 from ....models.scene2d_active_camera_request import Scene2dActiveCameraRequest
 from ....models.scene2d_add_camera_request import Scene2dAddCameraRequest
@@ -14,9 +17,11 @@ from ....models.scene2d_create_node_request import Scene2dCreateNodeRequest
 from ....models.scene2d_generate_request import Scene2dGenerateRequest
 from ....models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from ....models.scene2d_time_range_result import Scene2dTimeRangeResult
+from ....models.sprite2d_create_request import Sprite2dCreateRequest
 from ....models.storyboard import Storyboard
 from ....models.timeline_context import TimelineContext
-from ...options import Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, to_kwargs
+from ....models.triangle2d_create_request import Triangle2dCreateRequest
+from ...options import Line2dCreateOptions, Mesh2dCreateOptions, Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -206,6 +211,178 @@ class Scene2d:
 
     @overload
     @classmethod
+    def create_line(cls, texturePath: str) -> Node2d:
+        """Create a 2D line node value referencing a line texture.
+
+        Args:
+            texturePath: The line texture path.
+
+        Returns:
+            A new 2D line node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2d:
+        """Create a 2D line node value referencing a line texture.
+
+        Args:
+            texturePath: The line texture path.
+            bitmapSize: The texture size used for scale conversion.
+
+        Returns:
+            A new 2D line node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2d:
+        """Create a 2D line node value referencing a line texture.
+
+        Args:
+            texturePath: The line texture path.
+            bitmapSize: The texture size used for scale conversion.
+            origin: The line anchor origin.
+
+        Returns:
+            A new 2D line node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin], name: Optional[str]) -> Node2d:
+        """Create a 2D line node value referencing a line texture.
+
+        Args:
+            texturePath: The line texture path.
+            bitmapSize: The texture size used for scale conversion.
+            origin: The line anchor origin.
+            name: An optional line node name for generator lookups.
+
+        Returns:
+            A new 2D line node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_line(cls, options: Line2dCreateOptions) -> Node2d:
+        """Create a 2D line node value referencing a line texture.
+
+        Args:
+            options: Create a 2D line node referencing a line texture with optional origin and bitmap size.
+
+        Returns:
+            A new 2D line node
+        """
+        ...
+
+    @classmethod
+    def create_line(cls, *args: object, **kwargs: object) -> Node2d:
+        """Create a 2D line node value referencing a line texture.
+
+        Returns:
+            A new 2D line node
+        """
+        options = args[0] if args and isinstance(args[0], Line2dCreateOptions) else Line2dCreateOptions(*args, **kwargs)
+        return cls._api().create_line(Line2dCreateRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def create_mesh(cls) -> Node2d:
+        """Create a 2D mesh node value with an optional texture, origin and bitmap size.
+
+        Returns:
+            A new 2D mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_mesh(cls, bitmapSize: Optional[List[float]]) -> Node2d:
+        """Create a 2D mesh node value with an optional texture, origin and bitmap size.
+
+        Args:
+            bitmapSize: The texture size used for scale conversion.
+
+        Returns:
+            A new 2D mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_mesh(cls, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node2d:
+        """Create a 2D mesh node value with an optional texture, origin and bitmap size.
+
+        Args:
+            bitmapSize: The texture size used for scale conversion.
+            name: A label for debugging.
+
+        Returns:
+            A new 2D mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_mesh(cls, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin]) -> Node2d:
+        """Create a 2D mesh node value with an optional texture, origin and bitmap size.
+
+        Args:
+            bitmapSize: The texture size used for scale conversion.
+            name: A label for debugging.
+            origin: The texture anchor origin.
+
+        Returns:
+            A new 2D mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_mesh(cls, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin], texturePath: Optional[str]) -> Node2d:
+        """Create a 2D mesh node value with an optional texture, origin and bitmap size.
+
+        Args:
+            bitmapSize: The texture size used for scale conversion.
+            name: A label for debugging.
+            origin: The texture anchor origin.
+            texturePath: The default texture path.
+
+        Returns:
+            A new 2D mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_mesh(cls, options: Mesh2dCreateOptions) -> Node2d:
+        """Create a 2D mesh node value with an optional texture, origin and bitmap size.
+
+        Args:
+            options: Create a 2D mesh node with optional texture, origin and bitmap size.
+
+        Returns:
+            A new 2D mesh node
+        """
+        ...
+
+    @classmethod
+    def create_mesh(cls, *args: object, **kwargs: object) -> Node2d:
+        """Create a 2D mesh node value with an optional texture, origin and bitmap size.
+
+        Returns:
+            A new 2D mesh node
+        """
+        options = args[0] if args and isinstance(args[0], Mesh2dCreateOptions) else Mesh2dCreateOptions(*args, **kwargs)
+        return cls._api().create_mesh(Mesh2dCreateRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
     def create_node(cls) -> Node2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
@@ -220,7 +397,7 @@ class Scene2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
-            layer: The osu! layer this node writes to.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
 
         Returns:
             A new group node
@@ -233,7 +410,7 @@ class Scene2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
-            layer: The osu! layer this node writes to.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
             name: A label for debugging.
 
         Returns:
@@ -263,6 +440,168 @@ class Scene2d:
         """
         options = args[0] if args and isinstance(args[0], Scene2dCreateNodeOptions) else Scene2dCreateNodeOptions(*args, **kwargs)
         return cls._api().create_node(Scene2dCreateNodeRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def create_sprite(cls, texturePath: str) -> Node2d:
+        """Create a 2D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            texturePath: The sprite texture path.
+
+        Returns:
+            A new 2D sprite node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_sprite(cls, texturePath: str, additive: Optional[bool]) -> Node2d:
+        """Create a 2D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            texturePath: The sprite texture path.
+            additive: Whether the sprite composites additively.
+
+        Returns:
+            A new 2D sprite node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_sprite(cls, texturePath: str, additive: Optional[bool], name: Optional[str]) -> Node2d:
+        """Create a 2D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            texturePath: The sprite texture path.
+            additive: Whether the sprite composites additively.
+            name: An optional sprite node name for generator lookups.
+
+        Returns:
+            A new 2D sprite node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_sprite(cls, texturePath: str, additive: Optional[bool], name: Optional[str], origin: Optional[OsbOrigin]) -> Node2d:
+        """Create a 2D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            texturePath: The sprite texture path.
+            additive: Whether the sprite composites additively.
+            name: An optional sprite node name for generator lookups.
+            origin: The 2D anchor origin.
+
+        Returns:
+            A new 2D sprite node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_sprite(cls, options: Sprite2dCreateOptions) -> Node2d:
+        """Create a 2D sprite node value with a texture path, origin and optional name.
+
+        Args:
+            options: Create a 2D sprite node value.
+
+        Returns:
+            A new 2D sprite node
+        """
+        ...
+
+    @classmethod
+    def create_sprite(cls, *args: object, **kwargs: object) -> Node2d:
+        """Create a 2D sprite node value with a texture path, origin and optional name.
+
+        Returns:
+            A new 2D sprite node
+        """
+        options = args[0] if args and isinstance(args[0], Sprite2dCreateOptions) else Sprite2dCreateOptions(*args, **kwargs)
+        return cls._api().create_sprite(Sprite2dCreateRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def create_triangle(cls, texturePath: str) -> Node2d:
+        """Create a 2D triangle node value referencing a triangle texture.
+
+        Args:
+            texturePath: The triangle texture path.
+
+        Returns:
+            A new 2D triangle node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2d:
+        """Create a 2D triangle node value referencing a triangle texture.
+
+        Args:
+            texturePath: The triangle texture path.
+            bitmapSize: The texture size used for scale conversion.
+
+        Returns:
+            A new 2D triangle node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2d:
+        """Create a 2D triangle node value referencing a triangle texture.
+
+        Args:
+            texturePath: The triangle texture path.
+            bitmapSize: The texture size used for scale conversion.
+            origin: The triangle anchor origin.
+
+        Returns:
+            A new 2D triangle node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin], name: Optional[str]) -> Node2d:
+        """Create a 2D triangle node value referencing a triangle texture.
+
+        Args:
+            texturePath: The triangle texture path.
+            bitmapSize: The texture size used for scale conversion.
+            origin: The triangle anchor origin.
+            name: An optional triangle node name for generator lookups.
+
+        Returns:
+            A new 2D triangle node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_triangle(cls, options: Triangle2dCreateOptions) -> Node2d:
+        """Create a 2D triangle node value referencing a triangle texture.
+
+        Args:
+            options: Create a 2D triangle node with optional texture, origin and bitmap size.
+
+        Returns:
+            A new 2D triangle node
+        """
+        ...
+
+    @classmethod
+    def create_triangle(cls, *args: object, **kwargs: object) -> Node2d:
+        """Create a 2D triangle node value referencing a triangle texture.
+
+        Returns:
+            A new 2D triangle node
+        """
+        options = args[0] if args and isinstance(args[0], Triangle2dCreateOptions) else Triangle2dCreateOptions(*args, **kwargs)
+        return cls._api().create_triangle(Triangle2dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

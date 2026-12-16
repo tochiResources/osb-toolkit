@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import type { Layer } from '../../runtime/Layer';
 import type { Node2dAPI } from '../../../api/Node2dAPI';
 import type { Node2d as Node2dModel } from '../../../models/Node2d';
 import type { OsbLayer } from '../../../models/OsbLayer';
@@ -60,20 +61,20 @@ export class Node2d {
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
      * @returns An empty 2D group node
      */
-    static async create(layer: OsbLayer | null): Promise<Node2dModel>;
+    static async create(layer: Layer | OsbLayer | string | null): Promise<Node2dModel>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
      * @returns An empty 2D group node
      */
-    static async create(layer: OsbLayer | null, name: string | null): Promise<Node2dModel>;
+    static async create(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node2dModel>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -89,11 +90,18 @@ export class Node2d {
      *
      * @returns An empty 2D group node
      */
-    static async create(optionsOrLayer?: Node2dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node2dModel> {
+    static async create(optionsOrLayer?: Node2dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node2dModel> {
         const options: Node2dCreateOptions = isNode2dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node2dCreateOptions);
-        return this.api.create(options);
+        return this.api.create((() => {
+            const layerValue = (options as Node2dCreateOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as Node2dCreateOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<Node2dAPI['create']>[0];
+            }
+            return options as unknown as Parameters<Node2dAPI['create']>[0];
+        })());
     }
 
     /**

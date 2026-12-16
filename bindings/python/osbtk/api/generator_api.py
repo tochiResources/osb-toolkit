@@ -22,35 +22,35 @@ from osbtk.models.beatmap_name_request import BeatmapNameRequest
 from osbtk.models.beatmaps_result import BeatmapsResult
 from osbtk.models.bitmap_info import BitmapInfo
 from osbtk.models.bool_result import BoolResult
+from osbtk.models.camera2d import Camera2d
+from osbtk.models.camera3d import Camera3d
 from osbtk.models.control_point import ControlPoint
 from osbtk.models.control_points_result import ControlPointsResult
 from osbtk.models.fft_frequency_request import FftFrequencyRequest
 from osbtk.models.fft_result import FftResult
 from osbtk.models.generator_assign_difficulty_request import GeneratorAssignDifficultyRequest
 from osbtk.models.generator_assign_mapset_request import GeneratorAssignMapsetRequest
-from osbtk.models.generator_camera_create_request import GeneratorCameraCreateRequest
+from osbtk.models.generator_camera2d_create_request import GeneratorCamera2dCreateRequest
+from osbtk.models.generator_camera3d_create_request import GeneratorCamera3dCreateRequest
 from osbtk.models.generator_context_info import GeneratorContextInfo
 from osbtk.models.generator_context_request import GeneratorContextRequest
-from osbtk.models.generator_group_request import GeneratorGroupRequest
-from osbtk.models.generator_node_create_request import GeneratorNodeCreateRequest
 from osbtk.models.generator_object_request import GeneratorObjectRequest
 from osbtk.models.generator_select_difficulty_request import GeneratorSelectDifficultyRequest
 from osbtk.models.generator_select_mapset_request import GeneratorSelectMapsetRequest
-from osbtk.models.generator_sprite_create_request import GeneratorSpriteCreateRequest
 from osbtk.models.generator_timeline_create_request import GeneratorTimelineCreateRequest
 from osbtk.models.generator_timeline_info_request import GeneratorTimelineInfoRequest
 from osbtk.models.generator_timeline_select_request import GeneratorTimelineSelectRequest
 from osbtk.models.get_fft_request import GetFftRequest
-from osbtk.models.handle import Handle
 from osbtk.models.hit_objects_result import HitObjectsResult
 from osbtk.models.import_osb_result import ImportOsbResult
 from osbtk.models.int_result import IntResult
 from osbtk.models.layer_handle import LayerHandle
 from osbtk.models.layer_handle_request import LayerHandleRequest
-from osbtk.models.line3d_create_request import Line3dCreateRequest
 from osbtk.models.load_beatmap_result import LoadBeatmapResult
-from osbtk.models.mesh3d_create_request import Mesh3dCreateRequest
+from osbtk.models.node2d import Node2d
+from osbtk.models.node2d_create_request import Node2dCreateRequest
 from osbtk.models.node3d import Node3d
+from osbtk.models.node3d_create_request import Node3dCreateRequest
 from osbtk.models.ok_result import OkResult
 from osbtk.models.optional_world_result import OptionalWorldResult
 from osbtk.models.path_request import PathRequest
@@ -60,11 +60,12 @@ from osbtk.models.random_result import RandomResult
 from osbtk.models.random_seed_request import RandomSeedRequest
 from osbtk.models.scalar_result import ScalarResult
 from osbtk.models.scene import Scene
+from osbtk.models.scene2d import Scene2d
+from osbtk.models.scene3d import Scene3d
 from osbtk.models.scene_camera_value import SceneCameraValue
 from osbtk.models.scene_create_request import SceneCreateRequest
 from osbtk.models.scene_generate_request import SceneGenerateRequest
 from osbtk.models.scene_list_result import SceneListResult
-from osbtk.models.scene_node_value import SceneNodeValue
 from osbtk.models.seed_result import SeedResult
 from osbtk.models.sprite_count_result import SpriteCountResult
 from osbtk.models.storyboard import Storyboard
@@ -76,7 +77,6 @@ from osbtk.models.timeline_context_info import TimelineContextInfo
 from osbtk.models.timing_points_result import TimingPointsResult
 from osbtk.models.timing_tick_span_request import TimingTickSpanRequest
 from osbtk.models.timing_ticks_result import TimingTicksResult
-from osbtk.models.triangle3d_create_request import Triangle3dCreateRequest
 from osbtk.models.world import World
 from osbtk.models.world_create_request import WorldCreateRequest
 
@@ -4761,9 +4761,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def create_camera(
+    def create_camera2d(
         self,
-        generator_camera_create_request: GeneratorCameraCreateRequest,
+        generator_camera2d_create_request: GeneratorCamera2dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4776,13 +4776,13 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SceneCameraValue:
-        """Create a 2D or 3D camera reference value for use in a scene.
+    ) -> Camera2d:
+        """Create an empty 2D camera value for use in a scene.
 
-        Create a 2D or 3D camera reference value for use in a scene.
+        Create an empty 2D camera value for use in a scene.
 
-        :param generator_camera_create_request: (required)
-        :type generator_camera_create_request: GeneratorCameraCreateRequest
+        :param generator_camera2d_create_request: (required)
+        :type generator_camera2d_create_request: GeneratorCamera2dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4805,8 +4805,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_camera_serialize(
-            generator_camera_create_request=generator_camera_create_request,
+        _param = self._create_camera2d_serialize(
+            generator_camera2d_create_request=generator_camera2d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4814,7 +4814,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneCameraValue",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4828,9 +4828,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_camera_with_http_info(
+    def _create_camera2d_with_http_info(
         self,
-        generator_camera_create_request: GeneratorCameraCreateRequest,
+        generator_camera2d_create_request: GeneratorCamera2dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4843,13 +4843,13 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SceneCameraValue]:
-        """Create a 2D or 3D camera reference value for use in a scene.
+    ) -> ApiResponse[Camera2d]:
+        """Create an empty 2D camera value for use in a scene.
 
-        Create a 2D or 3D camera reference value for use in a scene.
+        Create an empty 2D camera value for use in a scene.
 
-        :param generator_camera_create_request: (required)
-        :type generator_camera_create_request: GeneratorCameraCreateRequest
+        :param generator_camera2d_create_request: (required)
+        :type generator_camera2d_create_request: GeneratorCamera2dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4872,8 +4872,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_camera_serialize(
-            generator_camera_create_request=generator_camera_create_request,
+        _param = self._create_camera2d_serialize(
+            generator_camera2d_create_request=generator_camera2d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4881,7 +4881,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneCameraValue",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4895,9 +4895,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_camera_without_preload_content(
+    def _create_camera2d_without_preload_content(
         self,
-        generator_camera_create_request: GeneratorCameraCreateRequest,
+        generator_camera2d_create_request: GeneratorCamera2dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4911,12 +4911,12 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create a 2D or 3D camera reference value for use in a scene.
+        """Create an empty 2D camera value for use in a scene.
 
-        Create a 2D or 3D camera reference value for use in a scene.
+        Create an empty 2D camera value for use in a scene.
 
-        :param generator_camera_create_request: (required)
-        :type generator_camera_create_request: GeneratorCameraCreateRequest
+        :param generator_camera2d_create_request: (required)
+        :type generator_camera2d_create_request: GeneratorCamera2dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4939,8 +4939,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_camera_serialize(
-            generator_camera_create_request=generator_camera_create_request,
+        _param = self._create_camera2d_serialize(
+            generator_camera2d_create_request=generator_camera2d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4948,7 +4948,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneCameraValue",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4957,9 +4957,9 @@ class GeneratorAPI:
         return response_data.response
 
 
-    def _create_camera_serialize(
+    def _create_camera2d_serialize(
         self,
-        generator_camera_create_request,
+        generator_camera2d_create_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4985,8 +4985,8 @@ class GeneratorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if generator_camera_create_request is not None:
-            _body_params = generator_camera_create_request
+        if generator_camera2d_create_request is not None:
+            _body_params = generator_camera2d_create_request
 
 
         # set the HTTP header `Accept`
@@ -5017,7 +5017,7 @@ class GeneratorAPI:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/runtime/Generator.createCamera',
+            resource_path='/runtime/Generator.createCamera2d',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -5034,9 +5034,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def create_group(
+    def create_camera3d(
         self,
-        generator_group_request: GeneratorGroupRequest,
+        generator_camera3d_create_request: GeneratorCamera3dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5049,13 +5049,13 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> LayerHandle:
-        """Create an anonymous nested child group beneath the specified parent layer or group.
+    ) -> Camera3d:
+        """Create an empty 3D camera value for use in a scene.
 
-        Create an anonymous nested child group beneath the specified parent layer or group.
+        Create an empty 3D camera value for use in a scene.
 
-        :param generator_group_request: (required)
-        :type generator_group_request: GeneratorGroupRequest
+        :param generator_camera3d_create_request: (required)
+        :type generator_camera3d_create_request: GeneratorCamera3dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5078,8 +5078,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_group_serialize(
-            generator_group_request=generator_group_request,
+        _param = self._create_camera3d_serialize(
+            generator_camera3d_create_request=generator_camera3d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5087,7 +5087,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LayerHandle",
+            '200': "Camera3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5101,9 +5101,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_group_with_http_info(
+    def _create_camera3d_with_http_info(
         self,
-        generator_group_request: GeneratorGroupRequest,
+        generator_camera3d_create_request: GeneratorCamera3dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5116,13 +5116,13 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[LayerHandle]:
-        """Create an anonymous nested child group beneath the specified parent layer or group.
+    ) -> ApiResponse[Camera3d]:
+        """Create an empty 3D camera value for use in a scene.
 
-        Create an anonymous nested child group beneath the specified parent layer or group.
+        Create an empty 3D camera value for use in a scene.
 
-        :param generator_group_request: (required)
-        :type generator_group_request: GeneratorGroupRequest
+        :param generator_camera3d_create_request: (required)
+        :type generator_camera3d_create_request: GeneratorCamera3dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5145,8 +5145,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_group_serialize(
-            generator_group_request=generator_group_request,
+        _param = self._create_camera3d_serialize(
+            generator_camera3d_create_request=generator_camera3d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5154,7 +5154,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LayerHandle",
+            '200': "Camera3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5168,9 +5168,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_group_without_preload_content(
+    def _create_camera3d_without_preload_content(
         self,
-        generator_group_request: GeneratorGroupRequest,
+        generator_camera3d_create_request: GeneratorCamera3dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5184,12 +5184,12 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create an anonymous nested child group beneath the specified parent layer or group.
+        """Create an empty 3D camera value for use in a scene.
 
-        Create an anonymous nested child group beneath the specified parent layer or group.
+        Create an empty 3D camera value for use in a scene.
 
-        :param generator_group_request: (required)
-        :type generator_group_request: GeneratorGroupRequest
+        :param generator_camera3d_create_request: (required)
+        :type generator_camera3d_create_request: GeneratorCamera3dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5212,8 +5212,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_group_serialize(
-            generator_group_request=generator_group_request,
+        _param = self._create_camera3d_serialize(
+            generator_camera3d_create_request=generator_camera3d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5221,7 +5221,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LayerHandle",
+            '200': "Camera3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5230,9 +5230,9 @@ class GeneratorAPI:
         return response_data.response
 
 
-    def _create_group_serialize(
+    def _create_camera3d_serialize(
         self,
-        generator_group_request,
+        generator_camera3d_create_request,
         _request_auth,
         _content_type,
         _headers,
@@ -5258,8 +5258,281 @@ class GeneratorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if generator_group_request is not None:
-            _body_params = generator_group_request
+        if generator_camera3d_create_request is not None:
+            _body_params = generator_camera3d_create_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/runtime/Generator.createCamera3d',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def create_group(
+        self,
+        layer_handle_request: LayerHandleRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> LayerHandle:
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        :param layer_handle_request: (required)
+        :type layer_handle_request: LayerHandleRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_group_serialize(
+            layer_handle_request=layer_handle_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def _create_group_with_http_info(
+        self,
+        layer_handle_request: LayerHandleRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[LayerHandle]:
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        :param layer_handle_request: (required)
+        :type layer_handle_request: LayerHandleRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_group_serialize(
+            layer_handle_request=layer_handle_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def _create_group_without_preload_content(
+        self,
+        layer_handle_request: LayerHandleRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        Create an anonymous nested child group beneath a layer selected like getLayer.
+
+        :param layer_handle_request: (required)
+        :type layer_handle_request: LayerHandleRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_group_serialize(
+            layer_handle_request=layer_handle_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_group_serialize(
+        self,
+        layer_handle_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if layer_handle_request is not None:
+            _body_params = layer_handle_request
 
 
         # set the HTTP header `Accept`
@@ -5307,9 +5580,282 @@ class GeneratorAPI:
 
 
     @validate_call
-    def create_line(
+    def create_node2d(
         self,
-        line3d_create_request: Line3dCreateRequest,
+        node2d_create_request: Node2dCreateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Node2d:
+        """Create an empty 2D group node with an optional layer and name.
+
+        Create an empty 2D group node with an optional layer and name.
+
+        :param node2d_create_request: (required)
+        :type node2d_create_request: Node2dCreateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_node2d_serialize(
+            node2d_create_request=node2d_create_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def _create_node2d_with_http_info(
+        self,
+        node2d_create_request: Node2dCreateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[Node2d]:
+        """Create an empty 2D group node with an optional layer and name.
+
+        Create an empty 2D group node with an optional layer and name.
+
+        :param node2d_create_request: (required)
+        :type node2d_create_request: Node2dCreateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_node2d_serialize(
+            node2d_create_request=node2d_create_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def _create_node2d_without_preload_content(
+        self,
+        node2d_create_request: Node2dCreateRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create an empty 2D group node with an optional layer and name.
+
+        Create an empty 2D group node with an optional layer and name.
+
+        :param node2d_create_request: (required)
+        :type node2d_create_request: Node2dCreateRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_node2d_serialize(
+            node2d_create_request=node2d_create_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_node2d_serialize(
+        self,
+        node2d_create_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if node2d_create_request is not None:
+            _body_params = node2d_create_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/runtime/Generator.createNode2d',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def create_node3d(
+        self,
+        node3d_create_request: Node3dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5323,12 +5869,12 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3d:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
+        """Create an empty 3D group node with an optional layer and name.
 
-        Create a 3D line node referencing a line texture and optional thickness metadata.
+        Create an empty 3D group node with an optional layer and name.
 
-        :param line3d_create_request: (required)
-        :type line3d_create_request: Line3dCreateRequest
+        :param node3d_create_request: (required)
+        :type node3d_create_request: Node3dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5351,8 +5897,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_line_serialize(
-            line3d_create_request=line3d_create_request,
+        _param = self._create_node3d_serialize(
+            node3d_create_request=node3d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5374,9 +5920,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_line_with_http_info(
+    def _create_node3d_with_http_info(
         self,
-        line3d_create_request: Line3dCreateRequest,
+        node3d_create_request: Node3dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5390,12 +5936,12 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3d]:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
+        """Create an empty 3D group node with an optional layer and name.
 
-        Create a 3D line node referencing a line texture and optional thickness metadata.
+        Create an empty 3D group node with an optional layer and name.
 
-        :param line3d_create_request: (required)
-        :type line3d_create_request: Line3dCreateRequest
+        :param node3d_create_request: (required)
+        :type node3d_create_request: Node3dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5418,8 +5964,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_line_serialize(
-            line3d_create_request=line3d_create_request,
+        _param = self._create_node3d_serialize(
+            node3d_create_request=node3d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5441,9 +5987,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_line_without_preload_content(
+    def _create_node3d_without_preload_content(
         self,
-        line3d_create_request: Line3dCreateRequest,
+        node3d_create_request: Node3dCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5457,12 +6003,12 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create a 3D line node referencing a line texture and optional thickness metadata.
+        """Create an empty 3D group node with an optional layer and name.
 
-        Create a 3D line node referencing a line texture and optional thickness metadata.
+        Create an empty 3D group node with an optional layer and name.
 
-        :param line3d_create_request: (required)
-        :type line3d_create_request: Line3dCreateRequest
+        :param node3d_create_request: (required)
+        :type node3d_create_request: Node3dCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5485,8 +6031,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_line_serialize(
-            line3d_create_request=line3d_create_request,
+        _param = self._create_node3d_serialize(
+            node3d_create_request=node3d_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5503,9 +6049,9 @@ class GeneratorAPI:
         return response_data.response
 
 
-    def _create_line_serialize(
+    def _create_node3d_serialize(
         self,
-        line3d_create_request,
+        node3d_create_request,
         _request_auth,
         _content_type,
         _headers,
@@ -5531,8 +6077,8 @@ class GeneratorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if line3d_create_request is not None:
-            _body_params = line3d_create_request
+        if node3d_create_request is not None:
+            _body_params = node3d_create_request
 
 
         # set the HTTP header `Accept`
@@ -5563,7 +6109,7 @@ class GeneratorAPI:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/runtime/Generator.createLine',
+            resource_path='/runtime/Generator.createNode3d',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -5580,553 +6126,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def create_mesh(
-        self,
-        mesh3d_create_request: Mesh3dCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3d:
-        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-        Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-        :param mesh3d_create_request: (required)
-        :type mesh3d_create_request: Mesh3dCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_mesh_serialize(
-            mesh3d_create_request=mesh3d_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def _create_mesh_with_http_info(
-        self,
-        mesh3d_create_request: Mesh3dCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3d]:
-        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-        Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-        :param mesh3d_create_request: (required)
-        :type mesh3d_create_request: Mesh3dCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_mesh_serialize(
-            mesh3d_create_request=mesh3d_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def _create_mesh_without_preload_content(
-        self,
-        mesh3d_create_request: Mesh3dCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-        Create a 3D mesh node referencing a mesh texture and optional bitmap size.
-
-        :param mesh3d_create_request: (required)
-        :type mesh3d_create_request: Mesh3dCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_mesh_serialize(
-            mesh3d_create_request=mesh3d_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _create_mesh_serialize(
-        self,
-        mesh3d_create_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if mesh3d_create_request is not None:
-            _body_params = mesh3d_create_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/runtime/Generator.createMesh',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def create_node(
-        self,
-        generator_node_create_request: GeneratorNodeCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SceneNodeValue:
-        """Create a 2D or 3D scene node value of the requested dimension.
-
-        Create a 2D or 3D scene node value of the requested dimension.
-
-        :param generator_node_create_request: (required)
-        :type generator_node_create_request: GeneratorNodeCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_node_serialize(
-            generator_node_create_request=generator_node_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneNodeValue",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def _create_node_with_http_info(
-        self,
-        generator_node_create_request: GeneratorNodeCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SceneNodeValue]:
-        """Create a 2D or 3D scene node value of the requested dimension.
-
-        Create a 2D or 3D scene node value of the requested dimension.
-
-        :param generator_node_create_request: (required)
-        :type generator_node_create_request: GeneratorNodeCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_node_serialize(
-            generator_node_create_request=generator_node_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneNodeValue",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def _create_node_without_preload_content(
-        self,
-        generator_node_create_request: GeneratorNodeCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Create a 2D or 3D scene node value of the requested dimension.
-
-        Create a 2D or 3D scene node value of the requested dimension.
-
-        :param generator_node_create_request: (required)
-        :type generator_node_create_request: GeneratorNodeCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_node_serialize(
-            generator_node_create_request=generator_node_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneNodeValue",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _create_node_serialize(
-        self,
-        generator_node_create_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if generator_node_create_request is not None:
-            _body_params = generator_node_create_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/runtime/Generator.createNode',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def create_scene(
+    def create_scene2d(
         self,
         scene_create_request: SceneCreateRequest,
         _request_timeout: Union[
@@ -6141,10 +6141,10 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Scene:
-        """Create an empty 2D or 3D scene value for building a baked storyboard.
+    ) -> Scene2d:
+        """Create an empty 2D scene value for building a baked storyboard.
 
-        Create an empty 2D or 3D scene value for building a baked storyboard.
+        Create an empty 2D scene value for building a baked storyboard.
 
         :param scene_create_request: (required)
         :type scene_create_request: SceneCreateRequest
@@ -6170,7 +6170,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_scene_serialize(
+        _param = self._create_scene2d_serialize(
             scene_create_request=scene_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -6179,7 +6179,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6193,7 +6193,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_scene_with_http_info(
+    def _create_scene2d_with_http_info(
         self,
         scene_create_request: SceneCreateRequest,
         _request_timeout: Union[
@@ -6208,10 +6208,10 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Scene]:
-        """Create an empty 2D or 3D scene value for building a baked storyboard.
+    ) -> ApiResponse[Scene2d]:
+        """Create an empty 2D scene value for building a baked storyboard.
 
-        Create an empty 2D or 3D scene value for building a baked storyboard.
+        Create an empty 2D scene value for building a baked storyboard.
 
         :param scene_create_request: (required)
         :type scene_create_request: SceneCreateRequest
@@ -6237,7 +6237,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_scene_serialize(
+        _param = self._create_scene2d_serialize(
             scene_create_request=scene_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -6246,7 +6246,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6260,7 +6260,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_scene_without_preload_content(
+    def _create_scene2d_without_preload_content(
         self,
         scene_create_request: SceneCreateRequest,
         _request_timeout: Union[
@@ -6276,9 +6276,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create an empty 2D or 3D scene value for building a baked storyboard.
+        """Create an empty 2D scene value for building a baked storyboard.
 
-        Create an empty 2D or 3D scene value for building a baked storyboard.
+        Create an empty 2D scene value for building a baked storyboard.
 
         :param scene_create_request: (required)
         :type scene_create_request: SceneCreateRequest
@@ -6304,7 +6304,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_scene_serialize(
+        _param = self._create_scene2d_serialize(
             scene_create_request=scene_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -6313,7 +6313,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6322,7 +6322,7 @@ class GeneratorAPI:
         return response_data.response
 
 
-    def _create_scene_serialize(
+    def _create_scene2d_serialize(
         self,
         scene_create_request,
         _request_auth,
@@ -6382,7 +6382,7 @@ class GeneratorAPI:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/runtime/Generator.createScene',
+            resource_path='/runtime/Generator.createScene2d',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -6399,9 +6399,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def create_sprite(
+    def create_scene3d(
         self,
-        generator_sprite_create_request: GeneratorSpriteCreateRequest,
+        scene_create_request: SceneCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6414,13 +6414,13 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SceneNodeValue:
-        """Create a 2D or 3D sprite node value of the requested dimension.
+    ) -> Scene3d:
+        """Create an empty 3D scene value for building a baked storyboard.
 
-        Create a 2D or 3D sprite node value of the requested dimension.
+        Create an empty 3D scene value for building a baked storyboard.
 
-        :param generator_sprite_create_request: (required)
-        :type generator_sprite_create_request: GeneratorSpriteCreateRequest
+        :param scene_create_request: (required)
+        :type scene_create_request: SceneCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6443,8 +6443,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_sprite_serialize(
-            generator_sprite_create_request=generator_sprite_create_request,
+        _param = self._create_scene3d_serialize(
+            scene_create_request=scene_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6452,7 +6452,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneNodeValue",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6466,9 +6466,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_sprite_with_http_info(
+    def _create_scene3d_with_http_info(
         self,
-        generator_sprite_create_request: GeneratorSpriteCreateRequest,
+        scene_create_request: SceneCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6481,13 +6481,13 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SceneNodeValue]:
-        """Create a 2D or 3D sprite node value of the requested dimension.
+    ) -> ApiResponse[Scene3d]:
+        """Create an empty 3D scene value for building a baked storyboard.
 
-        Create a 2D or 3D sprite node value of the requested dimension.
+        Create an empty 3D scene value for building a baked storyboard.
 
-        :param generator_sprite_create_request: (required)
-        :type generator_sprite_create_request: GeneratorSpriteCreateRequest
+        :param scene_create_request: (required)
+        :type scene_create_request: SceneCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6510,8 +6510,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_sprite_serialize(
-            generator_sprite_create_request=generator_sprite_create_request,
+        _param = self._create_scene3d_serialize(
+            scene_create_request=scene_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6519,7 +6519,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneNodeValue",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6533,9 +6533,9 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _create_sprite_without_preload_content(
+    def _create_scene3d_without_preload_content(
         self,
-        generator_sprite_create_request: GeneratorSpriteCreateRequest,
+        scene_create_request: SceneCreateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6549,12 +6549,12 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create a 2D or 3D sprite node value of the requested dimension.
+        """Create an empty 3D scene value for building a baked storyboard.
 
-        Create a 2D or 3D sprite node value of the requested dimension.
+        Create an empty 3D scene value for building a baked storyboard.
 
-        :param generator_sprite_create_request: (required)
-        :type generator_sprite_create_request: GeneratorSpriteCreateRequest
+        :param scene_create_request: (required)
+        :type scene_create_request: SceneCreateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6577,8 +6577,8 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._create_sprite_serialize(
-            generator_sprite_create_request=generator_sprite_create_request,
+        _param = self._create_scene3d_serialize(
+            scene_create_request=scene_create_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6586,7 +6586,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneNodeValue",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6595,9 +6595,9 @@ class GeneratorAPI:
         return response_data.response
 
 
-    def _create_sprite_serialize(
+    def _create_scene3d_serialize(
         self,
-        generator_sprite_create_request,
+        scene_create_request,
         _request_auth,
         _content_type,
         _headers,
@@ -6623,8 +6623,8 @@ class GeneratorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if generator_sprite_create_request is not None:
-            _body_params = generator_sprite_create_request
+        if scene_create_request is not None:
+            _body_params = scene_create_request
 
 
         # set the HTTP header `Accept`
@@ -6655,7 +6655,7 @@ class GeneratorAPI:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/runtime/Generator.createSprite',
+            resource_path='/runtime/Generator.createScene3d',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -6929,279 +6929,6 @@ class GeneratorAPI:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/runtime/Generator.createTimeline',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def create_triangle(
-        self,
-        triangle3d_create_request: Triangle3dCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3d:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Create a 3D triangle node referencing a triangle texture.
-
-        :param triangle3d_create_request: (required)
-        :type triangle3d_create_request: Triangle3dCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_triangle_serialize(
-            triangle3d_create_request=triangle3d_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def _create_triangle_with_http_info(
-        self,
-        triangle3d_create_request: Triangle3dCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3d]:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Create a 3D triangle node referencing a triangle texture.
-
-        :param triangle3d_create_request: (required)
-        :type triangle3d_create_request: Triangle3dCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_triangle_serialize(
-            triangle3d_create_request=triangle3d_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def _create_triangle_without_preload_content(
-        self,
-        triangle3d_create_request: Triangle3dCreateRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Create a 3D triangle node referencing a triangle texture.
-
-        Create a 3D triangle node referencing a triangle texture.
-
-        :param triangle3d_create_request: (required)
-        :type triangle3d_create_request: Triangle3dCreateRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_triangle_serialize(
-            triangle3d_create_request=triangle3d_create_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _create_triangle_serialize(
-        self,
-        triangle3d_create_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if triangle3d_create_request is not None:
-            _body_params = triangle3d_create_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/runtime/Generator.createTriangle',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -8828,6 +8555,552 @@ class GeneratorAPI:
 
 
     @validate_call
+    def get_camera2d(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Camera2d:
+        """Find a 2D generator or scene camera by index or name.
+
+        Find a 2D generator or scene camera by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_camera2d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Camera2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def _get_camera2d_with_http_info(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[Camera2d]:
+        """Find a 2D generator or scene camera by index or name.
+
+        Find a 2D generator or scene camera by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_camera2d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Camera2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def _get_camera2d_without_preload_content(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Find a 2D generator or scene camera by index or name.
+
+        Find a 2D generator or scene camera by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_camera2d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Camera2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_camera2d_serialize(
+        self,
+        generator_object_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if generator_object_request is not None:
+            _body_params = generator_object_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/runtime/Generator.getCamera2d',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_camera3d(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Camera3d:
+        """Find a 3D generator or scene camera by index or name.
+
+        Find a 3D generator or scene camera by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_camera3d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Camera3d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def _get_camera3d_with_http_info(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[Camera3d]:
+        """Find a 3D generator or scene camera by index or name.
+
+        Find a 3D generator or scene camera by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_camera3d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Camera3d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def _get_camera3d_without_preload_content(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Find a 3D generator or scene camera by index or name.
+
+        Find a 3D generator or scene camera by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_camera3d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Camera3d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_camera3d_serialize(
+        self,
+        generator_object_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if generator_object_request is not None:
+            _body_params = generator_object_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/runtime/Generator.getCamera3d',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_fft(
         self,
         get_fft_request: GetFftRequest,
@@ -9374,6 +9647,279 @@ class GeneratorAPI:
 
 
     @validate_call
+    def get_group(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> LayerHandle:
+        """Find a storyboard group by index or name.
+
+        Find a storyboard group by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_group_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def _get_group_with_http_info(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[LayerHandle]:
+        """Find a storyboard group by index or name.
+
+        Find a storyboard group by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_group_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def _get_group_without_preload_content(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Find a storyboard group by index or name.
+
+        Find a storyboard group by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_group_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_group_serialize(
+        self,
+        generator_object_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if generator_object_request is not None:
+            _body_params = generator_object_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/runtime/Generator.getGroup',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def get_layer(
         self,
         layer_handle_request: LayerHandleRequest,
@@ -9631,279 +10177,6 @@ class GeneratorAPI:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/runtime/Generator.getLayer',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def get_line(
-        self,
-        generator_object_request: GeneratorObjectRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3d:
-        """Find a created or scene-contained line node by index or name.
-
-        Find a created or scene-contained line node by index or name.
-
-        :param generator_object_request: (required)
-        :type generator_object_request: GeneratorObjectRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_line_serialize(
-            generator_object_request=generator_object_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def _get_line_with_http_info(
-        self,
-        generator_object_request: GeneratorObjectRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3d]:
-        """Find a created or scene-contained line node by index or name.
-
-        Find a created or scene-contained line node by index or name.
-
-        :param generator_object_request: (required)
-        :type generator_object_request: GeneratorObjectRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_line_serialize(
-            generator_object_request=generator_object_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def _get_line_without_preload_content(
-        self,
-        generator_object_request: GeneratorObjectRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Find a created or scene-contained line node by index or name.
-
-        Find a created or scene-contained line node by index or name.
-
-        :param generator_object_request: (required)
-        :type generator_object_request: GeneratorObjectRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_line_serialize(
-            generator_object_request=generator_object_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _get_line_serialize(
-        self,
-        generator_object_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if generator_object_request is not None:
-            _body_params = generator_object_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/runtime/Generator.getLine',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -10193,7 +10466,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def get_mesh(
+    def get_node(
         self,
         generator_object_request: GeneratorObjectRequest,
         _request_timeout: Union[
@@ -10209,9 +10482,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3d:
-        """Find a created or scene-contained mesh node by index or name.
+        """Find a generator or scene node by index or name.
 
-        Find a created or scene-contained mesh node by index or name.
+        Find a generator or scene node by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -10237,7 +10510,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_mesh_serialize(
+        _param = self._get_node_serialize(
             generator_object_request=generator_object_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -10260,7 +10533,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _get_mesh_with_http_info(
+    def _get_node_with_http_info(
         self,
         generator_object_request: GeneratorObjectRequest,
         _request_timeout: Union[
@@ -10276,9 +10549,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3d]:
-        """Find a created or scene-contained mesh node by index or name.
+        """Find a generator or scene node by index or name.
 
-        Find a created or scene-contained mesh node by index or name.
+        Find a generator or scene node by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -10304,7 +10577,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_mesh_serialize(
+        _param = self._get_node_serialize(
             generator_object_request=generator_object_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -10327,7 +10600,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _get_mesh_without_preload_content(
+    def _get_node_without_preload_content(
         self,
         generator_object_request: GeneratorObjectRequest,
         _request_timeout: Union[
@@ -10343,9 +10616,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Find a created or scene-contained mesh node by index or name.
+        """Find a generator or scene node by index or name.
 
-        Find a created or scene-contained mesh node by index or name.
+        Find a generator or scene node by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -10371,7 +10644,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_mesh_serialize(
+        _param = self._get_node_serialize(
             generator_object_request=generator_object_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -10389,7 +10662,7 @@ class GeneratorAPI:
         return response_data.response
 
 
-    def _get_mesh_serialize(
+    def _get_node_serialize(
         self,
         generator_object_request,
         _request_auth,
@@ -10449,7 +10722,553 @@ class GeneratorAPI:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/runtime/Generator.getMesh',
+            resource_path='/runtime/Generator.getNode',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_node2d(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Node2d:
+        """Find a generator or 2D scene node by index or name.
+
+        Find a generator or 2D scene node by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_node2d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def _get_node2d_with_http_info(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[Node2d]:
+        """Find a generator or 2D scene node by index or name.
+
+        Find a generator or 2D scene node by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_node2d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def _get_node2d_without_preload_content(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Find a generator or 2D scene node by index or name.
+
+        Find a generator or 2D scene node by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_node2d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node2d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_node2d_serialize(
+        self,
+        generator_object_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if generator_object_request is not None:
+            _body_params = generator_object_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/runtime/Generator.getNode2d',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_node3d(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> Node3d:
+        """Find a generator or 3D scene node by index or name.
+
+        Find a generator or 3D scene node by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_node3d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node3d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def _get_node3d_with_http_info(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[Node3d]:
+        """Find a generator or 3D scene node by index or name.
+
+        Find a generator or 3D scene node by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_node3d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node3d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def _get_node3d_without_preload_content(
+        self,
+        generator_object_request: GeneratorObjectRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Find a generator or 3D scene node by index or name.
+
+        Find a generator or 3D scene node by index or name.
+
+        :param generator_object_request: (required)
+        :type generator_object_request: GeneratorObjectRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_node3d_serialize(
+            generator_object_request=generator_object_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "Node3d",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_node3d_serialize(
+        self,
+        generator_object_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if generator_object_request is not None:
+            _body_params = generator_object_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/runtime/Generator.getNode3d',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -11012,7 +11831,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def get_sprite(
+    def get_world(
         self,
         generator_object_request: GeneratorObjectRequest,
         _request_timeout: Union[
@@ -11027,10 +11846,10 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Handle:
-        """Find a storyboard sprite by global index or name across all layers.
+    ) -> World:
+        """Find the generator runtime's world by index or name.
 
-        Find a storyboard sprite by global index or name across all layers.
+        Find the generator runtime's world by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -11056,7 +11875,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_sprite_serialize(
+        _param = self._get_world_serialize(
             generator_object_request=generator_object_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -11065,7 +11884,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Handle",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11079,7 +11898,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _get_sprite_with_http_info(
+    def _get_world_with_http_info(
         self,
         generator_object_request: GeneratorObjectRequest,
         _request_timeout: Union[
@@ -11094,10 +11913,10 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Handle]:
-        """Find a storyboard sprite by global index or name across all layers.
+    ) -> ApiResponse[World]:
+        """Find the generator runtime's world by index or name.
 
-        Find a storyboard sprite by global index or name across all layers.
+        Find the generator runtime's world by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -11123,7 +11942,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_sprite_serialize(
+        _param = self._get_world_serialize(
             generator_object_request=generator_object_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -11132,7 +11951,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Handle",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11146,7 +11965,7 @@ class GeneratorAPI:
 
 
     @validate_call
-    def _get_sprite_without_preload_content(
+    def _get_world_without_preload_content(
         self,
         generator_object_request: GeneratorObjectRequest,
         _request_timeout: Union[
@@ -11162,9 +11981,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Find a storyboard sprite by global index or name across all layers.
+        """Find the generator runtime's world by index or name.
 
-        Find a storyboard sprite by global index or name across all layers.
+        Find the generator runtime's world by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -11190,7 +12009,7 @@ class GeneratorAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._get_sprite_serialize(
+        _param = self._get_world_serialize(
             generator_object_request=generator_object_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -11199,7 +12018,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Handle",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11208,7 +12027,7 @@ class GeneratorAPI:
         return response_data.response
 
 
-    def _get_sprite_serialize(
+    def _get_world_serialize(
         self,
         generator_object_request,
         _request_auth,
@@ -11268,280 +12087,7 @@ class GeneratorAPI:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/runtime/Generator.getSprite',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def get_triangle(
-        self,
-        generator_object_request: GeneratorObjectRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3d:
-        """Find a created or scene-contained triangle node by index or name.
-
-        Find a created or scene-contained triangle node by index or name.
-
-        :param generator_object_request: (required)
-        :type generator_object_request: GeneratorObjectRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_triangle_serialize(
-            generator_object_request=generator_object_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def _get_triangle_with_http_info(
-        self,
-        generator_object_request: GeneratorObjectRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3d]:
-        """Find a created or scene-contained triangle node by index or name.
-
-        Find a created or scene-contained triangle node by index or name.
-
-        :param generator_object_request: (required)
-        :type generator_object_request: GeneratorObjectRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_triangle_serialize(
-            generator_object_request=generator_object_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def _get_triangle_without_preload_content(
-        self,
-        generator_object_request: GeneratorObjectRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Find a created or scene-contained triangle node by index or name.
-
-        Find a created or scene-contained triangle node by index or name.
-
-        :param generator_object_request: (required)
-        :type generator_object_request: GeneratorObjectRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._get_triangle_serialize(
-            generator_object_request=generator_object_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3d",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _get_triangle_serialize(
-        self,
-        generator_object_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if generator_object_request is not None:
-            _body_params = generator_object_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/runtime/Generator.getTriangle',
+            resource_path='/runtime/Generator.getWorld',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

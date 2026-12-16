@@ -12,6 +12,10 @@ public final class Triangle2dCreateOptions {
      */
     public final List<Double> bitmapSize;
     /**
+     * An optional triangle node name for generator lookups.
+     */
+    public final String name;
+    /**
      * The triangle anchor origin.
      */
     public final OsbOrigin origin;
@@ -22,6 +26,7 @@ public final class Triangle2dCreateOptions {
 
     private Triangle2dCreateOptions(Builder builder) {
         this.bitmapSize = builder.bitmapSize;
+        this.name = builder.name;
         this.origin = builder.origin;
         this.texturePath = builder.texturePath;
     }
@@ -40,6 +45,7 @@ public final class Triangle2dCreateOptions {
      */
     public static final class Builder {
         private List<Double> bitmapSize;
+        private String name;
         private OsbOrigin origin;
         private String texturePath;
 
@@ -48,6 +54,14 @@ public final class Triangle2dCreateOptions {
          */
         public Builder bitmapSize(List<Double> value) {
             this.bitmapSize = value;
+            return this;
+        }
+
+        /**
+         * An optional triangle node name for generator lookups.
+         */
+        public Builder name(String value) {
+            this.name = value;
             return this;
         }
 

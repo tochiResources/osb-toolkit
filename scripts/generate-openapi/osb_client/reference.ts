@@ -348,28 +348,65 @@ export function emitOsbClientDocs(): void {
       const result = tsResultType(tag, op);
       const signatures: string[] = [];
       const generatorObjectGetter = new Set([
-        'getSprite',
-        'getLine',
-        'getTriangle',
-        'getMesh',
+        'getWorld',
+        'getGroup',
+        'getNode',
+        'getNode2d',
+        'getNode3d',
         'getScene',
         'getCamera',
+        'getCamera2d',
+        'getCamera3d',
       ]);
-      if (tag === 'Generator' && op.name === 'getLayer') {
+      if (tag === 'Generator' && (op.name === 'getLayer' || op.name === 'createGroup')) {
         signatures.push(
-          `getLayer(name: string): ${result}`,
-          `getLayer(name: string, osbLayer: OsbLayer | null): ${result}`,
-          `getLayer(index: number): ${result}`,
-          `getLayer(index: number, osbLayer: OsbLayer | null): ${result}`,
-          `getLayer(options: LayerHandleOptions): ${result}`
+          ...(op.name === 'createGroup' ? [`createGroup(layer: Layer): ${result}`] : []),
+          `${op.name}(name: string): ${result}`,
+          `${op.name}(name: string, osbLayer: OsbLayer | null): ${result}`,
+          `${op.name}(index: number): ${result}`,
+          `${op.name}(index: number, osbLayer: OsbLayer | null): ${result}`,
+          `${op.name}(options: LayerHandleOptions): ${result}`
         );
       } else if (tag === 'Generator' && generatorObjectGetter.has(op.name)) {
+        if (op.name === 'getWorld') signatures.push(`getWorld(): ${result}`);
         signatures.push(
           `${op.name}(index: number): ${result}`,
           `${op.name}(name: string): ${result}`
         );
       } else if (tag === 'Layer' && op.body === 'HandleRequest') {
         signatures.push(`${op.name}(sprite: number): ${result}`);
+      } else if (
+        (tag === 'Layer' || tag === 'Group') &&
+        ['createSprite', 'createAnimation', 'createSample'].includes(op.name) &&
+        option &&
+        option.properties.length > 0
+      ) {
+        const layerType = 'Layer | OsbLayer | string';
+        if (op.name === 'createSprite') {
+          signatures.push(
+            `createSprite(layer: ${layerType}, path: string, origin: OsbOrigin): ${result}`,
+            `createSprite(layer: ${layerType}, path: string, origin: OsbOrigin, position: Vector2 | null): ${result}`
+          );
+        } else if (op.name === 'createAnimation') {
+          signatures.push(
+            `createAnimation(layer: ${layerType}, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): ${result}`
+          );
+        } else {
+          signatures.push(
+            `createSample(layer: ${layerType}, path: string, time: number): ${result}`,
+            `createSample(layer: ${layerType}, path: string, time: number, volume: number | null): ${result}`
+          );
+        }
+        const order = orderedProperties(option);
+        const requiredCount = order.filter(property => property.required).length;
+        for (let arity = requiredCount; arity <= order.length; arity++) {
+          const parameters = order
+            .slice(0, arity)
+            .map(property => `${property.name}: ${tsPropertyType(property)}`)
+            .join(', ');
+          signatures.push(`${op.name}(${parameters}): ${result}`);
+        }
+        signatures.push(`${op.name}(options: ${option.name}): ${result}`);
       } else if (option && option.properties.length > 0) {
         const order = orderedProperties(option);
         const requiredCount = order.filter(property => property.required).length;
@@ -404,7 +441,13 @@ export function emitOsbClientDocs(): void {
           '| --- | --- | --- | --- |',
           ...orderedProperties(option).map(property => {
             const description = (property.description ?? '').replaceAll('|', '\\|');
-            return `| \`${property.name}\` | \`${tsPropertyType(property)}\` | ${property.required ? 'yes' : 'no'} | ${description} |`;
+            const type =
+              option.source.includes('Create') &&
+              property.name === 'layer' &&
+              (property.type === 'string' || property.type === 'OsbLayer')
+                ? `Layer | OsbLayer | string${property.nullable ? ' | null' : ''}`
+                : tsPropertyType(property);
+            return `| \`${property.name}\` | \`${type}\` | ${property.required ? 'yes' : 'no'} | ${description} |`;
           }),
           ''
         );

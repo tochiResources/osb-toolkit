@@ -32,6 +32,10 @@ export interface LayerHandleRequest {
      */
     index?: number | null;
     /**
+     * An already-resolved layer handle supplied by clients when binding a layer value.
+     */
+    layerHandle?: number | null;
+    /**
      * The layer name. When supplied without an index, the layer is created on
      * first use.
      */
@@ -71,6 +75,7 @@ export function LayerHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
+        'layerHandle': json['layerHandle'] === undefined ? undefined : json['layerHandle'] === null ? null : json['layerHandle'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
     };
@@ -94,6 +99,7 @@ export function LayerHandleRequestToJSONTyped(value?: LayerHandleRequest | null,
     return {
         
         'index': value['index'],
+        'layerHandle': value['layerHandle'],
         'name': value['name'],
         'osbLayer': OsbLayerToJSON(value['osbLayer']),
     };

@@ -43,6 +43,7 @@ import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
+import moe.tochi.osbtk.model.Sprite3dCreateRequest;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 
 import java.lang.reflect.Type;
@@ -1100,6 +1101,133 @@ public class Scene3dAPI {
     public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createNodeValidateBeforeCall(node3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createSprite
+     * @param sprite3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSpriteCall(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sprite3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Scene3d.createSprite";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createSpriteValidateBeforeCall(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sprite3dCreateRequest' is set
+        if (sprite3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sprite3dCreateRequest' when calling createSprite(Async)");
+        }
+
+        return createSpriteCall(sprite3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * @param sprite3dCreateRequest  (required)
+     * @return Node3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3d createSprite(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createSpriteWithHttpInfo(sprite3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * @param sprite3dCreateRequest  (required)
+     * @return ApiResponse&lt;Node3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3d> _createSpriteWithHttpInfo(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSpriteValidateBeforeCall(sprite3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 3D sprite node value with a texture path, origin and optional name. (asynchronously)
+     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * @param sprite3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new 3D sprite node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSpriteAsync(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSpriteValidateBeforeCall(sprite3dCreateRequest, _callback);
         Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

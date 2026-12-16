@@ -46,7 +46,7 @@ public class Node3d
     /// <summary>
     /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
-    /// <param name="Layer">The osu! layer this node writes to.</param>
+    /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
     /// <returns>An empty 3D group node</returns>
     public static Model.Node3d Create(Model.OsbLayer? Layer) =>
         Create(new Node3dCreateOptions { Layer = Layer });
@@ -54,7 +54,7 @@ public class Node3d
     /// <summary>
     /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
-    /// <param name="Layer">The osu! layer this node writes to.</param>
+    /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>An empty 3D group node</returns>
     public static Model.Node3d Create(Model.OsbLayer? Layer, string Name) =>
@@ -65,7 +65,7 @@ public class Node3d
     /// </summary>
     /// <param name="options">A `Node3d.create` request: an empty group node.</param>
     /// <returns>An empty 3D group node</returns>
-    public static Model.Node3d Create(Node3dCreateOptions options) => Api.Create(new Model.Node3dCreateRequest(options.Layer, options.Name));
+    public static Model.Node3d Create(Node3dCreateOptions options) => Api.Create(new Model.Node3dCreateRequest(options.Layer, null, options.Name));
 
     /// <summary>
     /// Return the 3D node subtree's keyframed time span.

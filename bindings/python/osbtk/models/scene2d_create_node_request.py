@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from osbtk.models.osb_layer import OsbLayer
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,9 +29,10 @@ class Scene2dCreateNodeRequest(BaseModel):
     """
     A `Scene2d.createNode` request: an empty group node.
     """ # noqa: E501
-    layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer this node writes to.")
+    layer: Optional[OsbLayer] = Field(default=None, description="The target layer: an osu! layer assignment or a storyboard layer handle.")
+    layer_handle: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="An existing storyboard layer handle to bind the node to.", alias="layerHandle")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
-    __properties: ClassVar[List[str]] = ["layer", "name"]
+    __properties: ClassVar[List[str]] = ["layer", "layerHandle", "name"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,6 +78,11 @@ class Scene2dCreateNodeRequest(BaseModel):
         if self.layer is None and "layer" in self.model_fields_set:
             _dict['layer'] = None
 
+        # set to None if layer_handle (nullable) is None
+        # and model_fields_set contains the field
+        if self.layer_handle is None and "layer_handle" in self.model_fields_set:
+            _dict['layerHandle'] = None
+
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
@@ -94,6 +101,7 @@ class Scene2dCreateNodeRequest(BaseModel):
 
         _obj = cls.model_validate({
             "layer": obj.get("layer"),
+            "layerHandle": obj.get("layerHandle"),
             "name": obj.get("name")
         })
         return _obj

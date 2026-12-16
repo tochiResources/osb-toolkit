@@ -36,21 +36,30 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The osu! layer this node writes to.
+        /// The target layer: an osu! layer assignment or a storyboard layer handle.
         /// </summary>
-        /// <value>The osu! layer this node writes to.</value>
+        /// <value>The target layer: an osu! layer assignment or a storyboard layer handle.</value>
         [DataMember(Name = "layer", EmitDefaultValue = true)]
         public OsbLayer? Layer { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Node3dCreateRequest" /> class.
         /// </summary>
-        /// <param name="layer">The osu! layer this node writes to..</param>
+        /// <param name="layer">The target layer: an osu! layer assignment or a storyboard layer handle..</param>
+        /// <param name="layerHandle">An existing storyboard layer handle to bind the node to..</param>
         /// <param name="name">A label for debugging..</param>
-        public Node3dCreateRequest(OsbLayer? layer = default, string name = default)
+        public Node3dCreateRequest(OsbLayer? layer = default, int? layerHandle = default, string name = default)
         {
             this.Layer = layer;
+            this.LayerHandle = layerHandle;
             this.Name = name;
         }
+
+        /// <summary>
+        /// An existing storyboard layer handle to bind the node to.
+        /// </summary>
+        /// <value>An existing storyboard layer handle to bind the node to.</value>
+        [DataMember(Name = "layerHandle", EmitDefaultValue = true)]
+        public int? LayerHandle { get; set; }
 
         /// <summary>
         /// A label for debugging.
@@ -68,6 +77,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Node3dCreateRequest {\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
+            sb.Append("  LayerHandle: ").Append(LayerHandle).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -89,6 +99,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // LayerHandle (int?) minimum
+            if (this.LayerHandle < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for LayerHandle, must be a value greater than or equal to 0.", new [] { "LayerHandle" });
+            }
+
             yield break;
         }
     }

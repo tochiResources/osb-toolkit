@@ -78,7 +78,7 @@ class Node2d:
         """Create an empty 2D group node with an optional name and layer.
 
         Args:
-            layer: The osu! layer this node writes to.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
 
         Returns:
             An empty 2D group node
@@ -91,7 +91,7 @@ class Node2d:
         """Create an empty 2D group node with an optional name and layer.
 
         Args:
-            layer: The osu! layer this node writes to.
+            layer: The target layer: an osu! layer assignment or a storyboard layer handle.
             name: A label for debugging.
 
         Returns:

@@ -40,9 +40,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		groupHandle, _, err := sb.CreateGroup(ctx, options.GeneratorGroupOptions{
-			Parent: osbtk.LayerHandle{Layer: layerHandle.Handle()},
-		})
+		groupHandle, _, err := sb.CreateGroup(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}

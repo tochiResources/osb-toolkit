@@ -17,7 +17,7 @@ import (
 // checks if the SceneCameraValue type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SceneCameraValue{}
 
-// SceneCameraValue A 2D-or-3D camera value returned by the common generator factories.
+// SceneCameraValue A 2D-or-3D camera value.
 type SceneCameraValue struct {
 	// A 2D camera.
 	Camera2d NullableCamera2d `json:"camera2d,omitempty"`

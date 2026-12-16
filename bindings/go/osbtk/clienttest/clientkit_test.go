@@ -42,10 +42,9 @@ func TestComposedScene2dClient(t *testing.T) {
 	}
 	defer sb.Close()
 	origin := osbtk.OSBORIGIN_CENTRE
-	sprite, _, err := sb.CreateSprite(
+	sprite, _, err := client.Scene2d.CreateSprite(
 		context.Background(),
-		osbClient.GeneratorSpriteCreateOptions{
-			Dimension:   osbtk.SCENEKIND_SCENE2D,
+		osbClient.Sprite2dCreateOptions{
 			Origin:      &origin,
 			TexturePath: "sb/dot.png",
 		},
@@ -53,6 +52,7 @@ func TestComposedScene2dClient(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	_ = sb
 	name := "root"
 	root, _, err := client.Scene2d.CreateNode(
 		context.Background(),
@@ -64,7 +64,7 @@ func TestComposedScene2dClient(t *testing.T) {
 	scene, _, err := client.Scene2d.AddChild(
 		context.Background(),
 		osbClient.Scene2dAddChildOptions{
-			Child: sprite.GetNode2d(),
+			Child: *sprite,
 			Scene: osbtk.Scene2d{Root: root},
 		},
 	)

@@ -4,7 +4,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **activeCommands** | **Boolean** | Whether the selected item has active commands at &#x60;time&#x60;. | [default to null] |
-| **dimension** | [**SceneKind**](SceneKind.md) | The selected item&#39;s dimension (&#x60;scene2d&#x60;/&#x60;scene3d&#x60;), when applicable. | [optional] [default to null] |
+| **dimension** | [**DimensionKind**](DimensionKind.md) | The selected item&#39;s dimension (&#x60;2d&#x60;/&#x60;3d&#x60;), when applicable. | [optional] [default to null] |
 | **found** | **Boolean** | Whether an active item was found. | [default to null] |
 | **index** | **Long** | The selected item&#39;s explicit or list-position index. | [optional] [default to null] |
 | **kind** | **String** | The item kind (&#x60;camera&#x60;, &#x60;scene&#x60; or &#x60;timeline&#x60;). | [default to null] |

@@ -7,8 +7,11 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Scene2dAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.Camera2d;
+import moe.tochi.osbtk.model.Line2dCreateRequest;
+import moe.tochi.osbtk.model.Mesh2dCreateRequest;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Scene2dActiveCameraRequest;
 import moe.tochi.osbtk.model.Scene2dAddCameraRequest;
 import moe.tochi.osbtk.model.Scene2dAddChildRequest;
@@ -17,8 +20,12 @@ import moe.tochi.osbtk.model.Scene2dCreateNodeRequest;
 import moe.tochi.osbtk.model.Scene2dGenerateRequest;
 import moe.tochi.osbtk.model.Scene2dTimeRangeRequest;
 import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
+import moe.tochi.osbtk.model.Sprite2dCreateRequest;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimelineContext;
+import moe.tochi.osbtk.model.Triangle2dCreateRequest;
+import moe.tochi.osbtk.client.Line2dCreateOptions;
+import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Scene2dActiveCameraOptions;
 import moe.tochi.osbtk.client.Scene2dAddCameraOptions;
 import moe.tochi.osbtk.client.Scene2dAddChildOptions;
@@ -26,6 +33,8 @@ import moe.tochi.osbtk.client.Scene2dAddTimelineOptions;
 import moe.tochi.osbtk.client.Scene2dCreateNodeOptions;
 import moe.tochi.osbtk.client.Scene2dGenerateOptions;
 import moe.tochi.osbtk.client.Scene2dTimeRangeOptions;
+import moe.tochi.osbtk.client.Sprite2dCreateOptions;
+import moe.tochi.osbtk.client.Triangle2dCreateOptions;
 import java.util.List;
 
 /**
@@ -171,6 +180,145 @@ public class Scene2d {
     }
 
     /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param texturePath The line texture path.
+     *
+     * @return A new 2D line node
+     */
+    public static moe.tochi.osbtk.model.Node2d createLine(String texturePath) throws ApiException {
+        return createLine(Line2dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return A new 2D line node
+     */
+    public static moe.tochi.osbtk.model.Node2d createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createLine(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin.
+     *
+     * @return A new 2D line node
+     */
+    public static moe.tochi.osbtk.model.Node2d createLine(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
+        return createLine(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @return A new 2D line node
+     */
+    public static moe.tochi.osbtk.model.Node2d createLine(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) throws ApiException {
+        return createLine(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 2D line node value referencing a line texture.
+     *
+     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
+     *
+     * @return A new 2D line node
+     */
+    public static moe.tochi.osbtk.model.Node2d createLine(Line2dCreateOptions options) throws ApiException {
+        return api().createLine(new Line2dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @return A new 2D mesh node
+     */
+    public static moe.tochi.osbtk.model.Node2d createMesh() throws ApiException {
+        return createMesh(Mesh2dCreateOptions.builder().build());
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return A new 2D mesh node
+     */
+    public static moe.tochi.osbtk.model.Node2d createMesh(List<Double> bitmapSize) throws ApiException {
+        return createMesh(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     *
+     * @return A new 2D mesh node
+     */
+    public static moe.tochi.osbtk.model.Node2d createMesh(List<Double> bitmapSize, String name) throws ApiException {
+        return createMesh(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     * @param origin The texture anchor origin.
+     *
+     * @return A new 2D mesh node
+     */
+    public static moe.tochi.osbtk.model.Node2d createMesh(List<Double> bitmapSize, String name, OsbOrigin origin) throws ApiException {
+        return createMesh(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     * @param origin The texture anchor origin.
+     * @param texturePath The default texture path.
+     *
+     * @return A new 2D mesh node
+     */
+    public static moe.tochi.osbtk.model.Node2d createMesh(List<Double> bitmapSize, String name, OsbOrigin origin, String texturePath) throws ApiException {
+        return createMesh(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     *
+     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
+     *
+     * @return A new 2D mesh node
+     */
+    public static moe.tochi.osbtk.model.Node2d createMesh(Mesh2dCreateOptions options) throws ApiException {
+        return api().createMesh(new Mesh2dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
+    }
+
+    /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
      * @return A new group node
@@ -182,7 +330,7 @@ public class Scene2d {
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
      * @return A new group node
      */
@@ -193,7 +341,7 @@ public class Scene2d {
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
      * @return A new group node
@@ -212,7 +360,138 @@ public class Scene2d {
     public static moe.tochi.osbtk.model.Node2d createNode(Scene2dCreateNodeOptions options) throws ApiException {
         return api().createNode(new Scene2dCreateNodeRequest()
             .layer(options.layer)
+            .layerHandle(null)
             .name(options.name));
+    }
+
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @return A new 2D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node2d createSprite(String texturePath) throws ApiException {
+        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @return A new 2D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node2d createSprite(String texturePath, Boolean additive) throws ApiException {
+        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
+    }
+
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @return A new 2D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node2d createSprite(String texturePath, Boolean additive, String name) throws ApiException {
+        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).name(name).build());
+    }
+
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 2D anchor origin.
+     *
+     * @return A new 2D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node2d createSprite(String texturePath, Boolean additive, String name, OsbOrigin origin) throws ApiException {
+        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D sprite node value with a texture path, origin and optional name.
+     *
+     * @param options Create a 2D sprite node value.
+     *
+     * @return A new 2D sprite node
+     */
+    public static moe.tochi.osbtk.model.Node2d createSprite(Sprite2dCreateOptions options) throws ApiException {
+        return api().createSprite(new Sprite2dCreateRequest()
+            .additive(options.additive)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
+    }
+
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @return A new 2D triangle node
+     */
+    public static moe.tochi.osbtk.model.Node2d createTriangle(String texturePath) throws ApiException {
+        return createTriangle(Triangle2dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return A new 2D triangle node
+     */
+    public static moe.tochi.osbtk.model.Node2d createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createTriangle(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin.
+     *
+     * @return A new 2D triangle node
+     */
+    public static moe.tochi.osbtk.model.Node2d createTriangle(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
+        return createTriangle(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @return A new 2D triangle node
+     */
+    public static moe.tochi.osbtk.model.Node2d createTriangle(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) throws ApiException {
+        return createTriangle(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 2D triangle node value referencing a triangle texture.
+     *
+     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
+     *
+     * @return A new 2D triangle node
+     */
+    public static moe.tochi.osbtk.model.Node2d createTriangle(Triangle2dCreateOptions options) throws ApiException {
+        return api().createTriangle(new Triangle2dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath));
     }
 
     /**

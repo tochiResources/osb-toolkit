@@ -11,7 +11,6 @@ import moe.tochi.osbtk.api.Mesh3dAPI;
 import moe.tochi.osbtk.api.Node3dAPI;
 import moe.tochi.osbtk.api.Object3dAPI;
 import moe.tochi.osbtk.api.Triangle3dAPI;
-import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Line3dExCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
@@ -22,7 +21,6 @@ import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Object3dState;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
-import moe.tochi.osbtk.model.SceneKind;
 import shared.Examples;
 
 /** 3D scene value clients: sprite, triangle, line, mesh, node and object. */
@@ -48,15 +46,12 @@ public final class ValueClients3d {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
 
-        var generator = new moe.tochi.osbtk.client.runtime.Generator(moe.tochi.osbtk.client.GeneratorOptions.builder().configuration(client).build());
         Node3d sprite3d =
-                generator.createSprite(
-                                GeneratorSpriteCreateOptions.builder()
-                                        .dimension(SceneKind.SCENE3D)
-                                        .texturePath("sb/3d.png")
-                                        .origin3d(4)
-                                        .build())
-                        .getNode3d();
+                moe.tochi.osbtk.client.runtime.Scene3d.createSprite(
+                        moe.tochi.osbtk.client.Sprite3dCreateOptions.builder()
+                                .texturePath("sb/3d.png")
+                                .origin(4)
+                                .build());
         Node3d triangle3d =
                 moe.tochi.osbtk.client.runtime.Triangle3d
                         .create("sb/tri3d.png");

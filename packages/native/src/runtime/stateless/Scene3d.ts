@@ -64,6 +64,13 @@ export class Scene3d {
   }
 
   /**
+   * Create a 3D sprite node value with a texture path, origin and optional name.
+   */
+  static createSprite(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Scene3d.createSprite' });
+  }
+
+  /**
    * Create a 3D triangle node for a scene with a texture path and optional origin.
    */
   static createTriangle(request: StatelessRequest = {}): Json {

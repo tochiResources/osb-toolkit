@@ -7,11 +7,9 @@ import {
   Beatmap,
   Easing,
   Generator,
-  createStoryboard,
   OsbOrigin,
   client,
   Parsing,
-  SceneKind,
   type StoryboardCommand,
   type TimelineClipItem,
   type TimelineTree,
@@ -72,15 +70,10 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
 
   it('bakes a typed 2D scene through Scene2d.generate', async () => {
     const root = await client.scene2d.createNode({ name: 'root' });
-    const sprite = (
-      await createStoryboard(async generator =>
-        generator.createSprite({
-          dimension: SceneKind.Scene2d,
-          texturePath: 'sb/dot.png',
-          origin: OsbOrigin.Centre,
-        })
-      )
-    ).node2d!;
+    const sprite = await client.scene2d.createSprite({
+      texturePath: 'sb/dot.png',
+      origin: OsbOrigin.Centre,
+    });
     const line = await client.line2d.create({
       texturePath: 'sb/line.png',
       origin: OsbOrigin.CentreLeft,
@@ -123,15 +116,10 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
 
   it('builds and bakes a 3D scene through Scene3d value ops', async () => {
     await client.scene3d.createNode();
-    const sprite = (
-      await createStoryboard(async generator =>
-        generator.createSprite({
-          dimension: SceneKind.Scene3d,
-          texturePath: 'sb/3d.png',
-          origin3d: 4,
-        })
-      )
-    ).node3d!;
+    const sprite = await client.scene3d.createSprite({
+      texturePath: 'sb/3d.png',
+      origin: 4,
+    });
     const scene = await client.scene3d.addChild({ child: sprite, scene: { nodes: [] } });
     const range = await client.scene3d.timeRange(scene);
     expect(range).toBeDefined();
@@ -144,15 +132,10 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
   });
 
   it('embeds a 2D scene inside a 3D node', async () => {
-    const leaf = (
-      await createStoryboard(async generator =>
-        generator.createSprite({
-          dimension: SceneKind.Scene2d,
-          texturePath: 'sb/2d.png',
-          origin: OsbOrigin.Centre,
-        })
-      )
-    ).node2d!;
+    const leaf = await client.scene2d.createSprite({
+      texturePath: 'sb/2d.png',
+      origin: OsbOrigin.Centre,
+    });
     const scene2d = await client.scene2d.addChild(leaf, { root: { name: 'root' } });
     const baked = await client.scene3d.generate({
       nodes: [{ sprite: 'sb/3d.png', scene2d }],

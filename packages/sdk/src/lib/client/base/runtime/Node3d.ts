@@ -1,4 +1,5 @@
 import type { Configuration } from '../../../runtime';
+import type { Layer } from '../../runtime/Layer';
 import type { Node3dAPI } from '../../../api/Node3dAPI';
 import type { Node3d as Node3dModel } from '../../../models/Node3d';
 import type { OsbLayer } from '../../../models/OsbLayer';
@@ -60,20 +61,20 @@ export class Node3d {
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      *
      * @returns An empty 3D group node
      */
-    static async create(layer: OsbLayer | null): Promise<Node3dModel>;
+    static async create(layer: Layer | OsbLayer | string | null): Promise<Node3dModel>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
      * @param name A label for debugging.
      *
      * @returns An empty 3D group node
      */
-    static async create(layer: OsbLayer | null, name: string | null): Promise<Node3dModel>;
+    static async create(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node3dModel>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -89,11 +90,18 @@ export class Node3d {
      *
      * @returns An empty 3D group node
      */
-    static async create(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dModel> {
+    static async create(optionsOrLayer?: Node3dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node3dModel> {
         const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
-        return this.api.create(options);
+        return this.api.create((() => {
+            const layerValue = (options as Node3dCreateOptions).layer as unknown;
+            if (typeof layerValue === 'object' && layerValue !== null) {
+                const { layer: _layer, ...rest } = options as Node3dCreateOptions;
+                return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<Node3dAPI['create']>[0];
+            }
+            return options as unknown as Parameters<Node3dAPI['create']>[0];
+        })());
     }
 
     /**

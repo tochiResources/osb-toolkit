@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// SceneCreateRequest : A `Generator.createScene` request: the scene dimension and optional metadata.
+/// SceneCreateRequest : A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SceneCreateRequest {
     /// An optional scene selection index.
@@ -22,9 +22,6 @@ pub struct SceneCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub index: Option<Option<i64>>,
-    /// The dimension of the empty scene.
-    #[serde(rename = "kind")]
-    pub kind: models::SceneKind,
     /// An optional scene name for generator lookups.
     #[serde(
         rename = "name",
@@ -36,11 +33,10 @@ pub struct SceneCreateRequest {
 }
 
 impl SceneCreateRequest {
-    /// A `Generator.createScene` request: the scene dimension and optional metadata.
-    pub fn new(kind: models::SceneKind) -> SceneCreateRequest {
+    /// A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
+    pub fn new() -> SceneCreateRequest {
         SceneCreateRequest {
             index: None,
-            kind,
             name: None,
         }
     }

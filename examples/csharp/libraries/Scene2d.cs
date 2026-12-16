@@ -18,16 +18,12 @@ public static class Scene2d
         Node2d root = tochiRes.osbTK.Client.Runtime.Scene2d.CreateNode(
             new Scene2dCreateNodeOptions { Layer = OsbLayer.Foreground, Name = "root" }
         );
-        Node2d sprite = osb.Storyboarding.CreateStoryboard(sb =>
-            sb.CreateSprite(
-                    new GeneratorSpriteCreateOptions
-                    {
-                        Dimension = SceneKind.Scene2d,
-                        TexturePath = "sb/dot.png",
-                        Origin = OsbOrigin.Centre,
-                    }
-                )
-                .Node2d!
+        Node2d sprite = tochiRes.osbTK.Client.Runtime.Scene2d.CreateSprite(
+            new Sprite2dCreateOptions
+            {
+                TexturePath = "sb/dot.png",
+                Origin = OsbOrigin.Centre,
+            }
         );
         Camera2d camera = tochiRes.osbTK.Client.Runtime.Scene2d.CreateCamera();
         Node2d line = tochiRes.osbTK.Client.Runtime.Line2d.Create(

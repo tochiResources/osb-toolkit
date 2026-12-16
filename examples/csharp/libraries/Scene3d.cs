@@ -17,16 +17,8 @@ public static class Scene3d
         Node3d node = tochiRes.osbTK.Client.Runtime.Scene3d.CreateNode(
             new Node3dCreateOptions { Layer = OsbLayer.Foreground, Name = "root3d" }
         );
-        Node3d sprite = osb.Storyboarding.CreateStoryboard(sb =>
-            sb.CreateSprite(
-                    new GeneratorSpriteCreateOptions
-                    {
-                        Dimension = SceneKind.Scene3d,
-                        TexturePath = "sb/dot3d.png",
-                        Origin3d = 4,
-                    }
-                )
-                .Node3d!
+        Node3d sprite = tochiRes.osbTK.Client.Runtime.Scene3d.CreateSprite(
+            new Sprite3dCreateOptions { TexturePath = "sb/dot3d.png", Origin = 4 }
         );
         Node3d line = tochiRes.osbTK.Client.Runtime.Scene3d.CreateLine("sb/line3d.png");
         Node3d triangle = tochiRes.osbTK.Client.Runtime.Scene3d.CreateTriangle("sb/tri3d.png");

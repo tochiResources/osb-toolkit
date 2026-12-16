@@ -17,11 +17,10 @@ int main() {
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
             [&](osbtk::osb_client::Generator& sb) {
                 auto& generator = sb;
-                osbtk::osb_client::GeneratorSpriteCreateOptions sprite_options;
-                sprite_options.dimension = "scene3d";
+                osbtk::osb_client::Sprite3dCreateOptions sprite_options;
                 sprite_options.texture_path = "sb/dot3d.png";
-                sprite_options.origin3d = 4;
-                const osbtk::sdk::Json sprite = generator.create_sprite(sprite_options).at("node3d");
+                sprite_options.origin = 4;
+                const osbtk::sdk::Json sprite = osbtk::osb_client::Scene3d::create_sprite(sprite_options);
 
                 osbtk::osb_client::Line3dCreateOptions line_options;
                 line_options.texture_path = "sb/line3d.png";

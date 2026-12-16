@@ -11,33 +11,26 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the SceneCreateRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SceneCreateRequest{}
 
-// SceneCreateRequest A `Generator.createScene` request: the scene dimension and optional metadata.
+// SceneCreateRequest A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 type SceneCreateRequest struct {
 	// An optional scene selection index.
 	Index NullableInt64 `json:"index,omitempty"`
-	// The dimension of the empty scene.
-	Kind SceneKind `json:"kind"`
 	// An optional scene name for generator lookups.
 	Name NullableString `json:"name,omitempty"`
 }
-
-type _SceneCreateRequest SceneCreateRequest
 
 // NewSceneCreateRequest instantiates a new SceneCreateRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSceneCreateRequest(kind SceneKind) *SceneCreateRequest {
+func NewSceneCreateRequest() *SceneCreateRequest {
 	this := SceneCreateRequest{}
-	this.Kind = kind
 	return &this
 }
 
@@ -90,30 +83,6 @@ func (o *SceneCreateRequest) SetIndexNil() {
 // UnsetIndex ensures that no value is present for Index, not even an explicit nil
 func (o *SceneCreateRequest) UnsetIndex() {
 	o.Index.Unset()
-}
-
-// GetKind returns the Kind field value
-func (o *SceneCreateRequest) GetKind() SceneKind {
-	if o == nil {
-		var ret SceneKind
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *SceneCreateRequest) GetKindOk() (*SceneKind, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *SceneCreateRequest) SetKind(v SceneKind) {
-	o.Kind = v
 }
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -172,48 +141,10 @@ func (o SceneCreateRequest) ToMap() (map[string]interface{}, error) {
 	if o.Index.IsSet() {
 		toSerialize["index"] = o.Index.Get()
 	}
-	toSerialize["kind"] = o.Kind
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
 	}
 	return toSerialize, nil
-}
-
-func (o *SceneCreateRequest) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"kind",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varSceneCreateRequest := _SceneCreateRequest{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSceneCreateRequest)
-
-	if err != nil {
-		return err
-	}
-
-	*o = SceneCreateRequest(varSceneCreateRequest)
-
-	return err
 }
 
 type NullableSceneCreateRequest struct {

@@ -49,6 +49,17 @@ export class Line2d {
     /**
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @returns A new 2D line node
+     */
+    static async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Node2d>;
+    /**
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
+     *
      * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
      * @returns A new 2D line node
@@ -61,10 +72,10 @@ export class Line2d {
      *
      * @returns A new 2D line node
      */
-    static async create(optionsOrTexturePath?: Line2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2d> {
+    static async create(optionsOrTexturePath?: Line2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null, name?: string | null): Promise<Node2d> {
         const options: Line2dCreateOptions = isLine2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Line2dCreateOptions);
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Line2dCreateOptions);
         return this.api.create(options);
     }
 }

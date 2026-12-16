@@ -21,7 +21,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.SceneKind;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -49,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Generator.createScene&#x60; request: the scene dimension and optional metadata.
+ * A &#x60;Generator.createScene2d&#x60; / &#x60;createScene3d&#x60; request: optional scene metadata.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class SceneCreateRequest {
@@ -57,11 +56,6 @@ public class SceneCreateRequest {
   @SerializedName(SERIALIZED_NAME_INDEX)
   @javax.annotation.Nullable
   private Long index;
-
-  public static final String SERIALIZED_NAME_KIND = "kind";
-  @SerializedName(SERIALIZED_NAME_KIND)
-  @javax.annotation.Nonnull
-  private SceneKind kind;
 
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -87,25 +81,6 @@ public class SceneCreateRequest {
 
   public void setIndex(@javax.annotation.Nullable Long index) {
     this.index = index;
-  }
-
-
-  public SceneCreateRequest kind(@javax.annotation.Nonnull SceneKind kind) {
-    this.kind = kind;
-    return this;
-  }
-
-  /**
-   * The dimension of the empty scene.
-   * @return kind
-   */
-  @javax.annotation.Nonnull
-  public SceneKind getKind() {
-    return kind;
-  }
-
-  public void setKind(@javax.annotation.Nonnull SceneKind kind) {
-    this.kind = kind;
   }
 
 
@@ -139,7 +114,6 @@ public class SceneCreateRequest {
     }
     SceneCreateRequest sceneCreateRequest = (SceneCreateRequest) o;
     return Objects.equals(this.index, sceneCreateRequest.index) &&
-        Objects.equals(this.kind, sceneCreateRequest.kind) &&
         Objects.equals(this.name, sceneCreateRequest.name);
   }
 
@@ -149,7 +123,7 @@ public class SceneCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(index, kind, name);
+    return Objects.hash(index, name);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -164,7 +138,6 @@ public class SceneCreateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class SceneCreateRequest {\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
-    sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -184,10 +157,10 @@ public class SceneCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("index", "kind", "name"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "name"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("kind"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -210,16 +183,7 @@ public class SceneCreateRequest {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `SceneCreateRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : SceneCreateRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `kind`
-      SceneKind.validateJsonElement(jsonObj.get("kind"));
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }

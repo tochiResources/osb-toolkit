@@ -26,6 +26,9 @@ func (c triangle2dBase) Create(ctx context.Context, options osbClient.Triangle2d
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
 	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}

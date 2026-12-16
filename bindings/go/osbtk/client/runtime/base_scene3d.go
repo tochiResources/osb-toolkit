@@ -127,6 +127,26 @@ func (c scene3dBase) CreateNode(ctx context.Context, options osbClient.Node3dCre
 	return c.api().CreateNode(ctx).Node3dCreateRequest(*body).Execute()
 }
 
+// CreateSprite: Create a 3D sprite node value with a texture path, origin and optional name.
+//
+// ctx: The request context.
+// options: Create a 3D sprite node value.
+//
+// returns: A new 3D sprite node
+func (c scene3dBase) CreateSprite(ctx context.Context, options osbClient.Sprite3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
+	body := osbtk.NewSprite3dCreateRequest(options.TexturePath)
+	if options.Additive != nil {
+		body.SetAdditive(*options.Additive)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	return c.api().CreateSprite(ctx).Sprite3dCreateRequest(*body).Execute()
+}
+
 // CreateTriangle: Create a 3D triangle node for a scene with a texture path and optional origin.
 //
 // ctx: The request context.

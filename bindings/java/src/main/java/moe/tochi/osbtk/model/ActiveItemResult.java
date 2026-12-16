@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.SceneKind;
+import moe.tochi.osbtk.model.DimensionKind;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -61,7 +61,7 @@ public class ActiveItemResult {
   public static final String SERIALIZED_NAME_DIMENSION = "dimension";
   @SerializedName(SERIALIZED_NAME_DIMENSION)
   @javax.annotation.Nullable
-  private SceneKind dimension;
+  private DimensionKind dimension;
 
   public static final String SERIALIZED_NAME_FOUND = "found";
   @SerializedName(SERIALIZED_NAME_FOUND)
@@ -115,21 +115,21 @@ public class ActiveItemResult {
   }
 
 
-  public ActiveItemResult dimension(@javax.annotation.Nullable SceneKind dimension) {
+  public ActiveItemResult dimension(@javax.annotation.Nullable DimensionKind dimension) {
     this.dimension = dimension;
     return this;
   }
 
   /**
-   * The selected item&#39;s dimension (&#x60;scene2d&#x60;/&#x60;scene3d&#x60;), when applicable.
+   * The selected item&#39;s dimension (&#x60;2d&#x60;/&#x60;3d&#x60;), when applicable.
    * @return dimension
    */
   @javax.annotation.Nullable
-  public SceneKind getDimension() {
+  public DimensionKind getDimension() {
     return dimension;
   }
 
-  public void setDimension(@javax.annotation.Nullable SceneKind dimension) {
+  public void setDimension(@javax.annotation.Nullable DimensionKind dimension) {
     this.dimension = dimension;
   }
 
@@ -351,7 +351,7 @@ public class ActiveItemResult {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `dimension`
       if (jsonObj.get("dimension") != null && !jsonObj.get("dimension").isJsonNull()) {
-        SceneKind.validateJsonElement(jsonObj.get("dimension"));
+        DimensionKind.validateJsonElement(jsonObj.get("dimension"));
       }
       if (!jsonObj.get("kind").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `kind` to be a primitive type in the JSON string but got `%s`", jsonObj.get("kind").toString()));

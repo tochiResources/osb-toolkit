@@ -45,6 +45,10 @@ pub fn exec(request: &str) -> String {
         }),
         "Scene2d.generate" => crate::scene2d::generate_scene2d(&value),
         "Scene2d.createNode" => crate::scene2d::create_node(&value),
+        "Scene2d.createSprite" => crate::scene_ops::scene2d_create_sprite(&value),
+        "Scene2d.createLine" => crate::scene_ops::scene2d_create_line(&value),
+        "Scene2d.createTriangle" => crate::scene_ops::scene2d_create_triangle(&value),
+        "Scene2d.createMesh" => crate::scene_ops::scene2d_create_mesh(&value),
         "Scene2d.addChild" => crate::scene2d::add_child(&value),
         "Scene2d.timeRange" => crate::scene2d::time_range(&value),
         "Scene2d.createCamera" => crate::scene_ops::scene2d_create_camera(&value),
@@ -53,6 +57,7 @@ pub fn exec(request: &str) -> String {
         "Scene2d.activeCamera" => crate::world_ops::scene2d_active_camera(&value),
         "Scene3d.generate" => crate::scene3d::generate_scene3d(&value),
         "Scene3d.createNode" => crate::scene_ops::node3d_create(&value),
+        "Scene3d.createSprite" => crate::scene_ops::scene3d_create_sprite(&value),
         "Scene3d.createLine" => crate::scene_ops::scene3d_create_line(&value),
         "Scene3d.createTriangle" => crate::scene_ops::scene3d_create_triangle(&value),
         "Scene3d.createMesh" => crate::scene_ops::scene3d_create_mesh(&value),
@@ -117,7 +122,8 @@ pub fn exec(request: &str) -> String {
         "Procedural.generate" => crate::object3d_ops::procedural_generate(&value),
         "Text.layout" => crate::object3d_ops::text_layout(&value),
         "Text.plane" => crate::object3d_ops::text_plane(&value),
-        "Generator.createScene" => crate::scene_ops::generator_create_scene(&value),
+        "Generator.createScene2d" => crate::scene_ops::generator_create_scene2d(&value),
+        "Generator.createScene3d" => crate::scene_ops::generator_create_scene3d(&value),
         "Generator.createAudio" => to_json(&OkResult { ok: true }),
         "Generator.createWorld" => crate::world_ops::world_create(&value),
         "Generator.world" => crate::world_ops::generator_world_stateless(&value),
@@ -133,12 +139,10 @@ pub fn exec(request: &str) -> String {
         "Generator.bpmAt" => to_json(&osb_api::ScalarResult { value: 0.0 }),
         "Generator.beatDurationAt" => to_json(&osb_api::ScalarResult { value: 0.0 }),
         "Generator.generateScene" => crate::scene_ops::generator_generate_scene(&value),
-        "Generator.createNode" => crate::scene_ops::generator_create_node(&value),
-        "Generator.createSprite" => crate::scene_ops::generator_create_sprite(&value),
-        "Generator.createCamera" => crate::scene_ops::generator_create_camera(&value),
-        "Generator.createLine" => crate::scene_ops::generator_create_line(&value),
-        "Generator.createTriangle" => crate::scene_ops::generator_create_triangle(&value),
-        "Generator.createMesh" => crate::scene_ops::generator_create_mesh(&value),
+        "Generator.createNode2d" => crate::scene_ops::generator_create_node2d(&value),
+        "Generator.createNode3d" => crate::scene_ops::generator_create_node3d(&value),
+        "Generator.createCamera2d" => crate::scene_ops::generator_create_camera2d(&value),
+        "Generator.createCamera3d" => crate::scene_ops::generator_create_camera3d(&value),
         "Parsing.parseOsu" => parse_osu_op(&value),
         "Parsing.parseOsuFile" => parse_osu_file_op(&value),
         "Parsing.parseOsb" => parse_osb_op(&value),
@@ -1431,15 +1435,14 @@ mod tests {
     #[test]
     fn builds_scene_objects_and_generates_a_scene() {
         let request = serde_json::json!({
-            "op": "Generator.createSprite",
-            "dimension": "scene3d",
+            "op": "Scene3d.createSprite",
             "texturePath": "sb/dot.png",
-            "origin3d": 4
+            "origin": 4
         })
         .to_string();
         let sprite: Value = serde_json::from_str(&exec(&request)).unwrap();
-        assert_eq!(sprite["node3d"]["kind"], "sprite", "{sprite}");
-        let sprite = sprite["node3d"].clone();
+        assert_eq!(sprite["kind"], "sprite", "{sprite}");
+        let sprite = sprite.clone();
 
         let request = serde_json::json!({
             "op": "Node3d.addChild",

@@ -1,5 +1,6 @@
 import type { IOContext } from '@tochii/osb-toolkit-native/types';
 import type { Configuration } from '../runtime';
+import type { Layer } from './runtime/Layer';
 import type { BakeOptions } from '../models/BakeOptions';
 import type { Beatmap } from '../models/Beatmap';
 import type { BooleanOperation } from '../models/BooleanOperation';
@@ -15,12 +16,12 @@ import type { CommandValue } from '../models/CommandValue';
 import type { ControlPoint } from '../models/ControlPoint';
 import type { CubicBezierEasing } from '../models/CubicBezierEasing';
 import type { CurveSpec } from '../models/CurveSpec';
+import type { DimensionKind } from '../models/DimensionKind';
 import type { Easing } from '../models/Easing';
 import type { EasingSegment } from '../models/EasingSegment';
 import type { ExportSettings } from '../models/ExportSettings';
 import type { GlyphAtlas } from '../models/GlyphAtlas';
 import type { ImageOptions } from '../models/ImageOptions';
-import type { LayerHandle } from '../models/LayerHandle';
 import type { LoopSample } from '../models/LoopSample';
 import type { Mapset } from '../models/Mapset';
 import type { Matrix4 } from '../models/Matrix4';
@@ -39,7 +40,6 @@ import type { Scene } from '../models/Scene';
 import type { Scene2d } from '../models/Scene2d';
 import type { Scene3d } from '../models/Scene3d';
 import type { SceneCameraValue } from '../models/SceneCameraValue';
-import type { SceneKind } from '../models/SceneKind';
 import type { Shape } from '../models/Shape';
 import type { SpriteOrientation } from '../models/SpriteOrientation';
 import type { SpriteProjection } from '../models/SpriteProjection';
@@ -1553,7 +1553,7 @@ export interface CreateAnimationOptions {
     /**
      * The target layer name.
      */
-    layer?: string | null;
+    layer?: Layer | OsbLayer | string | null;
     /**
      * How the animation loops.
      */
@@ -1584,7 +1584,7 @@ export interface CreateSampleOptions {
     /**
      * The target layer name.
      */
-    layer?: string | null;
+    layer?: Layer | OsbLayer | string | null;
     /**
      * The sample path (relative to the mapset).
      */
@@ -1611,7 +1611,7 @@ export interface CreateSpriteOptions {
     /**
      * The target layer name.
      */
-    layer?: string | null;
+    layer?: Layer | OsbLayer | string | null;
     /**
      * The sprite anchor origin.
      */
@@ -2465,19 +2465,34 @@ export function isGeneratorAssignMapsetOptions(value: unknown): value is Generat
 }
 
 /**
- * Create a 2D or 3D camera reference value for use in a scene.
+ * Create a 2D camera value for a generator runtime.
  */
-export interface GeneratorCameraCreateOptions {
-    /**
-     * The scene dimension.
-     */
-    dimension: SceneKind;
+export interface GeneratorCamera2dCreateOptions {
     /**
      * An optional camera selection index.
      */
     index?: number | null;
     /**
-     * The 3D projection kind (ignored for 2D cameras).
+     * An optional camera name for generator lookups.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link GeneratorCamera2dCreateOptions}. */
+export function isGeneratorCamera2dCreateOptions(value: unknown): value is GeneratorCamera2dCreateOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
+}
+
+/**
+ * Create a 3D camera value for a generator runtime.
+ */
+export interface GeneratorCamera3dCreateOptions {
+    /**
+     * An optional camera selection index.
+     */
+    index?: number | null;
+    /**
+     * The 3D projection kind (default perspective).
      */
     kind?: Camera3dKind | null;
     /**
@@ -2486,9 +2501,9 @@ export interface GeneratorCameraCreateOptions {
     name?: string | null;
 }
 
-/** Type guard for {@link GeneratorCameraCreateOptions}. */
-export function isGeneratorCameraCreateOptions(value: unknown): value is GeneratorCameraCreateOptions {
-    return typeof value === 'object' && value !== null && ('dimension' in value);
+/** Type guard for {@link GeneratorCamera3dCreateOptions}. */
+export function isGeneratorCamera3dCreateOptions(value: unknown): value is GeneratorCamera3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'kind' in value || 'name' in value);
 }
 
 /**
@@ -2543,44 +2558,6 @@ export function isGeneratorContextOptions(value: unknown): value is GeneratorCon
 }
 
 /**
- * Create an anonymous nested child group beneath the specified parent layer or group.
- */
-export interface GeneratorGroupOptions {
-    /**
-     * The parent layer or group handle.
-     */
-    parent: LayerHandle;
-}
-
-/** Type guard for {@link GeneratorGroupOptions}. */
-export function isGeneratorGroupOptions(value: unknown): value is GeneratorGroupOptions {
-    return typeof value === 'object' && value !== null && ('parent' in value);
-}
-
-/**
- * Create a 2D or 3D scene node value of the requested dimension.
- */
-export interface GeneratorNodeCreateOptions {
-    /**
-     * The scene dimension.
-     */
-    dimension: SceneKind;
-    /**
-     * The osu! layer.
-     */
-    layer?: OsbLayer | null;
-    /**
-     * A label for debugging.
-     */
-    name?: string | null;
-}
-
-/** Type guard for {@link GeneratorNodeCreateOptions}. */
-export function isGeneratorNodeCreateOptions(value: unknown): value is GeneratorNodeCreateOptions {
-    return typeof value === 'object' && value !== null && ('dimension' in value);
-}
-
-/**
  * A generator runtime difficulty selection request.
  */
 export interface GeneratorSelectDifficultyOptions {
@@ -2620,41 +2597,6 @@ export interface GeneratorSelectMapsetOptions {
 /** Type guard for {@link GeneratorSelectMapsetOptions}. */
 export function isGeneratorSelectMapsetOptions(value: unknown): value is GeneratorSelectMapsetOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
-}
-
-/**
- * Create a 2D or 3D sprite node value of the requested dimension.
- */
-export interface GeneratorSpriteCreateOptions {
-    /**
-     * Whether the sprite composites additively.
-     */
-    additive?: boolean | null;
-    /**
-     * The scene dimension.
-     */
-    dimension: SceneKind;
-    /**
-     * An optional sprite node name for generator lookups.
-     */
-    name?: string | null;
-    /**
-     * The 2D anchor origin (used for `scene2d`).
-     */
-    origin?: OsbOrigin | null;
-    /**
-     * The 3D anchor origin id (used for `scene3d`).
-     */
-    origin3d?: number | null;
-    /**
-     * The sprite texture path.
-     */
-    texturePath: string;
-}
-
-/** Type guard for {@link GeneratorSpriteCreateOptions}. */
-export function isGeneratorSpriteCreateOptions(value: unknown): value is GeneratorSpriteCreateOptions {
-    return typeof value === 'object' && value !== null && ('dimension' in value && 'texturePath' in value);
 }
 
 /**
@@ -3736,6 +3678,10 @@ export interface Line2dCreateOptions {
      */
     bitmapSize?: number[] | null;
     /**
+     * An optional line node name for generator lookups.
+     */
+    name?: string | null;
+    /**
      * The line anchor origin.
      */
     origin?: OsbOrigin | null;
@@ -3975,9 +3921,9 @@ export function isNode2dAddChildOptions(value: unknown): value is Node2dAddChild
  */
 export interface Node2dCreateOptions {
     /**
-     * The osu! layer this node writes to.
+     * The target layer: an osu! layer assignment or a storyboard layer handle.
      */
-    layer?: OsbLayer | null;
+    layer?: Layer | OsbLayer | string | null;
     /**
      * A label for debugging.
      */
@@ -4028,9 +3974,9 @@ export function isNode3dAddChildOptions(value: unknown): value is Node3dAddChild
  */
 export interface Node3dCreateOptions {
     /**
-     * The osu! layer this node writes to.
+     * The target layer: an osu! layer assignment or a storyboard layer handle.
      */
-    layer?: OsbLayer | null;
+    layer?: Layer | OsbLayer | string | null;
     /**
      * A label for debugging.
      */
@@ -4588,9 +4534,9 @@ export function isScene2dAddTimelineOptions(value: unknown): value is Scene2dAdd
  */
 export interface Scene2dCreateNodeOptions {
     /**
-     * The osu! layer this node writes to.
+     * The target layer: an osu! layer assignment or a storyboard layer handle.
      */
-    layer?: OsbLayer | null;
+    layer?: Layer | OsbLayer | string | null;
     /**
      * A label for debugging.
      */
@@ -4739,17 +4685,13 @@ export function isScene3dTimeRangeOptions(value: unknown): value is Scene3dTimeR
 }
 
 /**
- * A `Generator.createScene` request: the scene dimension and optional metadata.
+ * A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
  */
 export interface SceneCreateOptions {
     /**
      * An optional scene selection index.
      */
     index?: number | null;
-    /**
-     * The dimension of the empty scene.
-     */
-    kind: SceneKind;
     /**
      * An optional scene name for generator lookups.
      */
@@ -4758,7 +4700,7 @@ export interface SceneCreateOptions {
 
 /** Type guard for {@link SceneCreateOptions}. */
 export function isSceneCreateOptions(value: unknown): value is SceneCreateOptions {
-    return typeof value === 'object' && value !== null && ('kind' in value);
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
 }
 
 /**
@@ -4793,6 +4735,60 @@ export interface SimplifyOptions {
 /** Type guard for {@link SimplifyOptions}. */
 export function isSimplifyOptions(value: unknown): value is SimplifyOptions {
     return typeof value === 'object' && value !== null && ('points' in value && 'tolerance' in value);
+}
+
+/**
+ * Create a 2D sprite node value.
+ */
+export interface Sprite2dCreateOptions {
+    /**
+     * Whether the sprite composites additively.
+     */
+    additive?: boolean | null;
+    /**
+     * An optional sprite node name for generator lookups.
+     */
+    name?: string | null;
+    /**
+     * The 2D anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath: string;
+}
+
+/** Type guard for {@link Sprite2dCreateOptions}. */
+export function isSprite2dCreateOptions(value: unknown): value is Sprite2dCreateOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
+ * Create a 3D sprite node value.
+ */
+export interface Sprite3dCreateOptions {
+    /**
+     * Whether the sprite composites additively.
+     */
+    additive?: boolean | null;
+    /**
+     * An optional sprite node name for generator lookups.
+     */
+    name?: string | null;
+    /**
+     * The 3D anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath: string;
+}
+
+/** Type guard for {@link Sprite3dCreateOptions}. */
+export function isSprite3dCreateOptions(value: unknown): value is Sprite3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
 
 /**
@@ -5773,6 +5769,10 @@ export interface Triangle2dCreateOptions {
      */
     bitmapSize?: number[] | null;
     /**
+     * An optional triangle node name for generator lookups.
+     */
+    name?: string | null;
+    /**
      * The triangle anchor origin.
      */
     origin?: OsbOrigin | null;
@@ -5878,7 +5878,7 @@ export interface WorldCreateOptions {
     /**
      * Optionally create an initial empty scene of this dimension in the world.
      */
-    kind?: SceneKind | null;
+    kind?: DimensionKind | null;
     /**
      * An optional label for the world.
      */

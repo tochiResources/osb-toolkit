@@ -13,16 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
 
-from osbtk import Generator
+from osbtk import Generator, client
 from osbtk.client.options import (
-    GeneratorCameraCreateOptions,
-    GeneratorNodeCreateOptions,
-    GeneratorSpriteCreateOptions,
-    Line3dCreateOptions,
-    Mesh3dCreateOptions,
-    SceneCreateOptions,
     SceneGenerateOptions,
-    Triangle3dCreateOptions,
     WorldCreateOptions,
 )
 from osbtk.models import (
@@ -30,36 +23,24 @@ from osbtk.models import (
     OsbOrigin,
     Scene2d,
     Scene,
-    SceneKind,
+    DimensionKind,
     Sprite2d,
 )
 
 
 def main() -> None:
     generator = Generator()
-    sprite = generator.create_sprite(
-        GeneratorSpriteCreateOptions(
-            dimension=SceneKind.SCENE2D,
-            texturePath="sb/dot.png",
-            origin=OsbOrigin.CENTRE,
-        )
+    sprite = client.scene2d.create_sprite(
+        texturePath="sb/dot.png",
+        origin=OsbOrigin.CENTRE,
     )
-    line = generator.create_line(Line3dCreateOptions(texturePath="sb/line.png"))
-    triangle = generator.create_triangle(
-        Triangle3dCreateOptions(texturePath="sb/tri.png")
-    )
-    mesh = generator.create_mesh(Mesh3dCreateOptions(name="mesh"))
-    node = generator.create_node(
-        GeneratorNodeCreateOptions(
-            dimension=SceneKind.SCENE3D,
-            name="root",
-        )
-    )
-    camera = generator.create_camera(
-        GeneratorCameraCreateOptions(dimension=SceneKind.SCENE3D)
-    )
-    scene2d = generator.create_scene(SceneCreateOptions(kind=SceneKind.SCENE2D))
-    world = generator.create_world(WorldCreateOptions(kind=SceneKind.SCENE3D))
+    line = client.scene2d.create_line(texturePath="sb/line.png")
+    triangle = client.scene2d.create_triangle(texturePath="sb/tri.png")
+    mesh = client.scene2d.create_mesh(name="mesh")
+    node = generator.create_node3d(name="root")
+    camera = generator.create_camera3d()
+    scene2d = generator.create_scene2d()
+    world = generator.create_world(WorldCreateOptions(kind=DimensionKind.ENUM_3D))
     generated_scene = generator.generate_scene(
         SceneGenerateOptions(
             scene=Scene(
@@ -84,13 +65,13 @@ def main() -> None:
 
     print(
         {
-            "sprite": sprite.node2d is not None,
-            "line": line.kind is not None,
-            "triangle": triangle.kind is not None,
-            "mesh": mesh.kind is not None,
-            "node": node.node3d is not None,
-            "camera": camera.camera3d is not None,
-            "scene2d": scene2d.scene2d is not None,
+            "sprite": sprite.sprite is not None,
+            "line": line.line is not None,
+            "triangle": triangle.triangle is not None,
+            "mesh": mesh.mesh is not None,
+            "node": node.name is not None,
+            "camera": camera.index is not None or camera.kind is None,
+            "scene2d": scene2d.root is not None,
             "world": world.space is not None,
             "generatedScene": len(generated_scene.layers),
         }

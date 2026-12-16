@@ -16,6 +16,7 @@ Create a 2D triangle node with optional texture, origin and bitmap size.
 static create(texturePath: string): Node2d
 static create(texturePath: string, bitmapSize: number[] | null): Node2d
 static create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Node2d
+static create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Node2d
 static create(options: Triangle2dCreateOptions): Node2d
 ```
 
@@ -28,3 +29,4 @@ Create a 2D triangle node with optional texture, origin and bitmap size.
 | `texturePath` | `string` | yes | The triangle texture path. |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
 | `origin` | `OsbOrigin | null` | no | The triangle anchor origin. |
+| `name` | `string | null` | no | An optional triangle node name for generator lookups. |

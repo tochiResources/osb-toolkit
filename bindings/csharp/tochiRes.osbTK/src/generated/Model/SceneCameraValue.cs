@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A 2D-or-3D camera value returned by the common generator factories.
+    /// A 2D-or-3D camera value.
     /// </summary>
     [DataContract(Name = "SceneCameraValue")]
     public partial class SceneCameraValue : IValidatableObject

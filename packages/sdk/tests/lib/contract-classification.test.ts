@@ -64,7 +64,17 @@ describe('stateless and runtime contract classification', () => {
       join(root, 'examples/typescript/operations/all-operations.ts'),
       'utf8'
     );
-    for (const suffix of ['Sprite', 'Line', 'Triangle', 'Mesh', 'Scene', 'Camera']) {
+    for (const suffix of [
+      'World',
+      'Group',
+      'Node',
+      'Node2d',
+      'Node3d',
+      'Scene',
+      'Camera',
+      'Camera2d',
+      'Camera3d',
+    ]) {
       const name = `get${suffix}`;
       expect(ts).toContain(`async ${name}(index: number):`);
       expect(ts).toContain(`async ${name}(name: string):`);
@@ -73,12 +83,15 @@ describe('stateless and runtime contract classification', () => {
       expect(manifest).not.toContain(`call: 'await sb.${name}(options)'`);
     }
     for (const name of [
-      'get_sprite',
-      'get_line',
-      'get_triangle',
-      'get_mesh',
+      'get_world',
+      'get_group',
+      'get_node',
+      'get_node2d',
+      'get_node3d',
       'get_scene',
       'get_camera',
+      'get_camera2d',
+      'get_camera3d',
     ]) {
       expect(python).toContain(`def ${name}(self, index: int)`);
       expect(python).toContain(`def ${name}(self, name: str)`);
@@ -91,7 +104,17 @@ describe('stateless and runtime contract classification', () => {
       expect(cpp).toContain(`${name}(int index)`);
       expect(cpp).toContain(`${name}(const std::string& name)`);
     }
-    for (const name of ['Sprite', 'Line', 'Triangle', 'Mesh', 'Scene', 'Camera']) {
+    for (const name of [
+      'World',
+      'Group',
+      'Node',
+      'Node2d',
+      'Node3d',
+      'Scene',
+      'Camera',
+      'Camera2d',
+      'Camera3d',
+    ]) {
       expect(csharp).toContain(`Get${name}(int Index)`);
       expect(csharp).toContain(`Get${name}(string Name)`);
       expect(java).toContain(`get${name}(int index)`);

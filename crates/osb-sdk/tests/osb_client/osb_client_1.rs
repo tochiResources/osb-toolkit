@@ -245,6 +245,7 @@ fn builds_a_2d_scene_with_value_ops() {
         texture_path: "sb/line.png".to_string(),
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(models::OsbOrigin::CentreLeft),
+        name: None,
     })
     .unwrap();
     assert!(line.line.is_some());
@@ -252,6 +253,7 @@ fn builds_a_2d_scene_with_value_ops() {
         texture_path: "sb/tri.png".to_string(),
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(models::OsbOrigin::TopLeft),
+        name: None,
     })
     .unwrap();
     assert!(triangle.triangle.is_some());

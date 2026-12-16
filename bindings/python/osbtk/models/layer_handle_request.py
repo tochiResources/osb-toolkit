@@ -30,9 +30,10 @@ class LayerHandleRequest(BaseModel):
     Resolve or create a layer by name or index.
     """ # noqa: E501
     index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The layer index to look up, optionally constrained by `osbLayer`.")
+    layer_handle: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="An already-resolved layer handle supplied by clients when binding a layer value.", alias="layerHandle")
     name: Optional[StrictStr] = Field(default=None, description="The layer name. When supplied without an index, the layer is created on first use.")
     osb_layer: Optional[OsbLayer] = Field(default=None, description="The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.", alias="osbLayer")
-    __properties: ClassVar[List[str]] = ["index", "name", "osbLayer"]
+    __properties: ClassVar[List[str]] = ["index", "layerHandle", "name", "osbLayer"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,6 +79,11 @@ class LayerHandleRequest(BaseModel):
         if self.index is None and "index" in self.model_fields_set:
             _dict['index'] = None
 
+        # set to None if layer_handle (nullable) is None
+        # and model_fields_set contains the field
+        if self.layer_handle is None and "layer_handle" in self.model_fields_set:
+            _dict['layerHandle'] = None
+
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
@@ -101,6 +107,7 @@ class LayerHandleRequest(BaseModel):
 
         _obj = cls.model_validate({
             "index": obj.get("index"),
+            "layerHandle": obj.get("layerHandle"),
             "name": obj.get("name"),
             "osbLayer": obj.get("osbLayer")
         })

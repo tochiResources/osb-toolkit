@@ -2235,22 +2235,33 @@ public sealed class GeneratorAssignMapsetOptions
 }
 
 /// <summary>
-/// Create a 2D or 3D camera reference value for use in a scene.
+/// Create a 2D camera value for a generator runtime.
 /// </summary>
-public sealed class GeneratorCameraCreateOptions
+public sealed class GeneratorCamera2dCreateOptions
 {
-    /// <summary>
-    /// The scene dimension.
-    /// </summary>
-    public SceneKind Dimension { get; set; }
-
     /// <summary>
     /// An optional camera selection index.
     /// </summary>
     public int? Index { get; set; }
 
     /// <summary>
-    /// The 3D projection kind (ignored for 2D cameras).
+    /// An optional camera name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
+/// Create a 3D camera value for a generator runtime.
+/// </summary>
+public sealed class GeneratorCamera3dCreateOptions
+{
+    /// <summary>
+    /// An optional camera selection index.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// The 3D projection kind (default perspective).
     /// </summary>
     public Camera3dKind? Kind { get; set; }
 
@@ -2317,38 +2328,6 @@ public class GeneratorContextOptions
 }
 
 /// <summary>
-/// Create an anonymous nested child group beneath the specified parent layer or group.
-/// </summary>
-public sealed class GeneratorGroupOptions
-{
-    /// <summary>
-    /// The parent layer or group handle.
-    /// </summary>
-    public LayerHandle Parent { get; set; }
-}
-
-/// <summary>
-/// Create a 2D or 3D scene node value of the requested dimension.
-/// </summary>
-public sealed class GeneratorNodeCreateOptions
-{
-    /// <summary>
-    /// The scene dimension.
-    /// </summary>
-    public SceneKind Dimension { get; set; }
-
-    /// <summary>
-    /// The osu! layer.
-    /// </summary>
-    public OsbLayer? Layer { get; set; }
-
-    /// <summary>
-    /// A label for debugging.
-    /// </summary>
-    public string Name { get; set; }
-}
-
-/// <summary>
 /// A generator runtime difficulty selection request.
 /// </summary>
 public sealed class GeneratorSelectDifficultyOptions
@@ -2383,42 +2362,6 @@ public sealed class GeneratorSelectMapsetOptions
     /// The target timeline index (defaults to the active timeline).
     /// </summary>
     public int? Timeline { get; set; }
-}
-
-/// <summary>
-/// Create a 2D or 3D sprite node value of the requested dimension.
-/// </summary>
-public sealed class GeneratorSpriteCreateOptions
-{
-    /// <summary>
-    /// Whether the sprite composites additively.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The scene dimension.
-    /// </summary>
-    public SceneKind Dimension { get; set; }
-
-    /// <summary>
-    /// An optional sprite node name for generator lookups.
-    /// </summary>
-    public string Name { get; set; }
-
-    /// <summary>
-    /// The 2D anchor origin (used for `scene2d`).
-    /// </summary>
-    public OsbOrigin? Origin { get; set; }
-
-    /// <summary>
-    /// The 3D anchor origin id (used for `scene3d`).
-    /// </summary>
-    public int? Origin3d { get; set; }
-
-    /// <summary>
-    /// The sprite texture path.
-    /// </summary>
-    public string TexturePath { get; set; }
 }
 
 /// <summary>
@@ -3473,6 +3416,11 @@ public sealed class Line2dCreateOptions
     public List<double> BitmapSize { get; set; }
 
     /// <summary>
+    /// An optional line node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
     /// The line anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
@@ -3702,7 +3650,7 @@ public sealed class Node2dAddChildOptions
 public sealed class Node2dCreateOptions
 {
     /// <summary>
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -3745,7 +3693,7 @@ public sealed class Node3dAddChildOptions
 public sealed class Node3dCreateOptions
 {
     /// <summary>
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -4228,7 +4176,7 @@ public sealed class Scene2dAddTimelineOptions
 public sealed class Scene2dCreateNodeOptions
 {
     /// <summary>
-    /// The osu! layer this node writes to.
+    /// The target layer: an osu! layer assignment or a storyboard layer handle.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -4347,7 +4295,7 @@ public sealed class Scene3dTimeRangeOptions
 }
 
 /// <summary>
-/// A `Generator.createScene` request: the scene dimension and optional metadata.
+/// A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 /// </summary>
 public sealed class SceneCreateOptions
 {
@@ -4355,11 +4303,6 @@ public sealed class SceneCreateOptions
     /// An optional scene selection index.
     /// </summary>
     public int? Index { get; set; }
-
-    /// <summary>
-    /// The dimension of the empty scene.
-    /// </summary>
-    public SceneKind Kind { get; set; }
 
     /// <summary>
     /// An optional scene name for generator lookups.
@@ -4392,6 +4335,58 @@ public sealed class SimplifyOptions
     /// The maximum deviation to allow.
     /// </summary>
     public double Tolerance { get; set; }
+}
+
+/// <summary>
+/// Create a 2D sprite node value.
+/// </summary>
+public sealed class Sprite2dCreateOptions
+{
+    /// <summary>
+    /// Whether the sprite composites additively.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// An optional sprite node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The 2D anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The sprite texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
+/// Create a 3D sprite node value.
+/// </summary>
+public sealed class Sprite3dCreateOptions
+{
+    /// <summary>
+    /// Whether the sprite composites additively.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// An optional sprite node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The 3D anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// The sprite texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
 }
 
 /// <summary>
@@ -5283,6 +5278,11 @@ public sealed class Triangle2dCreateOptions
     public List<double> BitmapSize { get; set; }
 
     /// <summary>
+    /// An optional triangle node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
     /// The triangle anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
@@ -5375,7 +5375,7 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Optionally create an initial empty scene of this dimension in the world.
     /// </summary>
-    public SceneKind? Kind { get; set; }
+    public DimensionKind? Kind { get; set; }
 
     /// <summary>
     /// An optional label for the world.

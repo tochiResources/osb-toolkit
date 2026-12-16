@@ -486,12 +486,15 @@ function javaGroupExtras(): string {
 }
 
 const javaGeneratorGetterNames = new Set([
-  'getSprite',
-  'getLine',
-  'getTriangle',
-  'getMesh',
+  'getWorld',
+  'getGroup',
+  'getNode',
+  'getNode2d',
+  'getNode3d',
   'getScene',
   'getCamera',
+  'getCamera2d',
+  'getCamera3d',
 ]);
 
 function javaGeneratorGetterMethod(
@@ -502,17 +505,20 @@ function javaGeneratorGetterMethod(
   clientType: (name: string) => string = name => name
 ): string | undefined {
   if (tag !== 'Generator') return undefined;
-  if (op.name !== 'getLayer' && !javaGeneratorGetterNames.has(op.name)) return undefined;
+  if (op.name !== 'getLayer' && op.name !== 'createGroup' && !javaGeneratorGetterNames.has(op.name))
+    return undefined;
   const method = javaMethodName(op.name);
   const result = javaResult(tag, op.name, op, clientType);
   const docs = (params: { name: string; description: string }[]) =>
     javaMethodDoc(tag, op, option, params, result !== 'void');
-  if (op.name === 'getLayer') {
+  if (op.name === 'getLayer' || op.name === 'createGroup') {
     if (!option) return undefined;
+    const isGroup = op.name === 'createGroup';
+    const methodName = isGroup ? 'createGroup' : 'getLayer';
     const call = javaRequest('Generator', 'LayerHandleRequest', contract);
     return [
-      `${docs([{ name: 'name', description: 'The layer name.' }])}    public ${result} getLayer(String name) throws ApiException {
-        return getLayer(LayerHandleOptions.builder().name(name).build());
+      `${docs([{ name: 'name', description: 'The layer name.' }])}    public ${result} ${methodName}(String name) throws ApiException {
+        return ${methodName}(LayerHandleOptions.builder().name(name).build());
     }`,
       `${docs([
         { name: 'name', description: 'The layer name.' },
@@ -521,11 +527,11 @@ function javaGeneratorGetterMethod(
           description:
             'The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.',
         },
-      ])}    public ${result} getLayer(String name, OsbLayer osbLayer) throws ApiException {
-        return getLayer(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
+      ])}    public ${result} ${methodName}(String name, OsbLayer osbLayer) throws ApiException {
+        return ${methodName}(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
     }`,
-      `${docs([{ name: 'index', description: 'The layer index to look up.' }])}    public ${result} getLayer(int index) throws ApiException {
-        return getLayer(LayerHandleOptions.builder().index(index).build());
+      `${docs([{ name: 'index', description: 'The layer index to look up.' }])}    public ${result} ${methodName}(int index) throws ApiException {
+        return ${methodName}(LayerHandleOptions.builder().index(index).build());
     }`,
       `${docs([
         { name: 'index', description: 'The layer index to look up.' },
@@ -533,20 +539,28 @@ function javaGeneratorGetterMethod(
           name: 'osbLayer',
           description: 'Optional osu! layer filter that constrains the index search.',
         },
-      ])}    public ${result} getLayer(int index, OsbLayer osbLayer) throws ApiException {
-        return getLayer(LayerHandleOptions.builder().index(index).osbLayer(osbLayer).build());
+      ])}    public ${result} ${methodName}(int index, OsbLayer osbLayer) throws ApiException {
+        return ${methodName}(LayerHandleOptions.builder().index(index).osbLayer(osbLayer).build());
     }`,
-      `${docs([{ name: 'options', description: optionsDescription(option) }])}    public ${result} getLayer(LayerHandleOptions options) throws ApiException {
-        return createLayerClient(api.getLayer(${call}).getLayer());
+      ...(isGroup
+        ? [
+            `${docs([{ name: 'layer', description: 'An existing Layer client.' }])}    public ${result} ${methodName}(moe.tochi.osbtk.client.runtime.Layer layer) throws ApiException {
+        return createGroupClient(api.createGroup(new LayerHandleRequest().layerHandle(layer.handle())).getLayer());
+    }`,
+          ]
+        : []),
+      `${docs([{ name: 'options', description: optionsDescription(option) }])}    public ${result} ${methodName}(LayerHandleOptions options) throws ApiException {
+        ${isGroup ? 'LayerHandle resolved = api.getLayer(' + call + ');\n        return createGroupClient(api.createGroup(new LayerHandleRequest().layerHandle(resolved.getLayer())).getLayer());' : 'return createLayerClient(api.getLayer(' + call + ').getLayer());'}
     }`,
     ].join('\n\n');
   }
+  const noun = op.name.slice(3);
   const lookup = (paramName: string, paramType: string, mutator: string, docText: string) => {
     const call = `api.${method}(new GeneratorObjectRequest().${mutator}(${paramName}))`;
-    if (op.name === 'getSprite') {
+    if (op.name === 'getGroup') {
       return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName}) throws ApiException {
-        moe.tochi.osbtk.model.Handle handle = ${call};
-        return createSpriteClient(handle.getLayer(), handle.getSprite());
+        LayerHandle handle = ${call};
+        return createGroupClient(handle.getLayer());
     }`;
     }
     return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName}) throws ApiException {
@@ -554,8 +568,15 @@ function javaGeneratorGetterMethod(
     }`;
   };
   return [
-    lookup('index', 'int', 'index', 'The object index to look up.'),
-    lookup('name', 'String', 'name', 'The object name to look up.'),
+    ...(op.name === 'getWorld'
+      ? [
+          `${docs([])}    public ${result} ${method}() throws ApiException {
+        return api.${method}(new GeneratorObjectRequest());
+    }`,
+        ]
+      : []),
+    lookup('index', 'int', 'index', `The ${noun} index to look up.`),
+    lookup('name', 'String', 'name', `The ${noun} name to look up.`),
   ].join('\n\n');
 }
 function emitJava(contract: Contract): void {

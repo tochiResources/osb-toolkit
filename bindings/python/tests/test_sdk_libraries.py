@@ -32,7 +32,6 @@ from osbtk.client.options import (
     CreateSampleOptions,
     CreateSpriteOptions,
     EasingStretchEasingOptions,
-    GeneratorSpriteCreateOptions,
     SpriteTimeOptions,
     to_kwargs,
 )
@@ -53,7 +52,6 @@ from osbtk.models import (
     RgbaColor,
     Scene2d,
     Scene3d,
-    SceneKind,
     Sprite2d,
     Shape,
     ShapeKind,
@@ -71,24 +69,11 @@ OSU = (
 
 class SdkTestsLibraries(unittest.TestCase):
     def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
-        leaf = create_storyboard(
-            lambda generator: generator.create_sprite(
-                GeneratorSpriteCreateOptions(
-                    dimension=SceneKind.SCENE2D,
-                    texturePath="sb/2d.png",
-                    origin=OsbOrigin.CENTRE,
-                )
-            ).node2d
+        leaf = client.scene2d.create_sprite(
+            texturePath="sb/2d.png", origin=OsbOrigin.CENTRE
         )
         subtree = client.scene2d.add_child(leaf, Scene2d(root=client.scene2d.create_node(None, "root")))
-        node = create_storyboard(
-            lambda generator: generator.create_sprite(
-                GeneratorSpriteCreateOptions(
-                    dimension=SceneKind.SCENE3D,
-                    texturePath="sb/3d.png",
-                )
-            ).node3d
-        )
+        node = client.scene3d.create_sprite(texturePath="sb/3d.png")
         node.scene2d = subtree
         scene = client.scene3d.add_child(node, Scene3d(nodes=[]))
         self.assertIsNotNone(client.scene3d.time_range(scene))
