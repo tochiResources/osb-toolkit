@@ -1,8 +1,28 @@
 # Changelog
 
-## 0.10.1 (December 2026)
+## 0.11.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Refactors</summary>
+
+- Reorganize packages and generated category layouts ([#7dac124](https://github.com/tochiResources/osb-toolkit/commit/7dac124) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Release
+- Prepare packages for public publishing ([#e2fbb0c](https://github.com/tochiResources/osb-toolkit/commit/e2fbb0c) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.10.1 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -20,9 +40,6 @@
 - Centralize native package types ([#c692d80](https://github.com/tochiResources/osb-toolkit/commit/c692d80) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.10.0 (December 2026)
 
