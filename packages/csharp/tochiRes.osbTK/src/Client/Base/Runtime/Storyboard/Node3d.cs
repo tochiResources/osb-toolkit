@@ -184,6 +184,222 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    public void AnchorX() =>
+        this.AnchorX(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void AnchorX(Model.CubicBezierEasing CubicBezier) =>
+        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void AnchorX(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorX(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    public void AnchorY() =>
+        this.AnchorY(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void AnchorY(Model.CubicBezierEasing CubicBezier) =>
+        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void AnchorY(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorY(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    public void AnchorZ() =>
+        this.AnchorZ(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void AnchorZ(Model.CubicBezierEasing CubicBezier) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void AnchorZ(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorZ(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
     /// Remove all commands from the 3d node.
     /// </summary>
     /// <returns>Remove all commands from the 3d node.</returns>
@@ -858,6 +1074,78 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    public void MoveZ() =>
+        this.MoveZ(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void MoveZ(Model.CubicBezierEasing CubicBezier) =>
+        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void MoveZ(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveZ(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
     /// Append a quaternion orientation command to the 3d node.
     /// </summary>
     public void Orientation() =>
@@ -1100,6 +1388,222 @@ public abstract class Node3d : Object3d
     }
 
     /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    public void RotateX() =>
+        this.RotateX(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void RotateX(Model.CubicBezierEasing CubicBezier) =>
+        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void RotateX(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateX(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    public void RotateY() =>
+        this.RotateY(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void RotateY(Model.CubicBezierEasing CubicBezier) =>
+        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void RotateY(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateY(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    public void RotateZ() =>
+        this.RotateZ(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void RotateZ(Model.CubicBezierEasing CubicBezier) =>
+        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void RotateZ(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateZ(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
     /// Sample the 3d node's X rotation at a time.
     /// </summary>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -1286,6 +1790,222 @@ public abstract class Node3d : Object3d
     public void ScaleVec(Node3dVectorCommandOptions options)
     {
         (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleVec(new Model.Node3dVectorCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    public void ScaleX() =>
+        this.ScaleX(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void ScaleX(Model.CubicBezierEasing CubicBezier) =>
+        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void ScaleX(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleX(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    public void ScaleY() =>
+        this.ScaleY(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void ScaleY(Model.CubicBezierEasing CubicBezier) =>
+        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void ScaleY(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleY(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    public void ScaleZ() =>
+        this.ScaleZ(new Node3dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    public void ScaleZ(Model.CubicBezierEasing CubicBezier) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="End">The ending scalar value.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 3D node.</param>
+    public void ScaleZ(Node3dScalarCommandOptions options)
+    {
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleZ(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>

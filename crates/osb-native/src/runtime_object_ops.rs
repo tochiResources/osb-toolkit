@@ -2141,6 +2141,11 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
             "Node2d" | "Node3d",
             "move" | "moveX" | "moveY" | "scale" | "scaleVec" | "rotate" | "anchor" | "parameter"
             | "additive" | "flipH" | "flipV",
+        )
+        | (
+            "Node3d",
+            "moveZ" | "scaleX" | "scaleY" | "scaleZ" | "rotateX" | "rotateY" | "rotateZ"
+            | "anchorX" | "anchorY" | "anchorZ",
         ) => Some(to_json(&osb_api::OkResult { ok: true })),
         ("Camera2d" | "Camera3d", "dofAt" | "lodAt") => {
             let distance = value.get("distance").and_then(Value::as_f64).unwrap_or(0.0);

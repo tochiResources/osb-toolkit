@@ -90,6 +90,66 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
+        /// Append an X-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AnchorX(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append an X-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a Y-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AnchorY(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append a Y-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a Z-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AnchorZ(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append a Z-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
         /// Append a parameter command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -410,6 +470,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Append a Z-axis move command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis move command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult MoveZ(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append a Z-axis move command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis move command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
         /// Append a quaternion orientation command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -465,6 +545,66 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Append a rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append an X-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult RotateX(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append an X-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a Y-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult RotateY(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append a Y-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a Z-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult RotateZ(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append a Z-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis rotation command to the 3d node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
@@ -608,6 +748,66 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dVectorCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append an X-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult ScaleX(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append an X-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a Y-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult ScaleY(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append a Y-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a Z-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult ScaleZ(Node3dScalarCommandRequest node3dScalarCommandRequest);
+
+        /// <summary>
+        /// Append a Z-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
         /// Update the 3d node&#39;s initial state and return its information.
@@ -924,6 +1124,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        /// <summary>
+        /// Append an X-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AnchorXAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append an X-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a Y-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AnchorYAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a Y-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a Z-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AnchorZAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a Z-axis anchor command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis anchor command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
         /// Append a parameter command to the 3d node.
         /// </summary>
@@ -1277,6 +1543,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Append a Z-axis move command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis move command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> MoveZAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a Z-axis move command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis move command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
         /// Append a quaternion orientation command to the 3d node.
         /// </summary>
         /// <remarks>
@@ -1337,6 +1625,72 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Append a rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append an X-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> RotateXAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append an X-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a Y-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> RotateYAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a Y-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a Z-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis rotation command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> RotateZAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a Z-axis rotation command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis rotation command to the 3d node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dScalarCommandRequest"></param>
@@ -1494,6 +1848,72 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dVectorCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append an X-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> ScaleXAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append an X-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append an X-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a Y-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> ScaleYAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a Y-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Y-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a Z-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> ScaleZAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a Z-axis scale command to the 3d node.
+        /// </summary>
+        /// <remarks>
+        /// Append a Z-axis scale command to the 3d node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
@@ -2318,6 +2738,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AnchorAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append an X-axis anchor command to the 3d node. Append an X-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AnchorX(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AnchorXWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append an X-axis anchor command to the 3d node. Append an X-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AnchorXWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->AnchorX");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.anchorX", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append an X-axis anchor command to the 3d node. Append an X-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AnchorXAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AnchorXWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append an X-axis anchor command to the 3d node. Append an X-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AnchorXWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->AnchorX");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.anchorX", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Y-axis anchor command to the 3d node. Append a Y-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AnchorY(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AnchorYWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Y-axis anchor command to the 3d node. Append a Y-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AnchorYWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->AnchorY");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.anchorY", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Y-axis anchor command to the 3d node. Append a Y-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AnchorYAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AnchorYWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Y-axis anchor command to the 3d node. Append a Y-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AnchorYWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->AnchorY");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.anchorY", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Z-axis anchor command to the 3d node. Append a Z-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AnchorZ(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AnchorZWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Z-axis anchor command to the 3d node. Append a Z-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AnchorZWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->AnchorZ");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.anchorZ", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Z-axis anchor command to the 3d node. Append a Z-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AnchorZAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AnchorZWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Z-axis anchor command to the 3d node. Append a Z-axis anchor command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AnchorZWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->AnchorZ");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.anchorZ", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorZ", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4197,6 +4968,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Append a Z-axis move command to the 3d node. Append a Z-axis move command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult MoveZ(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _MoveZWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Z-axis move command to the 3d node. Append a Z-axis move command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _MoveZWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->MoveZ");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.moveZ", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Z-axis move command to the 3d node. Append a Z-axis move command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> MoveZAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _MoveZWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Z-axis move command to the 3d node. Append a Z-axis move command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _MoveZWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->MoveZ");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.moveZ", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MoveZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append a quaternion orientation command to the 3d node. Append a quaternion orientation command to the 3d node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4541,6 +5429,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Rotate", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append an X-axis rotation command to the 3d node. Append an X-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult RotateX(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _RotateXWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append an X-axis rotation command to the 3d node. Append an X-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _RotateXWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->RotateX");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.rotateX", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append an X-axis rotation command to the 3d node. Append an X-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> RotateXAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _RotateXWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append an X-axis rotation command to the 3d node. Append an X-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _RotateXWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->RotateX");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.rotateX", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Y-axis rotation command to the 3d node. Append a Y-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult RotateY(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _RotateYWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Y-axis rotation command to the 3d node. Append a Y-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _RotateYWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->RotateY");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.rotateY", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Y-axis rotation command to the 3d node. Append a Y-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> RotateYAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _RotateYWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Y-axis rotation command to the 3d node. Append a Y-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _RotateYWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->RotateY");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.rotateY", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Z-axis rotation command to the 3d node. Append a Z-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult RotateZ(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _RotateZWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Z-axis rotation command to the 3d node. Append a Z-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _RotateZWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->RotateZ");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.rotateZ", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Z-axis rotation command to the 3d node. Append a Z-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> RotateZAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _RotateZWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Z-axis rotation command to the 3d node. Append a Z-axis rotation command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _RotateZWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->RotateZ");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.rotateZ", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotateZ", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -5360,6 +6599,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleVec", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append an X-axis scale command to the 3d node. Append an X-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult ScaleX(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _ScaleXWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append an X-axis scale command to the 3d node. Append an X-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _ScaleXWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->ScaleX");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.scaleX", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append an X-axis scale command to the 3d node. Append an X-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> ScaleXAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _ScaleXWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append an X-axis scale command to the 3d node. Append an X-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _ScaleXWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->ScaleX");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.scaleX", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleX", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Y-axis scale command to the 3d node. Append a Y-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult ScaleY(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _ScaleYWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Y-axis scale command to the 3d node. Append a Y-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _ScaleYWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->ScaleY");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.scaleY", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Y-axis scale command to the 3d node. Append a Y-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> ScaleYAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _ScaleYWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Y-axis scale command to the 3d node. Append a Y-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _ScaleYWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->ScaleY");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.scaleY", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleY", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Z-axis scale command to the 3d node. Append a Z-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult ScaleZ(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _ScaleZWithHttpInfo(node3dScalarCommandRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Z-axis scale command to the 3d node. Append a Z-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _ScaleZWithHttpInfo(Node3dScalarCommandRequest node3dScalarCommandRequest)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->ScaleZ");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Node3d.scaleZ", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleZ", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a Z-axis scale command to the 3d node. Append a Z-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> ScaleZAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _ScaleZWithHttpInfoAsync(node3dScalarCommandRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a Z-axis scale command to the 3d node. Append a Z-axis scale command to the 3d node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="node3dScalarCommandRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _ScaleZWithHttpInfoAsync(Node3dScalarCommandRequest node3dScalarCommandRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'node3dScalarCommandRequest' is set
+            if (node3dScalarCommandRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'node3dScalarCommandRequest' when calling Node3dAPI->ScaleZ");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = node3dScalarCommandRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Node3d.scaleZ", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleZ", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

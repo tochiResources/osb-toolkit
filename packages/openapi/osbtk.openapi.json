@@ -43341,6 +43341,105 @@
         "summary": "Sample the 3d node's local anchor at a time."
       }
     },
+    "/runtime/Node3d.anchorX": {
+      "post": {
+        "description": "Append an X-axis anchor command to the 3d node.",
+        "operationId": "Node3d.anchorX",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append an X-axis anchor command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append an X-axis anchor command to the 3d node."
+      }
+    },
+    "/runtime/Node3d.anchorY": {
+      "post": {
+        "description": "Append a Y-axis anchor command to the 3d node.",
+        "operationId": "Node3d.anchorY",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append a Y-axis anchor command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append a Y-axis anchor command to the 3d node."
+      }
+    },
+    "/runtime/Node3d.anchorZ": {
+      "post": {
+        "description": "Append a Z-axis anchor command to the 3d node.",
+        "operationId": "Node3d.anchorZ",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append a Z-axis anchor command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append a Z-axis anchor command to the 3d node."
+      }
+    },
     "/runtime/Node3d.clearAllCommands": {
       "post": {
         "description": "Remove all commands from the 3d node.",
@@ -43836,6 +43935,39 @@
         "summary": "Append a vertical move command to the 3d node."
       }
     },
+    "/runtime/Node3d.moveZ": {
+      "post": {
+        "description": "Append a Z-axis move command to the 3d node.",
+        "operationId": "Node3d.moveZ",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append a Z-axis move command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append a Z-axis move command to the 3d node."
+      }
+    },
     "/runtime/Node3d.orientation": {
       "post": {
         "description": "Append a quaternion orientation command to the 3d node.",
@@ -43966,6 +44098,105 @@
         ],
         "x-osbtk-runtime": true,
         "summary": "Append a rotation command to the 3d node."
+      }
+    },
+    "/runtime/Node3d.rotateX": {
+      "post": {
+        "description": "Append an X-axis rotation command to the 3d node.",
+        "operationId": "Node3d.rotateX",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append an X-axis rotation command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append an X-axis rotation command to the 3d node."
+      }
+    },
+    "/runtime/Node3d.rotateY": {
+      "post": {
+        "description": "Append a Y-axis rotation command to the 3d node.",
+        "operationId": "Node3d.rotateY",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append a Y-axis rotation command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append a Y-axis rotation command to the 3d node."
+      }
+    },
+    "/runtime/Node3d.rotateZ": {
+      "post": {
+        "description": "Append a Z-axis rotation command to the 3d node.",
+        "operationId": "Node3d.rotateZ",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append a Z-axis rotation command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append a Z-axis rotation command to the 3d node."
       }
     },
     "/runtime/Node3d.rotationAt": {
@@ -44197,6 +44428,105 @@
         ],
         "x-osbtk-runtime": true,
         "summary": "Append a per-axis scale command to the 3d node."
+      }
+    },
+    "/runtime/Node3d.scaleX": {
+      "post": {
+        "description": "Append an X-axis scale command to the 3d node.",
+        "operationId": "Node3d.scaleX",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append an X-axis scale command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append an X-axis scale command to the 3d node."
+      }
+    },
+    "/runtime/Node3d.scaleY": {
+      "post": {
+        "description": "Append a Y-axis scale command to the 3d node.",
+        "operationId": "Node3d.scaleY",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append a Y-axis scale command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append a Y-axis scale command to the 3d node."
+      }
+    },
+    "/runtime/Node3d.scaleZ": {
+      "post": {
+        "description": "Append a Z-axis scale command to the 3d node.",
+        "operationId": "Node3d.scaleZ",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Node3dScalarCommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "Append a Z-axis scale command to the 3d node."
+          }
+        },
+        "tags": [
+          "Node3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Append a Z-axis scale command to the 3d node."
       }
     },
     "/runtime/Node3d.setInitialState": {

@@ -1272,6 +1272,78 @@ public:
     /// Append an anchor command to the 3d node.
     void anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<double> start_time);
 
+    /// Append an X-axis anchor command to the 3d node.
+    void anchor_x(const Node3dScalarCommandOptions& options);
+
+    /// Append an X-axis anchor command to the 3d node.
+    void anchor_x();
+
+    /// Append an X-axis anchor command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void anchor_x(T&& value);
+
+    /// Append an X-axis anchor command to the 3d node.
+    void anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append an X-axis anchor command to the 3d node.
+    void anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append an X-axis anchor command to the 3d node.
+    void anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append an X-axis anchor command to the 3d node.
+    void anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append an X-axis anchor command to the 3d node.
+    void anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
+    /// Append a Y-axis anchor command to the 3d node.
+    void anchor_y(const Node3dScalarCommandOptions& options);
+
+    /// Append a Y-axis anchor command to the 3d node.
+    void anchor_y();
+
+    /// Append a Y-axis anchor command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void anchor_y(T&& value);
+
+    /// Append a Y-axis anchor command to the 3d node.
+    void anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append a Y-axis anchor command to the 3d node.
+    void anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append a Y-axis anchor command to the 3d node.
+    void anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append a Y-axis anchor command to the 3d node.
+    void anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append a Y-axis anchor command to the 3d node.
+    void anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
+    /// Append a Z-axis anchor command to the 3d node.
+    void anchor_z(const Node3dScalarCommandOptions& options);
+
+    /// Append a Z-axis anchor command to the 3d node.
+    void anchor_z();
+
+    /// Append a Z-axis anchor command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void anchor_z(T&& value);
+
+    /// Append a Z-axis anchor command to the 3d node.
+    void anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append a Z-axis anchor command to the 3d node.
+    void anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append a Z-axis anchor command to the 3d node.
+    void anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append a Z-axis anchor command to the 3d node.
+    void anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append a Z-axis anchor command to the 3d node.
+    void anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
     /// Remove all commands from the 3d node.
     bool clear_all_commands(const Node3dClearOptions& options);
 
@@ -1497,6 +1569,30 @@ public:
     /// Append a vertical move command to the 3d node.
     void move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
 
+    /// Append a Z-axis move command to the 3d node.
+    void move_z(const Node3dScalarCommandOptions& options);
+
+    /// Append a Z-axis move command to the 3d node.
+    void move_z();
+
+    /// Append a Z-axis move command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void move_z(T&& value);
+
+    /// Append a Z-axis move command to the 3d node.
+    void move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append a Z-axis move command to the 3d node.
+    void move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append a Z-axis move command to the 3d node.
+    void move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append a Z-axis move command to the 3d node.
+    void move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append a Z-axis move command to the 3d node.
+    void move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
     /// Append a quaternion orientation command to the 3d node.
     void orientation(const Node3dOrientationOptions& options);
 
@@ -1575,6 +1671,78 @@ public:
     /// Append a rotation command to the 3d node.
     void rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
 
+    /// Append an X-axis rotation command to the 3d node.
+    void rotate_x(const Node3dScalarCommandOptions& options);
+
+    /// Append an X-axis rotation command to the 3d node.
+    void rotate_x();
+
+    /// Append an X-axis rotation command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void rotate_x(T&& value);
+
+    /// Append an X-axis rotation command to the 3d node.
+    void rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append an X-axis rotation command to the 3d node.
+    void rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append an X-axis rotation command to the 3d node.
+    void rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append an X-axis rotation command to the 3d node.
+    void rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append an X-axis rotation command to the 3d node.
+    void rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
+    /// Append a Y-axis rotation command to the 3d node.
+    void rotate_y(const Node3dScalarCommandOptions& options);
+
+    /// Append a Y-axis rotation command to the 3d node.
+    void rotate_y();
+
+    /// Append a Y-axis rotation command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void rotate_y(T&& value);
+
+    /// Append a Y-axis rotation command to the 3d node.
+    void rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append a Y-axis rotation command to the 3d node.
+    void rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append a Y-axis rotation command to the 3d node.
+    void rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append a Y-axis rotation command to the 3d node.
+    void rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append a Y-axis rotation command to the 3d node.
+    void rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
+    /// Append a Z-axis rotation command to the 3d node.
+    void rotate_z(const Node3dScalarCommandOptions& options);
+
+    /// Append a Z-axis rotation command to the 3d node.
+    void rotate_z();
+
+    /// Append a Z-axis rotation command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void rotate_z(T&& value);
+
+    /// Append a Z-axis rotation command to the 3d node.
+    void rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append a Z-axis rotation command to the 3d node.
+    void rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append a Z-axis rotation command to the 3d node.
+    void rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append a Z-axis rotation command to the 3d node.
+    void rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append a Z-axis rotation command to the 3d node.
+    void rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
     /// Sample the 3d node's X rotation at a time.
     double rotation_x_at(const Object3dTimeOptions& options);
 
@@ -1640,6 +1808,78 @@ public:
 
     /// Append a per-axis scale command to the 3d node.
     void scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<double> start_time);
+
+    /// Append an X-axis scale command to the 3d node.
+    void scale_x(const Node3dScalarCommandOptions& options);
+
+    /// Append an X-axis scale command to the 3d node.
+    void scale_x();
+
+    /// Append an X-axis scale command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void scale_x(T&& value);
+
+    /// Append an X-axis scale command to the 3d node.
+    void scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append an X-axis scale command to the 3d node.
+    void scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append an X-axis scale command to the 3d node.
+    void scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append an X-axis scale command to the 3d node.
+    void scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append an X-axis scale command to the 3d node.
+    void scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
+    /// Append a Y-axis scale command to the 3d node.
+    void scale_y(const Node3dScalarCommandOptions& options);
+
+    /// Append a Y-axis scale command to the 3d node.
+    void scale_y();
+
+    /// Append a Y-axis scale command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void scale_y(T&& value);
+
+    /// Append a Y-axis scale command to the 3d node.
+    void scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append a Y-axis scale command to the 3d node.
+    void scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append a Y-axis scale command to the 3d node.
+    void scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append a Y-axis scale command to the 3d node.
+    void scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append a Y-axis scale command to the 3d node.
+    void scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
+
+    /// Append a Z-axis scale command to the 3d node.
+    void scale_z(const Node3dScalarCommandOptions& options);
+
+    /// Append a Z-axis scale command to the 3d node.
+    void scale_z();
+
+    /// Append a Z-axis scale command to the 3d node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int> = 0> void scale_z(T&& value);
+
+    /// Append a Z-axis scale command to the 3d node.
+    void scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing);
+
+    /// Append a Z-axis scale command to the 3d node.
+    void scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end);
+
+    /// Append a Z-axis scale command to the 3d node.
+    void scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time);
+
+    /// Append a Z-axis scale command to the 3d node.
+    void scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start);
+
+    /// Append a Z-axis scale command to the 3d node.
+    void scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time);
 
     /// Update the 3d node's initial state and return its information.
     Json set_initial_state(const Object3dConfigureOptions& options);

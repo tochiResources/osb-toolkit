@@ -83,6 +83,90 @@ An active-state query for a 3D object.
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
 
+### `anchorX`
+
+Append an X-axis anchor command to the 3d node.
+
+```ts
+anchorX(): void
+anchorX(cubicBezier: CubicBezierEasing | null): void
+anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+anchorX(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
+### `anchorY`
+
+Append a Y-axis anchor command to the 3d node.
+
+```ts
+anchorY(): void
+anchorY(cubicBezier: CubicBezierEasing | null): void
+anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+anchorY(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
+### `anchorZ`
+
+Append a Z-axis anchor command to the 3d node.
+
+```ts
+anchorZ(): void
+anchorZ(cubicBezier: CubicBezierEasing | null): void
+anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+anchorZ(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
 ### `clearAllCommands`
 
 Remove all commands from the 3d node.
@@ -456,6 +540,34 @@ A scalar command request for a 3D node.
 | `start` | `number` | no | The starting scalar value. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
 
+### `moveZ`
+
+Append a Z-axis move command to the 3d node.
+
+```ts
+moveZ(): void
+moveZ(cubicBezier: CubicBezierEasing | null): void
+moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+moveZ(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
 ### `orientation`
 
 Append a quaternion orientation command to the 3d node.
@@ -546,6 +658,90 @@ rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTi
 rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
 rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
 rotate(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
+### `rotateX`
+
+Append an X-axis rotation command to the 3d node.
+
+```ts
+rotateX(): void
+rotateX(cubicBezier: CubicBezierEasing | null): void
+rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+rotateX(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
+### `rotateY`
+
+Append a Y-axis rotation command to the 3d node.
+
+```ts
+rotateY(): void
+rotateY(cubicBezier: CubicBezierEasing | null): void
+rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+rotateY(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
+### `rotateZ`
+
+Append a Z-axis rotation command to the 3d node.
+
+```ts
+rotateZ(): void
+rotateZ(cubicBezier: CubicBezierEasing | null): void
+rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+rotateZ(options: Node3dScalarCommandOptions): void
 ```
 
 **Options — `Node3dScalarCommandOptions`**
@@ -700,6 +896,90 @@ A vector command request for a 3D node.
 | `end` | `Vector3` | no | The ending vector value. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Vector3` | no | The starting vector value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
+### `scaleX`
+
+Append an X-axis scale command to the 3d node.
+
+```ts
+scaleX(): void
+scaleX(cubicBezier: CubicBezierEasing | null): void
+scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+scaleX(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
+### `scaleY`
+
+Append a Y-axis scale command to the 3d node.
+
+```ts
+scaleY(): void
+scaleY(cubicBezier: CubicBezierEasing | null): void
+scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+scaleY(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+
+### `scaleZ`
+
+Append a Z-axis scale command to the 3d node.
+
+```ts
+scaleZ(): void
+scaleZ(cubicBezier: CubicBezierEasing | null): void
+scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing): void
+scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
+scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
+scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
+scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+scaleZ(options: Node3dScalarCommandOptions): void
+```
+
+**Options — `Node3dScalarCommandOptions`**
+
+A scalar command request for a 3D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
+| `easing` | `Easing` | no | The easing function. |
+| `end` | `number` | no | The ending scalar value. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
 
 ### `setInitialState`

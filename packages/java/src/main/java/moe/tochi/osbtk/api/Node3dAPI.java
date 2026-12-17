@@ -476,6 +476,387 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for anchorX
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.anchorX";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorXValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling anchorX(Async)");
+        }
+
+        return anchorXCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     * Append an X-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult anchorX(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _anchorXWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     * Append an X-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _anchorXWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorXValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node. (asynchronously)
+     * Append an X-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorXValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorY
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.anchorY";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorYValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling anchorY(Async)");
+        }
+
+        return anchorYCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     * Append a Y-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult anchorY(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _anchorYWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     * Append a Y-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _anchorYWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorYValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node. (asynchronously)
+     * Append a Y-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorYValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorZ
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorZCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.anchorZ";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorZValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling anchorZ(Async)");
+        }
+
+        return anchorZCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     * Append a Z-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult anchorZ(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _anchorZWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     * Append a Z-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _anchorZWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorZValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node. (asynchronously)
+     * Append a Z-axis anchor command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis anchor command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorZAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorZValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for clearAllCommands
      * @param node3dClearRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2381,6 +2762,133 @@ public class Node3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for moveZ
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis move command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveZCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.moveZ";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call moveZValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling moveZ(Async)");
+        }
+
+        return moveZCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     * Append a Z-axis move command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis move command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult moveZ(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _moveZWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     * Append a Z-axis move command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis move command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _moveZWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveZValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node. (asynchronously)
+     * Append a Z-axis move command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis move command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call moveZAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = moveZValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for orientation
      * @param node3dOrientationRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2884,6 +3392,387 @@ public class Node3dAPI {
     public okhttp3.Call rotateAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = rotateValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateX
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateXCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.rotateX";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateXValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling rotateX(Async)");
+        }
+
+        return rotateXCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     * Append an X-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult rotateX(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _rotateXWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     * Append an X-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _rotateXWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateXValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node. (asynchronously)
+     * Append an X-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateXAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateXValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateY
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateYCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.rotateY";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateYValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling rotateY(Async)");
+        }
+
+        return rotateYCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     * Append a Y-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult rotateY(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _rotateYWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     * Append a Y-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _rotateYWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateYValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node. (asynchronously)
+     * Append a Y-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateYAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateYValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateZ
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateZCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.rotateZ";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateZValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling rotateZ(Async)");
+        }
+
+        return rotateZCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     * Append a Z-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult rotateZ(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _rotateZWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     * Append a Z-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _rotateZWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateZValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node. (asynchronously)
+     * Append a Z-axis rotation command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis rotation command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateZAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateZValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3773,6 +4662,387 @@ public class Node3dAPI {
     public okhttp3.Call scaleVecAsync(@javax.annotation.Nonnull Node3dVectorCommandRequest node3dVectorCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = scaleVecValidateBeforeCall(node3dVectorCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleX
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleXCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.scaleX";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleXValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling scaleX(Async)");
+        }
+
+        return scaleXCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     * Append an X-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult scaleX(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _scaleXWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     * Append an X-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _scaleXWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleXValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node. (asynchronously)
+     * Append an X-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleXAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleXValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleY
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.scaleY";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleYValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling scaleY(Async)");
+        }
+
+        return scaleYCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     * Append a Y-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult scaleY(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _scaleYWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     * Append a Y-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _scaleYWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleYValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node. (asynchronously)
+     * Append a Y-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleYValidateBeforeCall(node3dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleZ
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleZCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node3d.scaleZ";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleZValidateBeforeCall(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dScalarCommandRequest' is set
+        if (node3dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dScalarCommandRequest' when calling scaleZ(Async)");
+        }
+
+        return scaleZCall(node3dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     * Append a Z-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult scaleZ(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _scaleZWithHttpInfo(node3dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     * Append a Z-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _scaleZWithHttpInfo(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleZValidateBeforeCall(node3dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node. (asynchronously)
+     * Append a Z-axis scale command to the 3d node.
+     * @param node3dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Z-axis scale command to the 3d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleZAsync(@javax.annotation.Nonnull Node3dScalarCommandRequest node3dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleZValidateBeforeCall(node3dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

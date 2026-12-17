@@ -150,6 +150,27 @@ export interface ApiNode3dAPIAnchorAtRequest {
     object3dTimeRequest: Object3dTimeRequest;
 }
 
+export interface ApiNode3dAPIAnchorXRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIAnchorYRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIAnchorZRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
 export interface ApiNode3dAPIClearAllCommandsRequest {
     /**
      * 
@@ -255,6 +276,13 @@ export interface ApiNode3dAPIMoveYRequest {
     node3dScalarCommandRequest: Node3dScalarCommandRequest;
 }
 
+export interface ApiNode3dAPIMoveZRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
 export interface ApiNode3dAPIOrientationRequest {
     /**
      * 
@@ -277,6 +305,27 @@ export interface ApiNode3dAPIPositionAtRequest {
 }
 
 export interface ApiNode3dAPIRotateRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIRotateXRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIRotateYRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIRotateZRequest {
     /**
      * 
      */
@@ -330,6 +379,27 @@ export interface ApiNode3dAPIScaleVecRequest {
      * 
      */
     node3dVectorCommandRequest: Node3dVectorCommandRequest;
+}
+
+export interface ApiNode3dAPIScaleXRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIScaleYRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
+}
+
+export interface ApiNode3dAPIScaleZRequest {
+    /**
+     * 
+     */
+    node3dScalarCommandRequest: Node3dScalarCommandRequest;
 }
 
 export interface ApiNode3dAPISetInitialStateRequest {
@@ -565,6 +635,153 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async anchorAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._anchorAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorX without sending the request
+     */
+    protected async _anchorXRequestOpts(requestParameters: ApiNode3dAPIAnchorXRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling anchorX().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.anchorX`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     * Append an X-axis anchor command to the 3d node.
+     */
+    protected async _anchorXRaw(requestParameters: ApiNode3dAPIAnchorXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._anchorXRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     * Append an X-axis anchor command to the 3d node.
+     */
+    async anchorX(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._anchorXRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorY without sending the request
+     */
+    protected async _anchorYRequestOpts(requestParameters: ApiNode3dAPIAnchorYRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling anchorY().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.anchorY`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     * Append a Y-axis anchor command to the 3d node.
+     */
+    protected async _anchorYRaw(requestParameters: ApiNode3dAPIAnchorYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._anchorYRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     * Append a Y-axis anchor command to the 3d node.
+     */
+    async anchorY(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._anchorYRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorZ without sending the request
+     */
+    protected async _anchorZRequestOpts(requestParameters: ApiNode3dAPIAnchorZRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling anchorZ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.anchorZ`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     * Append a Z-axis anchor command to the 3d node.
+     */
+    protected async _anchorZRaw(requestParameters: ApiNode3dAPIAnchorZRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._anchorZRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     * Append a Z-axis anchor command to the 3d node.
+     */
+    async anchorZ(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._anchorZRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1304,6 +1521,55 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for moveZ without sending the request
+     */
+    protected async _moveZRequestOpts(requestParameters: ApiNode3dAPIMoveZRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling moveZ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.moveZ`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     * Append a Z-axis move command to the 3d node.
+     */
+    protected async _moveZRaw(requestParameters: ApiNode3dAPIMoveZRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._moveZRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     * Append a Z-axis move command to the 3d node.
+     */
+    async moveZ(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._moveZRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for orientation without sending the request
      */
     protected async _orientationRequestOpts(requestParameters: ApiNode3dAPIOrientationRequest): Promise<runtime.RequestOpts> {
@@ -1496,6 +1762,153 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async rotate(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._rotateRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateX without sending the request
+     */
+    protected async _rotateXRequestOpts(requestParameters: ApiNode3dAPIRotateXRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling rotateX().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.rotateX`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     * Append an X-axis rotation command to the 3d node.
+     */
+    protected async _rotateXRaw(requestParameters: ApiNode3dAPIRotateXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._rotateXRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     * Append an X-axis rotation command to the 3d node.
+     */
+    async rotateX(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._rotateXRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateY without sending the request
+     */
+    protected async _rotateYRequestOpts(requestParameters: ApiNode3dAPIRotateYRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling rotateY().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.rotateY`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     * Append a Y-axis rotation command to the 3d node.
+     */
+    protected async _rotateYRaw(requestParameters: ApiNode3dAPIRotateYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._rotateYRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     * Append a Y-axis rotation command to the 3d node.
+     */
+    async rotateY(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._rotateYRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateZ without sending the request
+     */
+    protected async _rotateZRequestOpts(requestParameters: ApiNode3dAPIRotateZRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling rotateZ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.rotateZ`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     * Append a Z-axis rotation command to the 3d node.
+     */
+    protected async _rotateZRaw(requestParameters: ApiNode3dAPIRotateZRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._rotateZRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     * Append a Z-axis rotation command to the 3d node.
+     */
+    async rotateZ(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._rotateZRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1839,6 +2252,153 @@ export class Node3dAPI extends runtime.BaseAPI {
      */
     async scaleVec(node3dVectorCommandRequest: Node3dVectorCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._scaleVecRaw({ node3dVectorCommandRequest: node3dVectorCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleX without sending the request
+     */
+    protected async _scaleXRequestOpts(requestParameters: ApiNode3dAPIScaleXRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling scaleX().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.scaleX`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     * Append an X-axis scale command to the 3d node.
+     */
+    protected async _scaleXRaw(requestParameters: ApiNode3dAPIScaleXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._scaleXRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     * Append an X-axis scale command to the 3d node.
+     */
+    async scaleX(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._scaleXRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleY without sending the request
+     */
+    protected async _scaleYRequestOpts(requestParameters: ApiNode3dAPIScaleYRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling scaleY().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.scaleY`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     * Append a Y-axis scale command to the 3d node.
+     */
+    protected async _scaleYRaw(requestParameters: ApiNode3dAPIScaleYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._scaleYRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     * Append a Y-axis scale command to the 3d node.
+     */
+    async scaleY(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._scaleYRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleZ without sending the request
+     */
+    protected async _scaleZRequestOpts(requestParameters: ApiNode3dAPIScaleZRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dScalarCommandRequest',
+                'Required parameter "node3dScalarCommandRequest" was null or undefined when calling scaleZ().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node3d.scaleZ`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dScalarCommandRequestToJSON(requestParameters['node3dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     * Append a Z-axis scale command to the 3d node.
+     */
+    protected async _scaleZRaw(requestParameters: ApiNode3dAPIScaleZRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._scaleZRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     * Append a Z-axis scale command to the 3d node.
+     */
+    async scaleZ(node3dScalarCommandRequest: Node3dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._scaleZRaw({ node3dScalarCommandRequest: node3dScalarCommandRequest }, initOverrides);
         return await response.value();
     }
 

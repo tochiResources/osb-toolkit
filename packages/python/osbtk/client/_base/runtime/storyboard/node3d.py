@@ -345,6 +345,357 @@ class Node3d(Object3dBase, ABC):
         Node3dAPI(self._configuration).anchor(Node3dVectorCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
+    def anchor_x(self) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, options: Node3dScalarCommandOptions) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    def anchor_x(self, *args: object, **kwargs: object) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).anchor_x(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
+    def anchor_y(self) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, options: Node3dScalarCommandOptions) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    def anchor_y(self, *args: object, **kwargs: object) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).anchor_y(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
+    def anchor_z(self) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, options: Node3dScalarCommandOptions) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    def anchor_z(self, *args: object, **kwargs: object) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).anchor_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
     def clear_all_commands(self) -> bool:
         """Remove all commands from the 3d node.
 
@@ -1428,6 +1779,123 @@ class Node3d(Object3dBase, ABC):
         Node3dAPI(self._configuration).move_y(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
+    def move_z(self) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, options: Node3dScalarCommandOptions) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    def move_z(self, *args: object, **kwargs: object) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).move_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
     def orientation(self) -> None:
         """Append a quaternion orientation command to the 3d node.
 
@@ -1815,6 +2283,357 @@ class Node3d(Object3dBase, ABC):
         Node3dAPI(self._configuration).rotate(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
+    def rotate_x(self) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, options: Node3dScalarCommandOptions) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    def rotate_x(self, *args: object, **kwargs: object) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).rotate_x(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
+    def rotate_y(self) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, options: Node3dScalarCommandOptions) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    def rotate_y(self, *args: object, **kwargs: object) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).rotate_y(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
+    def rotate_z(self) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, options: Node3dScalarCommandOptions) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    def rotate_z(self, *args: object, **kwargs: object) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).rotate_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
     def rotation_x_at(self, time: float) -> float:
         """Sample the 3d node's X rotation at a time.
 
@@ -2146,6 +2965,357 @@ class Node3d(Object3dBase, ABC):
         """
         options = args[0] if args and isinstance(args[0], Node3dVectorCommandOptions) else Node3dVectorCommandOptions(*args, **kwargs)
         Node3dAPI(self._configuration).scale_vec(Node3dVectorCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
+    def scale_x(self) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, options: Node3dScalarCommandOptions) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    def scale_x(self, *args: object, **kwargs: object) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).scale_x(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
+    def scale_y(self) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, options: Node3dScalarCommandOptions) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    def scale_y(self, *args: object, **kwargs: object) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).scale_y(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+
+    @overload
+    def scale_z(self) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            cubicBezier: An optional cubic-bezier easing.
+            easing: The easing function.
+            end: The ending scalar value.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, options: Node3dScalarCommandOptions) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            options: A scalar command request for a 3D node.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    def scale_z(self, *args: object, **kwargs: object) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        Node3dAPI(self._configuration).scale_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
     def set_initial_state(self) -> Node3dInfo:

@@ -14543,6 +14543,48 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Append an X-axis anchor command to the 3d node.
+    fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.anchorX"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Y-axis anchor command to the 3d node.
+    fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.anchorY"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Z-axis anchor command to the 3d node.
+    fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.anchorZ"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
     /// Remove all commands from the 3d node.
     fn clear_all_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
         let options: Node3dClearOptions = options.into();
@@ -14755,6 +14797,20 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Append a Z-axis move command to the 3d node.
+    fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.moveZ"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
     /// Append a quaternion orientation command to the 3d node.
     fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         let options: Node3dOrientationOptions = options.into();
@@ -14792,6 +14848,48 @@ pub trait Node3dOps: Object3dOps {
         };
         request.insert("object".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Node3d.rotate"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append an X-axis rotation command to the 3d node.
+    fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotateX"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Y-axis rotation command to the 3d node.
+    fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotateY"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Z-axis rotation command to the 3d node.
+    fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotateZ"));
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -14874,6 +14972,48 @@ pub trait Node3dOps: Object3dOps {
         };
         request.insert("object".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Node3d.scaleVec"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append an X-axis scale command to the 3d node.
+    fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleX"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Y-axis scale command to the 3d node.
+    fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleY"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Z-axis scale command to the 3d node.
+    fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleZ"));
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -18116,6 +18256,21 @@ impl Animation3d {
         <Self as Node3dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 3d node.
+    pub fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 3d node.
+    pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_y(self, options)
+    }
+
+    /// Append a Z-axis anchor command to the 3d node.
+    pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_z(self, options)
+    }
+
     /// Remove all commands from the 3d node.
     pub fn clear_all_commands(
         &self,
@@ -18187,6 +18342,11 @@ impl Animation3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Append a Z-axis move command to the 3d node.
+    pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_z(self, options)
+    }
+
     /// Append a quaternion orientation command to the 3d node.
     pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::orientation(self, options)
@@ -18203,6 +18363,21 @@ impl Animation3d {
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Append an X-axis rotation command to the 3d node.
+    pub fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 3d node.
+    pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Append a Z-axis rotation command to the 3d node.
+    pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_z(self, options)
     }
 
     /// Sample the 3d node's X rotation at a time.
@@ -18228,6 +18403,21 @@ impl Animation3d {
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 3d node.
+    pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 3d node.
+    pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_y(self, options)
+    }
+
+    /// Append a Z-axis scale command to the 3d node.
+    pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_z(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -19108,6 +19298,21 @@ impl Camera3d {
         <Self as Node3dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 3d node.
+    pub fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 3d node.
+    pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_y(self, options)
+    }
+
+    /// Append a Z-axis anchor command to the 3d node.
+    pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_z(self, options)
+    }
+
     /// Remove all commands from the 3d node.
     pub fn clear_all_commands(
         &self,
@@ -19179,6 +19384,11 @@ impl Camera3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Append a Z-axis move command to the 3d node.
+    pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_z(self, options)
+    }
+
     /// Append a quaternion orientation command to the 3d node.
     pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::orientation(self, options)
@@ -19197,6 +19407,21 @@ impl Camera3d {
         <Self as Node3dOps>::rotate(self, options)
     }
 
+    /// Append an X-axis rotation command to the 3d node.
+    pub fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 3d node.
+    pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Append a Z-axis rotation command to the 3d node.
+    pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_z(self, options)
+    }
+
     /// Append a uniform scale command to the 3d node.
     pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale(self, options)
@@ -19213,6 +19438,21 @@ impl Camera3d {
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 3d node.
+    pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 3d node.
+    pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_y(self, options)
+    }
+
+    /// Append a Z-axis scale command to the 3d node.
+    pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_z(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -20050,6 +20290,21 @@ impl Line3d {
         <Self as Node3dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 3d node.
+    pub fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 3d node.
+    pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_y(self, options)
+    }
+
+    /// Append a Z-axis anchor command to the 3d node.
+    pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_z(self, options)
+    }
+
     /// Remove all commands from the 3d node.
     pub fn clear_all_commands(
         &self,
@@ -20121,6 +20376,11 @@ impl Line3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Append a Z-axis move command to the 3d node.
+    pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_z(self, options)
+    }
+
     /// Append a quaternion orientation command to the 3d node.
     pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::orientation(self, options)
@@ -20137,6 +20397,21 @@ impl Line3d {
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Append an X-axis rotation command to the 3d node.
+    pub fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 3d node.
+    pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Append a Z-axis rotation command to the 3d node.
+    pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_z(self, options)
     }
 
     /// Sample the 3d node's X rotation at a time.
@@ -20162,6 +20437,21 @@ impl Line3d {
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 3d node.
+    pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 3d node.
+    pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_y(self, options)
+    }
+
+    /// Append a Z-axis scale command to the 3d node.
+    pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_z(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -20941,6 +21231,21 @@ impl Mesh3d {
         <Self as Node3dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 3d node.
+    pub fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 3d node.
+    pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_y(self, options)
+    }
+
+    /// Append a Z-axis anchor command to the 3d node.
+    pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_z(self, options)
+    }
+
     /// Remove all commands from the 3d node.
     pub fn clear_all_commands(
         &self,
@@ -21012,6 +21317,11 @@ impl Mesh3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Append a Z-axis move command to the 3d node.
+    pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_z(self, options)
+    }
+
     /// Append a quaternion orientation command to the 3d node.
     pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::orientation(self, options)
@@ -21028,6 +21338,21 @@ impl Mesh3d {
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Append an X-axis rotation command to the 3d node.
+    pub fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 3d node.
+    pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Append a Z-axis rotation command to the 3d node.
+    pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_z(self, options)
     }
 
     /// Sample the 3d node's X rotation at a time.
@@ -21053,6 +21378,21 @@ impl Mesh3d {
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 3d node.
+    pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 3d node.
+    pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_y(self, options)
+    }
+
+    /// Append a Z-axis scale command to the 3d node.
+    pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_z(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -21585,6 +21925,21 @@ impl Node3d {
         <Self as Object3dOps>::anchor_at(self, options)
     }
 
+    /// Append an X-axis anchor command to the 3d node.
+    pub fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 3d node.
+    pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_y(self, options)
+    }
+
+    /// Append a Z-axis anchor command to the 3d node.
+    pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_z(self, options)
+    }
+
     /// Remove all commands from the 3d node.
     pub fn clear_all_commands(
         &self,
@@ -21669,6 +22024,11 @@ impl Node3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Append a Z-axis move command to the 3d node.
+    pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_z(self, options)
+    }
+
     /// Append a quaternion orientation command to the 3d node.
     pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::orientation(self, options)
@@ -21693,6 +22053,21 @@ impl Node3d {
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Append an X-axis rotation command to the 3d node.
+    pub fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 3d node.
+    pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Append a Z-axis rotation command to the 3d node.
+    pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_z(self, options)
     }
 
     /// Sample the 3d node's local rotation at a time.
@@ -21731,6 +22106,21 @@ impl Node3d {
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 3d node.
+    pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 3d node.
+    pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_y(self, options)
+    }
+
+    /// Append a Z-axis scale command to the 3d node.
+    pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_z(self, options)
     }
 
     /// Update the 3d node's initial state and return its information.
@@ -23678,6 +24068,21 @@ impl Sprite3d {
         <Self as Node3dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 3d node.
+    pub fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 3d node.
+    pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_y(self, options)
+    }
+
+    /// Append a Z-axis anchor command to the 3d node.
+    pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_z(self, options)
+    }
+
     /// Remove all commands from the 3d node.
     pub fn clear_all_commands(
         &self,
@@ -23749,6 +24154,11 @@ impl Sprite3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Append a Z-axis move command to the 3d node.
+    pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_z(self, options)
+    }
+
     /// Append a quaternion orientation command to the 3d node.
     pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::orientation(self, options)
@@ -23765,6 +24175,21 @@ impl Sprite3d {
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Append an X-axis rotation command to the 3d node.
+    pub fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 3d node.
+    pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Append a Z-axis rotation command to the 3d node.
+    pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_z(self, options)
     }
 
     /// Sample the 3d node's X rotation at a time.
@@ -23790,6 +24215,21 @@ impl Sprite3d {
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 3d node.
+    pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 3d node.
+    pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_y(self, options)
+    }
+
+    /// Append a Z-axis scale command to the 3d node.
+    pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_z(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -24504,6 +24944,21 @@ impl Triangle3d {
         <Self as Node3dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 3d node.
+    pub fn anchor_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 3d node.
+    pub fn anchor_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_y(self, options)
+    }
+
+    /// Append a Z-axis anchor command to the 3d node.
+    pub fn anchor_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor_z(self, options)
+    }
+
     /// Remove all commands from the 3d node.
     pub fn clear_all_commands(
         &self,
@@ -24575,6 +25030,11 @@ impl Triangle3d {
         <Self as Node3dOps>::move_y(self, options)
     }
 
+    /// Append a Z-axis move command to the 3d node.
+    pub fn move_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_z(self, options)
+    }
+
     /// Append a quaternion orientation command to the 3d node.
     pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::orientation(self, options)
@@ -24591,6 +25051,21 @@ impl Triangle3d {
     /// Append a rotation command to the 3d node.
     pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Append an X-axis rotation command to the 3d node.
+    pub fn rotate_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 3d node.
+    pub fn rotate_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_y(self, options)
+    }
+
+    /// Append a Z-axis rotation command to the 3d node.
+    pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate_z(self, options)
     }
 
     /// Sample the 3d node's X rotation at a time.
@@ -24616,6 +25091,21 @@ impl Triangle3d {
     /// Append a per-axis scale command to the 3d node.
     pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 3d node.
+    pub fn scale_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 3d node.
+    pub fn scale_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_y(self, options)
+    }
+
+    /// Append a Z-axis scale command to the 3d node.
+    pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_z(self, options)
     }
 
     /// Set the 3d node's display name.

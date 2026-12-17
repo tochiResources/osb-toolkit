@@ -3659,6 +3659,15 @@ runtime_op!(
     OkResult
 );
 runtime_op!(
+    node3d_move_z,
+    "Node3d",
+    "Node3d.moveZ",
+    "/runtime/Node3d.moveZ",
+    "Append a Z-axis move command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
     node3d_scale,
     "Node3d",
     "Node3d.scale",
@@ -3677,11 +3686,65 @@ runtime_op!(
     OkResult
 );
 runtime_op!(
+    node3d_scale_x,
+    "Node3d",
+    "Node3d.scaleX",
+    "/runtime/Node3d.scaleX",
+    "Append an X-axis scale command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node3d_scale_y,
+    "Node3d",
+    "Node3d.scaleY",
+    "/runtime/Node3d.scaleY",
+    "Append a Y-axis scale command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node3d_scale_z,
+    "Node3d",
+    "Node3d.scaleZ",
+    "/runtime/Node3d.scaleZ",
+    "Append a Z-axis scale command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
     node3d_rotate,
     "Node3d",
     "Node3d.rotate",
     "/runtime/Node3d.rotate",
     "Append a rotation command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node3d_rotate_x,
+    "Node3d",
+    "Node3d.rotateX",
+    "/runtime/Node3d.rotateX",
+    "Append an X-axis rotation command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node3d_rotate_y,
+    "Node3d",
+    "Node3d.rotateY",
+    "/runtime/Node3d.rotateY",
+    "Append a Y-axis rotation command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node3d_rotate_z,
+    "Node3d",
+    "Node3d.rotateZ",
+    "/runtime/Node3d.rotateZ",
+    "Append a Z-axis rotation command to the 3d node.",
     Node3dScalarCommandRequest,
     OkResult
 );
@@ -3692,6 +3755,33 @@ runtime_op!(
     "/runtime/Node3d.anchor",
     "Append an anchor command to the 3d node.",
     Node3dVectorCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node3d_anchor_x,
+    "Node3d",
+    "Node3d.anchorX",
+    "/runtime/Node3d.anchorX",
+    "Append an X-axis anchor command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node3d_anchor_y,
+    "Node3d",
+    "Node3d.anchorY",
+    "/runtime/Node3d.anchorY",
+    "Append a Y-axis anchor command to the 3d node.",
+    Node3dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node3d_anchor_z,
+    "Node3d",
+    "Node3d.anchorZ",
+    "/runtime/Node3d.anchorZ",
+    "Append a Z-axis anchor command to the 3d node.",
+    Node3dScalarCommandRequest,
     OkResult
 );
 runtime_op!(

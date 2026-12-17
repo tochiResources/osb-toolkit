@@ -316,6 +316,282 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Append an X-axis anchor command to the 3d node.
+     */
+    public void anchorX() throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void anchorX(CubicBezierEasing cubicBezier) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void anchorX(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void anchorX(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void anchorX(Node3dScalarCommandOptions options) throws ApiException {
+        api.anchorX(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     */
+    public void anchorY() throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void anchorY(CubicBezierEasing cubicBezier) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void anchorY(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void anchorY(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void anchorY(Node3dScalarCommandOptions options) throws ApiException {
+        api.anchorY(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     */
+    public void anchorZ() throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void anchorZ(CubicBezierEasing cubicBezier) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void anchorZ(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void anchorZ(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void anchorZ(Node3dScalarCommandOptions options) throws ApiException {
+        api.anchorZ(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
      * Remove all commands from the 3d node.
      *
      * @return Remove all commands from the 3d node.
@@ -1243,6 +1519,98 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Append a Z-axis move command to the 3d node.
+     */
+    public void moveZ() throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void moveZ(CubicBezierEasing cubicBezier) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void moveZ(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void moveZ(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void moveZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void moveZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void moveZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void moveZ(Node3dScalarCommandOptions options) throws ApiException {
+        api.moveZ(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
      * Append a quaternion orientation command to the 3d node.
      */
     public void orientation() throws ApiException {
@@ -1551,6 +1919,282 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
+     * Append an X-axis rotation command to the 3d node.
+     */
+    public void rotateX() throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void rotateX(CubicBezierEasing cubicBezier) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void rotateX(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void rotateX(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void rotateX(Node3dScalarCommandOptions options) throws ApiException {
+        api.rotateX(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     */
+    public void rotateY() throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void rotateY(CubicBezierEasing cubicBezier) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void rotateY(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void rotateY(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void rotateY(Node3dScalarCommandOptions options) throws ApiException {
+        api.rotateY(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     */
+    public void rotateZ() throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void rotateZ(CubicBezierEasing cubicBezier) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void rotateZ(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void rotateZ(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void rotateZ(Node3dScalarCommandOptions options) throws ApiException {
+        api.rotateZ(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
      * Sample the 3d node's X rotation at a time.
      *
      * @param time The sample time in milliseconds.
@@ -1797,6 +2441,282 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      */
     public void scaleVec(Node3dVectorCommandOptions options) throws ApiException {
         api.scaleVec(new Node3dVectorCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     */
+    public void scaleX() throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void scaleX(CubicBezierEasing cubicBezier) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void scaleX(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void scaleX(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scaleX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scaleX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void scaleX(Node3dScalarCommandOptions options) throws ApiException {
+        api.scaleX(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     */
+    public void scaleY() throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void scaleY(CubicBezierEasing cubicBezier) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void scaleY(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void scaleY(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scaleY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scaleY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void scaleY(Node3dScalarCommandOptions options) throws ApiException {
+        api.scaleY(new Node3dScalarCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     */
+    public void scaleZ() throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     */
+    public void scaleZ(CubicBezierEasing cubicBezier) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     */
+    public void scaleZ(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     */
+    public void scaleZ(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scaleZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
+     * @param end The ending scalar value.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scaleZ(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param options A scalar command request for a 3D node.
+     */
+    public void scaleZ(Node3dScalarCommandOptions options) throws ApiException {
+        api.scaleZ(new Node3dScalarCommandRequest()
             .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
