@@ -22,7 +22,7 @@ type Object2dAdditiveRequest struct {
 	// Whether additive blending is enabled.
 	Additive NullableBool `json:"additive,omitempty"`
 	// The easing function.
-	Easing *Easing `json:"easing,omitempty"`
+	Easing *EasingValue `json:"easing,omitempty"`
 	// The command end time in milliseconds.
 	EndTime *float64 `json:"endTime,omitempty"`
 	// The 2D sprite to update.
@@ -92,9 +92,9 @@ func (o *Object2dAdditiveRequest) UnsetAdditive() {
 }
 
 // GetEasing returns the Easing field value if set, zero value otherwise.
-func (o *Object2dAdditiveRequest) GetEasing() Easing {
+func (o *Object2dAdditiveRequest) GetEasing() EasingValue {
 	if o == nil || IsNil(o.Easing) {
-		var ret Easing
+		var ret EasingValue
 		return ret
 	}
 	return *o.Easing
@@ -102,7 +102,7 @@ func (o *Object2dAdditiveRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Object2dAdditiveRequest) GetEasingOk() (*Easing, bool) {
+func (o *Object2dAdditiveRequest) GetEasingOk() (*EasingValue, bool) {
 	if o == nil || IsNil(o.Easing) {
 		return nil, false
 	}
@@ -118,8 +118,8 @@ func (o *Object2dAdditiveRequest) HasEasing() bool {
 	return false
 }
 
-// SetEasing gets a reference to the given Easing and assigns it to the Easing field.
-func (o *Object2dAdditiveRequest) SetEasing(v Easing) {
+// SetEasing gets a reference to the given EasingValue and assigns it to the Easing field.
+func (o *Object2dAdditiveRequest) SetEasing(v EasingValue) {
 	o.Easing = &v
 }
 

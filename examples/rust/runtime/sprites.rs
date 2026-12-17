@@ -7,7 +7,7 @@
 mod helpers;
 
 use helpers::{v2, RGB};
-use osb_sdk::models::{Color4, Easing, OsbOrigin, ParameterType};
+use osb_sdk::models::{Color4, OsbEasing, OsbOrigin, ParameterType};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -23,7 +23,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             1000.0,
             v2(0.0, 0.0),
             v2(100.0, 0.0),
-            Easing::OutQuad,
+            OsbEasing::OutQuad,
         )?;
         sb.move_(
             &sprite,
@@ -31,21 +31,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             1000.0,
             v2(0.0, 0.0),
             v2(200.0, 0.0),
-            Easing::OutQuad,
+            OsbEasing::OutQuad,
         )?;
-        sb.move_x(&sprite, 0.0, 1000.0, 0.0, 10.0, Easing::None)?;
-        sb.move_y(&sprite, 0.0, 1000.0, 0.0, 20.0, Easing::None)?;
-        sb.scale(&sprite, 0.0, 1000.0, 1.0, 1.2, Easing::None)?;
+        sb.move_x(&sprite, 0.0, 1000.0, 0.0, 10.0, OsbEasing::None)?;
+        sb.move_y(&sprite, 0.0, 1000.0, 0.0, 20.0, OsbEasing::None)?;
+        sb.scale(&sprite, 0.0, 1000.0, 1.0, 1.2, OsbEasing::None)?;
         sb.scale_vec(
             &sprite,
             0.0,
             1000.0,
             v2(1.0, 1.0),
             v2(2.0, 2.0),
-            Easing::None,
+            OsbEasing::None,
         )?;
-        sb.rotate(&sprite, 0.0, 1000.0, 0.0, 0.5, Easing::None)?;
-        sb.fade(&sprite, 0.0, 1000.0, 0.0, 1.0, Easing::None)?;
+        sb.rotate(&sprite, 0.0, 1000.0, 0.0, 0.5, OsbEasing::None)?;
+        sb.fade(&sprite, 0.0, 1000.0, 0.0, 1.0, OsbEasing::None)?;
         sb.color(
             &sprite,
             0.0,
@@ -57,7 +57,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 a: 1.0,
             },
             RGB,
-            Easing::None,
+            OsbEasing::None,
         )?;
         sb.color_hsb(
             &sprite,
@@ -70,7 +70,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 b: 0.0,
                 a: 1.0,
             },
-            Easing::None,
+            OsbEasing::None,
         )?;
         sb.anchor(
             &sprite,
@@ -78,9 +78,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             1000.0,
             v2(0.0, 0.0),
             v2(10.0, 10.0),
-            Easing::None,
+            OsbEasing::None,
         )?;
-        sb.additive(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
+        sb.additive(&sprite, 0.0, 500.0, 0.0, 1.0, OsbEasing::None)?;
         sb.flip_h(&sprite, 0.0, 500.0)?;
         sb.flip_v(&sprite, 0.0, 500.0)?;
         sb.parameter(
@@ -90,15 +90,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ParameterType::Additive,
             0.0,
             1.0,
-            Easing::None,
+            OsbEasing::None,
         )?;
 
         sb.start_loop_group(&sprite, 1000.0, 2.0)?;
-        sb.fade(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
+        sb.fade(&sprite, 0.0, 500.0, 0.0, 1.0, OsbEasing::None)?;
         sb.end_group(&sprite)?;
 
         sb.start_trigger_group(&sprite, "Passing", 1000.0, 2000.0)?;
-        sb.fade(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
+        sb.fade(&sprite, 0.0, 500.0, 0.0, 1.0, OsbEasing::None)?;
         sb.end_group(&sprite)?;
 
         let state = sb.sprite_state_at(&sprite, 500.0)?;

@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -58,7 +58,7 @@ public class ChannelKeyframe {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nullable
-  private Easing easing;
+  private OsbEasing easing;
 
   public static final String SERIALIZED_NAME_TIME = "time";
   @SerializedName(SERIALIZED_NAME_TIME)
@@ -84,7 +84,7 @@ public class ChannelKeyframe {
     this.value = java.util.Objects.requireNonNull(value, "value");
   }
 
-  public ChannelKeyframe easing(@javax.annotation.Nullable Easing easing) {
+  public ChannelKeyframe easing(@javax.annotation.Nullable OsbEasing easing) {
     this.easing = easing;
     return this;
   }
@@ -94,11 +94,11 @@ public class ChannelKeyframe {
    * @return easing
    */
   @javax.annotation.Nullable
-  public Easing getEasing() {
+  public OsbEasing getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nullable Easing easing) {
+  public void setEasing(@javax.annotation.Nullable OsbEasing easing) {
     this.easing = easing;
   }
 
@@ -241,7 +241,7 @@ public class ChannelKeyframe {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `easing`
       if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {
-        Easing.validateJsonElement(jsonObj.get("easing"));
+        OsbEasing.validateJsonElement(jsonObj.get("easing"));
       }
       // ensure the required json array is present
       if (jsonObj.get("value") == null) {

@@ -57,19 +57,19 @@ public:
     static Json ease_keyframes(const KeyframeEaseKeyframesOptions& options);
 
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json ease_keyframes(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::EasingValue, T>, int> = 0> static Json ease_keyframes(T&& value);
 
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    static Json ease_keyframes(std::string easing, std::optional<Channel2d> channel);
+    static Json ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel);
 
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    static Json ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+    static Json ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
 
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    static Json ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+    static Json ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
 
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    static Json ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> samples);
+    static Json ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> samples);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
     static Json flatten(const KeyframeFlattenOptions& options);

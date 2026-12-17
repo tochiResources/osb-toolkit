@@ -14,17 +14,9 @@ use serde::{Deserialize, Serialize};
 /// Node3dCommandRequest : A 3D node command request.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node3dCommandRequest {
-    /// An optional cubic-bezier easing.
-    #[serde(
-        rename = "cubicBezier",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
     /// The easing function.
     #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
+    pub easing: Option<Box<models::EasingValue>>,
     /// The command's end value payload.
     #[serde(
         rename = "end",
@@ -72,7 +64,6 @@ impl Node3dCommandRequest {
     /// A 3D node command request.
     pub fn new() -> Node3dCommandRequest {
         Node3dCommandRequest {
-            cubic_bezier: None,
             easing: None,
             end: None,
             end_time: None,

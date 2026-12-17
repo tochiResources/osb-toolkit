@@ -42,7 +42,7 @@ public partial class SdkTests
             new Vector2 { X = 10.26, Y = 40.74 }
         );
         sprite.Move(
-            Easing.None,
+            OsbEasing.None,
             0.7,
             100.2,
             new Vector2 { X = 10.55, Y = 20.45 },
@@ -74,7 +74,7 @@ public partial class SdkTests
         split.SetInitialState(new SpriteInitialStateOptions { CommandSplitThreshold = 2 });
         for (int index = 0; index < 5; index++)
         {
-            split.Fade(Easing.None, index * 100, (index + 1) * 100, 0, 1);
+            split.Fade(OsbEasing.None, index * 100, (index + 1) * 100, 0, 1);
         }
         string splitText = split.WriteOsb();
         Assert.Equal(

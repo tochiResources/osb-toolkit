@@ -21,7 +21,7 @@ import moe.tochi.osbtk.model.CommandRequestKind;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.OsbLoopType;
@@ -42,10 +42,10 @@ final class SimpleStoryboard {
         Sprite backdrop =
                 background.createSprite(
                         "sb/bg.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(240.0));
-        backdrop.fade(Easing.OUT_QUAD, 0.0, 800.0, 0.0, 1.0);
-        backdrop.scale(Easing.OUT_SINE, 0.0, 4000.0, 1.05, 1.0);
+        backdrop.fade(OsbEasing.OUT_QUAD, 0.0, 800.0, 0.0, 1.0);
+        backdrop.scale(OsbEasing.OUT_SINE, 0.0, 4000.0, 1.05, 1.0);
         backdrop.move(
-                Easing.OUT_QUAD,
+                OsbEasing.OUT_QUAD,
                 0.0,
                 4000.0,
                 new Vector2().x(320.0).y(245.0),
@@ -55,10 +55,10 @@ final class SimpleStoryboard {
         Sprite title =
                 foreground.createSprite(
                         "sb/title.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(220.0));
-        title.fade(Easing.OUT_BACK, 500.0, 1200.0, 0.0, 1.0);
+        title.fade(OsbEasing.OUT_BACK, 500.0, 1200.0, 0.0, 1.0);
         title.scaleVec(0.0, new Vector2().x(0.8).y(0.8));
         title.anchor(
-                Easing.OUT_QUAD,
+                OsbEasing.OUT_QUAD,
                 500.0,
                 1200.0,
                 new Vector2().x(0.0).y(0.0),
@@ -66,13 +66,13 @@ final class SimpleStoryboard {
 
         // A looping pulse, then a trigger-group flash.
         title.startLoopGroup(1500.0, 3.0);
-        title.fade(Easing.OUT_QUAD, 0.0, 250.0, 1.0, 0.35);
-        title.fade(Easing.IN_QUAD, 250.0, 500.0, 0.35, 1.0);
+        title.fade(OsbEasing.OUT_QUAD, 0.0, 250.0, 1.0, 0.35);
+        title.fade(OsbEasing.IN_QUAD, 250.0, 500.0, 0.35, 1.0);
         title.endGroup();
 
         title.startTriggerGroup("Passing", 2500.0, 3200.0, 1);
-        title.fade(Easing.NONE, 0.0, 150.0, 1.0, 0.0);
-        title.fade(Easing.NONE, 150.0, 300.0, 0.0, 1.0);
+        title.fade(OsbEasing.NONE, 0.0, 150.0, 1.0, 0.0);
+        title.fade(OsbEasing.NONE, 150.0, 300.0, 0.0, 1.0);
         title.endGroup();
 
         // A typed animation handle plus a typed sound sample.
@@ -90,12 +90,12 @@ final class SimpleStoryboard {
         Sprite particleSprite =
                 sb.sprite(particleInfo.getLayer(), particleInfo.getSprite());
         particleSprite.move(
-                Easing.OUT_EXPO,
+                OsbEasing.OUT_EXPO,
                 0.0,
                 3000.0,
                 new Vector2().x(160.0).y(320.0),
                 new Vector2().x(500.0).y(120.0));
-        particleSprite.scale(Easing.IN_QUAD, 0.0, 3000.0, 1.0, 0.0);
+        particleSprite.scale(OsbEasing.IN_QUAD, 0.0, 3000.0, 1.0, 0.0);
         particleSprite.additive(0.0, 3000.0);
         Sample sample = foreground.createSample("audio/hit.wav", 2500.0, 80.0);
         sample.setExclude(false);
@@ -103,8 +103,8 @@ final class SimpleStoryboard {
         // A nested group with a transform, reversed depth and custom indices.
         Layer group = sb.getLayer("Group");
         Group child = group.createGroup();
-        child.rotate(Easing.IN_OUT_SINE, 0.0, 1500.0, 0.0, 0.35);
-        child.fade(Easing.OUT_QUAD, 0.0, 1500.0, 1.0, 0.8);
+        child.rotate(OsbEasing.IN_OUT_SINE, 0.0, 1500.0, 0.0, 0.35);
+        child.fade(OsbEasing.OUT_QUAD, 0.0, 1500.0, 1.0, 0.8);
         child.reverseDepth(true);
         child.addIndex(3.0);
         child.addIndex(-1.0);
@@ -116,10 +116,9 @@ final class SimpleStoryboard {
                         .kind(CommandRequestKind.MOVE)
                         .startTime(0.0)
                         .endTime(1500.0)
-                        .easing(Easing.NONE)
                         .start(CommandValue.vector2(new Vector2().x(320.0).y(360.0)))
                         .end(CommandValue.vector2(new Vector2().x(320.0).y(300.0)))
-                        .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
+                        .easing(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                         .build());
     }
 

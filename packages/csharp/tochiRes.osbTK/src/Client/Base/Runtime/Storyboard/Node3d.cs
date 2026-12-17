@@ -35,72 +35,59 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append an additive-blend parameter command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier) =>
-        this.Additive(new Node3dParameterCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Additive(Model.EasingValue Easing) =>
+        this.Additive(new Node3dParameterCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append an additive-blend parameter command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Additive(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.Additive(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.Additive(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter) =>
-        this.Additive(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start) =>
-        this.Additive(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start, double StartTime) =>
-        this.Additive(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void Additive(Model.EasingValue Easing, double StartTime) =>
+        this.Additive(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an additive-blend parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Additive(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Additive(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an additive-blend parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    public void Additive(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter) =>
+        this.Additive(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter });
+
+    /// <summary>
+    /// Append an additive-blend parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    public void Additive(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start) =>
+        this.Additive(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start });
+
+    /// <summary>
+    /// Append an additive-blend parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    /// <param name="End">The ending scalar amount.</param>
+    public void Additive(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start, double End) =>
+        this.Additive(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start, End = End });
 
     /// <summary>
     /// Append an additive-blend parameter command to the 3d node.
@@ -108,7 +95,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A parameter command request for a 3D node.</param>
     public void Additive(Node3dParameterCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Additive(new Model.Node3dParameterCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Additive(new Model.Node3dParameterCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -120,59 +107,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append an anchor command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier) =>
-        this.Anchor(new Node3dVectorCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Anchor(Model.EasingValue Easing) =>
+        this.Anchor(new Node3dVectorCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append an anchor command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Anchor(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append an anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End) =>
-        this.Anchor(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append an anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime) =>
-        this.Anchor(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append an anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime, Model.Vector3 Start) =>
-        this.Anchor(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append an anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime, Model.Vector3 Start, double StartTime) =>
-        this.Anchor(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Anchor(Model.EasingValue Easing, double StartTime) =>
+        this.Anchor(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Anchor(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Anchor(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    public void Anchor(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector3 Start) =>
+        this.Anchor(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    /// <param name="End">The ending vector value.</param>
+    public void Anchor(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector3 Start, Model.Vector3 End) =>
+        this.Anchor(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append an anchor command to the 3d node.
@@ -180,7 +155,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A vector command request for a 3D node.</param>
     public void Anchor(Node3dVectorCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Anchor(new Model.Node3dVectorCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Anchor(new Model.Node3dVectorCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -192,59 +167,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append an X-axis anchor command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void AnchorX(Model.CubicBezierEasing CubicBezier) =>
-        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void AnchorX(Model.EasingValue Easing) =>
+        this.AnchorX(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append an X-axis anchor command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append an X-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append an X-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append an X-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append an X-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void AnchorX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.AnchorX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void AnchorX(Model.EasingValue Easing, double StartTime) =>
+        this.AnchorX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void AnchorX(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.AnchorX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void AnchorX(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.AnchorX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void AnchorX(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.AnchorX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append an X-axis anchor command to the 3d node.
@@ -252,7 +215,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void AnchorX(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorX(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorX(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -264,59 +227,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a Y-axis anchor command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void AnchorY(Model.CubicBezierEasing CubicBezier) =>
-        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void AnchorY(Model.EasingValue Easing) =>
+        this.AnchorY(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a Y-axis anchor command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a Y-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a Y-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a Y-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a Y-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void AnchorY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.AnchorY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void AnchorY(Model.EasingValue Easing, double StartTime) =>
+        this.AnchorY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void AnchorY(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.AnchorY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void AnchorY(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.AnchorY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void AnchorY(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.AnchorY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a Y-axis anchor command to the 3d node.
@@ -324,7 +275,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void AnchorY(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorY(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorY(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -336,59 +287,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a Z-axis anchor command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void AnchorZ(Model.CubicBezierEasing CubicBezier) =>
-        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void AnchorZ(Model.EasingValue Easing) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a Z-axis anchor command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a Z-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a Z-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a Z-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a Z-axis anchor command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void AnchorZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.AnchorZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void AnchorZ(Model.EasingValue Easing, double StartTime) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void AnchorZ(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void AnchorZ(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Z-axis anchor command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void AnchorZ(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.AnchorZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a Z-axis anchor command to the 3d node.
@@ -396,7 +335,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void AnchorZ(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorZ(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorZ(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -512,86 +451,72 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a transform command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier) =>
-        this.Command(new Node3dCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Command(Model.EasingValue Easing) =>
+        this.Command(new Node3dCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a transform command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Command(new Node3dCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a transform command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End) =>
-        this.Command(new Node3dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a transform command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime) =>
-        this.Command(new Node3dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a transform command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Kind">The command kind.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime, Model.StoryboardCommandKind Kind) =>
-        this.Command(new Node3dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Kind = Kind });
-
-    /// <summary>
-    /// Append a transform command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Kind">The command kind.</param>
-    /// <param name="Parameter">The parameter kind for a parameter command.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime, Model.StoryboardCommandKind Kind, Model.ParameterType? Parameter) =>
-        this.Command(new Node3dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Kind = Kind, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a transform command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Kind">The command kind.</param>
-    /// <param name="Parameter">The parameter kind for a parameter command.</param>
-    /// <param name="Start">The command's start value payload.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime, Model.StoryboardCommandKind Kind, Model.ParameterType? Parameter, Model.CommandValue Start) =>
-        this.Command(new Node3dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Kind = Kind, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append a transform command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Kind">The command kind.</param>
-    /// <param name="Parameter">The parameter kind for a parameter command.</param>
-    /// <param name="Start">The command's start value payload.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime, Model.StoryboardCommandKind Kind, Model.ParameterType? Parameter, Model.CommandValue Start, double StartTime) =>
-        this.Command(new Node3dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Kind = Kind, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void Command(Model.EasingValue Easing, double StartTime) =>
+        this.Command(new Node3dCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a transform command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Command(new Node3dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a transform command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The command's start value payload.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime, Model.CommandValue Start) =>
+        this.Command(new Node3dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a transform command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The command's start value payload.</param>
+    /// <param name="End">The command's end value payload.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime, Model.CommandValue Start, Model.CommandValue End) =>
+        this.Command(new Node3dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Append a transform command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The command's start value payload.</param>
+    /// <param name="End">The command's end value payload.</param>
+    /// <param name="Parameter">The parameter kind for a parameter command.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter) =>
+        this.Command(new Node3dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Parameter = Parameter });
+
+    /// <summary>
+    /// Append a transform command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The command's start value payload.</param>
+    /// <param name="End">The command's end value payload.</param>
+    /// <param name="Parameter">The parameter kind for a parameter command.</param>
+    /// <param name="Kind">The command kind.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter, Model.StoryboardCommandKind Kind) =>
+        this.Command(new Node3dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Parameter = Parameter, Kind = Kind });
 
     /// <summary>
     /// Append a transform command to the 3d node.
@@ -599,7 +524,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A 3D node command request.</param>
     public void Command(Node3dCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Command(new Model.Node3dCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.Kind, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Command(new Model.Node3dCommandRequest(options.Easing, options.End, options.EndTime, options.Kind, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -617,9 +542,9 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Configure the 3d node's state and flags and return its information.
     /// </summary>
-    /// <param name="options">Update a 3D object's initial state and flags.</param>
+    /// <param name="options">Update a 3D node's state and flags.</param>
     /// <returns>Configure the 3d node's state and flags and return its information.</returns>
-    public new Model.Node3dInfo Configure(Object3dConfigureOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Object3dConfigureRequest(options.Additive, options.BitmapSize, options.Color, options.CommandSplitThreshold, options.Dimensions, options.DofDisabled, options.DofLevel, options.End, options.Exclude, options.Faces, options.Layer, options.LodDisabled, options.LodLevel, options.Materials, options.Name, BindModel<Model.Object3d>(this.RawValue), options.Opacity, options.Orientation, options.Origin, options.Pivot, options.Points, options.Position, options.Rotation, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.Start, options.TexturePath, options.Thickness, options.Vertices, options.ZDepth));
+    public Model.Node3dInfo Configure(Node3dConfigureOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Node3dConfigureRequest(options.CommandSplitThreshold, options.Dimensions, options.DofDisabled, options.DofLevel, options.Exclude, options.Layer, options.LodDisabled, options.LodLevel, options.Name, BindModel<Model.Object3d>(this.RawValue), options.Opacity, options.Orientation, options.Origin, options.Pivot, options.Position, options.Rotation, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.SortIndex, options.Sorter, options.TexturePath, options.ZDepth));
 
     /// <summary>
     /// Sample the 3d node's dimensions at a time.
@@ -653,72 +578,59 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a horizontal-flip parameter command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier) =>
-        this.FlipH(new Node3dParameterCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void FlipH(Model.EasingValue Easing) =>
+        this.FlipH(new Node3dParameterCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a horizontal-flip parameter command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.FlipH(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.FlipH(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.FlipH(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter) =>
-        this.FlipH(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start) =>
-        this.FlipH(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start, double StartTime) =>
-        this.FlipH(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void FlipH(Model.EasingValue Easing, double StartTime) =>
+        this.FlipH(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a horizontal-flip parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void FlipH(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.FlipH(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a horizontal-flip parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    public void FlipH(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter) =>
+        this.FlipH(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter });
+
+    /// <summary>
+    /// Append a horizontal-flip parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    public void FlipH(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start) =>
+        this.FlipH(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start });
+
+    /// <summary>
+    /// Append a horizontal-flip parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    /// <param name="End">The ending scalar amount.</param>
+    public void FlipH(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start, double End) =>
+        this.FlipH(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start, End = End });
 
     /// <summary>
     /// Append a horizontal-flip parameter command to the 3d node.
@@ -726,7 +638,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A parameter command request for a 3D node.</param>
     public void FlipH(Node3dParameterCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipH(new Model.Node3dParameterCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipH(new Model.Node3dParameterCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -738,72 +650,59 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a vertical-flip parameter command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier) =>
-        this.FlipV(new Node3dParameterCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void FlipV(Model.EasingValue Easing) =>
+        this.FlipV(new Node3dParameterCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a vertical-flip parameter command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.FlipV(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.FlipV(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.FlipV(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter) =>
-        this.FlipV(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start) =>
-        this.FlipV(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start, double StartTime) =>
-        this.FlipV(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void FlipV(Model.EasingValue Easing, double StartTime) =>
+        this.FlipV(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a vertical-flip parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void FlipV(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.FlipV(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a vertical-flip parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    public void FlipV(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter) =>
+        this.FlipV(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter });
+
+    /// <summary>
+    /// Append a vertical-flip parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    public void FlipV(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start) =>
+        this.FlipV(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start });
+
+    /// <summary>
+    /// Append a vertical-flip parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    /// <param name="End">The ending scalar amount.</param>
+    public void FlipV(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start, double End) =>
+        this.FlipV(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start, End = End });
 
     /// <summary>
     /// Append a vertical-flip parameter command to the 3d node.
@@ -811,7 +710,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A parameter command request for a 3D node.</param>
     public void FlipV(Node3dParameterCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipV(new Model.Node3dParameterCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipV(new Model.Node3dParameterCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -866,59 +765,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a move command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier) =>
-        this.Move(new Node3dVectorCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Move(Model.EasingValue Easing) =>
+        this.Move(new Node3dVectorCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a move command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Move(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End) =>
-        this.Move(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime) =>
-        this.Move(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime, Model.Vector3 Start) =>
-        this.Move(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime, Model.Vector3 Start, double StartTime) =>
-        this.Move(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Move(Model.EasingValue Easing, double StartTime) =>
+        this.Move(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Move(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Move(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    public void Move(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector3 Start) =>
+        this.Move(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    /// <param name="End">The ending vector value.</param>
+    public void Move(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector3 Start, Model.Vector3 End) =>
+        this.Move(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a move command to the 3d node.
@@ -926,7 +813,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A vector command request for a 3D node.</param>
     public void Move(Node3dVectorCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Move(new Model.Node3dVectorCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Move(new Model.Node3dVectorCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -938,59 +825,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a horizontal move command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier) =>
-        this.MoveX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void MoveX(Model.EasingValue Easing) =>
+        this.MoveX(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a horizontal move command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.MoveX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a horizontal move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.MoveX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a horizontal move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.MoveX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a horizontal move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.MoveX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a horizontal move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.MoveX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void MoveX(Model.EasingValue Easing, double StartTime) =>
+        this.MoveX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a horizontal move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void MoveX(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.MoveX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a horizontal move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void MoveX(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.MoveX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a horizontal move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void MoveX(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.MoveX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a horizontal move command to the 3d node.
@@ -998,7 +873,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void MoveX(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveX(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveX(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1010,59 +885,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a vertical move command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier) =>
-        this.MoveY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void MoveY(Model.EasingValue Easing) =>
+        this.MoveY(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a vertical move command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.MoveY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a vertical move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.MoveY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a vertical move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.MoveY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a vertical move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.MoveY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a vertical move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.MoveY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void MoveY(Model.EasingValue Easing, double StartTime) =>
+        this.MoveY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a vertical move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void MoveY(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.MoveY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a vertical move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void MoveY(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.MoveY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a vertical move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void MoveY(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.MoveY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a vertical move command to the 3d node.
@@ -1070,7 +933,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void MoveY(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveY(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveY(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1082,59 +945,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a Z-axis move command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void MoveZ(Model.CubicBezierEasing CubicBezier) =>
-        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void MoveZ(Model.EasingValue Easing) =>
+        this.MoveZ(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a Z-axis move command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a Z-axis move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a Z-axis move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a Z-axis move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a Z-axis move command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void MoveZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.MoveZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void MoveZ(Model.EasingValue Easing, double StartTime) =>
+        this.MoveZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void MoveZ(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.MoveZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void MoveZ(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.MoveZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Z-axis move command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void MoveZ(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.MoveZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a Z-axis move command to the 3d node.
@@ -1142,7 +993,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void MoveZ(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveZ(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveZ(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1154,72 +1005,59 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a quaternion orientation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier) =>
-        this.Orientation(new Node3dOrientationOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Orientation(Model.EasingValue Easing) =>
+        this.Orientation(new Node3dOrientationOptions { Easing = Easing });
 
     /// <summary>
     /// Append a quaternion orientation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Orientation(new Node3dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End) =>
-        this.Orientation(new Node3dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End, double EndTime) =>
-        this.Orientation(new Node3dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="LockedAxes">The axes locked during quaternion interpolation.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End, double EndTime, List<Model.ChannelAxis> LockedAxes) =>
-        this.Orientation(new Node3dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, LockedAxes = LockedAxes });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="LockedAxes">The axes locked during quaternion interpolation.</param>
-    /// <param name="Start">The starting orientation quaternion.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End, double EndTime, List<Model.ChannelAxis> LockedAxes, Model.Vector4 Start) =>
-        this.Orientation(new Node3dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, LockedAxes = LockedAxes, Start = Start });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="LockedAxes">The axes locked during quaternion interpolation.</param>
-    /// <param name="Start">The starting orientation quaternion.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End, double EndTime, List<Model.ChannelAxis> LockedAxes, Model.Vector4 Start, double StartTime) =>
-        this.Orientation(new Node3dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, LockedAxes = LockedAxes, Start = Start, StartTime = StartTime });
+    public void Orientation(Model.EasingValue Easing, double StartTime) =>
+        this.Orientation(new Node3dOrientationOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a quaternion orientation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Orientation(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Orientation(new Node3dOrientationOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a quaternion orientation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting orientation quaternion.</param>
+    public void Orientation(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector4 Start) =>
+        this.Orientation(new Node3dOrientationOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a quaternion orientation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting orientation quaternion.</param>
+    /// <param name="End">The ending orientation quaternion.</param>
+    public void Orientation(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector4 Start, Model.Vector4 End) =>
+        this.Orientation(new Node3dOrientationOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Append a quaternion orientation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting orientation quaternion.</param>
+    /// <param name="End">The ending orientation quaternion.</param>
+    /// <param name="LockedAxes">The axes locked during quaternion interpolation.</param>
+    public void Orientation(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector4 Start, Model.Vector4 End, List<Model.ChannelAxis> LockedAxes) =>
+        this.Orientation(new Node3dOrientationOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, LockedAxes = LockedAxes });
 
     /// <summary>
     /// Append a quaternion orientation command to the 3d node.
@@ -1227,8 +1065,23 @@ public abstract class Node3d : Object3d
     /// <param name="options">An orientation command request for a 3D node using quaternion interpolation.</param>
     public void Orientation(Node3dOrientationOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Orientation(new Model.Node3dOrientationRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.LockedAxes, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Orientation(new Model.Node3dOrientationRequest(options.Easing, options.End, options.EndTime, options.LockedAxes, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the 3d node's orientation quaternion at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3d node's orientation quaternion at a time.</returns>
+    public Model.Vector4 OrientationAt(double Time) =>
+        this.OrientationAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3d node's orientation quaternion at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3d node's orientation quaternion at a time.</returns>
+    public Model.Vector4 OrientationAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).OrientationAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
     /// Append a parameter command to the 3d node.
@@ -1239,72 +1092,59 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a parameter command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier) =>
-        this.Parameter(new Node3dParameterCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Parameter(Model.EasingValue Easing) =>
+        this.Parameter(new Node3dParameterCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a parameter command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Parameter(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.Parameter(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.Parameter(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter) =>
-        this.Parameter(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start) =>
-        this.Parameter(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append a parameter command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start, double StartTime) =>
-        this.Parameter(new Node3dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void Parameter(Model.EasingValue Easing, double StartTime) =>
+        this.Parameter(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Parameter(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Parameter(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    public void Parameter(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter) =>
+        this.Parameter(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter });
+
+    /// <summary>
+    /// Append a parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    public void Parameter(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start) =>
+        this.Parameter(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start });
+
+    /// <summary>
+    /// Append a parameter command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    /// <param name="End">The ending scalar amount.</param>
+    public void Parameter(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start, double End) =>
+        this.Parameter(new Node3dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start, End = End });
 
     /// <summary>
     /// Append a parameter command to the 3d node.
@@ -1312,7 +1152,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A parameter command request for a 3D node.</param>
     public void Parameter(Node3dParameterCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CallParameter(new Model.Node3dParameterCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CallParameter(new Model.Node3dParameterCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1324,59 +1164,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a rotation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier) =>
-        this.Rotate(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Rotate(Model.EasingValue Easing) =>
+        this.Rotate(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a rotation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Rotate(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.Rotate(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.Rotate(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.Rotate(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.Rotate(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Rotate(Model.EasingValue Easing, double StartTime) =>
+        this.Rotate(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Rotate(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Rotate(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void Rotate(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.Rotate(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void Rotate(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.Rotate(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a rotation command to the 3d node.
@@ -1384,7 +1212,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void Rotate(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Rotate(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Rotate(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1396,59 +1224,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append an X-axis rotation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void RotateX(Model.CubicBezierEasing CubicBezier) =>
-        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void RotateX(Model.EasingValue Easing) =>
+        this.RotateX(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append an X-axis rotation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append an X-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append an X-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append an X-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append an X-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void RotateX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.RotateX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void RotateX(Model.EasingValue Easing, double StartTime) =>
+        this.RotateX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void RotateX(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.RotateX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void RotateX(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.RotateX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void RotateX(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.RotateX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append an X-axis rotation command to the 3d node.
@@ -1456,7 +1272,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void RotateX(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateX(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateX(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1468,59 +1284,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a Y-axis rotation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void RotateY(Model.CubicBezierEasing CubicBezier) =>
-        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void RotateY(Model.EasingValue Easing) =>
+        this.RotateY(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a Y-axis rotation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a Y-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a Y-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a Y-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a Y-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void RotateY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.RotateY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void RotateY(Model.EasingValue Easing, double StartTime) =>
+        this.RotateY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void RotateY(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.RotateY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void RotateY(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.RotateY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void RotateY(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.RotateY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a Y-axis rotation command to the 3d node.
@@ -1528,7 +1332,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void RotateY(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateY(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateY(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1540,59 +1344,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a Z-axis rotation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void RotateZ(Model.CubicBezierEasing CubicBezier) =>
-        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void RotateZ(Model.EasingValue Easing) =>
+        this.RotateZ(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a Z-axis rotation command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a Z-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a Z-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a Z-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a Z-axis rotation command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void RotateZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.RotateZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void RotateZ(Model.EasingValue Easing, double StartTime) =>
+        this.RotateZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void RotateZ(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.RotateZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void RotateZ(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.RotateZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Z-axis rotation command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void RotateZ(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.RotateZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a Z-axis rotation command to the 3d node.
@@ -1600,53 +1392,8 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void RotateZ(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateZ(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateZ(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
-
-    /// <summary>
-    /// Sample the 3d node's X rotation at a time.
-    /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
-    /// <returns>Sample the 3d node's X rotation at a time.</returns>
-    public double RotationXAt(double Time) =>
-        this.RotationXAt(new Object3dTimeOptions { Time = Time });
-
-    /// <summary>
-    /// Sample the 3d node's X rotation at a time.
-    /// </summary>
-    /// <param name="options">An active-state query for a 3D object.</param>
-    /// <returns>Sample the 3d node's X rotation at a time.</returns>
-    public double RotationXAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationXAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
-
-    /// <summary>
-    /// Sample the 3d node's Y rotation at a time.
-    /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
-    /// <returns>Sample the 3d node's Y rotation at a time.</returns>
-    public double RotationYAt(double Time) =>
-        this.RotationYAt(new Object3dTimeOptions { Time = Time });
-
-    /// <summary>
-    /// Sample the 3d node's Y rotation at a time.
-    /// </summary>
-    /// <param name="options">An active-state query for a 3D object.</param>
-    /// <returns>Sample the 3d node's Y rotation at a time.</returns>
-    public double RotationYAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationYAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
-
-    /// <summary>
-    /// Sample the 3d node's Z rotation at a time.
-    /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
-    /// <returns>Sample the 3d node's Z rotation at a time.</returns>
-    public double RotationZAt(double Time) =>
-        this.RotationZAt(new Object3dTimeOptions { Time = Time });
-
-    /// <summary>
-    /// Sample the 3d node's Z rotation at a time.
-    /// </summary>
-    /// <param name="options">An active-state query for a 3D object.</param>
-    /// <returns>Sample the 3d node's Z rotation at a time.</returns>
-    public double RotationZAt(Object3dTimeOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationZAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
     /// Append a uniform scale command to the 3d node.
@@ -1657,59 +1404,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a uniform scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier) =>
-        this.Scale(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Scale(Model.EasingValue Easing) =>
+        this.Scale(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a uniform scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Scale(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a uniform scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.Scale(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a uniform scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.Scale(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a uniform scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.Scale(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a uniform scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.Scale(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Scale(Model.EasingValue Easing, double StartTime) =>
+        this.Scale(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a uniform scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Scale(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Scale(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a uniform scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void Scale(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.Scale(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a uniform scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void Scale(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.Scale(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a uniform scale command to the 3d node.
@@ -1717,7 +1452,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void Scale(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Scale(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Scale(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1729,59 +1464,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a per-axis scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier) =>
-        this.ScaleVec(new Node3dVectorCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleVec(Model.EasingValue Easing) =>
+        this.ScaleVec(new Node3dVectorCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a per-axis scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.ScaleVec(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a per-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End) =>
-        this.ScaleVec(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a per-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime) =>
-        this.ScaleVec(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a per-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime, Model.Vector3 Start) =>
-        this.ScaleVec(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a per-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector3 End, double EndTime, Model.Vector3 Start, double StartTime) =>
-        this.ScaleVec(new Node3dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void ScaleVec(Model.EasingValue Easing, double StartTime) =>
+        this.ScaleVec(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a per-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleVec(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ScaleVec(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a per-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    public void ScaleVec(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector3 Start) =>
+        this.ScaleVec(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a per-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    /// <param name="End">The ending vector value.</param>
+    public void ScaleVec(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector3 Start, Model.Vector3 End) =>
+        this.ScaleVec(new Node3dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a per-axis scale command to the 3d node.
@@ -1789,7 +1512,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A vector command request for a 3D node.</param>
     public void ScaleVec(Node3dVectorCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleVec(new Model.Node3dVectorCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleVec(new Model.Node3dVectorCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1801,59 +1524,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append an X-axis scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void ScaleX(Model.CubicBezierEasing CubicBezier) =>
-        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleX(Model.EasingValue Easing) =>
+        this.ScaleX(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append an X-axis scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append an X-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append an X-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append an X-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append an X-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void ScaleX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.ScaleX(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void ScaleX(Model.EasingValue Easing, double StartTime) =>
+        this.ScaleX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleX(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ScaleX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void ScaleX(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.ScaleX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an X-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void ScaleX(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.ScaleX(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append an X-axis scale command to the 3d node.
@@ -1861,7 +1572,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void ScaleX(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleX(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleX(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1873,59 +1584,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a Y-axis scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void ScaleY(Model.CubicBezierEasing CubicBezier) =>
-        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleY(Model.EasingValue Easing) =>
+        this.ScaleY(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a Y-axis scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a Y-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a Y-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a Y-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a Y-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void ScaleY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.ScaleY(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void ScaleY(Model.EasingValue Easing, double StartTime) =>
+        this.ScaleY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleY(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ScaleY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void ScaleY(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.ScaleY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Y-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void ScaleY(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.ScaleY(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a Y-axis scale command to the 3d node.
@@ -1933,7 +1632,7 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void ScaleY(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleY(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleY(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1945,59 +1644,47 @@ public abstract class Node3d : Object3d
     /// <summary>
     /// Append a Z-axis scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void ScaleZ(Model.CubicBezierEasing CubicBezier) =>
-        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleZ(Model.EasingValue Easing) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a Z-axis scale command to the 3d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a Z-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a Z-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a Z-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a Z-axis scale command to the 3d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void ScaleZ(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.ScaleZ(new Node3dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void ScaleZ(Model.EasingValue Easing, double StartTime) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleZ(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void ScaleZ(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Z-axis scale command to the 3d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void ScaleZ(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.ScaleZ(new Node3dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a Z-axis scale command to the 3d node.
@@ -2005,735 +1692,8 @@ public abstract class Node3d : Object3d
     /// <param name="options">A scalar command request for a 3D node.</param>
     public void ScaleZ(Node3dScalarCommandOptions options)
     {
-        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleZ(new Model.Node3dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleZ(new Model.Node3dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState() =>
-        this.SetInitialState(new Object3dConfigureOptions {  });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start, string TexturePath) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start, TexturePath = TexturePath });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness keyframes.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start, string TexturePath, List<Model.Keyframe1> Thickness) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness keyframes.</param>
-    /// <param name="Vertices">The mesh vertices.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start, string TexturePath, List<Model.Keyframe1> Thickness, List<Model.Vector3> Vertices) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness, Vertices = Vertices });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness keyframes.</param>
-    /// <param name="Vertices">The mesh vertices.</param>
-    /// <param name="ZDepth">The painter's-algorithm depth.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start, string TexturePath, List<Model.Keyframe1> Thickness, List<Model.Vector3> Vertices, double? ZDepth) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness, Vertices = Vertices, ZDepth = ZDepth });
-
-    /// <summary>
-    /// Update the 3d node's initial state and return its information.
-    /// </summary>
-    /// <param name="options">Update a 3D object's initial state and flags.</param>
-    /// <returns>Update the 3d node's initial state and return its information.</returns>
-    public new Model.Node3dInfo SetInitialState(Object3dConfigureOptions options) => (new Node3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).SetInitialState(new Model.Object3dConfigureRequest(options.Additive, options.BitmapSize, options.Color, options.CommandSplitThreshold, options.Dimensions, options.DofDisabled, options.DofLevel, options.End, options.Exclude, options.Faces, options.Layer, options.LodDisabled, options.LodLevel, options.Materials, options.Name, BindModel<Model.Object3d>(this.RawValue), options.Opacity, options.Orientation, options.Origin, options.Pivot, options.Points, options.Position, options.Rotation, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.Start, options.TexturePath, options.Thickness, options.Vertices, options.ZDepth));
 
     /// <summary>
     /// Set the 3d node's display name.

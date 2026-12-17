@@ -348,7 +348,7 @@ public partial class SdkTests
     public void ManipulatesEasingsTimelinesAndDepthAnchors()
     {
         // InQuad at 0.5 is 0.25; amplifying about linear gives 0.5 + (0.25-0.5)*2.
-        Assert.Equal(0.0, Entry.Helpers.AmplifyEasing(Easing.InQuad, 0.5, 2.0), 6);
+        Assert.Equal(0.0, Entry.Helpers.AmplifyEasing(OsbEasing.InQuad, 0.5, 2.0), 6);
 
         var timeline = JObject.Parse(
             """

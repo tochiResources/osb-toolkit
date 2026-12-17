@@ -3,10 +3,14 @@
 // `osbtk_sdk.hpp` for the complete SDK surface.
 #pragma once
 
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <initializer_list>
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <variant>
 #include <vector>
 #include "json.hpp"
 
@@ -17,40 +21,242 @@ namespace osbtk::sdk {
 struct Vector2 {
     double x = 0.0;
     double y = 0.0;
+
+    Vector2() = default;
+    Vector2(double x_value, double y_value) : x(x_value), y(y_value) {}
+    explicit Vector2(double value) : x(value), y(value) {}
+
+    static const Vector2 Zero;
+    static const Vector2 One;
+    static const Vector2 UnitX;
+    static const Vector2 UnitY;
+    static Vector2 from_scalar(double value) { return Vector2{value, value}; }
+
+    double length() const { return std::sqrt(x * x + y * y); }
+    double length_squared() const { return x * x + y * y; }
+    double dot(const Vector2& other) const { return x * other.x + y * other.y; }
+    double distance(const Vector2& other) const { return (*this - other).length(); }
+    Vector2 normalized() const { const double len = length(); return len == 0.0 ? *this : *this / len; }
+    void normalize() { *this = normalized(); }
+    Vector2 lerp(const Vector2& other, double amount) const {
+        return Vector2{x + (other.x - x) * amount, y + (other.y - y) * amount};
+    }
+    Vector2 perpendicular() const { return Vector2{-y, x}; }
+    Vector2 min(const Vector2& other) const { return Vector2{std::min(x, other.x), std::min(y, other.y)}; }
+    Vector2 max(const Vector2& other) const { return Vector2{std::max(x, other.x), std::max(y, other.y)}; }
+    Vector2 clamp(const Vector2& lower, const Vector2& upper) const {
+        return Vector2{std::clamp(x, lower.x, upper.x), std::clamp(y, lower.y, upper.y)};
+    }
+
+    Vector2 operator+(const Vector2& rhs) const { return Vector2{x + rhs.x, y + rhs.y}; }
+    Vector2 operator-(const Vector2& rhs) const { return Vector2{x - rhs.x, y - rhs.y}; }
+    Vector2 operator-() const { return Vector2{-x, -y}; }
+    Vector2 operator*(double factor) const { return Vector2{x * factor, y * factor}; }
+    Vector2 operator*(const Vector2& rhs) const { return Vector2{x * rhs.x, y * rhs.y}; }
+    Vector2 operator/(double factor) const { return Vector2{x / factor, y / factor}; }
 };
+inline const Vector2 Vector2::Zero{0.0, 0.0};
+inline const Vector2 Vector2::One{1.0, 1.0};
+inline const Vector2 Vector2::UnitX{1.0, 0.0};
+inline const Vector2 Vector2::UnitY{0.0, 1.0};
+inline Vector2 operator*(double factor, const Vector2& value) { return value * factor; }
 
 struct Vector3 {
     double x = 0.0;
     double y = 0.0;
     double z = 0.0;
+
+    Vector3() = default;
+    Vector3(double x_value, double y_value, double z_value) : x(x_value), y(y_value), z(z_value) {}
+    explicit Vector3(double value) : x(value), y(value), z(value) {}
+
+    static const Vector3 Zero;
+    static const Vector3 One;
+    static const Vector3 UnitX;
+    static const Vector3 UnitY;
+    static const Vector3 UnitZ;
+    static Vector3 from_scalar(double value) { return Vector3{value, value, value}; }
+
+    double length() const { return std::sqrt(x * x + y * y + z * z); }
+    double length_squared() const { return x * x + y * y + z * z; }
+    double dot(const Vector3& other) const { return x * other.x + y * other.y + z * other.z; }
+    Vector3 cross(const Vector3& other) const {
+        return Vector3{y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x};
+    }
+    double distance(const Vector3& other) const { return (*this - other).length(); }
+    Vector3 normalized() const { const double len = length(); return len == 0.0 ? *this : *this / len; }
+    void normalize() { *this = normalized(); }
+    Vector3 lerp(const Vector3& other, double amount) const {
+        return Vector3{
+            x + (other.x - x) * amount,
+            y + (other.y - y) * amount,
+            z + (other.z - z) * amount,
+        };
+    }
+    Vector2 xy() const { return Vector2{x, y}; }
+
+    Vector3 operator+(const Vector3& rhs) const { return Vector3{x + rhs.x, y + rhs.y, z + rhs.z}; }
+    Vector3 operator-(const Vector3& rhs) const { return Vector3{x - rhs.x, y - rhs.y, z - rhs.z}; }
+    Vector3 operator-() const { return Vector3{-x, -y, -z}; }
+    Vector3 operator*(double factor) const { return Vector3{x * factor, y * factor, z * factor}; }
+    Vector3 operator*(const Vector3& rhs) const { return Vector3{x * rhs.x, y * rhs.y, z * rhs.z}; }
+    Vector3 operator/(double factor) const { return Vector3{x / factor, y / factor, z / factor}; }
 };
+inline const Vector3 Vector3::Zero{0.0, 0.0, 0.0};
+inline const Vector3 Vector3::One{1.0, 1.0, 1.0};
+inline const Vector3 Vector3::UnitX{1.0, 0.0, 0.0};
+inline const Vector3 Vector3::UnitY{0.0, 1.0, 0.0};
+inline const Vector3 Vector3::UnitZ{0.0, 0.0, 1.0};
+inline Vector3 operator*(double factor, const Vector3& value) { return value * factor; }
 
 struct Vector4 {
     double x = 0.0;
     double y = 0.0;
     double z = 0.0;
     double w = 0.0;
+
+    Vector4() = default;
+    Vector4(double x_value, double y_value, double z_value, double w_value)
+        : x(x_value), y(y_value), z(z_value), w(w_value) {}
+    explicit Vector4(double value) : x(value), y(value), z(value), w(value) {}
+
+    static const Vector4 Zero;
+    static const Vector4 One;
+    static const Vector4 UnitX;
+    static const Vector4 UnitY;
+    static const Vector4 UnitZ;
+    static const Vector4 UnitW;
+    static Vector4 from_scalar(double value) { return Vector4{value, value, value, value}; }
+
+    double length() const { return std::sqrt(x * x + y * y + z * z + w * w); }
+    double length_squared() const { return x * x + y * y + z * z + w * w; }
+    double dot(const Vector4& other) const { return x * other.x + y * other.y + z * other.z + w * other.w; }
+    double distance(const Vector4& other) const { return (*this - other).length(); }
+    Vector4 normalized() const { const double len = length(); return len == 0.0 ? *this : *this / len; }
+    void normalize() { *this = normalized(); }
+    Vector4 lerp(const Vector4& other, double amount) const {
+        return Vector4{
+            x + (other.x - x) * amount,
+            y + (other.y - y) * amount,
+            z + (other.z - z) * amount,
+            w + (other.w - w) * amount,
+        };
+    }
+    Vector3 xyz() const { return Vector3{x, y, z}; }
+
+    Vector4 operator+(const Vector4& rhs) const { return Vector4{x + rhs.x, y + rhs.y, z + rhs.z, w + rhs.w}; }
+    Vector4 operator-(const Vector4& rhs) const { return Vector4{x - rhs.x, y - rhs.y, z - rhs.z, w - rhs.w}; }
+    Vector4 operator-() const { return Vector4{-x, -y, -z, -w}; }
+    Vector4 operator*(double factor) const { return Vector4{x * factor, y * factor, z * factor, w * factor}; }
+    Vector4 operator/(double factor) const { return Vector4{x / factor, y / factor, z / factor, w / factor}; }
 };
+inline const Vector4 Vector4::Zero{0.0, 0.0, 0.0, 0.0};
+inline const Vector4 Vector4::One{1.0, 1.0, 1.0, 1.0};
+inline const Vector4 Vector4::UnitX{1.0, 0.0, 0.0, 0.0};
+inline const Vector4 Vector4::UnitY{0.0, 1.0, 0.0, 0.0};
+inline const Vector4 Vector4::UnitZ{0.0, 0.0, 1.0, 0.0};
+inline const Vector4 Vector4::UnitW{0.0, 0.0, 0.0, 1.0};
+inline Vector4 operator*(double factor, const Vector4& value) { return value * factor; }
 
 struct Color4 {
     double r = 1.0;
     double g = 1.0;
     double b = 1.0;
     double a = 1.0;
-};
 
-/// A CSS-style cubic-bezier easing with optional amplification about linear.
+    Color4() = default;
+    Color4(double r_value, double g_value, double b_value, double a_value = 1.0)
+        : r(r_value), g(g_value), b(b_value), a(a_value) {}
+
+    static const Color4 White;
+    static const Color4 WHITE;
+    static const Color4 Black;
+    static const Color4 BLACK;
+    static const Color4 Transparent;
+    static const Color4 TRANSPARENT;
+    static const Color4 Red;
+    static const Color4 RED;
+    static const Color4 Green;
+    static const Color4 GREEN;
+    static const Color4 Blue;
+    static const Color4 BLUE;
+    static const Color4 Yellow;
+    static const Color4 Cyan;
+    static const Color4 Magenta;
+    static const Color4 Gray;
+
+    static Color4 from_rgb(double r_value, double g_value, double b_value) {
+        return Color4{r_value, g_value, b_value, 1.0};
+    }
+    static Color4 from_rgba8(int r_value, int g_value, int b_value, int a_value = 255) {
+        return Color4{r_value / 255.0, g_value / 255.0, b_value / 255.0, a_value / 255.0};
+    }
+    static Color4 from_hsv(double hue, double saturation, double value, double alpha = 1.0) {
+        if (saturation == 0.0) return Color4{value, value, value, alpha};
+        const double h = (std::fmod(std::fmod(hue, 1.0) + 1.0, 1.0)) * 6.0;
+        const int i = static_cast<int>(std::floor(h));
+        const double f = h - i;
+        const double p = value * (1.0 - saturation);
+        const double q = value * (1.0 - saturation * f);
+        const double t = value * (1.0 - saturation * (1.0 - f));
+        switch (i % 6) {
+            case 0: return Color4{value, t, p, alpha};
+            case 1: return Color4{q, value, p, alpha};
+            case 2: return Color4{p, value, t, alpha};
+            case 3: return Color4{p, q, value, alpha};
+            case 4: return Color4{t, p, value, alpha};
+            default: return Color4{value, p, q, alpha};
+        }
+    }
+    static Color4 from_hsb(double hue, double saturation, double brightness, double alpha = 1.0) {
+        return from_hsv(hue, saturation, brightness, alpha);
+    }
+    Color4 lerp(const Color4& other, double amount) const {
+        return Color4{
+            r + (other.r - r) * amount,
+            g + (other.g - g) * amount,
+            b + (other.b - b) * amount,
+            a + (other.a - a) * amount,
+        };
+    }
+    std::array<int, 4> to_rgba8() const {
+        return {
+            static_cast<int>(std::lround(std::clamp(r, 0.0, 1.0) * 255.0)),
+            static_cast<int>(std::lround(std::clamp(g, 0.0, 1.0) * 255.0)),
+            static_cast<int>(std::lround(std::clamp(b, 0.0, 1.0) * 255.0)),
+            static_cast<int>(std::lround(std::clamp(a, 0.0, 1.0) * 255.0)),
+        };
+    }
+};
+inline const Color4 Color4::White{1.0, 1.0, 1.0, 1.0};
+inline const Color4 Color4::WHITE = Color4::White;
+inline const Color4 Color4::Black{0.0, 0.0, 0.0, 1.0};
+inline const Color4 Color4::BLACK = Color4::Black;
+inline const Color4 Color4::Transparent{1.0, 1.0, 1.0, 0.0};
+inline const Color4 Color4::TRANSPARENT = Color4::Transparent;
+inline const Color4 Color4::Red{1.0, 0.0, 0.0, 1.0};
+inline const Color4 Color4::RED = Color4::Red;
+inline const Color4 Color4::Green{0.0, 1.0, 0.0, 1.0};
+inline const Color4 Color4::GREEN = Color4::Green;
+inline const Color4 Color4::Blue{0.0, 0.0, 1.0, 1.0};
+inline const Color4 Color4::BLUE = Color4::Blue;
+inline const Color4 Color4::Yellow{1.0, 1.0, 0.0, 1.0};
+inline const Color4 Color4::Cyan{0.0, 1.0, 1.0, 1.0};
+inline const Color4 Color4::Magenta{1.0, 0.0, 1.0, 1.0};
+inline const Color4 Color4::Gray{0.5, 0.5, 0.5, 1.0};
+
+/// A CSS-style cubic-bezier easing with an intensity multiplier about linear.
 struct CubicBezierEasing {
     double x1 = 0.0;
     double y1 = 0.0;
-    double x2 = 0.0;
-    double y2 = 0.0;
-    std::optional<double> amplify;
+    double x2 = 1.0;
+    double y2 = 1.0;
+    double intensity = 2.0;
 
     CubicBezierEasing() = default;
     CubicBezierEasing(double x1_value, double y1_value, double x2_value, double y2_value,
-                      std::optional<double> amplify_value = std::nullopt)
-        : x1(x1_value), y1(y1_value), x2(x2_value), y2(y2_value), amplify(amplify_value) {}
+                      double intensity_value = 2.0)
+        : x1(x1_value), y1(y1_value), x2(x2_value), y2(y2_value), intensity(intensity_value) {}
 };
 
 /// Creates a cubic-bezier easing from an `{x1, y1, x2, y2}` initializer list.
@@ -64,11 +270,90 @@ inline CubicBezierEasing cubic_bezier_from_points(std::initializer_list<double> 
 
 /// Serializes a cubic-bezier easing as a JSON object.
 inline std::string cubic_bezier_json(const CubicBezierEasing& value) {
-    std::string out = "{\"x1\":" + detail::number(value.x1) + ",\"y1\":" + detail::number(value.y1)
-        + ",\"x2\":" + detail::number(value.x2) + ",\"y2\":" + detail::number(value.y2);
-    if (value.amplify) out += ",\"amplify\":" + detail::number(*value.amplify);
-    out += "}";
-    return out;
+    return "{\"x1\":" + detail::number(value.x1) + ",\"y1\":" + detail::number(value.y1)
+        + ",\"x2\":" + detail::number(value.x2) + ",\"y2\":" + detail::number(value.y2)
+        + ",\"intensity\":" + detail::number(value.intensity) + "}";
+}
+
+/// The 35 osu! storyboard easing functions.
+enum class OsbEasing {
+    None, Out, In, InQuad, OutQuad, InOutQuad, InCubic, OutCubic, InOutCubic,
+    InQuart, OutQuart, InOutQuart, InQuint, OutQuint, InOutQuint,
+    InSine, OutSine, InOutSine, InExpo, OutExpo, InOutExpo,
+    InCirc, OutCirc, InOutCirc, InElastic, OutElastic, OutElasticHalf,
+    OutElasticQuarter, InOutElastic, InBack, OutBack, InOutBack,
+    InBounce, OutBounce, InOutBounce
+};
+
+inline const char* to_string(OsbEasing value) {
+    switch (value) {
+        case OsbEasing::None: return "None";
+        case OsbEasing::Out: return "Out";
+        case OsbEasing::In: return "In";
+        case OsbEasing::InQuad: return "InQuad";
+        case OsbEasing::OutQuad: return "OutQuad";
+        case OsbEasing::InOutQuad: return "InOutQuad";
+        case OsbEasing::InCubic: return "InCubic";
+        case OsbEasing::OutCubic: return "OutCubic";
+        case OsbEasing::InOutCubic: return "InOutCubic";
+        case OsbEasing::InQuart: return "InQuart";
+        case OsbEasing::OutQuart: return "OutQuart";
+        case OsbEasing::InOutQuart: return "InOutQuart";
+        case OsbEasing::InQuint: return "InQuint";
+        case OsbEasing::OutQuint: return "OutQuint";
+        case OsbEasing::InOutQuint: return "InOutQuint";
+        case OsbEasing::InSine: return "InSine";
+        case OsbEasing::OutSine: return "OutSine";
+        case OsbEasing::InOutSine: return "InOutSine";
+        case OsbEasing::InExpo: return "InExpo";
+        case OsbEasing::OutExpo: return "OutExpo";
+        case OsbEasing::InOutExpo: return "InOutExpo";
+        case OsbEasing::InCirc: return "InCirc";
+        case OsbEasing::OutCirc: return "OutCirc";
+        case OsbEasing::InOutCirc: return "InOutCirc";
+        case OsbEasing::InElastic: return "InElastic";
+        case OsbEasing::OutElastic: return "OutElastic";
+        case OsbEasing::OutElasticHalf: return "OutElasticHalf";
+        case OsbEasing::OutElasticQuarter: return "OutElasticQuarter";
+        case OsbEasing::InOutElastic: return "InOutElastic";
+        case OsbEasing::InBack: return "InBack";
+        case OsbEasing::OutBack: return "OutBack";
+        case OsbEasing::InOutBack: return "InOutBack";
+        case OsbEasing::InBounce: return "InBounce";
+        case OsbEasing::OutBounce: return "OutBounce";
+        case OsbEasing::InOutBounce: return "InOutBounce";
+    }
+    return "None";
+}
+
+/// A named easing wrapper with an intensity multiplier.
+struct Easing {
+    OsbEasing value = OsbEasing::None;
+    double intensity = 1.0;
+
+    Easing() = default;
+    Easing(OsbEasing value_value, double intensity_value = 1.0)
+        : value(value_value), intensity(intensity_value) {}
+};
+
+/// Serializes a named easing wrapper as a JSON object.
+inline std::string easing_json(const Easing& value) {
+    return "{\"value\":" + detail::quote(to_string(value.value))
+        + ",\"intensity\":" + detail::number(value.intensity) + "}";
+}
+
+/// An easing value accepted by storyboard commands.
+using EasingValue = std::variant<OsbEasing, Easing, CubicBezierEasing>;
+
+/// Serializes an easing value as its wire JSON representation.
+inline std::string easing_value_json(const EasingValue& value) {
+    if (std::holds_alternative<OsbEasing>(value)) {
+        return detail::quote(to_string(std::get<OsbEasing>(value)));
+    }
+    if (std::holds_alternative<Easing>(value)) {
+        return easing_json(std::get<Easing>(value));
+    }
+    return cubic_bezier_json(std::get<CubicBezierEasing>(value));
 }
 
 /// Sprite anchor origin (the wire value is the canonical name, e.g. "Centre").

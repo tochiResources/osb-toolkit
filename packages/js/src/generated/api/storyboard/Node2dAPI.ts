@@ -34,6 +34,11 @@ import {
     Node2dCommandRequestToJSON,
 } from '../../models/api/storyboard/Node2dCommandRequest';
 import {
+    type Node2dConfigureRequest,
+    Node2dConfigureRequestFromJSON,
+    Node2dConfigureRequestToJSON,
+} from '../../models/api/storyboard/Node2dConfigureRequest';
+import {
     type Node2dInfo,
     Node2dInfoFromJSON,
     Node2dInfoToJSON,
@@ -84,11 +89,6 @@ import {
     Node2dVectorCommandRequestToJSON,
 } from '../../models/api/storyboard/Node2dVectorCommandRequest';
 import {
-    type Object2dConfigureRequest,
-    Object2dConfigureRequestFromJSON,
-    Object2dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object2dConfigureRequest';
-import {
     type Object2dRequest,
     Object2dRequestFromJSON,
     Object2dRequestToJSON,
@@ -128,6 +128,11 @@ import {
     Vector2ResultFromJSON,
     Vector2ResultToJSON,
 } from '../../models/api/core/Vector2Result';
+import {
+    type Vector4Result,
+    Vector4ResultFromJSON,
+    Vector4ResultToJSON,
+} from '../../models/api/core/Vector4Result';
 
 export interface ApiNode2dAPIAdditiveRequest {
     /**
@@ -148,6 +153,20 @@ export interface ApiNode2dAPIAnchorAtRequest {
      * 
      */
     object2dTimeRequest: Object2dTimeRequest;
+}
+
+export interface ApiNode2dAPIAnchorXRequest {
+    /**
+     * 
+     */
+    node2dScalarCommandRequest: Node2dScalarCommandRequest;
+}
+
+export interface ApiNode2dAPIAnchorYRequest {
+    /**
+     * 
+     */
+    node2dScalarCommandRequest: Node2dScalarCommandRequest;
 }
 
 export interface ApiNode2dAPIClearAllCommandsRequest {
@@ -189,7 +208,7 @@ export interface ApiNode2dAPIConfigureRequest {
     /**
      * 
      */
-    object2dConfigureRequest: Object2dConfigureRequest;
+    node2dConfigureRequest: Node2dConfigureRequest;
 }
 
 export interface ApiNode2dAPIEndGroupRequest {
@@ -255,6 +274,13 @@ export interface ApiNode2dAPIOrientationRequest {
     node2dOrientationRequest: Node2dOrientationRequest;
 }
 
+export interface ApiNode2dAPIOrientationAtRequest {
+    /**
+     * 
+     */
+    object2dTimeRequest: Object2dTimeRequest;
+}
+
 export interface ApiNode2dAPIParameterRequest {
     /**
      * 
@@ -270,6 +296,20 @@ export interface ApiNode2dAPIPositionAtRequest {
 }
 
 export interface ApiNode2dAPIRotateRequest {
+    /**
+     * 
+     */
+    node2dScalarCommandRequest: Node2dScalarCommandRequest;
+}
+
+export interface ApiNode2dAPIRotateXRequest {
+    /**
+     * 
+     */
+    node2dScalarCommandRequest: Node2dScalarCommandRequest;
+}
+
+export interface ApiNode2dAPIRotateYRequest {
     /**
      * 
      */
@@ -304,11 +344,18 @@ export interface ApiNode2dAPIScaleVecRequest {
     node2dVectorCommandRequest: Node2dVectorCommandRequest;
 }
 
-export interface ApiNode2dAPISetInitialStateRequest {
+export interface ApiNode2dAPIScaleXRequest {
     /**
      * 
      */
-    object2dConfigureRequest: Object2dConfigureRequest;
+    node2dScalarCommandRequest: Node2dScalarCommandRequest;
+}
+
+export interface ApiNode2dAPIScaleYRequest {
+    /**
+     * 
+     */
+    node2dScalarCommandRequest: Node2dScalarCommandRequest;
 }
 
 export interface ApiNode2dAPISetNameRequest {
@@ -516,6 +563,104 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async anchorAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
         const response = await this._anchorAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorX without sending the request
+     */
+    protected async _anchorXRequestOpts(requestParameters: ApiNode2dAPIAnchorXRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node2dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node2dScalarCommandRequest',
+                'Required parameter "node2dScalarCommandRequest" was null or undefined when calling anchorX().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.anchorX`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node2dScalarCommandRequestToJSON(requestParameters['node2dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     * Append an X-axis anchor command to the 2d node.
+     */
+    protected async _anchorXRaw(requestParameters: ApiNode2dAPIAnchorXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._anchorXRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     * Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._anchorXRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorY without sending the request
+     */
+    protected async _anchorYRequestOpts(requestParameters: ApiNode2dAPIAnchorYRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node2dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node2dScalarCommandRequest',
+                'Required parameter "node2dScalarCommandRequest" was null or undefined when calling anchorY().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.anchorY`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node2dScalarCommandRequestToJSON(requestParameters['node2dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     * Append a Y-axis anchor command to the 2d node.
+     */
+    protected async _anchorYRaw(requestParameters: ApiNode2dAPIAnchorYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._anchorYRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     * Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._anchorYRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
         return await response.value();
     }
 
@@ -768,10 +913,10 @@ export class Node2dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiNode2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
+        if (requestParameters['node2dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling configure().'
+                'node2dConfigureRequest',
+                'Required parameter "node2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -789,7 +934,7 @@ export class Node2dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
+            body: Node2dConfigureRequestToJSON(requestParameters['node2dConfigureRequest']),
         };
     }
 
@@ -808,8 +953,8 @@ export class Node2dAPI extends runtime.BaseAPI {
      * Configure the 2d node\'s state and flags and return its information.
      * Configure the 2d node\'s state and flags and return its information.
      */
-    async configure(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInfo> {
-        const response = await this._configureRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
+    async configure(node2dConfigureRequest: Node2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInfo> {
+        const response = await this._configureRaw({ node2dConfigureRequest: node2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1255,6 +1400,55 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for orientationAt without sending the request
+     */
+    protected async _orientationAtRequestOpts(requestParameters: ApiNode2dAPIOrientationAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dTimeRequest',
+                'Required parameter "object2dTimeRequest" was null or undefined when calling orientationAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.orientationAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 2d node\'s orientation quaternion at a time.
+     * Sample the 2d node\'s orientation quaternion at a time.
+     */
+    protected async _orientationAtRaw(requestParameters: ApiNode2dAPIOrientationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
+        const requestOptions = await this._orientationAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 2d node\'s orientation quaternion at a time.
+     * Sample the 2d node\'s orientation quaternion at a time.
+     */
+    async orientationAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
+        const response = await this._orientationAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for parameter without sending the request
      */
     protected async _parameterRequestOpts(requestParameters: ApiNode2dAPIParameterRequest): Promise<runtime.RequestOpts> {
@@ -1398,6 +1592,104 @@ export class Node2dAPI extends runtime.BaseAPI {
      */
     async rotate(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._rotateRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateX without sending the request
+     */
+    protected async _rotateXRequestOpts(requestParameters: ApiNode2dAPIRotateXRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node2dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node2dScalarCommandRequest',
+                'Required parameter "node2dScalarCommandRequest" was null or undefined when calling rotateX().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.rotateX`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node2dScalarCommandRequestToJSON(requestParameters['node2dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     * Append an X-axis rotation command to the 2d node.
+     */
+    protected async _rotateXRaw(requestParameters: ApiNode2dAPIRotateXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._rotateXRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     * Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._rotateXRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotateY without sending the request
+     */
+    protected async _rotateYRequestOpts(requestParameters: ApiNode2dAPIRotateYRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node2dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node2dScalarCommandRequest',
+                'Required parameter "node2dScalarCommandRequest" was null or undefined when calling rotateY().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.rotateY`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node2dScalarCommandRequestToJSON(requestParameters['node2dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     * Append a Y-axis rotation command to the 2d node.
+     */
+    protected async _rotateYRaw(requestParameters: ApiNode2dAPIRotateYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._rotateYRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     * Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._rotateYRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1598,13 +1890,13 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for setInitialState without sending the request
+     * Creates request options for scaleX without sending the request
      */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiNode2dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
+    protected async _scaleXRequestOpts(requestParameters: ApiNode2dAPIScaleXRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node2dScalarCommandRequest'] == null) {
             throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling setInitialState().'
+                'node2dScalarCommandRequest',
+                'Required parameter "node2dScalarCommandRequest" was null or undefined when calling scaleX().'
             );
         }
 
@@ -1615,34 +1907,83 @@ export class Node2dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/runtime/Node2d.setInitialState`;
+        let urlPath = `/runtime/Node2d.scaleX`;
 
         return {
             path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
+            body: Node2dScalarCommandRequestToJSON(requestParameters['node2dScalarCommandRequest']),
         };
     }
 
     /**
-     * Update the 2d node\'s initial state and return its information.
-     * Update the 2d node\'s initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
+     * Append an X-axis scale command to the 2d node.
      */
-    protected async _setInitialStateRaw(requestParameters: ApiNode2dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
+    protected async _scaleXRaw(requestParameters: ApiNode2dAPIScaleXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._scaleXRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInfoFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
     }
 
     /**
-     * Update the 2d node\'s initial state and return its information.
-     * Update the 2d node\'s initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
+     * Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInfo> {
-        const response = await this._setInitialStateRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
+    async scaleX(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._scaleXRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleY without sending the request
+     */
+    protected async _scaleYRequestOpts(requestParameters: ApiNode2dAPIScaleYRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node2dScalarCommandRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node2dScalarCommandRequest',
+                'Required parameter "node2dScalarCommandRequest" was null or undefined when calling scaleY().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Node2d.scaleY`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node2dScalarCommandRequestToJSON(requestParameters['node2dScalarCommandRequest']),
+        };
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     * Append a Y-axis scale command to the 2d node.
+     */
+    protected async _scaleYRaw(requestParameters: ApiNode2dAPIScaleYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._scaleYRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     * Append a Y-axis scale command to the 2d node.
+     */
+    async scaleY(node2dScalarCommandRequest: Node2dScalarCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._scaleYRaw({ node2dScalarCommandRequest: node2dScalarCommandRequest }, initOverrides);
         return await response.value();
     }
 

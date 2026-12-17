@@ -22,7 +22,7 @@ var _ MappedNullable = &EasingMirrorEasingRequest{}
 // EasingMirrorEasingRequest Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 type EasingMirrorEasingRequest struct {
 	// The easing function.
-	Easing Easing `json:"easing"`
+	Easing OsbEasing `json:"easing"`
 	// The normalized time.
 	T float64 `json:"t"`
 }
@@ -33,7 +33,7 @@ type _EasingMirrorEasingRequest EasingMirrorEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingMirrorEasingRequest(easing Easing, t float64) *EasingMirrorEasingRequest {
+func NewEasingMirrorEasingRequest(easing OsbEasing, t float64) *EasingMirrorEasingRequest {
 	this := EasingMirrorEasingRequest{}
 	this.Easing = easing
 	this.T = t
@@ -49,9 +49,9 @@ func NewEasingMirrorEasingRequestWithDefaults() *EasingMirrorEasingRequest {
 }
 
 // GetEasing returns the Easing field value
-func (o *EasingMirrorEasingRequest) GetEasing() Easing {
+func (o *EasingMirrorEasingRequest) GetEasing() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *EasingMirrorEasingRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value
 // and a boolean to check if the value has been set.
-func (o *EasingMirrorEasingRequest) GetEasingOk() (*Easing, bool) {
+func (o *EasingMirrorEasingRequest) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *EasingMirrorEasingRequest) GetEasingOk() (*Easing, bool) {
 }
 
 // SetEasing sets field value
-func (o *EasingMirrorEasingRequest) SetEasing(v Easing) {
+func (o *EasingMirrorEasingRequest) SetEasing(v OsbEasing) {
 	o.Easing = v
 }
 

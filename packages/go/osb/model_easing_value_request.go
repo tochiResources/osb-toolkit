@@ -21,10 +21,8 @@ var _ MappedNullable = &EasingValueRequest{}
 
 // EasingValueRequest A named-or-custom easing evaluation request.
 type EasingValueRequest struct {
-	// A CSS-style cubic-bezier easing.
-	CubicBezier NullableCubicBezierEasing `json:"cubicBezier,omitempty"`
-	// A named easing (used when `cubicBezier` is absent).
-	Easing NullableEasing `json:"easing,omitempty"`
+	// The easing function or custom cubic-bezier curve.
+	Easing *EasingValue `json:"easing,omitempty"`
 	// The normalized time in `0.0..=1.0`.
 	T float64 `json:"t"`
 }
@@ -49,90 +47,36 @@ func NewEasingValueRequestWithDefaults() *EasingValueRequest {
 	return &this
 }
 
-// GetCubicBezier returns the CubicBezier field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *EasingValueRequest) GetCubicBezier() CubicBezierEasing {
-	if o == nil || IsNil(o.CubicBezier.Get()) {
-		var ret CubicBezierEasing
+// GetEasing returns the Easing field value if set, zero value otherwise.
+func (o *EasingValueRequest) GetEasing() EasingValue {
+	if o == nil || IsNil(o.Easing) {
+		var ret EasingValue
 		return ret
 	}
-	return *o.CubicBezier.Get()
-}
-
-// GetCubicBezierOk returns a tuple with the CubicBezier field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *EasingValueRequest) GetCubicBezierOk() (*CubicBezierEasing, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.CubicBezier.Get(), o.CubicBezier.IsSet()
-}
-
-// HasCubicBezier returns a boolean if a field has been set.
-func (o *EasingValueRequest) HasCubicBezier() bool {
-	if o != nil && o.CubicBezier.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCubicBezier gets a reference to the given NullableCubicBezierEasing and assigns it to the CubicBezier field.
-func (o *EasingValueRequest) SetCubicBezier(v CubicBezierEasing) {
-	o.CubicBezier.Set(&v)
-}
-
-// SetCubicBezierNil sets the value for CubicBezier to be an explicit nil
-func (o *EasingValueRequest) SetCubicBezierNil() {
-	o.CubicBezier.Set(nil)
-}
-
-// UnsetCubicBezier ensures that no value is present for CubicBezier, not even an explicit nil
-func (o *EasingValueRequest) UnsetCubicBezier() {
-	o.CubicBezier.Unset()
-}
-
-// GetEasing returns the Easing field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *EasingValueRequest) GetEasing() Easing {
-	if o == nil || IsNil(o.Easing.Get()) {
-		var ret Easing
-		return ret
-	}
-	return *o.Easing.Get()
+	return *o.Easing
 }
 
 // GetEasingOk returns a tuple with the Easing field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *EasingValueRequest) GetEasingOk() (*Easing, bool) {
-	if o == nil {
+func (o *EasingValueRequest) GetEasingOk() (*EasingValue, bool) {
+	if o == nil || IsNil(o.Easing) {
 		return nil, false
 	}
-	return o.Easing.Get(), o.Easing.IsSet()
+	return o.Easing, true
 }
 
 // HasEasing returns a boolean if a field has been set.
 func (o *EasingValueRequest) HasEasing() bool {
-	if o != nil && o.Easing.IsSet() {
+	if o != nil && !IsNil(o.Easing) {
 		return true
 	}
 
 	return false
 }
 
-// SetEasing gets a reference to the given NullableEasing and assigns it to the Easing field.
-func (o *EasingValueRequest) SetEasing(v Easing) {
-	o.Easing.Set(&v)
-}
-
-// SetEasingNil sets the value for Easing to be an explicit nil
-func (o *EasingValueRequest) SetEasingNil() {
-	o.Easing.Set(nil)
-}
-
-// UnsetEasing ensures that no value is present for Easing, not even an explicit nil
-func (o *EasingValueRequest) UnsetEasing() {
-	o.Easing.Unset()
+// SetEasing gets a reference to the given EasingValue and assigns it to the Easing field.
+func (o *EasingValueRequest) SetEasing(v EasingValue) {
+	o.Easing = &v
 }
 
 // GetT returns the T field value
@@ -169,11 +113,8 @@ func (o EasingValueRequest) MarshalJSON() ([]byte, error) {
 
 func (o EasingValueRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.CubicBezier.IsSet() {
-		toSerialize["cubicBezier"] = o.CubicBezier.Get()
-	}
-	if o.Easing.IsSet() {
-		toSerialize["easing"] = o.Easing.Get()
+	if !IsNil(o.Easing) {
+		toSerialize["easing"] = o.Easing
 	}
 	toSerialize["t"] = o.T
 	return toSerialize, nil

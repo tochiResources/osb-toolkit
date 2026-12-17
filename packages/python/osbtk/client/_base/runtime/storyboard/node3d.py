@@ -6,17 +6,13 @@ from osbtk.api.storyboard.node3d_api import Node3dAPI
 from osbtk.client._base.runtime.storyboard.object3d import Object3d as Object3dBase
 from osbtk.models.core.box2 import Box2
 from osbtk.models.keyframe.channel_axis import ChannelAxis
-from osbtk.models.color.color4 import Color4
 from osbtk.models.command.command_value import CommandValue
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
-from osbtk.models.keyframe.keyframe1 import Keyframe1
-from osbtk.models.keyframe.keyframe3 import Keyframe3
-from osbtk.models.storyboard.mesh_face import MeshFace
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.storyboard.node3d import Node3d as Node3dModel
 from osbtk.models.api.storyboard.node3d_bounds_request import Node3dBoundsRequest
 from osbtk.models.api.storyboard.node3d_clear_request import Node3dClearRequest
 from osbtk.models.api.storyboard.node3d_command_request import Node3dCommandRequest
+from osbtk.models.api.storyboard.node3d_configure_request import Node3dConfigureRequest
 from osbtk.models.storyboard.node3d_info import Node3dInfo
 from osbtk.models.api.storyboard.node3d_loop_request import Node3dLoopRequest
 from osbtk.models.api.storyboard.node3d_name_request import Node3dNameRequest
@@ -28,12 +24,12 @@ from osbtk.models.storyboard.node3d_state import Node3dState
 from osbtk.models.api.storyboard.node3d_trigger_request import Node3dTriggerRequest
 from osbtk.models.api.storyboard.node3d_vector_command_request import Node3dVectorCommandRequest
 from osbtk.models.storyboard.object3d import Object3d
-from osbtk.models.api.storyboard.object3d_configure_request import Object3dConfigureRequest
 from osbtk.models.api.storyboard.object3d_request import Object3dRequest
 from osbtk.models.api.storyboard.object3d_state_request import Object3dStateRequest
 from osbtk.models.api.storyboard.object3d_time_request import Object3dTimeRequest
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.command.parameter_type import ParameterType
+from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.storyboard.sprite_command_stats import SpriteCommandStats
 from osbtk.models.api.storyboard.sprite_commands_result import SpriteCommandsResult
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
@@ -41,7 +37,7 @@ from osbtk.models.core.vector2 import Vector2
 from osbtk.models.core.vector3 import Vector3
 from osbtk.models.core.vector4 import Vector4
 from osbtk.api_client import ApiClient
-from osbtk.client.options import Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dConfigureOptions, Object3dStateOptions, Object3dTimeOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
+from osbtk.client.options import Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dConfigureOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dStateOptions, Object3dTimeOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -102,23 +98,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def additive(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append an additive-blend parameter command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -127,79 +110,74 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def additive(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append an additive-blend parameter command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar amount.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append an additive-blend parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append an additive-blend parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append an additive-blend parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
+        """Append an additive-blend parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+
+        Returns:
+            Append an additive-blend parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
+        """Append an additive-blend parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+            start: The starting scalar amount.
+
+        Returns:
+            Append an additive-blend parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], end: Optional[float]) -> None:
+        """Append an additive-blend parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+            start: The starting scalar amount.
+            end: The ending scalar amount.
 
         Returns:
             Append an additive-blend parameter command to the 3d node.
@@ -237,23 +215,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append an anchor command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append an anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append an anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -262,61 +227,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3]) -> None:
+    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append an anchor command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending vector value.
-
-        Returns:
-            Append an anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float]) -> None:
-        """Append an anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float], start: Optional[Vector3]) -> None:
-        """Append an anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-
-        Returns:
-            Append an anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float], start: Optional[Vector3], startTime: Optional[float]) -> None:
-        """Append an anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append an anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append an anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append an anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3]) -> None:
+        """Append an anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting vector value.
+
+        Returns:
+            Append an anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3], end: Optional[Vector3]) -> None:
+        """Append an anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting vector value.
+            end: The ending vector value.
 
         Returns:
             Append an anchor command to the 3d node.
@@ -354,23 +315,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append an X-axis anchor command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append an X-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append an X-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -379,61 +327,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append an X-axis anchor command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append an X-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append an X-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an X-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append an X-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append an X-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append an X-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append an X-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append an X-axis anchor command to the 3d node.
@@ -471,23 +415,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a Y-axis anchor command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a Y-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a Y-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -496,61 +427,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a Y-axis anchor command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a Y-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a Y-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Y-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Y-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Y-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a Y-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Y-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a Y-axis anchor command to the 3d node.
@@ -588,23 +515,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a Z-axis anchor command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a Z-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a Z-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -613,61 +527,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a Z-axis anchor command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a Z-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a Z-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Z-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Z-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Z-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a Z-axis anchor command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Z-axis anchor command to the 3d node.
+        """
+        ...
+
+    @overload
+    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a Z-axis anchor command to the 3d node.
@@ -873,23 +783,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def command(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a transform command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a transform command to the 3d node.
-        """
-        ...
-
-    @overload
-    def command(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a transform command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -898,98 +795,92 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def command(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[CommandValue]) -> None:
+    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a transform command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The command's end value payload.
-
-        Returns:
-            Append a transform command to the 3d node.
-        """
-        ...
-
-    @overload
-    def command(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[CommandValue], endTime: Optional[float]) -> None:
-        """Append a transform command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The command's end value payload.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a transform command to the 3d node.
-        """
-        ...
-
-    @overload
-    def command(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[CommandValue], endTime: Optional[float], kind: Optional[StoryboardCommandKind]) -> None:
-        """Append a transform command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The command's end value payload.
-            endTime: The command end time in milliseconds.
-            kind: The command kind.
-
-        Returns:
-            Append a transform command to the 3d node.
-        """
-        ...
-
-    @overload
-    def command(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[CommandValue], endTime: Optional[float], kind: Optional[StoryboardCommandKind], parameter: Optional[ParameterType]) -> None:
-        """Append a transform command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The command's end value payload.
-            endTime: The command end time in milliseconds.
-            kind: The command kind.
-            parameter: The parameter kind for a parameter command.
-
-        Returns:
-            Append a transform command to the 3d node.
-        """
-        ...
-
-    @overload
-    def command(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[CommandValue], endTime: Optional[float], kind: Optional[StoryboardCommandKind], parameter: Optional[ParameterType], start: Optional[CommandValue]) -> None:
-        """Append a transform command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The command's end value payload.
-            endTime: The command end time in milliseconds.
-            kind: The command kind.
-            parameter: The parameter kind for a parameter command.
-            start: The command's start value payload.
-
-        Returns:
-            Append a transform command to the 3d node.
-        """
-        ...
-
-    @overload
-    def command(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[CommandValue], endTime: Optional[float], kind: Optional[StoryboardCommandKind], parameter: Optional[ParameterType], start: Optional[CommandValue], startTime: Optional[float]) -> None:
-        """Append a transform command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The command's end value payload.
-            endTime: The command end time in milliseconds.
-            kind: The command kind.
-            parameter: The parameter kind for a parameter command.
-            start: The command's start value payload.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a transform command to the 3d node.
+        """
+        ...
+
+    @overload
+    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a transform command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a transform command to the 3d node.
+        """
+        ...
+
+    @overload
+    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[CommandValue]) -> None:
+        """Append a transform command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The command's start value payload.
+
+        Returns:
+            Append a transform command to the 3d node.
+        """
+        ...
+
+    @overload
+    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[CommandValue], end: Optional[CommandValue]) -> None:
+        """Append a transform command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The command's start value payload.
+            end: The command's end value payload.
+
+        Returns:
+            Append a transform command to the 3d node.
+        """
+        ...
+
+    @overload
+    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType]) -> None:
+        """Append a transform command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The command's start value payload.
+            end: The command's end value payload.
+            parameter: The parameter kind for a parameter command.
+
+        Returns:
+            Append a transform command to the 3d node.
+        """
+        ...
+
+    @overload
+    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType], kind: Optional[StoryboardCommandKind]) -> None:
+        """Append a transform command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The command's start value payload.
+            end: The command's end value payload.
+            parameter: The parameter kind for a parameter command.
+            kind: The command kind.
 
         Returns:
             Append a transform command to the 3d node.
@@ -1018,7 +909,7 @@ class Node3d(Object3dBase, ABC):
         options.kind = normalize_command_kind(options.kind)
         options.start = normalize_command_value(options.start)
         options.end = normalize_command_value(options.end)
-        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)
+        options.easing = normalize_command_easing(options.easing)
         Node3dAPI(self._configuration).command(Node3dCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     def command_stats(self) -> SpriteCommandStats:
@@ -1037,13 +928,13 @@ class Node3d(Object3dBase, ABC):
         """
         return Node3dAPI(self._configuration).commands(Node3dRequest(object=self._bind_value(Object3d, self._value)))
 
-    def configure(self, options: Object3dConfigureOptions) -> Node3dInfo:
+    def configure(self, options: Node3dConfigureOptions) -> Node3dInfo:
         """Configure the 3d node's state and flags and return its information.
 
         Returns:
             Configure the 3d node's state and flags and return its information.
         """
-        return Node3dAPI(self._configuration).configure(Object3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+        return Node3dAPI(self._configuration).configure(Node3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
     def dimensions_at(self, time: float) -> Vector3:
@@ -1096,23 +987,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def flip_h(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a horizontal-flip parameter command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -1121,79 +999,74 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def flip_h(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a horizontal-flip parameter command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar amount.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a horizontal-flip parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a horizontal-flip parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a horizontal-flip parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
+        """Append a horizontal-flip parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+
+        Returns:
+            Append a horizontal-flip parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
+        """Append a horizontal-flip parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+            start: The starting scalar amount.
+
+        Returns:
+            Append a horizontal-flip parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], end: Optional[float]) -> None:
+        """Append a horizontal-flip parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+            start: The starting scalar amount.
+            end: The ending scalar amount.
 
         Returns:
             Append a horizontal-flip parameter command to the 3d node.
@@ -1231,23 +1104,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def flip_v(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a vertical-flip parameter command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -1256,79 +1116,74 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def flip_v(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a vertical-flip parameter command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar amount.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a vertical-flip parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a vertical-flip parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a vertical-flip parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
+        """Append a vertical-flip parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+
+        Returns:
+            Append a vertical-flip parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
+        """Append a vertical-flip parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+            start: The starting scalar amount.
+
+        Returns:
+            Append a vertical-flip parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], end: Optional[float]) -> None:
+        """Append a vertical-flip parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+            start: The starting scalar amount.
+            end: The ending scalar amount.
 
         Returns:
             Append a vertical-flip parameter command to the 3d node.
@@ -1437,23 +1292,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a move command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -1462,61 +1304,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3]) -> None:
+    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a move command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending vector value.
-
-        Returns:
-            Append a move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float]) -> None:
-        """Append a move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float], start: Optional[Vector3]) -> None:
-        """Append a move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-
-        Returns:
-            Append a move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float], start: Optional[Vector3], startTime: Optional[float]) -> None:
-        """Append a move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3]) -> None:
+        """Append a move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting vector value.
+
+        Returns:
+            Append a move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3], end: Optional[Vector3]) -> None:
+        """Append a move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting vector value.
+            end: The ending vector value.
 
         Returns:
             Append a move command to the 3d node.
@@ -1554,23 +1392,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_x(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a horizontal move command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a horizontal move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a horizontal move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -1579,61 +1404,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a horizontal move command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a horizontal move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a horizontal move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a horizontal move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a horizontal move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a horizontal move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a horizontal move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a horizontal move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a horizontal move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a horizontal move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a horizontal move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a horizontal move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a horizontal move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a horizontal move command to the 3d node.
@@ -1671,23 +1492,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_y(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a vertical move command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a vertical move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a vertical move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -1696,61 +1504,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a vertical move command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a vertical move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a vertical move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a vertical move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a vertical move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a vertical move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a vertical move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a vertical move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a vertical move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a vertical move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a vertical move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a vertical move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a vertical move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a vertical move command to the 3d node.
@@ -1788,23 +1592,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_z(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a Z-axis move command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a Z-axis move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a Z-axis move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -1813,61 +1604,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a Z-axis move command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a Z-axis move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a Z-axis move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Z-axis move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Z-axis move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Z-axis move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a Z-axis move command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Z-axis move command to the 3d node.
+        """
+        ...
+
+    @overload
+    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a Z-axis move command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a Z-axis move command to the 3d node.
@@ -1905,23 +1692,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def orientation(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a quaternion orientation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a quaternion orientation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def orientation(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a quaternion orientation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -1930,79 +1704,74 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def orientation(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector4]) -> None:
+    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a quaternion orientation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending orientation quaternion.
-
-        Returns:
-            Append a quaternion orientation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def orientation(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector4], endTime: Optional[float]) -> None:
-        """Append a quaternion orientation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending orientation quaternion.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a quaternion orientation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def orientation(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector4], endTime: Optional[float], lockedAxes: Optional[List[ChannelAxis]]) -> None:
-        """Append a quaternion orientation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending orientation quaternion.
-            endTime: The command end time in milliseconds.
-            lockedAxes: The axes locked during quaternion interpolation.
-
-        Returns:
-            Append a quaternion orientation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def orientation(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector4], endTime: Optional[float], lockedAxes: Optional[List[ChannelAxis]], start: Optional[Vector4]) -> None:
-        """Append a quaternion orientation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending orientation quaternion.
-            endTime: The command end time in milliseconds.
-            lockedAxes: The axes locked during quaternion interpolation.
-            start: The starting orientation quaternion.
-
-        Returns:
-            Append a quaternion orientation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def orientation(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector4], endTime: Optional[float], lockedAxes: Optional[List[ChannelAxis]], start: Optional[Vector4], startTime: Optional[float]) -> None:
-        """Append a quaternion orientation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending orientation quaternion.
-            endTime: The command end time in milliseconds.
-            lockedAxes: The axes locked during quaternion interpolation.
-            start: The starting orientation quaternion.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a quaternion orientation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a quaternion orientation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a quaternion orientation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector4]) -> None:
+        """Append a quaternion orientation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting orientation quaternion.
+
+        Returns:
+            Append a quaternion orientation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector4], end: Optional[Vector4]) -> None:
+        """Append a quaternion orientation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting orientation quaternion.
+            end: The ending orientation quaternion.
+
+        Returns:
+            Append a quaternion orientation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector4], end: Optional[Vector4], lockedAxes: Optional[List[ChannelAxis]]) -> None:
+        """Append a quaternion orientation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting orientation quaternion.
+            end: The ending orientation quaternion.
+            lockedAxes: The axes locked during quaternion interpolation.
 
         Returns:
             Append a quaternion orientation command to the 3d node.
@@ -2031,6 +1800,39 @@ class Node3d(Object3dBase, ABC):
         Node3dAPI(self._configuration).orientation(Node3dOrientationRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
+    def orientation_at(self, time: float) -> Vector4:
+        """Sample the 3d node's orientation quaternion at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 3d node's orientation quaternion at a time.
+        """
+        ...
+
+    @overload
+    def orientation_at(self, options: Object3dTimeOptions) -> Vector4:
+        """Sample the 3d node's orientation quaternion at a time.
+
+        Args:
+            options: An active-state query for a 3D object.
+
+        Returns:
+            Sample the 3d node's orientation quaternion at a time.
+        """
+        ...
+
+    def orientation_at(self, *args: object, **kwargs: object) -> Vector4:
+        """Sample the 3d node's orientation quaternion at a time.
+
+        Returns:
+            Sample the 3d node's orientation quaternion at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object3dTimeOptions) else Object3dTimeOptions(*args, **kwargs)
+        return Node3dAPI(self._configuration).orientation_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value))).value
+
+    @overload
     def parameter(self) -> None:
         """Append a parameter command to the 3d node.
 
@@ -2040,23 +1842,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def parameter(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a parameter command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -2065,79 +1854,74 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def parameter(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a parameter command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar amount.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar amount.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
+        """Append a parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+
+        Returns:
+            Append a parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
+        """Append a parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+            start: The starting scalar amount.
+
+        Returns:
+            Append a parameter command to the 3d node.
+        """
+        ...
+
+    @overload
+    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], end: Optional[float]) -> None:
+        """Append a parameter command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            parameter: The parameter kind.
+            start: The starting scalar amount.
+            end: The ending scalar amount.
 
         Returns:
             Append a parameter command to the 3d node.
@@ -2175,23 +1959,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a rotation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -2200,61 +1971,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a rotation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a rotation command to the 3d node.
@@ -2292,23 +2059,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append an X-axis rotation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append an X-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append an X-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -2317,61 +2071,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append an X-axis rotation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append an X-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append an X-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an X-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append an X-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append an X-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append an X-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append an X-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append an X-axis rotation command to the 3d node.
@@ -2409,23 +2159,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a Y-axis rotation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a Y-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a Y-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -2434,61 +2171,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a Y-axis rotation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a Y-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a Y-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Y-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Y-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Y-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a Y-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Y-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a Y-axis rotation command to the 3d node.
@@ -2526,23 +2259,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a Z-axis rotation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a Z-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a Z-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -2551,61 +2271,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a Z-axis rotation command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a Z-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a Z-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Z-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Z-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Z-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a Z-axis rotation command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Z-axis rotation command to the 3d node.
+        """
+        ...
+
+    @overload
+    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a Z-axis rotation command to the 3d node.
@@ -2634,105 +2350,6 @@ class Node3d(Object3dBase, ABC):
         Node3dAPI(self._configuration).rotate_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def rotation_x_at(self, time: float) -> float:
-        """Sample the 3d node's X rotation at a time.
-
-        Args:
-            time: The sample time in milliseconds.
-
-        Returns:
-            Sample the 3d node's X rotation at a time.
-        """
-        ...
-
-    @overload
-    def rotation_x_at(self, options: Object3dTimeOptions) -> float:
-        """Sample the 3d node's X rotation at a time.
-
-        Args:
-            options: An active-state query for a 3D object.
-
-        Returns:
-            Sample the 3d node's X rotation at a time.
-        """
-        ...
-
-    def rotation_x_at(self, *args: object, **kwargs: object) -> float:
-        """Sample the 3d node's X rotation at a time.
-
-        Returns:
-            Sample the 3d node's X rotation at a time.
-        """
-        options = args[0] if args and isinstance(args[0], Object3dTimeOptions) else Object3dTimeOptions(*args, **kwargs)
-        return Node3dAPI(self._configuration).rotation_x_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value))).value
-
-    @overload
-    def rotation_y_at(self, time: float) -> float:
-        """Sample the 3d node's Y rotation at a time.
-
-        Args:
-            time: The sample time in milliseconds.
-
-        Returns:
-            Sample the 3d node's Y rotation at a time.
-        """
-        ...
-
-    @overload
-    def rotation_y_at(self, options: Object3dTimeOptions) -> float:
-        """Sample the 3d node's Y rotation at a time.
-
-        Args:
-            options: An active-state query for a 3D object.
-
-        Returns:
-            Sample the 3d node's Y rotation at a time.
-        """
-        ...
-
-    def rotation_y_at(self, *args: object, **kwargs: object) -> float:
-        """Sample the 3d node's Y rotation at a time.
-
-        Returns:
-            Sample the 3d node's Y rotation at a time.
-        """
-        options = args[0] if args and isinstance(args[0], Object3dTimeOptions) else Object3dTimeOptions(*args, **kwargs)
-        return Node3dAPI(self._configuration).rotation_y_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value))).value
-
-    @overload
-    def rotation_z_at(self, time: float) -> float:
-        """Sample the 3d node's Z rotation at a time.
-
-        Args:
-            time: The sample time in milliseconds.
-
-        Returns:
-            Sample the 3d node's Z rotation at a time.
-        """
-        ...
-
-    @overload
-    def rotation_z_at(self, options: Object3dTimeOptions) -> float:
-        """Sample the 3d node's Z rotation at a time.
-
-        Args:
-            options: An active-state query for a 3D object.
-
-        Returns:
-            Sample the 3d node's Z rotation at a time.
-        """
-        ...
-
-    def rotation_z_at(self, *args: object, **kwargs: object) -> float:
-        """Sample the 3d node's Z rotation at a time.
-
-        Returns:
-            Sample the 3d node's Z rotation at a time.
-        """
-        options = args[0] if args and isinstance(args[0], Object3dTimeOptions) else Object3dTimeOptions(*args, **kwargs)
-        return Node3dAPI(self._configuration).rotation_z_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value))).value
-
-    @overload
     def scale(self) -> None:
         """Append a uniform scale command to the 3d node.
 
@@ -2742,23 +2359,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a uniform scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a uniform scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a uniform scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -2767,61 +2371,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a uniform scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a uniform scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a uniform scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a uniform scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a uniform scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a uniform scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a uniform scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a uniform scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a uniform scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a uniform scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a uniform scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a uniform scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a uniform scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a uniform scale command to the 3d node.
@@ -2859,23 +2459,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_vec(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a per-axis scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a per-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_vec(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a per-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -2884,61 +2471,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_vec(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3]) -> None:
+    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a per-axis scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending vector value.
-
-        Returns:
-            Append a per-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_vec(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float]) -> None:
-        """Append a per-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a per-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_vec(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float], start: Optional[Vector3]) -> None:
-        """Append a per-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-
-        Returns:
-            Append a per-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_vec(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Vector3], endTime: Optional[float], start: Optional[Vector3], startTime: Optional[float]) -> None:
-        """Append a per-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending vector value.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a per-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a per-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a per-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3]) -> None:
+        """Append a per-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting vector value.
+
+        Returns:
+            Append a per-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3], end: Optional[Vector3]) -> None:
+        """Append a per-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting vector value.
+            end: The ending vector value.
 
         Returns:
             Append a per-axis scale command to the 3d node.
@@ -2976,23 +2559,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_x(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append an X-axis scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append an X-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append an X-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -3001,61 +2571,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append an X-axis scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append an X-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append an X-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an X-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append an X-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append an X-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_x(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append an X-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append an X-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append an X-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append an X-axis scale command to the 3d node.
@@ -3093,23 +2659,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_y(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a Y-axis scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a Y-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a Y-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -3118,61 +2671,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a Y-axis scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a Y-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a Y-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Y-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Y-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Y-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_y(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a Y-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Y-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a Y-axis scale command to the 3d node.
@@ -3210,23 +2759,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_z(self, cubicBezier: Optional[CubicBezierEasing]) -> None:
+    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a Z-axis scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Append a Z-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Append a Z-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -3235,61 +2771,57 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float]) -> None:
+    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Append a Z-axis scale command to the 3d node.
 
         Args:
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The ending scalar value.
-
-        Returns:
-            Append a Z-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Append a Z-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Z-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Z-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Z-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_z(self, cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[float], endTime: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Append a Z-axis scale command to the 3d node.
-
-        Args:
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The ending scalar value.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+
+        Returns:
+            Append a Z-axis scale command to the 3d node.
+        """
+        ...
+
+    @overload
+    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The starting scalar value.
+            end: The ending scalar value.
 
         Returns:
             Append a Z-axis scale command to the 3d node.
@@ -3316,873 +2848,6 @@ class Node3d(Object3dBase, ABC):
         """
         options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
         Node3dAPI(self._configuration).scale_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
-
-    @overload
-    def set_initial_state(self) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float], rotationY: Optional[float]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-            rotationY: The independent Y rotation.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float], rotationY: Optional[float], rotationZ: Optional[float]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-            rotationY: The independent Y rotation.
-            rotationZ: The independent Z rotation.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float], rotationY: Optional[float], rotationZ: Optional[float], scale: Optional[Vector3]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-            rotationY: The independent Y rotation.
-            rotationZ: The independent Z rotation.
-            scale: The initial scale.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float], rotationY: Optional[float], rotationZ: Optional[float], scale: Optional[Vector3], start: Optional[List[Keyframe3]]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-            rotationY: The independent Y rotation.
-            rotationZ: The independent Z rotation.
-            scale: The initial scale.
-            start: The line start keyframes.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float], rotationY: Optional[float], rotationZ: Optional[float], scale: Optional[Vector3], start: Optional[List[Keyframe3]], texturePath: Optional[str]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-            rotationY: The independent Y rotation.
-            rotationZ: The independent Z rotation.
-            scale: The initial scale.
-            start: The line start keyframes.
-            texturePath: The texture path.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float], rotationY: Optional[float], rotationZ: Optional[float], scale: Optional[Vector3], start: Optional[List[Keyframe3]], texturePath: Optional[str], thickness: Optional[List[Keyframe1]]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-            rotationY: The independent Y rotation.
-            rotationZ: The independent Z rotation.
-            scale: The initial scale.
-            start: The line start keyframes.
-            texturePath: The texture path.
-            thickness: The line thickness keyframes.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float], rotationY: Optional[float], rotationZ: Optional[float], scale: Optional[Vector3], start: Optional[List[Keyframe3]], texturePath: Optional[str], thickness: Optional[List[Keyframe1]], vertices: Optional[List[Vector3]]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-            rotationY: The independent Y rotation.
-            rotationZ: The independent Z rotation.
-            scale: The initial scale.
-            start: The line start keyframes.
-            texturePath: The texture path.
-            thickness: The line thickness keyframes.
-            vertices: The mesh vertices.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dimensions: Optional[Vector3], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[List[Keyframe3]], exclude: Optional[bool], faces: Optional[List[MeshFace]], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], orientation: Optional[Vector4], origin: Optional[int], pivot: Optional[Vector3], points: Optional[List[List[Keyframe3]]], position: Optional[Vector3], rotation: Optional[Vector3], rotationX: Optional[float], rotationY: Optional[float], rotationZ: Optional[float], scale: Optional[Vector3], start: Optional[List[Keyframe3]], texturePath: Optional[str], thickness: Optional[List[Keyframe1]], vertices: Optional[List[Vector3]], zDepth: Optional[float]) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            additive: Whether the object starts additive.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dimensions: The object dimensions.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end keyframes.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            orientation: The orientation quaternion.
-            origin: The sprite anchor origin id (`0..8`).
-            pivot: The local pivot.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation.
-            rotationX: The independent X rotation.
-            rotationY: The independent Y rotation.
-            rotationZ: The independent Z rotation.
-            scale: The initial scale.
-            start: The line start keyframes.
-            texturePath: The texture path.
-            thickness: The line thickness keyframes.
-            vertices: The mesh vertices.
-            zDepth: The painter's-algorithm depth.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, options: Object3dConfigureOptions) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Args:
-            options: Update a 3D object's initial state and flags.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        ...
-
-    def set_initial_state(self, *args: object, **kwargs: object) -> Node3dInfo:
-        """Update the 3d node's initial state and return its information.
-
-        Returns:
-            Update the 3d node's initial state and return its information.
-        """
-        options = args[0] if args and isinstance(args[0], Object3dConfigureOptions) else Object3dConfigureOptions(*args, **kwargs)
-        return Node3dAPI(self._configuration).set_initial_state(Object3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
     def set_name(self) -> None:

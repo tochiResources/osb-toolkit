@@ -8,7 +8,7 @@ mod helpers;
 
 use helpers::v2;
 use osb_sdk::models::{
-    Easing, OsbLayer, OsbLoopType, OsbOrigin, SampleHandle, SamplesResult, SpritesResult,
+    OsbEasing, OsbLayer, OsbLoopType, OsbOrigin, SampleHandle, SamplesResult, SpritesResult,
 };
 use serde_json::json;
 
@@ -34,7 +34,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             )?;
             foreground
                 .sb()
-                .fade(&animation, 0.0, 1000.0, 0.0, 1.0, Easing::None)?;
+                .fade(&animation, 0.0, 1000.0, 0.0, 1.0, OsbEasing::None)?;
             animation_info = foreground.sb().sprite_info(&animation)?;
         }
 
@@ -82,7 +82,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     "rotate",
                     0.0,
                     1000.0,
-                    Easing::None,
+                    OsbEasing::None,
                     json!(0.0),
                     json!(0.35),
                 )?;

@@ -13,20 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
-import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 
 /**
  * A named-or-custom easing evaluation request.
@@ -35,20 +28,14 @@ import {
  */
 export interface EasingValueRequest {
     /**
-     * A CSS-style cubic-bezier easing.
+     * The easing function or custom cubic-bezier curve.
      */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
-     * A named easing (used when `cubicBezier` is absent).
-     */
-    easing?: Easing | null;
+    easing?: EasingValue;
     /**
      * The normalized time in `0.0..=1.0`.
      */
     t: number;
 }
-
-
 
 /**
  * Check if a given object implements the EasingValueRequest interface.
@@ -74,8 +61,7 @@ export function EasingValueRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         't': json['t'],
     };
 }
@@ -97,8 +83,7 @@ export function EasingValueRequestToJSONTyped(value?: EasingValueRequest | null,
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         't': value['t'],
     };
 }

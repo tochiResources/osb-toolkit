@@ -20,7 +20,7 @@ public:
 
     /// Generates a 3D scene into a 2D storyboard.
     Json generate(const std::string& input_json) const {
-        return call("Scene3d.generate", "{\"input\":" + input_json + "}");
+        return call("Generator.generateScene", "{\"scene\":{\"scene3d\":" + input_json + "}}");
     }
 
     /// The 3D motion-graphics keyframe helpers: pure keyframe-channel

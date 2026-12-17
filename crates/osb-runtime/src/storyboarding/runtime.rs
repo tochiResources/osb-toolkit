@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::animations::Easing;
+use crate::animations::OsbEasing;
 use crate::context::Context;
 use crate::error::RuntimeError;
 use crate::math::{Color4, Vec2};
@@ -393,7 +393,7 @@ impl Storyboard {
                         kind: CommandType,
                         start: CommandValue,
                         end: CommandValue| {
-                let mut command = Command::new(t0, t1, Easing::None, start, end);
+                let mut command = Command::new(t0, t1, OsbEasing::None, start, end);
                 command.cubic_bezier = None;
                 sprite.push_command(kind, command);
             };
@@ -615,7 +615,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .move_(start_time, end_time, start, end, easing);
@@ -628,7 +628,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .move_x(start_time, end_time, start, end, easing);
@@ -641,7 +641,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .move_y(start_time, end_time, start, end, easing);
@@ -654,7 +654,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .scale(start_time, end_time, start, end, easing);
@@ -667,7 +667,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .scale_vec(start_time, end_time, start, end, easing);
@@ -680,7 +680,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .rotate(start_time, end_time, start, end, easing);
@@ -693,7 +693,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .fade(start_time, end_time, start, end, easing);
@@ -706,7 +706,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: Color4,
         end: Color4,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .color(start_time, end_time, start, end, easing);
@@ -719,7 +719,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: Color4,
         end: Color4,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .color_hsb(start_time, end_time, start, end, easing);
@@ -734,7 +734,7 @@ impl Storyboard {
         parameter: ParameterType,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .parameter(start_time, end_time, parameter, start, end, easing);
@@ -748,7 +748,7 @@ impl Storyboard {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) {
         self.sprite_mut(handle)
             .anchor(start_time, end_time, start, end, easing);
@@ -1166,7 +1166,7 @@ mod tests {
             .storyboard
             .layer("")
             .create_sprite("sb/x.png", OsbOrigin::Centre);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, crate::animations::Easing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, crate::animations::OsbEasing::None);
         let _ = rt.context.beatmap();
         assert_eq!(rt.storyboard.sprite_count(), 1);
     }
@@ -1203,7 +1203,7 @@ mod tests {
             100.0,
             start,
             crate::math::Vec2::new(10.0, 0.0),
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         assert!((rt.storyboard.sprite(dot).position_at(50.0).x - 5.0).abs() < 1e-4);
     }
@@ -1295,8 +1295,14 @@ mod tests {
         let keep = rt
             .storyboard
             .create_sprite(layer, "sb/a.png", OsbOrigin::Centre);
-        rt.storyboard
-            .fade(keep, 0.0, 100.0, 0.0, 1.0, crate::animations::Easing::None);
+        rt.storyboard.fade(
+            keep,
+            0.0,
+            100.0,
+            0.0,
+            1.0,
+            crate::animations::OsbEasing::None,
+        );
         rt.storyboard
             .create_sprite(layer, "sb/b.png", OsbOrigin::Centre);
         assert_eq!(rt.storyboard.flush(layer), 1);
@@ -1356,11 +1362,17 @@ mod tests {
                 1000.0,
                 Vec2::new(0.0, 0.0),
                 Vec2::new(100.0, 0.0),
-                Easing::None,
+                OsbEasing::None,
             );
-            transform.rotate(0.0, 1000.0, 0.0, std::f64::consts::FRAC_PI_2, Easing::None);
-            transform.scale(0.0, 1000.0, 1.0, 2.0, Easing::None);
-            transform.fade(0.0, 1000.0, 1.0, 0.5, Easing::None);
+            transform.rotate(
+                0.0,
+                1000.0,
+                0.0,
+                std::f64::consts::FRAC_PI_2,
+                OsbEasing::None,
+            );
+            transform.scale(0.0, 1000.0, 1.0, 2.0, OsbEasing::None);
+            transform.fade(0.0, 1000.0, 1.0, 0.5, OsbEasing::None);
         }
         let mid = rt.storyboard.sprite_state(dot, 500.0);
         let quarter_turn = std::f64::consts::FRAC_PI_4;

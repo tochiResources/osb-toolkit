@@ -34,6 +34,11 @@ import {
     LODSpriteInfoToJSON,
 } from '../../models/storyboard/LODSpriteInfo';
 import {
+    type Mesh2dConfigureRequest,
+    Mesh2dConfigureRequestFromJSON,
+    Mesh2dConfigureRequestToJSON,
+} from '../../models/api/storyboard/Mesh2dConfigureRequest';
+import {
     type Mesh2dInfo,
     Mesh2dInfoFromJSON,
     Mesh2dInfoToJSON,
@@ -58,11 +63,6 @@ import {
     MeshMaterialsResultFromJSON,
     MeshMaterialsResultToJSON,
 } from '../../models/api/storyboard/MeshMaterialsResult';
-import {
-    type Object2dConfigureRequest,
-    Object2dConfigureRequestFromJSON,
-    Object2dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object2dConfigureRequest';
 import {
     type Object2dRequest,
     Object2dRequestFromJSON,
@@ -129,7 +129,7 @@ export interface ApiMesh2dAPIConfigureRequest {
     /**
      * 
      */
-    object2dConfigureRequest: Object2dConfigureRequest;
+    mesh2dConfigureRequest: Mesh2dConfigureRequest;
 }
 
 export interface ApiMesh2dAPIDofAtRequest {
@@ -207,13 +207,6 @@ export interface ApiMesh2dAPIScaleAtRequest {
      * 
      */
     object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object2dConfigureRequest: Object2dConfigureRequest;
 }
 
 export interface ApiMesh2dAPIStateAtRequest {
@@ -393,10 +386,10 @@ export class Mesh2dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiMesh2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
+        if (requestParameters['mesh2dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling configure().'
+                'mesh2dConfigureRequest',
+                'Required parameter "mesh2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -414,7 +407,7 @@ export class Mesh2dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
+            body: Mesh2dConfigureRequestToJSON(requestParameters['mesh2dConfigureRequest']),
         };
     }
 
@@ -433,8 +426,8 @@ export class Mesh2dAPI extends runtime.BaseAPI {
      * Configure the 2d mesh\'s state and geometry and return its information.
      * Configure the 2d mesh\'s state and geometry and return its information.
      */
-    async configure(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh2dInfo> {
-        const response = await this._configureRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
+    async configure(mesh2dConfigureRequest: Mesh2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh2dInfo> {
+        const response = await this._configureRaw({ mesh2dConfigureRequest: mesh2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -566,8 +559,8 @@ export class Mesh2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Return the 2d mesh\'s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
-     * Return the 2d mesh\'s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+     * Return the 2d mesh\'s identity, transform and geometry information.
+     * Return the 2d mesh\'s identity, transform and geometry information.
      */
     protected async _infoRaw(requestParameters: ApiMesh2dAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Mesh2dInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -577,8 +570,8 @@ export class Mesh2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Return the 2d mesh\'s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
-     * Return the 2d mesh\'s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+     * Return the 2d mesh\'s identity, transform and geometry information.
+     * Return the 2d mesh\'s identity, transform and geometry information.
      */
     async info(object2dRequest: Object2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh2dInfo> {
         const response = await this._infoRaw({ object2dRequest: object2dRequest }, initOverrides);
@@ -974,55 +967,6 @@ export class Mesh2dAPI extends runtime.BaseAPI {
      */
     async scaleAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
         const response = await this._scaleAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiMesh2dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 2d mesh\'s initial state and return its information.
-     * Update the 2d mesh\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiMesh2dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Mesh2dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Mesh2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 2d mesh\'s initial state and return its information.
-     * Update the 2d mesh\'s initial state and return its information.
-     */
-    async setInitialState(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh2dInfo> {
-        const response = await this._setInitialStateRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 

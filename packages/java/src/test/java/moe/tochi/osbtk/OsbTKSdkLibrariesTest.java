@@ -41,7 +41,7 @@ import moe.tochi.osbtk.model.CurveKind;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.FftRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HitObjectKind;
@@ -90,7 +90,7 @@ class OsbTKSdkLibrariesTest {
             public Storyboard generate() throws ApiException {
                 Layer layer = getLayer("Foreground");
                 Sprite sprite = layer.createSprite("sb/dot.png", OsbOrigin.CENTRE);
-                sprite.fade(Easing.NONE, 0.0, 1000.0, 0.0, 1.0);
+                sprite.fade(OsbEasing.NONE, 0.0, 1000.0, 0.0, 1.0);
                 moe.tochi.osbtk.model.Storyboard storyboard = super.generate();
                 moe.tochi.osbtk.model.StoryboardLayer foreground =
                         storyboard.getLayers().stream()

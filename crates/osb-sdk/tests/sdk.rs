@@ -1,7 +1,7 @@
 //! The generated Rust SDK: models from the OpenAPI contract driven through the
 //! native bridge, with the shared golden corpus for parity.
 
-use osb_sdk::models::{Easing, HitObjectKind, OsbLayer, OsbOrigin, Vector2};
+use osb_sdk::models::{HitObjectKind, OsbEasing, OsbLayer, OsbOrigin, Vector2};
 use osb_sdk::{Client, Runtime};
 
 #[test]

@@ -3,7 +3,13 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/sprites.ts
 
-import { Easing, OsbOrigin, ParameterType, createStoryboard } from '@tochii/osb-sdk-js';
+import {
+  CubicBezierEasing,
+  OsbEasing,
+  OsbOrigin,
+  ParameterType,
+  createStoryboard,
+} from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   await createStoryboard({ width: 640, height: 480 }, async generator => {
@@ -17,7 +23,7 @@ async function main(): Promise<void> {
       'move',
       0,
       1000,
-      Easing.OutQuad,
+      OsbEasing.OutQuad,
       { kind: 'vector2', value: { x: 0, y: 0 } },
       { kind: 'vector2', value: { x: 100, y: 0 } }
     );
@@ -25,16 +31,15 @@ async function main(): Promise<void> {
       kind: 'fade',
       startTime: 0,
       endTime: 1000,
-      easing: Easing.None,
+      easing: CubicBezierEasing(0.42, 0, 0.58, 1),
       start: { kind: 'scalar', value: 0 },
       end: { kind: 'scalar', value: 1 },
-      cubicBezier: [0.42, 0, 0.58, 1],
     });
-    await sprite.move(Easing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 200, y: 0 });
+    await sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 200, y: 0 });
     await sprite.moveX(0, 10);
     await sprite.moveY(0, 20);
     await sprite.scale(0, 1.2);
-    await sprite.scaleVec(Easing.None, 0, 1000, { x: 1, y: 1 }, { x: 2, y: 2 });
+    await sprite.scaleVec(OsbEasing.None, 0, 1000, { x: 1, y: 1 }, { x: 2, y: 2 });
     await sprite.rotate(0, 0.5);
     await sprite.fade(0, 1);
     await sprite.color(0, { r: 1, g: 1, b: 1, a: 1 });
@@ -43,7 +48,7 @@ async function main(): Promise<void> {
     await sprite.additive(0, 500);
     await sprite.flipH(0, 500);
     await sprite.flipV(0, 500);
-    await sprite.parameter(Easing.None, 0, 500, ParameterType.Additive);
+    await sprite.parameter(OsbEasing.None, 0, 500, ParameterType.Additive);
     await sprite.startLoopGroup(1000, 2);
     await sprite.fade(0, 1);
     await sprite.endGroup();

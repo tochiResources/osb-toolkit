@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
     StoryboardCommandFromJSON,
@@ -27,6 +20,13 @@ import {
     StoryboardCommandToJSON,
     StoryboardCommandToJSONTyped,
 } from '../../command/StoryboardCommand';
+import type { EasingValue } from '../../easing/EasingValue';
+import {
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 
 /**
  * Set the easing function on every command in the set.
@@ -41,10 +41,8 @@ export interface CommandSetEasingRequest {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: EasingValue;
 }
-
-
 
 /**
  * Check if a given object implements the CommandSetEasingRequest interface.
@@ -72,7 +70,7 @@ export function CommandSetEasingRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'easing': EasingFromJSON(json['easing']),
+        'easing': EasingValueFromJSON(json['easing']),
     };
 }
 
@@ -94,7 +92,7 @@ export function CommandSetEasingRequestToJSONTyped(value?: CommandSetEasingReque
     return {
         
         'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
     };
 }
 

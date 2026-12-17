@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../../easing/OsbEasing';
 
 /**
  * Sample a named easing function into a list of evenly spaced values.
@@ -34,7 +34,7 @@ export interface EasingSampleEasingRequest {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
 }
 
 
@@ -64,7 +64,7 @@ export function EasingSampleEasingRequestFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
-        'easing': EasingFromJSON(json['easing']),
+        'easing': OsbEasingFromJSON(json['easing']),
     };
 }
 
@@ -86,7 +86,7 @@ export function EasingSampleEasingRequestToJSONTyped(value?: EasingSampleEasingR
     return {
         
         'count': value['count'],
-        'easing': EasingToJSON(value['easing']),
+        'easing': OsbEasingToJSON(value['easing']),
     };
 }
 

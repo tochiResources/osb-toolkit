@@ -76,9 +76,9 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d camera&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="camera2dConfigureRequest"></param>
         /// <returns>Camera2dInfo</returns>
-        Camera2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest);
+        Camera2dInfo Configure(Camera2dConfigureRequest camera2dConfigureRequest);
 
         /// <summary>
         /// Configure the 2d camera&#39;s state and return its information.
@@ -87,7 +87,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d camera&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="camera2dConfigureRequest"></param>
         /// <returns>ApiResponse of Camera2dInfo</returns>
         /// <summary>
         /// Sample depth-of-field opacity and blur for a 2d camera distance.
@@ -209,26 +209,6 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera2dTimeRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
-        /// <summary>
-        /// Update the 2d camera&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d camera&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>Camera2dInfo</returns>
-        Camera2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest);
-
-        /// <summary>
-        /// Update the 2d camera&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d camera&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>ApiResponse of Camera2dInfo</returns>
         /// <summary>
         /// Sample a 2D camera&#39;s position, zoom and rotation at a time.
         /// </summary>
@@ -369,10 +349,10 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d camera&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="camera2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Camera2dInfo</returns>
-        System.Threading.Tasks.Task<Camera2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Camera2dInfo> ConfigureAsync(Camera2dConfigureRequest camera2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Configure the 2d camera&#39;s state and return its information.
@@ -381,7 +361,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d camera&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="camera2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
         /// <summary>
@@ -516,28 +496,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="camera2dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
-        /// <summary>
-        /// Update the 2d camera&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d camera&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera2dInfo</returns>
-        System.Threading.Tasks.Task<Camera2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Update the 2d camera&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d camera&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
         /// <summary>
         /// Sample a 2D camera&#39;s position, zoom and rotation at a time.
         /// </summary>
@@ -1077,11 +1035,11 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d camera&#39;s state and return its information. Configure the 2d camera&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="camera2dConfigureRequest"></param>
         /// <returns>Camera2dInfo</returns>
-        public Camera2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest)
+        public Camera2dInfo Configure(Camera2dConfigureRequest camera2dConfigureRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = _ConfigureWithHttpInfo(object2dConfigureRequest);
+            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = _ConfigureWithHttpInfo(camera2dConfigureRequest);
             return localVarResponse.Data;
         }
 
@@ -1089,13 +1047,13 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d camera&#39;s state and return its information. Configure the 2d camera&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="camera2dConfigureRequest"></param>
         /// <returns>ApiResponse of Camera2dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> _ConfigureWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> _ConfigureWithHttpInfo(Camera2dConfigureRequest camera2dConfigureRequest)
         {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Camera2dAPI->Configure");
+            // verify the required parameter 'camera2dConfigureRequest' is set
+            if (camera2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dConfigureRequest' when calling Camera2dAPI->Configure");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1114,7 +1072,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object2dConfigureRequest;
+            localVarRequestOptions.Data = camera2dConfigureRequest;
 
 
             // make the HTTP request
@@ -1133,12 +1091,12 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d camera&#39;s state and return its information. Configure the 2d camera&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="camera2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Camera2dInfo</returns>
-        public async System.Threading.Tasks.Task<Camera2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Camera2dInfo> ConfigureAsync(Camera2dConfigureRequest camera2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(camera2dConfigureRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1146,14 +1104,14 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d camera&#39;s state and return its information. Configure the 2d camera&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="camera2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2dInfo>> _ConfigureWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2dInfo>> _ConfigureWithHttpInfoAsync(Camera2dConfigureRequest camera2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Camera2dAPI->Configure");
+            // verify the required parameter 'camera2dConfigureRequest' is set
+            if (camera2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dConfigureRequest' when calling Camera2dAPI->Configure");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1174,7 +1132,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object2dConfigureRequest;
+            localVarRequestOptions.Data = camera2dConfigureRequest;
 
 
             // make the HTTP request
@@ -1886,123 +1844,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RotationAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2d camera&#39;s initial state and return its information. Update the 2d camera&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>Camera2dInfo</returns>
-        public Camera2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = _SetInitialStateWithHttpInfo(object2dConfigureRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2d camera&#39;s initial state and return its information. Update the 2d camera&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>ApiResponse of Camera2dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> _SetInitialStateWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
-        {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Camera2dAPI->SetInitialState");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object2dConfigureRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Camera2dInfo>("/runtime/Camera2d.setInitialState", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2d camera&#39;s initial state and return its information. Update the 2d camera&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera2dInfo</returns>
-        public async System.Threading.Tasks.Task<Camera2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = await _SetInitialStateWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2d camera&#39;s initial state and return its information. Update the 2d camera&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2dInfo>> _SetInitialStateWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Camera2dAPI->SetInitialState");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object2dConfigureRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2dInfo>("/runtime/Camera2d.setInitialState", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

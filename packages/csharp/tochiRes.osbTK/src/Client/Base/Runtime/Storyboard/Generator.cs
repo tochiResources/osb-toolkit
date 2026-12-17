@@ -2578,7 +2578,7 @@ public abstract class Generator : IDisposable
     /// <param name="Cutoff">A normalization cut-off fraction in `0..=1`.</param>
     /// <param name="Easing">The easing applied across the bins.</param>
     /// <returns>The FFT magnitudes</returns>
-    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing) =>
+    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.OsbEasing? Easing) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing });
 
     /// <summary>
@@ -2590,7 +2590,7 @@ public abstract class Generator : IDisposable
     /// <param name="Easing">The easing applied across the bins.</param>
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <returns>The FFT magnitudes</returns>
-    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues) =>
+    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.OsbEasing? Easing, int? FloatingPointValues) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues });
 
     /// <summary>
@@ -2603,7 +2603,7 @@ public abstract class Generator : IDisposable
     /// <param name="FloatingPointValues">Number of raw FFT floating-point values (default 1024).</param>
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <returns>The FFT magnitudes</returns>
-    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff) =>
+    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.OsbEasing? Easing, int? FloatingPointValues, double? FrequencyCutoff) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff });
 
     /// <summary>
@@ -2617,7 +2617,7 @@ public abstract class Generator : IDisposable
     /// <param name="FrequencyCutoff">A frequency cut-off in hertz (enables advanced spectrum sampling).</param>
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
     /// <returns>The FFT magnitudes</returns>
-    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier) =>
+    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.OsbEasing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff, LengthMultiplier = LengthMultiplier });
 
     /// <summary>
@@ -2632,7 +2632,7 @@ public abstract class Generator : IDisposable
     /// <param name="LengthMultiplier">Output length multiplier (source default 10 for advanced sampling).</param>
     /// <param name="Path">Optional audio path (relative to the mapset root) to sample instead of the loaded audio.</param>
     /// <returns>The FFT magnitudes</returns>
-    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path) =>
+    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.OsbEasing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff, LengthMultiplier = LengthMultiplier, Path = Path });
 
     /// <summary>
@@ -2648,7 +2648,7 @@ public abstract class Generator : IDisposable
     /// <param name="Path">Optional audio path (relative to the mapset root) to sample instead of the loaded audio.</param>
     /// <param name="SplitChannels">Whether to duplicate each bin into separate channel values.</param>
     /// <returns>The FFT magnitudes</returns>
-    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path, bool? SplitChannels) =>
+    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.OsbEasing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path, bool? SplitChannels) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff, LengthMultiplier = LengthMultiplier, Path = Path, SplitChannels = SplitChannels });
 
     /// <summary>
@@ -2665,7 +2665,7 @@ public abstract class Generator : IDisposable
     /// <param name="SplitChannels">Whether to duplicate each bin into separate channel values.</param>
     /// <param name="Stretch">Spectrum stretch factor (1.0 by default).</param>
     /// <returns>The FFT magnitudes</returns>
-    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.Easing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path, bool? SplitChannels, double? Stretch) =>
+    public Model.FftResult GetFft(double Time, int Magnitudes, double? Cutoff, Model.OsbEasing? Easing, int? FloatingPointValues, double? FrequencyCutoff, int? LengthMultiplier, string Path, bool? SplitChannels, double? Stretch) =>
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff, LengthMultiplier = LengthMultiplier, Path = Path, SplitChannels = SplitChannels, Stretch = Stretch });
 
     /// <summary>

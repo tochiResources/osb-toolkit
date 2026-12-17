@@ -14,6 +14,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"math"
 )
 
 // checks if the Vector3 type satisfies the MappedNullable interface at compile time
@@ -213,3 +214,49 @@ func (v *NullableVector3) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+var (
+	Vector3Zero  = Vector3{X: 0, Y: 0, Z: 0}
+	Vector3One   = Vector3{X: 1, Y: 1, Z: 1}
+	Vector3UnitX = Vector3{X: 1, Y: 0, Z: 0}
+	Vector3UnitY = Vector3{X: 0, Y: 1, Z: 0}
+	Vector3UnitZ = Vector3{X: 0, Y: 0, Z: 1}
+)
+
+func Vector3FromScalar(value float64) Vector3 { return Vector3{X: value, Y: value, Z: value} }
+func (v Vector3) Length() float64             { return math.Sqrt(v.X*v.X + v.Y*v.Y + v.Z*v.Z) }
+func (v Vector3) LengthSquared() float64      { return v.X*v.X + v.Y*v.Y + v.Z*v.Z }
+func (v Vector3) Add(other Vector3) Vector3 {
+	return Vector3{X: v.X + other.X, Y: v.Y + other.Y, Z: v.Z + other.Z}
+}
+func (v Vector3) Subtract(other Vector3) Vector3 {
+	return Vector3{X: v.X - other.X, Y: v.Y - other.Y, Z: v.Z - other.Z}
+}
+func (v Vector3) Multiply(factor float64) Vector3 {
+	return Vector3{X: v.X * factor, Y: v.Y * factor, Z: v.Z * factor}
+}
+func (v Vector3) Divide(factor float64) Vector3 {
+	return Vector3{X: v.X / factor, Y: v.Y / factor, Z: v.Z / factor}
+}
+func (v Vector3) Negate() Vector3           { return Vector3{X: -v.X, Y: -v.Y, Z: -v.Z} }
+func (v Vector3) Dot(other Vector3) float64 { return v.X*other.X + v.Y*other.Y + v.Z*other.Z }
+func (v Vector3) Cross(other Vector3) Vector3 {
+	return Vector3{X: v.Y*other.Z - v.Z*other.Y, Y: v.Z*other.X - v.X*other.Z, Z: v.X*other.Y - v.Y*other.X}
+}
+func (v Vector3) Distance(other Vector3) float64 { return v.Subtract(other).Length() }
+func (v Vector3) Lerp(other Vector3, amount float64) Vector3 {
+	return Vector3{
+		X: v.X + (other.X-v.X)*amount,
+		Y: v.Y + (other.Y-v.Y)*amount,
+		Z: v.Z + (other.Z-v.Z)*amount,
+	}
+}
+func (v Vector3) Normalized() Vector3 {
+	length := v.Length()
+	if length == 0 {
+		return v
+	}
+	return v.Divide(length)
+}
+func (v *Vector3) Normalize() { *v = v.Normalized() }
+func (v Vector3) XY() Vector2 { return Vector2{X: v.X, Y: v.Y} }

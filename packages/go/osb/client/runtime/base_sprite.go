@@ -105,9 +105,9 @@ func (c *spriteBase) ClearCommands(ctx context.Context, options osbClient.Sprite
 //
 // returns: The command was appended to the sprite
 func (c *spriteBase) Command(ctx context.Context, options osbClient.CommandOptions) (*http.Response, error) {
-	body := osb.NewCommandRequest(options.Easing, options.EndTime, options.Kind, c.layer, c.sprite, options.StartTime)
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
+	body := osb.NewCommandRequest(options.EndTime, options.Kind, c.layer, c.sprite, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
 	}
 	if options.End != nil {
 		body.SetEnd(*options.End)

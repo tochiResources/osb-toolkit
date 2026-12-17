@@ -1,7 +1,7 @@
 use rustfft::num_complex::Complex;
 use rustfft::FftPlanner;
 
-use crate::animations::Easing;
+use crate::animations::OsbEasing;
 use crate::error::{RuntimeError, RuntimeResult};
 
 /// A mono audio buffer with FFT support.
@@ -51,7 +51,7 @@ impl AudioBuffer {
         &self,
         time_ms: f64,
         magnitudes: usize,
-        easing: Easing,
+        easing: OsbEasing,
         cutoff: f64,
     ) -> Vec<f64> {
         let mut bins = vec![0.0f32; magnitudes];
@@ -116,7 +116,7 @@ impl AudioBuffer {
         &self,
         time_ms: f64,
         magnitudes: usize,
-        easing: Easing,
+        easing: OsbEasing,
         frequency_cutoff_hz: f64,
         split_channels: bool,
         stretch: f64,
@@ -126,7 +126,7 @@ impl AudioBuffer {
         let multiplier = length_multiplier.max(1);
         let result_len = magnitudes * multiplier;
         let bins = floating_point_values.max(2);
-        let mut raw = self.get_fft(time_ms, bins, Easing::None, 0.0);
+        let mut raw = self.get_fft(time_ms, bins, OsbEasing::None, 0.0);
         if split_channels {
             let mut split = Vec::with_capacity(raw.len() * 2);
             for value in raw {
@@ -235,7 +235,7 @@ mod tests {
     #[test]
     fn fft_of_silence_is_zero() {
         let buffer = AudioBuffer::from_mono(44100, vec![0.0; 44100]);
-        let bins = buffer.get_fft(0.0, 16, Easing::None, 0.0);
+        let bins = buffer.get_fft(0.0, 16, OsbEasing::None, 0.0);
         assert_eq!(bins.len(), 16);
         assert!(bins.iter().all(|&value| value == 0.0));
     }
@@ -247,14 +247,14 @@ mod tests {
             .map(|i| (2.0 * std::f32::consts::PI * 440.0 * i as f32 / sample_rate as f32).sin())
             .collect();
         let buffer = AudioBuffer::from_mono(sample_rate, samples);
-        let bins = buffer.get_fft(0.0, 64, Easing::None, 0.0);
+        let bins = buffer.get_fft(0.0, 64, OsbEasing::None, 0.0);
         assert!(bins.iter().cloned().fold(0.0f64, f64::max) > 0.0);
     }
 
     #[test]
     fn cutoff_zeroes_high_bins() {
         let buffer = AudioBuffer::from_mono(44100, vec![0.5; 8192]);
-        let bins = buffer.get_fft(0.0, 16, Easing::None, 0.5);
+        let bins = buffer.get_fft(0.0, 16, OsbEasing::None, 0.5);
         assert!(bins[12..].iter().all(|&value| value == 0.0));
     }
     #[test]
@@ -265,10 +265,10 @@ mod tests {
             .collect();
         let buffer = AudioBuffer::from_mono(sample_rate, samples);
         assert_eq!(buffer.frequency(), 8000.0);
-        let advanced = buffer.get_fft_advanced(0.0, 8, Easing::None, 2000.0, false, 1.0, 64, 2);
+        let advanced = buffer.get_fft_advanced(0.0, 8, OsbEasing::None, 2000.0, false, 1.0, 64, 2);
         assert_eq!(advanced.len(), 16);
         assert!(advanced.iter().any(|value| *value > 0.0));
-        let split = buffer.get_fft_advanced(0.0, 4, Easing::None, 0.0, true, 1.0, 64, 1);
+        let split = buffer.get_fft_advanced(0.0, 4, OsbEasing::None, 0.0, true, 1.0, 64, 1);
         assert_eq!(split.len(), 4);
     }
 }

@@ -22,7 +22,7 @@ var _ MappedNullable = &EasingPingPongEasingRequest{}
 // EasingPingPongEasingRequest Run an easing forward over the first half and backward over the second.
 type EasingPingPongEasingRequest struct {
 	// The easing function.
-	Easing Easing `json:"easing"`
+	Easing OsbEasing `json:"easing"`
 	// The normalized time.
 	T float64 `json:"t"`
 }
@@ -33,7 +33,7 @@ type _EasingPingPongEasingRequest EasingPingPongEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingPingPongEasingRequest(easing Easing, t float64) *EasingPingPongEasingRequest {
+func NewEasingPingPongEasingRequest(easing OsbEasing, t float64) *EasingPingPongEasingRequest {
 	this := EasingPingPongEasingRequest{}
 	this.Easing = easing
 	this.T = t
@@ -49,9 +49,9 @@ func NewEasingPingPongEasingRequestWithDefaults() *EasingPingPongEasingRequest {
 }
 
 // GetEasing returns the Easing field value
-func (o *EasingPingPongEasingRequest) GetEasing() Easing {
+func (o *EasingPingPongEasingRequest) GetEasing() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *EasingPingPongEasingRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value
 // and a boolean to check if the value has been set.
-func (o *EasingPingPongEasingRequest) GetEasingOk() (*Easing, bool) {
+func (o *EasingPingPongEasingRequest) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *EasingPingPongEasingRequest) GetEasingOk() (*Easing, bool) {
 }
 
 // SetEasing sets field value
-func (o *EasingPingPongEasingRequest) SetEasing(v Easing) {
+func (o *EasingPingPongEasingRequest) SetEasing(v OsbEasing) {
 	o.Easing = v
 }
 

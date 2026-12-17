@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Easing } from '../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../easing/Easing';
 import type { StoryboardCommandKind } from './StoryboardCommandKind';
 import {
     StoryboardCommandKindFromJSON,
@@ -27,13 +20,6 @@ import {
     StoryboardCommandKindToJSON,
     StoryboardCommandKindToJSONTyped,
 } from './StoryboardCommandKind';
-import type { CubicBezierEasing } from '../easing/CubicBezierEasing';
-import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../easing/CubicBezierEasing';
 import type { CommandValue } from './CommandValue';
 import {
     CommandValueFromJSON,
@@ -41,6 +27,13 @@ import {
     CommandValueToJSON,
     CommandValueToJSONTyped,
 } from './CommandValue';
+import type { EasingValue } from '../easing/EasingValue';
+import {
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../easing/EasingValue';
 
 /**
  * A single time-based command on a sprite timeline.
@@ -49,13 +42,9 @@ import {
  */
 export interface StoryboardCommand {
     /**
-     * An optional CSS-style cubic-bezier custom easing.
+     * The easing function or custom cubic-bezier curve.
      */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
-     * The easing function.
-     */
-    easing: Easing;
+    easing: EasingValue;
     /**
      * The value at the command end time.
      */
@@ -109,8 +98,7 @@ export function StoryboardCommandFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': EasingFromJSON(json['easing']),
+        'easing': EasingValueFromJSON(json['easing']),
         'end': CommandValueFromJSON(json['end']),
         'endTime': json['endTime'],
         'kind': StoryboardCommandKindFromJSON(json['kind']),
@@ -136,8 +124,7 @@ export function StoryboardCommandToJSONTyped(value?: StoryboardCommand | null, i
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': CommandValueToJSON(value['end']),
         'endTime': value['endTime'],
         'kind': StoryboardCommandKindToJSON(value['kind']),

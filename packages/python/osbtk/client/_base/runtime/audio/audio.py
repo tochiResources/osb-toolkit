@@ -3,11 +3,11 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.audio.audio_api import AudioAPI
-from osbtk.models.easing.easing import Easing
 from osbtk.models.api.audio.fft_frequency_request import FftFrequencyRequest
 from osbtk.models.api.audio.fft_request import FftRequest
 from osbtk.models.api.audio.fft_result import FftResult
 from osbtk.models.api.audio.get_fft_request import GetFftRequest
+from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
 from osbtk.client.options import FftFrequencyOptions, FftOptions, GetFftOptions, to_kwargs
@@ -89,7 +89,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing]) -> FftResult:
+    def fft(self, path: str, cutoff: Optional[float], easing: Optional[OsbEasing]) -> FftResult:
         """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
@@ -103,7 +103,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int]) -> FftResult:
+    def fft(self, path: str, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int]) -> FftResult:
         """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
@@ -118,7 +118,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
+    def fft(self, path: str, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
         """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
@@ -134,7 +134,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
+    def fft(self, path: str, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
         """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
@@ -151,7 +151,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int]) -> FftResult:
+    def fft(self, path: str, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int]) -> FftResult:
         """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
@@ -169,7 +169,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool]) -> FftResult:
+    def fft(self, path: str, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool]) -> FftResult:
         """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
@@ -188,7 +188,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
+    def fft(self, path: str, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
         """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
@@ -208,7 +208,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool], stretch: Optional[float], time: Optional[float]) -> FftResult:
+    def fft(self, path: str, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool], stretch: Optional[float], time: Optional[float]) -> FftResult:
         """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
@@ -277,7 +277,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing]) -> FftResult:
         """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
@@ -292,7 +292,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int]) -> FftResult:
         """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
@@ -308,7 +308,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
         """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
@@ -325,7 +325,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
         """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
@@ -343,7 +343,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str]) -> FftResult:
         """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
@@ -362,7 +362,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool]) -> FftResult:
         """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
@@ -382,7 +382,7 @@ class Audio(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
         """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:

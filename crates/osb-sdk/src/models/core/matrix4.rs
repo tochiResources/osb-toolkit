@@ -12,7 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// Matrix4 : A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Matrix4 {
     /// The 16 column-major elements.
     #[serde(rename = "m")]
@@ -23,5 +23,256 @@ impl Matrix4 {
     /// A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
     pub fn new(m: Vec<f64>) -> Matrix4 {
         Matrix4 { m }
+    }
+}
+
+impl Default for Matrix4 {
+    fn default() -> Self {
+        Self::identity()
+    }
+}
+
+impl Matrix4 {
+    pub fn identity() -> Self {
+        let mut m = vec![0.0; 16];
+        m[0] = 1.0;
+        m[5] = 1.0;
+        m[10] = 1.0;
+        m[15] = 1.0;
+        Self::new(m)
+    }
+
+    pub fn translation(v: models::Vector3) -> Self {
+        let mut m = Self::identity().m;
+        m[12] = v.x;
+        m[13] = v.y;
+        m[14] = v.z;
+        Self::new(m)
+    }
+
+    pub fn scale(v: models::Vector3) -> Self {
+        let mut m = Self::identity().m;
+        m[0] = v.x;
+        m[5] = v.y;
+        m[10] = v.z;
+        Self::new(m)
+    }
+
+    pub fn rotation_x(angle: f64) -> Self {
+        let (s, c) = angle.sin_cos();
+        let mut m = Self::identity().m;
+        m[5] = c;
+        m[6] = s;
+        m[9] = -s;
+        m[10] = c;
+        Self::new(m)
+    }
+
+    pub fn rotation_y(angle: f64) -> Self {
+        let (s, c) = angle.sin_cos();
+        let mut m = Self::identity().m;
+        m[0] = c;
+        m[2] = -s;
+        m[8] = s;
+        m[10] = c;
+        Self::new(m)
+    }
+
+    pub fn rotation_z(angle: f64) -> Self {
+        let (s, c) = angle.sin_cos();
+        let mut m = Self::identity().m;
+        m[0] = c;
+        m[1] = s;
+        m[4] = -s;
+        m[5] = c;
+        Self::new(m)
+    }
+
+    pub fn from_euler_xyz(x: f64, y: f64, z: f64) -> Self {
+        Self::rotation_z(z)
+            .multiply(&Self::rotation_y(y))
+            .multiply(&Self::rotation_x(x))
+    }
+
+    pub fn from_quaternion(q: models::Quaternion) -> Self {
+        let q = q.normalized();
+        let (x, y, z, w) = (q.x, q.y, q.z, q.w);
+        let (xx, yy, zz) = (x * x, y * y, z * z);
+        let (xy, xz, yz) = (x * y, x * z, y * z);
+        let (wx, wy, wz) = (w * x, w * y, w * z);
+        Self::new(vec![
+            1.0 - 2.0 * (yy + zz),
+            2.0 * (xy + wz),
+            2.0 * (xz - wy),
+            0.0,
+            2.0 * (xy - wz),
+            1.0 - 2.0 * (xx + zz),
+            2.0 * (yz + wx),
+            0.0,
+            2.0 * (xz + wy),
+            2.0 * (yz - wx),
+            1.0 - 2.0 * (xx + yy),
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+        ])
+    }
+
+    pub fn look_at(eye: models::Vector3, target: models::Vector3, up: models::Vector3) -> Self {
+        let forward =
+            models::Vector3::new(target.x - eye.x, target.y - eye.y, target.z - eye.z).normalized();
+        let side = models::Vector3::new(
+            forward.y * up.z - forward.z * up.y,
+            forward.z * up.x - forward.x * up.z,
+            forward.x * up.y - forward.y * up.x,
+        )
+        .normalized();
+        let up2 = models::Vector3::new(
+            side.y * forward.z - side.z * forward.y,
+            side.z * forward.x - side.x * forward.z,
+            side.x * forward.y - side.y * forward.x,
+        );
+        Self::new(vec![
+            side.x,
+            up2.x,
+            -forward.x,
+            0.0,
+            side.y,
+            up2.y,
+            -forward.y,
+            0.0,
+            side.z,
+            up2.z,
+            -forward.z,
+            0.0,
+            -(side.x * eye.x + side.y * eye.y + side.z * eye.z),
+            -(up2.x * eye.x + up2.y * eye.y + up2.z * eye.z),
+            forward.x * eye.x + forward.y * eye.y + forward.z * eye.z,
+            1.0,
+        ])
+    }
+
+    pub fn perspective(fov_y: f64, aspect: f64, near: f64, far: f64) -> Self {
+        let f = 1.0 / (fov_y * 0.5).tan();
+        let range = 1.0 / (near - far);
+        let mut m = vec![0.0; 16];
+        m[0] = f / aspect;
+        m[5] = f;
+        m[10] = (near + far) * range;
+        m[11] = -1.0;
+        m[14] = 2.0 * near * far * range;
+        Self::new(m)
+    }
+
+    pub fn orthographic(left: f64, right: f64, bottom: f64, top: f64, near: f64, far: f64) -> Self {
+        let mut m = vec![0.0; 16];
+        m[0] = 2.0 / (right - left);
+        m[5] = 2.0 / (top - bottom);
+        m[10] = -2.0 / (far - near);
+        m[12] = -(right + left) / (right - left);
+        m[13] = -(top + bottom) / (top - bottom);
+        m[14] = -(far + near) / (far - near);
+        m[15] = 1.0;
+        Self::new(m)
+    }
+
+    pub fn multiply(&self, rhs: &Self) -> Self {
+        let mut out = vec![0.0; 16];
+        for col in 0..4 {
+            for row in 0..4 {
+                let mut sum = 0.0;
+                for k in 0..4 {
+                    let a = self.m.get(k * 4 + row).copied().unwrap_or(0.0);
+                    let b = rhs.m.get(col * 4 + k).copied().unwrap_or(0.0);
+                    sum += a * b;
+                }
+                out[col * 4 + row] = sum;
+            }
+        }
+        Self::new(out)
+    }
+
+    pub fn transform_vector4(&self, v: models::Vector4) -> models::Vector4 {
+        let at = |index: usize| self.m.get(index).copied().unwrap_or(0.0);
+        models::Vector4::new(
+            at(0) * v.x + at(4) * v.y + at(8) * v.z + at(12) * v.w,
+            at(1) * v.x + at(5) * v.y + at(9) * v.z + at(13) * v.w,
+            at(2) * v.x + at(6) * v.y + at(10) * v.z + at(14) * v.w,
+            at(3) * v.x + at(7) * v.y + at(11) * v.z + at(15) * v.w,
+        )
+    }
+
+    pub fn transform(&self, v: models::Vector4) -> models::Vector4 {
+        self.transform_vector4(v)
+    }
+
+    pub fn transform_point(&self, point: models::Vector3) -> models::Vector3 {
+        let clip = self.transform_vector4(models::Vector4::new(point.x, point.y, point.z, 1.0));
+        if clip.w.abs() < 1e-12 {
+            models::Vector3::new(clip.x, clip.y, clip.z)
+        } else {
+            models::Vector3::new(clip.x / clip.w, clip.y / clip.w, clip.z / clip.w)
+        }
+    }
+
+    pub fn transpose(&self) -> Self {
+        let mut out = vec![0.0; 16];
+        for col in 0..4 {
+            for row in 0..4 {
+                out[col * 4 + row] = self.m.get(row * 4 + col).copied().unwrap_or(0.0);
+            }
+        }
+        Self::new(out)
+    }
+
+    pub fn determinant(&self) -> f64 {
+        let a = |col: usize, row: usize| self.m.get(col * 4 + row).copied().unwrap_or(0.0);
+        let mut det = 0.0;
+        for col in 0..4 {
+            let sign = if col % 2 == 0 { 1.0 } else { -1.0 };
+            det += sign * a(col, 0) * minor3(self, 0, col);
+        }
+        det
+    }
+}
+
+fn minor3(m: &Matrix4, row: usize, col: usize) -> f64 {
+    let mut values = [0.0f64; 9];
+    let mut index = 0;
+    for r in 0..4 {
+        if r == row {
+            continue;
+        }
+        for c in 0..4 {
+            if c == col {
+                continue;
+            }
+            if index < 9 {
+                values[index] = m.m.get(c * 4 + r).copied().unwrap_or(0.0);
+            }
+            index += 1;
+        }
+    }
+    if values.len() < 9 {
+        return 0.0;
+    }
+    values[0] * (values[4] * values[8] - values[5] * values[7])
+        - values[1] * (values[3] * values[8] - values[5] * values[6])
+        + values[2] * (values[3] * values[7] - values[4] * values[6])
+}
+
+impl std::ops::Mul for Matrix4 {
+    type Output = Self;
+    fn mul(self, rhs: Self) -> Self {
+        self.multiply(&rhs)
+    }
+}
+
+impl std::ops::Mul<models::Vector4> for Matrix4 {
+    type Output = models::Vector4;
+    fn mul(self, rhs: models::Vector4) -> models::Vector4 {
+        self.transform_vector4(rhs)
     }
 }

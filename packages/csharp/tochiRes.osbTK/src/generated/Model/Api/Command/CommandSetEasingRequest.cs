@@ -34,13 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "CommandSetEasingRequest")]
     public partial class CommandSetEasingRequest : IValidatableObject
     {
-
-        /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="CommandSetEasingRequest" /> class.
         /// </summary>
@@ -51,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="commands">The input commands. (required).</param>
         /// <param name="easing">The easing function. (required).</param>
-        public CommandSetEasingRequest(List<StoryboardCommand> commands = default, Easing easing = default)
+        public CommandSetEasingRequest(List<StoryboardCommand> commands = default, EasingValue easing = default)
         {
             // to ensure "commands" is required (not null)
             if (commands == null)
@@ -59,6 +52,11 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("commands is a required property for CommandSetEasingRequest and cannot be null");
             }
             this.Commands = commands;
+            // to ensure "easing" is required (not null)
+            if (easing == null)
+            {
+                throw new ArgumentNullException("easing is a required property for CommandSetEasingRequest and cannot be null");
+            }
             this.Easing = easing;
         }
 
@@ -68,6 +66,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The input commands.</value>
         [DataMember(Name = "commands", IsRequired = true, EmitDefaultValue = true)]
         public List<StoryboardCommand> Commands { get; set; }
+
+        /// <summary>
+        /// The easing function.
+        /// </summary>
+        /// <value>The easing function.</value>
+        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

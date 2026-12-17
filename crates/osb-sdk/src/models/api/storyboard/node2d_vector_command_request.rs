@@ -14,17 +14,9 @@ use serde::{Deserialize, Serialize};
 /// Node2dVectorCommandRequest : A vector command request for a 2D node.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node2dVectorCommandRequest {
-    /// An optional cubic-bezier easing.
-    #[serde(
-        rename = "cubicBezier",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
     /// The easing function.
     #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
+    pub easing: Option<Box<models::EasingValue>>,
     /// The ending vector value.
     #[serde(rename = "end", skip_serializing_if = "Option::is_none")]
     pub end: Option<Box<models::Vector2>>,
@@ -51,7 +43,6 @@ impl Node2dVectorCommandRequest {
     /// A vector command request for a 2D node.
     pub fn new() -> Node2dVectorCommandRequest {
         Node2dVectorCommandRequest {
-            cubic_bezier: None,
             easing: None,
             end: None,
             end_time: None,

@@ -15,7 +15,7 @@ import {
   Origin,
   CurveKind,
   CubicBezierEasing,
-  Easing,
+  OsbEasing,
   Generator,
   Layer as OsbClientLayer,
   OsbOrigin,
@@ -35,7 +35,7 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
         kind: 'move',
         startTime: 0,
         endTime: 1000,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'vector2', value: { x: 0, y: 0 } },
         end: { kind: 'vector2', value: { x: 100, y: 0 } },
       });
@@ -43,17 +43,16 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
         kind: 'fade',
         startTime: 0,
         endTime: 1000,
-        easing: Easing.OutQuad,
+        easing: CubicBezierEasing(0.42, 0, 0.58, 1),
         start: { kind: 'scalar', value: 0 },
         end: { kind: 'scalar', value: 1 },
-        cubicBezier: CubicBezierEasing(0.42, 0, 0.58, 1),
       });
       const state = await sprite.stateAt(500);
       expect(state.position.x).toBeCloseTo(50, 6);
       const commands = await sprite.commands();
       expect(commands.commands).toHaveLength(2);
       const fade = commands.commands.find(command => command.kind === 'fade');
-      expect(fade?.cubicBezier).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1 });
+      expect(fade?.easing).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1 });
       const stats = await sprite.commandStats();
       expect(stats.commandCount).toBe(2);
       expect(stats.commandCost).toBe(2);
@@ -171,8 +170,7 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
       kind: 'fade',
       startTime: 0,
       endTime: 100,
-      easing: Easing.None,
-      cubicBezier: null,
+      easing: OsbEasing.None,
       start: { kind: 'scalar', value: 0 },
       end: { kind: 'scalar', value: 1 },
     } as unknown as StoryboardCommand;
@@ -200,7 +198,7 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
 
     expect(
       await CoreEasing.stretchEasing({
-        easing: Easing.InQuad,
+        easing: OsbEasing.InQuad,
         t: 50,
         from: 0,
         to: 100,
@@ -230,7 +228,7 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
         kind: 'move',
         startTime: 0,
         endTime: 1000,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'vector2', value: { x: 0, y: 0 } },
         end: { kind: 'vector2', value: { x: 100, y: 0 } },
       });
@@ -355,7 +353,9 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
 
   it('unwraps osbClient single-field results', async () => {
     expect(typeof (await Engine.version())).toBe('string');
-    expect(typeof (await CoreEasing.applyEasing({ easing: Easing.None, t: 0.5 }))).toBe('number');
+    expect(typeof (await CoreEasing.applyEasing({ easing: OsbEasing.None, t: 0.5 }))).toBe(
+      'number'
+    );
     expect(
       typeof (await Origin.inScreenBounds({
         position: { x: 427, y: 240 },

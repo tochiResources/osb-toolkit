@@ -21,7 +21,7 @@ pub struct EasingSegment {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub easing: Option<Option<models::Easing>>,
+    pub easing: Option<Option<models::OsbEasing>>,
     /// The segment end in normalized time.
     #[serde(rename = "end")]
     pub end: f64,

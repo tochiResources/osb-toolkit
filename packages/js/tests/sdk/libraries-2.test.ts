@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   Beatmap,
-  Easing,
+  OsbEasing,
   Generator,
   OsbOrigin,
   client,
@@ -54,7 +54,7 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
         kind: 'color',
         startTime: 0,
         endTime: 100,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'color', value: { r: 0, g: 0, b: 0, a: 1 } },
         end: { kind: 'color', value: { r: 1, g: 1, b: 1, a: 1 } },
       },

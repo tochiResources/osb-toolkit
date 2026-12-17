@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,9 +31,9 @@ class EasingBlendEasingRequest(BaseModel):
     """
     Blend the outputs of two easing functions by an amount in 0..1.
     """ # noqa: E501
-    a: Easing = Field(description="The first easing.")
+    a: OsbEasing = Field(description="The first easing.")
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The blend amount (default `0.5`).")
-    b: Easing = Field(description="The second easing.")
+    b: OsbEasing = Field(description="The second easing.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")
     __properties: ClassVar[List[str]] = ["a", "amount", "b", "t"]
 
@@ -47,8 +47,8 @@ class EasingBlendEasingRequest(BaseModel):
 
     def __init__(
         self,
-        a: Easing = _MODEL_FIELD_UNSET,
-        b: Easing = _MODEL_FIELD_UNSET,
+        a: OsbEasing = _MODEL_FIELD_UNSET,
+        b: OsbEasing = _MODEL_FIELD_UNSET,
         t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:

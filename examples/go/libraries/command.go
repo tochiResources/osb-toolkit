@@ -28,7 +28,7 @@ func main() {
 			Kind:      osb.STORYBOARDCOMMANDKIND_FADE,
 			StartTime: startTime,
 			EndTime:   endTime,
-			Easing:    osb.EASING_NONE,
+			Easing:    *osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start:     shared.ScalarCommandValue(start),
 			End:       shared.ScalarCommandValue(end),
 		}
@@ -38,7 +38,7 @@ func main() {
 		fade(200, 300, 1, 0),
 	}
 	kind := osb.STORYBOARDCOMMANDKIND_FADE
-	easing := osb.EASING_OUT_QUAD
+	easing := osb.OSBEASING_OUT_QUAD
 
 	results := map[string]any{
 		"align": shared.Call(func(o options.CommandAlignCommandsOptions) (any, error) {
@@ -52,7 +52,7 @@ func main() {
 		"applyEasing": shared.Call(func(o options.CommandApplyEasingOptions) (any, error) {
 			v, _, e := client.Command.ApplyEasing(ctx, o)
 			return v, e
-		}, options.CommandApplyEasingOptions{Commands: commands, Kind: kind, Easing: easing, Samples: shared.Ptr(int32(4))}),
+		}, options.CommandApplyEasingOptions{Commands: commands, Kind: kind, Easing: *osb.OsbEasingValue(easing), Samples: shared.Ptr(int32(4))}),
 		"call": shared.Call(func(o options.HelperOptions) (any, error) {
 			v, _, e := client.Command.Call(ctx, options.HelperOptions{Name: "command.shiftCommands", Input: map[string]any{"commands": commands, "delta": 50.0}})
 			return v, e
@@ -104,7 +104,7 @@ func main() {
 		"setEasing": shared.Call(func(o options.CommandSetEasingOptions) (any, error) {
 			v, _, e := client.Command.SetEasing(ctx, o)
 			return v, e
-		}, options.CommandSetEasingOptions{Commands: commands, Easing: easing}),
+		}, options.CommandSetEasingOptions{Commands: commands, Easing: *osb.OsbEasingValue(easing)}),
 		"shift": shared.Call(func(o options.CommandShiftCommandsOptions) (any, error) {
 			v, _, e := client.Command.ShiftCommands(ctx, o)
 			return v, e

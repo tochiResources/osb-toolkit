@@ -11,132 +11,157 @@ API version: 0.11.0
 package osb
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 )
 
-// Easing The 35 osu! storyboard easing functions.
-type Easing string
+// checks if the Easing type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &Easing{}
 
-// List of Easing
-const (
-	EASING_NONE                Easing = "None"
-	EASING_OUT                 Easing = "Out"
-	EASING_IN                  Easing = "In"
-	EASING_IN_QUAD             Easing = "InQuad"
-	EASING_OUT_QUAD            Easing = "OutQuad"
-	EASING_IN_OUT_QUAD         Easing = "InOutQuad"
-	EASING_IN_CUBIC            Easing = "InCubic"
-	EASING_OUT_CUBIC           Easing = "OutCubic"
-	EASING_IN_OUT_CUBIC        Easing = "InOutCubic"
-	EASING_IN_QUART            Easing = "InQuart"
-	EASING_OUT_QUART           Easing = "OutQuart"
-	EASING_IN_OUT_QUART        Easing = "InOutQuart"
-	EASING_IN_QUINT            Easing = "InQuint"
-	EASING_OUT_QUINT           Easing = "OutQuint"
-	EASING_IN_OUT_QUINT        Easing = "InOutQuint"
-	EASING_IN_SINE             Easing = "InSine"
-	EASING_OUT_SINE            Easing = "OutSine"
-	EASING_IN_OUT_SINE         Easing = "InOutSine"
-	EASING_IN_EXPO             Easing = "InExpo"
-	EASING_OUT_EXPO            Easing = "OutExpo"
-	EASING_IN_OUT_EXPO         Easing = "InOutExpo"
-	EASING_IN_CIRC             Easing = "InCirc"
-	EASING_OUT_CIRC            Easing = "OutCirc"
-	EASING_IN_OUT_CIRC         Easing = "InOutCirc"
-	EASING_IN_ELASTIC          Easing = "InElastic"
-	EASING_OUT_ELASTIC         Easing = "OutElastic"
-	EASING_OUT_ELASTIC_HALF    Easing = "OutElasticHalf"
-	EASING_OUT_ELASTIC_QUARTER Easing = "OutElasticQuarter"
-	EASING_IN_OUT_ELASTIC      Easing = "InOutElastic"
-	EASING_IN_BACK             Easing = "InBack"
-	EASING_OUT_BACK            Easing = "OutBack"
-	EASING_IN_OUT_BACK         Easing = "InOutBack"
-	EASING_IN_BOUNCE           Easing = "InBounce"
-	EASING_OUT_BOUNCE          Easing = "OutBounce"
-	EASING_IN_OUT_BOUNCE       Easing = "InOutBounce"
-)
-
-// All allowed values of Easing enum
-var AllowedEasingEnumValues = []Easing{
-	"None",
-	"Out",
-	"In",
-	"InQuad",
-	"OutQuad",
-	"InOutQuad",
-	"InCubic",
-	"OutCubic",
-	"InOutCubic",
-	"InQuart",
-	"OutQuart",
-	"InOutQuart",
-	"InQuint",
-	"OutQuint",
-	"InOutQuint",
-	"InSine",
-	"OutSine",
-	"InOutSine",
-	"InExpo",
-	"OutExpo",
-	"InOutExpo",
-	"InCirc",
-	"OutCirc",
-	"InOutCirc",
-	"InElastic",
-	"OutElastic",
-	"OutElasticHalf",
-	"OutElasticQuarter",
-	"InOutElastic",
-	"InBack",
-	"OutBack",
-	"InOutBack",
-	"InBounce",
-	"OutBounce",
-	"InOutBounce",
+// Easing A named easing wrapper used by contract factory helpers.
+type Easing struct {
+	// How strong the easing should be (`>1` strengthens the deviation from linear, `<1` relaxes it toward linear; `1` is unchanged).
+	Intensity *float64 `json:"intensity,omitempty"`
+	// The named easing function.
+	Value OsbEasing `json:"value"`
 }
 
-func (v *Easing) UnmarshalJSON(src []byte) error {
-	var value string
-	err := json.Unmarshal(src, &value)
-	if err != nil {
-		return err
-	}
-	enumTypeValue := Easing(value)
-	for _, existing := range AllowedEasingEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
+type _Easing Easing
 
-	return fmt.Errorf("%+v is not a valid Easing", value)
+// NewEasing instantiates a new Easing object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewEasing(value OsbEasing, intensity ...float64) *Easing {
+	this := Easing{}
+	amount := 1.0
+	if len(intensity) > 0 {
+		amount = intensity[0]
+	}
+	this.Intensity = &amount
+	this.Value = value
+	return &this
 }
 
-// NewEasingFromValue returns a pointer to a valid Easing
-// for the value passed as argument, or an error if the value passed is not allowed by the enum
-func NewEasingFromValue(v string) (*Easing, error) {
-	ev := Easing(v)
-	if ev.IsValid() {
-		return &ev, nil
-	} else {
-		return nil, fmt.Errorf("invalid value '%v' for Easing: valid values are %v", v, AllowedEasingEnumValues)
-	}
+// NewEasingWithDefaults instantiates a new Easing object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewEasingWithDefaults() *Easing {
+	this := Easing{}
+	var intensity float64 = 1
+	this.Intensity = &intensity
+	return &this
 }
 
-// IsValid return true if the value is valid for the enum, false otherwise
-func (v Easing) IsValid() bool {
-	for _, existing := range AllowedEasingEnumValues {
-		if existing == v {
-			return true
-		}
+// GetIntensity returns the Intensity field value if set, zero value otherwise.
+func (o *Easing) GetIntensity() float64 {
+	if o == nil || IsNil(o.Intensity) {
+		var ret float64
+		return ret
 	}
+	return *o.Intensity
+}
+
+// GetIntensityOk returns a tuple with the Intensity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Easing) GetIntensityOk() (*float64, bool) {
+	if o == nil || IsNil(o.Intensity) {
+		return nil, false
+	}
+	return o.Intensity, true
+}
+
+// HasIntensity returns a boolean if a field has been set.
+func (o *Easing) HasIntensity() bool {
+	if o != nil && !IsNil(o.Intensity) {
+		return true
+	}
+
 	return false
 }
 
-// Ptr returns reference to Easing value
-func (v Easing) Ptr() *Easing {
-	return &v
+// SetIntensity gets a reference to the given float64 and assigns it to the Intensity field.
+func (o *Easing) SetIntensity(v float64) {
+	o.Intensity = &v
+}
+
+// GetValue returns the Value field value
+func (o *Easing) GetValue() OsbEasing {
+	if o == nil {
+		var ret OsbEasing
+		return ret
+	}
+
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value
+// and a boolean to check if the value has been set.
+func (o *Easing) GetValueOk() (*OsbEasing, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// SetValue sets field value
+func (o *Easing) SetValue(v OsbEasing) {
+	o.Value = v
+}
+
+func (o Easing) MarshalJSON() ([]byte, error) {
+	toSerialize, err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
+}
+
+func (o Easing) ToMap() (map[string]interface{}, error) {
+	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Intensity) {
+		toSerialize["intensity"] = o.Intensity
+	}
+	toSerialize["value"] = o.Value
+	return toSerialize, nil
+}
+
+func (o *Easing) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"value",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varEasing := _Easing{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varEasing)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Easing(varEasing)
+
+	return err
 }
 
 type NullableEasing struct {

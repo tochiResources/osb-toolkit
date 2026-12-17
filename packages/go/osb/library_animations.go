@@ -9,7 +9,7 @@ type animationsLib struct{}
 var Animations = animationsLib{}
 
 // ApplyEasing applies a named easing function to a normalized time in `0..1`.
-func (animationsLib) ApplyEasing(easing Easing, t float64) (float64, error) {
+func (animationsLib) ApplyEasing(easing OsbEasing, t float64) (float64, error) {
 	result, err := decodeBridge[EasingResult](map[string]any{"op": "Easing.applyEasing", "easing": easing, "t": t})
 	if err != nil {
 		return 0, err
@@ -21,7 +21,7 @@ func (animationsLib) ApplyEasing(easing Easing, t float64) (float64, error) {
 // `(x1, y1)`, `(x2, y2)` at a normalized time.
 func (animationsLib) ApplyCubicBezier(x1, y1, x2, y2, t float64) (float64, error) {
 	result, err := decodeBridge[EasingResult](map[string]any{
-		"op": "Easing.easingValue", "cubicBezier": []float64{x1, y1, x2, y2}, "t": t,
+		"op": "Easing.easingValue", "easing": NewCubicBezierEasing(x1, y1, x2, y2), "t": t,
 	})
 	if err != nil {
 		return 0, err

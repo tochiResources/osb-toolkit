@@ -15,7 +15,7 @@ import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.CommandRequestKind;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.ParameterType;
@@ -48,7 +48,7 @@ public final class Sprites {
                                     .kind(CommandRequestKind.MOVE)
                                     .startTime(0.0)
                                     .endTime(1000.0)
-                                    .easing(Easing.OUT_QUAD)
+                                    .easing(OsbEasing.OUT_QUAD)
                                     .start(CommandValue.vector2(new Vector2().x(0.0).y(0.0)))
                                     .end(CommandValue.vector2(new Vector2().x(100.0).y(0.0)))
                                     .build());
@@ -57,13 +57,12 @@ public final class Sprites {
                                     .kind(CommandRequestKind.FADE)
                                     .startTime(0.0)
                                     .endTime(1000.0)
-                                    .easing(Easing.NONE)
                                     .start(CommandValue.scalar(0.0))
                                     .end(CommandValue.scalar(1.0))
-                                    .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
+                                    .easing(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                                     .build());
                     sprite.move(
-                            Easing.OUT_QUAD,
+                            OsbEasing.OUT_QUAD,
                             0.0,
                             1000.0,
                             new Vector2().x(0.0).y(0.0),
@@ -72,7 +71,7 @@ public final class Sprites {
                     sprite.moveY(0.0, 20.0);
                     sprite.scale(0.0, 1.2);
                     sprite.scaleVec(
-                            Easing.NONE,
+                            OsbEasing.NONE,
                             0.0,
                             1000.0,
                             new Vector2().x(1.0).y(1.0),
@@ -85,7 +84,7 @@ public final class Sprites {
                     sprite.additive(0.0, 500.0);
                     sprite.flipH(0.0, 500.0);
                     sprite.flipV(0.0, 500.0);
-                    sprite.parameter(Easing.NONE, 0.0, 500.0, ParameterType.ADDITIVE);
+                    sprite.parameter(OsbEasing.NONE, 0.0, 500.0, ParameterType.ADDITIVE);
                     sprite.startLoopGroup(1000.0, 2.0);
                     sprite.fade(0.0, 1.0);
                     sprite.endGroup();

@@ -7,7 +7,7 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.KeyframeAPI;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.ChannelAxis;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.KeyframeAlignKeyframesRequest;
@@ -216,7 +216,29 @@ public abstract class Keyframe {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.Easing easing) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).build());
     }
 
@@ -228,7 +250,31 @@ public abstract class Keyframe {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.OsbEasing easing, Channel2d channel) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     * @param channel The keyframe channel to transform.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.CubicBezierEasing easing, Channel2d channel) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     * @param channel The keyframe channel to transform.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.Easing easing, Channel2d channel) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).build());
     }
 
@@ -241,7 +287,33 @@ public abstract class Keyframe {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.OsbEasing easing, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     * @param channel The keyframe channel to transform.
+     * @param commands A command list to transform through its keyframe channel.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.CubicBezierEasing easing, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     * @param channel The keyframe channel to transform.
+     * @param commands A command list to transform through its keyframe channel.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.Easing easing, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).build());
     }
 
@@ -255,7 +327,35 @@ public abstract class Keyframe {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.OsbEasing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     * @param channel The keyframe channel to transform.
+     * @param commands A command list to transform through its keyframe channel.
+     * @param kind The command kind for command-based transforms.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.CubicBezierEasing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     * @param channel The keyframe channel to transform.
+     * @param commands A command list to transform through its keyframe channel.
+     * @param kind The command kind for command-based transforms.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -270,7 +370,37 @@ public abstract class Keyframe {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.OsbEasing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).samples(samples).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     * @param channel The keyframe channel to transform.
+     * @param commands A command list to transform through its keyframe channel.
+     * @param kind The command kind for command-based transforms.
+     * @param samples The sample count.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.CubicBezierEasing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) throws ApiException {
+        return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).samples(samples).build());
+    }
+
+    /**
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     *
+     * @param easing The easing function.
+     * @param channel The keyframe channel to transform.
+     * @param commands A command list to transform through its keyframe channel.
+     * @param kind The command kind for command-based transforms.
+     * @param samples The sample count.
+     *
+     * @return The re-eased keyframe channel or command list
+     */
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(moe.tochi.osbtk.model.Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).samples(samples).build());
     }
 

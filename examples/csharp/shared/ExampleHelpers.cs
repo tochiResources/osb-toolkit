@@ -60,9 +60,9 @@ public static class ExampleHelpers
 
     public static TimelineTree Timeline() => JsonConvert.DeserializeObject<TimelineTree>(TimelineJson)!;
 
-    public static Color4 Rgb => new(a: 1, b: 0.25, g: 0.5, r: 1);
+    public static Color4 Rgb => Color4.FromRgb(1, 0.5, 0.25);
 
-    public static Matrix4 Identity => new([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+    public static Matrix4 Identity => Matrix4.Identity;
 
     public static ProjectionContext CameraContext() =>
         new(
@@ -79,10 +79,10 @@ public static class ExampleHelpers
                 resolutionScale: 1,
                 viewProjection: Identity
             ),
-            rotationXyz: new Vector3(0, 0, 0),
-            spriteScale: new Vector2(1, 1),
+            rotationXyz: Vector3.Zero,
+            spriteScale: Vector2.One,
             w: 1,
-            worldScale: new Vector3(1, 1, 1),
+            worldScale: Vector3.One,
             wvp: Identity
         );
 

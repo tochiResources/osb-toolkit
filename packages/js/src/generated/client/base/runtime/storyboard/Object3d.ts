@@ -2,11 +2,7 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Object3dAPI } from '../../../../api/storyboard/Object3dAPI';
 import type { Color4 } from '../../../../models/color/Color4';
-import type { CubicBezierEasing } from '../../../../models/easing/CubicBezierEasing';
-import type { Easing } from '../../../../models/easing/Easing';
-import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
-import type { MeshFace } from '../../../../models/storyboard/MeshFace';
+import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { Node3dChild } from '../../../../models/storyboard/Node3dChild';
 import type { Object3d as Object3dModel } from '../../../../models/storyboard/Object3d';
 import type { Object3dInfo } from '../../../../models/storyboard/Object3dInfo';
@@ -17,10 +13,11 @@ import type { Scene2d } from '../../../../models/scene/Scene2d';
 import type { Scene3d } from '../../../../models/scene/Scene3d';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector3 } from '../../../../models/core/Vector3';
-import type { Vector4 } from '../../../../models/core/Vector4';
 import type { Object3d as Object3dRuntime } from '../../../runtime/storyboard/Object3d';
 import type { Object3dAddChildOptions, Object3dAddChildrenOptions, Object3dColorOptions, Object3dConfigureOptions, Object3dExcludeOptions, Object3dFadeOptions, Object3dRemoveChildOptions, Object3dRemoveChildrenOptions, Object3dStateOptions, Object3dTimeOptions, ParentOptions } from '../../../options';
 import { isObject3dAddChildOptions, isObject3dAddChildrenOptions, isObject3dColorOptions, isObject3dConfigureOptions, isObject3dExcludeOptions, isObject3dFadeOptions, isObject3dRemoveChildOptions, isObject3dRemoveChildrenOptions, isObject3dStateOptions, isObject3dTimeOptions, isParentOptions } from '../../../options';
+import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Object3d` base client.
@@ -170,6 +167,96 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
+     * Sample the 3D object's local X anchor at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local X anchor at a time.
+     */
+    async anchorXAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local X anchor at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local X anchor at a time.
+     */
+    async anchorXAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local X anchor at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local X anchor at a time.
+     */
+    async anchorXAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).anchorXAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorXAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local Y anchor at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local Y anchor at a time.
+     */
+    async anchorYAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local Y anchor at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Y anchor at a time.
+     */
+    async anchorYAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local Y anchor at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Y anchor at a time.
+     */
+    async anchorYAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).anchorYAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorYAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local Z anchor at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local Z anchor at a time.
+     */
+    async anchorZAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local Z anchor at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Z anchor at a time.
+     */
+    async anchorZAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local Z anchor at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Z anchor at a time.
+     */
+    async anchorZAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).anchorZAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorZAt']>[0])).value;
+    }
+
+    /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
@@ -178,80 +265,66 @@ export abstract class Object3d implements Disposable {
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
-     * @param color A constant color value.
-     *
-     * @returns Apply a color command to the 2D (3D) object and its descendants.
-     */
-    async color(color: Color4 | null): Promise<void>;
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Apply a color command to the 2D (3D) object and its descendants.
-     */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
      */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async color(easing: CommandEasing): Promise<void>;
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
-     *
-     * @returns Apply a color command to the 2D (3D) object and its descendants.
-     */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null): Promise<void>;
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Apply a color command to the 2D (3D) object and its descendants.
-     */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number): Promise<void>;
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     *
-     * @returns Apply a color command to the 2D (3D) object and its descendants.
-     */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null): Promise<void>;
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
      */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null, startTime: number): Promise<void>;
+    async color(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Apply a color command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Apply a color command to the 2D (3D) object and its descendants.
+     */
+    async color(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Apply a color command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     *
+     * @returns Apply a color command to the 2D (3D) object and its descendants.
+     */
+    async color(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null): Promise<void>;
+    /**
+     * Apply a color command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     *
+     * @returns Apply a color command to the 2D (3D) object and its descendants.
+     */
+    async color(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null): Promise<void>;
+    /**
+     * Apply a color command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     *
+     * @returns Apply a color command to the 2D (3D) object and its descendants.
+     */
+    async color(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null, color: Color4 | null): Promise<void>;
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
@@ -267,11 +340,11 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
      */
-    async color(optionsOrColor?: Object3dColorOptions | Color4 | null, cubicBezier?: CubicBezierEasing | null, easing?: Easing, end?: Color4 | null, endTime?: number, start?: Color4 | null, startTime?: number): Promise<void> {
-        const options: Object3dColorOptions = isObject3dColorOptions(optionsOrColor)
-            ? optionsOrColor
-            : ({ color: optionsOrColor, cubicBezier: cubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Object3dColorOptions);
-        await new Object3dAPI(this.configuration).color({ ...options, object: this.value } as Parameters<Object3dAPI['color']>[0]);
+    async color(optionsOrEasing?: Object3dColorOptions | CommandEasing, startTime?: number, endTime?: number, start?: Color4 | null, end?: Color4 | null, color?: Color4 | null): Promise<void> {
+        const options: Object3dColorOptions = isObject3dColorOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, color: color } as Object3dColorOptions);
+        await new Object3dAPI(this.configuration).color({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['color']>[0]), object: this.value } as Parameters<Object3dAPI['color']>[0]);
     }
 
     /**
@@ -313,80 +386,66 @@ export abstract class Object3d implements Disposable {
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
-     * @param color A constant color value.
-     *
-     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
-     */
-    async colorHsb(color: Color4 | null): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
-     */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
      */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async colorHsb(easing: CommandEasing): Promise<void>;
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
-     *
-     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
-     */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
-     */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     *
-     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
-     */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
      */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null, startTime: number): Promise<void>;
+    async colorHsb(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Apply a color-HSB command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
+     */
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Apply a color-HSB command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     *
+     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
+     */
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null): Promise<void>;
+    /**
+     * Apply a color-HSB command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     *
+     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
+     */
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null): Promise<void>;
+    /**
+     * Apply a color-HSB command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     *
+     * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
+     */
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null, color: Color4 | null): Promise<void>;
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
@@ -402,11 +461,11 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
      */
-    async colorHsb(optionsOrColor?: Object3dColorOptions | Color4 | null, cubicBezier?: CubicBezierEasing | null, easing?: Easing, end?: Color4 | null, endTime?: number, start?: Color4 | null, startTime?: number): Promise<void> {
-        const options: Object3dColorOptions = isObject3dColorOptions(optionsOrColor)
-            ? optionsOrColor
-            : ({ color: optionsOrColor, cubicBezier: cubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Object3dColorOptions);
-        await new Object3dAPI(this.configuration).colorHsb({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsb']>[0]);
+    async colorHsb(optionsOrEasing?: Object3dColorOptions | CommandEasing, startTime?: number, endTime?: number, start?: Color4 | null, end?: Color4 | null, color?: Color4 | null): Promise<void> {
+        const options: Object3dColorOptions = isObject3dColorOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, color: color } as Object3dColorOptions);
+        await new Object3dAPI(this.configuration).colorHsb({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['colorHsb']>[0]), object: this.value } as Parameters<Object3dAPI['colorHsb']>[0]);
     }
 
     /**
@@ -461,62 +520,62 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
      */
-    async fade(easing: Easing): Promise<void>;
+    async fade(easing: CommandEasing): Promise<void>;
     /**
      * Apply an opacity fade command to the 2D (3D) object and its descendants.
      *
      * @param easing The easing function.
-     * @param end The opacity at the end.
-     *
-     * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
-     */
-    async fade(easing: Easing, end: number | null): Promise<void>;
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
-     */
-    async fade(easing: Easing, end: number | null, endTime: number): Promise<void>;
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     *
-     * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
-     */
-    async fade(easing: Easing, end: number | null, endTime: number, opacity: number | null): Promise<void>;
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     * @param start The opacity at the start.
-     *
-     * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
-     */
-    async fade(easing: Easing, end: number | null, endTime: number, opacity: number | null, start: number | null): Promise<void>;
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     * @param start The opacity at the start.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
      */
-    async fade(easing: Easing, end: number | null, endTime: number, opacity: number | null, start: number | null, startTime: number): Promise<void>;
+    async fade(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Apply an opacity fade command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
+     */
+    async fade(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Apply an opacity fade command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     *
+     * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
+     */
+    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number | null): Promise<void>;
+    /**
+     * Apply an opacity fade command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     *
+     * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
+     */
+    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number | null, end: number | null): Promise<void>;
+    /**
+     * Apply an opacity fade command to the 2D (3D) object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     * @param opacity A constant opacity value.
+     *
+     * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
+     */
+    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number | null, end: number | null, opacity: number | null): Promise<void>;
     /**
      * Apply an opacity fade command to the 2D (3D) object and its descendants.
      *
@@ -532,11 +591,11 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
      */
-    async fade(optionsOrEasing?: Object3dFadeOptions | Easing, end?: number | null, endTime?: number, opacity?: number | null, start?: number | null, startTime?: number): Promise<void> {
+    async fade(optionsOrEasing?: Object3dFadeOptions | CommandEasing, startTime?: number, endTime?: number, start?: number | null, end?: number | null, opacity?: number | null): Promise<void> {
         const options: Object3dFadeOptions = isObject3dFadeOptions(optionsOrEasing)
             ? optionsOrEasing
-            : ({ easing: optionsOrEasing, end: end, endTime: endTime, opacity: opacity, start: start, startTime: startTime } as Object3dFadeOptions);
-        await new Object3dAPI(this.configuration).fade({ ...options, object: this.value } as Parameters<Object3dAPI['fade']>[0]);
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, opacity: opacity } as Object3dFadeOptions);
+        await new Object3dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['fade']>[0]), object: this.value } as Parameters<Object3dAPI['fade']>[0]);
     }
 
     /**
@@ -684,6 +743,96 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
+     * Sample the 3D object's local X position at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local X position at a time.
+     */
+    async positionXAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local X position at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local X position at a time.
+     */
+    async positionXAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local X position at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local X position at a time.
+     */
+    async positionXAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).positionXAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionXAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local Y position at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local Y position at a time.
+     */
+    async positionYAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local Y position at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Y position at a time.
+     */
+    async positionYAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local Y position at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Y position at a time.
+     */
+    async positionYAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).positionYAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionYAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local Z position at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local Z position at a time.
+     */
+    async positionZAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local Z position at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Z position at a time.
+     */
+    async positionZAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local Z position at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Z position at a time.
+     */
+    async positionZAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).positionZAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionZAt']>[0])).value;
+    }
+
+    /**
      * Remove a child by index from a 2D (3D) parent object and return the updated object.
      *
      * @param index The zero-based child index.
@@ -752,7 +901,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local rotation at a time.
      */
-    async rotationAt(time: number): Promise<number>;
+    async rotationAt(time: number): Promise<Vector3>;
     /**
      * Sample the 2D (3D) object's local rotation at a time.
      *
@@ -760,7 +909,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local rotation at a time.
      */
-    async rotationAt(options: Object3dTimeOptions): Promise<number>;
+    async rotationAt(options: Object3dTimeOptions): Promise<Vector3>;
     /**
      * Sample the 2D (3D) object's local rotation at a time.
      *
@@ -768,11 +917,101 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local rotation at a time.
      */
-    async rotationAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+    async rotationAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector3> {
         const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
             ? optionsOrTime
             : ({ time: optionsOrTime } as Object3dTimeOptions);
         return (await new Object3dAPI(this.configuration).rotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local X rotation at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local X rotation at a time.
+     */
+    async rotationXAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local X rotation at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local X rotation at a time.
+     */
+    async rotationXAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local X rotation at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local X rotation at a time.
+     */
+    async rotationXAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationXAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local Y rotation at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local Y rotation at a time.
+     */
+    async rotationYAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local Y rotation at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Y rotation at a time.
+     */
+    async rotationYAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local Y rotation at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Y rotation at a time.
+     */
+    async rotationYAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationYAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local Z rotation at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local Z rotation at a time.
+     */
+    async rotationZAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local Z rotation at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Z rotation at a time.
+     */
+    async rotationZAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local Z rotation at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Z rotation at a time.
+     */
+    async rotationZAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).rotationZAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationZAt']>[0])).value;
     }
 
     /**
@@ -806,6 +1045,96 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
+     * Sample the 3D object's local X scale at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local X scale at a time.
+     */
+    async scaleXAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local X scale at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local X scale at a time.
+     */
+    async scaleXAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local X scale at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local X scale at a time.
+     */
+    async scaleXAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).scaleXAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleXAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local Y scale at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local Y scale at a time.
+     */
+    async scaleYAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local Y scale at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Y scale at a time.
+     */
+    async scaleYAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local Y scale at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Y scale at a time.
+     */
+    async scaleYAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).scaleYAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleYAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 3D object's local Z scale at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3D object's local Z scale at a time.
+     */
+    async scaleZAt(time: number): Promise<number>;
+    /**
+     * Sample the 3D object's local Z scale at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Z scale at a time.
+     */
+    async scaleZAt(options: Object3dTimeOptions): Promise<number>;
+    /**
+     * Sample the 3D object's local Z scale at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3D object's local Z scale at a time.
+     */
+    async scaleZAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Object3dAPI(this.configuration).scaleZAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleZAt']>[0])).value;
+    }
+
+    /**
      * Set whether the 2D (3D) object is excluded from output.
      *
      * @param exclude Whether the object is excluded from output.
@@ -833,747 +1162,6 @@ export abstract class Object3d implements Disposable {
             ? optionsOrExclude
             : ({ exclude: optionsOrExclude } as Object3dExcludeOptions);
         await new Object3dAPI(this.configuration).setExclude({ ...options, object: this.value } as Parameters<Object3dAPI['setExclude']>[0]);
-    }
-
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[]): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[]): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][]): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[]): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[]): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     * @param vertices The mesh vertices.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[]): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     * @param vertices The mesh vertices.
-     * @param zDepth The painter's-algorithm depth.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[], zDepth: number | null): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param options Update a 3D object's initial state and flags.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(options: Object3dConfigureOptions): Promise<Object3dInfo>;
-    /**
-     * Update the 2D (3D) object's initial state and return its information.
-     *
-     * @param options Update a 3D object's initial state and flags.
-     *
-     * @returns Update the 2D (3D) object's initial state and return its information.
-     */
-    async setInitialState(optionsOrAdditive?: Object3dConfigureOptions | boolean | null, bitmapSize?: number[] | null, color?: Color4 | null, commandSplitThreshold?: number | null, dimensions?: Vector3 | null, dofDisabled?: boolean | null, dofLevel?: number | null, end?: Keyframe3[], exclude?: boolean | null, faces?: MeshFace[], layer?: OsbLayer | null, lodDisabled?: boolean | null, lodLevel?: number | null, materials?: unknown, name?: string | null, opacity?: number | null, orientation?: Vector4 | null, origin?: number | null, pivot?: Vector3 | null, points?: Keyframe3[][], position?: Vector3 | null, rotation?: Vector3 | null, rotationX?: number | null, rotationY?: number | null, rotationZ?: number | null, scale?: Vector3 | null, start?: Keyframe3[], texturePath?: string | null, thickness?: Keyframe1[], vertices?: Vector3[], zDepth?: number | null): Promise<Object3dInfo> {
-        const options: Object3dConfigureOptions = isObject3dConfigureOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, bitmapSize: bitmapSize, color: color, commandSplitThreshold: commandSplitThreshold, dimensions: dimensions, dofDisabled: dofDisabled, dofLevel: dofLevel, end: end, exclude: exclude, faces: faces, layer: layer, lodDisabled: lodDisabled, lodLevel: lodLevel, materials: materials, name: name, opacity: opacity, orientation: orientation, origin: origin, pivot: pivot, points: points, position: position, rotation: rotation, rotationX: rotationX, rotationY: rotationY, rotationZ: rotationZ, scale: scale, start: start, texturePath: texturePath, thickness: thickness, vertices: vertices, zDepth: zDepth } as Object3dConfigureOptions);
-        return new Object3dAPI(this.configuration).setInitialState({ ...options, object: this.value } as Parameters<Object3dAPI['setInitialState']>[0]);
     }
 
     /**
@@ -1712,7 +1300,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world rotation at a time.
      */
-    async worldRotationAt(time: number): Promise<number>;
+    async worldRotationAt(time: number): Promise<Vector3>;
     /**
      * Sample the 2D (3D) object's world rotation at a time.
      *
@@ -1720,7 +1308,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world rotation at a time.
      */
-    async worldRotationAt(options: Object3dTimeOptions): Promise<number>;
+    async worldRotationAt(options: Object3dTimeOptions): Promise<Vector3>;
     /**
      * Sample the 2D (3D) object's world rotation at a time.
      *
@@ -1728,7 +1316,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world rotation at a time.
      */
-    async worldRotationAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
+    async worldRotationAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector3> {
         const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
             ? optionsOrTime
             : ({ time: optionsOrTime } as Object3dTimeOptions);

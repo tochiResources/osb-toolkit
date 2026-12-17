@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -11,7 +11,7 @@ public final class EasingStretchEasingOptions {
     /**
      * The easing function.
      */
-    public final Easing easing;
+    public final OsbEasing easing;
     /**
      * The remap range start.
      */
@@ -35,7 +35,7 @@ public final class EasingStretchEasingOptions {
     /**
      * Creates options for `EasingStretchEasingOptions` with positional values.
      */
-    public EasingStretchEasingOptions(Easing easing, Double from, Double t, Double to) {
+    public EasingStretchEasingOptions(OsbEasing easing, Double from, Double t, Double to) {
         java.util.Objects.requireNonNull(easing, "easing");
         java.util.Objects.requireNonNull(from, "from");
         java.util.Objects.requireNonNull(t, "t");
@@ -59,7 +59,7 @@ public final class EasingStretchEasingOptions {
      * Builder for {@link EasingStretchEasingOptions}.
      */
     public static final class Builder {
-        private Easing easing;
+        private OsbEasing easing;
         private Double from;
         private Double t;
         private Double to;
@@ -67,7 +67,7 @@ public final class EasingStretchEasingOptions {
         /**
          * The easing function.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(OsbEasing value) {
             this.easing = value;
             return this;
         }

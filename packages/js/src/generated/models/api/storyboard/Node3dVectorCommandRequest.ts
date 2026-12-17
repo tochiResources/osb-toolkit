@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
-import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
 import type { Vector3 } from '../../core/Vector3';
 import {
     Vector3FromJSON,
@@ -34,6 +20,13 @@ import {
     Vector3ToJSON,
     Vector3ToJSONTyped,
 } from '../../core/Vector3';
+import type { EasingValue } from '../../easing/EasingValue';
+import {
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -49,13 +42,9 @@ import {
  */
 export interface Node3dVectorCommandRequest {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The ending vector value.
      */
@@ -77,8 +66,6 @@ export interface Node3dVectorCommandRequest {
      */
     startTime?: number;
 }
-
-
 
 /**
  * Check if a given object implements the Node3dVectorCommandRequest interface.
@@ -103,8 +90,7 @@ export function Node3dVectorCommandRequestFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] == null ? undefined : Vector3FromJSON(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
@@ -130,8 +116,7 @@ export function Node3dVectorCommandRequestToJSONTyped(value?: Node3dVectorComman
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': Vector3ToJSON(value['end']),
         'endTime': value['endTime'],
         'object': Object3dToJSON(value['object']),

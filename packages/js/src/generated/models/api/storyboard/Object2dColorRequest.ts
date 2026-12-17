@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
 import type { Color4 } from '../../color/Color4';
 import {
     Color4FromJSON,
@@ -27,13 +20,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
+import type { EasingValue } from '../../easing/EasingValue';
 import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
     Object2dFromJSON,
@@ -53,13 +46,9 @@ export interface Object2dColorRequest {
      */
     color?: Color4 | null;
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The color at the end.
      */
@@ -81,8 +70,6 @@ export interface Object2dColorRequest {
      */
     startTime?: number;
 }
-
-
 
 /**
  * Check if a given object implements the Object2dColorRequest interface.
@@ -108,8 +95,7 @@ export function Object2dColorRequestFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Color4FromJSON(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
@@ -136,8 +122,7 @@ export function Object2dColorRequestToJSONTyped(value?: Object2dColorRequest | n
     return {
         
         'color': Color4ToJSON(value['color']),
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': Color4ToJSON(value['end']),
         'endTime': value['endTime'],
         'object': Object2dToJSON(value['object']),

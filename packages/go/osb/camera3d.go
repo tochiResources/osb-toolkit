@@ -246,11 +246,11 @@ func (a *Camera3dService) colorAtExecute(r Camera3dAPIColorAtRequest) (*ColorRes
 type Camera3dAPIConfigureRequest struct {
 	ctx                      context.Context
 	ApiService               *Camera3dService
-	object3dConfigureRequest *Object3dConfigureRequest
+	camera3dConfigureRequest *Camera3dConfigureRequest
 }
 
-func (r Camera3dAPIConfigureRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Camera3dAPIConfigureRequest {
-	r.object3dConfigureRequest = &object3dConfigureRequest
+func (r Camera3dAPIConfigureRequest) Camera3dConfigureRequest(camera3dConfigureRequest Camera3dConfigureRequest) Camera3dAPIConfigureRequest {
+	r.camera3dConfigureRequest = &camera3dConfigureRequest
 	return r
 }
 
@@ -294,8 +294,8 @@ func (a *Camera3dService) configureExecute(r Camera3dAPIConfigureRequest) (*Came
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object3dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
+	if r.camera3dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("camera3dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *Camera3dService) configureExecute(r Camera3dAPIConfigureRequest) (*Came
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object3dConfigureRequest
+	localVarPostBody = r.camera3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1031,7 +1031,7 @@ func (r Camera3dAPIRotationAtRequest) Camera3dTimeRequest(camera3dTimeRequest Ca
 	return r
 }
 
-func (r Camera3dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+func (r Camera3dAPIRotationAtRequest) Execute() (*Vector3Result, *http.Response, error) {
 	return r.ApiService.rotationAtExecute(r)
 }
 
@@ -1052,13 +1052,13 @@ func (a *Camera3dService) RotationAt(ctx context.Context) Camera3dAPIRotationAtR
 
 // Execute executes the request
 //
-//	@return ScalarResult
-func (a *Camera3dService) rotationAtExecute(r Camera3dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+//	@return Vector3Result
+func (a *Camera3dService) rotationAtExecute(r Camera3dAPIRotationAtRequest) (*Vector3Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ScalarResult
+		localVarReturnValue *Vector3Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera3dService.RotationAt")
@@ -1094,450 +1094,6 @@ func (a *Camera3dService) rotationAtExecute(r Camera3dAPIRotationAtRequest) (*Sc
 	}
 	// body params
 	localVarPostBody = r.camera3dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Camera3dAPIRotationXAtRequest struct {
-	ctx                 context.Context
-	ApiService          *Camera3dService
-	camera3dTimeRequest *Camera3dTimeRequest
-}
-
-func (r Camera3dAPIRotationXAtRequest) Camera3dTimeRequest(camera3dTimeRequest Camera3dTimeRequest) Camera3dAPIRotationXAtRequest {
-	r.camera3dTimeRequest = &camera3dTimeRequest
-	return r
-}
-
-func (r Camera3dAPIRotationXAtRequest) Execute() (*ScalarResult, *http.Response, error) {
-	return r.ApiService.rotationXAtExecute(r)
-}
-
-/*
-RotationXAt Sample the 3d camera's X rotation at a time.
-
-Sample the 3d camera's X rotation at a time.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Camera3dAPIRotationXAtRequest
-*/
-func (a *Camera3dService) RotationXAt(ctx context.Context) Camera3dAPIRotationXAtRequest {
-	return Camera3dAPIRotationXAtRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return ScalarResult
-func (a *Camera3dService) rotationXAtExecute(r Camera3dAPIRotationXAtRequest) (*ScalarResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ScalarResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera3dService.RotationXAt")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Camera3d.rotationXAt"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.camera3dTimeRequest == nil {
-		return localVarReturnValue, nil, reportError("camera3dTimeRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.camera3dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Camera3dAPIRotationYAtRequest struct {
-	ctx                 context.Context
-	ApiService          *Camera3dService
-	camera3dTimeRequest *Camera3dTimeRequest
-}
-
-func (r Camera3dAPIRotationYAtRequest) Camera3dTimeRequest(camera3dTimeRequest Camera3dTimeRequest) Camera3dAPIRotationYAtRequest {
-	r.camera3dTimeRequest = &camera3dTimeRequest
-	return r
-}
-
-func (r Camera3dAPIRotationYAtRequest) Execute() (*ScalarResult, *http.Response, error) {
-	return r.ApiService.rotationYAtExecute(r)
-}
-
-/*
-RotationYAt Sample the 3d camera's Y rotation at a time.
-
-Sample the 3d camera's Y rotation at a time.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Camera3dAPIRotationYAtRequest
-*/
-func (a *Camera3dService) RotationYAt(ctx context.Context) Camera3dAPIRotationYAtRequest {
-	return Camera3dAPIRotationYAtRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return ScalarResult
-func (a *Camera3dService) rotationYAtExecute(r Camera3dAPIRotationYAtRequest) (*ScalarResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ScalarResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera3dService.RotationYAt")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Camera3d.rotationYAt"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.camera3dTimeRequest == nil {
-		return localVarReturnValue, nil, reportError("camera3dTimeRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.camera3dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Camera3dAPIRotationZAtRequest struct {
-	ctx                 context.Context
-	ApiService          *Camera3dService
-	camera3dTimeRequest *Camera3dTimeRequest
-}
-
-func (r Camera3dAPIRotationZAtRequest) Camera3dTimeRequest(camera3dTimeRequest Camera3dTimeRequest) Camera3dAPIRotationZAtRequest {
-	r.camera3dTimeRequest = &camera3dTimeRequest
-	return r
-}
-
-func (r Camera3dAPIRotationZAtRequest) Execute() (*ScalarResult, *http.Response, error) {
-	return r.ApiService.rotationZAtExecute(r)
-}
-
-/*
-RotationZAt Sample the 3d camera's Z rotation at a time.
-
-Sample the 3d camera's Z rotation at a time.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Camera3dAPIRotationZAtRequest
-*/
-func (a *Camera3dService) RotationZAt(ctx context.Context) Camera3dAPIRotationZAtRequest {
-	return Camera3dAPIRotationZAtRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return ScalarResult
-func (a *Camera3dService) rotationZAtExecute(r Camera3dAPIRotationZAtRequest) (*ScalarResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ScalarResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera3dService.RotationZAt")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Camera3d.rotationZAt"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.camera3dTimeRequest == nil {
-		return localVarReturnValue, nil, reportError("camera3dTimeRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.camera3dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Camera3dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Camera3dService
-	object3dConfigureRequest *Object3dConfigureRequest
-}
-
-func (r Camera3dAPISetInitialStateRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Camera3dAPISetInitialStateRequest {
-	r.object3dConfigureRequest = &object3dConfigureRequest
-	return r
-}
-
-func (r Camera3dAPISetInitialStateRequest) Execute() (*Camera3dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
-}
-
-/*
-SetInitialState Update the 3d camera's initial state and return its information.
-
-Update the 3d camera's initial state and return its information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Camera3dAPISetInitialStateRequest
-*/
-func (a *Camera3dService) SetInitialState(ctx context.Context) Camera3dAPISetInitialStateRequest {
-	return Camera3dAPISetInitialStateRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Camera3dInfo
-func (a *Camera3dService) setInitialStateExecute(r Camera3dAPISetInitialStateRequest) (*Camera3dInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Camera3dInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera3dService.SetInitialState")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Camera3d.setInitialState"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.object3dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.object3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1919,7 +1475,7 @@ func (r Camera3dAPIWorldRotationAtRequest) Camera3dTimeRequest(camera3dTimeReque
 	return r
 }
 
-func (r Camera3dAPIWorldRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+func (r Camera3dAPIWorldRotationAtRequest) Execute() (*Vector3Result, *http.Response, error) {
 	return r.ApiService.worldRotationAtExecute(r)
 }
 
@@ -1940,13 +1496,13 @@ func (a *Camera3dService) WorldRotationAt(ctx context.Context) Camera3dAPIWorldR
 
 // Execute executes the request
 //
-//	@return ScalarResult
-func (a *Camera3dService) worldRotationAtExecute(r Camera3dAPIWorldRotationAtRequest) (*ScalarResult, *http.Response, error) {
+//	@return Vector3Result
+func (a *Camera3dService) worldRotationAtExecute(r Camera3dAPIWorldRotationAtRequest) (*Vector3Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ScalarResult
+		localVarReturnValue *Vector3Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera3dService.WorldRotationAt")

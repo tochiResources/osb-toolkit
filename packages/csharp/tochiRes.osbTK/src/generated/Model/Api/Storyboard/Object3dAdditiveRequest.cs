@@ -34,13 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Object3dAdditiveRequest")]
     public partial class Object3dAdditiveRequest : IValidatableObject
     {
-
-        /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", EmitDefaultValue = false)]
-        public Easing? Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Object3dAdditiveRequest" /> class.
         /// </summary>
@@ -49,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="endTime">The command end time in milliseconds..</param>
         /// <param name="varObject">The 3D sprite to update..</param>
         /// <param name="startTime">The command start time in milliseconds..</param>
-        public Object3dAdditiveRequest(bool? additive = default, Easing? easing = default, double endTime = default, Object3d varObject = default, double startTime = default)
+        public Object3dAdditiveRequest(bool? additive = default, EasingValue easing = default, double endTime = default, Object3d varObject = default, double startTime = default)
         {
             this.Additive = additive;
             this.Easing = easing;
@@ -64,6 +57,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether additive blending is enabled.</value>
         [DataMember(Name = "additive", EmitDefaultValue = true)]
         public bool? Additive { get; set; }
+
+        /// <summary>
+        /// The easing function.
+        /// </summary>
+        /// <value>The easing function.</value>
+        [DataMember(Name = "easing", EmitDefaultValue = false)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The command end time in milliseconds.

@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -15,7 +15,7 @@ public final class GetFftOptions {
     /**
      * The easing applied across the bins.
      */
-    public final Easing easing;
+    public final OsbEasing easing;
     /**
      * Number of raw FFT floating-point values (default 1024).
      */
@@ -102,7 +102,7 @@ public final class GetFftOptions {
     /**
      * Creates options for `GetFftOptions` with positional values.
      */
-    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, Easing easing) {
+    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, OsbEasing easing) {
         java.util.Objects.requireNonNull(time, "time");
         java.util.Objects.requireNonNull(magnitudes, "magnitudes");
         this.cutoff = cutoff;
@@ -120,7 +120,7 @@ public final class GetFftOptions {
     /**
      * Creates options for `GetFftOptions` with positional values.
      */
-    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues) {
+    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues) {
         java.util.Objects.requireNonNull(time, "time");
         java.util.Objects.requireNonNull(magnitudes, "magnitudes");
         this.cutoff = cutoff;
@@ -138,7 +138,7 @@ public final class GetFftOptions {
     /**
      * Creates options for `GetFftOptions` with positional values.
      */
-    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff) {
+    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff) {
         java.util.Objects.requireNonNull(time, "time");
         java.util.Objects.requireNonNull(magnitudes, "magnitudes");
         this.cutoff = cutoff;
@@ -156,7 +156,7 @@ public final class GetFftOptions {
     /**
      * Creates options for `GetFftOptions` with positional values.
      */
-    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) {
+    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) {
         java.util.Objects.requireNonNull(time, "time");
         java.util.Objects.requireNonNull(magnitudes, "magnitudes");
         this.cutoff = cutoff;
@@ -174,7 +174,7 @@ public final class GetFftOptions {
     /**
      * Creates options for `GetFftOptions` with positional values.
      */
-    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path) {
+    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path) {
         java.util.Objects.requireNonNull(time, "time");
         java.util.Objects.requireNonNull(magnitudes, "magnitudes");
         this.cutoff = cutoff;
@@ -192,7 +192,7 @@ public final class GetFftOptions {
     /**
      * Creates options for `GetFftOptions` with positional values.
      */
-    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels) {
+    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels) {
         java.util.Objects.requireNonNull(time, "time");
         java.util.Objects.requireNonNull(magnitudes, "magnitudes");
         this.cutoff = cutoff;
@@ -210,7 +210,7 @@ public final class GetFftOptions {
     /**
      * Creates options for `GetFftOptions` with positional values.
      */
-    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels, Double stretch) {
+    public GetFftOptions(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels, Double stretch) {
         java.util.Objects.requireNonNull(time, "time");
         java.util.Objects.requireNonNull(magnitudes, "magnitudes");
         this.cutoff = cutoff;
@@ -239,7 +239,7 @@ public final class GetFftOptions {
      */
     public static final class Builder {
         private Double cutoff;
-        private Easing easing;
+        private OsbEasing easing;
         private Integer floatingPointValues;
         private Double frequencyCutoff;
         private Integer lengthMultiplier;
@@ -260,7 +260,7 @@ public final class GetFftOptions {
         /**
          * The easing applied across the bins.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(OsbEasing value) {
             this.easing = value;
             return this;
         }

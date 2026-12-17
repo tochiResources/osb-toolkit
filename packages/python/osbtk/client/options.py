@@ -31,6 +31,7 @@ from osbtk.models.curve.curve_spec import CurveSpec
 from osbtk.models.scene.dimension_kind import DimensionKind
 from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_segment import EasingSegment
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.optimize.export_settings import ExportSettings
 from osbtk.models.core.filesystem_context import FilesystemContext
 from osbtk.models.keyframe.flatten_mode import FlattenMode
@@ -52,6 +53,7 @@ from osbtk.models.parsing.obj_parse_options import ObjParseOptions
 from osbtk.models.storyboard.object2d_state import Object2dState
 from osbtk.models.storyboard.object3d_state import Object3dState
 from osbtk.models.optimize.optimize_options import OptimizeOptions
+from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
@@ -67,6 +69,7 @@ from osbtk.models.scene.scene2d import Scene2d
 from osbtk.models.scene.scene3d import Scene3d
 from osbtk.models.scene.scene_camera_value import SceneCameraValue
 from osbtk.models.image.shape import Shape
+from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.orientation.sprite_orientation import SpriteOrientation
 from osbtk.models.orientation.sprite_projection import SpriteProjection
 from osbtk.models.storyboard.storyboard import Storyboard
@@ -85,10 +88,106 @@ from osbtk.models.media.video_codec import VideoCodec
 from osbtk.models.scene.world_space import WorldSpace
 
 @dataclass
+class Animation2dConfigureOptions:
+    """Update a 2D animation sprite's state, flags and texture."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The initial anchor offset.
+    anchor: Optional[Vector2] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # Whether the object starts horizontally flipped.
+    flipH: Optional[bool] = None
+    # Whether the object starts vertically flipped.
+    flipV: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The sprite anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The initial position.
+    position: Optional[Vector2] = None
+    # The initial rotation in radians.
+    rotation: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector2] = None
+    # The sprite texture path.
+    texturePath: Optional[str] = None
+
+@dataclass
+class Animation3dConfigureOptions:
+    """Update a 3D animation sprite's state, flags and texture."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # The object dimensions.
+    dimensions: Optional[Vector3] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The orientation quaternion.
+    orientation: Optional[Vector4] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The local pivot.
+    pivot: Optional[Vector3] = None
+    # The initial position.
+    position: Optional[Vector3] = None
+    # The initial rotation.
+    rotation: Optional[Vector3] = None
+    # The independent X rotation.
+    rotationX: Optional[float] = None
+    # The independent Y rotation.
+    rotationY: Optional[float] = None
+    # The independent Z rotation.
+    rotationZ: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector3] = None
+    # The child ordering strategy.
+    sorter: Optional[SorterType] = None
+    # The sort key used by index sorters.
+    sortIndex: Optional[float] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The painter's-algorithm depth.
+    zDepth: Optional[float] = None
+
+@dataclass
 class ApplyEasingOptions:
     """An easing evaluation request."""
     # The easing function.
-    easing: Easing
+    easing: OsbEasing
     # The normalized time in `0.0..=1.0`.
     t: float
 
@@ -201,6 +300,42 @@ class BooleanOptions:
     subject: List[Vector2]
 
 @dataclass
+class Camera2dConfigureOptions:
+    """Update a 2D camera node's state and flags."""
+    # The initial anchor offset.
+    anchor: Optional[Vector2] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # Whether the object starts horizontally flipped.
+    flipH: Optional[bool] = None
+    # Whether the object starts vertically flipped.
+    flipV: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The sprite anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The initial position.
+    position: Optional[Vector2] = None
+    # The initial rotation in radians.
+    rotation: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector2] = None
+
+@dataclass
 class Camera2dDistanceOptions:
     """A 2D camera distance query for DOF/LOD sampling."""
     # The distance in world units.
@@ -217,6 +352,56 @@ class Camera2dTimeOptions:
     """A 2D camera time request."""
     # The sample time in milliseconds.
     time: float
+
+@dataclass
+class Camera3dConfigureOptions:
+    """Update a 3D camera node's state and flags."""
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # The object dimensions.
+    dimensions: Optional[Vector3] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The orientation quaternion.
+    orientation: Optional[Vector4] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The local pivot.
+    pivot: Optional[Vector3] = None
+    # The initial position.
+    position: Optional[Vector3] = None
+    # The initial rotation.
+    rotation: Optional[Vector3] = None
+    # The independent X rotation.
+    rotationX: Optional[float] = None
+    # The independent Y rotation.
+    rotationY: Optional[float] = None
+    # The independent Z rotation.
+    rotationZ: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector3] = None
+    # The child ordering strategy.
+    sorter: Optional[SorterType] = None
+    # The sort key used by index sorters.
+    sortIndex: Optional[float] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The painter's-algorithm depth.
+    zDepth: Optional[float] = None
 
 @dataclass
 class Camera3dCreateOptions:
@@ -624,7 +809,7 @@ class CommandApplyEasingOptions:
     # The input commands.
     commands: List[StoryboardCommand]
     # The easing function.
-    easing: Easing
+    easing: Union[OsbEasing, CubicBezierEasing, Easing]
     # The command kind.
     kind: StoryboardCommandKind
     # The sample count.
@@ -725,16 +910,14 @@ class CommandOptions:
     startTime: float
     # The command end time in milliseconds.
     endTime: float
-    # The easing function.
-    easing: Union[Easing, CubicBezierEasing, List[float]]
+    # The easing function or custom cubic-bezier curve.
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The typed start value (scalar, point, color or parameter).
     start: Optional[CommandValue] = None
     # The typed end value (scalar, point, color or parameter).
     end: Optional[CommandValue] = None
     # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
-    # An optional CSS-style cubic-bezier custom easing.
-    cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
 
 @dataclass
 class CommandReverseCommandsOptions:
@@ -774,7 +957,7 @@ class CommandSetEasingOptions:
     # The input commands.
     commands: List[StoryboardCommand]
     # The easing function.
-    easing: Easing
+    easing: Union[OsbEasing, CubicBezierEasing, Easing]
 
 @dataclass
 class CommandShiftCommandsOptions:
@@ -958,7 +1141,7 @@ class EasingAmplifyEasingOptions:
     # The amplification amount.
     amount: float
     # The easing function.
-    easing: Easing
+    easing: OsbEasing
     # The normalized time.
     t: float
 
@@ -980,9 +1163,9 @@ class EasingBezierValueOptions:
 class EasingBlendEasingOptions:
     """Blend the outputs of two easing functions by an amount in 0..1."""
     # The first easing.
-    a: Easing
+    a: OsbEasing
     # The second easing.
-    b: Easing
+    b: OsbEasing
     # The normalized time.
     t: float
     # The blend amount (default `0.5`).
@@ -992,9 +1175,9 @@ class EasingBlendEasingOptions:
 class EasingComposeEasingOptions:
     """Compose two easing functions as outer(inner(t))."""
     # The inner easing.
-    inner: Easing
+    inner: OsbEasing
     # The outer easing.
-    outer: Easing
+    outer: OsbEasing
     # The normalized time.
     t: float
 
@@ -1002,7 +1185,7 @@ class EasingComposeEasingOptions:
 class EasingMirrorEasingOptions:
     """Mirror an easing about t = 0.5 while keeping the endpoints fixed."""
     # The easing function.
-    easing: Easing
+    easing: OsbEasing
     # The normalized time.
     t: float
 
@@ -1010,7 +1193,7 @@ class EasingMirrorEasingOptions:
 class EasingPingPongEasingOptions:
     """Run an easing forward over the first half and backward over the second."""
     # The easing function.
-    easing: Easing
+    easing: OsbEasing
     # The normalized time.
     t: float
 
@@ -1026,7 +1209,7 @@ class EasingRemapEasingOptions:
 class EasingRepeatEasingOptions:
     """Tile an easing function a number of times across normalized time."""
     # The easing function.
-    easing: Easing
+    easing: OsbEasing
     # The normalized time.
     t: float
     # The repeat count (default `2`).
@@ -1036,7 +1219,7 @@ class EasingRepeatEasingOptions:
 class EasingReverseEasingOptions:
     """Time-reverse an easing function while keeping the endpoints fixed."""
     # The easing function.
-    easing: Easing
+    easing: OsbEasing
     # The normalized time.
     t: float
 
@@ -1058,7 +1241,7 @@ class EasingSampleBezierOptions:
 class EasingSampleEasingOptions:
     """Sample a named easing function into a list of evenly spaced values."""
     # The easing function.
-    easing: Easing
+    easing: OsbEasing
     # The sample count (default `8`).
     count: Optional[int] = None
 
@@ -1074,7 +1257,7 @@ class EasingStaggerEasingOptions:
 class EasingStretchEasingOptions:
     """Evaluate an easing over a subrange by remapping normalized time before applying it."""
     # The easing function.
-    easing: Easing
+    easing: OsbEasing
     # The remap range start.
     from_: float
     # The normalized time.
@@ -1087,10 +1270,8 @@ class EasingValueOptions:
     """A named-or-custom easing evaluation request."""
     # The normalized time in `0.0..=1.0`.
     t: float
-    # A named easing (used when `cubicBezier` is absent).
-    easing: Optional[Easing] = None
-    # A CSS-style cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function or custom cubic-bezier curve.
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
 
 @dataclass
 class EllipseOptions:
@@ -1188,7 +1369,7 @@ class FftOptions:
     # A normalization cut-off fraction in `0..=1`.
     cutoff: Optional[float] = None
     # The easing applied across the bins.
-    easing: Optional[Easing] = None
+    easing: Optional[OsbEasing] = None
     # Number of raw FFT floating-point values (default 1024).
     floatingPointValues: Optional[int] = None
     # A frequency cut-off in hertz.
@@ -1328,7 +1509,7 @@ class GetFftOptions:
     # A normalization cut-off fraction in `0..=1`.
     cutoff: Optional[float] = None
     # The easing applied across the bins.
-    easing: Optional[Easing] = None
+    easing: Optional[OsbEasing] = None
     # Number of raw FFT floating-point values (default 1024).
     floatingPointValues: Optional[int] = None
     # A frequency cut-off in hertz (enables advanced spectrum sampling).
@@ -1408,16 +1589,14 @@ class GroupCommandOptions:
     startTime: float
     # The command end time in milliseconds.
     endTime: float
-    # The easing function.
-    easing: Union[Easing, CubicBezierEasing, List[float]]
+    # The easing function or custom cubic-bezier curve.
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The typed start value (scalar, point, color or parameter).
     start: Optional[CommandValue] = None
     # The typed end value (scalar, point, color or parameter).
     end: Optional[CommandValue] = None
     # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
-    # An optional CSS-style cubic-bezier custom easing.
-    cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
 
 @dataclass
 class GroupInitialStateOptions:
@@ -1528,7 +1707,7 @@ class KeyframeAlignKeyframesOptions:
 class KeyframeEaseKeyframesOptions:
     """Re-ease keyframe spans by inserting intermediate samples for the requested easing."""
     # The easing function.
-    easing: Easing
+    easing: Union[OsbEasing, CubicBezierEasing, Easing]
     # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
@@ -1771,6 +1950,56 @@ class LayerHandleOptions:
     index: Optional[int] = None
 
 @dataclass
+class Line2dConfigureOptions:
+    """Update a 2D line's state, flags and geometry."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The initial anchor offset.
+    anchor: Optional[Vector2] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # The line end channel.
+    end: Optional[Channel2d] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # Whether the object starts horizontally flipped.
+    flipH: Optional[bool] = None
+    # Whether the object starts vertically flipped.
+    flipV: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The sprite anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The initial position.
+    position: Optional[Vector2] = None
+    # The initial rotation in radians.
+    rotation: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector2] = None
+    # The line start channel.
+    start: Optional[Channel2d] = None
+    # The sprite texture path.
+    texturePath: Optional[str] = None
+    # The line thickness channel.
+    thickness: Optional[Channel2d] = None
+
+@dataclass
 class Line2dCreateOptions:
     """Create a 2D line node referencing a line texture with optional origin and bitmap size."""
     # The line texture path.
@@ -1781,6 +2010,86 @@ class Line2dCreateOptions:
     origin: Optional[OsbOrigin] = None
     # An optional line node name for generator lookups.
     name: Optional[str] = None
+
+@dataclass
+class Line3dConfigureOptions:
+    """Update a 3D line's state, flags and geometry."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The extended-line cap overlap.
+    capOverlap: Optional[float] = None
+    # The optional extended-line cap sprite.
+    capSprite: Optional[str] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # The object dimensions.
+    dimensions: Optional[Vector3] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # The extended-line edge overlap.
+    edgeOverlap: Optional[float] = None
+    # The optional extended-line edge sprite.
+    edgeSprite: Optional[str] = None
+    # Whether the extended-line end cap is enabled.
+    enableEndCap: Optional[bool] = None
+    # Whether the extended-line start cap is enabled.
+    enableStartCap: Optional[bool] = None
+    # The line end keyframes.
+    end: Optional[List[Keyframe3]] = None
+    # Extended-line end thickness keyframes.
+    endThickness: Optional[List[Keyframe1]] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The orientation quaternion.
+    orientation: Optional[Vector4] = None
+    # Whether extended-line caps rotate with the line direction.
+    orientedCaps: Optional[bool] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The local pivot.
+    pivot: Optional[Vector3] = None
+    # The initial position.
+    position: Optional[Vector3] = None
+    # The initial rotation.
+    rotation: Optional[Vector3] = None
+    # The independent X rotation.
+    rotationX: Optional[float] = None
+    # The independent Y rotation.
+    rotationY: Optional[float] = None
+    # The independent Z rotation.
+    rotationZ: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector3] = None
+    # The child ordering strategy.
+    sorter: Optional[SorterType] = None
+    # The sort key used by index sorters.
+    sortIndex: Optional[float] = None
+    # The line start keyframes.
+    start: Optional[List[Keyframe3]] = None
+    # Extended-line start thickness keyframes.
+    startThickness: Optional[List[Keyframe1]] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The line thickness keyframes.
+    thickness: Optional[List[Keyframe1]] = None
+    # The painter's-algorithm depth.
+    zDepth: Optional[float] = None
 
 @dataclass
 class Line3dCreateOptions:
@@ -2575,6 +2884,58 @@ class MathVec4SubtractOptions:
     b: Vector4
 
 @dataclass
+class Mesh2dConfigureOptions:
+    """Update a 2D mesh's state, flags and geometry."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The initial anchor offset.
+    anchor: Optional[Vector2] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The mesh faces.
+    faces: Optional[List[MeshFace]] = None
+    # Whether the object starts horizontally flipped.
+    flipH: Optional[bool] = None
+    # Whether the object starts vertically flipped.
+    flipV: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # Material name to sprite path.
+    materials: Optional[Any] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The sprite anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The mesh point channels.
+    points: Optional[List[Channel2d]] = None
+    # The initial position.
+    position: Optional[Vector2] = None
+    # The initial rotation in radians.
+    rotation: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector2] = None
+    # The sprite texture path.
+    texturePath: Optional[str] = None
+    # The mesh vertices.
+    vertices: Optional[List[Vector2]] = None
+
+@dataclass
 class Mesh2dCreateOptions:
     """Create a 2D mesh node with optional texture, origin and bitmap size."""
     # The texture size used for scale conversion.
@@ -2593,6 +2954,70 @@ class Mesh2dRotationFlipOptions:
     state: Object2dState
     # Whether to negate the rotation.
     flip: Optional[bool] = None
+
+@dataclass
+class Mesh3dConfigureOptions:
+    """Update a 3D mesh's state, flags and geometry."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # The object dimensions.
+    dimensions: Optional[Vector3] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The mesh faces.
+    faces: Optional[List[MeshFace]] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # Material name to sprite path.
+    materials: Optional[Any] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The orientation quaternion.
+    orientation: Optional[Vector4] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The local pivot.
+    pivot: Optional[Vector3] = None
+    # The mesh point channels.
+    points: Optional[List[List[Keyframe3]]] = None
+    # The initial position.
+    position: Optional[Vector3] = None
+    # The initial rotation.
+    rotation: Optional[Vector3] = None
+    # The independent X rotation.
+    rotationX: Optional[float] = None
+    # The independent Y rotation.
+    rotationY: Optional[float] = None
+    # The independent Z rotation.
+    rotationZ: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector3] = None
+    # The child ordering strategy.
+    sorter: Optional[SorterType] = None
+    # The sort key used by index sorters.
+    sortIndex: Optional[float] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The mesh vertices.
+    vertices: Optional[List[Vector3]] = None
+    # The painter's-algorithm depth.
+    zDepth: Optional[float] = None
 
 @dataclass
 class Mesh3dCreateOptions:
@@ -2653,22 +3078,56 @@ class Node2dClearOptions:
 @dataclass
 class Node2dCommandOptions:
     """A 2D node command request (also used by scene-embedded nodes)."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The command's end value payload.
-    end: Optional[CommandValue] = None
-    # The command end time in milliseconds.
-    endTime: Optional[float] = None
-    # The command kind.
-    kind: Optional[StoryboardCommandKind] = None
-    # The parameter kind for a parameter command.
-    parameter: Optional[ParameterType] = None
-    # The command's start value payload.
-    start: Optional[CommandValue] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The command start time in milliseconds.
     startTime: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The command's start value payload.
+    start: Optional[CommandValue] = None
+    # The command's end value payload.
+    end: Optional[CommandValue] = None
+    # The parameter kind for a parameter command.
+    parameter: Optional[ParameterType] = None
+    # The command kind.
+    kind: Optional[StoryboardCommandKind] = None
+
+@dataclass
+class Node2dConfigureOptions:
+    """Update a 2D node's state and flags."""
+    # The initial anchor offset.
+    anchor: Optional[Vector2] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # Whether the object starts horizontally flipped.
+    flipH: Optional[bool] = None
+    # Whether the object starts vertically flipped.
+    flipV: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The sprite anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The initial position.
+    position: Optional[Vector2] = None
+    # The initial rotation in radians.
+    rotation: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector2] = None
 
 @dataclass
 class Node2dCreateOptions:
@@ -2695,54 +3154,48 @@ class Node2dNameOptions:
 @dataclass
 class Node2dOrientationOptions:
     """An orientation command request for a 2D node using quaternion interpolation."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The ending orientation quaternion.
-    end: Optional[Vector4] = None
-    # The command end time in milliseconds.
-    endTime: Optional[float] = None
-    # The axes locked during quaternion interpolation.
-    lockedAxes: Optional[List[ChannelAxis]] = None
-    # The starting orientation quaternion.
-    start: Optional[Vector4] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The command start time in milliseconds.
     startTime: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The starting orientation quaternion.
+    start: Optional[Vector4] = None
+    # The ending orientation quaternion.
+    end: Optional[Vector4] = None
+    # The axes locked during quaternion interpolation.
+    lockedAxes: Optional[List[ChannelAxis]] = None
 
 @dataclass
 class Node2dParameterCommandOptions:
     """A parameter command request for a 2D node."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The ending scalar amount.
-    end: Optional[float] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The parameter kind.
     parameter: Optional[ParameterType] = None
     # The starting scalar amount.
     start: Optional[float] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
+    # The ending scalar amount.
+    end: Optional[float] = None
 
 @dataclass
 class Node2dScalarCommandOptions:
     """A scalar command request for a 2D node."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The ending scalar value.
-    end: Optional[float] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The starting scalar value.
     start: Optional[float] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
+    # The ending scalar value.
+    end: Optional[float] = None
 
 @dataclass
 class Node2dTimeRangeOptions:
@@ -2765,18 +3218,16 @@ class Node2dTriggerOptions:
 @dataclass
 class Node2dVectorCommandOptions:
     """A vector command request for a 2D node."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The ending vector value.
-    end: Optional[Vector2] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The starting vector value.
     start: Optional[Vector2] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
+    # The ending vector value.
+    end: Optional[Vector2] = None
 
 @dataclass
 class Node3dAddChildOptions:
@@ -2823,22 +3274,70 @@ class Node3dClearOptions:
 @dataclass
 class Node3dCommandOptions:
     """A 3D node command request."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The command's end value payload.
-    end: Optional[CommandValue] = None
-    # The command end time in milliseconds.
-    endTime: Optional[float] = None
-    # The command kind.
-    kind: Optional[StoryboardCommandKind] = None
-    # The parameter kind for a parameter command.
-    parameter: Optional[ParameterType] = None
-    # The command's start value payload.
-    start: Optional[CommandValue] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The command start time in milliseconds.
     startTime: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The command's start value payload.
+    start: Optional[CommandValue] = None
+    # The command's end value payload.
+    end: Optional[CommandValue] = None
+    # The parameter kind for a parameter command.
+    parameter: Optional[ParameterType] = None
+    # The command kind.
+    kind: Optional[StoryboardCommandKind] = None
+
+@dataclass
+class Node3dConfigureOptions:
+    """Update a 3D node's state and flags."""
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # The object dimensions.
+    dimensions: Optional[Vector3] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The orientation quaternion.
+    orientation: Optional[Vector4] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The local pivot.
+    pivot: Optional[Vector3] = None
+    # The initial position.
+    position: Optional[Vector3] = None
+    # The initial rotation.
+    rotation: Optional[Vector3] = None
+    # The independent X rotation.
+    rotationX: Optional[float] = None
+    # The independent Y rotation.
+    rotationY: Optional[float] = None
+    # The independent Z rotation.
+    rotationZ: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector3] = None
+    # The child ordering strategy.
+    sorter: Optional[SorterType] = None
+    # The sort key used by index sorters.
+    sortIndex: Optional[float] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The painter's-algorithm depth.
+    zDepth: Optional[float] = None
 
 @dataclass
 class Node3dCreateOptions:
@@ -2865,54 +3364,48 @@ class Node3dNameOptions:
 @dataclass
 class Node3dOrientationOptions:
     """An orientation command request for a 3D node using quaternion interpolation."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The ending orientation quaternion.
-    end: Optional[Vector4] = None
-    # The command end time in milliseconds.
-    endTime: Optional[float] = None
-    # The axes locked during quaternion interpolation.
-    lockedAxes: Optional[List[ChannelAxis]] = None
-    # The starting orientation quaternion.
-    start: Optional[Vector4] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The command start time in milliseconds.
     startTime: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The starting orientation quaternion.
+    start: Optional[Vector4] = None
+    # The ending orientation quaternion.
+    end: Optional[Vector4] = None
+    # The axes locked during quaternion interpolation.
+    lockedAxes: Optional[List[ChannelAxis]] = None
 
 @dataclass
 class Node3dParameterCommandOptions:
     """A parameter command request for a 3D node."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The ending scalar amount.
-    end: Optional[float] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The parameter kind.
     parameter: Optional[ParameterType] = None
     # The starting scalar amount.
     start: Optional[float] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
+    # The ending scalar amount.
+    end: Optional[float] = None
 
 @dataclass
 class Node3dScalarCommandOptions:
     """A scalar command request for a 3D node."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The ending scalar value.
-    end: Optional[float] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The starting scalar value.
     start: Optional[float] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
+    # The ending scalar value.
+    end: Optional[float] = None
 
 @dataclass
 class Node3dTimeRangeOptions:
@@ -2935,18 +3428,16 @@ class Node3dTriggerOptions:
 @dataclass
 class Node3dVectorCommandOptions:
     """A vector command request for a 3D node."""
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The ending vector value.
-    end: Optional[Vector3] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The starting vector value.
     start: Optional[Vector3] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
+    # The ending vector value.
+    end: Optional[Vector3] = None
 
 @dataclass
 class Object2dAddChildOptions:
@@ -2963,90 +3454,50 @@ class Object2dAddChildrenOptions:
 @dataclass
 class Object2dAdditiveOptions:
     """An additive-blend mutation request for a 2D sprite."""
-    # Whether additive blending is enabled.
-    additive: Optional[bool] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The command end time in milliseconds.
-    endTime: Optional[float] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The command start time in milliseconds.
     startTime: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # Whether additive blending is enabled.
+    additive: Optional[bool] = None
 
 @dataclass
 class Object2dColorOptions:
     """A 2D object color mutation request."""
-    # A constant color value.
-    color: Optional[Color4] = None
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The color at the end.
-    end: Optional[Color4] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The color at the start.
     start: Optional[Color4] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
+    # The color at the end.
+    end: Optional[Color4] = None
+    # A constant color value.
+    color: Optional[Color4] = None
 
 @dataclass
 class Object2dConfigureOptions:
     """Update a 2D object's initial state and flags."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
-    # The initial anchor offset.
-    anchor: Optional[Vector2] = None
-    # The texture size used for scale conversion.
-    bitmapSize: Optional[List[float]] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
-    # The line end channel.
-    end: Optional[Channel2d] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The mesh faces.
-    faces: Optional[List[MeshFace]] = None
-    # Whether the object starts horizontally flipped.
-    flipH: Optional[bool] = None
-    # Whether the object starts vertically flipped.
-    flipV: Optional[bool] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
-    # Material name to sprite path.
-    materials: Optional[Any] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The sprite anchor origin.
-    origin: Optional[OsbOrigin] = None
-    # The triangle point channels.
-    points: Optional[List[Channel2d]] = None
-    # The initial position.
-    position: Optional[Vector2] = None
-    # The initial rotation in radians.
-    rotation: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector2] = None
-    # The line start channel.
-    start: Optional[Channel2d] = None
-    # The texture path.
-    texturePath: Optional[str] = None
-    # The line thickness channel.
-    thickness: Optional[Channel2d] = None
-    # The mesh vertices.
-    vertices: Optional[List[Vector2]] = None
 
 @dataclass
 class Object2dExcludeOptions:
@@ -3058,17 +3509,17 @@ class Object2dExcludeOptions:
 class Object2dFadeOptions:
     """A 2D object fade-opacity mutation request."""
     # The easing function.
-    easing: Optional[Easing] = None
-    # The opacity at the end.
-    end: Optional[float] = None
-    # The command end time in milliseconds.
-    endTime: Optional[float] = None
-    # A constant opacity value.
-    opacity: Optional[float] = None
-    # The opacity at the start.
-    start: Optional[float] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The command start time in milliseconds.
     startTime: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The opacity at the start.
+    start: Optional[float] = None
+    # The opacity at the end.
+    end: Optional[float] = None
+    # A constant opacity value.
+    opacity: Optional[float] = None
 
 @dataclass
 class Object2dRemoveChildOptions:
@@ -3115,98 +3566,50 @@ class Object3dAddChildrenOptions:
 @dataclass
 class Object3dAdditiveOptions:
     """An additive-blend mutation request for a 3D sprite."""
-    # Whether additive blending is enabled.
-    additive: Optional[bool] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The command end time in milliseconds.
-    endTime: Optional[float] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The command start time in milliseconds.
     startTime: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # Whether additive blending is enabled.
+    additive: Optional[bool] = None
 
 @dataclass
 class Object3dColorOptions:
     """A 3D object color mutation request."""
-    # A constant color value.
-    color: Optional[Color4] = None
-    # An optional cubic-bezier easing.
-    cubicBezier: Optional[CubicBezierEasing] = None
     # The easing function.
-    easing: Optional[Easing] = None
-    # The color at the end.
-    end: Optional[Color4] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The color at the start.
     start: Optional[Color4] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
+    # The color at the end.
+    end: Optional[Color4] = None
+    # A constant color value.
+    color: Optional[Color4] = None
 
 @dataclass
 class Object3dConfigureOptions:
     """Update a 3D object's initial state and flags."""
-    # Whether the object starts additive.
-    additive: Optional[bool] = None
-    # The texture size used for scale conversion.
-    bitmapSize: Optional[List[float]] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
-    # The object dimensions.
-    dimensions: Optional[Vector3] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
-    # The line end keyframes.
-    end: Optional[List[Keyframe3]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The mesh faces.
-    faces: Optional[List[MeshFace]] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
-    # Material name to sprite path.
-    materials: Optional[Any] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The orientation quaternion.
-    orientation: Optional[Vector4] = None
-    # The sprite anchor origin id (`0..8`).
-    origin: Optional[int] = None
-    # The local pivot.
-    pivot: Optional[Vector3] = None
-    # The triangle point channels.
-    points: Optional[List[List[Keyframe3]]] = None
-    # The initial position.
-    position: Optional[Vector3] = None
-    # The initial rotation.
-    rotation: Optional[Vector3] = None
-    # The independent X rotation.
-    rotationX: Optional[float] = None
-    # The independent Y rotation.
-    rotationY: Optional[float] = None
-    # The independent Z rotation.
-    rotationZ: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector3] = None
-    # The line start keyframes.
-    start: Optional[List[Keyframe3]] = None
-    # The texture path.
-    texturePath: Optional[str] = None
-    # The line thickness keyframes.
-    thickness: Optional[List[Keyframe1]] = None
-    # The mesh vertices.
-    vertices: Optional[List[Vector3]] = None
-    # The painter's-algorithm depth.
-    zDepth: Optional[float] = None
 
 @dataclass
 class Object3dExcludeOptions:
@@ -3218,17 +3621,17 @@ class Object3dExcludeOptions:
 class Object3dFadeOptions:
     """A 3D object fade-opacity mutation request."""
     # The easing function.
-    easing: Optional[Easing] = None
-    # The opacity at the end.
-    end: Optional[float] = None
-    # The command end time in milliseconds.
-    endTime: Optional[float] = None
-    # A constant opacity value.
-    opacity: Optional[float] = None
-    # The opacity at the start.
-    start: Optional[float] = None
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
     # The command start time in milliseconds.
     startTime: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The opacity at the start.
+    start: Optional[float] = None
+    # The opacity at the end.
+    end: Optional[float] = None
+    # A constant opacity value.
+    opacity: Optional[float] = None
 
 @dataclass
 class Object3dRemoveChildOptions:
@@ -3476,6 +3879,26 @@ class Scene2dAddTimelineOptions:
     timeline: TimelineContext
 
 @dataclass
+class Scene2dConfigureOptions:
+    """Update a 2D scene's state and flags."""
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
 class Scene2dCreateNodeOptions:
     """A `Scene2d.createNode` request: an empty group node."""
     # The target layer: an osu! layer assignment or a storyboard layer handle.
@@ -3523,6 +3946,26 @@ class Scene3dAddTimelineOptions:
     """Wire request for `Scene3d.addTimeline` with its payload fields."""
     # The timeline to add.
     timeline: TimelineContext
+
+@dataclass
+class Scene3dConfigureOptions:
+    """Update a 3D scene's state and flags."""
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
 
 @dataclass
 class Scene3dGenerateOptions:
@@ -3603,6 +4046,48 @@ class SimplifyOptions:
     tolerance: float
 
 @dataclass
+class Sprite2dConfigureOptions:
+    """Update a 2D sprite's state, flags and texture."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The initial anchor offset.
+    anchor: Optional[Vector2] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # Whether the object starts horizontally flipped.
+    flipH: Optional[bool] = None
+    # Whether the object starts vertically flipped.
+    flipV: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The sprite anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The initial position.
+    position: Optional[Vector2] = None
+    # The initial rotation in radians.
+    rotation: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector2] = None
+    # The sprite texture path.
+    texturePath: Optional[str] = None
+
+@dataclass
 class Sprite2dCreateOptions:
     """Create a 2D sprite node value."""
     # The sprite texture path.
@@ -3619,6 +4104,60 @@ class Sprite2dCreateOptions:
     name: Optional[str] = None
     # The 2D anchor origin.
     origin: Optional[OsbOrigin] = None
+
+@dataclass
+class Sprite3dConfigureOptions:
+    """Update a 3D sprite's state, flags and texture."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # The object dimensions.
+    dimensions: Optional[Vector3] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The orientation quaternion.
+    orientation: Optional[Vector4] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The local pivot.
+    pivot: Optional[Vector3] = None
+    # The initial position.
+    position: Optional[Vector3] = None
+    # The initial rotation.
+    rotation: Optional[Vector3] = None
+    # The independent X rotation.
+    rotationX: Optional[float] = None
+    # The independent Y rotation.
+    rotationY: Optional[float] = None
+    # The independent Z rotation.
+    rotationZ: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector3] = None
+    # The child ordering strategy.
+    sorter: Optional[SorterType] = None
+    # The sort key used by index sorters.
+    sortIndex: Optional[float] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The painter's-algorithm depth.
+    zDepth: Optional[float] = None
 
 @dataclass
 class Sprite3dCreateOptions:
@@ -4049,6 +4588,52 @@ class TimingTickSpanOptions:
     startTime: float
 
 @dataclass
+class Triangle2dConfigureOptions:
+    """Update a 2D triangle's state, flags and geometry."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The initial anchor offset.
+    anchor: Optional[Vector2] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # Whether the object starts horizontally flipped.
+    flipH: Optional[bool] = None
+    # Whether the object starts vertically flipped.
+    flipV: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The sprite anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The triangle point channels.
+    points: Optional[List[Channel2d]] = None
+    # The initial position.
+    position: Optional[Vector2] = None
+    # The initial rotation in radians.
+    rotation: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector2] = None
+    # The sprite texture path.
+    texturePath: Optional[str] = None
+
+@dataclass
 class Triangle2dCreateOptions:
     """Create a 2D triangle node with optional texture, origin and bitmap size."""
     # The triangle texture path.
@@ -4059,6 +4644,64 @@ class Triangle2dCreateOptions:
     origin: Optional[OsbOrigin] = None
     # An optional triangle node name for generator lookups.
     name: Optional[str] = None
+
+@dataclass
+class Triangle3dConfigureOptions:
+    """Update a 3D triangle's state, flags and geometry."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # The object dimensions.
+    dimensions: Optional[Vector3] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The orientation quaternion.
+    orientation: Optional[Vector4] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The local pivot.
+    pivot: Optional[Vector3] = None
+    # The triangle point channels.
+    points: Optional[List[List[Keyframe3]]] = None
+    # The initial position.
+    position: Optional[Vector3] = None
+    # The initial rotation.
+    rotation: Optional[Vector3] = None
+    # The independent X rotation.
+    rotationX: Optional[float] = None
+    # The independent Y rotation.
+    rotationY: Optional[float] = None
+    # The independent Z rotation.
+    rotationZ: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector3] = None
+    # The child ordering strategy.
+    sorter: Optional[SorterType] = None
+    # The sort key used by index sorters.
+    sortIndex: Optional[float] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The painter's-algorithm depth.
+    zDepth: Optional[float] = None
 
 @dataclass
 class Triangle3dCreateOptions:
@@ -4163,7 +4806,10 @@ _FIELD_NAMES: Dict[str, str] = {
 
 def to_kwargs(options: object) -> Dict[str, Any]:
     """Convert an osb_client options dataclass to request model keyword arguments."""
-    return {_FIELD_NAMES.get(key, key): value for key, value in asdict(options).items() if value is not None}
+    data = {_FIELD_NAMES.get(key, key): value for key, value in asdict(options).items() if value is not None}
+    if "easing" in data:
+        data["easing"] = normalize_command_easing(data["easing"])
+    return data
 
 
 def normalize_command_kind(kind: Any) -> CommandRequestKind:
@@ -4207,26 +4853,27 @@ def normalize_command_value(value: Any) -> Optional[CommandValue]:
         )
     raise TypeError(f"Unsupported command value: {value!r}")
 
-def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any, Any]:
-    """Normalize a named, cubic-bezier model, or control-point array command easing."""
-    def as_cubic(value: Any) -> CubicBezierEasing:
-        """Coerce a cubic-bezier model, mapping, or point sequence."""
-        if isinstance(value, CubicBezierEasing):
-            return value
-        if isinstance(value, dict):
-            return CubicBezierEasing.from_dict(value)
-        if isinstance(value, (list, tuple)):
-            if len(value) != 4:
-                raise ValueError("Cubic-bezier easing needs four control points [x1, y1, x2, y2]")
-            return CubicBezierEasing(x1=value[0], y1=value[1], x2=value[2], y2=value[3])
-        raise TypeError("Unsupported cubic-bezier easing value")
-
-    if isinstance(easing, (CubicBezierEasing, list, tuple)) or (
-        isinstance(easing, dict) and "x1" in easing
-    ):
-        return Easing.NONE, as_cubic(easing)
-    if cubic_bezier is not None and not isinstance(cubic_bezier, CubicBezierEasing):
-        cubic_bezier = as_cubic(cubic_bezier)
+def normalize_command_easing(easing: Any) -> Any:
+    """Normalize a named easing, easing wrapper, cubic-bezier model, or control-point array."""
     if easing is None:
-        easing = Easing.NONE
-    return easing, cubic_bezier
+        return OsbEasing.NONE
+    if isinstance(easing, OsbEasing):
+        return easing
+    if isinstance(easing, str):
+        return OsbEasing(easing)
+    if isinstance(easing, Easing):
+        return easing
+    if isinstance(easing, CubicBezierEasing):
+        return easing
+    if isinstance(easing, dict):
+        if "value" in easing:
+            return Easing(
+                OsbEasing(easing["value"]),
+                easing.get("intensity", 1),
+            )
+        return CubicBezierEasing.from_dict(easing)
+    if isinstance(easing, (list, tuple)):
+        if len(easing) != 4:
+            raise ValueError("Cubic-bezier easing needs four control points [x1, y1, x2, y2]")
+        return CubicBezierEasing(x1=easing[0], y1=easing[1], x2=easing[2], y2=easing[3])
+    return easing

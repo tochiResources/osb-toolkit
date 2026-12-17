@@ -23,8 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.CommandRequestKind;
 import moe.tochi.osbtk.model.CommandValue;
-import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.ParameterType;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -57,15 +56,10 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CommandRequest {
-  public static final String SERIALIZED_NAME_CUBIC_BEZIER = "cubicBezier";
-  @SerializedName(SERIALIZED_NAME_CUBIC_BEZIER)
-  @javax.annotation.Nullable
-  private CubicBezierEasing cubicBezier;
-
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
-  @javax.annotation.Nonnull
-  private Easing easing;
+  @javax.annotation.Nullable
+  private EasingValue easing;
 
   public static final String SERIALIZED_NAME_END = "end";
   @SerializedName(SERIALIZED_NAME_END)
@@ -113,15 +107,13 @@ public class CommandRequest {
   /**
    * Creates a new {@code CommandRequest} with its required fields populated.
    *
-   * @param easing the easing value
    * @param endTime the endTime value
    * @param kind the kind value
    * @param layer the layer value
    * @param sprite the sprite value
    * @param startTime the startTime value
    */
-  public CommandRequest(Easing easing, Double endTime, CommandRequestKind kind, Integer layer, Integer sprite, Double startTime) {
-    this.easing = java.util.Objects.requireNonNull(easing, "easing");
+  public CommandRequest(Double endTime, CommandRequestKind kind, Integer layer, Integer sprite, Double startTime) {
     this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
     this.kind = java.util.Objects.requireNonNull(kind, "kind");
     this.layer = java.util.Objects.requireNonNull(layer, "layer");
@@ -129,40 +121,21 @@ public class CommandRequest {
     this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
   }
 
-  public CommandRequest cubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
-    this.cubicBezier = cubicBezier;
-    return this;
-  }
-
-  /**
-   * An optional CSS-style cubic-bezier custom easing.
-   * @return cubicBezier
-   */
-  @javax.annotation.Nullable
-  public CubicBezierEasing getCubicBezier() {
-    return cubicBezier;
-  }
-
-  public void setCubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
-    this.cubicBezier = cubicBezier;
-  }
-
-
-  public CommandRequest easing(@javax.annotation.Nonnull Easing easing) {
+  public CommandRequest easing(@javax.annotation.Nullable EasingValue easing) {
     this.easing = easing;
     return this;
   }
 
   /**
-   * The easing function.
+   * The easing function or custom cubic-bezier curve.
    * @return easing
    */
-  @javax.annotation.Nonnull
-  public Easing getEasing() {
+  @javax.annotation.Nullable
+  public EasingValue getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nonnull Easing easing) {
+  public void setEasing(@javax.annotation.Nullable EasingValue easing) {
     this.easing = easing;
   }
 
@@ -331,8 +304,7 @@ public class CommandRequest {
       return false;
     }
     CommandRequest commandRequest = (CommandRequest) o;
-    return Objects.equals(this.cubicBezier, commandRequest.cubicBezier) &&
-        Objects.equals(this.easing, commandRequest.easing) &&
+    return Objects.equals(this.easing, commandRequest.easing) &&
         Objects.equals(this.end, commandRequest.end) &&
         Objects.equals(this.endTime, commandRequest.endTime) &&
         Objects.equals(this.kind, commandRequest.kind) &&
@@ -349,7 +321,7 @@ public class CommandRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cubicBezier, easing, end, endTime, kind, layer, parameter, sprite, start, startTime);
+    return Objects.hash(easing, end, endTime, kind, layer, parameter, sprite, start, startTime);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -363,7 +335,6 @@ public class CommandRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CommandRequest {\n");
-    sb.append("    cubicBezier: ").append(toIndentedString(cubicBezier)).append("\n");
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
@@ -391,10 +362,10 @@ public class CommandRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cubicBezier", "easing", "end", "endTime", "kind", "layer", "parameter", "sprite", "start", "startTime"));
+    openapiFields = new HashSet<String>(Arrays.asList("easing", "end", "endTime", "kind", "layer", "parameter", "sprite", "start", "startTime"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("easing", "endTime", "kind", "layer", "sprite", "startTime"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("endTime", "kind", "layer", "sprite", "startTime"));
   }
 
   /**
@@ -425,12 +396,10 @@ public class CommandRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `cubicBezier`
-      if (jsonObj.get("cubicBezier") != null && !jsonObj.get("cubicBezier").isJsonNull()) {
-        CubicBezierEasing.validateJsonElement(jsonObj.get("cubicBezier"));
+      // validate the optional field `easing`
+      if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {
+        EasingValue.validateJsonElement(jsonObj.get("easing"));
       }
-      // validate the required field `easing`
-      Easing.validateJsonElement(jsonObj.get("easing"));
       // validate the optional field `end`
       if (jsonObj.get("end") != null && !jsonObj.get("end").isJsonNull()) {
         CommandValue.validateJsonElement(jsonObj.get("end"));

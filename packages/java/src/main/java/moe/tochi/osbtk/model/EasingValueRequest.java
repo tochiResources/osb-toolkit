@@ -21,9 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
-import org.openapitools.jackson.nullable.JsonNullable;
+import moe.tochi.osbtk.model.EasingValue;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,15 +52,10 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class EasingValueRequest {
-  public static final String SERIALIZED_NAME_CUBIC_BEZIER = "cubicBezier";
-  @SerializedName(SERIALIZED_NAME_CUBIC_BEZIER)
-  @javax.annotation.Nullable
-  private CubicBezierEasing cubicBezier;
-
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nullable
-  private Easing easing;
+  private EasingValue easing;
 
   public static final String SERIALIZED_NAME_T = "t";
   @SerializedName(SERIALIZED_NAME_T)
@@ -81,40 +74,21 @@ public class EasingValueRequest {
     this.t = java.util.Objects.requireNonNull(t, "t");
   }
 
-  public EasingValueRequest cubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
-    this.cubicBezier = cubicBezier;
-    return this;
-  }
-
-  /**
-   * A CSS-style cubic-bezier easing.
-   * @return cubicBezier
-   */
-  @javax.annotation.Nullable
-  public CubicBezierEasing getCubicBezier() {
-    return cubicBezier;
-  }
-
-  public void setCubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
-    this.cubicBezier = cubicBezier;
-  }
-
-
-  public EasingValueRequest easing(@javax.annotation.Nullable Easing easing) {
+  public EasingValueRequest easing(@javax.annotation.Nullable EasingValue easing) {
     this.easing = easing;
     return this;
   }
 
   /**
-   * A named easing (used when &#x60;cubicBezier&#x60; is absent).
+   * The easing function or custom cubic-bezier curve.
    * @return easing
    */
   @javax.annotation.Nullable
-  public Easing getEasing() {
+  public EasingValue getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nullable Easing easing) {
+  public void setEasing(@javax.annotation.Nullable EasingValue easing) {
     this.easing = easing;
   }
 
@@ -148,32 +122,19 @@ public class EasingValueRequest {
       return false;
     }
     EasingValueRequest easingValueRequest = (EasingValueRequest) o;
-    return Objects.equals(this.cubicBezier, easingValueRequest.cubicBezier) &&
-        Objects.equals(this.easing, easingValueRequest.easing) &&
+    return Objects.equals(this.easing, easingValueRequest.easing) &&
         Objects.equals(this.t, easingValueRequest.t);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cubicBezier, easing, t);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(easing, t);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class EasingValueRequest {\n");
-    sb.append("    cubicBezier: ").append(toIndentedString(cubicBezier)).append("\n");
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
     sb.append("    t: ").append(toIndentedString(t)).append("\n");
     sb.append("}");
@@ -194,7 +155,7 @@ public class EasingValueRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cubicBezier", "easing", "t"));
+    openapiFields = new HashSet<String>(Arrays.asList("easing", "t"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("t"));
@@ -228,13 +189,9 @@ public class EasingValueRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `cubicBezier`
-      if (jsonObj.get("cubicBezier") != null && !jsonObj.get("cubicBezier").isJsonNull()) {
-        CubicBezierEasing.validateJsonElement(jsonObj.get("cubicBezier"));
-      }
       // validate the optional field `easing`
       if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {
-        Easing.validateJsonElement(jsonObj.get("easing"));
+        EasingValue.validateJsonElement(jsonObj.get("easing"));
       }
   }
 

@@ -2,7 +2,7 @@ import type { Configuration } from '../../../../runtime';
 import { KeyframeAPI } from '../../../../api/keyframe/KeyframeAPI';
 import type { Channel2d } from '../../../../models/keyframe/Channel2d';
 import type { ChannelAxis } from '../../../../models/keyframe/ChannelAxis';
-import type { Easing } from '../../../../models/easing/Easing';
+import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { FlattenMode } from '../../../../models/keyframe/FlattenMode';
 import type { KeyframeTransformValue } from '../../../../models/keyframe/KeyframeTransformValue';
 import type { StoryboardCommand } from '../../../../models/command/StoryboardCommand';
@@ -11,6 +11,8 @@ import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Vector4 } from '../../../../models/core/Vector4';
 import type { HelperOptions, KeyframeAlignKeyframesOptions, KeyframeEaseKeyframesOptions, KeyframeFlattenOptions, KeyframeLoopKeyframesOptions, KeyframeMergeKeyframesOptions, KeyframeMirrorOptions, KeyframeOffsetKeyframesOptions, KeyframePulseOptions, KeyframeRandomizeOptions, KeyframeRepeatKeyframesOptions, KeyframeResampleKeyframesOptions, KeyframeReverseKeyframesOptions, KeyframeScaleKeyframesOptions, KeyframeScatterOptions, KeyframeSimplifyKeyframesOptions, KeyframeSmoothKeyframesOptions, KeyframeStaggerOptions } from '../../../options';
 import { isHelperOptions, isKeyframeAlignKeyframesOptions, isKeyframeEaseKeyframesOptions, isKeyframeFlattenOptions, isKeyframeLoopKeyframesOptions, isKeyframeMergeKeyframesOptions, isKeyframeMirrorOptions, isKeyframeOffsetKeyframesOptions, isKeyframePulseOptions, isKeyframeRandomizeOptions, isKeyframeRepeatKeyframesOptions, isKeyframeResampleKeyframesOptions, isKeyframeReverseKeyframesOptions, isKeyframeScaleKeyframesOptions, isKeyframeScatterOptions, isKeyframeSimplifyKeyframesOptions, isKeyframeSmoothKeyframesOptions, isKeyframeStaggerOptions } from '../../../options';
+import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**
  * The stateless osbClient `Keyframe` base client.
@@ -163,7 +165,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(easing: Easing): Promise<KeyframeTransformValue>;
+    static async easeKeyframes(easing: CommandEasing): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
@@ -172,7 +174,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(easing: Easing, channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static async easeKeyframes(easing: CommandEasing, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
@@ -182,7 +184,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
+    static async easeKeyframes(easing: CommandEasing, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
@@ -193,7 +195,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
+    static async easeKeyframes(easing: CommandEasing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
@@ -205,7 +207,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, samples: number | null): Promise<KeyframeTransformValue>;
+    static async easeKeyframes(easing: CommandEasing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, samples: number | null): Promise<KeyframeTransformValue>;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
@@ -221,11 +223,11 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(optionsOrEasing?: KeyframeEaseKeyframesOptions | Easing, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, samples?: number | null): Promise<KeyframeTransformValue> {
+    static async easeKeyframes(optionsOrEasing?: KeyframeEaseKeyframesOptions | CommandEasing, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, samples?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeEaseKeyframesOptions = isKeyframeEaseKeyframesOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, channel: channel, commands: commands, kind: kind, samples: samples } as KeyframeEaseKeyframesOptions);
-        return (await new KeyframeAPI(this.configuration).easeKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).easeKeyframes(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<KeyframeAPI['easeKeyframes']>[0])).value;
     }
 
     /**

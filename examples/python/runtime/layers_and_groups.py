@@ -19,7 +19,7 @@ from osbtk.client.options import (
     CreateSampleOptions,
     CreateSpriteOptions,
 )
-from osbtk.models import Easing, OsbLayer, OsbLoopType, OsbOrigin, Vector2
+from osbtk.models import OsbEasing, OsbLayer, OsbLoopType, OsbOrigin, Vector2
 
 
 def main() -> None:
@@ -44,7 +44,7 @@ def main() -> None:
                 position=Vector2(x=100, y=100),
             )
         )
-        animation.fade(Easing.NONE, 0, 1000, 0, 1)
+        animation.fade(OsbEasing.NONE, 0, 1000, 0, 1)
         animation_info = animation.info()
         foreground.create_sample(
             CreateSampleOptions(path="audio/hit.wav", time=500, volume=80)

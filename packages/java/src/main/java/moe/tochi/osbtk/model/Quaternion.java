@@ -82,11 +82,11 @@ public class Quaternion {
    * @param y the y value
    * @param z the z value
    */
-  public Quaternion(Double w, Double x, Double y, Double z) {
-    this.w = java.util.Objects.requireNonNull(w, "w");
+  public Quaternion(Double x, Double y, Double z, Double w) {
     this.x = java.util.Objects.requireNonNull(x, "x");
     this.y = java.util.Objects.requireNonNull(y, "y");
     this.z = java.util.Objects.requireNonNull(z, "z");
+    this.w = java.util.Objects.requireNonNull(w, "w");
   }
 
   public Quaternion w(@javax.annotation.Nonnull Double w) {
@@ -165,6 +165,97 @@ public class Quaternion {
   }
 
 
+
+  public static final Quaternion IDENTITY = new Quaternion(0.0, 0.0, 0.0, 1.0);
+  public static final Quaternion Identity = IDENTITY;
+  public static final Quaternion ZERO = new Quaternion(0.0, 0.0, 0.0, 0.0);
+  public static final Quaternion Zero = ZERO;
+
+  public static Quaternion identity() { return new Quaternion(0.0, 0.0, 0.0, 1.0); }
+  public double length() { return Math.sqrt(getX() * getX() + getY() * getY() + getZ() * getZ() + getW() * getW()); }
+  public double lengthSquared() { return getX() * getX() + getY() * getY() + getZ() * getZ() + getW() * getW(); }
+  public Quaternion normalized() {
+    double length = length();
+    return length == 0.0 ? identity() : new Quaternion(getX() / length, getY() / length, getZ() / length, getW() / length);
+  }
+  public void normalize() {
+    Quaternion value = normalized();
+    setX(value.getX()); setY(value.getY()); setZ(value.getZ()); setW(value.getW());
+  }
+  public Quaternion conjugate() { return new Quaternion(-getX(), -getY(), -getZ(), getW()); }
+  public Quaternion inverted() {
+    double lengthSquared = lengthSquared();
+    if (lengthSquared == 0.0) return identity();
+    Quaternion c = conjugate();
+    return new Quaternion(c.getX() / lengthSquared, c.getY() / lengthSquared, c.getZ() / lengthSquared, c.getW() / lengthSquared);
+  }
+  public Vector3 transform(Vector3 vector) {
+    Quaternion q = normalized();
+    Vector3 u = new Vector3(q.getX(), q.getY(), q.getZ());
+    Vector3 t = u.cross(vector).multiply(2.0);
+    return vector.add(t.multiply(q.getW())).add(u.cross(t));
+  }
+  public Matrix4 toMatrix() {
+    Quaternion q = normalized();
+    double xx = q.getX() * q.getX(), yy = q.getY() * q.getY(), zz = q.getZ() * q.getZ();
+    double xy = q.getX() * q.getY(), xz = q.getX() * q.getZ(), yz = q.getY() * q.getZ();
+    double wx = q.getW() * q.getX(), wy = q.getW() * q.getY(), wz = q.getW() * q.getZ();
+    java.util.List<Double> m = new java.util.ArrayList<>();
+    m.add(1 - 2 * (yy + zz)); m.add(2 * (xy + wz)); m.add(2 * (xz - wy)); m.add(0.0);
+    m.add(2 * (xy - wz)); m.add(1 - 2 * (xx + zz)); m.add(2 * (yz + wx)); m.add(0.0);
+    m.add(2 * (xz + wy)); m.add(2 * (yz - wx)); m.add(1 - 2 * (xx + yy)); m.add(0.0);
+    m.add(0.0); m.add(0.0); m.add(0.0); m.add(1.0);
+    return new Matrix4(m);
+  }
+  public static Quaternion fromAxisAngle(Vector3 axis, double angle) {
+    Vector3 normalized = axis.normalized();
+    double sin = Math.sin(angle * 0.5);
+    return new Quaternion(normalized.getX() * sin, normalized.getY() * sin, normalized.getZ() * sin, Math.cos(angle * 0.5));
+  }
+  public static Quaternion fromEulerAngles(double x, double y, double z) {
+    double sx = Math.sin(x * 0.5), cx = Math.cos(x * 0.5);
+    double sy = Math.sin(y * 0.5), cy = Math.cos(y * 0.5);
+    double sz = Math.sin(z * 0.5), cz = Math.cos(z * 0.5);
+    return new Quaternion(
+        sx * cy * cz - cx * sy * sz,
+        cx * sy * cz + sx * cy * sz,
+        cx * cy * sz - sx * sy * cz,
+        cx * cy * cz + sx * sy * sz);
+  }
+  public static Quaternion fromEuler(double x, double y, double z) { return fromEulerAngles(x, y, z); }
+  public Quaternion multiply(Quaternion other) {
+    return new Quaternion(
+        getW() * other.getX() + getX() * other.getW() + getY() * other.getZ() - getZ() * other.getY(),
+        getW() * other.getY() - getX() * other.getZ() + getY() * other.getW() + getZ() * other.getX(),
+        getW() * other.getZ() + getX() * other.getY() - getY() * other.getX() + getZ() * other.getW(),
+        getW() * other.getW() - getX() * other.getX() - getY() * other.getY() - getZ() * other.getZ());
+  }
+  public static Quaternion slerp(Quaternion a, Quaternion b, double amount) {
+    Quaternion first = a.normalized();
+    Quaternion second = b.normalized();
+    double dot = first.getX() * second.getX() + first.getY() * second.getY()
+        + first.getZ() * second.getZ() + first.getW() * second.getW();
+    if (dot < 0.0) {
+      second = new Quaternion(-second.getX(), -second.getY(), -second.getZ(), -second.getW());
+      dot = -dot;
+    }
+    if (dot > 0.9995) {
+      return new Quaternion(
+          first.getX() + (second.getX() - first.getX()) * amount,
+          first.getY() + (second.getY() - first.getY()) * amount,
+          first.getZ() + (second.getZ() - first.getZ()) * amount,
+          first.getW() + (second.getW() - first.getW()) * amount).normalized();
+    }
+    double theta = Math.acos(Math.min(Math.max(dot, -1.0), 1.0));
+    double sinTheta = Math.sin(theta);
+    double wa = Math.sin((1.0 - amount) * theta) / sinTheta;
+    double wb = Math.sin(amount * theta) / sinTheta;
+    return new Quaternion(
+        first.getX() * wa + second.getX() * wb,
+        first.getY() * wa + second.getY() * wb,
+        first.getZ() * wa + second.getZ() * wb,
+        first.getW() * wa + second.getW() * wb).normalized();
+  }
 
   @Override
   public boolean equals(Object o) {

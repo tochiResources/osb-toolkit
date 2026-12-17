@@ -13,7 +13,7 @@ use serde::de::Error as _;
 use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 
-use crate::enums::{Easing, OsbLayer, OsbOrigin};
+use crate::enums::{OsbEasing, OsbLayer, OsbOrigin};
 use crate::math::{Color4, Vector2};
 use crate::model::AnimationMeta;
 use crate::storyboard::{
@@ -213,11 +213,11 @@ impl ChannelKeys {
     }
 
     /// Records a command start key (a key at the same time is replaced).
-    fn start(&mut self, time: f64, value: Vec<f64>, easing: Easing) {
+    fn start(&mut self, time: f64, value: Vec<f64>, easing: OsbEasing) {
         let key = ChannelKeyframe {
             time,
             value,
-            easing: (easing != Easing::None).then_some(easing),
+            easing: (easing != OsbEasing::None).then_some(easing),
         };
         if let Some(existing) = self
             .keys
@@ -255,14 +255,14 @@ impl ChannelKeys {
             .any(|(a, b)| (a - b).abs() > 1e-9);
         if self.keys.is_empty() {
             if different || force {
-                self.start(0.0, initial, Easing::None);
+                self.start(0.0, initial, OsbEasing::None);
             }
             return;
         }
         let has_zero = self.keys.first().is_some_and(|key| key.time.abs() <= 1e-9);
         let starts_after_zero = self.keys.first().is_some_and(|key| key.time > 1e-9);
         if !has_zero && starts_after_zero {
-            self.start(0.0, initial, Easing::None);
+            self.start(0.0, initial, OsbEasing::None);
         }
     }
 
@@ -304,7 +304,11 @@ fn extend_values<const N: usize>(
     let Some((start, end)) = values else {
         return;
     };
-    keys.start(command.start_time, start.to_vec(), command.easing);
+    keys.start(
+        command.start_time,
+        start.to_vec(),
+        command.easing.osb_easing().unwrap_or(OsbEasing::None),
+    );
     keys.end(command.end_time, end.to_vec());
 }
 
@@ -400,7 +404,7 @@ fn sample_scalar(keys: &[ChannelKeyframe], time: f64) -> f64 {
             let span = key.time - previous.time;
             if span > 1e-9 {
                 let raw = ((time - previous.time) / span).clamp(0.0, 1.0) as f32;
-                let eased = previous.easing.unwrap_or(Easing::None).apply(raw) as f64;
+                let eased = previous.easing.unwrap_or(OsbEasing::None).apply(raw) as f64;
                 let value0 = previous.value.first().copied().unwrap_or(0.0);
                 let value1 = key.value.first().copied().unwrap_or(value0);
                 return value0 + (value1 - value0) * eased;
@@ -819,7 +823,7 @@ mod tests {
         let position = transform.position.unwrap();
         assert_eq!(position.keys.len(), 2);
         assert_eq!(position.keys[0].value, vec![10.0, 20.0]);
-        assert_eq!(position.keys[0].easing, Some(Easing::OutQuad));
+        assert_eq!(position.keys[0].easing, Some(OsbEasing::OutQuad));
         assert_eq!(position.keys[1].value, vec![110.0, 20.0]);
         assert_eq!(transform.opacity.unwrap().keys[0].value, vec![0.5]);
         assert!(sprite.commands.is_empty());

@@ -126,7 +126,7 @@ public abstract class Keyframe
     /// </summary>
     /// <param name="Easing">The easing function.</param>
     /// <returns>The re-eased keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue EaseKeyframes(Model.Easing Easing) =>
+    public static Model.KeyframeTransformValue EaseKeyframes(Model.EasingValue Easing) =>
         EaseKeyframes(new KeyframeEaseKeyframesOptions { Easing = Easing });
 
     /// <summary>
@@ -135,7 +135,7 @@ public abstract class Keyframe
     /// <param name="Easing">The easing function.</param>
     /// <param name="Channel">The keyframe channel to transform.</param>
     /// <returns>The re-eased keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue EaseKeyframes(Model.Easing Easing, Model.Channel2d Channel) =>
+    public static Model.KeyframeTransformValue EaseKeyframes(Model.EasingValue Easing, Model.Channel2d Channel) =>
         EaseKeyframes(new KeyframeEaseKeyframesOptions { Easing = Easing, Channel = Channel });
 
     /// <summary>
@@ -145,7 +145,7 @@ public abstract class Keyframe
     /// <param name="Channel">The keyframe channel to transform.</param>
     /// <param name="Commands">A command list to transform through its keyframe channel.</param>
     /// <returns>The re-eased keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue EaseKeyframes(Model.Easing Easing, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands) =>
+    public static Model.KeyframeTransformValue EaseKeyframes(Model.EasingValue Easing, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands) =>
         EaseKeyframes(new KeyframeEaseKeyframesOptions { Easing = Easing, Channel = Channel, Commands = Commands });
 
     /// <summary>
@@ -156,7 +156,7 @@ public abstract class Keyframe
     /// <param name="Commands">A command list to transform through its keyframe channel.</param>
     /// <param name="Kind">The command kind for command-based transforms.</param>
     /// <returns>The re-eased keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue EaseKeyframes(Model.Easing Easing, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind) =>
+    public static Model.KeyframeTransformValue EaseKeyframes(Model.EasingValue Easing, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind) =>
         EaseKeyframes(new KeyframeEaseKeyframesOptions { Easing = Easing, Channel = Channel, Commands = Commands, Kind = Kind });
 
     /// <summary>
@@ -168,7 +168,7 @@ public abstract class Keyframe
     /// <param name="Kind">The command kind for command-based transforms.</param>
     /// <param name="Samples">The sample count.</param>
     /// <returns>The re-eased keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue EaseKeyframes(Model.Easing Easing, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, int? Samples) =>
+    public static Model.KeyframeTransformValue EaseKeyframes(Model.EasingValue Easing, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, int? Samples) =>
         EaseKeyframes(new KeyframeEaseKeyframesOptions { Easing = Easing, Channel = Channel, Commands = Commands, Kind = Kind, Samples = Samples });
 
     /// <summary>

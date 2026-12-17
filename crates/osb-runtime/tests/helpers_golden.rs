@@ -6,7 +6,7 @@
 
 use osb_runtime::animations::keyframes::Channel;
 use osb_runtime::animations::timeline::{Timeline, TimelineClip};
-use osb_runtime::animations::{easing_ops, Easing, KeyframedValue};
+use osb_runtime::animations::{easing_ops, KeyframedValue, OsbEasing};
 use serde_json::Value;
 
 fn corpus() -> Value {
@@ -41,8 +41,8 @@ fn easing_helpers_match_the_golden_corpus() {
     for case in corpus["easing"].as_array().unwrap() {
         let name = case["name"].as_str().unwrap();
         let input = &case["input"];
-        let easing: Easing =
-            serde_json::from_value(input["easing"].clone()).unwrap_or(Easing::None);
+        let easing: OsbEasing =
+            serde_json::from_value(input["easing"].clone()).unwrap_or(OsbEasing::None);
         let number = |key: &str, default: f64| input[key].as_f64().unwrap_or(default);
         match name {
             "amplifyEasing" => {

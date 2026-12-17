@@ -246,11 +246,11 @@ func (a *Camera2dService) colorAtExecute(r Camera2dAPIColorAtRequest) (*ColorRes
 type Camera2dAPIConfigureRequest struct {
 	ctx                      context.Context
 	ApiService               *Camera2dService
-	object2dConfigureRequest *Object2dConfigureRequest
+	camera2dConfigureRequest *Camera2dConfigureRequest
 }
 
-func (r Camera2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Camera2dAPIConfigureRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
+func (r Camera2dAPIConfigureRequest) Camera2dConfigureRequest(camera2dConfigureRequest Camera2dConfigureRequest) Camera2dAPIConfigureRequest {
+	r.camera2dConfigureRequest = &camera2dConfigureRequest
 	return r
 }
 
@@ -294,8 +294,8 @@ func (a *Camera2dService) configureExecute(r Camera2dAPIConfigureRequest) (*Came
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	if r.camera2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *Camera2dService) configureExecute(r Camera2dAPIConfigureRequest) (*Came
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object2dConfigureRequest
+	localVarPostBody = r.camera2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -983,117 +983,6 @@ func (a *Camera2dService) rotationAtExecute(r Camera2dAPIRotationAtRequest) (*Sc
 	}
 	// body params
 	localVarPostBody = r.camera2dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Camera2dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Camera2dService
-	object2dConfigureRequest *Object2dConfigureRequest
-}
-
-func (r Camera2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Camera2dAPISetInitialStateRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
-	return r
-}
-
-func (r Camera2dAPISetInitialStateRequest) Execute() (*Camera2dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
-}
-
-/*
-SetInitialState Update the 2d camera's initial state and return its information.
-
-Update the 2d camera's initial state and return its information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Camera2dAPISetInitialStateRequest
-*/
-func (a *Camera2dService) SetInitialState(ctx context.Context) Camera2dAPISetInitialStateRequest {
-	return Camera2dAPISetInitialStateRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Camera2dInfo
-func (a *Camera2dService) setInitialStateExecute(r Camera2dAPISetInitialStateRequest) (*Camera2dInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Camera2dInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.SetInitialState")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Camera2d.setInitialState"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.object2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

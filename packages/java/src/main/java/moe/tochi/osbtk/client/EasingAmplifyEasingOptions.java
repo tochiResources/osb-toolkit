@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -15,7 +15,7 @@ public final class EasingAmplifyEasingOptions {
     /**
      * The easing function.
      */
-    public final Easing easing;
+    public final OsbEasing easing;
     /**
      * The normalized time.
      */
@@ -30,7 +30,7 @@ public final class EasingAmplifyEasingOptions {
     /**
      * Creates options for `EasingAmplifyEasingOptions` with positional values.
      */
-    public EasingAmplifyEasingOptions(Double amount, Easing easing, Double t) {
+    public EasingAmplifyEasingOptions(Double amount, OsbEasing easing, Double t) {
         java.util.Objects.requireNonNull(amount, "amount");
         java.util.Objects.requireNonNull(easing, "easing");
         java.util.Objects.requireNonNull(t, "t");
@@ -53,7 +53,7 @@ public final class EasingAmplifyEasingOptions {
      */
     public static final class Builder {
         private Double amount;
-        private Easing easing;
+        private OsbEasing easing;
         private Double t;
 
         /**
@@ -67,7 +67,7 @@ public final class EasingAmplifyEasingOptions {
         /**
          * The easing function.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(OsbEasing value) {
             this.easing = value;
             return this;
         }

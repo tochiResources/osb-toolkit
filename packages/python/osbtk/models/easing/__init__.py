@@ -7,6 +7,8 @@ _EXPORTS = {
     "CubicBezierEasing": "cubic_bezier_easing",
     "Easing": "easing",
     "EasingSegment": "easing_segment",
+    "EasingValue": "easing_value",
+    "OsbEasing": "osb_easing",
 }
 
 

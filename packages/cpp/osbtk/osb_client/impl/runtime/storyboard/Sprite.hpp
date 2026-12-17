@@ -74,7 +74,15 @@ inline void SpriteBase::command(const CommandOptions& options) {
     sb_->exec("Sprite.command", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
 }
 
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing) {
+inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time) {
+    CommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    SpriteBase::command(positional_options);
+}
+
+inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing) {
     CommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
@@ -83,7 +91,7 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     SpriteBase::command(positional_options);
 }
 
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start) {
+inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start) {
     CommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
@@ -93,18 +101,7 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     SpriteBase::command(positional_options);
 }
 
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
-    CommandOptions positional_options;
-    positional_options.kind = kind;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.easing = easing;
-    positional_options.start = start;
-    positional_options.end = end;
-    SpriteBase::command(positional_options);
-}
-
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
+inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
     CommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
@@ -112,11 +109,10 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     positional_options.easing = easing;
     positional_options.start = start;
     positional_options.end = end;
-    positional_options.parameter = parameter;
     SpriteBase::command(positional_options);
 }
 
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<CubicBezierEasing> cubic_bezier) {
+inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
     CommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
@@ -125,7 +121,6 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     positional_options.start = start;
     positional_options.end = end;
     positional_options.parameter = parameter;
-    positional_options.cubic_bezier = cubic_bezier;
     SpriteBase::command(positional_options);
 }
 

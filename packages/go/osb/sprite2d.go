@@ -468,11 +468,11 @@ func (a *Sprite2dService) colorAtExecute(r Sprite2dAPIColorAtRequest) (*ColorRes
 type Sprite2dAPIConfigureRequest struct {
 	ctx                      context.Context
 	ApiService               *Sprite2dService
-	object2dConfigureRequest *Object2dConfigureRequest
+	sprite2dConfigureRequest *Sprite2dConfigureRequest
 }
 
-func (r Sprite2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Sprite2dAPIConfigureRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
+func (r Sprite2dAPIConfigureRequest) Sprite2dConfigureRequest(sprite2dConfigureRequest Sprite2dConfigureRequest) Sprite2dAPIConfigureRequest {
+	r.sprite2dConfigureRequest = &sprite2dConfigureRequest
 	return r
 }
 
@@ -516,8 +516,8 @@ func (a *Sprite2dService) configureExecute(r Sprite2dAPIConfigureRequest) (*Spri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	if r.sprite2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("sprite2dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -538,7 +538,7 @@ func (a *Sprite2dService) configureExecute(r Sprite2dAPIConfigureRequest) (*Spri
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object2dConfigureRequest
+	localVarPostBody = r.sprite2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1316,117 +1316,6 @@ func (a *Sprite2dService) scaleAtExecute(r Sprite2dAPIScaleAtRequest) (*Vector2R
 	}
 	// body params
 	localVarPostBody = r.object2dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Sprite2dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Sprite2dService
-	object2dConfigureRequest *Object2dConfigureRequest
-}
-
-func (r Sprite2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Sprite2dAPISetInitialStateRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
-	return r
-}
-
-func (r Sprite2dAPISetInitialStateRequest) Execute() (*Sprite2dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
-}
-
-/*
-SetInitialState Update the 2d sprite's initial state and return its information.
-
-Update the 2d sprite's initial state and return its information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Sprite2dAPISetInitialStateRequest
-*/
-func (a *Sprite2dService) SetInitialState(ctx context.Context) Sprite2dAPISetInitialStateRequest {
-	return Sprite2dAPISetInitialStateRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Sprite2dInfo
-func (a *Sprite2dService) setInitialStateExecute(r Sprite2dAPISetInitialStateRequest) (*Sprite2dInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Sprite2dInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Sprite2dService.SetInitialState")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Sprite2d.setInitialState"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.object2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

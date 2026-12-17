@@ -5,8 +5,8 @@ fn sampling_uses_recent_commands_not_future_end_times_and_mixes_move_axes() {
     let mut storyboard = Storyboard::new();
     let handle = storyboard.create_sprite(OsbLayer::Foreground, "sb/dot.png", OsbOrigin::Centre);
     let sprite = storyboard.sprite_mut(handle);
-    sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
-    sprite.fade(500.0, 600.0, 1.0, 0.0, Easing::None);
+    sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
+    sprite.fade(500.0, 600.0, 1.0, 0.0, OsbEasing::None);
     assert!((sprite.opacity_at(200.0) - 1.0).abs() < 1e-9);
 
     sprite.move_(
@@ -14,9 +14,9 @@ fn sampling_uses_recent_commands_not_future_end_times_and_mixes_move_axes() {
         1000.0,
         Vec2::new(0.0, 0.0),
         Vec2::new(100.0, 100.0),
-        Easing::None,
+        OsbEasing::None,
     );
-    sprite.move_x(500.0, 1500.0, 100.0, 200.0, Easing::None);
+    sprite.move_x(500.0, 1500.0, 100.0, 200.0, OsbEasing::None);
     let position = sprite.position_at(750.0);
     assert!((position.x - 125.0).abs() < 1e-6, "x = {}", position.x);
     assert!((position.y - 75.0).abs() < 1e-6, "y = {}", position.y);
@@ -26,9 +26,9 @@ fn sampling_uses_recent_commands_not_future_end_times_and_mixes_move_axes() {
         1000.0,
         Vec2::new(1.0, 1.0),
         Vec2::new(2.0, 2.0),
-        Easing::None,
+        OsbEasing::None,
     );
-    sprite.scale(500.0, 1500.0, 2.0, 3.0, Easing::None);
+    sprite.scale(500.0, 1500.0, 2.0, 3.0, OsbEasing::None);
     let scale = sprite.scale_at(750.0);
     assert!((scale.x - 2.25).abs() < 1e-6, "scale = {scale:?}");
     assert!((scale.y - 2.25).abs() < 1e-6, "scale = {scale:?}");
@@ -38,14 +38,14 @@ fn sampling_uses_recent_commands_not_future_end_times_and_mixes_move_axes() {
         1000.0,
         Color4::new(1.0, 0.0, 0.0, 1.0),
         Color4::new(1.0, 0.0, 0.0, 1.0),
-        Easing::None,
+        OsbEasing::None,
     );
     sprite.color_hsb(
         500.0,
         1500.0,
         Color4::new(1.0 / 3.0, 1.0, 1.0, 1.0),
         Color4::new(1.0 / 3.0, 1.0, 1.0, 1.0),
-        Easing::None,
+        OsbEasing::None,
     );
     let color = sprite.color_at(750.0);
     assert!((color.r - 0.0).abs() < 1e-4, "color = {color:?}");
@@ -56,7 +56,7 @@ fn sampling_uses_recent_commands_not_future_end_times_and_mixes_move_axes() {
 #[test]
 fn active_loop_commands_beat_future_top_level_commands() {
     let mut sprite = osb_runtime::storyboarding::OsbSprite::new("sb/dot.png", OsbOrigin::Centre);
-    sprite.fade(5000.0, 6000.0, 0.0, 1.0, Easing::None);
+    sprite.fade(5000.0, 6000.0, 0.0, 1.0, OsbEasing::None);
     {
         let loop_group = sprite.loop_(
             0.0,
@@ -64,7 +64,7 @@ fn active_loop_commands_beat_future_top_level_commands() {
             2,
             osb_runtime::storyboarding::OsbLoopType::LoopOnce,
         );
-        loop_group.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        loop_group.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
     }
     assert!((sprite.opacity_at(50.0) - 0.5).abs() < 1e-4);
     assert!((sprite.opacity_at(150.0) - 0.5).abs() < 1e-4);
@@ -73,14 +73,21 @@ fn active_loop_commands_beat_future_top_level_commands() {
 #[test]
 fn parameter_channels_are_subtype_specific_and_active_only() {
     let mut sprite = osb_runtime::storyboarding::OsbSprite::new("sb/dot.png", OsbOrigin::Centre);
-    sprite.parameter(0.0, 100.0, ParameterType::Additive, 1.0, 1.0, Easing::None);
+    sprite.parameter(
+        0.0,
+        100.0,
+        ParameterType::Additive,
+        1.0,
+        1.0,
+        OsbEasing::None,
+    );
     sprite.parameter(
         0.0,
         100.0,
         ParameterType::FlipHorizontal,
         1.0,
         1.0,
-        Easing::None,
+        OsbEasing::None,
     );
     assert!(sprite.additive_at(50.0));
     assert!(sprite.flip_h_at(50.0));
@@ -103,7 +110,7 @@ fn parameter_channels_are_subtype_specific_and_active_only() {
             .push(Command::new(
                 0.0,
                 100.0,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Parameter(ParameterTypeValue::FlipVertical(1.0)),
                 CommandValue::Parameter(ParameterTypeValue::FlipVertical(1.0)),
             ));
@@ -120,7 +127,7 @@ fn merge_helpers_preserve_easing_and_parameter_subtypes() {
             Command::new(
                 0.0,
                 100.0,
-                Easing::OutQuad,
+                OsbEasing::OutQuad,
                 CommandValue::Scalar(0.0),
                 CommandValue::Scalar(1.0),
             ),
@@ -130,7 +137,7 @@ fn merge_helpers_preserve_easing_and_parameter_subtypes() {
             Command::new(
                 100.0,
                 200.0,
-                Easing::OutQuad,
+                OsbEasing::OutQuad,
                 CommandValue::Scalar(1.0),
                 CommandValue::Scalar(0.0),
             ),
@@ -145,7 +152,7 @@ fn merge_helpers_preserve_easing_and_parameter_subtypes() {
             Command::new(
                 0.0,
                 100.0,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Scalar(0.0),
                 CommandValue::Scalar(1.0),
             ),
@@ -155,7 +162,7 @@ fn merge_helpers_preserve_easing_and_parameter_subtypes() {
             Command::new(
                 100.0,
                 200.0,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Scalar(1.0),
                 CommandValue::Scalar(0.0),
             ),
@@ -169,7 +176,7 @@ fn merge_helpers_preserve_easing_and_parameter_subtypes() {
             Command::new(
                 0.0,
                 100.0,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Parameter(ParameterTypeValue::Additive(1.0)),
                 CommandValue::Parameter(ParameterTypeValue::Additive(1.0)),
             ),
@@ -179,7 +186,7 @@ fn merge_helpers_preserve_easing_and_parameter_subtypes() {
             Command::new(
                 100.0,
                 200.0,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(1.0)),
                 CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(1.0)),
             ),
@@ -197,7 +204,7 @@ fn command_channel_transform_keeps_parameter_subtypes_on_both_endpoints() {
             Command::new(
                 0.0,
                 100.0,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Parameter(ParameterTypeValue::Additive(1.0)),
                 CommandValue::Parameter(ParameterTypeValue::Additive(1.0)),
             ),
@@ -207,7 +214,7 @@ fn command_channel_transform_keeps_parameter_subtypes_on_both_endpoints() {
             Command::new(
                 100.0,
                 200.0,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(1.0)),
                 CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(1.0)),
             ),
@@ -240,8 +247,8 @@ fn optimize_storyboard_merge_adjacent_skips_eased_commands() {
     let sprite = storyboard
         .layer("Foreground")
         .create_sprite("sb/dot.png", OsbOrigin::Centre);
-    sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::OutQuad);
-    sprite.fade(100.0, 200.0, 1.0, 0.0, Easing::OutQuad);
+    sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::OutQuad);
+    sprite.fade(100.0, 200.0, 1.0, 0.0, OsbEasing::OutQuad);
     let stats = optimize_storyboard(
         &mut storyboard,
         &OptimizeOptions {
@@ -271,7 +278,7 @@ fn export_osb_converts_hsb_colors_to_rgb() {
         100.0,
         Color4::new(1.0 / 3.0, 1.0, 1.0, 1.0),
         Color4::new(0.0, 1.0, 1.0, 1.0),
-        Easing::None,
+        OsbEasing::None,
     );
     let text = export_osb(&storyboard);
     assert!(

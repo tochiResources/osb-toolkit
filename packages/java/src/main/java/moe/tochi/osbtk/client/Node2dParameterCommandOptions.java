@@ -2,6 +2,8 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.ParameterType;
 import java.util.List;
 import java.util.Map;
@@ -11,13 +13,9 @@ import java.util.Map;
  */
 public final class Node2dParameterCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    public final CubicBezierEasing cubicBezier;
-    /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The ending scalar amount.
      */
@@ -40,7 +38,6 @@ public final class Node2dParameterCommandOptions {
     public final Double startTime;
 
     private Node2dParameterCommandOptions(Builder builder) {
-        this.cubicBezier = builder.cubicBezier;
         this.easing = builder.easing;
         this.end = builder.end;
         this.endTime = builder.endTime;
@@ -53,7 +50,6 @@ public final class Node2dParameterCommandOptions {
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
     public Node2dParameterCommandOptions() {
-        this.cubicBezier = null;
         this.easing = null;
         this.end = null;
         this.endTime = null;
@@ -65,21 +61,7 @@ public final class Node2dParameterCommandOptions {
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(CubicBezierEasing cubicBezier) {
-        this.cubicBezier = cubicBezier;
-        this.easing = null;
-        this.end = null;
-        this.endTime = null;
-        this.parameter = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node2dParameterCommandOptions` with positional values.
-     */
-    public Node2dParameterCommandOptions(CubicBezierEasing cubicBezier, Easing easing) {
-        this.cubicBezier = cubicBezier;
+    public Node2dParameterCommandOptions(EasingValue easing) {
         this.easing = easing;
         this.end = null;
         this.endTime = null;
@@ -91,60 +73,55 @@ public final class Node2dParameterCommandOptions {
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end) {
-        this.cubicBezier = cubicBezier;
+    public Node2dParameterCommandOptions(EasingValue easing, Double startTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = null;
         this.parameter = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) {
-        this.cubicBezier = cubicBezier;
+    public Node2dParameterCommandOptions(EasingValue easing, Double startTime, Double endTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
         this.parameter = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter) {
-        this.cubicBezier = cubicBezier;
+    public Node2dParameterCommandOptions(EasingValue easing, Double startTime, Double endTime, ParameterType parameter) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
         this.parameter = parameter;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start) {
-        this.cubicBezier = cubicBezier;
+    public Node2dParameterCommandOptions(EasingValue easing, Double startTime, Double endTime, ParameterType parameter, Double start) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
         this.parameter = parameter;
         this.start = start;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start, Double startTime) {
-        this.cubicBezier = cubicBezier;
+    public Node2dParameterCommandOptions(EasingValue easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) {
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -166,8 +143,7 @@ public final class Node2dParameterCommandOptions {
      * Builder for {@link Node2dParameterCommandOptions}.
      */
     public static final class Builder {
-        private CubicBezierEasing cubicBezier;
-        private Easing easing;
+        private EasingValue easing;
         private Double end;
         private Double endTime;
         private ParameterType parameter;
@@ -175,10 +151,26 @@ public final class Node2dParameterCommandOptions {
         private Double startTime;
 
         /**
-         * An optional cubic-bezier easing.
+         * The easing function.
          */
-        public Builder cubicBezier(CubicBezierEasing value) {
-            this.cubicBezier = value;
+        public Builder easing(EasingValue value) {
+            this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 
@@ -186,7 +178,7 @@ public final class Node2dParameterCommandOptions {
          * The easing function.
          */
         public Builder easing(Easing value) {
-            this.easing = value;
+            this.easing = new EasingValue(value);
             return this;
         }
 

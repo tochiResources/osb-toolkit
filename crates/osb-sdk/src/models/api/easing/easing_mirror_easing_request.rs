@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct EasingMirrorEasingRequest {
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     #[serde(rename = "t")]
     pub t: f64,
@@ -24,7 +24,7 @@ pub struct EasingMirrorEasingRequest {
 
 impl EasingMirrorEasingRequest {
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
-    pub fn new(easing: models::Easing, t: f64) -> EasingMirrorEasingRequest {
+    pub fn new(easing: models::OsbEasing, t: f64) -> EasingMirrorEasingRequest {
         EasingMirrorEasingRequest { easing, t }
     }
 }

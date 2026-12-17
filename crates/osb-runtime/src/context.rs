@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use crate::animations::Easing;
+use crate::animations::OsbEasing;
 use crate::assets::Bitmap;
 use crate::audio::AudioBuffer;
 use crate::mapset::Beatmap;
@@ -486,7 +486,7 @@ impl Context {
         time_ms: f64,
         magnitudes: f64,
         path: Option<&str>,
-        easing: Easing,
+        easing: OsbEasing,
         cutoff: f64,
     ) -> Vec<f64> {
         let count = magnitudes.max(0.0) as usize;
@@ -502,7 +502,7 @@ impl Context {
         time_ms: f64,
         magnitudes: f64,
         path: Option<&str>,
-        easing: Easing,
+        easing: OsbEasing,
         frequency_cutoff_hz: f64,
         split_channels: bool,
         stretch: f64,

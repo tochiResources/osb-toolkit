@@ -6,9 +6,9 @@ fn diagnostics_detect_non_adjacent_overlaps_and_accept_event_lines() {
     let sprite = storyboard
         .layer("Foreground")
         .create_sprite("sb/dot.png", OsbOrigin::Centre);
-    sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
-    sprite.fade(50.0, 60.0, 0.0, 1.0, Easing::None);
-    sprite.fade(70.0, 120.0, 0.0, 1.0, Easing::None);
+    sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
+    sprite.fade(50.0, 60.0, 0.0, 1.0, OsbEasing::None);
+    sprite.fade(70.0, 120.0, 0.0, 1.0, OsbEasing::None);
     let overlaps = diagnose_storyboard(&storyboard)
         .into_iter()
         .filter(|finding| finding.code == osb_runtime::diagnostics::DiagnosticCode::CommandOverlap)
@@ -119,7 +119,7 @@ fn adaptive_bake_accounts_for_color_deviation() {
     sprite
         .node
         .color
-        .add_eased(0.0, Color4::new(1.0, 0.0, 0.0, 1.0), Easing::OutQuad);
+        .add_eased(0.0, Color4::new(1.0, 0.0, 0.0, 1.0), OsbEasing::OutQuad);
     sprite
         .node
         .color
@@ -215,7 +215,7 @@ fn sprite_time_span_ignores_infinite_triggers_and_uses_absolute_loop_times() {
         .push(Command::new(
             0.0,
             50.0,
-            Easing::None,
+            OsbEasing::None,
             CommandValue::Scalar(0.0),
             CommandValue::Scalar(1.0),
         ));
@@ -229,7 +229,7 @@ fn sprite_time_span_ignores_infinite_triggers_and_uses_absolute_loop_times() {
             1,
             osb_runtime::storyboarding::OsbLoopType::LoopOnce,
         );
-        loop_group.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        loop_group.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
     }
     assert_eq!(looped.time_span(), (1000.0, 1200.0));
 }

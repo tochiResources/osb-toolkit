@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
 import type { ParameterType } from '../../command/ParameterType';
 import {
     ParameterTypeFromJSON,
@@ -34,13 +27,6 @@ import {
     StoryboardCommandKindToJSON,
     StoryboardCommandKindToJSONTyped,
 } from '../../command/StoryboardCommandKind';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
-import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
 import type { CommandValue } from '../../command/CommandValue';
 import {
     CommandValueFromJSON,
@@ -48,6 +34,13 @@ import {
     CommandValueToJSON,
     CommandValueToJSONTyped,
 } from '../../command/CommandValue';
+import type { EasingValue } from '../../easing/EasingValue';
+import {
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
     Object2dFromJSON,
@@ -63,13 +56,9 @@ import {
  */
 export interface Node2dCommandRequest {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The command's end value payload.
      */
@@ -125,8 +114,7 @@ export function Node2dCommandRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromJSON(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'kind': json['kind'] == null ? undefined : StoryboardCommandKindFromJSON(json['kind']),
@@ -154,8 +142,7 @@ export function Node2dCommandRequestToJSONTyped(value?: Node2dCommandRequest | n
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': CommandValueToJSON(value['end']),
         'endTime': value['endTime'],
         'kind': StoryboardCommandKindToJSON(value['kind']),

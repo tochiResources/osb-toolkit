@@ -40,7 +40,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The easing applied across the bins.</value>
         [DataMember(Name = "easing", EmitDefaultValue = true)]
-        public Easing? Easing { get; set; }
+        public OsbEasing? Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="GetFftRequest" /> class.
         /// </summary>
@@ -59,7 +59,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="splitChannels">Whether to duplicate each bin into separate channel values..</param>
         /// <param name="stretch">Spectrum stretch factor (1.0 by default)..</param>
         /// <param name="time">Sample time in milliseconds. (required).</param>
-        public GetFftRequest(double? cutoff = default, Easing? easing = default, int? floatingPointValues = default, double? frequencyCutoff = default, int? lengthMultiplier = default, int magnitudes = default, string path = default, bool? splitChannels = default, double? stretch = default, double time = default)
+        public GetFftRequest(double? cutoff = default, OsbEasing? easing = default, int? floatingPointValues = default, double? frequencyCutoff = default, int? lengthMultiplier = default, int magnitudes = default, string path = default, bool? splitChannels = default, double? stretch = default, double time = default)
         {
             this.Magnitudes = magnitudes;
             this.Time = time;

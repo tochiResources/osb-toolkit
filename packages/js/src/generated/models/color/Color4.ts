@@ -95,3 +95,67 @@ export function Color4ToJSONTyped(value?: Color4 | null, ignoreDiscriminator: bo
     };
 }
 
+
+/** An RGBA color with OpenTK-style instance helpers. */
+export type Color4Instance = Color4 & {
+    lerp(other: Color4, amount: number): Color4Instance;
+    toRgba8(): [number, number, number, number];
+};
+const __color4Prototype = {
+    lerp(this: Color4Instance, other: Color4, amount: number): Color4Instance {
+        return __createColor4(
+            this.r + (other.r - this.r) * amount,
+            this.g + (other.g - this.g) * amount,
+            this.b + (other.b - this.b) * amount,
+            this.a + (other.a - this.a) * amount
+        );
+    },
+    toRgba8(this: Color4Instance): [number, number, number, number] {
+        const byte = (value: number) => Math.round(Math.min(Math.max(value, 0), 1) * 255);
+        return [byte(this.r), byte(this.g), byte(this.b), byte(this.a)];
+    },
+};
+function __createColor4(r: number, g: number, b: number, a: number): Color4Instance {
+    const value = Object.create(__color4Prototype) as Color4Instance;
+    value.r = r; value.g = g; value.b = b; value.a = a;
+    return value;
+}
+/** Creates a linear RGBA color with channels in 0..1. */
+export function Color4(r: number = 1, g: number = 1, b: number = 1, a: number = 1): Color4Instance {
+    return __createColor4(r, g, b, a);
+}
+export namespace Color4 {
+    export const White: Color4Instance = __createColor4(1, 1, 1, 1);
+    export const Black: Color4Instance = __createColor4(0, 0, 0, 1);
+    export const Transparent: Color4Instance = __createColor4(1, 1, 1, 0);
+    export const Red: Color4Instance = __createColor4(1, 0, 0, 1);
+    export const Green: Color4Instance = __createColor4(0, 1, 0, 1);
+    export const Blue: Color4Instance = __createColor4(0, 0, 1, 1);
+    export const Yellow: Color4Instance = __createColor4(1, 1, 0, 1);
+    export const Cyan: Color4Instance = __createColor4(0, 1, 1, 1);
+    export const Magenta: Color4Instance = __createColor4(1, 0, 1, 1);
+    export const Gray: Color4Instance = __createColor4(0.5, 0.5, 0.5, 1);
+    export const FromRgb = (r: number, g: number, b: number): Color4Instance => __createColor4(r, g, b, 1);
+    export const FromRgba8 = (r: number, g: number, b: number, a: number = 255): Color4Instance =>
+        __createColor4(r / 255, g / 255, b / 255, a / 255);
+    export const FromHsv = (hue: number, saturation: number, value: number, alpha: number = 1): Color4Instance => {
+        if (saturation === 0) return __createColor4(value, value, value, alpha);
+        const h = (((hue % 1) + 1) % 1) * 6;
+        const i = Math.floor(h);
+        const f = h - i;
+        const p = value * (1 - saturation);
+        const q = value * (1 - saturation * f);
+        const t = value * (1 - saturation * (1 - f));
+        switch (i % 6) {
+            case 0: return __createColor4(value, t, p, alpha);
+            case 1: return __createColor4(q, value, p, alpha);
+            case 2: return __createColor4(p, value, t, alpha);
+            case 3: return __createColor4(p, q, value, alpha);
+            case 4: return __createColor4(t, p, value, alpha);
+            default: return __createColor4(value, p, q, alpha);
+        }
+    };
+    export const FromHsb = FromHsv;
+    export const Lerp = (a: Color4, b: Color4, amount: number): Color4Instance =>
+        __createColor4(a.r + (b.r - a.r) * amount, a.g + (b.g - a.g) * amount, a.b + (b.b - a.b) * amount, a.a + (b.a - a.a) * amount);
+}

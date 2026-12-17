@@ -12,66 +12,40 @@
  * Do not edit the class manually.
  */
 
+import { mapValues } from '../../runtime';
+import type { OsbEasing } from './OsbEasing';
+import {
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from './OsbEasing';
 
 /**
- * The 35 osu! storyboard easing functions.
+ * A named easing wrapper used by contract factory helpers.
  * @export
+ * @interface Easing
  */
-export const Easing = {
-    None: 'None',
-    Out: 'Out',
-    In: 'In',
-    InQuad: 'InQuad',
-    OutQuad: 'OutQuad',
-    InOutQuad: 'InOutQuad',
-    InCubic: 'InCubic',
-    OutCubic: 'OutCubic',
-    InOutCubic: 'InOutCubic',
-    InQuart: 'InQuart',
-    OutQuart: 'OutQuart',
-    InOutQuart: 'InOutQuart',
-    InQuint: 'InQuint',
-    OutQuint: 'OutQuint',
-    InOutQuint: 'InOutQuint',
-    InSine: 'InSine',
-    OutSine: 'OutSine',
-    InOutSine: 'InOutSine',
-    InExpo: 'InExpo',
-    OutExpo: 'OutExpo',
-    InOutExpo: 'InOutExpo',
-    InCirc: 'InCirc',
-    OutCirc: 'OutCirc',
-    InOutCirc: 'InOutCirc',
-    InElastic: 'InElastic',
-    OutElastic: 'OutElastic',
-    OutElasticHalf: 'OutElasticHalf',
-    OutElasticQuarter: 'OutElasticQuarter',
-    InOutElastic: 'InOutElastic',
-    InBack: 'InBack',
-    OutBack: 'OutBack',
-    InOutBack: 'InOutBack',
-    InBounce: 'InBounce',
-    OutBounce: 'OutBounce',
-    InOutBounce: 'InOutBounce',
-} as const;
-/**
- * The `Easing` string enum alias.
- */
-export type Easing = typeof Easing[keyof typeof Easing];
+export interface Easing {
+    /**
+     * How strong the easing should be (`>1` strengthens the deviation from
+     * linear, `<1` relaxes it toward linear; `1` is unchanged).
+     */
+    intensity?: number;
+    /**
+     * The named easing function.
+     */
+    value: OsbEasing;
+}
+
 
 
 /**
- * Type guard that checks whether `value` matches `Easing`.
+ * Check if a given object implements the Easing interface.
  */
-export function instanceOfEasing(value: any): boolean {
-    for (const key in Easing) {
-        if (Object.prototype.hasOwnProperty.call(Easing, key)) {
-            if (Easing[key as keyof typeof Easing] === value) {
-                return true;
-            }
-        }
-    }
-    return false;
+export function instanceOfEasing(value: object): value is Easing {
+    if (!('value' in value) || value['value'] === undefined) return false;
+    return true;
 }
 
 /**
@@ -85,20 +59,42 @@ export function EasingFromJSON(json: any): Easing {
  * Decodes JSON data into `Easing`, optionally ignoring discriminators.
  */
 export function EasingFromJSONTyped(json: any, ignoreDiscriminator: boolean): Easing {
-    return json as Easing;
+    if (json == null) {
+        return json;
+    }
+    return {
+        
+        'intensity': json['intensity'] == null ? undefined : json['intensity'],
+        'value': OsbEasingFromJSON(json['value']),
+    };
 }
 
 /**
  * Encodes `Easing` as JSON-compatible data.
  */
-export function EasingToJSON(value?: Easing | null): any {
-    return value as any;
+export function EasingToJSON(json: any): Easing {
+    return EasingToJSONTyped(json, false);
 }
 
 /**
  * Encodes `Easing` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingToJSONTyped(value: any, ignoreDiscriminator: boolean): Easing {
-    return value as Easing;
+export function EasingToJSONTyped(value?: Easing | null, ignoreDiscriminator: boolean = false): any {
+    if (value == null) {
+        return value;
+    }
+
+    return {
+        
+        'intensity': value['intensity'],
+        'value': OsbEasingToJSON(value['value']),
+    };
 }
 
+
+/**
+ * Creates an `Easing` wrapper from a named easing and optional intensity.
+ */
+export function Easing(value: OsbEasing, intensity?: number | null): Easing {
+    return { value, intensity: intensity ?? 1 };
+}

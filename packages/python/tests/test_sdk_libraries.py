@@ -48,7 +48,7 @@ from osbtk.models import (
     CreateSpriteRequest,
     CurveKind,
     CurveSpec,
-    Easing,
+    OsbEasing,
     Keyframe3,
     Node2d as Node2dModel,
     Node3d as Node3dModel,

@@ -71,9 +71,9 @@ public class Box2 {
    * @param max the max value
    * @param min the min value
    */
-  public Box2(Vector2 max, Vector2 min) {
-    this.max = java.util.Objects.requireNonNull(max, "max");
+  public Box2(Vector2 min, Vector2 max) {
     this.min = java.util.Objects.requireNonNull(min, "min");
+    this.max = java.util.Objects.requireNonNull(max, "max");
   }
 
   public Box2 max(@javax.annotation.Nonnull Vector2 max) {
@@ -114,6 +114,40 @@ public class Box2 {
   }
 
 
+
+  public static final Box2 ZERO = new Box2(new Vector2(0.0, 0.0), new Vector2(0.0, 0.0));
+  public static final Box2 Zero = ZERO;
+
+  public Vector2 getCenter() { return getMin().add(getMax()).multiply(0.5); }
+  public Vector2 getSize() { return getMax().subtract(getMin()); }
+  public Vector2 getHalfSize() { return getSize().multiply(0.5); }
+  public double getWidth() { return getMax().getX() - getMin().getX(); }
+  public double getHeight() { return getMax().getY() - getMin().getY(); }
+  public boolean contains(Vector2 point) {
+    return point.getX() >= getMin().getX() && point.getX() <= getMax().getX()
+        && point.getY() >= getMin().getY() && point.getY() <= getMax().getY();
+  }
+  public boolean intersects(Box2 other) {
+    return getMin().getX() <= other.getMax().getX() && getMax().getX() >= other.getMin().getX()
+        && getMin().getY() <= other.getMax().getY() && getMax().getY() >= other.getMin().getY();
+  }
+  public Box2 inflated(Vector2 amount) { return new Box2(getMin().subtract(amount), getMax().add(amount)); }
+  public Box2 translated(Vector2 offset) { return new Box2(getMin().add(offset), getMax().add(offset)); }
+  public static Box2 zero() { return new Box2(new Vector2(0.0, 0.0), new Vector2(0.0, 0.0)); }
+  public static Box2 fromCenterSize(Vector2 center, Vector2 size) {
+    Vector2 half = size.multiply(0.5);
+    return new Box2(center.subtract(half), center.add(half));
+  }
+  public static Box2 fromPoints(java.util.List<Vector2> points) {
+    if (points.isEmpty()) return zero();
+    Vector2 min = points.get(0);
+    Vector2 max = points.get(0);
+    for (Vector2 point : points) {
+      min = min.min(point);
+      max = max.max(point);
+    }
+    return new Box2(min, max);
+  }
 
   @Override
   public boolean equals(Object o) {

@@ -51,10 +51,10 @@ public:
     static Json apply_easing(const CommandApplyEasingOptions& options);
 
     /// Re-ease command spans using the requested easing function.
-    static Json apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind);
+    static Json apply_easing(std::vector<StoryboardCommand> commands, sdk::EasingValue easing, std::string kind);
 
     /// Re-ease command spans using the requested easing function.
-    static Json apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind, std::optional<int> samples);
+    static Json apply_easing(std::vector<StoryboardCommand> commands, sdk::EasingValue easing, std::string kind, std::optional<int> samples);
 
     /// Dispatch a raw storyboard command helper by name.
     static Json call(const HelperOptions& options);
@@ -204,7 +204,7 @@ public:
     static Json set_easing(const CommandSetEasingOptions& options);
 
     /// Set the easing function on every command in the set.
-    static Json set_easing(std::vector<StoryboardCommand> commands, std::string easing);
+    static Json set_easing(std::vector<StoryboardCommand> commands, sdk::EasingValue easing);
 
     /// Shift every command's start and end time by a delta in milliseconds.
     static Json shift_commands(const CommandShiftCommandsOptions& options);

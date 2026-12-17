@@ -73,7 +73,7 @@ export function normalizeGoNames(dir: string): void {
   }
 }
 
-/** Fixes the generated cubic-bezier constructor to `(x1, y1, x2, y2)` and adds an amplified helper. */
+/** Fixes the generated cubic-bezier constructor to `(x1, y1, x2, y2, intensity?)`. */
 export function fixGoCubicBezierConstructor(dir: string): void {
   const path = join(dir, 'model_cubic_bezier_easing.go');
   let text: string;
@@ -82,32 +82,77 @@ export function fixGoCubicBezierConstructor(dir: string): void {
   } catch {
     return;
   }
-  const old = `func NewCubicBezierEasing(x1 float64, x2 float64, y1 float64, y2 float64) *CubicBezierEasing {
+  const ctor = /func NewCubicBezierEasing\([^)]*\) \*CubicBezierEasing \{[\s\S]*?\n\}/;
+  if (ctor.test(text)) {
+    text = text.replace(
+      ctor,
+      `func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64, intensity ...float64) *CubicBezierEasing {
 	this := CubicBezierEasing{}
+	value := 2.0
+	if len(intensity) > 0 {
+		value = intensity[0]
+	}
+	this.Intensity = &value
 	this.X1 = x1
-	this.X2 = x2
 	this.Y1 = y1
+	this.X2 = x2
 	this.Y2 = y2
 	return &this
-}`;
-  const fixed = `func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64) *CubicBezierEasing {
-	this := CubicBezierEasing{}
-	this.X1 = x1
-	this.Y1 = y1
-	this.X2 = x2
-	this.Y2 = y2
+}`
+    );
+  }
+  writeFileSync(path, text, 'utf8');
+  const easingPath = join(dir, 'model_easing.go');
+  let easingText: string;
+  try {
+    easingText = readFileSync(easingPath, 'utf8');
+  } catch {
+    return;
+  }
+  const easingCtor = /func NewEasing\([^)]*\) \*Easing \{[\s\S]*?\n\}/;
+  if (easingCtor.test(easingText)) {
+    easingText = easingText.replace(
+      easingCtor,
+      `func NewEasing(value OsbEasing, intensity ...float64) *Easing {
+	this := Easing{}
+	amount := 1.0
+	if len(intensity) > 0 {
+		amount = intensity[0]
+	}
+	this.Intensity = &amount
+	this.Value = value
 	return &this
+}`
+    );
+    writeFileSync(easingPath, easingText, 'utf8');
+  }
+  const valuePath = join(dir, 'model_easing_value.go');
+  let valueText: string;
+  try {
+    valueText = readFileSync(valuePath, 'utf8');
+  } catch {
+    return;
+  }
+  if (!valueText.includes('func OsbEasingValue(')) {
+    valueText += `
+
+// OsbEasingValue wraps a named easing in an EasingValue pointer.
+func OsbEasingValue(value OsbEasing) *EasingValue {
+	return &EasingValue{OsbEasing: &value}
 }
 
-// NewCubicBezierEasingWithAmplify instantiates a CubicBezierEasing with an amplification scalar.
-func NewCubicBezierEasingWithAmplify(x1 float64, y1 float64, x2 float64, y2 float64, amplify float64) *CubicBezierEasing {
-	this := NewCubicBezierEasing(x1, y1, x2, y2)
-	this.SetAmplify(amplify)
-	return this
-}`;
-  if (!text.includes(old)) return;
-  text = text.replace(old, fixed, 1);
-  writeFileSync(path, text, 'utf8');
+// NamedEasingValue wraps a named easing with intensity in an EasingValue pointer.
+func NamedEasingValue(value OsbEasing, intensity ...float64) *EasingValue {
+	return &EasingValue{Easing: NewEasing(value, intensity...)}
+}
+
+// CubicBezierEasingValue wraps a cubic-bezier easing in an EasingValue pointer.
+func CubicBezierEasingValue(x1, y1, x2, y2 float64, intensity ...float64) *EasingValue {
+	return &EasingValue{CubicBezierEasing: NewCubicBezierEasing(x1, y1, x2, y2, intensity...)}
+}
+`;
+    writeFileSync(valuePath, valueText, 'utf8');
+  }
 }
 
 function pascal(name: string): string {

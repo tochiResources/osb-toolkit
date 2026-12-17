@@ -14,6 +14,11 @@
 
 import * as runtime from '../../runtime';
 import {
+    type Camera2dConfigureRequest,
+    Camera2dConfigureRequestFromJSON,
+    Camera2dConfigureRequestToJSON,
+} from '../../models/api/scene/Camera2dConfigureRequest';
+import {
     type Camera2dDistanceRequest,
     Camera2dDistanceRequestFromJSON,
     Camera2dDistanceRequestToJSON,
@@ -54,11 +59,6 @@ import {
     LodSampleResultToJSON,
 } from '../../models/api/media/LodSampleResult';
 import {
-    type Object2dConfigureRequest,
-    Object2dConfigureRequestFromJSON,
-    Object2dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object2dConfigureRequest';
-import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
@@ -92,7 +92,7 @@ export interface ApiCamera2dAPIConfigureRequest {
     /**
      * 
      */
-    object2dConfigureRequest: Object2dConfigureRequest;
+    camera2dConfigureRequest: Camera2dConfigureRequest;
 }
 
 export interface ApiCamera2dAPIDofAtRequest {
@@ -135,13 +135,6 @@ export interface ApiCamera2dAPIRotationAtRequest {
      * 
      */
     camera2dTimeRequest: Camera2dTimeRequest;
-}
-
-export interface ApiCamera2dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object2dConfigureRequest: Object2dConfigureRequest;
 }
 
 export interface ApiCamera2dAPIStateAtRequest {
@@ -279,10 +272,10 @@ export class Camera2dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiCamera2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
+        if (requestParameters['camera2dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling configure().'
+                'camera2dConfigureRequest',
+                'Required parameter "camera2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -300,7 +293,7 @@ export class Camera2dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
+            body: Camera2dConfigureRequestToJSON(requestParameters['camera2dConfigureRequest']),
         };
     }
 
@@ -319,8 +312,8 @@ export class Camera2dAPI extends runtime.BaseAPI {
      * Configure the 2d camera\'s state and return its information.
      * Configure the 2d camera\'s state and return its information.
      */
-    async configure(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInfo> {
-        const response = await this._configureRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
+    async configure(camera2dConfigureRequest: Camera2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInfo> {
+        const response = await this._configureRaw({ camera2dConfigureRequest: camera2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -615,55 +608,6 @@ export class Camera2dAPI extends runtime.BaseAPI {
      */
     async rotationAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._rotationAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiCamera2dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 2d camera\'s initial state and return its information.
-     * Update the 2d camera\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiCamera2dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 2d camera\'s initial state and return its information.
-     * Update the 2d camera\'s initial state and return its information.
-     */
-    async setInitialState(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInfo> {
-        const response = await this._setInitialStateRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 

@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { restructureTypeScriptGenerated } from '../post-process/structure';
 import { runGenerator, specPath, targets } from '../shared';
 import {
+  addTypeScriptMathConvenience,
   documentTypeScriptModels,
   emitStatelessWasmApi,
   emitTypeScriptClient,
@@ -217,6 +218,7 @@ export function generateTypeScript(): void {
     addAllOfModelInheritance(join(targets.typescript, 'models'));
     documentTypeScriptModels(join(targets.typescript, 'models'));
     fixChildUnionModels(join(targets.typescript, 'models'));
+    addTypeScriptMathConvenience(join(targets.typescript, 'models'));
     protectTransport(join(targets.typescript, 'api'));
     extendTypeScriptErrors(join(targets.typescript, 'runtime.ts'));
     restructureTypeScriptGenerated(targets.typescript);

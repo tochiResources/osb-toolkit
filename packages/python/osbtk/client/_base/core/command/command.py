@@ -20,7 +20,7 @@ from osbtk.models.api.command.command_select_commands_request import CommandSele
 from osbtk.models.api.command.command_set_easing_request import CommandSetEasingRequest
 from osbtk.models.api.command.command_shift_commands_request import CommandShiftCommandsRequest
 from osbtk.models.api.command.command_split_commands_request import CommandSplitCommandsRequest
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.keyframe.flatten_mode import FlattenMode
 from osbtk.models.api.core.helper_request import HelperRequest
 from osbtk.models.command.storyboard_command import StoryboardCommand
@@ -204,7 +204,7 @@ class Command(ABC):
 
     @overload
     @classmethod
-    def apply_easing(cls, commands: List[StoryboardCommand], easing: Easing, kind: StoryboardCommandKind) -> List[StoryboardCommand]:
+    def apply_easing(cls, commands: List[StoryboardCommand], easing: Union[OsbEasing, CubicBezierEasing, Easing], kind: StoryboardCommandKind) -> List[StoryboardCommand]:
         """Re-ease command spans using the requested easing function.
 
         Args:
@@ -219,7 +219,7 @@ class Command(ABC):
 
     @overload
     @classmethod
-    def apply_easing(cls, commands: List[StoryboardCommand], easing: Easing, kind: StoryboardCommandKind, samples: Optional[int]) -> List[StoryboardCommand]:
+    def apply_easing(cls, commands: List[StoryboardCommand], easing: Union[OsbEasing, CubicBezierEasing, Easing], kind: StoryboardCommandKind, samples: Optional[int]) -> List[StoryboardCommand]:
         """Re-ease command spans using the requested easing function.
 
         Args:
@@ -1048,7 +1048,7 @@ class Command(ABC):
 
     @overload
     @classmethod
-    def set_easing(cls, commands: List[StoryboardCommand], easing: Easing) -> List[StoryboardCommand]:
+    def set_easing(cls, commands: List[StoryboardCommand], easing: Union[OsbEasing, CubicBezierEasing, Easing]) -> List[StoryboardCommand]:
         """Set the easing function on every command in the set.
 
         Args:

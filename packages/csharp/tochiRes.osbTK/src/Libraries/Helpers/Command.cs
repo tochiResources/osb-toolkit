@@ -13,7 +13,7 @@ public static partial class osb
         /// <summary>Sets an easing on every command (apply an easing to a whole group/scene).</summary>
         public static List<StoryboardCommand> SetEasing(
             IEnumerable<StoryboardCommand> commands,
-            Easing easing
+            EasingValue easing
         ) =>
             Call("command.setEasing", new JObject
             {

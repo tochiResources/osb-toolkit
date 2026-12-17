@@ -244,13 +244,13 @@ func (a *Scene2dService) colorAtExecute(r Scene2dAPIColorAtRequest) (*ColorResul
 }
 
 type Scene2dAPIConfigureRequest struct {
-	ctx                      context.Context
-	ApiService               *Scene2dService
-	object2dConfigureRequest *Object2dConfigureRequest
+	ctx                     context.Context
+	ApiService              *Scene2dService
+	scene2dConfigureRequest *Scene2dConfigureRequest
 }
 
-func (r Scene2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Scene2dAPIConfigureRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
+func (r Scene2dAPIConfigureRequest) Scene2dConfigureRequest(scene2dConfigureRequest Scene2dConfigureRequest) Scene2dAPIConfigureRequest {
+	r.scene2dConfigureRequest = &scene2dConfigureRequest
 	return r
 }
 
@@ -294,8 +294,8 @@ func (a *Scene2dService) configureExecute(r Scene2dAPIConfigureRequest) (*Scene2
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	if r.scene2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *Scene2dService) configureExecute(r Scene2dAPIConfigureRequest) (*Scene2
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object2dConfigureRequest
+	localVarPostBody = r.scene2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2759,117 +2759,6 @@ func (a *Scene2dService) scaleAtExecute(r Scene2dAPIScaleAtRequest) (*Vector2Res
 	}
 	// body params
 	localVarPostBody = r.scene2dStateRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Scene2dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Scene2dService
-	object2dConfigureRequest *Object2dConfigureRequest
-}
-
-func (r Scene2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Scene2dAPISetInitialStateRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
-	return r
-}
-
-func (r Scene2dAPISetInitialStateRequest) Execute() (*Scene2dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
-}
-
-/*
-SetInitialState Update the 2d scene's initial state and return its information.
-
-Update the 2d scene's initial state and return its information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Scene2dAPISetInitialStateRequest
-*/
-func (a *Scene2dService) SetInitialState(ctx context.Context) Scene2dAPISetInitialStateRequest {
-	return Scene2dAPISetInitialStateRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Scene2dInfo
-func (a *Scene2dService) setInitialStateExecute(r Scene2dAPISetInitialStateRequest) (*Scene2dInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Scene2dInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.SetInitialState")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Scene2d.setInitialState"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.object2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

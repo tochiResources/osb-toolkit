@@ -66,7 +66,14 @@ function isLayerCreateOption(option: OptionModel, property: OptionProperty): boo
 }
 
 function isCommandOptionsSource(source: string): boolean {
-  return source === 'CommandRequest' || source === 'GroupCommandRequest';
+  return (
+    /(?:^|\b)(?:[A-Za-z0-9]+)?CommandRequest$/.test(source) ||
+    source === 'CommandRequest' ||
+    source === 'GroupCommandRequest' ||
+    /(?:Fade|Color|ColorHsb|Additive|Orientation)Request$/.test(source) ||
+    source.startsWith('Node2d') ||
+    source.startsWith('Node3d')
+  );
 }
 
 function tsPropertyTypeFor(
@@ -77,11 +84,13 @@ function tsPropertyTypeFor(
   if (isLayerCreateOption(option, property)) {
     return `Layer | OsbLayer | string${property.nullable ? ' | null' : ''}`;
   }
-  if (isCommandOptionsSource(option.source)) {
-    if (property.name === 'easing') return 'CommandEasing';
-    if (property.name === 'cubicBezier') {
-      return `CubicBezierEasingInput${property.nullable ? ' | null' : ''}`;
-    }
+  if (
+    property.name === 'easing' &&
+    (property.refs.includes('EasingValue') ||
+      option.source === 'CommandRequest' ||
+      option.source === 'GroupCommandRequest')
+  ) {
+    return `CommandEasing${property.nullable ? ' | null' : ''}`;
   }
   if (property.name === 'filesystem') {
     return `${modelType(property.type)} | IOContext${property.nullable ? ' | null' : ''}`;
@@ -93,8 +102,8 @@ const commandEasingHelpers = `
 /** A cubic-bezier easing input: the \`CubicBezierEasing\` model or \`[x1, y1, x2, y2]\`. */
 export type CubicBezierEasingInput = CubicBezierEasing | readonly [number, number, number, number];
 
-/** An easing accepted by sprite/group command helpers: a named easing, a cubic-bezier model, or its control points. */
-export type CommandEasing = Easing | CubicBezierEasingInput;
+/** An easing accepted by command helpers: a named easing, an \`Easing\` wrapper, a cubic-bezier model, or its control points. */
+export type CommandEasing = OsbEasing | Easing | CubicBezierEasingInput;
 
 /** Whether \`value\` is an inline cubic-bezier easing input. */
 export function isCubicBezierEasingInput(value: unknown): value is CubicBezierEasingInput {
@@ -103,27 +112,26 @@ export function isCubicBezierEasingInput(value: unknown): value is CubicBezierEa
 
 /** Whether \`value\` is an accepted command easing input. */
 export function isCommandEasing(value: unknown): value is CommandEasing {
-    return typeof value === 'string' || isCubicBezierEasingInput(value);
+    return typeof value === 'string' || isCubicBezierEasingInput(value) ||
+        (typeof value === 'object' && value !== null && 'value' in value);
 }
 
 function toCubicBezier(value: CubicBezierEasingInput): CubicBezierEasing {
-    return Array.isArray(value)
-        ? { x1: value[0], y1: value[1], x2: value[2], y2: value[3], amplify: null }
-        : (value as CubicBezierEasing);
+    if (Array.isArray(value)) {
+        return { x1: value[0], y1: value[1], x2: value[2], y2: value[3], intensity: 2 };
+    }
+    return value as CubicBezierEasing;
 }
 
-/** Normalizes a command easing into wire easing + cubic-bezier fields. */
+/** Normalizes a command easing into the unified wire easing value. */
 export function normalizeCommandEasing(
-    easing: CommandEasing | null | undefined,
-    cubicBezier?: CubicBezierEasingInput | null
-): { easing: Easing; cubicBezier: CubicBezierEasing | null } {
-    if (isCubicBezierEasingInput(easing)) {
-        return { easing: 'None' as Easing, cubicBezier: toCubicBezier(easing) };
-    }
-    return {
-        easing: (easing ?? ('None' as Easing)) as Easing,
-        cubicBezier: cubicBezier === null || cubicBezier === undefined ? null : toCubicBezier(cubicBezier),
-    };
+    easing: CommandEasing | null | undefined
+): OsbEasing | Easing | CubicBezierEasing {
+    if (easing === null || easing === undefined) return 'None' as OsbEasing;
+    if (typeof easing === 'string') return easing as OsbEasing;
+    if (isCubicBezierEasingInput(easing)) return toCubicBezier(easing);
+    const wrapper = easing as Easing;
+    return { value: wrapper.value, intensity: wrapper.intensity ?? 1 };
 }
 `;
 
@@ -174,6 +182,17 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
     }
   }
   const optionNames = new Set([...contract.options.values()].map(option => option.name));
+  if (
+    [...contract.options.values()].some(option =>
+      option.properties.some(
+        property => property.name === 'easing' && property.refs.includes('EasingValue')
+      )
+    )
+  ) {
+    models.add('OsbEasing');
+    models.add('Easing');
+    models.add('CubicBezierEasing');
+  }
   const aliases = new Map<string, string>();
   for (const model of models) {
     if (optionNames.has(model)) aliases.set(model, `${model}Model`);
@@ -621,10 +640,24 @@ function tsMethod(
     }
   }
   if (isSprite && op.name === 'command') {
-    call = `({ layer: this.layer, sprite: this.sprite, ...options, ...normalizeCommandEasing(options.easing, options.cubicBezier) }) as Parameters<SpriteAPI['command']>[0]`;
+    call = `({ layer: this.layer, sprite: this.sprite, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<SpriteAPI['command']>[0]`;
   }
   if (tag === 'Group' && op.name === 'command') {
-    call = `({ layer: this.handle, ...options, ...normalizeCommandEasing(options.easing, options.cubicBezier) }) as Parameters<GroupAPI['command']>[0]`;
+    call = `({ layer: this.handle, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<GroupAPI['command']>[0]`;
+  }
+  if (
+    option &&
+    option.properties.some(
+      property => property.name === 'easing' && property.refs.includes('EasingValue')
+    ) &&
+    !(isSprite && op.name === 'command') &&
+    !(tag === 'Group' && op.name === 'command')
+  ) {
+    if (call === 'options') {
+      call = `({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<${tag}API['${apiMethod}']>[0]`;
+    } else if (call.startsWith('{')) {
+      call = `({ ...(${call}), easing: normalizeCommandEasing((options as ${option.name}).easing) }) as Parameters<${tag}API['${apiMethod}']>[0]`;
+    }
   }
   if (tag === 'Generator' && op.name === 'configureContext') {
     call = `options as unknown as Parameters<GeneratorAPI['configureContext']>[0]`;
@@ -905,9 +938,9 @@ ${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: numb
         if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (e !== undefined) {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }`;
   };
@@ -920,9 +953,9 @@ ${d}    async ${name}(a: CommandEasing | number, b: number | ${point}, c?: numbe
         if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as ${point} }, end: { kind: 'vector2', value: e as ${point} } });
         } else if (e !== undefined) {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as ${point} }, end: { kind: 'vector2', value: d as ${point} } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as ${point} }, end: { kind: 'vector2', value: d as ${point} } });
         } else {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as ${point} }, end: { kind: 'vector2', value: b as ${point} } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as ${point} }, end: { kind: 'vector2', value: b as ${point} } });
         }
     }`;
   };
@@ -935,9 +968,9 @@ ${d}    async ${name}(a: CommandEasing | number, b: number | ${color}, c?: numbe
         if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as ${color} }, end: { kind: 'color', value: e as ${color} } });
         } else if (e !== undefined) {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as ${color} }, end: { kind: 'color', value: d as ${color} } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as ${color} }, end: { kind: 'color', value: d as ${color} } });
         } else {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: { kind: 'color', value: b as ${color} }, end: { kind: 'color', value: b as ${color} } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'color', value: b as ${color} }, end: { kind: 'color', value: b as ${color} } });
         }
     }`;
   };
@@ -949,12 +982,29 @@ ${d}    async ${name}(a: number, b?: number): Promise<void> {
         await this.command({
             kind: 'parameter',
             parameter: '${parameter}' as ParameterType,
-            easing: 'None' as Easing,
+            easing: 'None' as CommandEasing,
             startTime: a,
             endTime: b ?? a,
             start: { kind: 'scalar', value: 1 },
             end: { kind: 'scalar', value: 1 },
         });
+    }`;
+  };
+  const axisVector = (name: string, kind: string, axis: 'x' | 'y', otherValue: number): string => {
+    const d = doc(`Adds a \`${kind}\` command on the ${axis.toUpperCase()} axis.`);
+    const pointExpr = `(v: number) => ({ x: ${axis === 'x' ? 'v' : String(otherValue)}, y: ${axis === 'y' ? 'v' : String(otherValue)} })`;
+    return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+${d}    async ${name}(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+${d}    async ${name}(time: number, value: number): Promise<void>;
+${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        const point = ${pointExpr};
+        if (isCommandEasing(a)) {
+            await this.command({ kind: '${kind}', easing: normalizeCommandEasing(a), startTime: b, endTime: c ?? b, start: { kind: 'vector2', value: point(d as number) }, end: { kind: 'vector2', value: point(e as number) } });
+        } else if (e !== undefined) {
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'vector2', value: point(c as number) }, end: { kind: 'vector2', value: point(d as number) } });
+        } else {
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: point(b as number) }, end: { kind: 'vector2', value: point(b as number) } });
+        }
     }`;
   };
   const simple = (signature: string, summary: string, body: string): string =>
@@ -963,10 +1013,16 @@ ${d}    async ${name}(a: number, b?: number): Promise<void> {
     scalar('moveX', 'moveX'),
     scalar('moveY', 'moveY'),
     scalar('scale', 'scale'),
+    scalar('scaleX', 'scale'),
+    scalar('scaleY', 'scale'),
     scalar('rotate', 'rotate'),
+    scalar('rotateX', 'rotate'),
+    scalar('rotateY', 'rotate'),
     scalar('fade', 'fade'),
     vector('move', 'move'),
     vector('scaleVec', 'scaleVec'),
+    axisVector('anchorX', 'anchor', 'x', 0),
+    axisVector('anchorY', 'anchor', 'y', 0),
     vector('anchor', 'anchor'),
     rgba('color', 'color'),
     rgba('colorHsb', 'colorHsb'),
@@ -977,6 +1033,46 @@ ${d}    async ${name}(a: number, b?: number): Promise<void> {
       'async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType): Promise<void>',
       'Adds a parameter command with an explicit parameter kind.',
       "        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: { kind: 'scalar', value: 1 }, end: { kind: 'scalar', value: 1 } });"
+    ),
+    simple(
+      'async positionXAt(time: number): Promise<number>',
+      'The sprite X position at `time`.',
+      '        return (await this.stateAt(time)).position.x;'
+    ),
+    simple(
+      'async positionYAt(time: number): Promise<number>',
+      'The sprite Y position at `time`.',
+      '        return (await this.stateAt(time)).position.y;'
+    ),
+    simple(
+      'async scaleXAt(time: number): Promise<number>',
+      'The sprite X scale at `time`.',
+      '        return (await this.stateAt(time)).scale.x;'
+    ),
+    simple(
+      'async scaleYAt(time: number): Promise<number>',
+      'The sprite Y scale at `time`.',
+      '        return (await this.stateAt(time)).scale.y;'
+    ),
+    simple(
+      'async rotationXAt(time: number): Promise<number>',
+      'The sprite rotation at `time` in radians.',
+      '        return (await this.stateAt(time)).rotation;'
+    ),
+    simple(
+      'async rotationYAt(time: number): Promise<number>',
+      'The sprite rotation at `time` in radians.',
+      '        return (await this.stateAt(time)).rotation;'
+    ),
+    simple(
+      'async anchorXAt(time: number): Promise<number>',
+      'The sprite X anchor offset at `time`.',
+      '        return (await this.stateAt(time)).anchor.x;'
+    ),
+    simple(
+      'async anchorYAt(time: number): Promise<number>',
+      'The sprite Y anchor offset at `time`.',
+      '        return (await this.stateAt(time)).anchor.y;'
     ),
     simple(
       `async positionAt(time: number): Promise<${point}>`,
@@ -1240,7 +1336,12 @@ function emitTypeScript(contract: Contract): void {
         `import { ${[...guards].sort().join(', ')} } from '${relativeSpecifier(baseDirSegments, ['client', 'options'])}';`
       );
     }
-    if (tag === 'Sprite' || tag === 'Group') {
+    const usesCommandEasing = operations.some(op =>
+      optionFor(contract, op)?.properties.some(
+        property => property.name === 'easing' && property.refs.includes('EasingValue')
+      )
+    );
+    if (tag === 'Sprite' || tag === 'Group' || usesCommandEasing) {
       baseImports.push(
         `import type { CommandEasing, CubicBezierEasingInput } from '${relativeSpecifier(baseDirSegments, ['client', 'options'])}';`
       );

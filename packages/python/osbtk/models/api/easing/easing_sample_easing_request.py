@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,7 +33,7 @@ class EasingSampleEasingRequest(BaseModel):
     Sample a named easing function into a list of evenly spaced values.
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sample count (default `8`).")
-    easing: Easing = Field(description="The easing function.")
+    easing: OsbEasing = Field(description="The easing function.")
     __properties: ClassVar[List[str]] = ["count", "easing"]
 
     model_config = ConfigDict(
@@ -46,7 +46,7 @@ class EasingSampleEasingRequest(BaseModel):
 
     def __init__(
         self,
-        easing: Easing = _MODEL_FIELD_UNSET,
+        easing: OsbEasing = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""

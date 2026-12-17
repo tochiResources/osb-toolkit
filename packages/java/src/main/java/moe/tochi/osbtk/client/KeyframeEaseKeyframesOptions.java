@@ -1,7 +1,10 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
@@ -22,7 +25,7 @@ public final class KeyframeEaseKeyframesOptions {
     /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The command kind for command-based transforms.
      */
@@ -43,7 +46,7 @@ public final class KeyframeEaseKeyframesOptions {
     /**
      * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
      */
-    public KeyframeEaseKeyframesOptions(Easing easing) {
+    public KeyframeEaseKeyframesOptions(EasingValue easing) {
         java.util.Objects.requireNonNull(easing, "easing");
         this.channel = null;
         this.commands = null;
@@ -55,7 +58,7 @@ public final class KeyframeEaseKeyframesOptions {
     /**
      * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
      */
-    public KeyframeEaseKeyframesOptions(Easing easing, Channel2d channel) {
+    public KeyframeEaseKeyframesOptions(EasingValue easing, Channel2d channel) {
         java.util.Objects.requireNonNull(easing, "easing");
         this.channel = channel;
         this.commands = null;
@@ -67,7 +70,7 @@ public final class KeyframeEaseKeyframesOptions {
     /**
      * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
      */
-    public KeyframeEaseKeyframesOptions(Easing easing, Channel2d channel, List<StoryboardCommand> commands) {
+    public KeyframeEaseKeyframesOptions(EasingValue easing, Channel2d channel, List<StoryboardCommand> commands) {
         java.util.Objects.requireNonNull(easing, "easing");
         this.channel = channel;
         this.commands = commands;
@@ -79,7 +82,7 @@ public final class KeyframeEaseKeyframesOptions {
     /**
      * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
      */
-    public KeyframeEaseKeyframesOptions(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+    public KeyframeEaseKeyframesOptions(EasingValue easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
         java.util.Objects.requireNonNull(easing, "easing");
         this.channel = channel;
         this.commands = commands;
@@ -91,7 +94,7 @@ public final class KeyframeEaseKeyframesOptions {
     /**
      * Creates options for `KeyframeEaseKeyframesOptions` with positional values.
      */
-    public KeyframeEaseKeyframesOptions(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) {
+    public KeyframeEaseKeyframesOptions(EasingValue easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) {
         java.util.Objects.requireNonNull(easing, "easing");
         this.channel = channel;
         this.commands = commands;
@@ -115,7 +118,7 @@ public final class KeyframeEaseKeyframesOptions {
     public static final class Builder {
         private Channel2d channel;
         private List<StoryboardCommand> commands;
-        private Easing easing;
+        private EasingValue easing;
         private StoryboardCommandKind kind;
         private Integer samples;
 
@@ -138,8 +141,32 @@ public final class KeyframeEaseKeyframesOptions {
         /**
          * The easing function.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(EasingValue value) {
             this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 

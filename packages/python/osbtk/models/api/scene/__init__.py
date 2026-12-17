@@ -4,10 +4,12 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "Camera2dConfigureRequest": "camera2d_configure_request",
     "Camera2dDistanceRequest": "camera2d_distance_request",
     "Camera2dRequest": "camera2d_request",
     "Camera2dStateRequest": "camera2d_state_request",
     "Camera2dTimeRequest": "camera2d_time_request",
+    "Camera3dConfigureRequest": "camera3d_configure_request",
     "Camera3dCreateRequest": "camera3d_create_request",
     "Camera3dDistanceRequest": "camera3d_distance_request",
     "Camera3dLinearizeZRequest": "camera3d_linearize_z_request",
@@ -20,6 +22,7 @@ _EXPORTS = {
     "Scene2dAddChildrenRequest": "scene2d_add_children_request",
     "Scene2dAddChildRequest": "scene2d_add_child_request",
     "Scene2dAddTimelineRequest": "scene2d_add_timeline_request",
+    "Scene2dConfigureRequest": "scene2d_configure_request",
     "Scene2dCreateNodeRequest": "scene2d_create_node_request",
     "Scene2dGenerateRequest": "scene2d_generate_request",
     "Scene2dRequest": "scene2d_request",
@@ -29,6 +32,7 @@ _EXPORTS = {
     "Scene3dAddChildrenRequest": "scene3d_add_children_request",
     "Scene3dAddChildRequest": "scene3d_add_child_request",
     "Scene3dAddTimelineRequest": "scene3d_add_timeline_request",
+    "Scene3dConfigureRequest": "scene3d_configure_request",
     "Scene3dGenerateRequest": "scene3d_generate_request",
     "Scene3dRequest": "scene3d_request",
     "Scene3dStateRequest": "scene3d_state_request",

@@ -21,7 +21,7 @@ pub struct ChannelKeyframe {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub easing: Option<Option<models::Easing>>,
+    pub easing: Option<Option<models::OsbEasing>>,
     /// The keyframe time in milliseconds.
     #[serde(rename = "time")]
     pub time: f64,

@@ -9,7 +9,9 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::enums::{ChannelAxis, ColorApplyOp, ColorSpace, Easing, FlattenMode, OsbOrigin};
+use crate::enums::{
+    ChannelAxis, ColorApplyOp, ColorSpace, EasingValue, FlattenMode, OsbEasing, OsbOrigin,
+};
 use crate::math::{Color4, Vector2, Vector3, Vector4};
 use crate::scene_ops::TimeRangeResult;
 use crate::storyboard::{StoryboardCommand, StoryboardCommandKind};
@@ -56,14 +58,14 @@ pub struct EasingSegment {
     pub to: f64,
     /// The easing applied inside the segment.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub easing: Option<Easing>,
+    pub easing: Option<OsbEasing>,
 }
 /// Evaluate an easing over a subrange by remapping normalized time before applying it.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingStretchEasingRequest {
     /// The easing function.
-    pub easing: Easing,
+    pub easing: OsbEasing,
     /// The normalized time.
     pub t: f64,
     /// The remap range start.
@@ -77,7 +79,7 @@ pub struct EasingStretchEasingRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingAmplifyEasingRequest {
     /// The easing function.
-    pub easing: Easing,
+    pub easing: OsbEasing,
     /// The normalized time.
     pub t: f64,
     /// The amplification amount.
@@ -89,7 +91,7 @@ pub struct EasingAmplifyEasingRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingReverseEasingRequest {
     /// The easing function.
-    pub easing: Easing,
+    pub easing: OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
@@ -99,7 +101,7 @@ pub struct EasingReverseEasingRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingMirrorEasingRequest {
     /// The easing function.
-    pub easing: Easing,
+    pub easing: OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
@@ -109,7 +111,7 @@ pub struct EasingMirrorEasingRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingPingPongEasingRequest {
     /// The easing function.
-    pub easing: Easing,
+    pub easing: OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
@@ -119,7 +121,7 @@ pub struct EasingPingPongEasingRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingRepeatEasingRequest {
     /// The easing function.
-    pub easing: Easing,
+    pub easing: OsbEasing,
     /// The normalized time.
     pub t: f64,
     /// The repeat count (default `2`).
@@ -132,9 +134,9 @@ pub struct EasingRepeatEasingRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingComposeEasingRequest {
     /// The outer easing.
-    pub outer: Easing,
+    pub outer: OsbEasing,
     /// The inner easing.
-    pub inner: Easing,
+    pub inner: OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
@@ -144,9 +146,9 @@ pub struct EasingComposeEasingRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingBlendEasingRequest {
     /// The first easing.
-    pub a: Easing,
+    pub a: OsbEasing,
     /// The second easing.
-    pub b: Easing,
+    pub b: OsbEasing,
     /// The normalized time.
     pub t: f64,
     /// The blend amount (default `0.5`).
@@ -194,7 +196,7 @@ pub struct EasingAmplifyBezierRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingSampleEasingRequest {
     /// The easing function.
-    pub easing: Easing,
+    pub easing: OsbEasing,
     /// The sample count (default `8`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub count: Option<usize>,
@@ -925,7 +927,7 @@ pub struct CommandSetEasingRequest {
     /// The input commands.
     pub commands: Vec<StoryboardCommand>,
     /// The easing function.
-    pub easing: Easing,
+    pub easing: EasingValue,
 }
 
 /// Re-ease command spans using the requested easing function.
@@ -937,7 +939,7 @@ pub struct CommandApplyEasingRequest {
     /// The command kind.
     pub kind: StoryboardCommandKind,
     /// The easing function.
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The sample count.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub samples: Option<usize>,
@@ -1466,7 +1468,7 @@ pub struct KeyframeEaseKeyframesRequest {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub kind: Option<StoryboardCommandKind>,
     /// The easing function.
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The sample count.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub samples: Option<usize>,

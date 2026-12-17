@@ -22,7 +22,7 @@ import moe.tochi.osbtk.model.CommandSelectCommandsRequest;
 import moe.tochi.osbtk.model.CommandSetEasingRequest;
 import moe.tochi.osbtk.model.CommandShiftCommandsRequest;
 import moe.tochi.osbtk.model.CommandSplitCommandsRequest;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.StoryboardCommand;
@@ -202,7 +202,33 @@ public abstract class Command {
      *
      * @return The command list re-eased across the requested spans
      */
-    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.OsbEasing easing, StoryboardCommandKind kind) throws ApiException {
+        return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).build());
+    }
+
+    /**
+     * Re-ease command spans using the requested easing function.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     * @param kind The command kind.
+     *
+     * @return The command list re-eased across the requested spans
+     */
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.CubicBezierEasing easing, StoryboardCommandKind kind) throws ApiException {
+        return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).build());
+    }
+
+    /**
+     * Re-ease command spans using the requested easing function.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     * @param kind The command kind.
+     *
+     * @return The command list re-eased across the requested spans
+     */
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.Easing easing, StoryboardCommandKind kind) throws ApiException {
         return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).build());
     }
 
@@ -216,7 +242,35 @@ public abstract class Command {
      *
      * @return The command list re-eased across the requested spans
      */
-    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind, Integer samples) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.OsbEasing easing, StoryboardCommandKind kind, Integer samples) throws ApiException {
+        return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).samples(samples).build());
+    }
+
+    /**
+     * Re-ease command spans using the requested easing function.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     * @param kind The command kind.
+     * @param samples The sample count.
+     *
+     * @return The command list re-eased across the requested spans
+     */
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.CubicBezierEasing easing, StoryboardCommandKind kind, Integer samples) throws ApiException {
+        return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).samples(samples).build());
+    }
+
+    /**
+     * Re-ease command spans using the requested easing function.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     * @param kind The command kind.
+     * @param samples The sample count.
+     *
+     * @return The command list re-eased across the requested spans
+     */
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.Easing easing, StoryboardCommandKind kind, Integer samples) throws ApiException {
         return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).samples(samples).build());
     }
 
@@ -856,7 +910,31 @@ public abstract class Command {
      *
      * @return The command list with the easing updated
      */
-    public static List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(List<StoryboardCommand> commands, Easing easing) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        return setEasing(CommandSetEasingOptions.builder().commands(commands).easing(easing).build());
+    }
+
+    /**
+     * Set the easing function on every command in the set.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     *
+     * @return The command list with the easing updated
+     */
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        return setEasing(CommandSetEasingOptions.builder().commands(commands).easing(easing).build());
+    }
+
+    /**
+     * Set the easing function on every command in the set.
+     *
+     * @param commands The input commands.
+     * @param easing The easing function.
+     *
+     * @return The command list with the easing updated
+     */
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(List<StoryboardCommand> commands, moe.tochi.osbtk.model.Easing easing) throws ApiException {
         return setEasing(CommandSetEasingOptions.builder().commands(commands).easing(easing).build());
     }
 

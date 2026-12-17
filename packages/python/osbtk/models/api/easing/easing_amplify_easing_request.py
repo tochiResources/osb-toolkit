@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +32,7 @@ class EasingAmplifyEasingRequest(BaseModel):
     Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
     """ # noqa: E501
     amount: Union[StrictFloat, StrictInt] = Field(description="The amplification amount.")
-    easing: Easing = Field(description="The easing function.")
+    easing: OsbEasing = Field(description="The easing function.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")
     __properties: ClassVar[List[str]] = ["amount", "easing", "t"]
 
@@ -47,7 +47,7 @@ class EasingAmplifyEasingRequest(BaseModel):
     def __init__(
         self,
         amount: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        easing: Easing = _MODEL_FIELD_UNSET,
+        easing: OsbEasing = _MODEL_FIELD_UNSET,
         t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:

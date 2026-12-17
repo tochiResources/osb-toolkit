@@ -54,7 +54,7 @@ func main() {
 		}
 		animationSprite := sb.Sprite(animationInfo.Layer, animationInfo.Sprite)
 		if _, err := animationSprite.Command(ctx, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 1000, Easing: osb.EASING_NONE,
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 1000, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start: shared.Ptr(shared.ScalarCommandValue(0)),
 			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		}); err != nil {

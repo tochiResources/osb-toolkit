@@ -14,17 +14,9 @@ use serde::{Deserialize, Serialize};
 /// Node3dOrientationRequest : An orientation command request for a 3D node using quaternion interpolation.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node3dOrientationRequest {
-    /// An optional cubic-bezier easing.
-    #[serde(
-        rename = "cubicBezier",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
     /// The easing function.
     #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
+    pub easing: Option<Box<models::EasingValue>>,
     /// The ending orientation quaternion.
     #[serde(rename = "end", skip_serializing_if = "Option::is_none")]
     pub end: Option<Box<models::Vector4>>,
@@ -54,7 +46,6 @@ impl Node3dOrientationRequest {
     /// An orientation command request for a 3D node using quaternion interpolation.
     pub fn new() -> Node3dOrientationRequest {
         Node3dOrientationRequest {
-            cubic_bezier: None,
             easing: None,
             end: None,
             end_time: None,

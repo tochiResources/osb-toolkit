@@ -137,9 +137,6 @@ func (c easingBase) ComposeEasing(ctx context.Context, options osbClient.EasingC
 // returns: The eased value at `t` for the named or cubic-bezier easing
 func (c easingBase) EasingValue(ctx context.Context, options osbClient.EasingValueOptions) (float64, *http.Response, error) {
 	body := osb.NewEasingValueRequest(options.T)
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}

@@ -41,7 +41,7 @@ import moe.tochi.osbtk.model.CurveKind;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.FftRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HitObjectKind;
@@ -245,8 +245,8 @@ class OsbTKSdkScenesTest {
                         "timeline.durationOf", Map.<String, Object>of("timeline", timeline));
         assertEquals(300.0, ((Number) duration).doubleValue(), 1e-6);
 
-        assertEquals(0.0, osb.Helpers.amplifyEasing(Easing.IN_QUAD, 0.5, 2.0), 1e-6);
-        assertEquals(5, osb.Helpers.sampleEasing(Easing.IN_QUAD, 5).size());
+        assertEquals(0.0, osb.Helpers.amplifyEasing(OsbEasing.IN_QUAD, 0.5, 2.0), 1e-6);
+        assertEquals(5, osb.Helpers.sampleEasing(OsbEasing.IN_QUAD, 5).size());
 
         var scene =
                 Map.<String, Object>of(
@@ -267,7 +267,7 @@ class OsbTKSdkScenesTest {
                                                         100.0,
                                                         "value",
                                                         List.of(100.0, 0.0, 0.0))))));
-        var eased = osb.Helpers.applyEasingToScene(scene, Easing.IN_QUAD, 4);
+        var eased = osb.Helpers.applyEasingToScene(scene, OsbEasing.IN_QUAD, 4);
         assertNotNull(eased);
         var retimed = osb.Helpers.retimeScene(eased, 2.0, 0.0);
         assertNotNull(retimed);

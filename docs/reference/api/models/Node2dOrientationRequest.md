@@ -5,8 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **cubicBezier** | [**CubicBezierEasing**](CubicBezierEasing.md) | An optional cubic-bezier easing. | [optional] [default to null] |
-| **easing** | [**Easing**](Easing.md) | The easing function. | [optional] [default to null] |
+| **easing** | [**EasingValue**](EasingValue.md) | The easing function. | [optional] [default to null] |
 | **end** | [**Vector4**](Vector4.md) | The ending orientation quaternion. | [optional] [default to null] |
 | **endTime** | **Double** | The command end time in milliseconds. | [optional] [default to null] |
 | **lockedAxes** | [**List**](ChannelAxis.md) | The axes locked during quaternion interpolation. | [optional] [default to null] |

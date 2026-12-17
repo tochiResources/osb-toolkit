@@ -50,17 +50,17 @@ func main() {
 			panic(err)
 		}
 		command(backdrop, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 800, Easing: osb.EASING_OUT_QUAD,
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 800, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
 			Start: shared.Ptr(shared.ScalarCommandValue(0)),
 			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		command(backdrop, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 4000, Easing: osb.EASING_OUT_SINE,
+			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 4000, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_SINE),
 			Start: shared.Ptr(shared.ScalarCommandValue(1.05)),
 			End:   shared.Ptr(shared.ScalarCommandValue(1.0)),
 		})
 		command(backdrop, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 4000, Easing: osb.EASING_OUT_QUAD,
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 4000, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
 			Start: shared.Ptr(shared.VectorCommandValue(320, 245)),
 			End:   shared.Ptr(shared.VectorCommandValue(320, 235)),
 		})
@@ -78,17 +78,17 @@ func main() {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 500, EndTime: 1200, Easing: osb.EASING_OUT_BACK,
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 500, EndTime: 1200, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_BACK),
 			Start: shared.Ptr(shared.ScalarCommandValue(0)),
 			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		command(title, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_SCALE_VEC, StartTime: 0, EndTime: 0, Easing: osb.EASING_NONE,
+			Kind: osb.COMMANDREQUESTKIND_SCALE_VEC, StartTime: 0, EndTime: 0, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start: shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
 			End:   shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
 		})
 		command(title, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_ANCHOR, StartTime: 500, EndTime: 1200, Easing: osb.EASING_OUT_QUAD,
+			Kind: osb.COMMANDREQUESTKIND_ANCHOR, StartTime: 500, EndTime: 1200, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
 			Start: shared.Ptr(shared.VectorCommandValue(0, 0)),
 			End:   shared.Ptr(shared.VectorCommandValue(12, 6)),
 		})
@@ -97,12 +97,12 @@ func main() {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 250, Easing: osb.EASING_OUT_QUAD,
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 250, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
 			Start: shared.Ptr(shared.ScalarCommandValue(1)),
 			End:   shared.Ptr(shared.ScalarCommandValue(0.35)),
 		})
 		command(title, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 250, EndTime: 500, Easing: osb.EASING_IN_QUAD,
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 250, EndTime: 500, Easing: osb.OsbEasingValue(osb.OSBEASING_IN_QUAD),
 			Start: shared.Ptr(shared.ScalarCommandValue(0.35)),
 			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
@@ -116,12 +116,12 @@ func main() {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 150, Easing: osb.EASING_NONE,
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 150, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start: shared.Ptr(shared.ScalarCommandValue(1)),
 			End:   shared.Ptr(shared.ScalarCommandValue(0)),
 		})
 		command(title, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 150, EndTime: 300, Easing: osb.EASING_NONE,
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 150, EndTime: 300, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start: shared.Ptr(shared.ScalarCommandValue(0)),
 			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
@@ -146,17 +146,17 @@ func main() {
 		}
 		particleRuntime := sb.Sprite(particleInfo.Layer, particleInfo.Sprite)
 		command(particleRuntime, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 3000, Easing: osb.EASING_OUT_EXPO,
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 3000, Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_EXPO),
 			Start: shared.Ptr(shared.VectorCommandValue(160, 320)),
 			End:   shared.Ptr(shared.VectorCommandValue(500, 120)),
 		})
 		command(particleRuntime, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 3000, Easing: osb.EASING_IN_QUAD,
+			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 3000, Easing: osb.OsbEasingValue(osb.OSBEASING_IN_QUAD),
 			Start: shared.Ptr(shared.ScalarCommandValue(1)),
 			End:   shared.Ptr(shared.ScalarCommandValue(0)),
 		})
 		command(particleRuntime, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_ADDITIVE, StartTime: 0, EndTime: 3000, Easing: osb.EASING_NONE,
+			Kind: osb.COMMANDREQUESTKIND_ADDITIVE, StartTime: 0, EndTime: 3000, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start: shared.Ptr(shared.ScalarCommandValue(1)),
 			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
@@ -178,7 +178,7 @@ func main() {
 			Kind:       osb.COMMANDREQUESTKIND_ROTATE,
 			StartTime:  0,
 			EndTime:    1500,
-			Easing:     osb.EASING_NONE,
+			Easing:     osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start: shared.Ptr(shared.ScalarCommandValue(0)),
 			End:   shared.Ptr(shared.ScalarCommandValue(0.35)),
 		}); err != nil {
@@ -202,10 +202,10 @@ func main() {
 			panic(err)
 		}
 		command(accent, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1500, Easing: osb.EASING_NONE,
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1500, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start:  shared.Ptr(shared.VectorCommandValue(320, 360)),
 			End:    shared.Ptr(shared.VectorCommandValue(320, 300)),
-			CubicBezier: osb.NewCubicBezierEasing(0.42, 0, 0.58, 1),
+			Easing: osb.CubicBezierEasingValue(0.42, 0, 0.58, 1),
 		})
 
 		storyboard, _, err := sb.Storyboard(ctx)

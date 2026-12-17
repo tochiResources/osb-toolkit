@@ -24,7 +24,7 @@ pub struct Object3dAdditiveRequest {
     pub additive: Option<Option<bool>>,
     /// The easing function.
     #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
+    pub easing: Option<Box<models::EasingValue>>,
     /// The command end time in milliseconds.
     #[serde(rename = "endTime", skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,

@@ -96,9 +96,9 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d triangle&#39;s state and geometry and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="triangle2dConfigureRequest"></param>
         /// <returns>Triangle2dInfo</returns>
-        Triangle2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest);
+        Triangle2dInfo Configure(Triangle2dConfigureRequest triangle2dConfigureRequest);
 
         /// <summary>
         /// Configure the 2d triangle&#39;s state and geometry and return its information.
@@ -107,7 +107,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d triangle&#39;s state and geometry and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="triangle2dConfigureRequest"></param>
         /// <returns>ApiResponse of Triangle2dInfo</returns>
         /// <summary>
         /// Return the 2d triangle&#39;s depth-of-field fallback information at a time.
@@ -270,26 +270,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <returns>ApiResponse of Vector2Result</returns>
         /// <summary>
-        /// Update the 2d triangle&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d triangle&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>Triangle2dInfo</returns>
-        Triangle2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest);
-
-        /// <summary>
-        /// Update the 2d triangle&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d triangle&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>ApiResponse of Triangle2dInfo</returns>
-        /// <summary>
         /// Sample the 2d triangle&#39;s full sprite and triangle state at a time.
         /// </summary>
         /// <remarks>
@@ -411,10 +391,10 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d triangle&#39;s state and geometry and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="triangle2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Triangle2dInfo</returns>
-        System.Threading.Tasks.Task<Triangle2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Triangle2dInfo> ConfigureAsync(Triangle2dConfigureRequest triangle2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Configure the 2d triangle&#39;s state and geometry and return its information.
@@ -423,7 +403,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d triangle&#39;s state and geometry and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="triangle2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Triangle2dInfo)</returns>
         /// <summary>
@@ -602,28 +582,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2Result)</returns>
-        /// <summary>
-        /// Update the 2d triangle&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d triangle&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Triangle2dInfo</returns>
-        System.Threading.Tasks.Task<Triangle2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Update the 2d triangle&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d triangle&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Triangle2dInfo)</returns>
         /// <summary>
         /// Sample the 2d triangle&#39;s full sprite and triangle state at a time.
         /// </summary>
@@ -1236,11 +1194,11 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d triangle&#39;s state and geometry and return its information. Configure the 2d triangle&#39;s state and geometry and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="triangle2dConfigureRequest"></param>
         /// <returns>Triangle2dInfo</returns>
-        public Triangle2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest)
+        public Triangle2dInfo Configure(Triangle2dConfigureRequest triangle2dConfigureRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> localVarResponse = _ConfigureWithHttpInfo(object2dConfigureRequest);
+            tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> localVarResponse = _ConfigureWithHttpInfo(triangle2dConfigureRequest);
             return localVarResponse.Data;
         }
 
@@ -1248,13 +1206,13 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d triangle&#39;s state and geometry and return its information. Configure the 2d triangle&#39;s state and geometry and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="triangle2dConfigureRequest"></param>
         /// <returns>ApiResponse of Triangle2dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> _ConfigureWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> _ConfigureWithHttpInfo(Triangle2dConfigureRequest triangle2dConfigureRequest)
         {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Triangle2dAPI->Configure");
+            // verify the required parameter 'triangle2dConfigureRequest' is set
+            if (triangle2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'triangle2dConfigureRequest' when calling Triangle2dAPI->Configure");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1273,7 +1231,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object2dConfigureRequest;
+            localVarRequestOptions.Data = triangle2dConfigureRequest;
 
 
             // make the HTTP request
@@ -1292,12 +1250,12 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d triangle&#39;s state and geometry and return its information. Configure the 2d triangle&#39;s state and geometry and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="triangle2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Triangle2dInfo</returns>
-        public async System.Threading.Tasks.Task<Triangle2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Triangle2dInfo> ConfigureAsync(Triangle2dConfigureRequest triangle2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(triangle2dConfigureRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1305,14 +1263,14 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d triangle&#39;s state and geometry and return its information. Configure the 2d triangle&#39;s state and geometry and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="triangle2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Triangle2dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo>> _ConfigureWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo>> _ConfigureWithHttpInfoAsync(Triangle2dConfigureRequest triangle2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Triangle2dAPI->Configure");
+            // verify the required parameter 'triangle2dConfigureRequest' is set
+            if (triangle2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'triangle2dConfigureRequest' when calling Triangle2dAPI->Configure");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1333,7 +1291,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object2dConfigureRequest;
+            localVarRequestOptions.Data = triangle2dConfigureRequest;
 
 
             // make the HTTP request
@@ -2279,123 +2237,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2d triangle&#39;s initial state and return its information. Update the 2d triangle&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>Triangle2dInfo</returns>
-        public Triangle2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> localVarResponse = _SetInitialStateWithHttpInfo(object2dConfigureRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2d triangle&#39;s initial state and return its information. Update the 2d triangle&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>ApiResponse of Triangle2dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> _SetInitialStateWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
-        {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Triangle2dAPI->SetInitialState");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object2dConfigureRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Triangle2dInfo>("/runtime/Triangle2d.setInitialState", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2d triangle&#39;s initial state and return its information. Update the 2d triangle&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Triangle2dInfo</returns>
-        public async System.Threading.Tasks.Task<Triangle2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo> localVarResponse = await _SetInitialStateWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2d triangle&#39;s initial state and return its information. Update the 2d triangle&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Triangle2dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Triangle2dInfo>> _SetInitialStateWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Triangle2dAPI->SetInitialState");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object2dConfigureRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Triangle2dInfo>("/runtime/Triangle2d.setInitialState", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

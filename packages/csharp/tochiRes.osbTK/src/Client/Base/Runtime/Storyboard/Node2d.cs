@@ -35,72 +35,59 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append an additive-blend parameter command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier) =>
-        this.Additive(new Node2dParameterCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Additive(Model.EasingValue Easing) =>
+        this.Additive(new Node2dParameterCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append an additive-blend parameter command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Additive(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.Additive(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.Additive(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter) =>
-        this.Additive(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start) =>
-        this.Additive(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append an additive-blend parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Additive(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start, double StartTime) =>
-        this.Additive(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void Additive(Model.EasingValue Easing, double StartTime) =>
+        this.Additive(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an additive-blend parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Additive(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Additive(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an additive-blend parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    public void Additive(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter) =>
+        this.Additive(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter });
+
+    /// <summary>
+    /// Append an additive-blend parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    public void Additive(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start) =>
+        this.Additive(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start });
+
+    /// <summary>
+    /// Append an additive-blend parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    /// <param name="End">The ending scalar amount.</param>
+    public void Additive(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start, double End) =>
+        this.Additive(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start, End = End });
 
     /// <summary>
     /// Append an additive-blend parameter command to the 2d node.
@@ -108,7 +95,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A parameter command request for a 2D node.</param>
     public void Additive(Node2dParameterCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Additive(new Model.Node2dParameterCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Additive(new Model.Node2dParameterCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -120,59 +107,47 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append an anchor command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier) =>
-        this.Anchor(new Node2dVectorCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Anchor(Model.EasingValue Easing) =>
+        this.Anchor(new Node2dVectorCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append an anchor command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Anchor(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append an anchor command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End) =>
-        this.Anchor(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append an anchor command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime) =>
-        this.Anchor(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append an anchor command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime, Model.Vector2 Start) =>
-        this.Anchor(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append an anchor command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Anchor(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime, Model.Vector2 Start, double StartTime) =>
-        this.Anchor(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Anchor(Model.EasingValue Easing, double StartTime) =>
+        this.Anchor(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Anchor(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Anchor(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    public void Anchor(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector2 Start) =>
+        this.Anchor(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    /// <param name="End">The ending vector value.</param>
+    public void Anchor(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector2 Start, Model.Vector2 End) =>
+        this.Anchor(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append an anchor command to the 2d node.
@@ -180,7 +155,127 @@ public abstract class Node2d : Object2d
     /// <param name="options">A vector command request for a 2D node.</param>
     public void Anchor(Node2dVectorCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Anchor(new Model.Node2dVectorCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Anchor(new Model.Node2dVectorCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 2d node.
+    /// </summary>
+    public void AnchorX() =>
+        this.AnchorX(new Node2dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    public void AnchorX(Model.EasingValue Easing) =>
+        this.AnchorX(new Node2dScalarCommandOptions { Easing = Easing });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void AnchorX(Model.EasingValue Easing, double StartTime) =>
+        this.AnchorX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void AnchorX(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.AnchorX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void AnchorX(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.AnchorX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void AnchorX(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.AnchorX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Append an X-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 2D node.</param>
+    public void AnchorX(Node2dScalarCommandOptions options)
+    {
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorX(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 2d node.
+    /// </summary>
+    public void AnchorY() =>
+        this.AnchorY(new Node2dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    public void AnchorY(Model.EasingValue Easing) =>
+        this.AnchorY(new Node2dScalarCommandOptions { Easing = Easing });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void AnchorY(Model.EasingValue Easing, double StartTime) =>
+        this.AnchorY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void AnchorY(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.AnchorY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void AnchorY(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.AnchorY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void AnchorY(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.AnchorY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Append a Y-axis anchor command to the 2d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 2D node.</param>
+    public void AnchorY(Node2dScalarCommandOptions options)
+    {
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorY(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -296,86 +391,72 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a transform command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier) =>
-        this.Command(new Node2dCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Command(Model.EasingValue Easing) =>
+        this.Command(new Node2dCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a transform command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Command(new Node2dCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End) =>
-        this.Command(new Node2dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime) =>
-        this.Command(new Node2dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Kind">The command kind.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime, Model.StoryboardCommandKind Kind) =>
-        this.Command(new Node2dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Kind = Kind });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Kind">The command kind.</param>
-    /// <param name="Parameter">The parameter kind for a parameter command.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime, Model.StoryboardCommandKind Kind, Model.ParameterType? Parameter) =>
-        this.Command(new Node2dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Kind = Kind, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Kind">The command kind.</param>
-    /// <param name="Parameter">The parameter kind for a parameter command.</param>
-    /// <param name="Start">The command's start value payload.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime, Model.StoryboardCommandKind Kind, Model.ParameterType? Parameter, Model.CommandValue Start) =>
-        this.Command(new Node2dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Kind = Kind, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The command's end value payload.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Kind">The command kind.</param>
-    /// <param name="Parameter">The parameter kind for a parameter command.</param>
-    /// <param name="Start">The command's start value payload.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Command(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.CommandValue End, double EndTime, Model.StoryboardCommandKind Kind, Model.ParameterType? Parameter, Model.CommandValue Start, double StartTime) =>
-        this.Command(new Node2dCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Kind = Kind, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void Command(Model.EasingValue Easing, double StartTime) =>
+        this.Command(new Node2dCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a transform command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Command(new Node2dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a transform command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The command's start value payload.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime, Model.CommandValue Start) =>
+        this.Command(new Node2dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a transform command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The command's start value payload.</param>
+    /// <param name="End">The command's end value payload.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime, Model.CommandValue Start, Model.CommandValue End) =>
+        this.Command(new Node2dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Append a transform command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The command's start value payload.</param>
+    /// <param name="End">The command's end value payload.</param>
+    /// <param name="Parameter">The parameter kind for a parameter command.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter) =>
+        this.Command(new Node2dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Parameter = Parameter });
+
+    /// <summary>
+    /// Append a transform command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The command's start value payload.</param>
+    /// <param name="End">The command's end value payload.</param>
+    /// <param name="Parameter">The parameter kind for a parameter command.</param>
+    /// <param name="Kind">The command kind.</param>
+    public void Command(Model.EasingValue Easing, double StartTime, double EndTime, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter, Model.StoryboardCommandKind Kind) =>
+        this.Command(new Node2dCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Parameter = Parameter, Kind = Kind });
 
     /// <summary>
     /// Append a transform command to the 2d node.
@@ -383,7 +464,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A 2D node command request (also used by scene-embedded nodes).</param>
     public void Command(Node2dCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Command(new Model.Node2dCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.Kind, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Command(new Model.Node2dCommandRequest(options.Easing, options.End, options.EndTime, options.Kind, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -401,9 +482,9 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Configure the 2d node's state and flags and return its information.
     /// </summary>
-    /// <param name="options">Update a 2D object's initial state and flags.</param>
+    /// <param name="options">Update a 2D node's state and flags.</param>
     /// <returns>Configure the 2d node's state and flags and return its information.</returns>
-    public new Model.Node2dInfo Configure(Object2dConfigureOptions options) => (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Object2dConfigureRequest(options.Additive, options.Anchor, options.BitmapSize, options.Color, options.CommandSplitThreshold, options.DofDisabled, options.DofLevel, options.End, options.Exclude, options.Faces, options.FlipH, options.FlipV, options.Layer, options.LodDisabled, options.LodLevel, options.Materials, options.Name, BindModel<Model.Object2d>(this.RawValue), options.Opacity, options.Origin, options.Points, options.Position, options.Rotation, options.Scale, options.Start, options.TexturePath, options.Thickness, options.Vertices));
+    public Model.Node2dInfo Configure(Node2dConfigureOptions options) => (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Node2dConfigureRequest(options.Anchor, options.CommandSplitThreshold, options.DofDisabled, options.DofLevel, options.Exclude, options.FlipH, options.FlipV, options.Layer, options.LodDisabled, options.LodLevel, options.Name, BindModel<Model.Object2d>(this.RawValue), options.Opacity, options.Origin, options.Position, options.Rotation, options.Scale));
 
     /// <summary>
     /// Close the most recent loop or trigger command group on the 2d node.
@@ -422,72 +503,59 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a horizontal-flip parameter command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier) =>
-        this.FlipH(new Node2dParameterCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void FlipH(Model.EasingValue Easing) =>
+        this.FlipH(new Node2dParameterCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a horizontal-flip parameter command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.FlipH(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.FlipH(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.FlipH(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter) =>
-        this.FlipH(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start) =>
-        this.FlipH(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append a horizontal-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void FlipH(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start, double StartTime) =>
-        this.FlipH(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void FlipH(Model.EasingValue Easing, double StartTime) =>
+        this.FlipH(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a horizontal-flip parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void FlipH(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.FlipH(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a horizontal-flip parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    public void FlipH(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter) =>
+        this.FlipH(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter });
+
+    /// <summary>
+    /// Append a horizontal-flip parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    public void FlipH(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start) =>
+        this.FlipH(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start });
+
+    /// <summary>
+    /// Append a horizontal-flip parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    /// <param name="End">The ending scalar amount.</param>
+    public void FlipH(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start, double End) =>
+        this.FlipH(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start, End = End });
 
     /// <summary>
     /// Append a horizontal-flip parameter command to the 2d node.
@@ -495,7 +563,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A parameter command request for a 2D node.</param>
     public void FlipH(Node2dParameterCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipH(new Model.Node2dParameterCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipH(new Model.Node2dParameterCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -507,72 +575,59 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a vertical-flip parameter command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier) =>
-        this.FlipV(new Node2dParameterCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void FlipV(Model.EasingValue Easing) =>
+        this.FlipV(new Node2dParameterCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a vertical-flip parameter command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.FlipV(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.FlipV(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.FlipV(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter) =>
-        this.FlipV(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start) =>
-        this.FlipV(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append a vertical-flip parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void FlipV(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start, double StartTime) =>
-        this.FlipV(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void FlipV(Model.EasingValue Easing, double StartTime) =>
+        this.FlipV(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a vertical-flip parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void FlipV(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.FlipV(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a vertical-flip parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    public void FlipV(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter) =>
+        this.FlipV(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter });
+
+    /// <summary>
+    /// Append a vertical-flip parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    public void FlipV(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start) =>
+        this.FlipV(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start });
+
+    /// <summary>
+    /// Append a vertical-flip parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    /// <param name="End">The ending scalar amount.</param>
+    public void FlipV(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start, double End) =>
+        this.FlipV(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start, End = End });
 
     /// <summary>
     /// Append a vertical-flip parameter command to the 2d node.
@@ -580,7 +635,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A parameter command request for a 2D node.</param>
     public void FlipV(Node2dParameterCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipV(new Model.Node2dParameterCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FlipV(new Model.Node2dParameterCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -635,59 +690,47 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a move command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier) =>
-        this.Move(new Node2dVectorCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Move(Model.EasingValue Easing) =>
+        this.Move(new Node2dVectorCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a move command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Move(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End) =>
-        this.Move(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime) =>
-        this.Move(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime, Model.Vector2 Start) =>
-        this.Move(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Move(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime, Model.Vector2 Start, double StartTime) =>
-        this.Move(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Move(Model.EasingValue Easing, double StartTime) =>
+        this.Move(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Move(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Move(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    public void Move(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector2 Start) =>
+        this.Move(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    /// <param name="End">The ending vector value.</param>
+    public void Move(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector2 Start, Model.Vector2 End) =>
+        this.Move(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a move command to the 2d node.
@@ -695,7 +738,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A vector command request for a 2D node.</param>
     public void Move(Node2dVectorCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Move(new Model.Node2dVectorCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Move(new Model.Node2dVectorCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -707,59 +750,47 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a horizontal move command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier) =>
-        this.MoveX(new Node2dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void MoveX(Model.EasingValue Easing) =>
+        this.MoveX(new Node2dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a horizontal move command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.MoveX(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a horizontal move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.MoveX(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a horizontal move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.MoveX(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a horizontal move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.MoveX(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a horizontal move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void MoveX(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.MoveX(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void MoveX(Model.EasingValue Easing, double StartTime) =>
+        this.MoveX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a horizontal move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void MoveX(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.MoveX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a horizontal move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void MoveX(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.MoveX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a horizontal move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void MoveX(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.MoveX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a horizontal move command to the 2d node.
@@ -767,7 +798,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A scalar command request for a 2D node.</param>
     public void MoveX(Node2dScalarCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveX(new Model.Node2dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveX(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -779,59 +810,47 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a vertical move command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier) =>
-        this.MoveY(new Node2dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void MoveY(Model.EasingValue Easing) =>
+        this.MoveY(new Node2dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a vertical move command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.MoveY(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a vertical move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.MoveY(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a vertical move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.MoveY(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a vertical move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.MoveY(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a vertical move command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void MoveY(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.MoveY(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void MoveY(Model.EasingValue Easing, double StartTime) =>
+        this.MoveY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a vertical move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void MoveY(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.MoveY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a vertical move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void MoveY(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.MoveY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a vertical move command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void MoveY(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.MoveY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a vertical move command to the 2d node.
@@ -839,7 +858,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A scalar command request for a 2D node.</param>
     public void MoveY(Node2dScalarCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveY(new Model.Node2dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).MoveY(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -851,72 +870,59 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a quaternion orientation command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier) =>
-        this.Orientation(new Node2dOrientationOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Orientation(Model.EasingValue Easing) =>
+        this.Orientation(new Node2dOrientationOptions { Easing = Easing });
 
     /// <summary>
     /// Append a quaternion orientation command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Orientation(new Node2dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End) =>
-        this.Orientation(new Node2dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End, double EndTime) =>
-        this.Orientation(new Node2dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="LockedAxes">The axes locked during quaternion interpolation.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End, double EndTime, List<Model.ChannelAxis> LockedAxes) =>
-        this.Orientation(new Node2dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, LockedAxes = LockedAxes });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="LockedAxes">The axes locked during quaternion interpolation.</param>
-    /// <param name="Start">The starting orientation quaternion.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End, double EndTime, List<Model.ChannelAxis> LockedAxes, Model.Vector4 Start) =>
-        this.Orientation(new Node2dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, LockedAxes = LockedAxes, Start = Start });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending orientation quaternion.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="LockedAxes">The axes locked during quaternion interpolation.</param>
-    /// <param name="Start">The starting orientation quaternion.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Orientation(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector4 End, double EndTime, List<Model.ChannelAxis> LockedAxes, Model.Vector4 Start, double StartTime) =>
-        this.Orientation(new Node2dOrientationOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, LockedAxes = LockedAxes, Start = Start, StartTime = StartTime });
+    public void Orientation(Model.EasingValue Easing, double StartTime) =>
+        this.Orientation(new Node2dOrientationOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a quaternion orientation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Orientation(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Orientation(new Node2dOrientationOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a quaternion orientation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting orientation quaternion.</param>
+    public void Orientation(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector4 Start) =>
+        this.Orientation(new Node2dOrientationOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a quaternion orientation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting orientation quaternion.</param>
+    /// <param name="End">The ending orientation quaternion.</param>
+    public void Orientation(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector4 Start, Model.Vector4 End) =>
+        this.Orientation(new Node2dOrientationOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Append a quaternion orientation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting orientation quaternion.</param>
+    /// <param name="End">The ending orientation quaternion.</param>
+    /// <param name="LockedAxes">The axes locked during quaternion interpolation.</param>
+    public void Orientation(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector4 Start, Model.Vector4 End, List<Model.ChannelAxis> LockedAxes) =>
+        this.Orientation(new Node2dOrientationOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, LockedAxes = LockedAxes });
 
     /// <summary>
     /// Append a quaternion orientation command to the 2d node.
@@ -924,8 +930,23 @@ public abstract class Node2d : Object2d
     /// <param name="options">An orientation command request for a 2D node using quaternion interpolation.</param>
     public void Orientation(Node2dOrientationOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Orientation(new Model.Node2dOrientationRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.LockedAxes, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Orientation(new Model.Node2dOrientationRequest(options.Easing, options.End, options.EndTime, options.LockedAxes, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
+
+    /// <summary>
+    /// Sample the 2d node's orientation quaternion at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2d node's orientation quaternion at a time.</returns>
+    public Model.Vector4 OrientationAt(double Time) =>
+        this.OrientationAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2d node's orientation quaternion at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2d node's orientation quaternion at a time.</returns>
+    public Model.Vector4 OrientationAt(Object2dTimeOptions options) => (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).OrientationAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
     /// Append a parameter command to the 2d node.
@@ -936,72 +957,59 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a parameter command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier) =>
-        this.Parameter(new Node2dParameterCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Parameter(Model.EasingValue Easing) =>
+        this.Parameter(new Node2dParameterCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a parameter command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Parameter(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.Parameter(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.Parameter(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter) =>
-        this.Parameter(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start) =>
-        this.Parameter(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start });
-
-    /// <summary>
-    /// Append a parameter command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar amount.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Parameter">The parameter kind.</param>
-    /// <param name="Start">The starting scalar amount.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Parameter(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, Model.ParameterType? Parameter, double Start, double StartTime) =>
-        this.Parameter(new Node2dParameterCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Parameter = Parameter, Start = Start, StartTime = StartTime });
+    public void Parameter(Model.EasingValue Easing, double StartTime) =>
+        this.Parameter(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Parameter(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Parameter(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    public void Parameter(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter) =>
+        this.Parameter(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter });
+
+    /// <summary>
+    /// Append a parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    public void Parameter(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start) =>
+        this.Parameter(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start });
+
+    /// <summary>
+    /// Append a parameter command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Parameter">The parameter kind.</param>
+    /// <param name="Start">The starting scalar amount.</param>
+    /// <param name="End">The ending scalar amount.</param>
+    public void Parameter(Model.EasingValue Easing, double StartTime, double EndTime, Model.ParameterType? Parameter, double Start, double End) =>
+        this.Parameter(new Node2dParameterCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Parameter = Parameter, Start = Start, End = End });
 
     /// <summary>
     /// Append a parameter command to the 2d node.
@@ -1009,7 +1017,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A parameter command request for a 2D node.</param>
     public void Parameter(Node2dParameterCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CallParameter(new Model.Node2dParameterCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CallParameter(new Model.Node2dParameterCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Parameter, options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1021,59 +1029,47 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a rotation command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier) =>
-        this.Rotate(new Node2dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Rotate(Model.EasingValue Easing) =>
+        this.Rotate(new Node2dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a rotation command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Rotate(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a rotation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.Rotate(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a rotation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.Rotate(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a rotation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.Rotate(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a rotation command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Rotate(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.Rotate(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Rotate(Model.EasingValue Easing, double StartTime) =>
+        this.Rotate(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Rotate(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Rotate(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void Rotate(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.Rotate(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void Rotate(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.Rotate(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a rotation command to the 2d node.
@@ -1081,7 +1077,127 @@ public abstract class Node2d : Object2d
     /// <param name="options">A scalar command request for a 2D node.</param>
     public void Rotate(Node2dScalarCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Rotate(new Model.Node2dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Rotate(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 2d node.
+    /// </summary>
+    public void RotateX() =>
+        this.RotateX(new Node2dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    public void RotateX(Model.EasingValue Easing) =>
+        this.RotateX(new Node2dScalarCommandOptions { Easing = Easing });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void RotateX(Model.EasingValue Easing, double StartTime) =>
+        this.RotateX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void RotateX(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.RotateX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void RotateX(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.RotateX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void RotateX(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.RotateX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Append an X-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 2D node.</param>
+    public void RotateX(Node2dScalarCommandOptions options)
+    {
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateX(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+    }
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 2d node.
+    /// </summary>
+    public void RotateY() =>
+        this.RotateY(new Node2dScalarCommandOptions {  });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    public void RotateY(Model.EasingValue Easing) =>
+        this.RotateY(new Node2dScalarCommandOptions { Easing = Easing });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void RotateY(Model.EasingValue Easing, double StartTime) =>
+        this.RotateY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void RotateY(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.RotateY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void RotateY(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.RotateY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void RotateY(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.RotateY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Append a Y-axis rotation command to the 2d node.
+    /// </summary>
+    /// <param name="options">A scalar command request for a 2D node.</param>
+    public void RotateY(Node2dScalarCommandOptions options)
+    {
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotateY(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1093,59 +1209,47 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a uniform scale command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier) =>
-        this.Scale(new Node2dScalarCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void Scale(Model.EasingValue Easing) =>
+        this.Scale(new Node2dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a uniform scale command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Scale(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a uniform scale command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End) =>
-        this.Scale(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a uniform scale command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime) =>
-        this.Scale(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a uniform scale command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start) =>
-        this.Scale(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a uniform scale command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending scalar value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting scalar value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Scale(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, double End, double EndTime, double Start, double StartTime) =>
-        this.Scale(new Node2dScalarCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Scale(Model.EasingValue Easing, double StartTime) =>
+        this.Scale(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a uniform scale command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Scale(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Scale(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a uniform scale command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void Scale(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.Scale(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a uniform scale command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void Scale(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.Scale(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a uniform scale command to the 2d node.
@@ -1153,7 +1257,7 @@ public abstract class Node2d : Object2d
     /// <param name="options">A scalar command request for a 2D node.</param>
     public void Scale(Node2dScalarCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Scale(new Model.Node2dScalarCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Scale(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -1165,59 +1269,47 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a per-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier) =>
-        this.ScaleVec(new Node2dVectorCommandOptions { CubicBezier = CubicBezier });
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleVec(Model.EasingValue Easing) =>
+        this.ScaleVec(new Node2dVectorCommandOptions { Easing = Easing });
 
     /// <summary>
     /// Append a per-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.ScaleVec(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing });
-
-    /// <summary>
-    /// Append a per-axis scale command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End) =>
-        this.ScaleVec(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Append a per-axis scale command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime) =>
-        this.ScaleVec(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Append a per-axis scale command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime, Model.Vector2 Start) =>
-        this.ScaleVec(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Append a per-axis scale command to the 2d node.
-    /// </summary>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The ending vector value.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The starting vector value.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void ScaleVec(Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Vector2 End, double EndTime, Model.Vector2 Start, double StartTime) =>
-        this.ScaleVec(new Node2dVectorCommandOptions { CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void ScaleVec(Model.EasingValue Easing, double StartTime) =>
+        this.ScaleVec(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Append a per-axis scale command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleVec(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ScaleVec(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a per-axis scale command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    public void ScaleVec(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector2 Start) =>
+        this.ScaleVec(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Append a per-axis scale command to the 2d node.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting vector value.</param>
+    /// <param name="End">The ending vector value.</param>
+    public void ScaleVec(Model.EasingValue Easing, double StartTime, double EndTime, Model.Vector2 Start, Model.Vector2 End) =>
+        this.ScaleVec(new Node2dVectorCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
     /// Append a per-axis scale command to the 2d node.
@@ -1225,589 +1317,128 @@ public abstract class Node2d : Object2d
     /// <param name="options">A vector command request for a 2D node.</param>
     public void ScaleVec(Node2dVectorCommandOptions options)
     {
-        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleVec(new Model.Node2dVectorCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleVec(new Model.Node2dVectorCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append an X-axis scale command to the 2d node.
     /// </summary>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState() =>
-        this.SetInitialState(new Object2dConfigureOptions {  });
+    public void ScaleX() =>
+        this.ScaleX(new Node2dScalarCommandOptions {  });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append an X-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive });
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleX(Model.EasingValue Easing) =>
+        this.ScaleX(new Node2dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append an X-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor });
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void ScaleX(Model.EasingValue Easing, double StartTime) =>
+        this.ScaleX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append an X-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize });
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleX(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ScaleX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append an X-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color });
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void ScaleX(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.ScaleX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append an X-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold });
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void ScaleX(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.ScaleX(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append an X-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled });
+    /// <param name="options">A scalar command request for a 2D node.</param>
+    public void ScaleX(Node2dScalarCommandOptions options)
+    {
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleX(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+    }
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append a Y-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel });
+    public void ScaleY() =>
+        this.ScaleY(new Node2dScalarCommandOptions {  });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append a Y-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End });
+    /// <param name="Easing">The easing function.</param>
+    public void ScaleY(Model.EasingValue Easing) =>
+        this.ScaleY(new Node2dScalarCommandOptions { Easing = Easing });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append a Y-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude });
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    public void ScaleY(Model.EasingValue Easing, double StartTime) =>
+        this.ScaleY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append a Y-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces });
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ScaleY(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ScaleY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append a Y-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH });
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    public void ScaleY(Model.EasingValue Easing, double StartTime, double EndTime, double Start) =>
+        this.ScaleY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append a Y-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV });
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The starting scalar value.</param>
+    /// <param name="End">The ending scalar value.</param>
+    public void ScaleY(Model.EasingValue Easing, double StartTime, double EndTime, double Start, double End) =>
+        this.ScaleY(new Node2dScalarCommandOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
 
     /// <summary>
-    /// Update the 2d node's initial state and return its information.
+    /// Append a Y-axis scale command to the 2d node.
     /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start channel.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, Model.Channel2d Start) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale, Start = Start });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start channel.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, Model.Channel2d Start, string TexturePath) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale, Start = Start, TexturePath = TexturePath });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start channel.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness channel.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, Model.Channel2d Start, string TexturePath, Model.Channel2d Thickness) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start channel.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness channel.</param>
-    /// <param name="Vertices">The mesh vertices.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, Model.Channel2d Start, string TexturePath, Model.Channel2d Thickness, List<Model.Vector2> Vertices) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness, Vertices = Vertices });
-
-    /// <summary>
-    /// Update the 2d node's initial state and return its information.
-    /// </summary>
-    /// <param name="options">Update a 2D object's initial state and flags.</param>
-    /// <returns>Update the 2d node's initial state and return its information.</returns>
-    public new Model.Node2dInfo SetInitialState(Object2dConfigureOptions options) => (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).SetInitialState(new Model.Object2dConfigureRequest(options.Additive, options.Anchor, options.BitmapSize, options.Color, options.CommandSplitThreshold, options.DofDisabled, options.DofLevel, options.End, options.Exclude, options.Faces, options.FlipH, options.FlipV, options.Layer, options.LodDisabled, options.LodLevel, options.Materials, options.Name, BindModel<Model.Object2d>(this.RawValue), options.Opacity, options.Origin, options.Points, options.Position, options.Rotation, options.Scale, options.Start, options.TexturePath, options.Thickness, options.Vertices));
+    /// <param name="options">A scalar command request for a 2D node.</param>
+    public void ScaleY(Node2dScalarCommandOptions options)
+    {
+        (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleY(new Model.Node2dScalarCommandRequest(options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+    }
 
     /// <summary>
     /// Set the 2d node's display name.

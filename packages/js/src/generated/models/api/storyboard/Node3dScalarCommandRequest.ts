@@ -13,20 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
-import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -42,13 +35,9 @@ import {
  */
 export interface Node3dScalarCommandRequest {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The ending scalar value.
      */
@@ -70,8 +59,6 @@ export interface Node3dScalarCommandRequest {
      */
     startTime?: number;
 }
-
-
 
 /**
  * Check if a given object implements the Node3dScalarCommandRequest interface.
@@ -96,8 +83,7 @@ export function Node3dScalarCommandRequestFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] == null ? undefined : json['end'],
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
@@ -123,8 +109,7 @@ export function Node3dScalarCommandRequestToJSONTyped(value?: Node3dScalarComman
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
         'object': Object3dToJSON(value['object']),

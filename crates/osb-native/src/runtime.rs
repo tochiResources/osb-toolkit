@@ -1689,7 +1689,7 @@ fn apply_sprite_command(sprite: &mut OsbSprite, value: &Value) -> Result<(), Str
         .get("endTime")
         .and_then(Value::as_f64)
         .unwrap_or(start);
-    let easing = easing(value);
+    let (easing, easing_intensity, cubic_bezier) = crate::json::easing_value(value).to_runtime();
     let kind_name = value.get("kind").and_then(Value::as_str).unwrap_or("");
     match kind_name {
         "move" => {
@@ -1782,12 +1782,11 @@ fn apply_sprite_command(sprite: &mut OsbSprite, value: &Value) -> Result<(), Str
         }
         other => return Err(format!("unknown command: {other}")),
     }
-    if let Some(cubic) = value
-        .get("cubicBezier")
-        .and_then(|value| serde_json::from_value::<osb_api::CubicBezierEasing>(value.clone()).ok())
-    {
-        if let Some(kind) = runtime_command_kind(kind_name) {
+    if let Some(kind) = runtime_command_kind(kind_name) {
+        if let Some(cubic) = cubic_bezier {
             sprite.set_last_cubic_bezier(kind, Some(cubic));
+        } else if (easing_intensity - 1.0).abs() > f64::EPSILON {
+            sprite.set_last_easing_intensity(kind, easing_intensity);
         }
     }
     Ok(())
@@ -3688,9 +3687,9 @@ mod transaction_tests {
             &mut runtime,
             serde_json::json!({
                 "op": "Sprite.command", "kind": "fade", "layer": layer, "sprite": sprite,
-                "startTime": 0, "endTime": 1000, "easing": "OutQuad",
+                "startTime": 0, "endTime": 1000,
                 "start": 0, "end": 1,
-                "cubicBezier": [0.42, 0.0, 0.58, 1.0]
+                "easing": [0.42, 0.0, 0.58, 1.0]
             }),
         );
         let state = run(
@@ -3712,7 +3711,7 @@ mod transaction_tests {
             .find(|command| command["kind"] == "fade")
             .unwrap();
         assert_eq!(
-            fade["cubicBezier"],
+            fade["easing"],
             serde_json::json!({ "x1": 0.42, "y1": 0.0, "x2": 0.58, "y2": 1.0 })
         );
         assert_eq!(fade["start"]["kind"], "scalar");
@@ -4050,7 +4049,7 @@ mod transaction_tests {
                 start + 100.0,
                 0.0,
                 1.0,
-                osb_runtime::animations::Easing::None,
+                osb_runtime::animations::OsbEasing::None,
             );
         }
         let sample_layer = runtime

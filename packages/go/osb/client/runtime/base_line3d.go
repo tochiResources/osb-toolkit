@@ -49,16 +49,22 @@ func (c *line3dBase) Closed() bool {
 // Configure: Configure the 3d line's state and geometry and return its information.
 //
 // ctx: The request context.
-// options: Update a 3D object's initial state and flags.
+// options: Update a 3D line's state, flags and geometry.
 //
 // returns: Configure the 3d line's state and geometry and return its information.
-func (c *line3dBase) Configure(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Line3dInfo, *http.Response, error) {
-	body := osb.NewObject3dConfigureRequest()
+func (c *line3dBase) Configure(ctx context.Context, options osbClient.Line3dConfigureOptions) (*osb.Line3dInfo, *http.Response, error) {
+	body := osb.NewLine3dConfigureRequest()
 	if options.Additive != nil {
 		body.SetAdditive(*options.Additive)
 	}
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.CapOverlap != nil {
+		body.SetCapOverlap(*options.CapOverlap)
+	}
+	if options.CapSprite != nil {
+		body.SetCapSprite(*options.CapSprite)
 	}
 	if options.Color != nil {
 		body.SetColor(*options.Color)
@@ -75,14 +81,26 @@ func (c *line3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	if options.DofLevel != nil {
 		body.SetDofLevel(*options.DofLevel)
 	}
+	if options.EdgeOverlap != nil {
+		body.SetEdgeOverlap(*options.EdgeOverlap)
+	}
+	if options.EdgeSprite != nil {
+		body.SetEdgeSprite(*options.EdgeSprite)
+	}
+	if options.EnableEndCap != nil {
+		body.SetEnableEndCap(*options.EnableEndCap)
+	}
+	if options.EnableStartCap != nil {
+		body.SetEnableStartCap(*options.EnableStartCap)
+	}
 	if options.End != nil {
 		body.SetEnd(options.End)
 	}
+	if options.EndThickness != nil {
+		body.SetEndThickness(options.EndThickness)
+	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -92,9 +110,6 @@ func (c *line3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	}
 	if options.LodLevel != nil {
 		body.SetLodLevel(*options.LodLevel)
-	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
@@ -108,14 +123,14 @@ func (c *line3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	if options.Orientation != nil {
 		body.SetOrientation(*options.Orientation)
 	}
+	if options.OrientedCaps != nil {
+		body.SetOrientedCaps(*options.OrientedCaps)
+	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
 	if options.Pivot != nil {
 		body.SetPivot(*options.Pivot)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
 	}
 	if options.Position != nil {
 		body.SetPosition(*options.Position)
@@ -135,8 +150,17 @@ func (c *line3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	if options.Scale != nil {
 		body.SetScale(*options.Scale)
 	}
+	if options.SortIndex != nil {
+		body.SetSortIndex(*options.SortIndex)
+	}
+	if options.Sorter != nil {
+		body.SetSorter(*options.Sorter)
+	}
 	if options.Start != nil {
 		body.SetStart(options.Start)
+	}
+	if options.StartThickness != nil {
+		body.SetStartThickness(options.StartThickness)
 	}
 	if options.TexturePath != nil {
 		body.SetTexturePath(*options.TexturePath)
@@ -144,13 +168,10 @@ func (c *line3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	if options.Thickness != nil {
 		body.SetThickness(options.Thickness)
 	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
 	if options.ZDepth != nil {
 		body.SetZDepth(*options.ZDepth)
 	}
-	return c.api.Configure(ctx).Object3dConfigureRequest(*body).Execute()
+	return c.api.Configure(ctx).Line3dConfigureRequest(*body).Execute()
 }
 
 // EndAt: Sample the 3d line's end point at a time.
@@ -177,113 +198,6 @@ func (c *line3dBase) EndAt(ctx context.Context, options osbClient.Object3dTimeOp
 func (c *line3dBase) Info(ctx context.Context) (*osb.Line3dInfo, *http.Response, error) {
 	body := osb.NewObject3dRequest(runtimeBindingValue[osb.Object3d](c.value))
 	return c.api.Info(ctx).Object3dRequest(*body).Execute()
-}
-
-// SetInitialState: Update the 3d line's initial state and return its information.
-//
-// ctx: The request context.
-// options: Update a 3D object's initial state and flags.
-//
-// returns: Update the 3d line's initial state and return its information.
-func (c *line3dBase) SetInitialState(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Line3dInfo, *http.Response, error) {
-	body := osb.NewObject3dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
-	if options.CommandSplitThreshold != nil {
-		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
-	}
-	if options.DofDisabled != nil {
-		body.SetDofDisabled(*options.DofDisabled)
-	}
-	if options.DofLevel != nil {
-		body.SetDofLevel(*options.DofLevel)
-	}
-	if options.End != nil {
-		body.SetEnd(options.End)
-	}
-	if options.Exclude != nil {
-		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
-	}
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.LodDisabled != nil {
-		body.SetLodDisabled(*options.LodDisabled)
-	}
-	if options.LodLevel != nil {
-		body.SetLodLevel(*options.LodLevel)
-	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.Pivot != nil {
-		body.SetPivot(*options.Pivot)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
-	if options.Start != nil {
-		body.SetStart(options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
-	if options.ZDepth != nil {
-		body.SetZDepth(*options.ZDepth)
-	}
-	return c.api.SetInitialState(ctx).Object3dConfigureRequest(*body).Execute()
 }
 
 // StartAt: Sample the 3d line's start point at a time.

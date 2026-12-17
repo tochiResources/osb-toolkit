@@ -1,4 +1,4 @@
-import type { Easing, StoryboardCommand, StoryboardCommandKind } from '../../generated';
+import type { EasingValue, StoryboardCommand, StoryboardCommandKind } from '../../generated';
 import { callHelper } from './call';
 
 /** What `Helpers.command` filters/quantizes on. */
@@ -179,7 +179,10 @@ export abstract class CommandHelpers {
    * Sets an easing on every command (apply an easing to a whole group/scene).
    */
 
-  static setEasing(commands: StoryboardCommand[], easing: Easing): Promise<StoryboardCommand[]> {
+  static setEasing(
+    commands: StoryboardCommand[],
+    easing: EasingValue
+  ): Promise<StoryboardCommand[]> {
     return callHelper('command.setEasing', { commands, easing });
   }
 
@@ -190,7 +193,7 @@ export abstract class CommandHelpers {
   static applyEasing(
     commands: StoryboardCommand[],
     kind: StoryboardCommandKind,
-    easing: Easing,
+    easing: EasingValue,
     samples: number = 8
   ): Promise<StoryboardCommand[]> {
     return callHelper('command.applyEasing', { commands, kind, easing, samples });

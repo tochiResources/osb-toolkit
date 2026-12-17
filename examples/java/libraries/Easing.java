@@ -27,8 +27,8 @@ public final class Easing {
 
     public static void main(String[] args) throws Exception {
 
-        var inQuad = moe.tochi.osbtk.model.Easing.IN_QUAD;
-        var outQuad = moe.tochi.osbtk.model.Easing.OUT_QUAD;
+        var inQuad = moe.tochi.osbtk.model.OsbEasing.IN_QUAD;
+        var outQuad = moe.tochi.osbtk.model.OsbEasing.OUT_QUAD;
 
         Map<String, Object> results =
                 Examples.map(

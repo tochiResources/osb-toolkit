@@ -34,11 +34,6 @@ import {
     LODSpriteInfoToJSON,
 } from '../../models/storyboard/LODSpriteInfo';
 import {
-    type Object2dConfigureRequest,
-    Object2dConfigureRequestFromJSON,
-    Object2dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object2dConfigureRequest';
-import {
     type Object2dRequest,
     Object2dRequestFromJSON,
     Object2dRequestToJSON,
@@ -68,6 +63,11 @@ import {
     StringResultFromJSON,
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
+import {
+    type Triangle2dConfigureRequest,
+    Triangle2dConfigureRequestFromJSON,
+    Triangle2dConfigureRequestToJSON,
+} from '../../models/api/storyboard/Triangle2dConfigureRequest';
 import {
     type Triangle2dInfo,
     Triangle2dInfoFromJSON,
@@ -109,7 +109,7 @@ export interface ApiTriangle2dAPIConfigureRequest {
     /**
      * 
      */
-    object2dConfigureRequest: Object2dConfigureRequest;
+    triangle2dConfigureRequest: Triangle2dConfigureRequest;
 }
 
 export interface ApiTriangle2dAPIDofAtRequest {
@@ -166,13 +166,6 @@ export interface ApiTriangle2dAPIScaleAtRequest {
      * 
      */
     object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiTriangle2dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object2dConfigureRequest: Object2dConfigureRequest;
 }
 
 export interface ApiTriangle2dAPIStateAtRequest {
@@ -345,10 +338,10 @@ export class Triangle2dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiTriangle2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
+        if (requestParameters['triangle2dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling configure().'
+                'triangle2dConfigureRequest',
+                'Required parameter "triangle2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -366,7 +359,7 @@ export class Triangle2dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
+            body: Triangle2dConfigureRequestToJSON(requestParameters['triangle2dConfigureRequest']),
         };
     }
 
@@ -385,8 +378,8 @@ export class Triangle2dAPI extends runtime.BaseAPI {
      * Configure the 2d triangle\'s state and geometry and return its information.
      * Configure the 2d triangle\'s state and geometry and return its information.
      */
-    async configure(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Triangle2dInfo> {
-        const response = await this._configureRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
+    async configure(triangle2dConfigureRequest: Triangle2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Triangle2dInfo> {
+        const response = await this._configureRaw({ triangle2dConfigureRequest: triangle2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -779,55 +772,6 @@ export class Triangle2dAPI extends runtime.BaseAPI {
      */
     async scaleAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
         const response = await this._scaleAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiTriangle2dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Triangle2d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 2d triangle\'s initial state and return its information.
-     * Update the 2d triangle\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiTriangle2dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Triangle2dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Triangle2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 2d triangle\'s initial state and return its information.
-     * Update the 2d triangle\'s initial state and return its information.
-     */
-    async setInitialState(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Triangle2dInfo> {
-        const response = await this._setInitialStateRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 

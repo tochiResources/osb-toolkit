@@ -38,7 +38,7 @@ pub use error::{RuntimeError, RuntimeResult};
 
 /// Types generated effect code imports with a single `use osb_runtime::prelude::*;`.
 pub mod prelude {
-    pub use crate::animations::{Easing, Interpolate, Keyframe, KeyframedValue};
+    pub use crate::animations::{Interpolate, Keyframe, KeyframedValue, OsbEasing};
     pub use crate::assets::{Bitmap, Texture, TextureStore};
     pub use crate::audio::AudioBuffer;
     pub use crate::context::Context;

@@ -17,14 +17,16 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+from osbtk.models.easing.osb_easing import OsbEasing
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 _MODEL_FIELD_UNSET: Any = object()
 
 
@@ -32,10 +34,9 @@ class EasingValueRequest(BaseModel):
     """
     A named-or-custom easing evaluation request.
     """ # noqa: E501
-    cubic_bezier: Optional[CubicBezierEasing] = Field(default=None, description="A CSS-style cubic-bezier easing.", alias="cubicBezier")
-    easing: Optional[Easing] = Field(default=None, description="A named easing (used when `cubicBezier` is absent).")
+    easing: Optional[EasingValue] = Field(default=None, description="The easing function or custom cubic-bezier curve.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time in `0.0..=1.0`.")
-    __properties: ClassVar[List[str]] = ["cubicBezier", "easing", "t"]
+    __properties: ClassVar[List[str]] = ["easing", "t"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -44,6 +45,15 @@ class EasingValueRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    @field_validator("easing", mode='before')
+    @classmethod
+    def _coerce_child_union_easing(cls, value):
+        if value is None or isinstance(value, EasingValue):
+            return value
+        if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
+            return EasingValue(value)
+        return value
 
     def __init__(
         self,
@@ -86,19 +96,9 @@ class EasingValueRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of cubic_bezier
-        if self.cubic_bezier:
-            _dict['cubicBezier'] = self.cubic_bezier.to_dict()
-        # set to None if cubic_bezier (nullable) is None
-        # and model_fields_set contains the field
-        if self.cubic_bezier is None and "cubic_bezier" in self.model_fields_set:
-            _dict['cubicBezier'] = None
-
-        # set to None if easing (nullable) is None
-        # and model_fields_set contains the field
-        if self.easing is None and "easing" in self.model_fields_set:
-            _dict['easing'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of easing
+        if self.easing:
+            _dict['easing'] = self.easing.to_dict()
         return _dict
 
     @classmethod
@@ -111,8 +111,7 @@ class EasingValueRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cubicBezier": CubicBezierEasing.from_dict(obj["cubicBezier"]) if obj.get("cubicBezier") is not None else None,
-            "easing": obj.get("easing"),
+            "easing": EasingValue.from_dict(obj["easing"]) if obj.get("easing") is not None else None,
             "t": obj.get("t")
         })
         return _obj

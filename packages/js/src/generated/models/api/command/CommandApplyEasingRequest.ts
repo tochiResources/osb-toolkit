@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
     StoryboardCommandKindFromJSON,
@@ -34,6 +27,13 @@ import {
     StoryboardCommandToJSON,
     StoryboardCommandToJSONTyped,
 } from '../../command/StoryboardCommand';
+import type { EasingValue } from '../../easing/EasingValue';
+import {
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 
 /**
  * Re-ease command spans using the requested easing function.
@@ -48,7 +48,7 @@ export interface CommandApplyEasingRequest {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: EasingValue;
     /**
      * The command kind.
      */
@@ -88,7 +88,7 @@ export function CommandApplyEasingRequestFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'easing': EasingFromJSON(json['easing']),
+        'easing': EasingValueFromJSON(json['easing']),
         'kind': StoryboardCommandKindFromJSON(json['kind']),
         'samples': json['samples'] === undefined ? undefined : json['samples'] === null ? null : json['samples'],
     };
@@ -112,7 +112,7 @@ export function CommandApplyEasingRequestToJSONTyped(value?: CommandApplyEasingR
     return {
         
         'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'kind': StoryboardCommandKindToJSON(value['kind']),
         'samples': value['samples'],
     };

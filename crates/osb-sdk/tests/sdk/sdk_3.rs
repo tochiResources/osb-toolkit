@@ -58,12 +58,12 @@ fn runs_the_shared_helpers_surface() {
 #[test]
 fn runs_the_easing_timeline_and_depth_helpers() {
     use osb_sdk::helpers::{easing, origin, timeline, Channel, ChannelKey};
-    use osb_sdk::models::{Easing, OsbOrigin, Vector3};
+    use osb_sdk::models::{OsbEasing, OsbOrigin, Vector3};
 
     // InQuad at 0.5 is 0.25; amplifying about linear gives 0.5 + (0.25-0.5)*2 = 0.
-    let amplified = easing::amplify(Easing::InQuad, 0.5, 2.0).unwrap();
+    let amplified = easing::amplify(OsbEasing::InQuad, 0.5, 2.0).unwrap();
     assert!(amplified.abs() < 1e-6);
-    assert_eq!(easing::sample(Easing::OutQuad, 5).unwrap().len(), 5);
+    assert_eq!(easing::sample(OsbEasing::OutQuad, 5).unwrap().len(), 5);
 
     let channel = Channel::new(vec![
         ChannelKey {
@@ -107,7 +107,7 @@ fn runs_the_easing_timeline_and_depth_helpers() {
 
 #[test]
 fn runs_the_command_easing_helpers() {
-    use osb_sdk::models::{Easing, StoryboardCommand, StoryboardCommandKind};
+    use osb_sdk::models::{EasingValue, OsbEasing, StoryboardCommand, StoryboardCommandKind};
     use osb_sdk::storyboarding::commands;
 
     let commands: Vec<StoryboardCommand> = serde_json::from_value(serde_json::json!([
@@ -116,11 +116,15 @@ fn runs_the_command_easing_helpers() {
     ]))
     .unwrap();
 
-    let set = commands::set_easing(commands.clone(), Easing::InQuad).unwrap();
-    assert_eq!(set[0].easing, Easing::InQuad);
+    let set = commands::set_easing(commands.clone(), OsbEasing::InQuad).unwrap();
+    assert_eq!(
+        *set[0].easing,
+        EasingValue::EasingValueOsbEasing(OsbEasing::InQuad)
+    );
 
     let applied =
-        commands::apply_easing(commands, StoryboardCommandKind::Fade, Easing::InQuad, 4).unwrap();
+        commands::apply_easing(commands, StoryboardCommandKind::Fade, OsbEasing::InQuad, 4)
+            .unwrap();
     assert!(applied.len() > 1);
 }
 
@@ -162,7 +166,7 @@ fn runs_the_color_helpers() {
         b: 0.5,
         a: 1.0,
     };
-    let lighter = color::lighten(gray.clone(), 0.25).unwrap();
+    let lighter = color::lighten(gray, 0.25).unwrap();
     assert!((lighter.r - 0.75).abs() < 1e-6);
 
     let red = Color4 {
@@ -171,7 +175,7 @@ fn runs_the_color_helpers() {
         b: 0.0,
         a: 1.0,
     };
-    let green = color::adjust_hue(red.clone(), 120.0).unwrap();
+    let green = color::adjust_hue(red, 120.0).unwrap();
     assert!(green.g > 0.9 && green.r < 0.1);
 
     // A gradient sampled halfway is the RGB midpoint.

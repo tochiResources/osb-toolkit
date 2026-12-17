@@ -16,6 +16,7 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+import math
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
@@ -55,6 +56,73 @@ class Box2(BaseModel):
         if min is not _MODEL_FIELD_UNSET:
             data["min"] = min
         super().__init__(**data)
+
+    def __math_ops__(self) -> None:
+        """Marker for injected math operations."""
+        pass
+
+    def __init__(self, min: Any = None, max: Any = None, **data: Any) -> None:
+        from osbtk.models.core.vector2 import Vector2
+        if min is None:
+            min = Vector2(0.0, 0.0)
+        if max is None:
+            max = Vector2(0.0, 0.0)
+        data.update({"min": min, "max": max})
+        super().__init__(**data)
+
+    @property
+    def center(self) -> Any:
+        return self.min.add(self.max).multiply(0.5)
+
+    @property
+    def size(self) -> Any:
+        return self.max.subtract(self.min)
+
+    @property
+    def half_size(self) -> Any:
+        return self.size.multiply(0.5)
+
+    @property
+    def width(self) -> float:
+        return self.max.x - self.min.x
+
+    @property
+    def height(self) -> float:
+        return self.max.y - self.min.y
+
+    def contains(self, point: Any) -> bool:
+        return self.min.x <= point.x <= self.max.x and self.min.y <= point.y <= self.max.y
+
+    def intersects(self, other: "Box2") -> bool:
+        return (
+            self.min.x <= other.max.x
+            and self.max.x >= other.min.x
+            and self.min.y <= other.max.y
+            and self.max.y >= other.min.y
+        )
+
+    def inflated(self, amount: Any) -> "Box2":
+        return Box2(self.min.subtract(amount), self.max.add(amount))
+
+    def translated(self, offset: Any) -> "Box2":
+        return Box2(self.min.add(offset), self.max.add(offset))
+
+    @classmethod
+    def from_center_size(cls, center: Any, size: Any) -> "Box2":
+        half = size.multiply(0.5)
+        return cls(center.subtract(half), center.add(half))
+
+    @classmethod
+    def from_points(cls, points: List[Any]) -> "Box2":
+        from osbtk.models.core.vector2 import Vector2
+        if not points:
+            return cls(Vector2(0.0, 0.0), Vector2(0.0, 0.0))
+        minimum = points[0]
+        maximum = points[0]
+        for point in points[1:]:
+            minimum = minimum.min(point)
+            maximum = maximum.max(point)
+        return cls(minimum, maximum)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -110,4 +178,5 @@ class Box2(BaseModel):
         })
         return _obj
 
-
+Box2.Zero = Box2()
+Box2.ZERO = Box2.Zero

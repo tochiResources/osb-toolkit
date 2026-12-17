@@ -473,108 +473,114 @@ function javaRequest(
 /** The typed command helpers on the OsbClient `Sprite` client (the three shapes). */
 function javaSpriteExtras(): string {
   const kindEnum = (kind: string) => kind.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toUpperCase();
-  const scalar = (
+  const doc = (summary: string) => `    /** ${summary} */`;
+  const easingOverloads = (
     name: string,
-    kind: string
-  ) => `${doc(`Adds a \`${kind}\` command using an easing and a value range.`)}
-    public void ${name}(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, easing, CommandValue.scalar(start), CommandValue.scalar(end));
+    params: string,
+    args: string,
+    call: (easing: string) => string
+  ) => `${doc(`Adds a \`${name}\` command with a named easing.`)}
+    public void ${name}(OsbEasing easing, ${params}) throws ApiException {
+        ${call('new EasingValue(easing)')}
     }
 
-${doc(`Adds a \`${kind}\` command with linear easing.`)}
-    public void ${name}(Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        ${name}(Easing.NONE, startTime, endTime, start, end);
+${doc(`Adds a \`${name}\` command with an intensified named easing.`)}
+    public void ${name}(Easing easing, ${params}) throws ApiException {
+        ${call('new EasingValue(easing)')}
     }
 
-${doc(`Sets \`${kind}\` at a single time.`)}
+${doc(`Adds a \`${name}\` command with a cubic-bezier easing.`)}
+    public void ${name}(CubicBezierEasing easing, ${params}) throws ApiException {
+        ${call('new EasingValue(easing)')}
+    }
+
+${doc(`Adds a \`${name}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
+    public void ${name}(double[] easing, ${params}) throws ApiException {
+        ${name}(cubicBezier(easing), ${args});
+    }
+
+${doc(`Adds a \`${name}\` command using a wire easing value.`)}
+    public void ${name}(EasingValue easing, ${params}) throws ApiException {
+        ${call('easing')}
+    }
+
+${doc(`Adds a \`${name}\` command with linear easing.`)}
+    public void ${name}(${params.replace('OsbEasing easing, ', '').replace('Double startTime, Double endTime, ', 'Double startTime, Double endTime, ')}) throws ApiException {
+        ${name}(OsbEasing.NONE, ${args.replace(/easing, /, '')});
+    }`;
+  const scalar = (name: string, kind: string) => {
+    const params = 'Double startTime, Double endTime, Double start, Double end';
+    const base = `${doc(`Adds a \`${kind}\` command using an easing and a scalar range.`)}
     public void ${name}(Double time, Double value) throws ApiException {
-        ${name}(Easing.NONE, time, time, value, value);
-    }
-
-${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
-    public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, Easing.NONE, CommandValue.scalar(start), CommandValue.scalar(end), null, easing);
-    }
-
-${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
-    public void ${name}(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        ${name}(cubicBezier(easing), startTime, endTime, start, end);
+        ${name}(OsbEasing.NONE, time, time, value, value);
     }`;
-  const vector = (
-    name: string,
-    kind: string
-  ) => `${doc(`Adds a \`${kind}\` command using an easing and a vector range.`)}
-    public void ${name}(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, easing, CommandValue.vector2(start), CommandValue.vector2(end));
-    }
-
-${doc(`Adds a \`${kind}\` command with linear easing.`)}
-    public void ${name}(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        ${name}(Easing.NONE, startTime, endTime, start, end);
-    }
-
-${doc(`Sets \`${kind}\` at a single time.`)}
+    const call = (easing: string) =>
+      `command(CommandOptions.builder().kind(CommandRequestKind.${kindEnum(kind)}).startTime(startTime).endTime(endTime).easing(${easing}).start(CommandValue.scalar(start)).end(CommandValue.scalar(end)).build());`;
+    return `${easingOverloads(name, params, 'startTime, endTime, start, end', call)}\n\n${base}`;
+  };
+  const vector = (name: string, kind: string) => {
+    const params = 'Double startTime, Double endTime, Vector2 start, Vector2 end';
+    const base = `${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Vector2 value) throws ApiException {
-        ${name}(Easing.NONE, time, time, value, value);
-    }
-
-${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
-    public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, Easing.NONE, CommandValue.vector2(start), CommandValue.vector2(end), null, easing);
-    }
-
-${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
-    public void ${name}(double[] easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        ${name}(cubicBezier(easing), startTime, endTime, start, end);
+        ${name}(OsbEasing.NONE, time, time, value, value);
     }`;
-  const color = (
-    name: string,
-    kind: string
-  ) => `${doc(`Adds a \`${kind}\` command using an easing and a color range.`)}
-    public void ${name}(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, easing, CommandValue.color(start), CommandValue.color(end));
-    }
-
-${doc(`Adds a \`${kind}\` command with linear easing.`)}
-    public void ${name}(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        ${name}(Easing.NONE, startTime, endTime, start, end);
-    }
-
-${doc(`Sets \`${kind}\` at a single time.`)}
+    const call = (easing: string) =>
+      `command(CommandOptions.builder().kind(CommandRequestKind.${kindEnum(kind)}).startTime(startTime).endTime(endTime).easing(${easing}).start(CommandValue.vector2(start)).end(CommandValue.vector2(end)).build());`;
+    return `${easingOverloads(name, params, 'startTime, endTime, start, end', call)}\n\n${base}`;
+  };
+  const color = (name: string, kind: string) => {
+    const params = 'Double startTime, Double endTime, Color4 start, Color4 end';
+    const base = `${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Color4 value) throws ApiException {
-        ${name}(Easing.NONE, time, time, value, value);
-    }
-
-${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
-    public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, Easing.NONE, CommandValue.color(start), CommandValue.color(end), null, easing);
-    }
-
-${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
-    public void ${name}(double[] easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        ${name}(cubicBezier(easing), startTime, endTime, start, end);
+        ${name}(OsbEasing.NONE, time, time, value, value);
     }`;
+    const call = (easing: string) =>
+      `command(CommandOptions.builder().kind(CommandRequestKind.${kindEnum(kind)}).startTime(startTime).endTime(endTime).easing(${easing}).start(CommandValue.color(start)).end(CommandValue.color(end)).build());`;
+    return `${easingOverloads(name, params, 'startTime, endTime, start, end', call)}\n\n${base}`;
+  };
   const parameter = (
     name: string,
     parameter: string
   ) => `${doc(`Adds a \`${parameter}\` parameter command.`)}
     public void ${name}(Double startTime, Double endTime) throws ApiException {
-        command(CommandRequestKind.PARAMETER, startTime, endTime, Easing.NONE, CommandValue.scalar(1), CommandValue.scalar(1), ParameterType.${parameter});
+        command(CommandOptions.builder().kind(CommandRequestKind.PARAMETER).startTime(startTime).endTime(endTime).easing(OsbEasing.NONE).start(CommandValue.scalar(1)).end(CommandValue.scalar(1)).parameter(ParameterType.${parameter}).build());
     }
 
 ${doc(`Sets the \`${parameter}\` parameter at a single time.`)}
     public void ${name}(Double time) throws ApiException {
         ${name}(time, time);
     }`;
-  const doc = (summary: string) => `    /** ${summary} */`;
+  const axis = (name: string, kind: string, axis: 'x' | 'y', other: number) => {
+    const params = 'Double startTime, Double endTime, Double start, Double end';
+    const call = (easing: string) => {
+      const point = (v: string) =>
+        `new Vector2(${axis === 'x' ? v : `${String(other)}.0`}, ${axis === 'y' ? v : `${String(other)}.0`})`;
+      return `command(CommandOptions.builder().kind(CommandRequestKind.${kindEnum(kind)}).startTime(startTime).endTime(endTime).easing(${easing}).start(CommandValue.vector2(${point('start')})).end(CommandValue.vector2(${point('end')})).build());`;
+    };
+    return `${easingOverloads(name, params, 'startTime, endTime, start, end', call)}
+
+${doc(`Sets the ${axis.toUpperCase()} axis at a single time.`)}
+    public void ${name}(Double time, Double value) throws ApiException {
+        ${name}(OsbEasing.NONE, time, time, value, value);
+    }`;
+  };
+  const getter = (signature: string, summary: string, body: string) =>
+    `${doc(summary)}
+    public ${signature} throws ApiException { return ${body}; }`;
   return [
     scalar('moveX', 'moveX'),
     scalar('moveY', 'moveY'),
     scalar('scale', 'scale'),
+    scalar('scaleX', 'scale'),
+    scalar('scaleY', 'scale'),
     scalar('rotate', 'rotate'),
+    scalar('rotateX', 'rotate'),
+    scalar('rotateY', 'rotate'),
     scalar('fade', 'fade'),
     vector('move', 'move'),
     vector('scaleVec', 'scaleVec'),
+    axis('anchorX', 'anchor', 'x', 0),
+    axis('anchorY', 'anchor', 'y', 0),
     vector('anchor', 'anchor'),
     color('color', 'color'),
     color('colorHsb', 'colorHsb'),
@@ -582,24 +588,122 @@ ${doc(`Sets the \`${parameter}\` parameter at a single time.`)}
     parameter('flipH', 'FLIP_HORIZONTAL'),
     parameter('flipV', 'FLIP_VERTICAL'),
     `${doc('Adds a `parameter` command with an explicit parameter kind.')}
+    public void parameter(OsbEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command(CommandOptions.builder().kind(CommandRequestKind.PARAMETER).startTime(startTime).endTime(endTime).easing(easing).start(CommandValue.scalar(1)).end(CommandValue.scalar(1)).parameter(parameter).build());
+    }
+
+${doc('Adds a `parameter` command with an intensified named easing.')}
     public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        command(CommandRequestKind.PARAMETER, startTime, endTime, easing, CommandValue.scalar(1), CommandValue.scalar(1), parameter);
-    }`,
-    `${doc('Adds a `parameter` command with a cubic-bezier easing.')}
+        command(CommandOptions.builder().kind(CommandRequestKind.PARAMETER).startTime(startTime).endTime(endTime).easing(easing).start(CommandValue.scalar(1)).end(CommandValue.scalar(1)).parameter(parameter).build());
+    }
+
+${doc('Adds a `parameter` command with a cubic-bezier easing.')}
     public void parameter(CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        command(CommandRequestKind.PARAMETER, startTime, endTime, Easing.NONE, CommandValue.scalar(1), CommandValue.scalar(1), parameter, easing);
+        command(CommandOptions.builder().kind(CommandRequestKind.PARAMETER).startTime(startTime).endTime(endTime).easing(easing).start(CommandValue.scalar(1)).end(CommandValue.scalar(1)).parameter(parameter).build());
+    }
+
+${doc('Adds a `parameter` command using a wire easing value.')}
+    public void parameter(EasingValue easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command(CommandOptions.builder().kind(CommandRequestKind.PARAMETER).startTime(startTime).endTime(endTime).easing(easing).start(CommandValue.scalar(1)).end(CommandValue.scalar(1)).parameter(parameter).build());
     }`,
     `${doc('Builds a cubic-bezier easing from `[x1, y1, x2, y2]` control points.')}
     private static CubicBezierEasing cubicBezier(double[] points) {
         if (points.length != 4) throw new IllegalArgumentException("Cubic-bezier easing needs four control points");
-        return new CubicBezierEasing().x1(points[0]).y1(points[1]).x2(points[2]).y2(points[3]);
+        return new CubicBezierEasing(points[0], points[1], points[2], points[3]);
     }`,
+    getter(
+      'Vector2 positionAt(double time)',
+      'The sprite position at `time`.',
+      'stateAt(time).getPosition()'
+    ),
+    getter(
+      'double positionXAt(double time)',
+      'The sprite X position at `time`.',
+      'stateAt(time).getPosition().getX()'
+    ),
+    getter(
+      'double positionYAt(double time)',
+      'The sprite Y position at `time`.',
+      'stateAt(time).getPosition().getY()'
+    ),
+    getter(
+      'Vector2 scaleAt(double time)',
+      'The sprite scale at `time`.',
+      'stateAt(time).getScale()'
+    ),
+    getter(
+      'double scaleXAt(double time)',
+      'The sprite X scale at `time`.',
+      'stateAt(time).getScale().getX()'
+    ),
+    getter(
+      'double scaleYAt(double time)',
+      'The sprite Y scale at `time`.',
+      'stateAt(time).getScale().getY()'
+    ),
+    getter(
+      'double rotationAt(double time)',
+      'The sprite rotation at `time` in radians.',
+      'stateAt(time).getRotation()'
+    ),
+    getter(
+      'double rotationXAt(double time)',
+      'The sprite rotation at `time` in radians.',
+      'stateAt(time).getRotation()'
+    ),
+    getter(
+      'double rotationYAt(double time)',
+      'The sprite rotation at `time` in radians.',
+      'stateAt(time).getRotation()'
+    ),
+    getter(
+      'double opacityAt(double time)',
+      'The sprite opacity at `time`.',
+      'stateAt(time).getOpacity()'
+    ),
+    getter(
+      'Color4 colorAt(double time)',
+      'The sprite color at `time`.',
+      'stateAt(time).getColor()'
+    ),
+    getter(
+      'Vector2 anchorAt(double time)',
+      'The sprite origin anchor offset at `time`.',
+      'stateAt(time).getAnchor()'
+    ),
+    getter(
+      'double anchorXAt(double time)',
+      'The sprite X anchor offset at `time`.',
+      'stateAt(time).getAnchor().getX()'
+    ),
+    getter(
+      'double anchorYAt(double time)',
+      'The sprite Y anchor offset at `time`.',
+      'stateAt(time).getAnchor().getY()'
+    ),
+    getter(
+      'boolean additiveAt(double time)',
+      'Whether the sprite is additive at `time`.',
+      'stateAt(time).getAdditive()'
+    ),
+    getter(
+      'boolean flipHAt(double time)',
+      'Whether the sprite is horizontally flipped at `time`.',
+      'stateAt(time).getFlipH()'
+    ),
+    getter(
+      'boolean flipVAt(double time)',
+      'Whether the sprite is vertically flipped at `time`.',
+      'stateAt(time).getFlipV()'
+    ),
   ].join('\n\n');
 }
 
 /** The typed command helpers on the OsbClient `Group` client. */
 function javaGroupExtras(): string {
-  return javaSpriteExtras().replaceAll('sprite', 'group');
+  return javaSpriteExtras()
+    .replaceAll('sprite', 'group')
+    .replaceAll('CommandOptions', 'GroupCommandOptions');
 }
 
 const javaGeneratorGetterNames = new Set([
@@ -730,7 +834,7 @@ function javaConstantValue(constant: TagConstant): string {
   if (constant.kind === 'box2') {
     const min = constant.value.min;
     const max = constant.value.max;
-    return `new Box2(new Vector2(${javaNumber(max.x)}, ${javaNumber(max.y)}), new Vector2(${javaNumber(min.x)}, ${javaNumber(min.y)}))`;
+    return `new Box2(new Vector2(${javaNumber(min.x)}, ${javaNumber(min.y)}), new Vector2(${javaNumber(max.x)}, ${javaNumber(max.y)}))`;
   }
   return javaNumber(constant.value);
 }
@@ -1002,9 +1106,15 @@ function emitJava(contract: Contract): void {
         : isSample
           ? `\n    /**\n     * Returns the layer handle.\n     *\n     * @return the layer handle\n     */\n    public int layer() {\n        return this.layer;\n    }\n\n    /**\n     * Returns the sample handle.\n     *\n     * @return the sample handle\n     */\n    public int sample() {\n        return this.sample;\n    }`
           : '';
-    const baseImports = `package moe.tochi.osbtk.client.base.${section};\n\nimport moe.tochi.osbtk.ApiClient;\nimport moe.tochi.osbtk.ApiException;\nimport moe.tochi.osbtk.ClientLease;\nimport moe.tochi.osbtk.ClientSessions;\nimport moe.tochi.osbtk.api.${apiTag}API;\n${isAnimation ? 'import moe.tochi.osbtk.api.SpriteAPI;\n' : ''}${[
-      ...models,
-    ]
+    const baseImports = `package moe.tochi.osbtk.client.base.${section};\n\nimport moe.tochi.osbtk.ApiClient;\nimport moe.tochi.osbtk.ApiException;\nimport moe.tochi.osbtk.ClientLease;\nimport moe.tochi.osbtk.ClientSessions;\nimport moe.tochi.osbtk.api.${apiTag}API;\n${isAnimation ? 'import moe.tochi.osbtk.api.SpriteAPI;\n' : ''}${
+      ['Sprite', 'Group'].includes(tag)
+        ? `import moe.tochi.osbtk.model.OsbEasing;
+import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.CubicBezierEasing;
+import moe.tochi.osbtk.model.EasingValue;
+`
+        : ''
+    }${[...models]
       .filter(type => type !== tag)
       .sort()
       .map(type => `import moe.tochi.osbtk.model.${type};`)

@@ -82,11 +82,11 @@ public class Color4 {
    * @param g the g value
    * @param r the r value
    */
-  public Color4(Double a, Double b, Double g, Double r) {
-    this.a = java.util.Objects.requireNonNull(a, "a");
-    this.b = java.util.Objects.requireNonNull(b, "b");
-    this.g = java.util.Objects.requireNonNull(g, "g");
+  public Color4(Double r, Double g, Double b, Double a) {
     this.r = java.util.Objects.requireNonNull(r, "r");
+    this.g = java.util.Objects.requireNonNull(g, "g");
+    this.b = java.util.Objects.requireNonNull(b, "b");
+    this.a = java.util.Objects.requireNonNull(a, "a");
   }
 
   public Color4 a(@javax.annotation.Nonnull Double a) {
@@ -165,6 +165,72 @@ public class Color4 {
   }
 
 
+
+  public static final Color4 WHITE = new Color4(1.0, 1.0, 1.0, 1.0);
+  public static final Color4 White = WHITE;
+  public static final Color4 BLACK = new Color4(0.0, 0.0, 0.0, 1.0);
+  public static final Color4 Black = BLACK;
+  public static final Color4 TRANSPARENT = new Color4(1.0, 1.0, 1.0, 0.0);
+  public static final Color4 Transparent = TRANSPARENT;
+  public static final Color4 RED = new Color4(1.0, 0.0, 0.0, 1.0);
+  public static final Color4 Red = RED;
+  public static final Color4 GREEN = new Color4(0.0, 1.0, 0.0, 1.0);
+  public static final Color4 Green = GREEN;
+  public static final Color4 BLUE = new Color4(0.0, 0.0, 1.0, 1.0);
+  public static final Color4 Blue = BLUE;
+  public static final Color4 YELLOW = new Color4(1.0, 1.0, 0.0, 1.0);
+  public static final Color4 Yellow = YELLOW;
+  public static final Color4 CYAN = new Color4(0.0, 1.0, 1.0, 1.0);
+  public static final Color4 Cyan = CYAN;
+  public static final Color4 MAGENTA = new Color4(1.0, 0.0, 1.0, 1.0);
+  public static final Color4 Magenta = MAGENTA;
+  public static final Color4 GRAY = new Color4(0.5, 0.5, 0.5, 1.0);
+  public static final Color4 Gray = GRAY;
+
+  public Color4(Double r, Double g, Double b) { this(r, g, b, 1.0); }
+  public static Color4 fromRgb(double r, double g, double b) { return new Color4(r, g, b, 1.0); }
+  public static Color4 fromRgba8(int r, int g, int b, int a) {
+    return new Color4(r / 255.0, g / 255.0, b / 255.0, a / 255.0);
+  }
+  public int[] toRgba8() {
+    return new int[] {
+        (int) Math.round(Math.min(Math.max(getR(), 0.0), 1.0) * 255.0),
+        (int) Math.round(Math.min(Math.max(getG(), 0.0), 1.0) * 255.0),
+        (int) Math.round(Math.min(Math.max(getB(), 0.0), 1.0) * 255.0),
+        (int) Math.round(Math.min(Math.max(getA(), 0.0), 1.0) * 255.0)
+    };
+  }
+  public static Color4 fromHsv(double hue, double saturation, double value, double alpha) {
+    if (saturation == 0.0) return new Color4(value, value, value, alpha);
+    double h = ((hue % 1.0 + 1.0) % 1.0) * 6.0;
+    int i = (int) Math.floor(h);
+    double f = h - i;
+    double p = value * (1.0 - saturation);
+    double q = value * (1.0 - saturation * f);
+    double t = value * (1.0 - saturation * (1.0 - f));
+    switch (i % 6) {
+      case 0: return new Color4(value, t, p, alpha);
+      case 1: return new Color4(q, value, p, alpha);
+      case 2: return new Color4(p, value, t, alpha);
+      case 3: return new Color4(p, q, value, alpha);
+      case 4: return new Color4(t, p, value, alpha);
+      default: return new Color4(value, p, q, alpha);
+    }
+  }
+  public static Color4 fromHsv(double hue, double saturation, double value) {
+    return fromHsv(hue, saturation, value, 1.0);
+  }
+  public static Color4 fromHsb(double hue, double saturation, double brightness, double alpha) {
+    return fromHsv(hue, saturation, brightness, alpha);
+  }
+  public Color4 lerp(Color4 other, double amount) {
+    return new Color4(
+        getR() + (other.getR() - getR()) * amount,
+        getG() + (other.getG() - getG()) * amount,
+        getB() + (other.getB() - getB()) * amount,
+        getA() + (other.getA() - getA()) * amount);
+  }
+  public static Color4 lerp(Color4 a, Color4 b, double amount) { return a.lerp(b, amount); }
 
   @Override
   public boolean equals(Object o) {

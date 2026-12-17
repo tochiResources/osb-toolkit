@@ -355,13 +355,13 @@ func (a *Mesh3dService) colorAtExecute(r Mesh3dAPIColorAtRequest) (*ColorResult,
 }
 
 type Mesh3dAPIConfigureRequest struct {
-	ctx                      context.Context
-	ApiService               *Mesh3dService
-	object3dConfigureRequest *Object3dConfigureRequest
+	ctx                    context.Context
+	ApiService             *Mesh3dService
+	mesh3dConfigureRequest *Mesh3dConfigureRequest
 }
 
-func (r Mesh3dAPIConfigureRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Mesh3dAPIConfigureRequest {
-	r.object3dConfigureRequest = &object3dConfigureRequest
+func (r Mesh3dAPIConfigureRequest) Mesh3dConfigureRequest(mesh3dConfigureRequest Mesh3dConfigureRequest) Mesh3dAPIConfigureRequest {
+	r.mesh3dConfigureRequest = &mesh3dConfigureRequest
 	return r
 }
 
@@ -405,8 +405,8 @@ func (a *Mesh3dService) configureExecute(r Mesh3dAPIConfigureRequest) (*Mesh3dIn
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object3dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
+	if r.mesh3dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("mesh3dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -427,7 +427,7 @@ func (a *Mesh3dService) configureExecute(r Mesh3dAPIConfigureRequest) (*Mesh3dIn
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object3dConfigureRequest
+	localVarPostBody = r.mesh3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -703,9 +703,9 @@ func (r Mesh3dAPIInfoRequest) Execute() (*Mesh3dInfo, *http.Response, error) {
 }
 
 /*
-Info Return the 3d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+Info Return the 3d mesh's identity, transform and geometry information.
 
-Return the 3d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+Return the 3d mesh's identity, transform and geometry information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Mesh3dAPIInfoRequest
@@ -1364,7 +1364,7 @@ func (r Mesh3dAPIRotationAtRequest) Object3dTimeRequest(object3dTimeRequest Obje
 	return r
 }
 
-func (r Mesh3dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+func (r Mesh3dAPIRotationAtRequest) Execute() (*Vector3Result, *http.Response, error) {
 	return r.ApiService.rotationAtExecute(r)
 }
 
@@ -1385,13 +1385,13 @@ func (a *Mesh3dService) RotationAt(ctx context.Context) Mesh3dAPIRotationAtReque
 
 // Execute executes the request
 //
-//	@return ScalarResult
-func (a *Mesh3dService) rotationAtExecute(r Mesh3dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+//	@return Vector3Result
+func (a *Mesh3dService) rotationAtExecute(r Mesh3dAPIRotationAtRequest) (*Vector3Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ScalarResult
+		localVarReturnValue *Vector3Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh3dService.RotationAt")
@@ -1649,117 +1649,6 @@ func (a *Mesh3dService) scaleAtExecute(r Mesh3dAPIScaleAtRequest) (*Vector3Resul
 	}
 	// body params
 	localVarPostBody = r.object3dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Mesh3dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Mesh3dService
-	object3dConfigureRequest *Object3dConfigureRequest
-}
-
-func (r Mesh3dAPISetInitialStateRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Mesh3dAPISetInitialStateRequest {
-	r.object3dConfigureRequest = &object3dConfigureRequest
-	return r
-}
-
-func (r Mesh3dAPISetInitialStateRequest) Execute() (*Mesh3dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
-}
-
-/*
-SetInitialState Update the 3d mesh's initial state and return its information.
-
-Update the 3d mesh's initial state and return its information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Mesh3dAPISetInitialStateRequest
-*/
-func (a *Mesh3dService) SetInitialState(ctx context.Context) Mesh3dAPISetInitialStateRequest {
-	return Mesh3dAPISetInitialStateRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Mesh3dInfo
-func (a *Mesh3dService) setInitialStateExecute(r Mesh3dAPISetInitialStateRequest) (*Mesh3dInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Mesh3dInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh3dService.SetInitialState")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Mesh3d.setInitialState"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.object3dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.object3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -13,27 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Color4 } from '../../color/Color4';
-import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
-} from '../../color/Color4';
-import type { Keyframe3 } from '../../keyframe/Keyframe3';
-import {
-    Keyframe3FromJSON,
-    Keyframe3FromJSONTyped,
-    Keyframe3ToJSON,
-    Keyframe3ToJSONTyped,
-} from '../../keyframe/Keyframe3';
-import type { MeshFace } from '../../storyboard/MeshFace';
-import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
-} from '../../storyboard/MeshFace';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -41,27 +20,6 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../../core/OsbLayer';
-import type { Keyframe1 } from '../../keyframe/Keyframe1';
-import {
-    Keyframe1FromJSON,
-    Keyframe1FromJSONTyped,
-    Keyframe1ToJSON,
-    Keyframe1ToJSONTyped,
-} from '../../keyframe/Keyframe1';
-import type { Vector3 } from '../../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../../core/Vector3';
-import type { Vector4 } from '../../core/Vector4';
-import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
-} from '../../core/Vector4';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -77,25 +35,9 @@ import {
  */
 export interface Object3dConfigureRequest {
     /**
-     * Whether the object starts additive.
-     */
-    additive?: boolean | null;
-    /**
-     * The texture size used for scale conversion.
-     */
-    bitmapSize?: Array<number> | null;
-    /**
-     * The initial tint color.
-     */
-    color?: Color4 | null;
-    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
-    /**
-     * The object dimensions.
-     */
-    dimensions?: Vector3 | null;
     /**
      * Whether depth-of-field processing is disabled.
      */
@@ -105,17 +47,9 @@ export interface Object3dConfigureRequest {
      */
     dofLevel?: number | null;
     /**
-     * The line end keyframes.
-     */
-    end?: Array<Keyframe3>;
-    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The mesh faces.
-     */
-    faces?: Array<MeshFace>;
     /**
      * The osu! layer assignment.
      */
@@ -129,10 +63,6 @@ export interface Object3dConfigureRequest {
      */
     lodLevel?: number | null;
     /**
-     * Material name to sprite path.
-     */
-    materials?: { [key: string]: string; };
-    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -140,70 +70,6 @@ export interface Object3dConfigureRequest {
      * The 3D object to update.
      */
     object?: Object3d | null;
-    /**
-     * The initial opacity in `0..=1`.
-     */
-    opacity?: number | null;
-    /**
-     * The orientation quaternion.
-     */
-    orientation?: Vector4 | null;
-    /**
-     * The sprite anchor origin id (`0..8`).
-     */
-    origin?: number | null;
-    /**
-     * The local pivot.
-     */
-    pivot?: Vector3 | null;
-    /**
-     * The triangle point channels.
-     */
-    points?: Array<Array<Keyframe3>>;
-    /**
-     * The initial position.
-     */
-    position?: Vector3 | null;
-    /**
-     * The initial rotation.
-     */
-    rotation?: Vector3 | null;
-    /**
-     * The independent X rotation.
-     */
-    rotationX?: number | null;
-    /**
-     * The independent Y rotation.
-     */
-    rotationY?: number | null;
-    /**
-     * The independent Z rotation.
-     */
-    rotationZ?: number | null;
-    /**
-     * The initial scale.
-     */
-    scale?: Vector3 | null;
-    /**
-     * The line start keyframes.
-     */
-    start?: Array<Keyframe3>;
-    /**
-     * The texture path.
-     */
-    texturePath?: string | null;
-    /**
-     * The line thickness keyframes.
-     */
-    thickness?: Array<Keyframe1>;
-    /**
-     * The mesh vertices.
-     */
-    vertices?: Array<Vector3>;
-    /**
-     * The painter's-algorithm depth.
-     */
-    zDepth?: number | null;
 }
 
 
@@ -231,38 +97,15 @@ export function Object3dConfigureRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
-        'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
-        'dimensions': json['dimensions'] === undefined ? undefined : json['dimensions'] === null ? null : Vector3FromJSON(json['dimensions']),
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
-        'end': json['end'] == null ? undefined : ((json['end'] as Array<any>).map(Keyframe3FromJSON)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
-        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromJSON)),
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
         'lodLevel': json['lodLevel'] === undefined ? undefined : json['lodLevel'] === null ? null : json['lodLevel'],
-        'materials': json['materials'] == null ? undefined : json['materials'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
-        'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
-        'orientation': json['orientation'] === undefined ? undefined : json['orientation'] === null ? null : Vector4FromJSON(json['orientation']),
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
-        'pivot': json['pivot'] === undefined ? undefined : json['pivot'] === null ? null : Vector3FromJSON(json['pivot']),
-        'points': json['points'] == null ? undefined : json['points'],
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector3FromJSON(json['position']),
-        'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : Vector3FromJSON(json['rotation']),
-        'rotationX': json['rotationX'] === undefined ? undefined : json['rotationX'] === null ? null : json['rotationX'],
-        'rotationY': json['rotationY'] === undefined ? undefined : json['rotationY'] === null ? null : json['rotationY'],
-        'rotationZ': json['rotationZ'] === undefined ? undefined : json['rotationZ'] === null ? null : json['rotationZ'],
-        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : Vector3FromJSON(json['scale']),
-        'start': json['start'] == null ? undefined : ((json['start'] as Array<any>).map(Keyframe3FromJSON)),
-        'texturePath': json['texturePath'] === undefined ? undefined : json['texturePath'] === null ? null : json['texturePath'],
-        'thickness': json['thickness'] == null ? undefined : ((json['thickness'] as Array<any>).map(Keyframe1FromJSON)),
-        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector3FromJSON)),
-        'zDepth': json['zDepth'] === undefined ? undefined : json['zDepth'] === null ? null : json['zDepth'],
     };
 }
 
@@ -283,38 +126,15 @@ export function Object3dConfigureRequestToJSONTyped(value?: Object3dConfigureReq
 
     return {
         
-        'additive': value['additive'],
-        'bitmapSize': value['bitmapSize'],
-        'color': Color4ToJSON(value['color']),
         'commandSplitThreshold': value['commandSplitThreshold'],
-        'dimensions': Vector3ToJSON(value['dimensions']),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'end': value['end'] == null ? undefined : ((value['end'] as Array<any>).map(Keyframe3ToJSON)),
         'exclude': value['exclude'],
-        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToJSON)),
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'materials': value['materials'],
         'name': value['name'],
         'object': Object3dToJSON(value['object']),
-        'opacity': value['opacity'],
-        'orientation': Vector4ToJSON(value['orientation']),
-        'origin': value['origin'],
-        'pivot': Vector3ToJSON(value['pivot']),
-        'points': value['points'],
-        'position': Vector3ToJSON(value['position']),
-        'rotation': Vector3ToJSON(value['rotation']),
-        'rotationX': value['rotationX'],
-        'rotationY': value['rotationY'],
-        'rotationZ': value['rotationZ'],
-        'scale': Vector3ToJSON(value['scale']),
-        'start': value['start'] == null ? undefined : ((value['start'] as Array<any>).map(Keyframe3ToJSON)),
-        'texturePath': value['texturePath'],
-        'thickness': value['thickness'] == null ? undefined : ((value['thickness'] as Array<any>).map(Keyframe1ToJSON)),
-        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector3ToJSON)),
-        'zDepth': value['zDepth'],
     };
 }
 

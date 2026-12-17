@@ -11,25 +11,183 @@ use serde_json::{json, Value};
 use crate::error::Error;
 use crate::models;
 
+/// Update a 2D animation sprite's state, flags and texture.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Animation2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The initial anchor offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The sprite anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+    /// The sprite texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+}
+
+impl Animation2dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Update a 3D animation sprite's state, flags and texture.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Animation3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The object dimensions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<models::Vector3>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<models::Vector4>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
+    /// The local pivot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<models::Vector3>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// The initial rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<models::Vector3>,
+    /// The independent X rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector3>,
+    /// The child ordering strategy.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sorter: Option<models::SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_index: Option<f64>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The painter's-algorithm depth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+}
+
+impl Animation3dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// An easing evaluation request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ApplyEasingOptions {
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time in `0.0..=1.0`.
     pub t: f64,
 }
 
 impl ApplyEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(easing: models::Easing, t: f64) -> Self {
+    pub fn new(easing: models::OsbEasing, t: f64) -> Self {
         Self { easing, t }
     }
 }
 
-impl From<(models::Easing, f64)> for ApplyEasingOptions {
-    fn from(value: (models::Easing, f64)) -> Self {
+impl From<(models::OsbEasing, f64)> for ApplyEasingOptions {
+    fn from(value: (models::OsbEasing, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -336,6 +494,67 @@ impl
     }
 }
 
+/// Update a 2D camera node's state and flags.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera2dConfigureOptions {
+    /// The initial anchor offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The sprite anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+}
+
+impl Camera2dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// A 2D camera distance query for DOF/LOD sampling.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -414,6 +633,88 @@ impl From<f64> for Camera2dTimeOptions {
 impl From<(f64,)> for Camera2dTimeOptions {
     fn from(value: (f64,)) -> Self {
         Self { time: value.0 }
+    }
+}
+
+/// Update a 3D camera node's state and flags.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera3dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The object dimensions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<models::Vector3>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<models::Vector4>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
+    /// The local pivot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<models::Vector3>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// The initial rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<models::Vector3>,
+    /// The independent X rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector3>,
+    /// The child ordering strategy.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sorter: Option<models::SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_index: Option<f64>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The painter's-algorithm depth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+}
+
+impl Camera3dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -1807,7 +2108,7 @@ pub struct CommandApplyEasingOptions {
     /// The input commands.
     pub commands: Vec<models::StoryboardCommand>,
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::EasingValue,
     /// The command kind.
     pub kind: models::StoryboardCommandKind,
     /// The sample count.
@@ -1819,7 +2120,7 @@ impl CommandApplyEasingOptions {
     /// Creates options with its required fields populated.
     pub fn new(
         commands: Vec<models::StoryboardCommand>,
-        easing: models::Easing,
+        easing: models::EasingValue,
         kind: models::StoryboardCommandKind,
     ) -> Self {
         Self {
@@ -1834,14 +2135,14 @@ impl CommandApplyEasingOptions {
 impl
     From<(
         Vec<models::StoryboardCommand>,
-        models::Easing,
+        models::EasingValue,
         models::StoryboardCommandKind,
     )> for CommandApplyEasingOptions
 {
     fn from(
         value: (
             Vec<models::StoryboardCommand>,
-            models::Easing,
+            models::EasingValue,
             models::StoryboardCommandKind,
         ),
     ) -> Self {
@@ -2080,8 +2381,9 @@ pub struct CommandOptions {
     pub start_time: f64,
     /// The command end time in milliseconds.
     pub end_time: f64,
-    /// The easing function.
-    pub easing: models::Easing,
+    /// The easing function or custom cubic-bezier curve.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::EasingValue>,
     /// The typed start value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<models::CommandValue>,
@@ -2091,40 +2393,29 @@ pub struct CommandOptions {
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<models::ParameterType>,
-    /// An optional CSS-style cubic-bezier custom easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
 }
 
 impl CommandOptions {
     /// Creates options with its required fields populated.
-    pub fn new(
-        kind: models::CommandRequestKind,
-        start_time: f64,
-        end_time: f64,
-        easing: models::Easing,
-    ) -> Self {
+    pub fn new(kind: models::CommandRequestKind, start_time: f64, end_time: f64) -> Self {
         Self {
             kind,
             start_time,
             end_time,
-            easing,
             ..Self::default()
         }
     }
 }
 
-impl From<(models::CommandRequestKind, f64, f64, models::Easing)> for CommandOptions {
-    fn from(value: (models::CommandRequestKind, f64, f64, models::Easing)) -> Self {
+impl From<(models::CommandRequestKind, f64, f64)> for CommandOptions {
+    fn from(value: (models::CommandRequestKind, f64, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
-        let value3 = value.3;
         Self {
             kind: value0,
             start_time: value1,
             end_time: value2,
-            easing: value3,
             ..Self::default()
         }
     }
@@ -2386,18 +2677,18 @@ pub struct CommandSetEasingOptions {
     /// The input commands.
     pub commands: Vec<models::StoryboardCommand>,
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::EasingValue,
 }
 
 impl CommandSetEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(commands: Vec<models::StoryboardCommand>, easing: models::Easing) -> Self {
+    pub fn new(commands: Vec<models::StoryboardCommand>, easing: models::EasingValue) -> Self {
         Self { commands, easing }
     }
 }
 
-impl From<(Vec<models::StoryboardCommand>, models::Easing)> for CommandSetEasingOptions {
-    fn from(value: (Vec<models::StoryboardCommand>, models::Easing)) -> Self {
+impl From<(Vec<models::StoryboardCommand>, models::EasingValue)> for CommandSetEasingOptions {
+    fn from(value: (Vec<models::StoryboardCommand>, models::EasingValue)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -3000,20 +3291,20 @@ pub struct EasingAmplifyEasingOptions {
     /// The amplification amount.
     pub amount: f64,
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
 
 impl EasingAmplifyEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(amount: f64, easing: models::Easing, t: f64) -> Self {
+    pub fn new(amount: f64, easing: models::OsbEasing, t: f64) -> Self {
         Self { amount, easing, t }
     }
 }
 
-impl From<(f64, models::Easing, f64)> for EasingAmplifyEasingOptions {
-    fn from(value: (f64, models::Easing, f64)) -> Self {
+impl From<(f64, models::OsbEasing, f64)> for EasingAmplifyEasingOptions {
+    fn from(value: (f64, models::OsbEasing, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
@@ -3070,9 +3361,9 @@ impl From<(f64, f64, f64, f64, f64)> for EasingBezierValueOptions {
 #[serde(rename_all = "camelCase")]
 pub struct EasingBlendEasingOptions {
     /// The first easing.
-    pub a: models::Easing,
+    pub a: models::OsbEasing,
     /// The second easing.
-    pub b: models::Easing,
+    pub b: models::OsbEasing,
     /// The normalized time.
     pub t: f64,
     /// The blend amount (default `0.5`).
@@ -3082,7 +3373,7 @@ pub struct EasingBlendEasingOptions {
 
 impl EasingBlendEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(a: models::Easing, b: models::Easing, t: f64) -> Self {
+    pub fn new(a: models::OsbEasing, b: models::OsbEasing, t: f64) -> Self {
         Self {
             a,
             b,
@@ -3092,8 +3383,8 @@ impl EasingBlendEasingOptions {
     }
 }
 
-impl From<(models::Easing, models::Easing, f64)> for EasingBlendEasingOptions {
-    fn from(value: (models::Easing, models::Easing, f64)) -> Self {
+impl From<(models::OsbEasing, models::OsbEasing, f64)> for EasingBlendEasingOptions {
+    fn from(value: (models::OsbEasing, models::OsbEasing, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
@@ -3111,22 +3402,22 @@ impl From<(models::Easing, models::Easing, f64)> for EasingBlendEasingOptions {
 #[serde(rename_all = "camelCase")]
 pub struct EasingComposeEasingOptions {
     /// The inner easing.
-    pub inner: models::Easing,
+    pub inner: models::OsbEasing,
     /// The outer easing.
-    pub outer: models::Easing,
+    pub outer: models::OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
 
 impl EasingComposeEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(inner: models::Easing, outer: models::Easing, t: f64) -> Self {
+    pub fn new(inner: models::OsbEasing, outer: models::OsbEasing, t: f64) -> Self {
         Self { inner, outer, t }
     }
 }
 
-impl From<(models::Easing, models::Easing, f64)> for EasingComposeEasingOptions {
-    fn from(value: (models::Easing, models::Easing, f64)) -> Self {
+impl From<(models::OsbEasing, models::OsbEasing, f64)> for EasingComposeEasingOptions {
+    fn from(value: (models::OsbEasing, models::OsbEasing, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
@@ -3143,20 +3434,20 @@ impl From<(models::Easing, models::Easing, f64)> for EasingComposeEasingOptions 
 #[serde(rename_all = "camelCase")]
 pub struct EasingMirrorEasingOptions {
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
 
 impl EasingMirrorEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(easing: models::Easing, t: f64) -> Self {
+    pub fn new(easing: models::OsbEasing, t: f64) -> Self {
         Self { easing, t }
     }
 }
 
-impl From<(models::Easing, f64)> for EasingMirrorEasingOptions {
-    fn from(value: (models::Easing, f64)) -> Self {
+impl From<(models::OsbEasing, f64)> for EasingMirrorEasingOptions {
+    fn from(value: (models::OsbEasing, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -3171,20 +3462,20 @@ impl From<(models::Easing, f64)> for EasingMirrorEasingOptions {
 #[serde(rename_all = "camelCase")]
 pub struct EasingPingPongEasingOptions {
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
 
 impl EasingPingPongEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(easing: models::Easing, t: f64) -> Self {
+    pub fn new(easing: models::OsbEasing, t: f64) -> Self {
         Self { easing, t }
     }
 }
 
-impl From<(models::Easing, f64)> for EasingPingPongEasingOptions {
-    fn from(value: (models::Easing, f64)) -> Self {
+impl From<(models::OsbEasing, f64)> for EasingPingPongEasingOptions {
+    fn from(value: (models::OsbEasing, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -3227,7 +3518,7 @@ impl From<(Vec<models::EasingSegment>, f64)> for EasingRemapEasingOptions {
 #[serde(rename_all = "camelCase")]
 pub struct EasingRepeatEasingOptions {
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     pub t: f64,
     /// The repeat count (default `2`).
@@ -3237,7 +3528,7 @@ pub struct EasingRepeatEasingOptions {
 
 impl EasingRepeatEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(easing: models::Easing, t: f64) -> Self {
+    pub fn new(easing: models::OsbEasing, t: f64) -> Self {
         Self {
             easing,
             t,
@@ -3246,8 +3537,8 @@ impl EasingRepeatEasingOptions {
     }
 }
 
-impl From<(models::Easing, f64)> for EasingRepeatEasingOptions {
-    fn from(value: (models::Easing, f64)) -> Self {
+impl From<(models::OsbEasing, f64)> for EasingRepeatEasingOptions {
+    fn from(value: (models::OsbEasing, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -3263,20 +3554,20 @@ impl From<(models::Easing, f64)> for EasingRepeatEasingOptions {
 #[serde(rename_all = "camelCase")]
 pub struct EasingReverseEasingOptions {
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     pub t: f64,
 }
 
 impl EasingReverseEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(easing: models::Easing, t: f64) -> Self {
+    pub fn new(easing: models::OsbEasing, t: f64) -> Self {
         Self { easing, t }
     }
 }
 
-impl From<(models::Easing, f64)> for EasingReverseEasingOptions {
-    fn from(value: (models::Easing, f64)) -> Self {
+impl From<(models::OsbEasing, f64)> for EasingReverseEasingOptions {
+    fn from(value: (models::OsbEasing, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -3337,7 +3628,7 @@ impl From<(f64, f64, f64, f64)> for EasingSampleBezierOptions {
 #[serde(rename_all = "camelCase")]
 pub struct EasingSampleEasingOptions {
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The sample count (default `8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub count: Option<i32>,
@@ -3345,7 +3636,7 @@ pub struct EasingSampleEasingOptions {
 
 impl EasingSampleEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(easing: models::Easing) -> Self {
+    pub fn new(easing: models::OsbEasing) -> Self {
         Self {
             easing,
             ..Self::default()
@@ -3353,8 +3644,8 @@ impl EasingSampleEasingOptions {
     }
 }
 
-impl From<models::Easing> for EasingSampleEasingOptions {
-    fn from(value: models::Easing) -> Self {
+impl From<models::OsbEasing> for EasingSampleEasingOptions {
+    fn from(value: models::OsbEasing) -> Self {
         Self {
             easing: value,
             ..Self::default()
@@ -3362,8 +3653,8 @@ impl From<models::Easing> for EasingSampleEasingOptions {
     }
 }
 
-impl From<(models::Easing,)> for EasingSampleEasingOptions {
-    fn from(value: (models::Easing,)) -> Self {
+impl From<(models::OsbEasing,)> for EasingSampleEasingOptions {
+    fn from(value: (models::OsbEasing,)) -> Self {
         Self {
             easing: value.0,
             ..Self::default()
@@ -3404,7 +3695,7 @@ impl From<(i32, f64)> for EasingStaggerEasingOptions {
 #[serde(rename_all = "camelCase")]
 pub struct EasingStretchEasingOptions {
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The remap range start.
     pub from: f64,
     /// The normalized time.
@@ -3415,7 +3706,7 @@ pub struct EasingStretchEasingOptions {
 
 impl EasingStretchEasingOptions {
     /// Creates options with its required fields populated.
-    pub fn new(easing: models::Easing, from: f64, t: f64, to: f64) -> Self {
+    pub fn new(easing: models::OsbEasing, from: f64, t: f64, to: f64) -> Self {
         Self {
             easing,
             from,
@@ -3425,8 +3716,8 @@ impl EasingStretchEasingOptions {
     }
 }
 
-impl From<(models::Easing, f64, f64, f64)> for EasingStretchEasingOptions {
-    fn from(value: (models::Easing, f64, f64, f64)) -> Self {
+impl From<(models::OsbEasing, f64, f64, f64)> for EasingStretchEasingOptions {
+    fn from(value: (models::OsbEasing, f64, f64, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
@@ -3446,12 +3737,9 @@ impl From<(models::Easing, f64, f64, f64)> for EasingStretchEasingOptions {
 pub struct EasingValueOptions {
     /// The normalized time in `0.0..=1.0`.
     pub t: f64,
-    /// A named easing (used when `cubicBezier` is absent).
+    /// The easing function or custom cubic-bezier curve.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// A CSS-style cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    pub easing: Option<models::EasingValue>,
 }
 
 impl EasingValueOptions {
@@ -3787,7 +4075,7 @@ pub struct FftOptions {
     pub cutoff: Option<f64>,
     /// The easing applied across the bins.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
+    pub easing: Option<models::OsbEasing>,
     /// Number of raw FFT floating-point values (default 1024).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub floating_point_values: Option<i32>,
@@ -4189,7 +4477,7 @@ pub struct GetFftOptions {
     pub cutoff: Option<f64>,
     /// The easing applied across the bins.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
+    pub easing: Option<models::OsbEasing>,
     /// Number of raw FFT floating-point values (default 1024).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub floating_point_values: Option<i32>,
@@ -4403,8 +4691,9 @@ pub struct GroupCommandOptions {
     pub start_time: f64,
     /// The command end time in milliseconds.
     pub end_time: f64,
-    /// The easing function.
-    pub easing: models::Easing,
+    /// The easing function or custom cubic-bezier curve.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::EasingValue>,
     /// The typed start value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<models::CommandValue>,
@@ -4414,40 +4703,29 @@ pub struct GroupCommandOptions {
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<models::ParameterType>,
-    /// An optional CSS-style cubic-bezier custom easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
 }
 
 impl GroupCommandOptions {
     /// Creates options with its required fields populated.
-    pub fn new(
-        kind: models::CommandRequestKind,
-        start_time: f64,
-        end_time: f64,
-        easing: models::Easing,
-    ) -> Self {
+    pub fn new(kind: models::CommandRequestKind, start_time: f64, end_time: f64) -> Self {
         Self {
             kind,
             start_time,
             end_time,
-            easing,
             ..Self::default()
         }
     }
 }
 
-impl From<(models::CommandRequestKind, f64, f64, models::Easing)> for GroupCommandOptions {
-    fn from(value: (models::CommandRequestKind, f64, f64, models::Easing)) -> Self {
+impl From<(models::CommandRequestKind, f64, f64)> for GroupCommandOptions {
+    fn from(value: (models::CommandRequestKind, f64, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
-        let value3 = value.3;
         Self {
             kind: value0,
             start_time: value1,
             end_time: value2,
-            easing: value3,
             ..Self::default()
         }
     }
@@ -4742,7 +5020,7 @@ impl KeyframeAlignKeyframesOptions {
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeEaseKeyframesOptions {
     /// The easing function.
-    pub easing: models::Easing,
+    pub easing: models::EasingValue,
     /// The keyframe channel to transform.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub channel: Option<models::Channel2d>,
@@ -4759,7 +5037,7 @@ pub struct KeyframeEaseKeyframesOptions {
 
 impl KeyframeEaseKeyframesOptions {
     /// Creates options with its required fields populated.
-    pub fn new(easing: models::Easing) -> Self {
+    pub fn new(easing: models::EasingValue) -> Self {
         Self {
             easing,
             ..Self::default()
@@ -4767,8 +5045,8 @@ impl KeyframeEaseKeyframesOptions {
     }
 }
 
-impl From<models::Easing> for KeyframeEaseKeyframesOptions {
-    fn from(value: models::Easing) -> Self {
+impl From<models::EasingValue> for KeyframeEaseKeyframesOptions {
+    fn from(value: models::EasingValue) -> Self {
         Self {
             easing: value,
             ..Self::default()
@@ -4776,8 +5054,8 @@ impl From<models::Easing> for KeyframeEaseKeyframesOptions {
     }
 }
 
-impl From<(models::Easing,)> for KeyframeEaseKeyframesOptions {
-    fn from(value: (models::Easing,)) -> Self {
+impl From<(models::EasingValue,)> for KeyframeEaseKeyframesOptions {
+    fn from(value: (models::EasingValue,)) -> Self {
         Self {
             easing: value.0,
             ..Self::default()
@@ -5351,6 +5629,88 @@ impl From<i64> for LayerHandleOptions {
     }
 }
 
+/// Update a 2D line's state, flags and geometry.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Line2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The initial anchor offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// The texture size used for scale conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// The line end channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Channel2d>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The sprite anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+    /// The line start channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Channel2d>,
+    /// The sprite texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The line thickness channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<models::Channel2d>,
+}
+
+impl Line2dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -5393,6 +5753,133 @@ impl From<(String,)> for Line2dCreateOptions {
             texture_path: value.0,
             ..Self::default()
         }
+    }
+}
+
+/// Update a 3D line's state, flags and geometry.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Line3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The texture size used for scale conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The extended-line cap overlap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cap_overlap: Option<f64>,
+    /// The optional extended-line cap sprite.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cap_sprite: Option<String>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The object dimensions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<models::Vector3>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// The extended-line edge overlap.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_overlap: Option<f64>,
+    /// The optional extended-line edge sprite.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub edge_sprite: Option<String>,
+    /// Whether the extended-line end cap is enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_end_cap: Option<bool>,
+    /// Whether the extended-line start cap is enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enable_start_cap: Option<bool>,
+    /// The line end keyframes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<Vec<models::Keyframe3>>,
+    /// Extended-line end thickness keyframes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_thickness: Option<Vec<models::Keyframe1>>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<models::Vector4>,
+    /// Whether extended-line caps rotate with the line direction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub oriented_caps: Option<bool>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
+    /// The local pivot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<models::Vector3>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// The initial rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<models::Vector3>,
+    /// The independent X rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector3>,
+    /// The child ordering strategy.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sorter: Option<models::SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_index: Option<f64>,
+    /// The line start keyframes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<Vec<models::Keyframe3>>,
+    /// Extended-line start thickness keyframes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_thickness: Option<Vec<models::Keyframe1>>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The line thickness keyframes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<Vec<models::Keyframe1>>,
+    /// The painter's-algorithm depth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+}
+
+impl Line3dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -8425,6 +8912,91 @@ impl From<(models::Vector4, models::Vector4)> for MathVec4SubtractOptions {
     }
 }
 
+/// Update a 2D mesh's state, flags and geometry.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Mesh2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The initial anchor offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// The texture size used for scale conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The mesh faces.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub faces: Option<Vec<models::MeshFace>>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Material name to sprite path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub materials: Option<serde_json::Value>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The sprite anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The mesh point channels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub points: Option<Vec<models::Channel2d>>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+    /// The sprite texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The mesh vertices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertices: Option<Vec<models::Vector2>>,
+}
+
+impl Mesh2dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create a 2D mesh node with optional texture, origin and bitmap size.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -8486,6 +9058,109 @@ impl From<(models::Object2dState,)> for Mesh2dRotationFlipOptions {
             state: value.0,
             ..Self::default()
         }
+    }
+}
+
+/// Update a 3D mesh's state, flags and geometry.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Mesh3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The texture size used for scale conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The object dimensions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<models::Vector3>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The mesh faces.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub faces: Option<Vec<models::MeshFace>>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Material name to sprite path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub materials: Option<serde_json::Value>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<models::Vector4>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
+    /// The local pivot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<models::Vector3>,
+    /// The mesh point channels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub points: Option<Vec<Vec<models::Keyframe3>>>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// The initial rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<models::Vector3>,
+    /// The independent X rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector3>,
+    /// The child ordering strategy.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sorter: Option<models::SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_index: Option<f64>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The mesh vertices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertices: Option<Vec<models::Vector3>>,
+    /// The painter's-algorithm depth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+}
+
+impl Mesh3dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -8612,33 +9287,91 @@ impl Node2dClearOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dCommandOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The command's end value payload.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::CommandValue>,
-    /// The command end time in milliseconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<f64>,
-    /// The command kind.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub kind: Option<models::StoryboardCommandKind>,
-    /// The parameter kind for a parameter command.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub parameter: Option<models::ParameterType>,
-    /// The command's start value payload.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<models::CommandValue>,
+    pub easing: Option<models::EasingValue>,
     /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The command's start value payload.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::CommandValue>,
+    /// The command's end value payload.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::CommandValue>,
+    /// The parameter kind for a parameter command.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parameter: Option<models::ParameterType>,
+    /// The command kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<models::StoryboardCommandKind>,
 }
 
 impl Node2dCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Update a 2D node's state and flags.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dConfigureOptions {
+    /// The initial anchor offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The sprite anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+}
+
+impl Node2dConfigureOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
@@ -8703,27 +9436,24 @@ impl Node2dNameOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dOrientationOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The ending orientation quaternion.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::Vector4>,
-    /// The command end time in milliseconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<f64>,
-    /// The axes locked during quaternion interpolation.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub locked_axes: Option<Vec<models::ChannelAxis>>,
-    /// The starting orientation quaternion.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<models::Vector4>,
+    pub easing: Option<models::EasingValue>,
     /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The starting orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Vector4>,
+    /// The ending orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Vector4>,
+    /// The axes locked during quaternion interpolation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub locked_axes: Option<Vec<models::ChannelAxis>>,
 }
 
 impl Node2dOrientationOptions {
@@ -8737,15 +9467,12 @@ impl Node2dOrientationOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dParameterCommandOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The ending scalar amount.
+    pub easing: Option<models::EasingValue>,
+    /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<f64>,
+    pub start_time: Option<f64>,
     /// The command end time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,
@@ -8755,9 +9482,9 @@ pub struct Node2dParameterCommandOptions {
     /// The starting scalar amount.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
-    /// The command start time in milliseconds.
+    /// The ending scalar amount.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<f64>,
+    pub end: Option<f64>,
 }
 
 impl Node2dParameterCommandOptions {
@@ -8771,24 +9498,21 @@ impl Node2dParameterCommandOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dScalarCommandOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The ending scalar value.
+    pub easing: Option<models::EasingValue>,
+    /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<f64>,
+    pub start_time: Option<f64>,
     /// The command end time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,
     /// The starting scalar value.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
-    /// The command start time in milliseconds.
+    /// The ending scalar value.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<f64>,
+    pub end: Option<f64>,
 }
 
 impl Node2dScalarCommandOptions {
@@ -8827,24 +9551,21 @@ impl Node2dTriggerOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dVectorCommandOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The ending vector value.
+    pub easing: Option<models::EasingValue>,
+    /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::Vector2>,
+    pub start_time: Option<f64>,
     /// The command end time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,
     /// The starting vector value.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<models::Vector2>,
-    /// The command start time in milliseconds.
+    /// The ending vector value.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<f64>,
+    pub end: Option<models::Vector2>,
 }
 
 impl Node2dVectorCommandOptions {
@@ -8922,33 +9643,112 @@ impl Node3dClearOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dCommandOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The command's end value payload.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::CommandValue>,
-    /// The command end time in milliseconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<f64>,
-    /// The command kind.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub kind: Option<models::StoryboardCommandKind>,
-    /// The parameter kind for a parameter command.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub parameter: Option<models::ParameterType>,
-    /// The command's start value payload.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<models::CommandValue>,
+    pub easing: Option<models::EasingValue>,
     /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The command's start value payload.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::CommandValue>,
+    /// The command's end value payload.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::CommandValue>,
+    /// The parameter kind for a parameter command.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parameter: Option<models::ParameterType>,
+    /// The command kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<models::StoryboardCommandKind>,
 }
 
 impl Node3dCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Update a 3D node's state and flags.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The object dimensions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<models::Vector3>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<models::Vector4>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
+    /// The local pivot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<models::Vector3>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// The initial rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<models::Vector3>,
+    /// The independent X rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector3>,
+    /// The child ordering strategy.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sorter: Option<models::SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_index: Option<f64>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The painter's-algorithm depth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+}
+
+impl Node3dConfigureOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
@@ -9013,27 +9813,24 @@ impl Node3dNameOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dOrientationOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The ending orientation quaternion.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::Vector4>,
-    /// The command end time in milliseconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<f64>,
-    /// The axes locked during quaternion interpolation.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub locked_axes: Option<Vec<models::ChannelAxis>>,
-    /// The starting orientation quaternion.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<models::Vector4>,
+    pub easing: Option<models::EasingValue>,
     /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The starting orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Vector4>,
+    /// The ending orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Vector4>,
+    /// The axes locked during quaternion interpolation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub locked_axes: Option<Vec<models::ChannelAxis>>,
 }
 
 impl Node3dOrientationOptions {
@@ -9047,15 +9844,12 @@ impl Node3dOrientationOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dParameterCommandOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The ending scalar amount.
+    pub easing: Option<models::EasingValue>,
+    /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<f64>,
+    pub start_time: Option<f64>,
     /// The command end time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,
@@ -9065,9 +9859,9 @@ pub struct Node3dParameterCommandOptions {
     /// The starting scalar amount.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
-    /// The command start time in milliseconds.
+    /// The ending scalar amount.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<f64>,
+    pub end: Option<f64>,
 }
 
 impl Node3dParameterCommandOptions {
@@ -9081,24 +9875,21 @@ impl Node3dParameterCommandOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dScalarCommandOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The ending scalar value.
+    pub easing: Option<models::EasingValue>,
+    /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<f64>,
+    pub start_time: Option<f64>,
     /// The command end time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,
     /// The starting scalar value.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
-    /// The command start time in milliseconds.
+    /// The ending scalar value.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<f64>,
+    pub end: Option<f64>,
 }
 
 impl Node3dScalarCommandOptions {
@@ -9137,24 +9928,21 @@ impl Node3dTriggerOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dVectorCommandOptions {
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The ending vector value.
+    pub easing: Option<models::EasingValue>,
+    /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::Vector3>,
+    pub start_time: Option<f64>,
     /// The command end time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,
     /// The starting vector value.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<models::Vector3>,
-    /// The command start time in milliseconds.
+    /// The ending vector value.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<f64>,
+    pub end: Option<models::Vector3>,
 }
 
 impl Node3dVectorCommandOptions {
@@ -9222,18 +10010,18 @@ impl From<(Vec<models::Node2dChild>,)> for Object2dAddChildrenOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object2dAdditiveOptions {
-    /// Whether additive blending is enabled.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub additive: Option<bool>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The command end time in milliseconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<f64>,
+    pub easing: Option<models::EasingValue>,
     /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// Whether additive blending is enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
 }
 
 impl Object2dAdditiveOptions {
@@ -9247,27 +10035,24 @@ impl Object2dAdditiveOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object2dColorOptions {
-    /// A constant color value.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub color: Option<models::Color4>,
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The color at the end.
+    pub easing: Option<models::EasingValue>,
+    /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::Color4>,
+    pub start_time: Option<f64>,
     /// The command end time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,
     /// The color at the start.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<models::Color4>,
-    /// The command start time in milliseconds.
+    /// The color at the end.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<f64>,
+    pub end: Option<models::Color4>,
+    /// A constant color value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
 }
 
 impl Object2dColorOptions {
@@ -9281,18 +10066,6 @@ impl Object2dColorOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object2dConfigureOptions {
-    /// Whether the sprite starts additive.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub additive: Option<bool>,
-    /// The initial anchor offset.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub anchor: Option<models::Vector2>,
-    /// The texture size used for scale conversion.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub bitmap_size: Option<Vec<f64>>,
-    /// The initial tint color.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub color: Option<models::Color4>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -9302,21 +10075,9 @@ pub struct Object2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
-    /// The line end channel.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::Channel2d>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The mesh faces.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub faces: Option<Vec<models::MeshFace>>,
-    /// Whether the object starts horizontally flipped.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub flip_h: Option<bool>,
-    /// Whether the object starts vertically flipped.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub flip_v: Option<bool>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -9326,42 +10087,9 @@ pub struct Object2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
-    /// Material name to sprite path.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub materials: Option<serde_json::Value>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// The initial opacity in `0..=1`.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub opacity: Option<f64>,
-    /// The sprite anchor origin.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub origin: Option<models::OsbOrigin>,
-    /// The triangle point channels.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub points: Option<Vec<models::Channel2d>>,
-    /// The initial position.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub position: Option<models::Vector2>,
-    /// The initial rotation in radians.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rotation: Option<f64>,
-    /// The initial scale.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub scale: Option<models::Vector2>,
-    /// The line start channel.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<models::Channel2d>,
-    /// The texture path.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub texture_path: Option<String>,
-    /// The line thickness channel.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub thickness: Option<models::Channel2d>,
-    /// The mesh vertices.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub vertices: Option<Vec<models::Vector2>>,
 }
 
 impl Object2dConfigureOptions {
@@ -9404,22 +10132,22 @@ impl From<(bool,)> for Object2dExcludeOptions {
 pub struct Object2dFadeOptions {
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The opacity at the end.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<f64>,
-    /// The command end time in milliseconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<f64>,
-    /// A constant opacity value.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub opacity: Option<f64>,
-    /// The opacity at the start.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<f64>,
+    pub easing: Option<models::EasingValue>,
     /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The opacity at the start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The opacity at the end.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// A constant opacity value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
 }
 
 impl Object2dFadeOptions {
@@ -9611,18 +10339,18 @@ impl From<(Vec<models::Node3dChild>,)> for Object3dAddChildrenOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object3dAdditiveOptions {
-    /// Whether additive blending is enabled.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub additive: Option<bool>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The command end time in milliseconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<f64>,
+    pub easing: Option<models::EasingValue>,
     /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// Whether additive blending is enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
 }
 
 impl Object3dAdditiveOptions {
@@ -9636,27 +10364,24 @@ impl Object3dAdditiveOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object3dColorOptions {
-    /// A constant color value.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub color: Option<models::Color4>,
-    /// An optional cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The color at the end.
+    pub easing: Option<models::EasingValue>,
+    /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<models::Color4>,
+    pub start_time: Option<f64>,
     /// The command end time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time: Option<f64>,
     /// The color at the start.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<models::Color4>,
-    /// The command start time in milliseconds.
+    /// The color at the end.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_time: Option<f64>,
+    pub end: Option<models::Color4>,
+    /// A constant color value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
 }
 
 impl Object3dColorOptions {
@@ -9670,36 +10395,18 @@ impl Object3dColorOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object3dConfigureOptions {
-    /// Whether the object starts additive.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub additive: Option<bool>,
-    /// The texture size used for scale conversion.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub bitmap_size: Option<Vec<f64>>,
-    /// The initial tint color.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub color: Option<models::Color4>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
-    /// The object dimensions.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub dimensions: Option<models::Vector3>,
     /// Whether depth-of-field processing is disabled.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_disabled: Option<bool>,
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
-    /// The line end keyframes.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<Vec<models::Keyframe3>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The mesh faces.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub faces: Option<Vec<models::MeshFace>>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -9709,60 +10416,9 @@ pub struct Object3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
-    /// Material name to sprite path.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub materials: Option<serde_json::Value>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// The initial opacity in `0..=1`.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub opacity: Option<f64>,
-    /// The orientation quaternion.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub orientation: Option<models::Vector4>,
-    /// The sprite anchor origin id (`0..8`).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub origin: Option<i32>,
-    /// The local pivot.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub pivot: Option<models::Vector3>,
-    /// The triangle point channels.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub points: Option<Vec<Vec<models::Keyframe3>>>,
-    /// The initial position.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub position: Option<models::Vector3>,
-    /// The initial rotation.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rotation: Option<models::Vector3>,
-    /// The independent X rotation.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rotation_x: Option<f64>,
-    /// The independent Y rotation.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rotation_y: Option<f64>,
-    /// The independent Z rotation.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rotation_z: Option<f64>,
-    /// The initial scale.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub scale: Option<models::Vector3>,
-    /// The line start keyframes.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<Vec<models::Keyframe3>>,
-    /// The texture path.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub texture_path: Option<String>,
-    /// The line thickness keyframes.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub thickness: Option<Vec<models::Keyframe1>>,
-    /// The mesh vertices.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub vertices: Option<Vec<models::Vector3>>,
-    /// The painter's-algorithm depth.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub z_depth: Option<f64>,
 }
 
 impl Object3dConfigureOptions {
@@ -9805,22 +10461,22 @@ impl From<(bool,)> for Object3dExcludeOptions {
 pub struct Object3dFadeOptions {
     /// The easing function.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
-    /// The opacity at the end.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<f64>,
-    /// The command end time in milliseconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_time: Option<f64>,
-    /// A constant opacity value.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub opacity: Option<f64>,
-    /// The opacity at the start.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<f64>,
+    pub easing: Option<models::EasingValue>,
     /// The command start time in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The opacity at the start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The opacity at the end.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// A constant opacity value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
 }
 
 impl Object3dFadeOptions {
@@ -10661,6 +11317,43 @@ impl From<(models::TimelineContext,)> for Scene2dAddTimelineOptions {
     }
 }
 
+/// Update a 2D scene's state and flags.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Scene2dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// A 2D scene sampling request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -10712,6 +11405,43 @@ impl From<models::TimelineContext> for Scene3dAddTimelineOptions {
 impl From<(models::TimelineContext,)> for Scene3dAddTimelineOptions {
     fn from(value: (models::TimelineContext,)) -> Self {
         Self { timeline: value.0 }
+    }
+}
+
+/// Update a 3D scene's state and flags.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene3dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Scene3dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -10876,6 +11606,76 @@ impl From<(Vec<models::Vector2>, f64)> for SimplifyOptions {
     }
 }
 
+/// Update a 2D sprite's state, flags and texture.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Sprite2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The initial anchor offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The sprite anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+    /// The sprite texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+}
+
+impl Sprite2dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create a 2D sprite node value.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -10927,6 +11727,94 @@ impl From<(String,)> for Sprite2dCreateOptions {
             texture_path: value.0,
             ..Self::default()
         }
+    }
+}
+
+/// Update a 3D sprite's state, flags and texture.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Sprite3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The object dimensions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<models::Vector3>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<models::Vector4>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
+    /// The local pivot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<models::Vector3>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// The initial rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<models::Vector3>,
+    /// The independent X rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector3>,
+    /// The child ordering strategy.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sorter: Option<models::SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_index: Option<f64>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The painter's-algorithm depth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+}
+
+impl Sprite3dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -12455,6 +13343,82 @@ impl From<(f64, i32, f64)> for TimingTickSpanOptions {
     }
 }
 
+/// Update a 2D triangle's state, flags and geometry.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Triangle2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The initial anchor offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// The texture size used for scale conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The sprite anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The triangle point channels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub points: Option<Vec<models::Channel2d>>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+    /// The sprite texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+}
+
+impl Triangle2dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Create a 2D triangle node with optional texture, origin and bitmap size.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -12497,6 +13461,100 @@ impl From<(String,)> for Triangle2dCreateOptions {
             texture_path: value.0,
             ..Self::default()
         }
+    }
+}
+
+/// Update a 3D triangle's state, flags and geometry.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Triangle3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The texture size used for scale conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The object dimensions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<models::Vector3>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<models::Vector4>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
+    /// The local pivot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<models::Vector3>,
+    /// The triangle point channels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub points: Option<Vec<Vec<models::Keyframe3>>>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// The initial rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<models::Vector3>,
+    /// The independent X rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector3>,
+    /// The child ordering strategy.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sorter: Option<models::SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sort_index: Option<f64>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The painter's-algorithm depth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+}
+
+impl Triangle3dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -12828,9 +13886,9 @@ pub trait Animation2dOps: Sprite2dOps {
     /// Configure the 2d animation sprite's state and return its information.
     fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Animation2dConfigureOptions>,
     ) -> Result<models::Animation2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+        let options: Animation2dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -12894,22 +13952,6 @@ pub trait Animation2dOps: Sprite2dOps {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 
-    /// Update the 2d animation sprite's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Animation2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Animation2d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Animation2dInfo>(request)
-    }
-
     /// Sample the 2d animation sprite's state at a time.
     fn state_at(
         &self,
@@ -12967,9 +14009,9 @@ pub trait Animation3dOps: Sprite3dOps {
     /// Configure the 3d animation sprite's state and return its information.
     fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Animation3dConfigureOptions>,
     ) -> Result<models::Animation3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
+        let options: Animation3dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -13031,22 +14073,6 @@ pub trait Animation3dOps: Sprite3dOps {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Update the 3d animation sprite's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Animation3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Animation3d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Animation3dInfo>(request)
     }
 
     /// Sample the 3d animation sprite's state at a time.
@@ -13123,9 +14149,9 @@ pub trait Camera2dOps: Node2dOps {
     /// Configure the 2d camera's state and return its information.
     fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Camera2dConfigureOptions>,
     ) -> Result<models::Camera2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+        let options: Camera2dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -13232,22 +14258,6 @@ pub trait Camera2dOps: Node2dOps {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Update the 2d camera's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Camera2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Camera2d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Camera2dInfo>(request)
     }
 
     /// Sample the 2d camera's world position at a time.
@@ -13397,9 +14407,9 @@ pub trait Camera3dOps: Node3dOps {
     /// Configure the 3d camera's state and return its information.
     fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Camera3dConfigureOptions>,
     ) -> Result<models::Camera3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
+        let options: Camera3dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -13491,7 +14501,10 @@ pub trait Camera3dOps: Node3dOps {
     }
 
     /// Sample the 3d camera's rotation at a time.
-    fn rotation_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+    fn rotation_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         let options: Camera3dTimeOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
@@ -13505,77 +14518,7 @@ pub trait Camera3dOps: Node3dOps {
             .get("value")
             .cloned()
             .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Sample the 3d camera's X rotation at a time.
-    fn rotation_x_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
-        let options: Camera3dTimeOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("camera".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Camera3d.rotationXAt"));
-        let request = serde_json::Value::Object(request);
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Sample the 3d camera's Y rotation at a time.
-    fn rotation_y_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
-        let options: Camera3dTimeOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("camera".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Camera3d.rotationYAt"));
-        let request = serde_json::Value::Object(request);
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Sample the 3d camera's Z rotation at a time.
-    fn rotation_z_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
-        let options: Camera3dTimeOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("camera".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Camera3d.rotationZAt"));
-        let request = serde_json::Value::Object(request);
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Update the 3d camera's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Camera3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Camera3d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Camera3dInfo>(request)
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 
     /// Sample the 3d camera's world position at a time.
@@ -13600,7 +14543,10 @@ pub trait Camera3dOps: Node3dOps {
     }
 
     /// Sample the 3d camera's world rotation at a time.
-    fn world_rotation_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+    fn world_rotation_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         let options: Camera3dTimeOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
@@ -13614,7 +14560,7 @@ pub trait Camera3dOps: Node3dOps {
             .get("value")
             .cloned()
             .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 
     /// Sample the 3d camera's depth at a time.
@@ -13641,9 +14587,9 @@ pub trait Line2dOps: Sprite2dOps {
     /// Configure the 2d line's state and geometry and return its information.
     fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Line2dConfigureOptions>,
     ) -> Result<models::Line2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+        let options: Line2dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -13677,22 +14623,6 @@ pub trait Line2dOps: Sprite2dOps {
         let mut request = serde_json::Map::new();
         request.insert("object".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Line2d.info"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Line2dInfo>(request)
-    }
-
-    /// Update the 2d line's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Line2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Line2d.setInitialState"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::Line2dInfo>(request)
     }
@@ -13755,9 +14685,9 @@ pub trait Line3dOps: Sprite3dOps {
     /// Configure the 3d line's state and geometry and return its information.
     fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Line3dConfigureOptions>,
     ) -> Result<models::Line3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
+        let options: Line3dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -13791,22 +14721,6 @@ pub trait Line3dOps: Sprite3dOps {
         let mut request = serde_json::Map::new();
         request.insert("object".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Line3d.info"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Line3dInfo>(request)
-    }
-
-    /// Update the 3d line's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Line3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Line3d.setInitialState"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::Line3dInfo>(request)
     }
@@ -13869,9 +14783,9 @@ pub trait Mesh2dOps: Sprite2dOps {
     /// Configure the 2d mesh's state and geometry and return its information.
     fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Mesh2dConfigureOptions>,
     ) -> Result<models::Mesh2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+        let options: Mesh2dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -13898,7 +14812,7 @@ pub trait Mesh2dOps: Sprite2dOps {
         crate::client::call::<models::MeshFacesResult>(request)
     }
 
-    /// Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+    /// Return the 2d mesh's identity, transform and geometry information.
     fn info(&self) -> Result<models::Mesh2dInfo, Error> {
         let mut request = serde_json::Map::new();
         request.insert("object".to_string(), serde_json::to_value(self)?);
@@ -13954,22 +14868,6 @@ pub trait Mesh2dOps: Sprite2dOps {
         crate::client::call::<models::Object2dState>(request)
     }
 
-    /// Update the 2d mesh's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Mesh2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Mesh2d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Mesh2dInfo>(request)
-    }
-
     /// Sample the 2d mesh's full sprite and mesh state at a time.
     fn state_at(
         &self,
@@ -14008,9 +14906,9 @@ pub trait Mesh3dOps: Sprite3dOps {
     /// Configure the 3d mesh's state and geometry and return its information.
     fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Mesh3dConfigureOptions>,
     ) -> Result<models::Mesh3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
+        let options: Mesh3dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -14037,7 +14935,7 @@ pub trait Mesh3dOps: Sprite3dOps {
         crate::client::call::<models::MeshFacesResult>(request)
     }
 
-    /// Return the 3d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+    /// Return the 3d mesh's identity, transform and geometry information.
     fn info(&self) -> Result<models::Mesh3dInfo, Error> {
         let mut request = serde_json::Map::new();
         request.insert("object".to_string(), serde_json::to_value(self)?);
@@ -14091,22 +14989,6 @@ pub trait Mesh3dOps: Sprite3dOps {
         request.insert("op".to_string(), json!("Mesh3d.rotationFlip"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::Object3dState>(request)
-    }
-
-    /// Update the 3d mesh's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Mesh3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Mesh3d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Mesh3dInfo>(request)
     }
 
     /// Sample the 3d mesh's full sprite and mesh state at a time.
@@ -14172,6 +15054,34 @@ pub trait Node2dOps: Object2dOps {
         };
         request.insert("object".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Node2d.anchor"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append an X-axis anchor command to the 2d node.
+    fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.anchorX"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Y-axis anchor command to the 2d node.
+    fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.anchorY"));
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -14248,9 +15158,9 @@ pub trait Node2dOps: Object2dOps {
     /// Configure the 2d node's state and flags and return its information.
     fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Node2dConfigureOptions>,
     ) -> Result<models::Node2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+        let options: Node2dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -14382,6 +15292,27 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
+    /// Sample the 2d node's orientation quaternion at a time.
+    fn orientation_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.orientationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
     /// Append a parameter command to the 2d node.
     fn parameter(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
         let options: Node2dParameterCommandOptions = options.into();
@@ -14405,6 +15336,34 @@ pub trait Node2dOps: Object2dOps {
         };
         request.insert("object".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Node2d.rotate"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append an X-axis rotation command to the 2d node.
+    fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.rotateX"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Y-axis rotation command to the 2d node.
+    fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.rotateY"));
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -14438,20 +15397,32 @@ pub trait Node2dOps: Object2dOps {
         Ok(())
     }
 
-    /// Update the 2d node's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Node2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+    /// Append an X-axis scale command to the 2d node.
+    fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
         };
         request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Node2d.setInitialState"));
+        request.insert("op".to_string(), json!("Node2d.scaleX"));
         let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Node2dInfo>(request)
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a Y-axis scale command to the 2d node.
+    fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.scaleY"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
     }
 
     /// Set the 2d node's display name.
@@ -14656,9 +15627,9 @@ pub trait Node3dOps: Object3dOps {
     /// Configure the 3d node's state and flags and return its information.
     fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Node3dConfigureOptions>,
     ) -> Result<models::Node3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
+        let options: Node3dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -14825,6 +15796,27 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
+    /// Sample the 3d node's orientation quaternion at a time.
+    fn orientation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.orientationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
     /// Append a parameter command to the 3d node.
     fn parameter(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
         let options: Node3dParameterCommandOptions = options.into();
@@ -14895,60 +15887,6 @@ pub trait Node3dOps: Object3dOps {
         Ok(())
     }
 
-    /// Sample the 3d node's X rotation at a time.
-    fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        let options: Object3dTimeOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Node3d.rotationXAt"));
-        let request = serde_json::Value::Object(request);
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Sample the 3d node's Y rotation at a time.
-    fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        let options: Object3dTimeOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Node3d.rotationYAt"));
-        let request = serde_json::Value::Object(request);
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Sample the 3d node's Z rotation at a time.
-    fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        let options: Object3dTimeOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Node3d.rotationZAt"));
-        let request = serde_json::Value::Object(request);
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
     /// Append a uniform scale command to the 3d node.
     fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         let options: Node3dScalarCommandOptions = options.into();
@@ -15017,22 +15955,6 @@ pub trait Node3dOps: Object3dOps {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
-    }
-
-    /// Update the 3d node's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Node3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Node3d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Node3dInfo>(request)
     }
 
     /// Set the 3d node's display name.
@@ -15218,6 +16140,42 @@ pub trait Object2dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Vector2>(value)?)
     }
 
+    /// Sample the 2D object's local X anchor at a time.
+    fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.anchorXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.anchorYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Apply a color command to the 2D object and its descendants.
     fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         let options: Object2dColorOptions = options.into();
@@ -15397,6 +16355,42 @@ pub trait Object2dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Vector2>(value)?)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.positionXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.positionYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     fn remove_child(
         &self,
@@ -15449,6 +16443,42 @@ pub trait Object2dOps: Sized + Serialize {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 
+    /// Sample the 2D object's local X rotation at a time.
+    fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.rotationXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.rotationYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Sample the 2D object's local scale at a time.
     fn scale_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<models::Vector2, Error> {
         let options: Object2dTimeOptions = options.into();
@@ -15467,6 +16497,42 @@ pub trait Object2dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Vector2>(value)?)
     }
 
+    /// Sample the 2D object's local X scale at a time.
+    fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.scaleXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.scaleYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Set whether the 2D object is excluded from output.
     fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
         let options: Object2dExcludeOptions = options.into();
@@ -15479,22 +16545,6 @@ pub trait Object2dOps: Sized + Serialize {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
-    }
-
-    /// Update the 2D object's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Object2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Object2d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Object2dInfo>(request)
     }
 
     /// Return the 2D object subtree's keyframed time span.
@@ -15694,6 +16744,60 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 
+    /// Sample the 3D object's local X anchor at a time.
+    fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.anchorXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.anchorYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.anchorZAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Apply a color command to the 2D (3D) object and its descendants.
     fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         let options: Object3dColorOptions = options.into();
@@ -15873,6 +16977,60 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.positionXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.positionYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.positionZAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     fn remove_child(
         &self,
@@ -15908,7 +17066,10 @@ pub trait Object3dOps: Sized + Serialize {
     }
 
     /// Sample the 2D (3D) object's local rotation at a time.
-    fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    fn rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         let options: Object3dTimeOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
@@ -15916,6 +17077,60 @@ pub trait Object3dOps: Sized + Serialize {
         };
         request.insert("object".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Object3d.rotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.rotationXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.rotationYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.rotationZAt"));
         let request = serde_json::Value::Object(request);
         let value = crate::client::call::<serde_json::Value>(request)?;
         let value = value
@@ -15943,6 +17158,60 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 
+    /// Sample the 3D object's local X scale at a time.
+    fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.scaleXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.scaleYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.scaleZAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Set whether the 2D (3D) object is excluded from output.
     fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
         let options: Object3dExcludeOptions = options.into();
@@ -15955,22 +17224,6 @@ pub trait Object3dOps: Sized + Serialize {
         let request = serde_json::Value::Object(request);
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
-    }
-
-    /// Update the 2D (3D) object's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Object3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Object3d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Object3dInfo>(request)
     }
 
     /// Return the 2D (3D) object subtree's keyframed time span.
@@ -16064,7 +17317,10 @@ pub trait Object3dOps: Sized + Serialize {
     }
 
     /// Sample the 2D (3D) object's world rotation at a time.
-    fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    fn world_rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         let options: Object3dTimeOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
@@ -16078,7 +17334,7 @@ pub trait Object3dOps: Sized + Serialize {
             .get("value")
             .cloned()
             .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 
     /// Sample the 2D (3D) object's world scale at a time.
@@ -16143,14 +17399,14 @@ pub trait Scene2dOps: Object2dOps {
     /// Configure the 2d scene's state and return its information.
     fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Scene2dConfigureOptions>,
     ) -> Result<models::Scene2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+        let options: Scene2dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
         };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Scene2d.configure"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::Scene2dInfo>(request)
@@ -16499,22 +17755,6 @@ pub trait Scene2dOps: Object2dOps {
         Ok(serde_json::from_value::<models::Vector2>(value)?)
     }
 
-    /// Update the 2d scene's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Scene2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Scene2d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Scene2dInfo>(request)
-    }
-
     /// Sample the 2d scene's state at a time.
     fn state_at(
         &self,
@@ -16671,14 +17911,14 @@ pub trait Scene3dOps: Object3dOps {
     /// Configure the 3d scene's state and return its information.
     fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Scene3dConfigureOptions>,
     ) -> Result<models::Scene3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
+        let options: Scene3dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
         };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
         request.insert("op".to_string(), json!("Scene3d.configure"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::Scene3dInfo>(request)
@@ -16992,7 +18232,10 @@ pub trait Scene3dOps: Object3dOps {
     }
 
     /// Sample the 3d scene's rotation at a time.
-    fn rotation_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+    fn rotation_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
         let options: Scene3dStateOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
@@ -17006,7 +18249,7 @@ pub trait Scene3dOps: Object3dOps {
             .get("value")
             .cloned()
             .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 
     /// Sample the 3d scene's scale at a time.
@@ -17025,22 +18268,6 @@ pub trait Scene3dOps: Object3dOps {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<models::Vector3>(value)?)
-    }
-
-    /// Update the 3d scene's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Scene3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Scene3d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Scene3dInfo>(request)
     }
 
     /// Sample the 3d scene's state at a time.
@@ -17120,7 +18347,10 @@ pub trait Scene3dOps: Object3dOps {
     }
 
     /// Sample the 3d scene's world rotation at a time.
-    fn world_rotation_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+    fn world_rotation_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
         let options: Scene3dStateOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
@@ -17134,7 +18364,7 @@ pub trait Scene3dOps: Object3dOps {
             .get("value")
             .cloned()
             .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 
     /// Sample the 3d scene's world scale at a time.
@@ -17196,9 +18426,9 @@ pub trait Sprite2dOps: Node2dOps {
     /// Configure the 2d sprite's state and flags and return its information.
     fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Sprite2dConfigureOptions>,
     ) -> Result<models::Sprite2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+        let options: Sprite2dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -17248,22 +18478,6 @@ pub trait Sprite2dOps: Node2dOps {
         request.insert("op".to_string(), json!("Sprite2d.lodAt"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::LodSpriteInfo>(request)
-    }
-
-    /// Update the 2d sprite's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Sprite2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Sprite2d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Sprite2dInfo>(request)
     }
 
     /// Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
@@ -17356,9 +18570,9 @@ pub trait Sprite3dOps: Node3dOps {
     /// Configure the 3d sprite's state and flags and return its information.
     fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Sprite3dConfigureOptions>,
     ) -> Result<models::Sprite3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
+        let options: Sprite3dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -17408,22 +18622,6 @@ pub trait Sprite3dOps: Node3dOps {
         request.insert("op".to_string(), json!("Sprite3d.lodAt"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::LodSpriteInfo>(request)
-    }
-
-    /// Update the 3d sprite's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Sprite3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Sprite3d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Sprite3dInfo>(request)
     }
 
     /// Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
@@ -17484,9 +18682,9 @@ pub trait Triangle2dOps: Sprite2dOps {
     /// Configure the 2d triangle's state and geometry and return its information.
     fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Triangle2dConfigureOptions>,
     ) -> Result<models::Triangle2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
+        let options: Triangle2dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -17522,22 +18720,6 @@ pub trait Triangle2dOps: Sprite2dOps {
         crate::client::call::<models::PointListResult>(request)
     }
 
-    /// Update the 2d triangle's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Triangle2dInfo, Error> {
-        let options: Object2dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Triangle2d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Triangle2dInfo>(request)
-    }
-
     /// Sample the 2d triangle's full sprite and triangle state at a time.
     fn state_at(
         &self,
@@ -17560,9 +18742,9 @@ pub trait Triangle3dOps: Sprite3dOps {
     /// Configure the 3d triangle's state and geometry and return its information.
     fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Triangle3dConfigureOptions>,
     ) -> Result<models::Triangle3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
+        let options: Triangle3dConfigureOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
@@ -17596,22 +18778,6 @@ pub trait Triangle3dOps: Sprite3dOps {
         request.insert("op".to_string(), json!("Triangle3d.pointsAt"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::PointListResult>(request)
-    }
-
-    /// Update the 3d triangle's initial state and return its information.
-    fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Triangle3dInfo, Error> {
-        let options: Object3dConfigureOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("object".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Triangle3d.setInitialState"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Triangle3dInfo>(request)
     }
 
     /// Sample the 3d triangle's full sprite and triangle state at a time.
@@ -17673,7 +18839,7 @@ impl Animation2d {
     /// Configure the 2d animation sprite's state and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Animation2dConfigureOptions>,
     ) -> Result<models::Animation2dInfo, Error> {
         <Self as Animation2dOps>::configure(self, options)
     }
@@ -17699,14 +18865,6 @@ impl Animation2d {
     /// Return one 2d animation loop duration in milliseconds.
     pub fn loop_duration(&self) -> Result<f64, Error> {
         <Self as Animation2dOps>::loop_duration(self)
-    }
-
-    /// Update the 2d animation sprite's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Animation2dInfo, Error> {
-        <Self as Animation2dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 2d animation sprite's state at a time.
@@ -17837,6 +18995,16 @@ impl Animation2d {
         <Self as Node2dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 2d node.
+    pub fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 2d node.
+    pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_y(self, options)
+    }
+
     /// Remove all commands from the 2d node.
     pub fn clear_all_commands(
         &self,
@@ -17905,6 +19073,14 @@ impl Animation2d {
         <Self as Node2dOps>::orientation(self, options)
     }
 
+    /// Sample the 2d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node2dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -17918,6 +19094,16 @@ impl Animation2d {
         <Self as Node2dOps>::rotate(self, options)
     }
 
+    /// Append an X-axis rotation command to the 2d node.
+    pub fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 2d node.
+    pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_y(self, options)
+    }
+
     /// Append a uniform scale command to the 2d node.
     pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale(self, options)
@@ -17926,6 +19112,16 @@ impl Animation2d {
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 2d node.
+    pub fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 2d node.
+    pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_y(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -17960,6 +19156,16 @@ impl Animation2d {
         options: impl Into<Object2dAddChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
     }
 
     /// Apply a color command to the 2D object and its descendants.
@@ -17998,6 +19204,16 @@ impl Animation2d {
         <Self as Object2dOps>::parent(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -18012,6 +19228,26 @@ impl Animation2d {
         options: impl Into<Object2dRemoveChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
     }
 
     /// Set whether the 2D object is excluded from output.
@@ -18092,7 +19328,7 @@ impl Animation3d {
     /// Configure the 3d animation sprite's state and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Animation3dConfigureOptions>,
     ) -> Result<models::Animation3dInfo, Error> {
         <Self as Animation3dOps>::configure(self, options)
     }
@@ -18118,14 +19354,6 @@ impl Animation3d {
     /// Return one 3d animation loop duration in milliseconds.
     pub fn loop_duration(&self) -> Result<f64, Error> {
         <Self as Animation3dOps>::loop_duration(self)
-    }
-
-    /// Update the 3d animation sprite's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Animation3dInfo, Error> {
-        <Self as Animation3dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 3d animation sprite's state at a time.
@@ -18200,7 +19428,10 @@ impl Animation3d {
     }
 
     /// Sample the 3d sprite's local rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::rotation_at(self, options)
     }
 
@@ -18234,7 +19465,10 @@ impl Animation3d {
     }
 
     /// Sample the 3d sprite's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::world_rotation_at(self, options)
     }
 
@@ -18352,6 +19586,14 @@ impl Animation3d {
         <Self as Node3dOps>::orientation(self, options)
     }
 
+    /// Sample the 3d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node3dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -18378,21 +19620,6 @@ impl Animation3d {
     /// Append a Z-axis rotation command to the 3d node.
     pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_z(self, options)
-    }
-
-    /// Sample the 3d node's X rotation at a time.
-    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_x_at(self, options)
-    }
-
-    /// Sample the 3d node's Y rotation at a time.
-    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_y_at(self, options)
-    }
-
-    /// Sample the 3d node's Z rotation at a time.
-    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_z_at(self, options)
     }
 
     /// Append a uniform scale command to the 3d node.
@@ -18472,6 +19699,21 @@ impl Animation3d {
         <Self as Object3dOps>::add_children(self, options)
     }
 
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
+    }
+
     /// Apply a color command to the 2D (3D) object and its descendants.
     pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color(self, options)
@@ -18508,6 +19750,21 @@ impl Animation3d {
         <Self as Object3dOps>::parent(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -18522,6 +19779,36 @@ impl Animation3d {
         options: impl Into<Object3dRemoveChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
     }
 
     /// Set whether the 2D (3D) object is excluded from output.
@@ -18816,7 +20103,7 @@ impl Camera2d {
     /// Configure the 2d camera's state and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Camera2dConfigureOptions>,
     ) -> Result<models::Camera2dInfo, Error> {
         <Self as Camera2dOps>::configure(self, options)
     }
@@ -18860,14 +20147,6 @@ impl Camera2d {
         <Self as Camera2dOps>::rotation_at(self, options)
     }
 
-    /// Update the 2d camera's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Camera2dInfo, Error> {
-        <Self as Camera2dOps>::set_initial_state(self, options)
-    }
-
     /// Sample the 2d camera's world position at a time.
     pub fn world_position_at(
         &self,
@@ -18897,6 +20176,16 @@ impl Camera2d {
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Append an X-axis anchor command to the 2d node.
+    pub fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 2d node.
+    pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_y(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -18967,6 +20256,14 @@ impl Camera2d {
         <Self as Node2dOps>::orientation(self, options)
     }
 
+    /// Sample the 2d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node2dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -18978,6 +20275,16 @@ impl Camera2d {
     /// Append a rotation command to the 2d node.
     pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Append an X-axis rotation command to the 2d node.
+    pub fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 2d node.
+    pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_y(self, options)
     }
 
     /// Append a uniform scale command to the 2d node.
@@ -18996,6 +20303,16 @@ impl Camera2d {
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 2d node.
+    pub fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 2d node.
+    pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_y(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -19045,6 +20362,16 @@ impl Camera2d {
         <Self as Object2dOps>::add_children(self, options)
     }
 
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
+    }
+
     /// Apply a color command to the 2D object and its descendants.
     pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color(self, options)
@@ -19081,6 +20408,16 @@ impl Camera2d {
         <Self as Object2dOps>::parent(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -19095,6 +20432,26 @@ impl Camera2d {
         options: impl Into<Object2dRemoveChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
     }
 
     /// Set whether the 2D object is excluded from output.
@@ -19203,7 +20560,7 @@ impl Camera3d {
     /// Configure the 3d camera's state and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Camera3dConfigureOptions>,
     ) -> Result<models::Camera3dInfo, Error> {
         <Self as Camera3dOps>::configure(self, options)
     }
@@ -19243,31 +20600,11 @@ impl Camera3d {
     }
 
     /// Sample the 3d camera's rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Camera3dOps>::rotation_at(self, options)
-    }
-
-    /// Sample the 3d camera's X rotation at a time.
-    pub fn rotation_x_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Camera3dOps>::rotation_x_at(self, options)
-    }
-
-    /// Sample the 3d camera's Y rotation at a time.
-    pub fn rotation_y_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Camera3dOps>::rotation_y_at(self, options)
-    }
-
-    /// Sample the 3d camera's Z rotation at a time.
-    pub fn rotation_z_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Camera3dOps>::rotation_z_at(self, options)
-    }
-
-    /// Update the 3d camera's initial state and return its information.
-    pub fn set_initial_state(
+    pub fn rotation_at(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Camera3dInfo, Error> {
-        <Self as Camera3dOps>::set_initial_state(self, options)
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Camera3dOps>::rotation_at(self, options)
     }
 
     /// Sample the 3d camera's world position at a time.
@@ -19279,7 +20616,10 @@ impl Camera3d {
     }
 
     /// Sample the 3d camera's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Camera3dOps>::world_rotation_at(self, options)
     }
 
@@ -19392,6 +20732,14 @@ impl Camera3d {
     /// Append a quaternion orientation command to the 3d node.
     pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::orientation(self, options)
+    }
+
+    /// Sample the 3d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node3dOps>::orientation_at(self, options)
     }
 
     /// Append a parameter command to the 3d node.
@@ -19515,6 +20863,21 @@ impl Camera3d {
         <Self as Object3dOps>::add_children(self, options)
     }
 
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
+    }
+
     /// Apply a color command to the 2D (3D) object and its descendants.
     pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color(self, options)
@@ -19551,6 +20914,21 @@ impl Camera3d {
         <Self as Object3dOps>::parent(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -19565,6 +20943,36 @@ impl Camera3d {
         options: impl Into<Object3dRemoveChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
     }
 
     /// Set whether the 2D (3D) object is excluded from output.
@@ -19738,7 +21146,7 @@ impl Line2d {
     /// Configure the 2d line's state and geometry and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Line2dConfigureOptions>,
     ) -> Result<models::Line2dInfo, Error> {
         <Self as Line2dOps>::configure(self, options)
     }
@@ -19796,14 +21204,6 @@ impl Line2d {
         options: impl Into<Object2dTimeOptions>,
     ) -> Result<models::Vector2, Error> {
         <Self as Object2dOps>::scale_at(self, options)
-    }
-
-    /// Update the 2d line's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Line2dInfo, Error> {
-        <Self as Line2dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 2d line's start point at a time.
@@ -19884,6 +21284,16 @@ impl Line2d {
         <Self as Node2dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 2d node.
+    pub fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 2d node.
+    pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_y(self, options)
+    }
+
     /// Remove all commands from the 2d node.
     pub fn clear_all_commands(
         &self,
@@ -19952,6 +21362,14 @@ impl Line2d {
         <Self as Node2dOps>::orientation(self, options)
     }
 
+    /// Sample the 2d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node2dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -19965,6 +21383,16 @@ impl Line2d {
         <Self as Node2dOps>::rotate(self, options)
     }
 
+    /// Append an X-axis rotation command to the 2d node.
+    pub fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 2d node.
+    pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_y(self, options)
+    }
+
     /// Append a uniform scale command to the 2d node.
     pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale(self, options)
@@ -19973,6 +21401,16 @@ impl Line2d {
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 2d node.
+    pub fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 2d node.
+    pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_y(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -20007,6 +21445,16 @@ impl Line2d {
         options: impl Into<Object2dAddChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
     }
 
     /// Apply a color command to the 2D object and its descendants.
@@ -20045,6 +21493,16 @@ impl Line2d {
         <Self as Object2dOps>::parent(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -20059,6 +21517,26 @@ impl Line2d {
         options: impl Into<Object2dRemoveChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
     }
 
     /// Set whether the 2D object is excluded from output.
@@ -20144,7 +21622,7 @@ impl Line3d {
     /// Configure the 3d line's state and geometry and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Line3dConfigureOptions>,
     ) -> Result<models::Line3dInfo, Error> {
         <Self as Line3dOps>::configure(self, options)
     }
@@ -20192,7 +21670,10 @@ impl Line3d {
     }
 
     /// Sample the 3d line's local rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::rotation_at(self, options)
     }
 
@@ -20202,14 +21683,6 @@ impl Line3d {
         options: impl Into<Object3dTimeOptions>,
     ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::scale_at(self, options)
-    }
-
-    /// Update the 3d line's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Line3dInfo, Error> {
-        <Self as Line3dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 3d line's start point at a time.
@@ -20268,7 +21741,10 @@ impl Line3d {
     }
 
     /// Sample the 3d sprite's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::world_rotation_at(self, options)
     }
 
@@ -20386,6 +21862,14 @@ impl Line3d {
         <Self as Node3dOps>::orientation(self, options)
     }
 
+    /// Sample the 3d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node3dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -20412,21 +21896,6 @@ impl Line3d {
     /// Append a Z-axis rotation command to the 3d node.
     pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_z(self, options)
-    }
-
-    /// Sample the 3d node's X rotation at a time.
-    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_x_at(self, options)
-    }
-
-    /// Sample the 3d node's Y rotation at a time.
-    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_y_at(self, options)
-    }
-
-    /// Sample the 3d node's Z rotation at a time.
-    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_z_at(self, options)
     }
 
     /// Append a uniform scale command to the 3d node.
@@ -20506,6 +21975,21 @@ impl Line3d {
         <Self as Object3dOps>::add_children(self, options)
     }
 
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
+    }
+
     /// Apply a color command to the 2D (3D) object and its descendants.
     pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color(self, options)
@@ -20542,6 +22026,21 @@ impl Line3d {
         <Self as Object3dOps>::parent(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -20556,6 +22055,36 @@ impl Line3d {
         options: impl Into<Object3dRemoveChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
     }
 
     /// Set whether the 2D (3D) object is excluded from output.
@@ -20641,7 +22170,7 @@ impl Mesh2d {
     /// Configure the 2d mesh's state and geometry and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Mesh2dConfigureOptions>,
     ) -> Result<models::Mesh2dInfo, Error> {
         <Self as Mesh2dOps>::configure(self, options)
     }
@@ -20662,7 +22191,7 @@ impl Mesh2d {
         <Self as Mesh2dOps>::faces_at(self, options)
     }
 
-    /// Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+    /// Return the 2d mesh's identity, transform and geometry information.
     pub fn info(&self) -> Result<models::Mesh2dInfo, Error> {
         <Self as Mesh2dOps>::info(self)
     }
@@ -20723,14 +22252,6 @@ impl Mesh2d {
         options: impl Into<Object2dTimeOptions>,
     ) -> Result<models::Vector2, Error> {
         <Self as Object2dOps>::scale_at(self, options)
-    }
-
-    /// Update the 2d mesh's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Mesh2dInfo, Error> {
-        <Self as Mesh2dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 2d mesh's full sprite and mesh state at a time.
@@ -20806,6 +22327,16 @@ impl Mesh2d {
         <Self as Node2dOps>::anchor(self, options)
     }
 
+    /// Append an X-axis anchor command to the 2d node.
+    pub fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 2d node.
+    pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_y(self, options)
+    }
+
     /// Remove all commands from the 2d node.
     pub fn clear_all_commands(
         &self,
@@ -20874,6 +22405,14 @@ impl Mesh2d {
         <Self as Node2dOps>::orientation(self, options)
     }
 
+    /// Sample the 2d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node2dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -20887,6 +22426,16 @@ impl Mesh2d {
         <Self as Node2dOps>::rotate(self, options)
     }
 
+    /// Append an X-axis rotation command to the 2d node.
+    pub fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 2d node.
+    pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_y(self, options)
+    }
+
     /// Append a uniform scale command to the 2d node.
     pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale(self, options)
@@ -20895,6 +22444,16 @@ impl Mesh2d {
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 2d node.
+    pub fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 2d node.
+    pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_y(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -20929,6 +22488,16 @@ impl Mesh2d {
         options: impl Into<Object2dAddChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
     }
 
     /// Apply a color command to the 2D object and its descendants.
@@ -20967,6 +22536,16 @@ impl Mesh2d {
         <Self as Object2dOps>::parent(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -20981,6 +22560,26 @@ impl Mesh2d {
         options: impl Into<Object2dRemoveChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
     }
 
     /// Set whether the 2D object is excluded from output.
@@ -21066,7 +22665,7 @@ impl Mesh3d {
     /// Configure the 3d mesh's state and geometry and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Mesh3dConfigureOptions>,
     ) -> Result<models::Mesh3dInfo, Error> {
         <Self as Mesh3dOps>::configure(self, options)
     }
@@ -21087,7 +22686,7 @@ impl Mesh3d {
         <Self as Mesh3dOps>::faces_at(self, options)
     }
 
-    /// Return the 3d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+    /// Return the 3d mesh's identity, transform and geometry information.
     pub fn info(&self) -> Result<models::Mesh3dInfo, Error> {
         <Self as Mesh3dOps>::info(self)
     }
@@ -21130,7 +22729,10 @@ impl Mesh3d {
     }
 
     /// Sample the 3d mesh's local rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::rotation_at(self, options)
     }
 
@@ -21148,14 +22750,6 @@ impl Mesh3d {
         options: impl Into<Object3dTimeOptions>,
     ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::scale_at(self, options)
-    }
-
-    /// Update the 3d mesh's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Mesh3dInfo, Error> {
-        <Self as Mesh3dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 3d mesh's full sprite and mesh state at a time.
@@ -21209,7 +22803,10 @@ impl Mesh3d {
     }
 
     /// Sample the 3d sprite's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::world_rotation_at(self, options)
     }
 
@@ -21327,6 +22924,14 @@ impl Mesh3d {
         <Self as Node3dOps>::orientation(self, options)
     }
 
+    /// Sample the 3d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node3dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -21353,21 +22958,6 @@ impl Mesh3d {
     /// Append a Z-axis rotation command to the 3d node.
     pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_z(self, options)
-    }
-
-    /// Sample the 3d node's X rotation at a time.
-    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_x_at(self, options)
-    }
-
-    /// Sample the 3d node's Y rotation at a time.
-    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_y_at(self, options)
-    }
-
-    /// Sample the 3d node's Z rotation at a time.
-    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_z_at(self, options)
     }
 
     /// Append a uniform scale command to the 3d node.
@@ -21447,6 +23037,21 @@ impl Mesh3d {
         <Self as Object3dOps>::add_children(self, options)
     }
 
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
+    }
+
     /// Apply a color command to the 2D (3D) object and its descendants.
     pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color(self, options)
@@ -21483,6 +23088,21 @@ impl Mesh3d {
         <Self as Object3dOps>::parent(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -21497,6 +23117,36 @@ impl Mesh3d {
         options: impl Into<Object3dRemoveChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
     }
 
     /// Set whether the 2D (3D) object is excluded from output.
@@ -21576,6 +23226,16 @@ impl Node2d {
         <Self as Object2dOps>::anchor_at(self, options)
     }
 
+    /// Append an X-axis anchor command to the 2d node.
+    pub fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 2d node.
+    pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_y(self, options)
+    }
+
     /// Remove all commands from the 2d node.
     pub fn clear_all_commands(
         &self,
@@ -21607,7 +23267,7 @@ impl Node2d {
     /// Configure the 2d node's state and flags and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Node2dConfigureOptions>,
     ) -> Result<models::Node2dInfo, Error> {
         <Self as Node2dOps>::configure(self, options)
     }
@@ -21657,6 +23317,14 @@ impl Node2d {
         <Self as Node2dOps>::orientation(self, options)
     }
 
+    /// Sample the 2d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node2dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -21676,6 +23344,16 @@ impl Node2d {
     /// Append a rotation command to the 2d node.
     pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Append an X-axis rotation command to the 2d node.
+    pub fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 2d node.
+    pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_y(self, options)
     }
 
     /// Sample the 2d node's local rotation at a time.
@@ -21701,12 +23379,14 @@ impl Node2d {
         <Self as Node2dOps>::scale_vec(self, options)
     }
 
-    /// Update the 2d node's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Node2dInfo, Error> {
-        <Self as Node2dOps>::set_initial_state(self, options)
+    /// Append an X-axis scale command to the 2d node.
+    pub fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 2d node.
+    pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_y(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -21777,6 +23457,16 @@ impl Node2d {
         <Self as Object2dOps>::add_children(self, options)
     }
 
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
+    }
+
     /// Apply a color command to the 2D object and its descendants.
     pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color(self, options)
@@ -21826,6 +23516,16 @@ impl Node2d {
         <Self as Object2dOps>::parent(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -21840,6 +23540,26 @@ impl Node2d {
         options: impl Into<Object2dRemoveChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
     }
 
     /// Set whether the 2D object is excluded from output.
@@ -21971,7 +23691,7 @@ impl Node3d {
     /// Configure the 3d node's state and flags and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Node3dConfigureOptions>,
     ) -> Result<models::Node3dInfo, Error> {
         <Self as Node3dOps>::configure(self, options)
     }
@@ -22034,6 +23754,14 @@ impl Node3d {
         <Self as Node3dOps>::orientation(self, options)
     }
 
+    /// Sample the 3d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node3dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -22071,23 +23799,11 @@ impl Node3d {
     }
 
     /// Sample the 3d node's local rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::rotation_at(self, options)
-    }
-
-    /// Sample the 3d node's X rotation at a time.
-    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_x_at(self, options)
-    }
-
-    /// Sample the 3d node's Y rotation at a time.
-    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_y_at(self, options)
-    }
-
-    /// Sample the 3d node's Z rotation at a time.
-    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_z_at(self, options)
     }
 
     /// Append a uniform scale command to the 3d node.
@@ -22121,14 +23837,6 @@ impl Node3d {
     /// Append a Z-axis scale command to the 3d node.
     pub fn scale_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::scale_z(self, options)
-    }
-
-    /// Update the 3d node's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Node3dInfo, Error> {
-        <Self as Node3dOps>::set_initial_state(self, options)
     }
 
     /// Set the 3d node's display name.
@@ -22179,7 +23887,10 @@ impl Node3d {
     }
 
     /// Sample the 3d node's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::world_rotation_at(self, options)
     }
 
@@ -22215,6 +23926,21 @@ impl Node3d {
         options: impl Into<Object3dAddChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
     }
 
     /// Apply a color command to the 2D (3D) object and its descendants.
@@ -22266,6 +23992,21 @@ impl Node3d {
         <Self as Object3dOps>::parent(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -22280,6 +24021,36 @@ impl Node3d {
         options: impl Into<Object3dRemoveChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
     }
 
     /// Set whether the 2D (3D) object is excluded from output.
@@ -22379,6 +24150,16 @@ impl Object2d {
         <Self as Object2dOps>::anchor_at(self, options)
     }
 
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
+    }
+
     /// Apply a color command to the 2D object and its descendants.
     pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color(self, options)
@@ -22449,6 +24230,16 @@ impl Object2d {
         <Self as Object2dOps>::position_at(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -22470,6 +24261,16 @@ impl Object2d {
         <Self as Object2dOps>::rotation_at(self, options)
     }
 
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
     /// Sample the 2D object's local scale at a time.
     pub fn scale_at(
         &self,
@@ -22478,17 +24279,19 @@ impl Object2d {
         <Self as Object2dOps>::scale_at(self, options)
     }
 
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
+    }
+
     /// Set whether the 2D object is excluded from output.
     pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::set_exclude(self, options)
-    }
-
-    /// Update the 2D object's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Object2dInfo, Error> {
-        <Self as Object2dOps>::set_initial_state(self, options)
     }
 
     /// Return the 2D object subtree's keyframed time span.
@@ -22608,6 +24411,21 @@ impl Object3d {
         <Self as Object3dOps>::anchor_at(self, options)
     }
 
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
+    }
+
     /// Apply a color command to the 2D (3D) object and its descendants.
     pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color(self, options)
@@ -22678,6 +24496,21 @@ impl Object3d {
         <Self as Object3dOps>::position_at(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -22695,8 +24528,26 @@ impl Object3d {
     }
 
     /// Sample the 2D (3D) object's local rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
     }
 
     /// Sample the 2D (3D) object's local scale at a time.
@@ -22707,17 +24558,24 @@ impl Object3d {
         <Self as Object3dOps>::scale_at(self, options)
     }
 
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
+    }
+
     /// Set whether the 2D (3D) object is excluded from output.
     pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::set_exclude(self, options)
-    }
-
-    /// Update the 2D (3D) object's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Object3dInfo, Error> {
-        <Self as Object3dOps>::set_initial_state(self, options)
     }
 
     /// Return the 2D (3D) object subtree's keyframed time span.
@@ -22755,7 +24613,10 @@ impl Object3d {
     }
 
     /// Sample the 2D (3D) object's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::world_rotation_at(self, options)
     }
 
@@ -22824,7 +24685,7 @@ impl Scene2d {
     /// Configure the 2d scene's state and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Scene2dConfigureOptions>,
     ) -> Result<models::Scene2dInfo, Error> {
         <Self as Scene2dOps>::configure(self, options)
     }
@@ -22987,14 +24848,6 @@ impl Scene2d {
         <Self as Scene2dOps>::scale_at(self, options)
     }
 
-    /// Update the 2d scene's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Scene2dInfo, Error> {
-        <Self as Scene2dOps>::set_initial_state(self, options)
-    }
-
     /// Sample the 2d scene's state at a time.
     pub fn state_at(
         &self,
@@ -23061,6 +24914,16 @@ impl Scene2d {
         <Self as Object2dOps>::anchor_at(self, options)
     }
 
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
+    }
+
     /// Apply a color command to the 2D object and its descendants.
     pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::color(self, options)
@@ -23097,6 +24960,16 @@ impl Scene2d {
         <Self as Object2dOps>::parent(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -23111,6 +24984,26 @@ impl Scene2d {
         options: impl Into<Object2dRemoveChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
     }
 
     /// Set whether the 2D object is excluded from output.
@@ -23189,7 +25082,7 @@ impl Scene3d {
     /// Configure the 3d scene's state and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Scene3dConfigureOptions>,
     ) -> Result<models::Scene3dInfo, Error> {
         <Self as Scene3dOps>::configure(self, options)
     }
@@ -23340,7 +25233,10 @@ impl Scene3d {
     }
 
     /// Sample the 3d scene's rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+    pub fn rotation_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Scene3dOps>::rotation_at(self, options)
     }
 
@@ -23350,14 +25246,6 @@ impl Scene3d {
         options: impl Into<Scene3dStateOptions>,
     ) -> Result<models::Vector3, Error> {
         <Self as Scene3dOps>::scale_at(self, options)
-    }
-
-    /// Update the 3d scene's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Scene3dInfo, Error> {
-        <Self as Scene3dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 3d scene's state at a time.
@@ -23390,7 +25278,10 @@ impl Scene3d {
     }
 
     /// Sample the 3d scene's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Scene3dOps>::world_rotation_at(self, options)
     }
 
@@ -23424,6 +25315,21 @@ impl Scene3d {
         options: impl Into<Object3dTimeOptions>,
     ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
     }
 
     /// Apply a color command to the 2D (3D) object and its descendants.
@@ -23462,6 +25368,21 @@ impl Scene3d {
         <Self as Object3dOps>::parent(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -23476,6 +25397,36 @@ impl Scene3d {
         options: impl Into<Object3dRemoveChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
     }
 
     /// Set whether the 2D (3D) object is excluded from output.
@@ -23564,7 +25515,7 @@ impl Sprite2d {
     /// Configure the 2d sprite's state and flags and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Sprite2dConfigureOptions>,
     ) -> Result<models::Sprite2dInfo, Error> {
         <Self as Sprite2dOps>::configure(self, options)
     }
@@ -23614,14 +25565,6 @@ impl Sprite2d {
         options: impl Into<Object2dTimeOptions>,
     ) -> Result<models::Vector2, Error> {
         <Self as Object2dOps>::scale_at(self, options)
-    }
-
-    /// Update the 2d sprite's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Sprite2dInfo, Error> {
-        <Self as Sprite2dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
@@ -23682,6 +25625,16 @@ impl Sprite2d {
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Append an X-axis anchor command to the 2d node.
+    pub fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 2d node.
+    pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_y(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -23752,6 +25705,14 @@ impl Sprite2d {
         <Self as Node2dOps>::orientation(self, options)
     }
 
+    /// Sample the 2d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node2dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -23765,6 +25726,16 @@ impl Sprite2d {
         <Self as Node2dOps>::rotate(self, options)
     }
 
+    /// Append an X-axis rotation command to the 2d node.
+    pub fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 2d node.
+    pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_y(self, options)
+    }
+
     /// Append a uniform scale command to the 2d node.
     pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale(self, options)
@@ -23773,6 +25744,16 @@ impl Sprite2d {
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 2d node.
+    pub fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 2d node.
+    pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_y(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -23807,6 +25788,16 @@ impl Sprite2d {
         options: impl Into<Object2dAddChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
     }
 
     /// Apply a color command to the 2D object and its descendants.
@@ -23845,6 +25836,16 @@ impl Sprite2d {
         <Self as Object2dOps>::parent(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -23859,6 +25860,26 @@ impl Sprite2d {
         options: impl Into<Object2dRemoveChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
     }
 
     /// Set whether the 2D object is excluded from output.
@@ -23948,7 +25969,7 @@ impl Sprite3d {
     /// Configure the 3d sprite's state and flags and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Sprite3dConfigureOptions>,
     ) -> Result<models::Sprite3dInfo, Error> {
         <Self as Sprite3dOps>::configure(self, options)
     }
@@ -23988,7 +26009,10 @@ impl Sprite3d {
     }
 
     /// Sample the 3d sprite's local rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::rotation_at(self, options)
     }
 
@@ -23998,14 +26022,6 @@ impl Sprite3d {
         options: impl Into<Object3dTimeOptions>,
     ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::scale_at(self, options)
-    }
-
-    /// Update the 3d sprite's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Sprite3dInfo, Error> {
-        <Self as Sprite3dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
@@ -24046,7 +26062,10 @@ impl Sprite3d {
     }
 
     /// Sample the 3d sprite's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::world_rotation_at(self, options)
     }
 
@@ -24164,6 +26183,14 @@ impl Sprite3d {
         <Self as Node3dOps>::orientation(self, options)
     }
 
+    /// Sample the 3d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node3dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -24190,21 +26217,6 @@ impl Sprite3d {
     /// Append a Z-axis rotation command to the 3d node.
     pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_z(self, options)
-    }
-
-    /// Sample the 3d node's X rotation at a time.
-    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_x_at(self, options)
-    }
-
-    /// Sample the 3d node's Y rotation at a time.
-    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_y_at(self, options)
-    }
-
-    /// Sample the 3d node's Z rotation at a time.
-    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_z_at(self, options)
     }
 
     /// Append a uniform scale command to the 3d node.
@@ -24284,6 +26296,21 @@ impl Sprite3d {
         <Self as Object3dOps>::add_children(self, options)
     }
 
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
+    }
+
     /// Apply a color command to the 2D (3D) object and its descendants.
     pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color(self, options)
@@ -24320,6 +26347,21 @@ impl Sprite3d {
         <Self as Object3dOps>::parent(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -24334,6 +26376,36 @@ impl Sprite3d {
         options: impl Into<Object3dRemoveChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
     }
 
     /// Set whether the 2D (3D) object is excluded from output.
@@ -24418,7 +26490,7 @@ impl Triangle2d {
     /// Configure the 2d triangle's state and geometry and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object2dConfigureOptions>,
+        options: impl Into<Triangle2dConfigureOptions>,
     ) -> Result<models::Triangle2dInfo, Error> {
         <Self as Triangle2dOps>::configure(self, options)
     }
@@ -24476,14 +26548,6 @@ impl Triangle2d {
         options: impl Into<Object2dTimeOptions>,
     ) -> Result<models::Vector2, Error> {
         <Self as Object2dOps>::scale_at(self, options)
-    }
-
-    /// Update the 2d triangle's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object2dConfigureOptions>,
-    ) -> Result<models::Triangle2dInfo, Error> {
-        <Self as Triangle2dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 2d triangle's full sprite and triangle state at a time.
@@ -24549,6 +26613,16 @@ impl Triangle2d {
     /// Append an anchor command to the 2d node.
     pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Append an X-axis anchor command to the 2d node.
+    pub fn anchor_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_x(self, options)
+    }
+
+    /// Append a Y-axis anchor command to the 2d node.
+    pub fn anchor_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor_y(self, options)
     }
 
     /// Remove all commands from the 2d node.
@@ -24619,6 +26693,14 @@ impl Triangle2d {
         <Self as Node2dOps>::orientation(self, options)
     }
 
+    /// Sample the 2d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node2dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 2d node.
     pub fn parameter(
         &self,
@@ -24632,6 +26714,16 @@ impl Triangle2d {
         <Self as Node2dOps>::rotate(self, options)
     }
 
+    /// Append an X-axis rotation command to the 2d node.
+    pub fn rotate_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_x(self, options)
+    }
+
+    /// Append a Y-axis rotation command to the 2d node.
+    pub fn rotate_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate_y(self, options)
+    }
+
     /// Append a uniform scale command to the 2d node.
     pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale(self, options)
@@ -24640,6 +26732,16 @@ impl Triangle2d {
     /// Append a per-axis scale command to the 2d node.
     pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
         <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Append an X-axis scale command to the 2d node.
+    pub fn scale_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_x(self, options)
+    }
+
+    /// Append a Y-axis scale command to the 2d node.
+    pub fn scale_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_y(self, options)
     }
 
     /// Set the 2d node's display name.
@@ -24674,6 +26776,16 @@ impl Triangle2d {
         options: impl Into<Object2dAddChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::anchor_y_at(self, options)
     }
 
     /// Apply a color command to the 2D object and its descendants.
@@ -24712,6 +26824,16 @@ impl Triangle2d {
         <Self as Object2dOps>::parent(self, options)
     }
 
+    /// Sample the 2D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::position_y_at(self, options)
+    }
+
     /// Remove a child by index from a 2D parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -24726,6 +26848,26 @@ impl Triangle2d {
         options: impl Into<Object2dRemoveChildrenOptions>,
     ) -> Result<Object2d, Error> {
         <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 2D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 2D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::scale_y_at(self, options)
     }
 
     /// Set whether the 2D object is excluded from output.
@@ -24811,7 +26953,7 @@ impl Triangle3d {
     /// Configure the 3d triangle's state and geometry and return its information.
     pub fn configure(
         &self,
-        options: impl Into<Object3dConfigureOptions>,
+        options: impl Into<Triangle3dConfigureOptions>,
     ) -> Result<models::Triangle3dInfo, Error> {
         <Self as Triangle3dOps>::configure(self, options)
     }
@@ -24859,7 +27001,10 @@ impl Triangle3d {
     }
 
     /// Sample the 3d triangle's local rotation at a time.
-    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::rotation_at(self, options)
     }
 
@@ -24869,14 +27014,6 @@ impl Triangle3d {
         options: impl Into<Object3dTimeOptions>,
     ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::scale_at(self, options)
-    }
-
-    /// Update the 3d triangle's initial state and return its information.
-    pub fn set_initial_state(
-        &self,
-        options: impl Into<Object3dConfigureOptions>,
-    ) -> Result<models::Triangle3dInfo, Error> {
-        <Self as Triangle3dOps>::set_initial_state(self, options)
     }
 
     /// Sample the 3d triangle's full sprite and triangle state at a time.
@@ -24922,7 +27059,10 @@ impl Triangle3d {
     }
 
     /// Sample the 3d sprite's world rotation at a time.
-    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+    pub fn world_rotation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
         <Self as Object3dOps>::world_rotation_at(self, options)
     }
 
@@ -25040,6 +27180,14 @@ impl Triangle3d {
         <Self as Node3dOps>::orientation(self, options)
     }
 
+    /// Sample the 3d node's orientation quaternion at a time.
+    pub fn orientation_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        <Self as Node3dOps>::orientation_at(self, options)
+    }
+
     /// Append a parameter command to the 3d node.
     pub fn parameter(
         &self,
@@ -25066,21 +27214,6 @@ impl Triangle3d {
     /// Append a Z-axis rotation command to the 3d node.
     pub fn rotate_z(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
         <Self as Node3dOps>::rotate_z(self, options)
-    }
-
-    /// Sample the 3d node's X rotation at a time.
-    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_x_at(self, options)
-    }
-
-    /// Sample the 3d node's Y rotation at a time.
-    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_y_at(self, options)
-    }
-
-    /// Sample the 3d node's Z rotation at a time.
-    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
-        <Self as Node3dOps>::rotation_z_at(self, options)
     }
 
     /// Append a uniform scale command to the 3d node.
@@ -25160,6 +27293,21 @@ impl Triangle3d {
         <Self as Object3dOps>::add_children(self, options)
     }
 
+    /// Sample the 3D object's local X anchor at a time.
+    pub fn anchor_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y anchor at a time.
+    pub fn anchor_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z anchor at a time.
+    pub fn anchor_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::anchor_z_at(self, options)
+    }
+
     /// Apply a color command to the 2D (3D) object and its descendants.
     pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
         <Self as Object3dOps>::color(self, options)
@@ -25196,6 +27344,21 @@ impl Triangle3d {
         <Self as Object3dOps>::parent(self, options)
     }
 
+    /// Sample the 3D object's local X position at a time.
+    pub fn position_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y position at a time.
+    pub fn position_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z position at a time.
+    pub fn position_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::position_z_at(self, options)
+    }
+
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     pub fn remove_child(
         &self,
@@ -25210,6 +27373,36 @@ impl Triangle3d {
         options: impl Into<Object3dRemoveChildrenOptions>,
     ) -> Result<Object3d, Error> {
         <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 3D object's local X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Sample the 3D object's local X scale at a time.
+    pub fn scale_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_x_at(self, options)
+    }
+
+    /// Sample the 3D object's local Y scale at a time.
+    pub fn scale_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_y_at(self, options)
+    }
+
+    /// Sample the 3D object's local Z scale at a time.
+    pub fn scale_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::scale_z_at(self, options)
     }
 
     /// Set whether the 2D (3D) object is excluded from output.
@@ -26573,7 +28766,7 @@ impl Easing {
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     pub fn easing_value(options: impl Into<EasingValueOptions>) -> Result<f64, Error> {
         let options: EasingValueOptions = options.into();
-        crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)
+        crate::Client::easing_value(options.t, options.easing.unwrap_or_default())
     }
 
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
@@ -31873,9 +34066,6 @@ impl<'a> Group<'a> {
         }
         if let Some(parameter) = options.parameter {
             request["parameter"] = json!(parameter);
-        }
-        if let Some(cubic_bezier) = options.cubic_bezier {
-            request["cubicBezier"] = json!(cubic_bezier);
         }
         let _: models::OkResult = self.sb.exec(request)?;
         Ok(())

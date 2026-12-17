@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.keyframe.keyframe_api import KeyframeAPI
 from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.keyframe.channel_axis import ChannelAxis
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.keyframe.flatten_mode import FlattenMode
 from osbtk.models.api.core.helper_request import HelperRequest
 from osbtk.models.api.keyframe.keyframe_align_keyframes_request import KeyframeAlignKeyframesRequest
@@ -227,7 +227,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def ease_keyframes(cls, easing: Easing) -> KeyframeTransformValue:
+    def ease_keyframes(cls, easing: Union[OsbEasing, CubicBezierEasing, Easing]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -240,7 +240,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def ease_keyframes(cls, easing: Easing, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    def ease_keyframes(cls, easing: Union[OsbEasing, CubicBezierEasing, Easing], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -254,7 +254,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def ease_keyframes(cls, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    def ease_keyframes(cls, easing: Union[OsbEasing, CubicBezierEasing, Easing], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -269,7 +269,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def ease_keyframes(cls, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    def ease_keyframes(cls, easing: Union[OsbEasing, CubicBezierEasing, Easing], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -285,7 +285,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def ease_keyframes(cls, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], samples: Optional[int]) -> KeyframeTransformValue:
+    def ease_keyframes(cls, easing: Union[OsbEasing, CubicBezierEasing, Easing], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], samples: Optional[int]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:

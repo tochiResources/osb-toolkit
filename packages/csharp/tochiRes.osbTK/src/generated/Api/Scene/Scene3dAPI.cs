@@ -76,9 +76,9 @@ namespace tochiRes.osbTK.Api
         /// Configure the 3d scene&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="scene3dConfigureRequest"></param>
         /// <returns>Scene3dInfo</returns>
-        Scene3dInfo Configure(Object3dConfigureRequest object3dConfigureRequest);
+        Scene3dInfo Configure(Scene3dConfigureRequest scene3dConfigureRequest);
 
         /// <summary>
         /// Configure the 3d scene&#39;s state and return its information.
@@ -87,7 +87,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 3d scene&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="scene3dConfigureRequest"></param>
         /// <returns>ApiResponse of Scene3dInfo</returns>
         /// <summary>
         /// Create an animation object in the 3d scene.
@@ -497,8 +497,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
-        /// <returns>ScalarResult</returns>
-        ScalarResult RotationAt(Scene3dStateRequest scene3dStateRequest);
+        /// <returns>Vector3Result</returns>
+        Vector3Result RotationAt(Scene3dStateRequest scene3dStateRequest);
 
         /// <summary>
         /// Sample the 3d scene&#39;s rotation at a time.
@@ -508,7 +508,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
-        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
         /// Sample the 3d scene&#39;s scale at a time.
         /// </summary>
@@ -529,26 +529,6 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <returns>ApiResponse of Vector3Result</returns>
-        /// <summary>
-        /// Update the 3d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 3d scene&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <returns>Scene3dInfo</returns>
-        Scene3dInfo SetInitialState(Object3dConfigureRequest object3dConfigureRequest);
-
-        /// <summary>
-        /// Update the 3d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 3d scene&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <returns>ApiResponse of Scene3dInfo</returns>
         /// <summary>
         /// Sample the 3d scene&#39;s state at a time.
         /// </summary>
@@ -637,8 +617,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
-        /// <returns>ScalarResult</returns>
-        ScalarResult WorldRotationAt(Scene3dStateRequest scene3dStateRequest);
+        /// <returns>Vector3Result</returns>
+        Vector3Result WorldRotationAt(Scene3dStateRequest scene3dStateRequest);
 
         /// <summary>
         /// Sample the 3d scene&#39;s world rotation at a time.
@@ -648,7 +628,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
-        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
         /// Sample the 3d scene&#39;s world scale at a time.
         /// </summary>
@@ -729,10 +709,10 @@ namespace tochiRes.osbTK.Api
         /// Configure the 3d scene&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="scene3dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Scene3dInfo</returns>
-        System.Threading.Tasks.Task<Scene3dInfo> ConfigureAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Scene3dInfo> ConfigureAsync(Scene3dConfigureRequest scene3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Configure the 3d scene&#39;s state and return its information.
@@ -741,7 +721,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 3d scene&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="scene3dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene3dInfo)</returns>
         /// <summary>
@@ -1193,8 +1173,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        System.Threading.Tasks.Task<ScalarResult> RotationAtAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector3Result</returns>
+        System.Threading.Tasks.Task<Vector3Result> RotationAtAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Sample the 3d scene&#39;s rotation at a time.
@@ -1205,7 +1185,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
         /// <summary>
         /// Sample the 3d scene&#39;s scale at a time.
         /// </summary>
@@ -1228,28 +1208,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector3Result)</returns>
-        /// <summary>
-        /// Update the 3d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 3d scene&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene3dInfo</returns>
-        System.Threading.Tasks.Task<Scene3dInfo> SetInitialStateAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Update the 3d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 3d scene&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene3dInfo)</returns>
         /// <summary>
         /// Sample the 3d scene&#39;s state at a time.
         /// </summary>
@@ -1347,8 +1305,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        System.Threading.Tasks.Task<ScalarResult> WorldRotationAtAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector3Result</returns>
+        System.Threading.Tasks.Task<Vector3Result> WorldRotationAtAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Sample the 3d scene&#39;s world rotation at a time.
@@ -1359,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
         /// <summary>
         /// Sample the 3d scene&#39;s world scale at a time.
         /// </summary>
@@ -1833,11 +1791,11 @@ namespace tochiRes.osbTK.Api
         /// Configure the 3d scene&#39;s state and return its information. Configure the 3d scene&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="scene3dConfigureRequest"></param>
         /// <returns>Scene3dInfo</returns>
-        public Scene3dInfo Configure(Object3dConfigureRequest object3dConfigureRequest)
+        public Scene3dInfo Configure(Scene3dConfigureRequest scene3dConfigureRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> localVarResponse = _ConfigureWithHttpInfo(object3dConfigureRequest);
+            tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> localVarResponse = _ConfigureWithHttpInfo(scene3dConfigureRequest);
             return localVarResponse.Data;
         }
 
@@ -1845,13 +1803,13 @@ namespace tochiRes.osbTK.Api
         /// Configure the 3d scene&#39;s state and return its information. Configure the 3d scene&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="scene3dConfigureRequest"></param>
         /// <returns>ApiResponse of Scene3dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> _ConfigureWithHttpInfo(Object3dConfigureRequest object3dConfigureRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> _ConfigureWithHttpInfo(Scene3dConfigureRequest scene3dConfigureRequest)
         {
-            // verify the required parameter 'object3dConfigureRequest' is set
-            if (object3dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Scene3dAPI->Configure");
+            // verify the required parameter 'scene3dConfigureRequest' is set
+            if (scene3dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dConfigureRequest' when calling Scene3dAPI->Configure");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1870,7 +1828,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object3dConfigureRequest;
+            localVarRequestOptions.Data = scene3dConfigureRequest;
 
 
             // make the HTTP request
@@ -1889,12 +1847,12 @@ namespace tochiRes.osbTK.Api
         /// Configure the 3d scene&#39;s state and return its information. Configure the 3d scene&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="scene3dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Scene3dInfo</returns>
-        public async System.Threading.Tasks.Task<Scene3dInfo> ConfigureAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Scene3dInfo> ConfigureAsync(Scene3dConfigureRequest scene3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(object3dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(scene3dConfigureRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1902,14 +1860,14 @@ namespace tochiRes.osbTK.Api
         /// Configure the 3d scene&#39;s state and return its information. Configure the 3d scene&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="scene3dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene3dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene3dInfo>> _ConfigureWithHttpInfoAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene3dInfo>> _ConfigureWithHttpInfoAsync(Scene3dConfigureRequest scene3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'object3dConfigureRequest' is set
-            if (object3dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Scene3dAPI->Configure");
+            // verify the required parameter 'scene3dConfigureRequest' is set
+            if (scene3dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dConfigureRequest' when calling Scene3dAPI->Configure");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1930,7 +1888,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object3dConfigureRequest;
+            localVarRequestOptions.Data = scene3dConfigureRequest;
 
 
             // make the HTTP request
@@ -4291,10 +4249,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
-        /// <returns>ScalarResult</returns>
-        public ScalarResult RotationAt(Scene3dStateRequest scene3dStateRequest)
+        /// <returns>Vector3Result</returns>
+        public Vector3Result RotationAt(Scene3dStateRequest scene3dStateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationAtWithHttpInfo(scene3dStateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = _RotationAtWithHttpInfo(scene3dStateRequest);
             return localVarResponse.Data;
         }
 
@@ -4303,8 +4261,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
-        /// <returns>ApiResponse of ScalarResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationAtWithHttpInfo(Scene3dStateRequest scene3dStateRequest)
+        /// <returns>ApiResponse of Vector3Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3Result> _RotationAtWithHttpInfo(Scene3dStateRequest scene3dStateRequest)
         {
             // verify the required parameter 'scene3dStateRequest' is set
             if (scene3dStateRequest == null)
@@ -4331,7 +4289,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Scene3d.rotationAt", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector3Result>("/runtime/Scene3d.rotationAt", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4348,10 +4306,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        public async System.Threading.Tasks.Task<ScalarResult> RotationAtAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector3Result</returns>
+        public async System.Threading.Tasks.Task<Vector3Result> RotationAtAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationAtWithHttpInfoAsync(scene3dStateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = await _RotationAtWithHttpInfoAsync(scene3dStateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4361,8 +4319,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ScalarResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationAtWithHttpInfoAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3Result>> _RotationAtWithHttpInfoAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'scene3dStateRequest' is set
             if (scene3dStateRequest == null)
@@ -4392,7 +4350,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Scene3d.rotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3Result>("/runtime/Scene3d.rotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4514,123 +4472,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 3d scene&#39;s initial state and return its information. Update the 3d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <returns>Scene3dInfo</returns>
-        public Scene3dInfo SetInitialState(Object3dConfigureRequest object3dConfigureRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> localVarResponse = _SetInitialStateWithHttpInfo(object3dConfigureRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 3d scene&#39;s initial state and return its information. Update the 3d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <returns>ApiResponse of Scene3dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> _SetInitialStateWithHttpInfo(Object3dConfigureRequest object3dConfigureRequest)
-        {
-            // verify the required parameter 'object3dConfigureRequest' is set
-            if (object3dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Scene3dAPI->SetInitialState");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object3dConfigureRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Scene3dInfo>("/runtime/Scene3d.setInitialState", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 3d scene&#39;s initial state and return its information. Update the 3d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene3dInfo</returns>
-        public async System.Threading.Tasks.Task<Scene3dInfo> SetInitialStateAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Scene3dInfo> localVarResponse = await _SetInitialStateWithHttpInfoAsync(object3dConfigureRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 3d scene&#39;s initial state and return its information. Update the 3d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene3dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene3dInfo>> _SetInitialStateWithHttpInfoAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'object3dConfigureRequest' is set
-            if (object3dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Scene3dAPI->SetInitialState");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object3dConfigureRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene3dInfo>("/runtime/Scene3d.setInitialState", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -5110,10 +4951,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
-        /// <returns>ScalarResult</returns>
-        public ScalarResult WorldRotationAt(Scene3dStateRequest scene3dStateRequest)
+        /// <returns>Vector3Result</returns>
+        public Vector3Result WorldRotationAt(Scene3dStateRequest scene3dStateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _WorldRotationAtWithHttpInfo(scene3dStateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = _WorldRotationAtWithHttpInfo(scene3dStateRequest);
             return localVarResponse.Data;
         }
 
@@ -5122,8 +4963,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
-        /// <returns>ApiResponse of ScalarResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _WorldRotationAtWithHttpInfo(Scene3dStateRequest scene3dStateRequest)
+        /// <returns>ApiResponse of Vector3Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3Result> _WorldRotationAtWithHttpInfo(Scene3dStateRequest scene3dStateRequest)
         {
             // verify the required parameter 'scene3dStateRequest' is set
             if (scene3dStateRequest == null)
@@ -5150,7 +4991,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Scene3d.worldRotationAt", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector3Result>("/runtime/Scene3d.worldRotationAt", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5167,10 +5008,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        public async System.Threading.Tasks.Task<ScalarResult> WorldRotationAtAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector3Result</returns>
+        public async System.Threading.Tasks.Task<Vector3Result> WorldRotationAtAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _WorldRotationAtWithHttpInfoAsync(scene3dStateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = await _WorldRotationAtWithHttpInfoAsync(scene3dStateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5180,8 +5021,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ScalarResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _WorldRotationAtWithHttpInfoAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3Result>> _WorldRotationAtWithHttpInfoAsync(Scene3dStateRequest scene3dStateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'scene3dStateRequest' is set
             if (scene3dStateRequest == null)
@@ -5211,7 +5052,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Scene3d.worldRotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3Result>("/runtime/Scene3d.worldRotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

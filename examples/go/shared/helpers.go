@@ -40,15 +40,10 @@ Sprite,Foreground,Centre,"sb/dot.png",320,240
 `
 
 // RGB is the shared example colour.
-var RGB = osb.Color4{R: 1, G: 0.5, B: 0.25, A: 1}
+var RGB = osb.Color4FromRgb(1, 0.5, 0.25)
 
 // IdentityMatrix is the 4x4 identity matrix.
-var IdentityMatrix = osb.Matrix4{M: []float64{
-	1, 0, 0, 0,
-	0, 1, 0, 0,
-	0, 0, 1, 0,
-	0, 0, 0, 1,
-}}
+var IdentityMatrix = osb.Matrix4Identity
 
 // CameraContext returns the shared projected sprite context used by 3D helpers.
 func CameraContext() osb.ProjectionContext {
@@ -67,9 +62,9 @@ func CameraContext() osb.ProjectionContext {
 			DofRange:        Ptr(0.0),
 			DofMaxBlur:      Ptr(0.0),
 		},
-		SpriteScale: osb.Vector2{X: 1, Y: 1},
-		WorldScale:  osb.Vector3{X: 1, Y: 1, Z: 1},
-		RotationXyz: osb.Vector3{X: 0, Y: 0, Z: 0},
+		SpriteScale: osb.Vector2One,
+		WorldScale:  osb.Vector3One,
+		RotationXyz: osb.Vector3Zero,
 		W:           1,
 	}
 }

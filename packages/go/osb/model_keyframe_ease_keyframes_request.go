@@ -26,7 +26,7 @@ type KeyframeEaseKeyframesRequest struct {
 	// A command list to transform through its keyframe channel.
 	Commands []StoryboardCommand `json:"commands,omitempty"`
 	// The easing function.
-	Easing Easing `json:"easing"`
+	Easing EasingValue `json:"easing"`
 	// The command kind for command-based transforms.
 	Kind NullableStoryboardCommandKind `json:"kind,omitempty"`
 	// The sample count.
@@ -39,7 +39,7 @@ type _KeyframeEaseKeyframesRequest KeyframeEaseKeyframesRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewKeyframeEaseKeyframesRequest(easing Easing) *KeyframeEaseKeyframesRequest {
+func NewKeyframeEaseKeyframesRequest(easing EasingValue) *KeyframeEaseKeyframesRequest {
 	this := KeyframeEaseKeyframesRequest{}
 	this.Easing = easing
 	return &this
@@ -130,9 +130,9 @@ func (o *KeyframeEaseKeyframesRequest) SetCommands(v []StoryboardCommand) {
 }
 
 // GetEasing returns the Easing field value
-func (o *KeyframeEaseKeyframesRequest) GetEasing() Easing {
+func (o *KeyframeEaseKeyframesRequest) GetEasing() EasingValue {
 	if o == nil {
-		var ret Easing
+		var ret EasingValue
 		return ret
 	}
 
@@ -141,7 +141,7 @@ func (o *KeyframeEaseKeyframesRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value
 // and a boolean to check if the value has been set.
-func (o *KeyframeEaseKeyframesRequest) GetEasingOk() (*Easing, bool) {
+func (o *KeyframeEaseKeyframesRequest) GetEasingOk() (*EasingValue, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -149,7 +149,7 @@ func (o *KeyframeEaseKeyframesRequest) GetEasingOk() (*Easing, bool) {
 }
 
 // SetEasing sets field value
-func (o *KeyframeEaseKeyframesRequest) SetEasing(v Easing) {
+func (o *KeyframeEaseKeyframesRequest) SetEasing(v EasingValue) {
 	o.Easing = v
 }
 

@@ -95,7 +95,7 @@ public final class Examples {
     }
 
     public static Color4 rgb() {
-        return new Color4().r(1.0).g(0.5).b(0.25).a(1.0);
+        return Color4.fromRgb(1.0, 0.5, 0.25);
     }
 
     public static Channel2d channel() {
@@ -125,8 +125,7 @@ public final class Examples {
     }
 
     public static Matrix4 identity() {
-        return new Matrix4()
-                .m(List.of(1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0));
+        return Matrix4.identity();
     }
 
     public static Camera3dState cameraState() {
@@ -148,9 +147,9 @@ public final class Examples {
         return new ProjectionContext()
                 .wvp(identity())
                 .camera(cameraState())
-                .spriteScale(new Vector2().x(1.0).y(1.0))
-                .worldScale(new Vector3().x(1.0).y(1.0).z(1.0))
-                .rotationXyz(new Vector3().x(0.0).y(0.0).z(0.0))
+                .spriteScale(Vector2.One)
+                .worldScale(Vector3.One)
+                .rotationXyz(Vector3.Zero)
                 .w(1.0);
     }
 

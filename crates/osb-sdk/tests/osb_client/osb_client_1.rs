@@ -31,18 +31,18 @@ fn drives_the_osb_client_core_and_library_clients() {
     assert!(!Engine::version().unwrap().is_empty());
     assert_eq!(
         Easing::apply_easing(ApplyEasingOptions {
-            easing: models::Easing::InQuad,
+            easing: models::OsbEasing::InQuad,
             t: 0.5,
         })
         .unwrap(),
         0.25
     );
     assert_eq!(
-        Easing::apply_easing(ApplyEasingOptions::new(models::Easing::InQuad, 0.5)).unwrap(),
+        Easing::apply_easing(ApplyEasingOptions::new(models::OsbEasing::InQuad, 0.5)).unwrap(),
         0.25
     );
     assert_eq!(
-        Easing::apply_easing((models::Easing::InQuad, 0.5)).unwrap(),
+        Easing::apply_easing((models::OsbEasing::InQuad, 0.5)).unwrap(),
         0.25
     );
     assert_eq!(

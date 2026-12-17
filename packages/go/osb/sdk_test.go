@@ -37,7 +37,7 @@ func TestParseBeatmap(t *testing.T) {
 }
 
 func TestApplyEasing(t *testing.T) {
-	value, err := Animations.ApplyEasing(EASING_IN_QUAD, 0.5)
+	value, err := Animations.ApplyEasing(OSBEASING_IN_QUAD, 0.5)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -402,7 +402,7 @@ func TestSharedHelpers(t *testing.T) {
 func TestSharedHelpersExtended(t *testing.T) {
 	amplified, err := Helpers.Call(
 		"easing.amplifyEasing",
-		map[string]any{"easing": EASING_IN_QUAD, "t": 0.5, "amount": 2.0})
+		map[string]any{"easing": OSBEASING_IN_QUAD, "t": 0.5, "amount": 2.0})
 	if err != nil {
 		t.Fatal(err)
 	}

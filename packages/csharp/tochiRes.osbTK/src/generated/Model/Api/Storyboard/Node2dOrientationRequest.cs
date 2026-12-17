@@ -34,17 +34,9 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Node2dOrientationRequest")]
     public partial class Node2dOrientationRequest : IValidatableObject
     {
-
-        /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", EmitDefaultValue = false)]
-        public Easing? Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Node2dOrientationRequest" /> class.
         /// </summary>
-        /// <param name="cubicBezier">An optional cubic-bezier easing..</param>
         /// <param name="easing">The easing function..</param>
         /// <param name="end">The ending orientation quaternion..</param>
         /// <param name="endTime">The command end time in milliseconds..</param>
@@ -52,9 +44,8 @@ namespace tochiRes.osbTK.Model
         /// <param name="varObject">The 2D object to update..</param>
         /// <param name="start">The starting orientation quaternion..</param>
         /// <param name="startTime">The command start time in milliseconds..</param>
-        public Node2dOrientationRequest(CubicBezierEasing cubicBezier = default, Easing? easing = default, Vector4 end = default, double endTime = default, List<ChannelAxis> lockedAxes = default, Object2d varObject = default, Vector4 start = default, double startTime = default)
+        public Node2dOrientationRequest(EasingValue easing = default, Vector4 end = default, double endTime = default, List<ChannelAxis> lockedAxes = default, Object2d varObject = default, Vector4 start = default, double startTime = default)
         {
-            this.CubicBezier = cubicBezier;
             this.Easing = easing;
             this.End = end;
             this.EndTime = endTime;
@@ -65,11 +56,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// An optional cubic-bezier easing.
+        /// The easing function.
         /// </summary>
-        /// <value>An optional cubic-bezier easing.</value>
-        [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public CubicBezierEasing CubicBezier { get; set; }
+        /// <value>The easing function.</value>
+        [DataMember(Name = "easing", EmitDefaultValue = false)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The ending orientation quaternion.
@@ -121,7 +112,6 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Node2dOrientationRequest {\n");
-            sb.Append("  CubicBezier: ").Append(CubicBezier).Append("\n");
             sb.Append("  Easing: ").Append(Easing).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");

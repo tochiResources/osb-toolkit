@@ -10,6 +10,102 @@
 
 namespace osbtk::osb_client {
 
+/// Update a 2D animation sprite's state, flags and texture.
+struct Animation2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The initial anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// Whether the object starts horizontally flipped.
+    std::optional<bool> flip_h;
+    /// Whether the object starts vertically flipped.
+    std::optional<bool> flip_v;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The sprite anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The initial position.
+    std::optional<sdk::Vector2> position;
+    /// The initial rotation in radians.
+    std::optional<double> rotation;
+    /// The initial scale.
+    std::optional<sdk::Vector2> scale;
+    /// The sprite texture path.
+    std::optional<std::string> texture_path;
+};
+
+/// Update a 3D animation sprite's state, flags and texture.
+struct Animation3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The orientation quaternion.
+    std::optional<sdk::Vector4> orientation;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot.
+    std::optional<sdk::Vector3> pivot;
+    /// The initial position.
+    std::optional<sdk::Vector3> position;
+    /// The initial rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// The independent X rotation.
+    std::optional<double> rotation_x;
+    /// The independent Y rotation.
+    std::optional<double> rotation_y;
+    /// The independent Z rotation.
+    std::optional<double> rotation_z;
+    /// The initial scale.
+    std::optional<sdk::Vector3> scale;
+    /// The child ordering strategy.
+    std::optional<std::string> sorter;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The painter's-algorithm depth.
+    std::optional<double> z_depth;
+};
+
 /// A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).
 struct BeatmapCreateOptions {
     /// Approach rate.
@@ -64,10 +160,8 @@ struct BeatmapNameOptions {
 
 /// A sprite command with typed endpoint values.
 struct CommandOptions {
-    /// An optional CSS-style cubic-bezier custom easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
-    /// The easing function.
-    std::string easing = "None";
+    /// The easing function or custom cubic-bezier curve.
+    std::optional<sdk::EasingValue> easing;
     /// The typed end value (scalar, point, color or parameter).
     std::optional<sdk::CommandValue> end;
     /// The command end time in milliseconds.
@@ -304,10 +398,8 @@ struct GroupClearOptions {
 
 /// Append a transform command to a group.
 struct GroupCommandOptions {
-    /// An optional CSS-style cubic-bezier custom easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
-    /// The easing function.
-    std::string easing = "None";
+    /// The easing function or custom cubic-bezier curve.
+    std::optional<sdk::EasingValue> easing;
     /// The typed end value (scalar, point, color or parameter).
     std::optional<sdk::CommandValue> end;
     /// The command end time in milliseconds.
@@ -366,6 +458,136 @@ struct LayerHandleOptions {
     std::optional<sdk::OsbLayer> osb_layer;
 };
 
+/// Update a 2D line's state, flags and geometry.
+struct Line2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The initial anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// The line end channel.
+    std::optional<Channel2d> end;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// Whether the object starts horizontally flipped.
+    std::optional<bool> flip_h;
+    /// Whether the object starts vertically flipped.
+    std::optional<bool> flip_v;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The sprite anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The initial position.
+    std::optional<sdk::Vector2> position;
+    /// The initial rotation in radians.
+    std::optional<double> rotation;
+    /// The initial scale.
+    std::optional<sdk::Vector2> scale;
+    /// The line start channel.
+    std::optional<Channel2d> start;
+    /// The sprite texture path.
+    std::optional<std::string> texture_path;
+    /// The line thickness channel.
+    std::optional<Channel2d> thickness;
+};
+
+/// Update a 3D line's state, flags and geometry.
+struct Line3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The extended-line cap overlap.
+    std::optional<double> cap_overlap;
+    /// The optional extended-line cap sprite.
+    std::optional<std::string> cap_sprite;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// The extended-line edge overlap.
+    std::optional<double> edge_overlap;
+    /// The optional extended-line edge sprite.
+    std::optional<std::string> edge_sprite;
+    /// Whether the extended-line end cap is enabled.
+    std::optional<bool> enable_end_cap;
+    /// Whether the extended-line start cap is enabled.
+    std::optional<bool> enable_start_cap;
+    /// The line end keyframes.
+    std::optional<std::vector<Keyframe3>> end;
+    /// Extended-line end thickness keyframes.
+    std::optional<std::vector<Keyframe1>> end_thickness;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The orientation quaternion.
+    std::optional<sdk::Vector4> orientation;
+    /// Whether extended-line caps rotate with the line direction.
+    std::optional<bool> oriented_caps;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot.
+    std::optional<sdk::Vector3> pivot;
+    /// The initial position.
+    std::optional<sdk::Vector3> position;
+    /// The initial rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// The independent X rotation.
+    std::optional<double> rotation_x;
+    /// The independent Y rotation.
+    std::optional<double> rotation_y;
+    /// The independent Z rotation.
+    std::optional<double> rotation_z;
+    /// The initial scale.
+    std::optional<sdk::Vector3> scale;
+    /// The child ordering strategy.
+    std::optional<std::string> sorter;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The line start keyframes.
+    std::optional<std::vector<Keyframe3>> start;
+    /// Extended-line start thickness keyframes.
+    std::optional<std::vector<Keyframe1>> start_thickness;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The line thickness keyframes.
+    std::optional<std::vector<Keyframe1>> thickness;
+    /// The painter's-algorithm depth.
+    std::optional<double> z_depth;
+};
+
 /// A `Line3d.createEx` request (extended line with separate start/end thickness).
 struct Line3dExCreateOptions {
     /// The texture size used for scale conversion.
@@ -394,12 +616,128 @@ struct Line3dExCreateOptions {
     std::string texture_path = "";
 };
 
+/// Update a 2D mesh's state, flags and geometry.
+struct Mesh2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The initial anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The mesh faces.
+    std::optional<std::vector<MeshFace>> faces;
+    /// Whether the object starts horizontally flipped.
+    std::optional<bool> flip_h;
+    /// Whether the object starts vertically flipped.
+    std::optional<bool> flip_v;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// Material name to sprite path.
+    std::optional<std::string> materials;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The sprite anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The mesh point channels.
+    std::optional<std::vector<Channel2d>> points;
+    /// The initial position.
+    std::optional<sdk::Vector2> position;
+    /// The initial rotation in radians.
+    std::optional<double> rotation;
+    /// The initial scale.
+    std::optional<sdk::Vector2> scale;
+    /// The sprite texture path.
+    std::optional<std::string> texture_path;
+    /// The mesh vertices.
+    std::optional<std::vector<sdk::Vector2>> vertices;
+};
+
 /// A request to reflect a 2D mesh state across its local axes.
 struct Mesh2dRotationFlipOptions {
     /// Whether to negate the rotation.
     std::optional<bool> flip;
     /// The state to update.
     Object2dState state = {};
+};
+
+/// Update a 3D mesh's state, flags and geometry.
+struct Mesh3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The mesh faces.
+    std::optional<std::vector<MeshFace>> faces;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// Material name to sprite path.
+    std::optional<std::string> materials;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The orientation quaternion.
+    std::optional<sdk::Vector4> orientation;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot.
+    std::optional<sdk::Vector3> pivot;
+    /// The mesh point channels.
+    std::optional<std::vector<std::vector<Keyframe3>>> points;
+    /// The initial position.
+    std::optional<sdk::Vector3> position;
+    /// The initial rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// The independent X rotation.
+    std::optional<double> rotation_x;
+    /// The independent Y rotation.
+    std::optional<double> rotation_y;
+    /// The independent Z rotation.
+    std::optional<double> rotation_z;
+    /// The initial scale.
+    std::optional<sdk::Vector3> scale;
+    /// The child ordering strategy.
+    std::optional<std::string> sorter;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The mesh vertices.
+    std::optional<std::vector<sdk::Vector3>> vertices;
+    /// The painter's-algorithm depth.
+    std::optional<double> z_depth;
 };
 
 /// A request to reflect a 3D mesh state across its local axes.
@@ -436,10 +774,8 @@ struct Node2dClearOptions {
 
 /// A 2D node command request (also used by scene-embedded nodes).
 struct Node2dCommandOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The command's end value payload.
     std::optional<sdk::CommandValue> end;
     /// The command end time in milliseconds.
@@ -452,6 +788,42 @@ struct Node2dCommandOptions {
     std::optional<sdk::CommandValue> start;
     /// The command start time in milliseconds.
     std::optional<double> start_time;
+};
+
+/// Update a 2D node's state and flags.
+struct Node2dConfigureOptions {
+    /// The initial anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// Whether the object starts horizontally flipped.
+    std::optional<bool> flip_h;
+    /// Whether the object starts vertically flipped.
+    std::optional<bool> flip_v;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The sprite anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The initial position.
+    std::optional<sdk::Vector2> position;
+    /// The initial rotation in radians.
+    std::optional<double> rotation;
+    /// The initial scale.
+    std::optional<sdk::Vector2> scale;
 };
 
 /// A node loop-group start request.
@@ -470,10 +842,8 @@ struct Node2dNameOptions {
 
 /// An orientation command request for a 2D node using quaternion interpolation.
 struct Node2dOrientationOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The ending orientation quaternion.
     std::optional<sdk::Vector4> end;
     /// The command end time in milliseconds.
@@ -488,10 +858,8 @@ struct Node2dOrientationOptions {
 
 /// A parameter command request for a 2D node.
 struct Node2dParameterCommandOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The ending scalar amount.
     std::optional<double> end;
     /// The command end time in milliseconds.
@@ -506,10 +874,8 @@ struct Node2dParameterCommandOptions {
 
 /// A scalar command request for a 2D node.
 struct Node2dScalarCommandOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The ending scalar value.
     std::optional<double> end;
     /// The command end time in milliseconds.
@@ -534,10 +900,8 @@ struct Node2dTriggerOptions {
 
 /// A vector command request for a 2D node.
 struct Node2dVectorCommandOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The ending vector value.
     std::optional<sdk::Vector2> end;
     /// The command end time in milliseconds.
@@ -574,10 +938,8 @@ struct Node3dClearOptions {
 
 /// A 3D node command request.
 struct Node3dCommandOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The command's end value payload.
     std::optional<sdk::CommandValue> end;
     /// The command end time in milliseconds.
@@ -590,6 +952,56 @@ struct Node3dCommandOptions {
     std::optional<sdk::CommandValue> start;
     /// The command start time in milliseconds.
     std::optional<double> start_time;
+};
+
+/// Update a 3D node's state and flags.
+struct Node3dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The orientation quaternion.
+    std::optional<sdk::Vector4> orientation;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot.
+    std::optional<sdk::Vector3> pivot;
+    /// The initial position.
+    std::optional<sdk::Vector3> position;
+    /// The initial rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// The independent X rotation.
+    std::optional<double> rotation_x;
+    /// The independent Y rotation.
+    std::optional<double> rotation_y;
+    /// The independent Z rotation.
+    std::optional<double> rotation_z;
+    /// The initial scale.
+    std::optional<sdk::Vector3> scale;
+    /// The child ordering strategy.
+    std::optional<std::string> sorter;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The painter's-algorithm depth.
+    std::optional<double> z_depth;
 };
 
 /// A 3D node loop-group start request.
@@ -608,10 +1020,8 @@ struct Node3dNameOptions {
 
 /// An orientation command request for a 3D node using quaternion interpolation.
 struct Node3dOrientationOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The ending orientation quaternion.
     std::optional<sdk::Vector4> end;
     /// The command end time in milliseconds.
@@ -626,10 +1036,8 @@ struct Node3dOrientationOptions {
 
 /// A parameter command request for a 3D node.
 struct Node3dParameterCommandOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The ending scalar amount.
     std::optional<double> end;
     /// The command end time in milliseconds.
@@ -644,10 +1052,8 @@ struct Node3dParameterCommandOptions {
 
 /// A scalar command request for a 3D node.
 struct Node3dScalarCommandOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The ending scalar value.
     std::optional<double> end;
     /// The command end time in milliseconds.
@@ -672,10 +1078,8 @@ struct Node3dTriggerOptions {
 
 /// A vector command request for a 3D node.
 struct Node3dVectorCommandOptions {
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The ending vector value.
     std::optional<sdk::Vector3> end;
     /// The command end time in milliseconds.
@@ -703,7 +1107,7 @@ struct Object2dAdditiveOptions {
     /// Whether additive blending is enabled.
     std::optional<bool> additive;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The command end time in milliseconds.
     std::optional<double> end_time;
     /// The command start time in milliseconds.
@@ -714,10 +1118,8 @@ struct Object2dAdditiveOptions {
 struct Object2dColorOptions {
     /// A constant color value.
     std::optional<sdk::Color4> color;
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The color at the end.
     std::optional<sdk::Color4> end;
     /// The command end time in milliseconds.
@@ -726,6 +1128,26 @@ struct Object2dColorOptions {
     std::optional<sdk::Color4> start;
     /// The command start time in milliseconds.
     std::optional<double> start_time;
+};
+
+/// Update a 2D object's initial state and flags.
+struct Object2dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
 };
 
 /// A 2D object exclusion mutation request.
@@ -737,7 +1159,7 @@ struct Object2dExcludeOptions {
 /// A 2D object fade-opacity mutation request.
 struct Object2dFadeOptions {
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The opacity at the end.
     std::optional<double> end;
     /// The command end time in milliseconds.
@@ -797,7 +1219,7 @@ struct Object3dAdditiveOptions {
     /// Whether additive blending is enabled.
     std::optional<bool> additive;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The command end time in milliseconds.
     std::optional<double> end_time;
     /// The command start time in milliseconds.
@@ -808,10 +1230,8 @@ struct Object3dAdditiveOptions {
 struct Object3dColorOptions {
     /// A constant color value.
     std::optional<sdk::Color4> color;
-    /// An optional cubic-bezier easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The color at the end.
     std::optional<sdk::Color4> end;
     /// The command end time in milliseconds.
@@ -820,6 +1240,26 @@ struct Object3dColorOptions {
     std::optional<sdk::Color4> start;
     /// The command start time in milliseconds.
     std::optional<double> start_time;
+};
+
+/// Update a 3D object's initial state and flags.
+struct Object3dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
 };
 
 /// A 3D object exclusion mutation request.
@@ -831,7 +1271,7 @@ struct Object3dExcludeOptions {
 /// A 3D object fade-opacity mutation request.
 struct Object3dFadeOptions {
     /// The easing function.
-    std::optional<std::string> easing;
+    std::optional<sdk::EasingValue> easing;
     /// The opacity at the end.
     std::optional<double> end;
     /// The command end time in milliseconds.
@@ -928,6 +1368,102 @@ struct SceneCreateOptions {
 struct SceneGenerateOptions {
     /// The 2D or 3D scene.
     Scene scene = {};
+};
+
+/// Update a 2D sprite's state, flags and texture.
+struct Sprite2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The initial anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// Whether the object starts horizontally flipped.
+    std::optional<bool> flip_h;
+    /// Whether the object starts vertically flipped.
+    std::optional<bool> flip_v;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The sprite anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The initial position.
+    std::optional<sdk::Vector2> position;
+    /// The initial rotation in radians.
+    std::optional<double> rotation;
+    /// The initial scale.
+    std::optional<sdk::Vector2> scale;
+    /// The sprite texture path.
+    std::optional<std::string> texture_path;
+};
+
+/// Update a 3D sprite's state, flags and texture.
+struct Sprite3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The orientation quaternion.
+    std::optional<sdk::Vector4> orientation;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot.
+    std::optional<sdk::Vector3> pivot;
+    /// The initial position.
+    std::optional<sdk::Vector3> position;
+    /// The initial rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// The independent X rotation.
+    std::optional<double> rotation_x;
+    /// The independent Y rotation.
+    std::optional<double> rotation_y;
+    /// The independent Z rotation.
+    std::optional<double> rotation_z;
+    /// The initial scale.
+    std::optional<sdk::Vector3> scale;
+    /// The child ordering strategy.
+    std::optional<std::string> sorter;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The painter's-algorithm depth.
+    std::optional<double> z_depth;
 };
 
 /// An instance screen-bounds query.
@@ -1052,6 +1588,110 @@ struct TimingTickSpanOptions {
     int snap_divisor = 0;
     /// The range start time in milliseconds.
     double start_time = 0.0;
+};
+
+/// Update a 2D triangle's state, flags and geometry.
+struct Triangle2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The initial anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// Whether the object starts horizontally flipped.
+    std::optional<bool> flip_h;
+    /// Whether the object starts vertically flipped.
+    std::optional<bool> flip_v;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The sprite anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The triangle point channels.
+    std::optional<std::vector<Channel2d>> points;
+    /// The initial position.
+    std::optional<sdk::Vector2> position;
+    /// The initial rotation in radians.
+    std::optional<double> rotation;
+    /// The initial scale.
+    std::optional<sdk::Vector2> scale;
+    /// The sprite texture path.
+    std::optional<std::string> texture_path;
+};
+
+/// Update a 3D triangle's state, flags and geometry.
+struct Triangle3dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The orientation quaternion.
+    std::optional<sdk::Vector4> orientation;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot.
+    std::optional<sdk::Vector3> pivot;
+    /// The triangle point channels.
+    std::optional<std::vector<std::vector<Keyframe3>>> points;
+    /// The initial position.
+    std::optional<sdk::Vector3> position;
+    /// The initial rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// The independent X rotation.
+    std::optional<double> rotation_x;
+    /// The independent Y rotation.
+    std::optional<double> rotation_y;
+    /// The independent Z rotation.
+    std::optional<double> rotation_z;
+    /// The initial scale.
+    std::optional<sdk::Vector3> scale;
+    /// The child ordering strategy.
+    std::optional<std::string> sorter;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The painter's-algorithm depth.
+    std::optional<double> z_depth;
 };
 
 /// Global options for a Generator runtime.

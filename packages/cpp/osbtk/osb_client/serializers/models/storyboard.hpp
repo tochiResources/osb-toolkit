@@ -207,6 +207,20 @@ inline std::string json(const Storyboard& value) {
     return body;
 }
 
+inline std::string json(const MeshFace& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.indices) add("indices", json(*value.indices));
+    if (value.material) add("material", sdk::detail::quote(*value.material));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const Object2dState& value) {
     std::string body = "{";
     bool first = true;
@@ -225,20 +239,6 @@ inline std::string json(const Object2dState& value) {
     if (value.position) add("position", detail::vec(*value.position));
     if (value.rotation) add("rotation", sdk::detail::number(*value.rotation));
     if (value.scale) add("scale", detail::vec(*value.scale));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const MeshFace& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.indices) add("indices", json(*value.indices));
-    if (value.material) add("material", sdk::detail::quote(*value.material));
     body += "}";
     return body;
 }

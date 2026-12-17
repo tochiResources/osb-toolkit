@@ -5,8 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **cubicBezier** | [**CubicBezierEasing**](CubicBezierEasing.md) | An optional cubic-bezier easing. | [optional] [default to null] |
-| **easing** | [**Easing**](Easing.md) | The easing function. | [optional] [default to null] |
+| **easing** | [**EasingValue**](EasingValue.md) | The easing function. | [optional] [default to null] |
 | **end** | [**CommandValue**](CommandValue.md) | The command&#39;s end value payload. | [optional] [default to null] |
 | **endTime** | **Double** | The command end time in milliseconds. | [optional] [default to null] |
 | **kind** | [**StoryboardCommandKind**](StoryboardCommandKind.md) | The command kind. | [optional] [default to null] |

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Easing } from './Easing';
+import type { OsbEasing } from './OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from './Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from './OsbEasing';
 
 /**
  * A piecewise easing remap segment.
@@ -30,7 +30,7 @@ export interface EasingSegment {
     /**
      * The easing applied inside the segment.
      */
-    easing?: Easing | null;
+    easing?: OsbEasing | null;
     /**
      * The segment end in normalized time.
      */
@@ -78,7 +78,7 @@ export function EasingSegmentFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
-        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : EasingFromJSON(json['easing']),
+        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromJSON(json['easing']),
         'end': json['end'],
         'from': json['from'],
         'start': json['start'],
@@ -103,7 +103,7 @@ export function EasingSegmentToJSONTyped(value?: EasingSegment | null, ignoreDis
 
     return {
         
-        'easing': EasingToJSON(value['easing']),
+        'easing': OsbEasingToJSON(value['easing']),
         'end': value['end'],
         'from': value['from'],
         'start': value['start'],

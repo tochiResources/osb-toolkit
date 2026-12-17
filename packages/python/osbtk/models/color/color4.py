@@ -16,6 +16,7 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+import math
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
@@ -62,6 +63,70 @@ class Color4(BaseModel):
         if r is not _MODEL_FIELD_UNSET:
             data["r"] = r
         super().__init__(**data)
+
+    def __math_ops__(self) -> None:
+        """Marker for injected math operations."""
+        pass
+
+    def __init__(
+        self,
+        r: Union[StrictFloat, StrictInt] = 1.0,
+        g: Union[StrictFloat, StrictInt] = 1.0,
+        b: Union[StrictFloat, StrictInt] = 1.0,
+        a: Union[StrictFloat, StrictInt] = 1.0,
+        **data: Any,
+    ) -> None:
+        data.update({"r": r, "g": g, "b": b, "a": a})
+        super().__init__(**data)
+
+    @classmethod
+    def from_rgb(cls, r: float, g: float, b: float) -> "Color4":
+        return cls(r, g, b, 1.0)
+
+    @classmethod
+    def from_rgba8(cls, r: int, g: int, b: int, a: int = 255) -> "Color4":
+        return cls(r / 255.0, g / 255.0, b / 255.0, a / 255.0)
+
+    def to_rgba8(self) -> tuple[int, int, int, int]:
+        return (
+            round(min(max(self.r, 0.0), 1.0) * 255),
+            round(min(max(self.g, 0.0), 1.0) * 255),
+            round(min(max(self.b, 0.0), 1.0) * 255),
+            round(min(max(self.a, 0.0), 1.0) * 255),
+        )
+
+    @classmethod
+    def from_hsv(cls, hue: float, saturation: float, value: float, alpha: float = 1.0) -> "Color4":
+        if saturation == 0:
+            return cls(value, value, value, alpha)
+        h = ((hue % 1.0 + 1.0) % 1.0) * 6.0
+        i = math.floor(h)
+        f = h - i
+        p = value * (1.0 - saturation)
+        q = value * (1.0 - saturation * f)
+        t = value * (1.0 - saturation * (1.0 - f))
+        index = i % 6
+        r, g, b = (
+            (value, t, p) if index == 0 else
+            (q, value, p) if index == 1 else
+            (p, value, t) if index == 2 else
+            (p, q, value) if index == 3 else
+            (t, p, value) if index == 4 else
+            (value, p, q)
+        )
+        return cls(r, g, b, alpha)
+
+    @classmethod
+    def from_hsb(cls, hue: float, saturation: float, brightness: float, alpha: float = 1.0) -> "Color4":
+        return cls.from_hsv(hue, saturation, brightness, alpha)
+
+    def lerp(self, other: "Color4", amount: float) -> "Color4":
+        return Color4(
+            self.r + (other.r - self.r) * amount,
+            self.g + (other.g - self.g) * amount,
+            self.b + (other.b - self.b) * amount,
+            self.a + (other.a - self.a) * amount,
+        )
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -113,4 +178,13 @@ class Color4(BaseModel):
         })
         return _obj
 
-
+Color4.White = Color4(1.0, 1.0, 1.0, 1.0)
+Color4.Black = Color4(0.0, 0.0, 0.0, 1.0)
+Color4.Transparent = Color4(1.0, 1.0, 1.0, 0.0)
+Color4.Red = Color4(1.0, 0.0, 0.0, 1.0)
+Color4.Green = Color4(0.0, 1.0, 0.0, 1.0)
+Color4.Blue = Color4(0.0, 0.0, 1.0, 1.0)
+Color4.Yellow = Color4(1.0, 1.0, 0.0, 1.0)
+Color4.Cyan = Color4(0.0, 1.0, 1.0, 1.0)
+Color4.Magenta = Color4(1.0, 0.0, 1.0, 1.0)
+Color4.Gray = Color4(0.5, 0.5, 0.5, 1.0)

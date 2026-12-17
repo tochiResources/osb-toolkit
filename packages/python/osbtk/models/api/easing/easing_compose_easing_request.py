@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,8 +31,8 @@ class EasingComposeEasingRequest(BaseModel):
     """
     Compose two easing functions as outer(inner(t)).
     """ # noqa: E501
-    inner: Easing = Field(description="The inner easing.")
-    outer: Easing = Field(description="The outer easing.")
+    inner: OsbEasing = Field(description="The inner easing.")
+    outer: OsbEasing = Field(description="The outer easing.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")
     __properties: ClassVar[List[str]] = ["inner", "outer", "t"]
 
@@ -46,8 +46,8 @@ class EasingComposeEasingRequest(BaseModel):
 
     def __init__(
         self,
-        inner: Easing = _MODEL_FIELD_UNSET,
-        outer: Easing = _MODEL_FIELD_UNSET,
+        inner: OsbEasing = _MODEL_FIELD_UNSET,
+        outer: OsbEasing = _MODEL_FIELD_UNSET,
         t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:

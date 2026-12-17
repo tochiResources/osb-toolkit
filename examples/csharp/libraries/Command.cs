@@ -8,8 +8,6 @@ using tochiRes.osbTK.Model;
 
 using OsbExamples.Shared;
 
-using EasingValue = tochiRes.osbTK.Model.Easing;
-
 namespace OsbExamples.Libraries;
 
 public static class Command
@@ -47,7 +45,7 @@ public static class Command
                 {
                     Commands = commands,
                     Kind = StoryboardCommandKind.Fade,
-                    Easing = EasingValue.OutQuad,
+                    Easing = OsbEasing.OutQuad,
                     Samples = 4,
                 }
             ),
@@ -139,7 +137,7 @@ public static class Command
                 new CommandSetEasingOptions
                 {
                     Commands = commands,
-                    Easing = EasingValue.OutQuad,
+                    Easing = OsbEasing.OutQuad,
                 }
             ),
             shift = tochiRes.osbTK.Client.Core.Command.ShiftCommands(

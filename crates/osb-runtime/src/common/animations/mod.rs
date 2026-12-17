@@ -1,4 +1,4 @@
-//! Easing, keyframes and `KeyframedValue` interpolation - the dimension-agnostic
+//! OsbEasing, keyframes and `KeyframedValue` interpolation - the dimension-agnostic
 //! animation core shared by the 2D and 3D storyboarding layers.
 
 mod easing;
@@ -7,7 +7,10 @@ mod keyframed_value;
 pub mod keyframes;
 pub mod timeline;
 
-pub use easing::{cubic_bezier, CubicBezierEasing, Easing};
+pub use easing::{
+    cubic_bezier, intensity_time, CubicBezierEasing, OsbEasing, DEFAULT_CUBIC_BEZIER_INTENSITY,
+    DEFAULT_NAMED_EASING_INTENSITY,
+};
 pub use keyframe::Keyframe;
 pub use keyframed_value::{Interpolate, KeyframedValue};
 pub use keyframes::{Axis, Channel, FlattenMode};

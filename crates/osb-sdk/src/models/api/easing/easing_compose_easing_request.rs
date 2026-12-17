@@ -16,10 +16,10 @@ use serde::{Deserialize, Serialize};
 pub struct EasingComposeEasingRequest {
     /// The inner easing.
     #[serde(rename = "inner")]
-    pub inner: models::Easing,
+    pub inner: models::OsbEasing,
     /// The outer easing.
     #[serde(rename = "outer")]
-    pub outer: models::Easing,
+    pub outer: models::OsbEasing,
     /// The normalized time.
     #[serde(rename = "t")]
     pub t: f64,
@@ -27,7 +27,11 @@ pub struct EasingComposeEasingRequest {
 
 impl EasingComposeEasingRequest {
     /// Compose two easing functions as outer(inner(t)).
-    pub fn new(inner: models::Easing, outer: models::Easing, t: f64) -> EasingComposeEasingRequest {
+    pub fn new(
+        inner: models::OsbEasing,
+        outer: models::OsbEasing,
+        t: f64,
+    ) -> EasingComposeEasingRequest {
         EasingComposeEasingRequest { inner, outer, t }
     }
 }

@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -65,7 +65,7 @@ public class CommandApplyEasingRequest {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
-  private Easing easing;
+  private EasingValue easing;
 
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
@@ -87,7 +87,7 @@ public class CommandApplyEasingRequest {
    * @param easing the easing value
    * @param kind the kind value
    */
-  public CommandApplyEasingRequest(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind) {
+  public CommandApplyEasingRequest(List<StoryboardCommand> commands, EasingValue easing, StoryboardCommandKind kind) {
     this.commands = java.util.Objects.requireNonNull(commands, "commands");
     this.easing = java.util.Objects.requireNonNull(easing, "easing");
     this.kind = java.util.Objects.requireNonNull(kind, "kind");
@@ -120,7 +120,7 @@ public class CommandApplyEasingRequest {
   }
 
 
-  public CommandApplyEasingRequest easing(@javax.annotation.Nonnull Easing easing) {
+  public CommandApplyEasingRequest easing(@javax.annotation.Nonnull EasingValue easing) {
     this.easing = easing;
     return this;
   }
@@ -130,11 +130,11 @@ public class CommandApplyEasingRequest {
    * @return easing
    */
   @javax.annotation.Nonnull
-  public Easing getEasing() {
+  public EasingValue getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nonnull Easing easing) {
+  public void setEasing(@javax.annotation.Nonnull EasingValue easing) {
     this.easing = easing;
   }
 
@@ -281,7 +281,7 @@ public class CommandApplyEasingRequest {
         }
       }
       // validate the required field `easing`
-      Easing.validateJsonElement(jsonObj.get("easing"));
+      EasingValue.validateJsonElement(jsonObj.get("easing"));
       // validate the required field `kind`
       StoryboardCommandKind.validateJsonElement(jsonObj.get("kind"));
   }

@@ -4,7 +4,7 @@ package osb
 
 // SetEasing sets an easing on every command (apply an easing to a whole
 // group/scene).
-func (sharedHelpersLib) SetEasing(commands []StoryboardCommand, easing Easing) ([]StoryboardCommand, error) {
+func (sharedHelpersLib) SetEasing(commands []StoryboardCommand, easing any) ([]StoryboardCommand, error) {
 	value, err := sharedHelpersLib{}.Call("command.setEasing", map[string]any{
 		"commands": commands, "easing": easing,
 	})

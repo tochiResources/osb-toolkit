@@ -20,13 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
-from osbtk.models.keyframe.channel2d import Channel2d
-from osbtk.models.color.color4 import Color4
-from osbtk.models.storyboard.mesh_face import MeshFace
 from osbtk.models.storyboard.object2d import Object2d
 from osbtk.models.core.osb_layer import OsbLayer
-from osbtk.models.core.osb_origin import OsbOrigin
-from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,35 +30,16 @@ class Object2dConfigureRequest(BaseModel):
     """
     Update a 2D object's initial state and flags.
     """ # noqa: E501
-    additive: Optional[StrictBool] = Field(default=None, description="Whether the sprite starts additive.")
-    anchor: Optional[Vector2] = Field(default=None, description="The initial anchor offset.")
-    bitmap_size: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The texture size used for scale conversion.", alias="bitmapSize")
-    color: Optional[Color4] = Field(default=None, description="The initial tint color.")
     command_split_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command split threshold for `.osb` export.", alias="commandSplitThreshold")
     dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field processing is disabled.", alias="dofDisabled")
     dof_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active depth-of-field level.", alias="dofLevel")
-    end: Optional[Channel2d] = Field(default=None, description="The line end channel.")
     exclude: Optional[StrictBool] = Field(default=None, description="Whether the object is excluded from output.")
-    faces: Optional[List[MeshFace]] = Field(default=None, description="The mesh faces.")
-    flip_h: Optional[StrictBool] = Field(default=None, description="Whether the object starts horizontally flipped.", alias="flipH")
-    flip_v: Optional[StrictBool] = Field(default=None, description="Whether the object starts vertically flipped.", alias="flipV")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer assignment.")
     lod_disabled: Optional[StrictBool] = Field(default=None, description="Whether level-of-detail processing is disabled.", alias="lodDisabled")
     lod_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active level-of-detail level.", alias="lodLevel")
-    materials: Optional[Dict[str, StrictStr]] = Field(default=None, description="Material name to sprite path.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     object: Optional[Object2d] = Field(default=None, description="The 2D object to update.")
-    opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The initial opacity in `0..=1`.")
-    origin: Optional[OsbOrigin] = Field(default=None, description="The sprite anchor origin.")
-    points: Optional[List[Channel2d]] = Field(default=None, description="The triangle point channels.")
-    position: Optional[Vector2] = Field(default=None, description="The initial position.")
-    rotation: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The initial rotation in radians.")
-    scale: Optional[Vector2] = Field(default=None, description="The initial scale.")
-    start: Optional[Channel2d] = Field(default=None, description="The line start channel.")
-    texture_path: Optional[StrictStr] = Field(default=None, description="The texture path.", alias="texturePath")
-    thickness: Optional[Channel2d] = Field(default=None, description="The line thickness channel.")
-    vertices: Optional[List[Vector2]] = Field(default=None, description="The mesh vertices.")
-    __properties: ClassVar[List[str]] = ["additive", "anchor", "bitmapSize", "color", "commandSplitThreshold", "dofDisabled", "dofLevel", "end", "exclude", "faces", "flipH", "flipV", "layer", "lodDisabled", "lodLevel", "materials", "name", "object", "opacity", "origin", "points", "position", "rotation", "scale", "start", "texturePath", "thickness", "vertices"]
+    __properties: ClassVar[List[str]] = ["commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "layer", "lodDisabled", "lodLevel", "name", "object"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,68 +80,9 @@ class Object2dConfigureRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of anchor
-        if self.anchor:
-            _dict['anchor'] = self.anchor.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
-            _dict['color'] = self.color.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of end
-        if self.end:
-            _dict['end'] = self.end.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in faces (list)
-        _items = []
-        if self.faces:
-            for _item_faces in self.faces:
-                _items.append(_item_faces.to_dict() if _item_faces is not None else None)
-            _dict['faces'] = _items
         # override the default output from pydantic by calling `to_dict()` of object
         if self.object:
             _dict['object'] = self.object.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in points (list)
-        _items = []
-        if self.points:
-            for _item_points in self.points:
-                _items.append(_item_points.to_dict() if _item_points is not None else None)
-            _dict['points'] = _items
-        # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
-            _dict['position'] = self.position.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
-            _dict['scale'] = self.scale.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of start
-        if self.start:
-            _dict['start'] = self.start.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of thickness
-        if self.thickness:
-            _dict['thickness'] = self.thickness.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in vertices (list)
-        _items = []
-        if self.vertices:
-            for _item_vertices in self.vertices:
-                _items.append(_item_vertices.to_dict() if _item_vertices is not None else None)
-            _dict['vertices'] = _items
-        # set to None if additive (nullable) is None
-        # and model_fields_set contains the field
-        if self.additive is None and "additive" in self.model_fields_set:
-            _dict['additive'] = None
-
-        # set to None if anchor (nullable) is None
-        # and model_fields_set contains the field
-        if self.anchor is None and "anchor" in self.model_fields_set:
-            _dict['anchor'] = None
-
-        # set to None if bitmap_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.bitmap_size is None and "bitmap_size" in self.model_fields_set:
-            _dict['bitmapSize'] = None
-
-        # set to None if color (nullable) is None
-        # and model_fields_set contains the field
-        if self.color is None and "color" in self.model_fields_set:
-            _dict['color'] = None
-
         # set to None if command_split_threshold (nullable) is None
         # and model_fields_set contains the field
         if self.command_split_threshold is None and "command_split_threshold" in self.model_fields_set:
@@ -181,25 +98,10 @@ class Object2dConfigureRequest(BaseModel):
         if self.dof_level is None and "dof_level" in self.model_fields_set:
             _dict['dofLevel'] = None
 
-        # set to None if end (nullable) is None
-        # and model_fields_set contains the field
-        if self.end is None and "end" in self.model_fields_set:
-            _dict['end'] = None
-
         # set to None if exclude (nullable) is None
         # and model_fields_set contains the field
         if self.exclude is None and "exclude" in self.model_fields_set:
             _dict['exclude'] = None
-
-        # set to None if flip_h (nullable) is None
-        # and model_fields_set contains the field
-        if self.flip_h is None and "flip_h" in self.model_fields_set:
-            _dict['flipH'] = None
-
-        # set to None if flip_v (nullable) is None
-        # and model_fields_set contains the field
-        if self.flip_v is None and "flip_v" in self.model_fields_set:
-            _dict['flipV'] = None
 
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field
@@ -226,46 +128,6 @@ class Object2dConfigureRequest(BaseModel):
         if self.object is None and "object" in self.model_fields_set:
             _dict['object'] = None
 
-        # set to None if opacity (nullable) is None
-        # and model_fields_set contains the field
-        if self.opacity is None and "opacity" in self.model_fields_set:
-            _dict['opacity'] = None
-
-        # set to None if origin (nullable) is None
-        # and model_fields_set contains the field
-        if self.origin is None and "origin" in self.model_fields_set:
-            _dict['origin'] = None
-
-        # set to None if position (nullable) is None
-        # and model_fields_set contains the field
-        if self.position is None and "position" in self.model_fields_set:
-            _dict['position'] = None
-
-        # set to None if rotation (nullable) is None
-        # and model_fields_set contains the field
-        if self.rotation is None and "rotation" in self.model_fields_set:
-            _dict['rotation'] = None
-
-        # set to None if scale (nullable) is None
-        # and model_fields_set contains the field
-        if self.scale is None and "scale" in self.model_fields_set:
-            _dict['scale'] = None
-
-        # set to None if start (nullable) is None
-        # and model_fields_set contains the field
-        if self.start is None and "start" in self.model_fields_set:
-            _dict['start'] = None
-
-        # set to None if texture_path (nullable) is None
-        # and model_fields_set contains the field
-        if self.texture_path is None and "texture_path" in self.model_fields_set:
-            _dict['texturePath'] = None
-
-        # set to None if thickness (nullable) is None
-        # and model_fields_set contains the field
-        if self.thickness is None and "thickness" in self.model_fields_set:
-            _dict['thickness'] = None
-
         return _dict
 
     @classmethod
@@ -278,34 +140,15 @@ class Object2dConfigureRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "additive": obj.get("additive"),
-            "anchor": Vector2.from_dict(obj["anchor"]) if obj.get("anchor") is not None else None,
-            "bitmapSize": obj.get("bitmapSize"),
-            "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
             "commandSplitThreshold": obj.get("commandSplitThreshold"),
             "dofDisabled": obj.get("dofDisabled"),
             "dofLevel": obj.get("dofLevel"),
-            "end": Channel2d.from_dict(obj["end"]) if obj.get("end") is not None else None,
             "exclude": obj.get("exclude"),
-            "faces": [MeshFace.from_dict(_item) for _item in obj["faces"]] if obj.get("faces") is not None else None,
-            "flipH": obj.get("flipH"),
-            "flipV": obj.get("flipV"),
             "layer": obj.get("layer"),
             "lodDisabled": obj.get("lodDisabled"),
             "lodLevel": obj.get("lodLevel"),
-            "materials": obj.get("materials"),
             "name": obj.get("name"),
-            "object": Object2d.from_dict(obj["object"]) if obj.get("object") is not None else None,
-            "opacity": obj.get("opacity"),
-            "origin": obj.get("origin"),
-            "points": [Channel2d.from_dict(_item) for _item in obj["points"]] if obj.get("points") is not None else None,
-            "position": Vector2.from_dict(obj["position"]) if obj.get("position") is not None else None,
-            "rotation": obj.get("rotation"),
-            "scale": Vector2.from_dict(obj["scale"]) if obj.get("scale") is not None else None,
-            "start": Channel2d.from_dict(obj["start"]) if obj.get("start") is not None else None,
-            "texturePath": obj.get("texturePath"),
-            "thickness": Channel2d.from_dict(obj["thickness"]) if obj.get("thickness") is not None else None,
-            "vertices": [Vector2.from_dict(_item) for _item in obj["vertices"]] if obj.get("vertices") is not None else None
+            "object": Object2d.from_dict(obj["object"]) if obj.get("object") is not None else None
         })
         return _obj
 

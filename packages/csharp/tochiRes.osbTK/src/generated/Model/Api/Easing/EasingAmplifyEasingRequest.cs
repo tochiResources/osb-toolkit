@@ -40,7 +40,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The easing function.</value>
         [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Easing { get; set; }
+        public OsbEasing Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingAmplifyEasingRequest" /> class.
         /// </summary>
@@ -52,7 +52,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="amount">The amplification amount. (required).</param>
         /// <param name="easing">The easing function. (required).</param>
         /// <param name="t">The normalized time. (required).</param>
-        public EasingAmplifyEasingRequest(double amount = default, Easing easing = default, double t = default)
+        public EasingAmplifyEasingRequest(double amount = default, OsbEasing easing = default, double t = default)
         {
             this.Amount = amount;
             this.Easing = easing;

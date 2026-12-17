@@ -89,3 +89,62 @@ export function Box2ToJSONTyped(value?: Box2 | null, ignoreDiscriminator: boolea
     };
 }
 
+
+import { Vector2 as makeVector2 } from './Vector2';
+/** A 2D axis-aligned box with OpenTK-style instance helpers. */
+export type Box2Instance = Box2 & {
+    readonly center: Vector2;
+    readonly size: Vector2;
+    readonly halfSize: Vector2;
+    readonly width: number;
+    readonly height: number;
+    contains(point: Vector2): boolean;
+    intersects(other: Box2): boolean;
+    inflated(amount: Vector2): Box2Instance;
+    translated(offset: Vector2): Box2Instance;
+};
+const __box2Prototype = {
+    get center() { const s = this as unknown as Box2Instance; return makeVector2((s.min.x + s.max.x) * 0.5, (s.min.y + s.max.y) * 0.5); },
+    get size() { const s = this as unknown as Box2Instance; return makeVector2(s.max.x - s.min.x, s.max.y - s.min.y); },
+    get halfSize() { const s = this as unknown as Box2Instance; return makeVector2((s.max.x - s.min.x) * 0.5, (s.max.y - s.min.y) * 0.5); },
+    get width() { const s = this as unknown as Box2Instance; return s.max.x - s.min.x; },
+    get height() { const s = this as unknown as Box2Instance; return s.max.y - s.min.y; },
+    contains(this: Box2Instance, point: Vector2): boolean {
+        return point.x >= this.min.x && point.x <= this.max.x && point.y >= this.min.y && point.y <= this.max.y;
+    },
+    intersects(this: Box2Instance, other: Box2): boolean {
+        return this.min.x <= other.max.x && this.max.x >= other.min.x && this.min.y <= other.max.y && this.max.y >= other.min.y;
+    },
+    inflated(this: Box2Instance, amount: Vector2): Box2Instance {
+        return __createBox2(makeVector2(this.min.x - amount.x, this.min.y - amount.y), makeVector2(this.max.x + amount.x, this.max.y + amount.y));
+    },
+    translated(this: Box2Instance, offset: Vector2): Box2Instance {
+        return __createBox2(makeVector2(this.min.x + offset.x, this.min.y + offset.y), makeVector2(this.max.x + offset.x, this.max.y + offset.y));
+    },
+};
+function __createBox2(min: Vector2, max: Vector2): Box2Instance {
+    const value = Object.create(__box2Prototype) as Box2Instance;
+    value.min = min; value.max = max;
+    return value;
+}
+/** Creates a bounding box from minimum and maximum corners. */
+export function Box2(min: Vector2 = makeVector2(0, 0), max: Vector2 = makeVector2(0, 0)): Box2Instance {
+    return __createBox2(min, max);
+}
+export namespace Box2 {
+    export const Zero: Box2Instance = __createBox2(makeVector2(0, 0), makeVector2(0, 0));
+    export const FromCenterSize = (center: Vector2, size: Vector2): Box2Instance =>
+        __createBox2(
+            makeVector2(center.x - size.x * 0.5, center.y - size.y * 0.5),
+            makeVector2(center.x + size.x * 0.5, center.y + size.y * 0.5)
+        );
+    export const FromPoints = (points: readonly Vector2[]): Box2Instance => {
+        if (points.length === 0) return Zero;
+        let minX = points[0]!.x, minY = points[0]!.y, maxX = points[0]!.x, maxY = points[0]!.y;
+        for (const point of points.slice(1)) {
+            minX = Math.min(minX, point.x); minY = Math.min(minY, point.y);
+            maxX = Math.max(maxX, point.x); maxY = Math.max(maxY, point.y);
+        }
+        return __createBox2(makeVector2(minX, minY), makeVector2(maxX, maxY));
+    };
+}

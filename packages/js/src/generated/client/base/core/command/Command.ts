@@ -1,11 +1,13 @@
 import type { Configuration } from '../../../../runtime';
 import { CommandAPI } from '../../../../api/command/CommandAPI';
-import type { Easing } from '../../../../models/easing/Easing';
+import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { FlattenMode } from '../../../../models/keyframe/FlattenMode';
 import type { StoryboardCommand } from '../../../../models/command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
 import type { CommandAlignCommandsOptions, CommandApplyBezierOptions, CommandApplyEasingOptions, CommandDuplicateCommandsOptions, CommandFilterCommandsOptions, CommandFlattenCommandsOptions, CommandMapCommandsOptions, CommandMergeCommandsOptions, CommandQuantizeCommandsOptions, CommandRandomizeCommandsOptions, CommandRemoveCommandsOptions, CommandReverseCommandsOptions, CommandScaleCommandsOptions, CommandSelectCommandsOptions, CommandSetEasingOptions, CommandShiftCommandsOptions, CommandSplitCommandsOptions, HelperOptions } from '../../../options';
 import { isCommandAlignCommandsOptions, isCommandApplyBezierOptions, isCommandApplyEasingOptions, isCommandDuplicateCommandsOptions, isCommandFilterCommandsOptions, isCommandFlattenCommandsOptions, isCommandMapCommandsOptions, isCommandMergeCommandsOptions, isCommandQuantizeCommandsOptions, isCommandRandomizeCommandsOptions, isCommandRemoveCommandsOptions, isCommandReverseCommandsOptions, isCommandScaleCommandsOptions, isCommandSelectCommandsOptions, isCommandSetEasingOptions, isCommandShiftCommandsOptions, isCommandSplitCommandsOptions, isHelperOptions } from '../../../options';
+import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**
  * The stateless osbClient `Command` base client.
@@ -151,7 +153,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased across the requested spans
      */
-    static async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): Promise<StoryboardCommand[]>;
+    static async applyEasing(commands: StoryboardCommand[], easing: CommandEasing, kind: StoryboardCommandKind): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using the requested easing function.
      *
@@ -162,7 +164,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased across the requested spans
      */
-    static async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): Promise<StoryboardCommand[]>;
+    static async applyEasing(commands: StoryboardCommand[], easing: CommandEasing, kind: StoryboardCommandKind, samples: number | null): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using the requested easing function.
      *
@@ -178,11 +180,11 @@ export abstract class Command {
      *
      * @returns The command list re-eased across the requested spans
      */
-    static async applyEasing(optionsOrCommands?: CommandApplyEasingOptions | StoryboardCommand[], easing?: Easing, kind?: StoryboardCommandKind, samples?: number | null): Promise<StoryboardCommand[]> {
+    static async applyEasing(optionsOrCommands?: CommandApplyEasingOptions | StoryboardCommand[], easing?: CommandEasing, kind?: StoryboardCommandKind, samples?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandApplyEasingOptions = isCommandApplyEasingOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, easing: easing, kind: kind, samples: samples } as CommandApplyEasingOptions);
-        return (await new CommandAPI(this.configuration).applyEasing(options)).value;
+        return (await new CommandAPI(this.configuration).applyEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['applyEasing']>[0])).value;
     }
 
     /**
@@ -791,7 +793,7 @@ export abstract class Command {
      *
      * @returns The command list with the easing updated
      */
-    static async setEasing(commands: StoryboardCommand[], easing: Easing): Promise<StoryboardCommand[]>;
+    static async setEasing(commands: StoryboardCommand[], easing: CommandEasing): Promise<StoryboardCommand[]>;
     /**
      * Set the easing function on every command in the set.
      *
@@ -807,11 +809,11 @@ export abstract class Command {
      *
      * @returns The command list with the easing updated
      */
-    static async setEasing(optionsOrCommands?: CommandSetEasingOptions | StoryboardCommand[], easing?: Easing): Promise<StoryboardCommand[]> {
+    static async setEasing(optionsOrCommands?: CommandSetEasingOptions | StoryboardCommand[], easing?: CommandEasing): Promise<StoryboardCommand[]> {
         const options: CommandSetEasingOptions = isCommandSetEasingOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, easing: easing } as CommandSetEasingOptions);
-        return (await new CommandAPI(this.configuration).setEasing(options)).value;
+        return (await new CommandAPI(this.configuration).setEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['setEasing']>[0])).value;
     }
 
     /**

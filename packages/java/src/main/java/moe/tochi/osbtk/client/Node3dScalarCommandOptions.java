@@ -2,6 +2,8 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -10,13 +12,9 @@ import java.util.Map;
  */
 public final class Node3dScalarCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    public final CubicBezierEasing cubicBezier;
-    /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The ending scalar value.
      */
@@ -35,7 +33,6 @@ public final class Node3dScalarCommandOptions {
     public final Double startTime;
 
     private Node3dScalarCommandOptions(Builder builder) {
-        this.cubicBezier = builder.cubicBezier;
         this.easing = builder.easing;
         this.end = builder.end;
         this.endTime = builder.endTime;
@@ -47,7 +44,6 @@ public final class Node3dScalarCommandOptions {
      * Creates options for `Node3dScalarCommandOptions` with positional values.
      */
     public Node3dScalarCommandOptions() {
-        this.cubicBezier = null;
         this.easing = null;
         this.end = null;
         this.endTime = null;
@@ -58,20 +54,7 @@ public final class Node3dScalarCommandOptions {
     /**
      * Creates options for `Node3dScalarCommandOptions` with positional values.
      */
-    public Node3dScalarCommandOptions(CubicBezierEasing cubicBezier) {
-        this.cubicBezier = cubicBezier;
-        this.easing = null;
-        this.end = null;
-        this.endTime = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node3dScalarCommandOptions` with positional values.
-     */
-    public Node3dScalarCommandOptions(CubicBezierEasing cubicBezier, Easing easing) {
-        this.cubicBezier = cubicBezier;
+    public Node3dScalarCommandOptions(EasingValue easing) {
         this.easing = easing;
         this.end = null;
         this.endTime = null;
@@ -82,44 +65,40 @@ public final class Node3dScalarCommandOptions {
     /**
      * Creates options for `Node3dScalarCommandOptions` with positional values.
      */
-    public Node3dScalarCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end) {
-        this.cubicBezier = cubicBezier;
+    public Node3dScalarCommandOptions(EasingValue easing, Double startTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dScalarCommandOptions` with positional values.
      */
-    public Node3dScalarCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) {
-        this.cubicBezier = cubicBezier;
+    public Node3dScalarCommandOptions(EasingValue easing, Double startTime, Double endTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dScalarCommandOptions` with positional values.
      */
-    public Node3dScalarCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) {
-        this.cubicBezier = cubicBezier;
+    public Node3dScalarCommandOptions(EasingValue easing, Double startTime, Double endTime, Double start) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
         this.start = start;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dScalarCommandOptions` with positional values.
      */
-    public Node3dScalarCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) {
-        this.cubicBezier = cubicBezier;
+    public Node3dScalarCommandOptions(EasingValue easing, Double startTime, Double endTime, Double start, Double end) {
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -140,18 +119,33 @@ public final class Node3dScalarCommandOptions {
      * Builder for {@link Node3dScalarCommandOptions}.
      */
     public static final class Builder {
-        private CubicBezierEasing cubicBezier;
-        private Easing easing;
+        private EasingValue easing;
         private Double end;
         private Double endTime;
         private Double start;
         private Double startTime;
 
         /**
-         * An optional cubic-bezier easing.
+         * The easing function.
          */
-        public Builder cubicBezier(CubicBezierEasing value) {
-            this.cubicBezier = value;
+        public Builder easing(EasingValue value) {
+            this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 
@@ -159,7 +153,7 @@ public final class Node3dScalarCommandOptions {
          * The easing function.
          */
         public Builder easing(Easing value) {
-            this.easing = value;
+            this.easing = new EasingValue(value);
             return this;
         }
 

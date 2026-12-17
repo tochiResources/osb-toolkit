@@ -1,18 +1,14 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Object2dAPI } from '../../../../api/storyboard/Object2dAPI';
-import type { Channel2d } from '../../../../models/keyframe/Channel2d';
 import type { Color4 } from '../../../../models/color/Color4';
-import type { CubicBezierEasing } from '../../../../models/easing/CubicBezierEasing';
-import type { Easing } from '../../../../models/easing/Easing';
-import type { MeshFace } from '../../../../models/storyboard/MeshFace';
+import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { Node2dChild } from '../../../../models/storyboard/Node2dChild';
 import type { Object2d as Object2dModel } from '../../../../models/storyboard/Object2d';
 import type { Object2dInfo } from '../../../../models/storyboard/Object2dInfo';
 import type { Object2dState } from '../../../../models/storyboard/Object2dState';
 import type { OptionalObject2dResult } from '../../../../models/api/storyboard/OptionalObject2dResult';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Scene2d } from '../../../../models/scene/Scene2d';
 import type { Scene3d } from '../../../../models/scene/Scene3d';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
@@ -20,6 +16,8 @@ import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Object2d as Object2dRuntime } from '../../../runtime/storyboard/Object2d';
 import type { Object2dAddChildOptions, Object2dAddChildrenOptions, Object2dColorOptions, Object2dConfigureOptions, Object2dExcludeOptions, Object2dFadeOptions, Object2dRemoveChildOptions, Object2dRemoveChildrenOptions, Object2dStateOptions, Object2dTimeOptions, ParentOptions } from '../../../options';
 import { isObject2dAddChildOptions, isObject2dAddChildrenOptions, isObject2dColorOptions, isObject2dConfigureOptions, isObject2dExcludeOptions, isObject2dFadeOptions, isObject2dRemoveChildOptions, isObject2dRemoveChildrenOptions, isObject2dStateOptions, isObject2dTimeOptions, isParentOptions } from '../../../options';
+import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Object2d` base client.
@@ -169,6 +167,66 @@ export abstract class Object2d implements Disposable {
     }
 
     /**
+     * Sample the 2D object's local X anchor at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2D object's local X anchor at a time.
+     */
+    async anchorXAt(time: number): Promise<number>;
+    /**
+     * Sample the 2D object's local X anchor at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local X anchor at a time.
+     */
+    async anchorXAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the 2D object's local X anchor at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local X anchor at a time.
+     */
+    async anchorXAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Object2dAPI(this.configuration).anchorXAt({ ...options, object: this.value } as Parameters<Object2dAPI['anchorXAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 2D object's local Y anchor at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2D object's local Y anchor at a time.
+     */
+    async anchorYAt(time: number): Promise<number>;
+    /**
+     * Sample the 2D object's local Y anchor at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local Y anchor at a time.
+     */
+    async anchorYAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the 2D object's local Y anchor at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local Y anchor at a time.
+     */
+    async anchorYAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Object2dAPI(this.configuration).anchorYAt({ ...options, object: this.value } as Parameters<Object2dAPI['anchorYAt']>[0])).value;
+    }
+
+    /**
      * Apply a color command to the 2D object and its descendants.
      *
      * @returns Apply a color command to the 2D object and its descendants.
@@ -177,80 +235,66 @@ export abstract class Object2d implements Disposable {
     /**
      * Apply a color command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     *
-     * @returns Apply a color command to the 2D object and its descendants.
-     */
-    async color(color: Color4 | null): Promise<void>;
-    /**
-     * Apply a color command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Apply a color command to the 2D object and its descendants.
-     */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Apply a color command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Apply a color command to the 2D object and its descendants.
      */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async color(easing: CommandEasing): Promise<void>;
     /**
      * Apply a color command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
-     *
-     * @returns Apply a color command to the 2D object and its descendants.
-     */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null): Promise<void>;
-    /**
-     * Apply a color command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Apply a color command to the 2D object and its descendants.
-     */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number): Promise<void>;
-    /**
-     * Apply a color command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     *
-     * @returns Apply a color command to the 2D object and its descendants.
-     */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null): Promise<void>;
-    /**
-     * Apply a color command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Apply a color command to the 2D object and its descendants.
      */
-    async color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null, startTime: number): Promise<void>;
+    async color(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Apply a color command to the 2D object and its descendants.
+     */
+    async color(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     *
+     * @returns Apply a color command to the 2D object and its descendants.
+     */
+    async color(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null): Promise<void>;
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     *
+     * @returns Apply a color command to the 2D object and its descendants.
+     */
+    async color(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null): Promise<void>;
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     *
+     * @returns Apply a color command to the 2D object and its descendants.
+     */
+    async color(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null, color: Color4 | null): Promise<void>;
     /**
      * Apply a color command to the 2D object and its descendants.
      *
@@ -266,11 +310,11 @@ export abstract class Object2d implements Disposable {
      *
      * @returns Apply a color command to the 2D object and its descendants.
      */
-    async color(optionsOrColor?: Object2dColorOptions | Color4 | null, cubicBezier?: CubicBezierEasing | null, easing?: Easing, end?: Color4 | null, endTime?: number, start?: Color4 | null, startTime?: number): Promise<void> {
-        const options: Object2dColorOptions = isObject2dColorOptions(optionsOrColor)
-            ? optionsOrColor
-            : ({ color: optionsOrColor, cubicBezier: cubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Object2dColorOptions);
-        await new Object2dAPI(this.configuration).color({ ...options, object: this.value } as Parameters<Object2dAPI['color']>[0]);
+    async color(optionsOrEasing?: Object2dColorOptions | CommandEasing, startTime?: number, endTime?: number, start?: Color4 | null, end?: Color4 | null, color?: Color4 | null): Promise<void> {
+        const options: Object2dColorOptions = isObject2dColorOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, color: color } as Object2dColorOptions);
+        await new Object2dAPI(this.configuration).color({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['color']>[0]), object: this.value } as Parameters<Object2dAPI['color']>[0]);
     }
 
     /**
@@ -312,80 +356,66 @@ export abstract class Object2d implements Disposable {
     /**
      * Apply a color-HSB command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     *
-     * @returns Apply a color-HSB command to the 2D object and its descendants.
-     */
-    async colorHsb(color: Color4 | null): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Apply a color-HSB command to the 2D object and its descendants.
-     */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Apply a color-HSB command to the 2D object and its descendants.
      */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async colorHsb(easing: CommandEasing): Promise<void>;
     /**
      * Apply a color-HSB command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
-     *
-     * @returns Apply a color-HSB command to the 2D object and its descendants.
-     */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Apply a color-HSB command to the 2D object and its descendants.
-     */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     *
-     * @returns Apply a color-HSB command to the 2D object and its descendants.
-     */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null): Promise<void>;
-    /**
-     * Apply a color-HSB command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Apply a color-HSB command to the 2D object and its descendants.
      */
-    async colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null, startTime: number): Promise<void>;
+    async colorHsb(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Apply a color-HSB command to the 2D object and its descendants.
+     */
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     *
+     * @returns Apply a color-HSB command to the 2D object and its descendants.
+     */
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null): Promise<void>;
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     *
+     * @returns Apply a color-HSB command to the 2D object and its descendants.
+     */
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null): Promise<void>;
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     *
+     * @returns Apply a color-HSB command to the 2D object and its descendants.
+     */
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null, color: Color4 | null): Promise<void>;
     /**
      * Apply a color-HSB command to the 2D object and its descendants.
      *
@@ -401,11 +431,11 @@ export abstract class Object2d implements Disposable {
      *
      * @returns Apply a color-HSB command to the 2D object and its descendants.
      */
-    async colorHsb(optionsOrColor?: Object2dColorOptions | Color4 | null, cubicBezier?: CubicBezierEasing | null, easing?: Easing, end?: Color4 | null, endTime?: number, start?: Color4 | null, startTime?: number): Promise<void> {
-        const options: Object2dColorOptions = isObject2dColorOptions(optionsOrColor)
-            ? optionsOrColor
-            : ({ color: optionsOrColor, cubicBezier: cubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Object2dColorOptions);
-        await new Object2dAPI(this.configuration).colorHsb({ ...options, object: this.value } as Parameters<Object2dAPI['colorHsb']>[0]);
+    async colorHsb(optionsOrEasing?: Object2dColorOptions | CommandEasing, startTime?: number, endTime?: number, start?: Color4 | null, end?: Color4 | null, color?: Color4 | null): Promise<void> {
+        const options: Object2dColorOptions = isObject2dColorOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, color: color } as Object2dColorOptions);
+        await new Object2dAPI(this.configuration).colorHsb({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['colorHsb']>[0]), object: this.value } as Parameters<Object2dAPI['colorHsb']>[0]);
     }
 
     /**
@@ -460,62 +490,62 @@ export abstract class Object2d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D object and its descendants.
      */
-    async fade(easing: Easing): Promise<void>;
+    async fade(easing: CommandEasing): Promise<void>;
     /**
      * Apply an opacity fade command to the 2D object and its descendants.
      *
      * @param easing The easing function.
-     * @param end The opacity at the end.
-     *
-     * @returns Apply an opacity fade command to the 2D object and its descendants.
-     */
-    async fade(easing: Easing, end: number | null): Promise<void>;
-    /**
-     * Apply an opacity fade command to the 2D object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Apply an opacity fade command to the 2D object and its descendants.
-     */
-    async fade(easing: Easing, end: number | null, endTime: number): Promise<void>;
-    /**
-     * Apply an opacity fade command to the 2D object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     *
-     * @returns Apply an opacity fade command to the 2D object and its descendants.
-     */
-    async fade(easing: Easing, end: number | null, endTime: number, opacity: number | null): Promise<void>;
-    /**
-     * Apply an opacity fade command to the 2D object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     * @param start The opacity at the start.
-     *
-     * @returns Apply an opacity fade command to the 2D object and its descendants.
-     */
-    async fade(easing: Easing, end: number | null, endTime: number, opacity: number | null, start: number | null): Promise<void>;
-    /**
-     * Apply an opacity fade command to the 2D object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     * @param start The opacity at the start.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Apply an opacity fade command to the 2D object and its descendants.
      */
-    async fade(easing: Easing, end: number | null, endTime: number, opacity: number | null, start: number | null, startTime: number): Promise<void>;
+    async fade(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Apply an opacity fade command to the 2D object and its descendants.
+     */
+    async fade(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     *
+     * @returns Apply an opacity fade command to the 2D object and its descendants.
+     */
+    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number | null): Promise<void>;
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     *
+     * @returns Apply an opacity fade command to the 2D object and its descendants.
+     */
+    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number | null, end: number | null): Promise<void>;
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     * @param opacity A constant opacity value.
+     *
+     * @returns Apply an opacity fade command to the 2D object and its descendants.
+     */
+    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number | null, end: number | null, opacity: number | null): Promise<void>;
     /**
      * Apply an opacity fade command to the 2D object and its descendants.
      *
@@ -531,11 +561,11 @@ export abstract class Object2d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D object and its descendants.
      */
-    async fade(optionsOrEasing?: Object2dFadeOptions | Easing, end?: number | null, endTime?: number, opacity?: number | null, start?: number | null, startTime?: number): Promise<void> {
+    async fade(optionsOrEasing?: Object2dFadeOptions | CommandEasing, startTime?: number, endTime?: number, start?: number | null, end?: number | null, opacity?: number | null): Promise<void> {
         const options: Object2dFadeOptions = isObject2dFadeOptions(optionsOrEasing)
             ? optionsOrEasing
-            : ({ easing: optionsOrEasing, end: end, endTime: endTime, opacity: opacity, start: start, startTime: startTime } as Object2dFadeOptions);
-        await new Object2dAPI(this.configuration).fade({ ...options, object: this.value } as Parameters<Object2dAPI['fade']>[0]);
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, opacity: opacity } as Object2dFadeOptions);
+        await new Object2dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['fade']>[0]), object: this.value } as Parameters<Object2dAPI['fade']>[0]);
     }
 
     /**
@@ -683,6 +713,66 @@ export abstract class Object2d implements Disposable {
     }
 
     /**
+     * Sample the 2D object's local X position at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2D object's local X position at a time.
+     */
+    async positionXAt(time: number): Promise<number>;
+    /**
+     * Sample the 2D object's local X position at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local X position at a time.
+     */
+    async positionXAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the 2D object's local X position at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local X position at a time.
+     */
+    async positionXAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Object2dAPI(this.configuration).positionXAt({ ...options, object: this.value } as Parameters<Object2dAPI['positionXAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 2D object's local Y position at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2D object's local Y position at a time.
+     */
+    async positionYAt(time: number): Promise<number>;
+    /**
+     * Sample the 2D object's local Y position at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local Y position at a time.
+     */
+    async positionYAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the 2D object's local Y position at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local Y position at a time.
+     */
+    async positionYAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Object2dAPI(this.configuration).positionYAt({ ...options, object: this.value } as Parameters<Object2dAPI['positionYAt']>[0])).value;
+    }
+
+    /**
      * Remove a child by index from a 2D parent object and return the updated object.
      *
      * @param index The zero-based child index.
@@ -775,6 +865,66 @@ export abstract class Object2d implements Disposable {
     }
 
     /**
+     * Sample the 2D object's local X rotation at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2D object's local X rotation at a time.
+     */
+    async rotationXAt(time: number): Promise<number>;
+    /**
+     * Sample the 2D object's local X rotation at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local X rotation at a time.
+     */
+    async rotationXAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the 2D object's local X rotation at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local X rotation at a time.
+     */
+    async rotationXAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Object2dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Object2dAPI['rotationXAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 2D object's local Y rotation at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2D object's local Y rotation at a time.
+     */
+    async rotationYAt(time: number): Promise<number>;
+    /**
+     * Sample the 2D object's local Y rotation at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local Y rotation at a time.
+     */
+    async rotationYAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the 2D object's local Y rotation at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local Y rotation at a time.
+     */
+    async rotationYAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Object2dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Object2dAPI['rotationYAt']>[0])).value;
+    }
+
+    /**
      * Sample the 2D object's local scale at a time.
      *
      * @param time The sample time in milliseconds.
@@ -805,6 +955,66 @@ export abstract class Object2d implements Disposable {
     }
 
     /**
+     * Sample the 2D object's local X scale at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2D object's local X scale at a time.
+     */
+    async scaleXAt(time: number): Promise<number>;
+    /**
+     * Sample the 2D object's local X scale at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local X scale at a time.
+     */
+    async scaleXAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the 2D object's local X scale at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local X scale at a time.
+     */
+    async scaleXAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Object2dAPI(this.configuration).scaleXAt({ ...options, object: this.value } as Parameters<Object2dAPI['scaleXAt']>[0])).value;
+    }
+
+    /**
+     * Sample the 2D object's local Y scale at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2D object's local Y scale at a time.
+     */
+    async scaleYAt(time: number): Promise<number>;
+    /**
+     * Sample the 2D object's local Y scale at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local Y scale at a time.
+     */
+    async scaleYAt(options: Object2dTimeOptions): Promise<number>;
+    /**
+     * Sample the 2D object's local Y scale at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2D object's local Y scale at a time.
+     */
+    async scaleYAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Object2dAPI(this.configuration).scaleYAt({ ...options, object: this.value } as Parameters<Object2dAPI['scaleYAt']>[0])).value;
+    }
+
+    /**
      * Set whether the 2D object is excluded from output.
      *
      * @param exclude Whether the object is excluded from output.
@@ -832,601 +1042,6 @@ export abstract class Object2d implements Disposable {
             ? optionsOrExclude
             : ({ exclude: optionsOrExclude } as Object2dExcludeOptions);
         await new Object2dAPI(this.configuration).setExclude({ ...options, object: this.value } as Parameters<Object2dAPI['setExclude']>[0]);
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[]): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[]): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     * @param vertices The mesh vertices.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null, vertices: Vector2[]): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param options Update a 2D object's initial state and flags.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(options: Object2dConfigureOptions): Promise<Object2dInfo>;
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param options Update a 2D object's initial state and flags.
-     *
-     * @returns Update the 2D object's initial state and return its information.
-     */
-    async setInitialState(optionsOrAdditive?: Object2dConfigureOptions | boolean | null, anchor?: Vector2 | null, bitmapSize?: number[] | null, color?: Color4 | null, commandSplitThreshold?: number | null, dofDisabled?: boolean | null, dofLevel?: number | null, end?: Channel2d | null, exclude?: boolean | null, faces?: MeshFace[], flipH?: boolean | null, flipV?: boolean | null, layer?: OsbLayer | null, lodDisabled?: boolean | null, lodLevel?: number | null, materials?: unknown, name?: string | null, opacity?: number | null, origin?: OsbOrigin | null, points?: Channel2d[], position?: Vector2 | null, rotation?: number | null, scale?: Vector2 | null, start?: Channel2d | null, texturePath?: string | null, thickness?: Channel2d | null, vertices?: Vector2[]): Promise<Object2dInfo> {
-        const options: Object2dConfigureOptions = isObject2dConfigureOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, anchor: anchor, bitmapSize: bitmapSize, color: color, commandSplitThreshold: commandSplitThreshold, dofDisabled: dofDisabled, dofLevel: dofLevel, end: end, exclude: exclude, faces: faces, flipH: flipH, flipV: flipV, layer: layer, lodDisabled: lodDisabled, lodLevel: lodLevel, materials: materials, name: name, opacity: opacity, origin: origin, points: points, position: position, rotation: rotation, scale: scale, start: start, texturePath: texturePath, thickness: thickness, vertices: vertices } as Object2dConfigureOptions);
-        return new Object2dAPI(this.configuration).setInitialState({ ...options, object: this.value } as Parameters<Object2dAPI['setInitialState']>[0]);
     }
 
     /**

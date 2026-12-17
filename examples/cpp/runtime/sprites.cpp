@@ -19,7 +19,7 @@ std::string color_json(osbtk::sdk::Color4 color) {
 }
 
 void scalar_command(Sprite& sprite, osbtk::sdk::CommandRequestKind kind, double start, double end,
-                    const std::string& easing, double from, double to) {
+                    osbtk::sdk::OsbEasing easing, double from, double to) {
     CommandOptions command;
     command.kind = kind;
     command.start_time = start;
@@ -31,7 +31,7 @@ void scalar_command(Sprite& sprite, osbtk::sdk::CommandRequestKind kind, double 
 }
 
 void vector_command(Sprite& sprite, osbtk::sdk::CommandRequestKind kind, double start, double end,
-                    const std::string& easing, osbtk::sdk::Vector2 from,
+                    osbtk::sdk::OsbEasing easing, osbtk::sdk::Vector2 from,
                     osbtk::sdk::Vector2 to) {
     CommandOptions command;
     command.kind = kind;
@@ -49,7 +49,7 @@ void color_command(Sprite& sprite, osbtk::sdk::CommandRequestKind kind, double t
     command.kind = kind;
     command.start_time = time;
     command.end_time = time;
-    command.easing = "None";
+    command.easing = osbtk::sdk::OsbEasing::None;
     command.start = osbtk::sdk::CommandValue::from_color(value);
     command.end = osbtk::sdk::CommandValue::from_color(value);
     sprite.command(command);
@@ -57,7 +57,7 @@ void color_command(Sprite& sprite, osbtk::sdk::CommandRequestKind kind, double t
 
 void parameter_command(Sprite& sprite, osbtk::sdk::CommandRequestKind kind,
                        const std::string& parameter, double start, double end,
-                       const std::string& easing) {
+                       osbtk::sdk::OsbEasing easing) {
     CommandOptions command;
     command.kind = kind;
     command.parameter = parameter;
@@ -85,7 +85,7 @@ int main() {
                 sprite_options.position = osbtk::sdk::Vector2{320.0, 240.0};
                 Sprite sprite = foreground.create_sprite(sprite_options);
 
-                vector_command(sprite, osbtk::sdk::CommandRequestKind::Move, 0.0, 1000.0, "OutQuad", {0.0, 0.0}, {100.0, 0.0});
+                vector_command(sprite, osbtk::sdk::CommandRequestKind::Move, 0.0, 1000.0, osbtk::sdk::OsbEasing::OutQuad, {0.0, 0.0}, {100.0, 0.0});
                 // Custom cubic-bezier fade via the raw runtime request.
                 sb.native().exec(
                     "Sprite.command",
@@ -93,26 +93,26 @@ int main() {
                         ",\"sprite\":" + std::to_string(sprite.sprite()) +
                         ",\"startTime\":0,\"endTime\":1000,\"easing\":\"None\",\"start\":0,"
                         "\"end\":1,\"cubicBezier\":[0.42,0,0.58,1]}");
-                vector_command(sprite, osbtk::sdk::CommandRequestKind::Move, 0.0, 1000.0, "OutQuad", {0.0, 0.0}, {200.0, 0.0});
-                scalar_command(sprite, osbtk::sdk::CommandRequestKind::MoveX, 0.0, 0.0, "None", 10.0, 10.0);
-                scalar_command(sprite, osbtk::sdk::CommandRequestKind::MoveY, 0.0, 0.0, "None", 20.0, 20.0);
-                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Scale, 0.0, 0.0, "None", 1.2, 1.2);
-                vector_command(sprite, osbtk::sdk::CommandRequestKind::ScaleVec, 0.0, 1000.0, "None", {1.0, 1.0}, {2.0, 2.0});
-                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Rotate, 0.0, 0.0, "None", 0.5, 0.5);
-                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Fade, 0.0, 0.0, "None", 1.0, 1.0);
+                vector_command(sprite, osbtk::sdk::CommandRequestKind::Move, 0.0, 1000.0, osbtk::sdk::OsbEasing::OutQuad, {0.0, 0.0}, {200.0, 0.0});
+                scalar_command(sprite, osbtk::sdk::CommandRequestKind::MoveX, 0.0, 0.0, osbtk::sdk::OsbEasing::None, 10.0, 10.0);
+                scalar_command(sprite, osbtk::sdk::CommandRequestKind::MoveY, 0.0, 0.0, osbtk::sdk::OsbEasing::None, 20.0, 20.0);
+                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Scale, 0.0, 0.0, osbtk::sdk::OsbEasing::None, 1.2, 1.2);
+                vector_command(sprite, osbtk::sdk::CommandRequestKind::ScaleVec, 0.0, 1000.0, osbtk::sdk::OsbEasing::None, {1.0, 1.0}, {2.0, 2.0});
+                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Rotate, 0.0, 0.0, osbtk::sdk::OsbEasing::None, 0.5, 0.5);
+                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Fade, 0.0, 0.0, osbtk::sdk::OsbEasing::None, 1.0, 1.0);
                 color_command(sprite, osbtk::sdk::CommandRequestKind::Color, 0.0, osbtk::sdk::Color4{1.0, 1.0, 1.0, 1.0});
                 color_command(sprite, osbtk::sdk::CommandRequestKind::ColorHsb, 0.0, osbtk::sdk::Color4{1.0, 0.0, 0.0, 1.0});
-                vector_command(sprite, osbtk::sdk::CommandRequestKind::Anchor, 0.0, 0.0, "None", {10.0, 10.0}, {10.0, 10.0});
-                parameter_command(sprite, osbtk::sdk::CommandRequestKind::Additive, "Additive", 0.0, 500.0, "None");
-                parameter_command(sprite, osbtk::sdk::CommandRequestKind::FlipH, "FlipHorizontal", 0.0, 500.0, "None");
-                parameter_command(sprite, osbtk::sdk::CommandRequestKind::FlipV, "FlipVertical", 0.0, 500.0, "None");
-                parameter_command(sprite, osbtk::sdk::CommandRequestKind::Parameter, "Additive", 0.0, 500.0, "None");
+                vector_command(sprite, osbtk::sdk::CommandRequestKind::Anchor, 0.0, 0.0, osbtk::sdk::OsbEasing::None, {10.0, 10.0}, {10.0, 10.0});
+                parameter_command(sprite, osbtk::sdk::CommandRequestKind::Additive, "Additive", 0.0, 500.0, osbtk::sdk::OsbEasing::None);
+                parameter_command(sprite, osbtk::sdk::CommandRequestKind::FlipH, "FlipHorizontal", 0.0, 500.0, osbtk::sdk::OsbEasing::None);
+                parameter_command(sprite, osbtk::sdk::CommandRequestKind::FlipV, "FlipVertical", 0.0, 500.0, osbtk::sdk::OsbEasing::None);
+                parameter_command(sprite, osbtk::sdk::CommandRequestKind::Parameter, "Additive", 0.0, 500.0, osbtk::sdk::OsbEasing::None);
 
                 osbtk::osb_client::StartLoopGroupOptions loop;
                 loop.start_time = 1000.0;
                 loop.count = 2.0;
                 sprite.start_loop_group(loop);
-                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Fade, 0.0, 0.0, "None", 0.0, 1.0);
+                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Fade, 0.0, 0.0, osbtk::sdk::OsbEasing::None, 0.0, 1.0);
                 sprite.end_group();
 
                 osbtk::osb_client::StartTriggerGroupOptions trigger;
@@ -121,7 +121,7 @@ int main() {
                 trigger.end_time = 2000.0;
                 trigger.group = 1;
                 sprite.start_trigger_group(trigger);
-                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Fade, 0.0, 0.0, "None", 0.0, 1.0);
+                scalar_command(sprite, osbtk::sdk::CommandRequestKind::Fade, 0.0, 0.0, osbtk::sdk::OsbEasing::None, 0.0, 1.0);
                 sprite.end_group();
 
                 const osbtk::sdk::SpriteState state =
@@ -169,7 +169,7 @@ int main() {
                     "Sprite.stateAt", "{\"layer\":" + std::to_string(sprite.layer()) +
                                           ",\"sprite\":" + std::to_string(sprite.sprite()) +
                                           ",\"time\":0}");
-                vector_command(sprite, osbtk::sdk::CommandRequestKind::Anchor, 0.0, 0.0, "None", zero.anchor, zero.anchor);
+                vector_command(sprite, osbtk::sdk::CommandRequestKind::Anchor, 0.0, 0.0, osbtk::sdk::OsbEasing::None, zero.anchor, zero.anchor);
 
                 examples::print_field("state", state.position);
                 examples::print_field("info", sprite_info.at("name").string());

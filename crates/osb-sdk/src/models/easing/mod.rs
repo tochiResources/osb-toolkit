@@ -4,3 +4,7 @@ mod easing;
 pub use self::easing::Easing;
 mod easing_segment;
 pub use self::easing_segment::EasingSegment;
+mod easing_value;
+pub use self::easing_value::EasingValue;
+mod osb_easing;
+pub use self::osb_easing::OsbEasing;

@@ -14,6 +14,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"math"
 )
 
 // checks if the Matrix4 type satisfies the MappedNullable interface at compile time
@@ -154,4 +155,163 @@ func (v NullableMatrix4) MarshalJSON() ([]byte, error) {
 func (v *NullableMatrix4) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
+}
+
+var (
+	Matrix4Identity = Matrix4{M: []float64{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}}
+	Matrix4Zero     = Matrix4{M: make([]float64, 16)}
+)
+
+func NewMatrix4Identity() *Matrix4 {
+	m := append([]float64(nil), Matrix4Identity.M...)
+	return &Matrix4{M: m}
+}
+func Matrix4Translation(translation Vector3) Matrix4 {
+	m := append([]float64(nil), Matrix4Identity.M...)
+	m[12], m[13], m[14] = translation.X, translation.Y, translation.Z
+	return Matrix4{M: m}
+}
+func Matrix4Scale(scale Vector3) Matrix4 {
+	m := append([]float64(nil), Matrix4Identity.M...)
+	m[0], m[5], m[10] = scale.X, scale.Y, scale.Z
+	return Matrix4{M: m}
+}
+func Matrix4RotationX(angle float64) Matrix4 {
+	s, c := math.Sin(angle), math.Cos(angle)
+	m := append([]float64(nil), Matrix4Identity.M...)
+	m[5], m[6], m[9], m[10] = c, s, -s, c
+	return Matrix4{M: m}
+}
+func Matrix4RotationY(angle float64) Matrix4 {
+	s, c := math.Sin(angle), math.Cos(angle)
+	m := append([]float64(nil), Matrix4Identity.M...)
+	m[0], m[2], m[8], m[10] = c, -s, s, c
+	return Matrix4{M: m}
+}
+func Matrix4RotationZ(angle float64) Matrix4 {
+	s, c := math.Sin(angle), math.Cos(angle)
+	m := append([]float64(nil), Matrix4Identity.M...)
+	m[0], m[1], m[4], m[5] = c, s, -s, c
+	return Matrix4{M: m}
+}
+func Matrix4FromEulerXyz(x, y, z float64) Matrix4 {
+	return Matrix4RotationZ(z).Multiply(Matrix4RotationY(y)).Multiply(Matrix4RotationX(x))
+}
+func Matrix4FromQuaternion(q Quaternion) Matrix4 {
+	q = q.Normalized()
+	xx, yy, zz := q.X*q.X, q.Y*q.Y, q.Z*q.Z
+	xy, xz, yz := q.X*q.Y, q.X*q.Z, q.Y*q.Z
+	wx, wy, wz := q.W*q.X, q.W*q.Y, q.W*q.Z
+	return Matrix4{M: []float64{
+		1 - 2*(yy+zz), 2 * (xy + wz), 2 * (xz - wy), 0,
+		2 * (xy - wz), 1 - 2*(xx+zz), 2 * (yz + wx), 0,
+		2 * (xz + wy), 2 * (yz - wx), 1 - 2*(xx+yy), 0,
+		0, 0, 0, 1,
+	}}
+}
+func Matrix4LookAt(eye, target, up Vector3) Matrix4 {
+	forward := target.Subtract(eye).Normalized()
+	side := forward.Cross(up).Normalized()
+	up2 := side.Cross(forward)
+	return Matrix4{M: []float64{
+		side.X, up2.X, -forward.X, 0,
+		side.Y, up2.Y, -forward.Y, 0,
+		side.Z, up2.Z, -forward.Z, 0,
+		-side.Dot(eye), -up2.Dot(eye), forward.Dot(eye), 1,
+	}}
+}
+func Matrix4Perspective(fovY, aspect, near, far float64) Matrix4 {
+	f := 1 / math.Tan(fovY*0.5)
+	span := 1 / (near - far)
+	m := make([]float64, 16)
+	m[0] = f / aspect
+	m[5] = f
+	m[10] = (near + far) * span
+	m[11] = -1
+	m[14] = 2 * near * far * span
+	return Matrix4{M: m}
+}
+func Matrix4Orthographic(left, right, bottom, top, near, far float64) Matrix4 {
+	m := make([]float64, 16)
+	m[0] = 2 / (right - left)
+	m[5] = 2 / (top - bottom)
+	m[10] = -2 / (far - near)
+	m[12] = -(right + left) / (right - left)
+	m[13] = -(top + bottom) / (top - bottom)
+	m[14] = -(far + near) / (far - near)
+	m[15] = 1
+	return Matrix4{M: m}
+}
+func (m Matrix4) at(col, row int) float64 {
+	index := col*4 + row
+	if index < 0 || index >= len(m.M) {
+		return 0
+	}
+	return m.M[index]
+}
+func (m Matrix4) Multiply(other Matrix4) Matrix4 {
+	out := make([]float64, 16)
+	for col := 0; col < 4; col++ {
+		for row := 0; row < 4; row++ {
+			for k := 0; k < 4; k++ {
+				out[col*4+row] += m.at(k, row) * other.at(col, k)
+			}
+		}
+	}
+	return Matrix4{M: out}
+}
+func (m Matrix4) Transform(value Vector4) Vector4 {
+	return Vector4{
+		X: m.at(0, 0)*value.X + m.at(1, 0)*value.Y + m.at(2, 0)*value.Z + m.at(3, 0)*value.W,
+		Y: m.at(0, 1)*value.X + m.at(1, 1)*value.Y + m.at(2, 1)*value.Z + m.at(3, 1)*value.W,
+		Z: m.at(0, 2)*value.X + m.at(1, 2)*value.Y + m.at(2, 2)*value.Z + m.at(3, 2)*value.W,
+		W: m.at(0, 3)*value.X + m.at(1, 3)*value.Y + m.at(2, 3)*value.Z + m.at(3, 3)*value.W,
+	}
+}
+func (m Matrix4) TransformPoint(value Vector3) Vector3 {
+	clip := m.Transform(Vector4{X: value.X, Y: value.Y, Z: value.Z, W: 1})
+	if math.Abs(clip.W) < 1e-12 {
+		return Vector3{X: clip.X, Y: clip.Y, Z: clip.Z}
+	}
+	return Vector3{X: clip.X / clip.W, Y: clip.Y / clip.W, Z: clip.Z / clip.W}
+}
+func Matrix4TransformPoint(matrix Matrix4, value Vector3) Vector3 {
+	return matrix.TransformPoint(value)
+}
+func (m Matrix4) Transpose() Matrix4 {
+	out := make([]float64, 16)
+	for col := 0; col < 4; col++ {
+		for row := 0; row < 4; row++ {
+			out[col*4+row] = m.at(row, col)
+		}
+	}
+	return Matrix4{M: out}
+}
+func (m Matrix4) Determinant() float64 {
+	minor := func(row, col int) float64 {
+		values := make([]float64, 0, 9)
+		for r := 0; r < 4; r++ {
+			if r == row {
+				continue
+			}
+			for c := 0; c < 4; c++ {
+				if c == col {
+					continue
+				}
+				values = append(values, m.at(c, r))
+			}
+		}
+		return values[0]*(values[4]*values[8]-values[5]*values[7]) -
+			values[1]*(values[3]*values[8]-values[5]*values[6]) +
+			values[2]*(values[3]*values[7]-values[4]*values[6])
+	}
+	det := 0.0
+	for col := 0; col < 4; col++ {
+		sign := 1.0
+		if col%2 != 0 {
+			sign = -1.0
+		}
+		det += sign * m.at(col, 0) * minor(0, col)
+	}
+	return det
 }

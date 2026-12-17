@@ -76,19 +76,52 @@ An active-state query for a 2D object.
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
 
+### `anchorXAt`
+
+Sample the 2D object's local X anchor at a time.
+
+```ts
+anchorXAt(time: number): number
+anchorXAt(options: Object2dTimeOptions): number
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `anchorYAt`
+
+Sample the 2D object's local Y anchor at a time.
+
+```ts
+anchorYAt(time: number): number
+anchorYAt(options: Object2dTimeOptions): number
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
 ### `color`
 
 Apply a color command to the 2D object and its descendants.
 
 ```ts
 color(): void
-color(color: Color4 | null): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null, startTime: number): void
+color(easing: EasingValue): void
+color(easing: EasingValue, startTime: number): void
+color(easing: EasingValue, startTime: number, endTime: number): void
+color(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null): void
+color(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null): void
+color(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null, color: Color4 | null): void
 color(options: Object2dColorOptions): void
 ```
 
@@ -98,13 +131,12 @@ A 2D object color mutation request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `color` | `Color4 | null` | no | A constant color value. |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Color4 | null` | no | The color at the end. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Color4 | null` | no | The color at the start. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Color4 | null` | no | The color at the end. |
+| `color` | `Color4 | null` | no | A constant color value. |
 
 ### `colorAt`
 
@@ -129,13 +161,12 @@ Apply a color-HSB command to the 2D object and its descendants.
 
 ```ts
 colorHsb(): void
-colorHsb(color: Color4 | null): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null, startTime: number): void
+colorHsb(easing: EasingValue): void
+colorHsb(easing: EasingValue, startTime: number): void
+colorHsb(easing: EasingValue, startTime: number, endTime: number): void
+colorHsb(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null): void
+colorHsb(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null): void
+colorHsb(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null, color: Color4 | null): void
 colorHsb(options: Object2dColorOptions): void
 ```
 
@@ -145,13 +176,12 @@ A 2D object color mutation request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `color` | `Color4 | null` | no | A constant color value. |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Color4 | null` | no | The color at the end. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Color4 | null` | no | The color at the start. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Color4 | null` | no | The color at the end. |
+| `color` | `Color4 | null` | no | A constant color value. |
 
 ### `colorHsbAt`
 
@@ -176,33 +206,14 @@ Configure the 2D object's state, flags and children and return its information.
 
 ```ts
 configure(): Object2dInfo
-configure(additive: boolean | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[]): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[]): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null): Object2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null, vertices: Vector2[]): Object2dInfo
+configure(commandSplitThreshold: number | null): Object2dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null): Object2dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Object2dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null): Object2dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null): Object2dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Object2dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Object2dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null): Object2dInfo
 configure(options: Object2dConfigureOptions): Object2dInfo
 ```
 
@@ -212,33 +223,14 @@ Update a 2D object's initial state and flags.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `additive` | `boolean | null` | no | Whether the sprite starts additive. |
-| `anchor` | `Vector2 | null` | no | The initial anchor offset. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `color` | `Color4 | null` | no | The initial tint color. |
 | `commandSplitThreshold` | `number | null` | no | The command split threshold for `.osb` export. |
 | `dofDisabled` | `boolean | null` | no | Whether depth-of-field processing is disabled. |
 | `dofLevel` | `number | null` | no | The active depth-of-field level. |
-| `end` | `Channel2d | null` | no | The line end channel. |
 | `exclude` | `boolean | null` | no | Whether the object is excluded from output. |
-| `faces` | `MeshFace[]` | no | The mesh faces. |
-| `flipH` | `boolean | null` | no | Whether the object starts horizontally flipped. |
-| `flipV` | `boolean | null` | no | Whether the object starts vertically flipped. |
 | `layer` | `OsbLayer | null` | no | The osu! layer assignment. |
 | `lodDisabled` | `boolean | null` | no | Whether level-of-detail processing is disabled. |
 | `lodLevel` | `number | null` | no | The active level-of-detail level. |
-| `materials` | `unknown` | no | Material name to sprite path. |
 | `name` | `string | null` | no | A label for debugging. |
-| `opacity` | `number | null` | no | The initial opacity in `0..=1`. |
-| `origin` | `OsbOrigin | null` | no | The sprite anchor origin. |
-| `points` | `Channel2d[]` | no | The triangle point channels. |
-| `position` | `Vector2 | null` | no | The initial position. |
-| `rotation` | `number | null` | no | The initial rotation in radians. |
-| `scale` | `Vector2 | null` | no | The initial scale. |
-| `start` | `Channel2d | null` | no | The line start channel. |
-| `texturePath` | `string | null` | no | The texture path. |
-| `thickness` | `Channel2d | null` | no | The line thickness channel. |
-| `vertices` | `Vector2[]` | no | The mesh vertices. |
 
 ### `fade`
 
@@ -246,12 +238,12 @@ Apply an opacity fade command to the 2D object and its descendants.
 
 ```ts
 fade(): void
-fade(easing: Easing): void
-fade(easing: Easing, end: number | null): void
-fade(easing: Easing, end: number | null, endTime: number): void
-fade(easing: Easing, end: number | null, endTime: number, opacity: number | null): void
-fade(easing: Easing, end: number | null, endTime: number, opacity: number | null, start: number | null): void
-fade(easing: Easing, end: number | null, endTime: number, opacity: number | null, start: number | null, startTime: number): void
+fade(easing: EasingValue): void
+fade(easing: EasingValue, startTime: number): void
+fade(easing: EasingValue, startTime: number, endTime: number): void
+fade(easing: EasingValue, startTime: number, endTime: number, start: number | null): void
+fade(easing: EasingValue, startTime: number, endTime: number, start: number | null, end: number | null): void
+fade(easing: EasingValue, startTime: number, endTime: number, start: number | null, end: number | null, opacity: number | null): void
 fade(options: Object2dFadeOptions): void
 ```
 
@@ -261,12 +253,12 @@ A 2D object fade-opacity mutation request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number | null` | no | The opacity at the end. |
-| `endTime` | `number` | no | The command end time in milliseconds. |
-| `opacity` | `number | null` | no | A constant opacity value. |
-| `start` | `number | null` | no | The opacity at the start. |
+| `easing` | `EasingValue` | no | The easing function. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number | null` | no | The opacity at the start. |
+| `end` | `number | null` | no | The opacity at the end. |
+| `opacity` | `number | null` | no | A constant opacity value. |
 
 ### `info`
 
@@ -347,6 +339,40 @@ An active-state query for a 2D object.
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
 
+### `positionXAt`
+
+Sample the 2D object's local X position at a time.
+
+```ts
+positionXAt(time: number): number
+positionXAt(options: Object2dTimeOptions): number
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `positionYAt`
+
+Sample the 2D object's local Y position at a time.
+
+```ts
+positionYAt(time: number): number
+positionYAt(options: Object2dTimeOptions): number
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
 ### `removeChild`
 
 Remove a child by index from a 2D parent object and return the updated object.
@@ -398,6 +424,40 @@ An active-state query for a 2D object.
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
 
+### `rotationXAt`
+
+Sample the 2D object's local X rotation at a time.
+
+```ts
+rotationXAt(time: number): number
+rotationXAt(options: Object2dTimeOptions): number
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `rotationYAt`
+
+Sample the 2D object's local Y rotation at a time.
+
+```ts
+rotationYAt(time: number): number
+rotationYAt(options: Object2dTimeOptions): number
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
 ### `scaleAt`
 
 Sample the 2D object's local scale at a time.
@@ -405,6 +465,40 @@ Sample the 2D object's local scale at a time.
 ```ts
 scaleAt(time: number): Vector2
 scaleAt(options: Object2dTimeOptions): Vector2
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `scaleXAt`
+
+Sample the 2D object's local X scale at a time.
+
+```ts
+scaleXAt(time: number): number
+scaleXAt(options: Object2dTimeOptions): number
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `scaleYAt`
+
+Sample the 2D object's local Y scale at a time.
+
+```ts
+scaleYAt(time: number): number
+scaleYAt(options: Object2dTimeOptions): number
 ```
 
 **Options — `Object2dTimeOptions`**
@@ -431,76 +525,6 @@ A 2D object exclusion mutation request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `exclude` | `boolean` | yes | Whether the object is excluded from output. |
-
-### `setInitialState`
-
-Update the 2D object's initial state and return its information.
-
-```ts
-setInitialState(): Object2dInfo
-setInitialState(additive: boolean | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[]): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[]): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null): Object2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null, vertices: Vector2[]): Object2dInfo
-setInitialState(options: Object2dConfigureOptions): Object2dInfo
-```
-
-**Options — `Object2dConfigureOptions`**
-
-Update a 2D object's initial state and flags.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `additive` | `boolean | null` | no | Whether the sprite starts additive. |
-| `anchor` | `Vector2 | null` | no | The initial anchor offset. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `color` | `Color4 | null` | no | The initial tint color. |
-| `commandSplitThreshold` | `number | null` | no | The command split threshold for `.osb` export. |
-| `dofDisabled` | `boolean | null` | no | Whether depth-of-field processing is disabled. |
-| `dofLevel` | `number | null` | no | The active depth-of-field level. |
-| `end` | `Channel2d | null` | no | The line end channel. |
-| `exclude` | `boolean | null` | no | Whether the object is excluded from output. |
-| `faces` | `MeshFace[]` | no | The mesh faces. |
-| `flipH` | `boolean | null` | no | Whether the object starts horizontally flipped. |
-| `flipV` | `boolean | null` | no | Whether the object starts vertically flipped. |
-| `layer` | `OsbLayer | null` | no | The osu! layer assignment. |
-| `lodDisabled` | `boolean | null` | no | Whether level-of-detail processing is disabled. |
-| `lodLevel` | `number | null` | no | The active level-of-detail level. |
-| `materials` | `unknown` | no | Material name to sprite path. |
-| `name` | `string | null` | no | A label for debugging. |
-| `opacity` | `number | null` | no | The initial opacity in `0..=1`. |
-| `origin` | `OsbOrigin | null` | no | The sprite anchor origin. |
-| `points` | `Channel2d[]` | no | The triangle point channels. |
-| `position` | `Vector2 | null` | no | The initial position. |
-| `rotation` | `number | null` | no | The initial rotation in radians. |
-| `scale` | `Vector2 | null` | no | The initial scale. |
-| `start` | `Channel2d | null` | no | The line start channel. |
-| `texturePath` | `string | null` | no | The texture path. |
-| `thickness` | `Channel2d | null` | no | The line thickness channel. |
-| `vertices` | `Vector2[]` | no | The mesh vertices. |
 
 ### `timeRange`
 

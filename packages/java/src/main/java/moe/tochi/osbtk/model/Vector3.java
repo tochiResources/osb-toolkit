@@ -140,6 +140,66 @@ public class Vector3 {
 
 
 
+  public static final Vector3 ZERO = new Vector3(0.0, 0.0, 0.0);
+  public static final Vector3 Zero = ZERO;
+  public static final Vector3 ONE = new Vector3(1.0, 1.0, 1.0);
+  public static final Vector3 One = ONE;
+  public static final Vector3 UNIT_X = new Vector3(1.0, 0.0, 0.0);
+  public static final Vector3 UnitX = UNIT_X;
+  public static final Vector3 UNIT_Y = new Vector3(0.0, 1.0, 0.0);
+  public static final Vector3 UnitY = UNIT_Y;
+  public static final Vector3 UNIT_Z = new Vector3(0.0, 0.0, 1.0);
+  public static final Vector3 UnitZ = UNIT_Z;
+
+  public Vector3(Double value) { this(value, value, value); }
+
+  public static Vector3 zero() { return new Vector3(0.0, 0.0, 0.0); }
+  public static Vector3 one() { return new Vector3(1.0, 1.0, 1.0); }
+  public static Vector3 unitX() { return new Vector3(1.0, 0.0, 0.0); }
+  public static Vector3 unitY() { return new Vector3(0.0, 1.0, 0.0); }
+  public static Vector3 unitZ() { return new Vector3(0.0, 0.0, 1.0); }
+  public static Vector3 fromScalar(double value) { return new Vector3(value, value, value); }
+  public double length() { return Math.sqrt(getX() * getX() + getY() * getY() + getZ() * getZ()); }
+  public double lengthSquared() { return getX() * getX() + getY() * getY() + getZ() * getZ(); }
+  public Vector3 add(Vector3 other) { return new Vector3(getX() + other.getX(), getY() + other.getY(), getZ() + other.getZ()); }
+  public Vector3 subtract(Vector3 other) { return new Vector3(getX() - other.getX(), getY() - other.getY(), getZ() - other.getZ()); }
+  public Vector3 multiply(double factor) { return new Vector3(getX() * factor, getY() * factor, getZ() * factor); }
+  public Vector3 divide(double factor) { return new Vector3(getX() / factor, getY() / factor, getZ() / factor); }
+  public double dot(Vector3 other) { return getX() * other.getX() + getY() * other.getY() + getZ() * other.getZ(); }
+  public Vector3 cross(Vector3 other) {
+    return new Vector3(
+        getY() * other.getZ() - getZ() * other.getY(),
+        getZ() * other.getX() - getX() * other.getZ(),
+        getX() * other.getY() - getY() * other.getX());
+  }
+  public double distance(Vector3 other) { return subtract(other).length(); }
+  public Vector3 lerp(Vector3 other, double amount) {
+    return new Vector3(
+        getX() + (other.getX() - getX()) * amount,
+        getY() + (other.getY() - getY()) * amount,
+        getZ() + (other.getZ() - getZ()) * amount);
+  }
+  public Vector3 normalized() {
+    double length = length();
+    return length == 0.0 ? new Vector3(getX(), getY(), getZ()) : divide(length);
+  }
+  public void normalize() {
+    Vector3 value = normalized();
+    setX(value.getX());
+    setY(value.getY());
+    setZ(value.getZ());
+  }
+  public Vector2 xy() { return new Vector2(getX(), getY()); }
+  public static Vector3 add(Vector3 a, Vector3 b) { return a.add(b); }
+  public static Vector3 subtract(Vector3 a, Vector3 b) { return a.subtract(b); }
+  public static Vector3 multiply(Vector3 a, double factor) { return a.multiply(factor); }
+  public static Vector3 divide(Vector3 a, double factor) { return a.divide(factor); }
+  public static double dot(Vector3 a, Vector3 b) { return a.dot(b); }
+  public static Vector3 cross(Vector3 a, Vector3 b) { return a.cross(b); }
+  public static double distance(Vector3 a, Vector3 b) { return a.distance(b); }
+  public static Vector3 lerp(Vector3 a, Vector3 b, double amount) { return a.lerp(b, amount); }
+  public static Vector3 normalize(Vector3 a) { return a.normalized(); }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {

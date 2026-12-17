@@ -76,9 +76,9 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d scene&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="scene2dConfigureRequest"></param>
         /// <returns>Scene2dInfo</returns>
-        Scene2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest);
+        Scene2dInfo Configure(Scene2dConfigureRequest scene2dConfigureRequest);
 
         /// <summary>
         /// Configure the 2d scene&#39;s state and return its information.
@@ -87,7 +87,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d scene&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="scene2dConfigureRequest"></param>
         /// <returns>ApiResponse of Scene2dInfo</returns>
         /// <summary>
         /// Create an animation object in the 2d scene.
@@ -530,26 +530,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene2dStateRequest"></param>
         /// <returns>ApiResponse of Vector2Result</returns>
         /// <summary>
-        /// Update the 2d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d scene&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>Scene2dInfo</returns>
-        Scene2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest);
-
-        /// <summary>
-        /// Update the 2d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d scene&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>ApiResponse of Scene2dInfo</returns>
-        /// <summary>
         /// Sample the 2d scene&#39;s state at a time.
         /// </summary>
         /// <remarks>
@@ -729,10 +709,10 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d scene&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="scene2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Scene2dInfo</returns>
-        System.Threading.Tasks.Task<Scene2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Scene2dInfo> ConfigureAsync(Scene2dConfigureRequest scene2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Configure the 2d scene&#39;s state and return its information.
@@ -741,7 +721,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d scene&#39;s state and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="scene2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene2dInfo)</returns>
         /// <summary>
@@ -1228,28 +1208,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene2dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2Result)</returns>
-        /// <summary>
-        /// Update the 2d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d scene&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene2dInfo</returns>
-        System.Threading.Tasks.Task<Scene2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Update the 2d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d scene&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene2dInfo)</returns>
         /// <summary>
         /// Sample the 2d scene&#39;s state at a time.
         /// </summary>
@@ -1833,11 +1791,11 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d scene&#39;s state and return its information. Configure the 2d scene&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="scene2dConfigureRequest"></param>
         /// <returns>Scene2dInfo</returns>
-        public Scene2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest)
+        public Scene2dInfo Configure(Scene2dConfigureRequest scene2dConfigureRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> localVarResponse = _ConfigureWithHttpInfo(object2dConfigureRequest);
+            tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> localVarResponse = _ConfigureWithHttpInfo(scene2dConfigureRequest);
             return localVarResponse.Data;
         }
 
@@ -1845,13 +1803,13 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d scene&#39;s state and return its information. Configure the 2d scene&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="scene2dConfigureRequest"></param>
         /// <returns>ApiResponse of Scene2dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> _ConfigureWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> _ConfigureWithHttpInfo(Scene2dConfigureRequest scene2dConfigureRequest)
         {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Scene2dAPI->Configure");
+            // verify the required parameter 'scene2dConfigureRequest' is set
+            if (scene2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dConfigureRequest' when calling Scene2dAPI->Configure");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1870,7 +1828,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object2dConfigureRequest;
+            localVarRequestOptions.Data = scene2dConfigureRequest;
 
 
             // make the HTTP request
@@ -1889,12 +1847,12 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d scene&#39;s state and return its information. Configure the 2d scene&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="scene2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Scene2dInfo</returns>
-        public async System.Threading.Tasks.Task<Scene2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Scene2dInfo> ConfigureAsync(Scene2dConfigureRequest scene2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(scene2dConfigureRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1902,14 +1860,14 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d scene&#39;s state and return its information. Configure the 2d scene&#39;s state and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="scene2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene2dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2dInfo>> _ConfigureWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2dInfo>> _ConfigureWithHttpInfoAsync(Scene2dConfigureRequest scene2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Scene2dAPI->Configure");
+            // verify the required parameter 'scene2dConfigureRequest' is set
+            if (scene2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dConfigureRequest' when calling Scene2dAPI->Configure");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1930,7 +1888,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object2dConfigureRequest;
+            localVarRequestOptions.Data = scene2dConfigureRequest;
 
 
             // make the HTTP request
@@ -4514,123 +4472,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2d scene&#39;s initial state and return its information. Update the 2d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>Scene2dInfo</returns>
-        public Scene2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> localVarResponse = _SetInitialStateWithHttpInfo(object2dConfigureRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2d scene&#39;s initial state and return its information. Update the 2d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>ApiResponse of Scene2dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> _SetInitialStateWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
-        {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Scene2dAPI->SetInitialState");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object2dConfigureRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Scene2dInfo>("/runtime/Scene2d.setInitialState", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2d scene&#39;s initial state and return its information. Update the 2d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene2dInfo</returns>
-        public async System.Threading.Tasks.Task<Scene2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInfo> localVarResponse = await _SetInitialStateWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2d scene&#39;s initial state and return its information. Update the 2d scene&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene2dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2dInfo>> _SetInitialStateWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Scene2dAPI->SetInitialState");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object2dConfigureRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2dInfo>("/runtime/Scene2d.setInitialState", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

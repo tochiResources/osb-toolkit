@@ -46,12 +46,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="b">Blue channel. (required).</param>
         /// <param name="g">Green channel. (required).</param>
         /// <param name="r">Red channel. (required).</param>
-        public Color4(double a = default, double b = default, double g = default, double r = default)
+        public Color4(double r = default, double g = default, double b = default, double a = default)
         {
-            this.A = a;
-            this.B = b;
-            this.G = g;
             this.R = r;
+            this.G = g;
+            this.B = b;
+            this.A = a;
         }
 
         /// <summary>
@@ -118,4 +118,80 @@ namespace tochiRes.osbTK.Model
         }
     }
 
+}
+
+
+namespace tochiRes.osbTK.Model
+{
+    /// <summary>Provides OpenTK-style helpers for <c>Color4</c>.</summary>
+    public partial class Color4
+    {
+        /// <summary>The <c>Color4.White</c> value.</summary>
+        public static readonly Color4 White = new(1.0, 1.0, 1.0, 1.0);
+        /// <summary>The <c>Color4.Black</c> value.</summary>
+        public static readonly Color4 Black = new(0.0, 0.0, 0.0, 1.0);
+        /// <summary>The <c>Color4.Transparent</c> value.</summary>
+        public static readonly Color4 Transparent = new(1.0, 1.0, 1.0, 0.0);
+        /// <summary>The <c>Color4.Red</c> value.</summary>
+        public static readonly Color4 Red = new(1.0, 0.0, 0.0, 1.0);
+        /// <summary>The <c>Color4.Green</c> value.</summary>
+        public static readonly Color4 Green = new(0.0, 1.0, 0.0, 1.0);
+        /// <summary>The <c>Color4.Blue</c> value.</summary>
+        public static readonly Color4 Blue = new(0.0, 0.0, 1.0, 1.0);
+        /// <summary>The <c>Color4.Yellow</c> value.</summary>
+        public static readonly Color4 Yellow = new(1.0, 1.0, 0.0, 1.0);
+        /// <summary>The <c>Color4.Cyan</c> value.</summary>
+        public static readonly Color4 Cyan = new(0.0, 1.0, 1.0, 1.0);
+        /// <summary>The <c>Color4.Magenta</c> value.</summary>
+        public static readonly Color4 Magenta = new(1.0, 0.0, 1.0, 1.0);
+        /// <summary>The <c>Color4.Gray</c> value.</summary>
+        public static readonly Color4 Gray = new(0.5, 0.5, 0.5, 1.0);
+
+        /// <summary>Initializes a new <c>Color4</c> instance.</summary>
+        public Color4(double r, double g, double b) : this(r, g, b, 1.0) { }
+        /// <summary>Initializes a new <c>Color4</c> instance.</summary>
+        public Color4(Color4 other) : this(other.R, other.G, other.B, other.A) { }
+        /// <summary>Creates a color from red, green and blue components.</summary>
+        public static Color4 FromRgb(double r, double g, double b) => new(r, g, b, 1.0);
+        /// <summary>Creates a color from 8-bit red, green, blue and alpha components.</summary>
+        public static Color4 FromRgba8(int r, int g, int b, int a = 255) =>
+            new(r / 255.0, g / 255.0, b / 255.0, a / 255.0);
+        /// <summary>Provides a value member.</summary>
+        public (int R, int G, int B, int A) ToRgba8() => (
+            (int)System.Math.Round(System.Math.Clamp(R, 0.0, 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Clamp(G, 0.0, 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Clamp(B, 0.0, 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Clamp(A, 0.0, 1.0) * 255.0));
+        /// <summary>Creates a color from hue, saturation, value and alpha.</summary>
+        public static Color4 FromHsv(double hue, double saturation, double value, double alpha = 1.0)
+        {
+            if (saturation == 0.0) return new Color4(value, value, value, alpha);
+            double h = ((hue % 1.0 + 1.0) % 1.0) * 6.0;
+            int i = (int)System.Math.Floor(h);
+            double f = h - i, p = value * (1.0 - saturation), q = value * (1.0 - saturation * f), t = value * (1.0 - saturation * (1.0 - f));
+            return (i % 6) switch
+            {
+                0 => new Color4(value, t, p, alpha),
+                1 => new Color4(q, value, p, alpha),
+                2 => new Color4(p, value, t, alpha),
+                3 => new Color4(p, q, value, alpha),
+                4 => new Color4(t, p, value, alpha),
+                _ => new Color4(value, p, q, alpha),
+            };
+        }
+        /// <summary>Creates a color from hue, saturation, brightness and alpha.</summary>
+        public static Color4 FromHsb(double hue, double saturation, double brightness, double alpha = 1.0) => FromHsv(hue, saturation, brightness, alpha);
+        /// <summary>Interpolates between two values.</summary>
+        public static Color4 Lerp(Color4 a, Color4 b, double amount) => a.Lerp(b, amount);
+        /// <summary>Interpolates between two values.</summary>
+        public Color4 Lerp(Color4 other, double amount) => new(
+            R + (other.R - R) * amount,
+            G + (other.G - G) * amount,
+            B + (other.B - B) * amount,
+            A + (other.A - A) * amount);
+        /// <summary>Returns whether this value equals another object.</summary>
+        public override bool Equals(object obj) => obj is Color4 other && R.Equals(other.R) && G.Equals(other.G) && B.Equals(other.B) && A.Equals(other.A);
+        /// <summary>Returns a hash code for this value.</summary>
+        public override int GetHashCode() => System.HashCode.Combine(R, G, B, A);
+    }
 }

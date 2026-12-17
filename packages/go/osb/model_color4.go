@@ -14,6 +14,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"math"
 )
 
 // checks if the Color4 type satisfies the MappedNullable interface at compile time
@@ -37,12 +38,12 @@ type _Color4 Color4
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewColor4(a float64, b float64, g float64, r float64) *Color4 {
+func NewColor4(r float64, g float64, b float64, a float64) *Color4 {
 	this := Color4{}
-	this.A = a
-	this.B = b
-	this.G = g
 	this.R = r
+	this.G = g
+	this.B = b
+	this.A = a
 	return &this
 }
 
@@ -241,4 +242,68 @@ func (v NullableColor4) MarshalJSON() ([]byte, error) {
 func (v *NullableColor4) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
+}
+
+var (
+	Color4White       = Color4{R: 1, G: 1, B: 1, A: 1}
+	Color4Black       = Color4{R: 0, G: 0, B: 0, A: 1}
+	Color4Transparent = Color4{R: 1, G: 1, B: 1, A: 0}
+	Color4Red         = Color4{R: 1, G: 0, B: 0, A: 1}
+	Color4Green       = Color4{R: 0, G: 1, B: 0, A: 1}
+	Color4Blue        = Color4{R: 0, G: 0, B: 1, A: 1}
+	Color4Yellow      = Color4{R: 1, G: 1, B: 0, A: 1}
+	Color4Cyan        = Color4{R: 0, G: 1, B: 1, A: 1}
+	Color4Magenta     = Color4{R: 1, G: 0, B: 1, A: 1}
+	Color4Gray        = Color4{R: 0.5, G: 0.5, B: 0.5, A: 1}
+)
+
+func Color4FromRgb(r, g, b float64) Color4 { return Color4{R: r, G: g, B: b, A: 1} }
+func Color4FromRgba8(r, g, b, a int) Color4 {
+	return Color4{R: float64(r) / 255, G: float64(g) / 255, B: float64(b) / 255, A: float64(a) / 255}
+}
+func (c Color4) ToRgba8() [4]int {
+	return [4]int{
+		int(math.Round(math.Min(math.Max(c.R, 0), 1) * 255)),
+		int(math.Round(math.Min(math.Max(c.G, 0), 1) * 255)),
+		int(math.Round(math.Min(math.Max(c.B, 0), 1) * 255)),
+		int(math.Round(math.Min(math.Max(c.A, 0), 1) * 255)),
+	}
+}
+func Color4FromHsv(hue, saturation, value, alpha float64) Color4 {
+	if saturation == 0 {
+		return Color4{R: value, G: value, B: value, A: alpha}
+	}
+	h := (math.Mod(math.Mod(hue, 1)+1, 1)) * 6
+	i := math.Floor(h)
+	f := h - i
+	p := value * (1 - saturation)
+	q := value * (1 - saturation*f)
+	t := value * (1 - saturation*(1-f))
+	var r, g, b float64
+	switch int(i) % 6 {
+	case 0:
+		r, g, b = value, t, p
+	case 1:
+		r, g, b = q, value, p
+	case 2:
+		r, g, b = p, value, t
+	case 3:
+		r, g, b = p, q, value
+	case 4:
+		r, g, b = t, p, value
+	default:
+		r, g, b = value, p, q
+	}
+	return Color4{R: r, G: g, B: b, A: alpha}
+}
+func Color4FromHsb(hue, saturation, brightness, alpha float64) Color4 {
+	return Color4FromHsv(hue, saturation, brightness, alpha)
+}
+func (c Color4) Lerp(other Color4, amount float64) Color4 {
+	return Color4{
+		R: c.R + (other.R-c.R)*amount,
+		G: c.G + (other.G-c.G)*amount,
+		B: c.B + (other.B-c.B)*amount,
+		A: c.A + (other.A-c.A)*amount,
+	}
 }

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../../easing/OsbEasing';
 
 /**
  * An FFT request against a `.wav` file.
@@ -34,7 +34,7 @@ export interface FftRequest {
     /**
      * The easing applied across the bins.
      */
-    easing?: Easing | null;
+    easing?: OsbEasing | null;
     /**
      * Number of raw FFT floating-point values (default 1024).
      */
@@ -96,7 +96,7 @@ export function FftRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     return {
         
         'cutoff': json['cutoff'] === undefined ? undefined : json['cutoff'] === null ? null : json['cutoff'],
-        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : EasingFromJSON(json['easing']),
+        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromJSON(json['easing']),
         'floatingPointValues': json['floatingPointValues'] === undefined ? undefined : json['floatingPointValues'] === null ? null : json['floatingPointValues'],
         'frequencyCutoff': json['frequencyCutoff'] === undefined ? undefined : json['frequencyCutoff'] === null ? null : json['frequencyCutoff'],
         'lengthMultiplier': json['lengthMultiplier'] === undefined ? undefined : json['lengthMultiplier'] === null ? null : json['lengthMultiplier'],
@@ -126,7 +126,7 @@ export function FftRequestToJSONTyped(value?: FftRequest | null, ignoreDiscrimin
     return {
         
         'cutoff': value['cutoff'],
-        'easing': EasingToJSON(value['easing']),
+        'easing': OsbEasingToJSON(value['easing']),
         'floatingPointValues': value['floatingPointValues'],
         'frequencyCutoff': value['frequencyCutoff'],
         'lengthMultiplier': value['lengthMultiplier'],

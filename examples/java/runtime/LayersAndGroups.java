@@ -7,7 +7,7 @@ import moe.tochi.osbtk.client.runtime.Animation;
 import moe.tochi.osbtk.client.runtime.Group;
 import moe.tochi.osbtk.client.runtime.Layer;
 import moe.tochi.osbtk.client.runtime.Sprite;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -45,7 +45,7 @@ public final class LayersAndGroups {
                     SpriteInfo animationInfo = animation.info();
                     Sprite animationSprite =
                             sb.sprite(animationInfo.getLayer(), animationInfo.getSprite());
-                    animationSprite.fade(Easing.NONE, 0.0, 1000.0, 0.0, 1.0);
+                    animationSprite.fade(OsbEasing.NONE, 0.0, 1000.0, 0.0, 1.0);
                     foreground.createSample("audio/hit.wav", 500.0, 80.0);
 
                     SpritesResult sprites = foreground.sprites();

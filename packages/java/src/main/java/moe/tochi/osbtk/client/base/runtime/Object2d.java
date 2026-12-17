@@ -5,11 +5,8 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Object2dAPI;
-import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Color4;
-import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
-import moe.tochi.osbtk.model.MeshFace;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.Node2dChild;
 import moe.tochi.osbtk.model.Object2dAddChildRequest;
 import moe.tochi.osbtk.model.Object2dAddChildrenRequest;
@@ -27,7 +24,6 @@ import moe.tochi.osbtk.model.Object2dTimeRangeRequest;
 import moe.tochi.osbtk.model.Object2dTimeRequest;
 import moe.tochi.osbtk.model.OptionalObject2dResult;
 import moe.tochi.osbtk.model.OsbLayer;
-import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.ParentRequest;
 import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.Scene3d;
@@ -265,6 +261,54 @@ public abstract class Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the 2D object's local X anchor at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2D object's local X anchor at a time.
+     */
+    public double anchorXAt(Double time) throws ApiException {
+        return anchorXAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2D object's local X anchor at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2D object's local X anchor at a time.
+     */
+    public double anchorXAt(Object2dTimeOptions options) throws ApiException {
+        return api.anchorXAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the 2D object's local Y anchor at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2D object's local Y anchor at a time.
+     */
+    public double anchorYAt(Double time) throws ApiException {
+        return anchorYAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2D object's local Y anchor at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2D object's local Y anchor at a time.
+     */
+    public double anchorYAt(Object2dTimeOptions options) throws ApiException {
+        return api.anchorYAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Apply a color command to the 2D object and its descendants.
      */
     public void color() throws ApiException {
@@ -274,85 +318,208 @@ public abstract class Object2d implements AutoCloseable {
     /**
      * Apply a color command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     */
-    public void color(Color4 color) throws ApiException {
-        color(Object2dColorOptions.builder().color(color).build());
-    }
-
-    /**
-     * Apply a color command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     */
-    public void color(Color4 color, CubicBezierEasing cubicBezier) throws ApiException {
-        color(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).build());
-    }
-
-    /**
-     * Apply a color command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void color(Color4 color, CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        color(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).build());
+    public void color(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).build());
     }
 
     /**
      * Apply a color command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
      */
-    public void color(Color4 color, CubicBezierEasing cubicBezier, Easing easing, Color4 end) throws ApiException {
-        color(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).build());
     }
 
     /**
      * Apply a color command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
      */
-    public void color(Color4 color, CubicBezierEasing cubicBezier, Easing easing, Color4 end, Double endTime) throws ApiException {
-        color(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    public void color(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).build());
     }
 
     /**
      * Apply a color command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     */
-    public void color(Color4 color, CubicBezierEasing cubicBezier, Easing easing, Color4 end, Double endTime, Color4 start) throws ApiException {
-        color(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply a color command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
      * @param startTime The command start time in milliseconds.
      */
-    public void color(Color4 color, CubicBezierEasing cubicBezier, Easing easing, Color4 end, Double endTime, Color4 start, Double startTime) throws ApiException {
-        color(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     */
+    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     */
+    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     */
+    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     */
+    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     */
+    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     */
+    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     */
+    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     */
+    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     */
+    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
+        color(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
     }
 
     /**
@@ -363,7 +530,6 @@ public abstract class Object2d implements AutoCloseable {
     public void color(Object2dColorOptions options) throws ApiException {
         api.color(new Object2dColorRequest()
             .color(options.color)
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -406,85 +572,208 @@ public abstract class Object2d implements AutoCloseable {
     /**
      * Apply a color-HSB command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     */
-    public void colorHsb(Color4 color) throws ApiException {
-        colorHsb(Object2dColorOptions.builder().color(color).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     */
-    public void colorHsb(Color4 color, CubicBezierEasing cubicBezier) throws ApiException {
-        colorHsb(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void colorHsb(Color4 color, CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        colorHsb(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).build());
+    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).build());
     }
 
     /**
      * Apply a color-HSB command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
      */
-    public void colorHsb(Color4 color, CubicBezierEasing cubicBezier, Easing easing, Color4 end) throws ApiException {
-        colorHsb(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).build());
     }
 
     /**
      * Apply a color-HSB command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
      */
-    public void colorHsb(Color4 color, CubicBezierEasing cubicBezier, Easing easing, Color4 end, Double endTime) throws ApiException {
-        colorHsb(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
+    public void colorHsb(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).build());
     }
 
     /**
      * Apply a color-HSB command to the 2D object and its descendants.
      *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     */
-    public void colorHsb(Color4 color, CubicBezierEasing cubicBezier, Easing easing, Color4 end, Double endTime, Color4 start) throws ApiException {
-        colorHsb(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D object and its descendants.
-     *
-     * @param color A constant color value.
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The color at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
      * @param startTime The command start time in milliseconds.
      */
-    public void colorHsb(Color4 color, CubicBezierEasing cubicBezier, Easing easing, Color4 end, Double endTime, Color4 start, Double startTime) throws ApiException {
-        colorHsb(Object2dColorOptions.builder().color(color).cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The color at the start.
+     * @param end The color at the end.
+     * @param color A constant color value.
+     */
+    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
+        colorHsb(Object2dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
     }
 
     /**
@@ -495,7 +784,6 @@ public abstract class Object2d implements AutoCloseable {
     public void colorHsb(Object2dColorOptions options) throws ApiException {
         api.colorHsb(new Object2dColorRequest()
             .color(options.color)
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -537,34 +825,15 @@ public abstract class Object2d implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Object2dInfo configure(Object2dConfigureOptions options) throws ApiException {
         return api.configure(new Object2dConfigureRequest()
-            .additive(options.additive)
-            .anchor(options.anchor)
-            .bitmapSize(options.bitmapSize)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
-            .end(options.end)
             .exclude(options.exclude)
-            .faces(options.faces)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
-            .materials(options.materials)
             .name(options.name)
-            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
-            .origin(options.origin)
-            .points(options.points)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale)
-            .start(options.start)
-            .texturePath(options.texturePath)
-            .thickness(options.thickness)
-            .vertices(options.vertices));
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value)));
     }
 
     /**
@@ -579,7 +848,7 @@ public abstract class Object2d implements AutoCloseable {
      *
      * @param easing The easing function.
      */
-    public void fade(Easing easing) throws ApiException {
+    public void fade(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
         fade(Object2dFadeOptions.builder().easing(easing).build());
     }
 
@@ -587,60 +856,198 @@ public abstract class Object2d implements AutoCloseable {
      * Apply an opacity fade command to the 2D object and its descendants.
      *
      * @param easing The easing function.
-     * @param end The opacity at the end.
      */
-    public void fade(Easing easing, Double end) throws ApiException {
-        fade(Object2dFadeOptions.builder().easing(easing).end(end).build());
+    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).build());
     }
 
     /**
      * Apply an opacity fade command to the 2D object and its descendants.
      *
      * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
      */
-    public void fade(Easing easing, Double end, Double endTime) throws ApiException {
-        fade(Object2dFadeOptions.builder().easing(easing).end(end).endTime(endTime).build());
+    public void fade(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).build());
     }
 
     /**
      * Apply an opacity fade command to the 2D object and its descendants.
      *
      * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     */
-    public void fade(Easing easing, Double end, Double endTime, Double opacity) throws ApiException {
-        fade(Object2dFadeOptions.builder().easing(easing).end(end).endTime(endTime).opacity(opacity).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     * @param start The opacity at the start.
-     */
-    public void fade(Easing easing, Double end, Double endTime, Double opacity, Double start) throws ApiException {
-        fade(Object2dFadeOptions.builder().easing(easing).end(end).endTime(endTime).opacity(opacity).start(start).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param end The opacity at the end.
-     * @param endTime The command end time in milliseconds.
-     * @param opacity A constant opacity value.
-     * @param start The opacity at the start.
      * @param startTime The command start time in milliseconds.
      */
-    public void fade(Easing easing, Double end, Double endTime, Double opacity, Double start, Double startTime) throws ApiException {
-        fade(Object2dFadeOptions.builder().easing(easing).end(end).endTime(endTime).opacity(opacity).start(start).startTime(startTime).build());
+    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     */
+    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     */
+    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     */
+    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     */
+    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     */
+    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     */
+    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     * @param opacity A constant opacity value.
+     */
+    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end, Double opacity) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).opacity(opacity).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     * @param opacity A constant opacity value.
+     */
+    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end, Double opacity) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).opacity(opacity).build());
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The opacity at the start.
+     * @param end The opacity at the end.
+     * @param opacity A constant opacity value.
+     */
+    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end, Double opacity) throws ApiException {
+        fade(Object2dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).opacity(opacity).build());
     }
 
     /**
@@ -789,6 +1196,54 @@ public abstract class Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the 2D object's local X position at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2D object's local X position at a time.
+     */
+    public double positionXAt(Double time) throws ApiException {
+        return positionXAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2D object's local X position at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2D object's local X position at a time.
+     */
+    public double positionXAt(Object2dTimeOptions options) throws ApiException {
+        return api.positionXAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the 2D object's local Y position at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2D object's local Y position at a time.
+     */
+    public double positionYAt(Double time) throws ApiException {
+        return positionYAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2D object's local Y position at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2D object's local Y position at a time.
+     */
+    public double positionYAt(Object2dTimeOptions options) throws ApiException {
+        return api.positionYAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Remove a child by index from a 2D parent object and return the updated object.
      *
      * @param index The zero-based child index.
@@ -861,6 +1316,54 @@ public abstract class Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the 2D object's local X rotation at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2D object's local X rotation at a time.
+     */
+    public double rotationXAt(Double time) throws ApiException {
+        return rotationXAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2D object's local X rotation at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2D object's local X rotation at a time.
+     */
+    public double rotationXAt(Object2dTimeOptions options) throws ApiException {
+        return api.rotationXAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the 2D object's local Y rotation at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2D object's local Y rotation at a time.
+     */
+    public double rotationYAt(Double time) throws ApiException {
+        return rotationYAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2D object's local Y rotation at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2D object's local Y rotation at a time.
+     */
+    public double rotationYAt(Object2dTimeOptions options) throws ApiException {
+        return api.rotationYAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Sample the 2D object's local scale at a time.
      *
      * @param time The sample time in milliseconds.
@@ -885,6 +1388,54 @@ public abstract class Object2d implements AutoCloseable {
     }
 
     /**
+     * Sample the 2D object's local X scale at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2D object's local X scale at a time.
+     */
+    public double scaleXAt(Double time) throws ApiException {
+        return scaleXAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2D object's local X scale at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2D object's local X scale at a time.
+     */
+    public double scaleXAt(Object2dTimeOptions options) throws ApiException {
+        return api.scaleXAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Sample the 2D object's local Y scale at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2D object's local Y scale at a time.
+     */
+    public double scaleYAt(Double time) throws ApiException {
+        return scaleYAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2D object's local Y scale at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2D object's local Y scale at a time.
+     */
+    public double scaleYAt(Object2dTimeOptions options) throws ApiException {
+        return api.scaleYAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
+    }
+
+    /**
      * Set whether the 2D object is excluded from output.
      *
      * @param exclude Whether the object is excluded from output.
@@ -902,702 +1453,6 @@ public abstract class Object2d implements AutoCloseable {
         api.setExclude(new Object2dExcludeRequest()
             .exclude(options.exclude)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value)));
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState() throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale, Channel2d start) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).start(start).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale, Channel2d start, String texturePath) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).start(start).texturePath(texturePath).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale, Channel2d start, String texturePath, Channel2d thickness) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).start(start).texturePath(texturePath).thickness(thickness).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     * @param vertices The mesh vertices.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale, Channel2d start, String texturePath, Channel2d thickness, List<Vector2> vertices) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).start(start).texturePath(texturePath).thickness(thickness).vertices(vertices).build());
-    }
-
-    /**
-     * Update the 2D object's initial state and return its information.
-     *
-     * @param options Update a 2D object's initial state and flags.
-     *
-     * @return Update the 2D object's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Object2dInfo setInitialState(Object2dConfigureOptions options) throws ApiException {
-        return api.setInitialState(new Object2dConfigureRequest()
-            .additive(options.additive)
-            .anchor(options.anchor)
-            .bitmapSize(options.bitmapSize)
-            .color(options.color)
-            .commandSplitThreshold(options.commandSplitThreshold)
-            .dofDisabled(options.dofDisabled)
-            .dofLevel(options.dofLevel)
-            .end(options.end)
-            .exclude(options.exclude)
-            .faces(options.faces)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
-            .layer(options.layer)
-            .lodDisabled(options.lodDisabled)
-            .lodLevel(options.lodLevel)
-            .materials(options.materials)
-            .name(options.name)
-            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
-            .origin(options.origin)
-            .points(options.points)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale)
-            .start(options.start)
-            .texturePath(options.texturePath)
-            .thickness(options.thickness)
-            .vertices(options.vertices));
     }
 
     /**

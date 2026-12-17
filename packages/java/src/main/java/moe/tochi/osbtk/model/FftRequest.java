@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -61,7 +61,7 @@ public class FftRequest {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nullable
-  private Easing easing;
+  private OsbEasing easing;
 
   public static final String SERIALIZED_NAME_FLOATING_POINT_VALUES = "floatingPointValues";
   @SerializedName(SERIALIZED_NAME_FLOATING_POINT_VALUES)
@@ -134,7 +134,7 @@ public class FftRequest {
   }
 
 
-  public FftRequest easing(@javax.annotation.Nullable Easing easing) {
+  public FftRequest easing(@javax.annotation.Nullable OsbEasing easing) {
     this.easing = easing;
     return this;
   }
@@ -144,11 +144,11 @@ public class FftRequest {
    * @return easing
    */
   @javax.annotation.Nullable
-  public Easing getEasing() {
+  public OsbEasing getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nullable Easing easing) {
+  public void setEasing(@javax.annotation.Nullable OsbEasing easing) {
     this.easing = easing;
   }
 
@@ -414,7 +414,7 @@ public class FftRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `easing`
       if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {
-        Easing.validateJsonElement(jsonObj.get("easing"));
+        OsbEasing.validateJsonElement(jsonObj.get("easing"));
       }
       if (!jsonObj.get("path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));

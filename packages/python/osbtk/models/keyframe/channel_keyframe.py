@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class ChannelKeyframe(BaseModel):
     """
     A keyframe with a scalar, vector or color value.
     """ # noqa: E501
-    easing: Optional[Easing] = Field(default=None, description="The easing applied from this keyframe to the next.")
+    easing: Optional[OsbEasing] = Field(default=None, description="The easing applied from this keyframe to the next.")
     time: Union[StrictFloat, StrictInt] = Field(description="The keyframe time in milliseconds.")
     value: List[Union[StrictFloat, StrictInt]] = Field(description="The value components (`[x, y]`, `[x, y, z]`, a color, ...).")
     __properties: ClassVar[List[str]] = ["easing", "time", "value"]

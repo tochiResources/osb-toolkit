@@ -90,6 +90,66 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
+        /// Sample the 3D object&#39;s local X anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorXAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorYAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult AnchorZAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Apply a color command to the 2D (3D) object and its descendants.
         /// </summary>
         /// <remarks>
@@ -310,6 +370,66 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
+        /// Sample the 3D object&#39;s local X position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult PositionXAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult PositionYAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult PositionZAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Remove a child by index from a 2D (3D) parent object and return the updated object.
         /// </summary>
         /// <remarks>
@@ -357,14 +477,74 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
-        /// <returns>ScalarResult</returns>
-        ScalarResult RotationAt(Object3dTimeRequest object3dTimeRequest);
+        /// <returns>Vector3Result</returns>
+        Vector3Result RotationAt(Object3dTimeRequest object3dTimeRequest);
 
         /// <summary>
         /// Sample the 2D (3D) object&#39;s local rotation at a time.
         /// </summary>
         /// <remarks>
         /// Sample the 2D (3D) object&#39;s local rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local X rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotationXAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotationYAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotationZAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z rotation at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
@@ -390,6 +570,66 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
+        /// Sample the 3D object&#39;s local X scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleXAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleYAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ScaleZAt(Object3dTimeRequest object3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Set whether the 2D (3D) object is excluded from output.
         /// </summary>
         /// <remarks>
@@ -409,26 +649,6 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dExcludeRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
-        /// <summary>
-        /// Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <returns>Object3dInfo</returns>
-        Object3dInfo SetInitialState(Object3dConfigureRequest object3dConfigureRequest);
-
-        /// <summary>
-        /// Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <returns>ApiResponse of Object3dInfo</returns>
         /// <summary>
         /// Sample a 3D object node&#39;s world transform, opacity and depth state at a time.
         /// </summary>
@@ -557,8 +777,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
-        /// <returns>ScalarResult</returns>
-        ScalarResult WorldRotationAt(Object3dTimeRequest object3dTimeRequest);
+        /// <returns>Vector3Result</returns>
+        Vector3Result WorldRotationAt(Object3dTimeRequest object3dTimeRequest);
 
         /// <summary>
         /// Sample the 2D (3D) object&#39;s world rotation at a time.
@@ -568,7 +788,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
-        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <returns>ApiResponse of Vector3Result</returns>
         /// <summary>
         /// Sample the 2D (3D) object&#39;s world scale at a time.
         /// </summary>
@@ -664,6 +884,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local X anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorXAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorYAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> AnchorZAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z anchor at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z anchor at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Apply a color command to the 2D (3D) object and its descendants.
         /// </summary>
@@ -907,6 +1193,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector3Result)</returns>
         /// <summary>
+        /// Sample the 3D object&#39;s local X position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> PositionXAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> PositionYAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> PositionZAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Remove a child by index from a 2D (3D) parent object and return the updated object.
         /// </summary>
         /// <remarks>
@@ -959,14 +1311,80 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        System.Threading.Tasks.Task<ScalarResult> RotationAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector3Result</returns>
+        System.Threading.Tasks.Task<Vector3Result> RotationAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Sample the 2D (3D) object&#39;s local rotation at a time.
         /// </summary>
         /// <remarks>
         /// Sample the 2D (3D) object&#39;s local rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local X rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotationXAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotationYAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotationZAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z rotation at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
@@ -995,6 +1413,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector3Result)</returns>
         /// <summary>
+        /// Sample the 3D object&#39;s local X scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleXAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local X scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleYAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Y scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ScaleZAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z scale at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3D object&#39;s local Z scale at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Set whether the 2D (3D) object is excluded from output.
         /// </summary>
         /// <remarks>
@@ -1016,28 +1500,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dExcludeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
-        /// <summary>
-        /// Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Object3dInfo</returns>
-        System.Threading.Tasks.Task<Object3dInfo> SetInitialStateAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Object3dInfo)</returns>
         /// <summary>
         /// Sample a 3D object node&#39;s world transform, opacity and depth state at a time.
         /// </summary>
@@ -1179,8 +1641,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        System.Threading.Tasks.Task<ScalarResult> WorldRotationAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector3Result</returns>
+        System.Threading.Tasks.Task<Vector3Result> WorldRotationAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Sample the 2D (3D) object&#39;s world rotation at a time.
@@ -1191,7 +1653,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
         /// <summary>
         /// Sample the 2D (3D) object&#39;s world scale at a time.
         /// </summary>
@@ -1772,6 +2234,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AnchorAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X anchor at a time. Sample the 3D object&#39;s local X anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorXAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorXAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X anchor at a time. Sample the 3D object&#39;s local X anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorXAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->AnchorXAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.anchorXAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X anchor at a time. Sample the 3D object&#39;s local X anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorXAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorXAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X anchor at a time. Sample the 3D object&#39;s local X anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorXAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->AnchorXAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.anchorXAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y anchor at a time. Sample the 3D object&#39;s local Y anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorYAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorYAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y anchor at a time. Sample the 3D object&#39;s local Y anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorYAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->AnchorYAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.anchorYAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y anchor at a time. Sample the 3D object&#39;s local Y anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorYAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorYAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y anchor at a time. Sample the 3D object&#39;s local Y anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorYAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->AnchorYAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.anchorYAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z anchor at a time. Sample the 3D object&#39;s local Z anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult AnchorZAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _AnchorZAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z anchor at a time. Sample the 3D object&#39;s local Z anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _AnchorZAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->AnchorZAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.anchorZAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorZAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z anchor at a time. Sample the 3D object&#39;s local Z anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> AnchorZAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _AnchorZAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z anchor at a time. Sample the 3D object&#39;s local Z anchor at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _AnchorZAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->AnchorZAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.anchorZAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AnchorZAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -3066,6 +3879,357 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the 3D object&#39;s local X position at a time. Sample the 3D object&#39;s local X position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult PositionXAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _PositionXAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X position at a time. Sample the 3D object&#39;s local X position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _PositionXAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->PositionXAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.positionXAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X position at a time. Sample the 3D object&#39;s local X position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> PositionXAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _PositionXAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X position at a time. Sample the 3D object&#39;s local X position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _PositionXAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->PositionXAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.positionXAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y position at a time. Sample the 3D object&#39;s local Y position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult PositionYAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _PositionYAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y position at a time. Sample the 3D object&#39;s local Y position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _PositionYAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->PositionYAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.positionYAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y position at a time. Sample the 3D object&#39;s local Y position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> PositionYAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _PositionYAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y position at a time. Sample the 3D object&#39;s local Y position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _PositionYAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->PositionYAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.positionYAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z position at a time. Sample the 3D object&#39;s local Z position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult PositionZAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _PositionZAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z position at a time. Sample the 3D object&#39;s local Z position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _PositionZAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->PositionZAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.positionZAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionZAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z position at a time. Sample the 3D object&#39;s local Z position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> PositionZAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _PositionZAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z position at a time. Sample the 3D object&#39;s local Z position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _PositionZAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->PositionZAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.positionZAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionZAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Remove a child by index from a 2D (3D) parent object and return the updated object. Remove a child by index from a 2D (3D) parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3304,10 +4468,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
-        /// <returns>ScalarResult</returns>
-        public ScalarResult RotationAt(Object3dTimeRequest object3dTimeRequest)
+        /// <returns>Vector3Result</returns>
+        public Vector3Result RotationAt(Object3dTimeRequest object3dTimeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationAtWithHttpInfo(object3dTimeRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = _RotationAtWithHttpInfo(object3dTimeRequest);
             return localVarResponse.Data;
         }
 
@@ -3316,8 +4480,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
-        /// <returns>ApiResponse of ScalarResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        /// <returns>ApiResponse of Vector3Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3Result> _RotationAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
         {
             // verify the required parameter 'object3dTimeRequest' is set
             if (object3dTimeRequest == null)
@@ -3344,7 +4508,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.rotationAt", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector3Result>("/runtime/Object3d.rotationAt", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3361,10 +4525,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        public async System.Threading.Tasks.Task<ScalarResult> RotationAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector3Result</returns>
+        public async System.Threading.Tasks.Task<Vector3Result> RotationAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = await _RotationAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3374,8 +4538,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ScalarResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3Result>> _RotationAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'object3dTimeRequest' is set
             if (object3dTimeRequest == null)
@@ -3405,11 +4569,362 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.rotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3Result>("/runtime/Object3d.rotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X rotation at a time. Sample the 3D object&#39;s local X rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotationXAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationXAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X rotation at a time. Sample the 3D object&#39;s local X rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationXAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->RotationXAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.rotationXAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X rotation at a time. Sample the 3D object&#39;s local X rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotationXAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationXAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X rotation at a time. Sample the 3D object&#39;s local X rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationXAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->RotationXAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.rotationXAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y rotation at a time. Sample the 3D object&#39;s local Y rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotationYAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationYAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y rotation at a time. Sample the 3D object&#39;s local Y rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationYAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->RotationYAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.rotationYAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y rotation at a time. Sample the 3D object&#39;s local Y rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotationYAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationYAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y rotation at a time. Sample the 3D object&#39;s local Y rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationYAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->RotationYAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.rotationYAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z rotation at a time. Sample the 3D object&#39;s local Z rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotationZAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationZAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z rotation at a time. Sample the 3D object&#39;s local Z rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationZAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->RotationZAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.rotationZAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationZAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z rotation at a time. Sample the 3D object&#39;s local Z rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotationZAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationZAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z rotation at a time. Sample the 3D object&#39;s local Z rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationZAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->RotationZAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.rotationZAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationZAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -3534,6 +5049,357 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Sample the 3D object&#39;s local X scale at a time. Sample the 3D object&#39;s local X scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleXAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleXAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X scale at a time. Sample the 3D object&#39;s local X scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleXAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->ScaleXAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.scaleXAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X scale at a time. Sample the 3D object&#39;s local X scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleXAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleXAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local X scale at a time. Sample the 3D object&#39;s local X scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleXAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->ScaleXAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.scaleXAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y scale at a time. Sample the 3D object&#39;s local Y scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleYAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleYAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y scale at a time. Sample the 3D object&#39;s local Y scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleYAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->ScaleYAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.scaleYAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y scale at a time. Sample the 3D object&#39;s local Y scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleYAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleYAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Y scale at a time. Sample the 3D object&#39;s local Y scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleYAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->ScaleYAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.scaleYAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z scale at a time. Sample the 3D object&#39;s local Z scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ScaleZAt(Object3dTimeRequest object3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ScaleZAtWithHttpInfo(object3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z scale at a time. Sample the 3D object&#39;s local Z scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ScaleZAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->ScaleZAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.scaleZAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleZAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z scale at a time. Sample the 3D object&#39;s local Z scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ScaleZAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ScaleZAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3D object&#39;s local Z scale at a time. Sample the 3D object&#39;s local Z scale at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ScaleZAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dTimeRequest' is set
+            if (object3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dTimeRequest' when calling Object3dAPI->ScaleZAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.scaleZAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ScaleZAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Set whether the 2D (3D) object is excluded from output. Set whether the 2D (3D) object is excluded from output.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3644,123 +5510,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SetExclude", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2D (3D) object&#39;s initial state and return its information. Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <returns>Object3dInfo</returns>
-        public Object3dInfo SetInitialState(Object3dConfigureRequest object3dConfigureRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Object3dInfo> localVarResponse = _SetInitialStateWithHttpInfo(object3dConfigureRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2D (3D) object&#39;s initial state and return its information. Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <returns>ApiResponse of Object3dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Object3dInfo> _SetInitialStateWithHttpInfo(Object3dConfigureRequest object3dConfigureRequest)
-        {
-            // verify the required parameter 'object3dConfigureRequest' is set
-            if (object3dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Object3dAPI->SetInitialState");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object3dConfigureRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Object3dInfo>("/runtime/Object3d.setInitialState", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2D (3D) object&#39;s initial state and return its information. Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Object3dInfo</returns>
-        public async System.Threading.Tasks.Task<Object3dInfo> SetInitialStateAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Object3dInfo> localVarResponse = await _SetInitialStateWithHttpInfoAsync(object3dConfigureRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2D (3D) object&#39;s initial state and return its information. Update the 2D (3D) object&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object3dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Object3dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Object3dInfo>> _SetInitialStateWithHttpInfoAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'object3dConfigureRequest' is set
-            if (object3dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Object3dAPI->SetInitialState");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object3dConfigureRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Object3dInfo>("/runtime/Object3d.setInitialState", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4474,10 +6223,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
-        /// <returns>ScalarResult</returns>
-        public ScalarResult WorldRotationAt(Object3dTimeRequest object3dTimeRequest)
+        /// <returns>Vector3Result</returns>
+        public Vector3Result WorldRotationAt(Object3dTimeRequest object3dTimeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _WorldRotationAtWithHttpInfo(object3dTimeRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = _WorldRotationAtWithHttpInfo(object3dTimeRequest);
             return localVarResponse.Data;
         }
 
@@ -4486,8 +6235,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
-        /// <returns>ApiResponse of ScalarResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _WorldRotationAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
+        /// <returns>ApiResponse of Vector3Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3Result> _WorldRotationAtWithHttpInfo(Object3dTimeRequest object3dTimeRequest)
         {
             // verify the required parameter 'object3dTimeRequest' is set
             if (object3dTimeRequest == null)
@@ -4514,7 +6263,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Object3d.worldRotationAt", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector3Result>("/runtime/Object3d.worldRotationAt", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4531,10 +6280,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        public async System.Threading.Tasks.Task<ScalarResult> WorldRotationAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector3Result</returns>
+        public async System.Threading.Tasks.Task<Vector3Result> WorldRotationAtAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _WorldRotationAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = await _WorldRotationAtWithHttpInfoAsync(object3dTimeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4544,8 +6293,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ScalarResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _WorldRotationAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3Result>> _WorldRotationAtWithHttpInfoAsync(Object3dTimeRequest object3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'object3dTimeRequest' is set
             if (object3dTimeRequest == null)
@@ -4575,7 +6324,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Object3d.worldRotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3Result>("/runtime/Object3d.worldRotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

@@ -4,16 +4,112 @@ import (
 	osb "github.com/tochiResources/osb-toolkit/packages/go/osb"
 )
 
+// Update a 2D animation sprite's state, flags and texture.
+type Animation2dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The initial anchor offset.
+	Anchor *osb.Vector2
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// Whether the object starts horizontally flipped.
+	FlipH *bool
+	// Whether the object starts vertically flipped.
+	FlipV *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The sprite anchor origin.
+	Origin *osb.OsbOrigin
+	// The initial position.
+	Position *osb.Vector2
+	// The initial rotation in radians.
+	Rotation *float64
+	// The initial scale.
+	Scale *osb.Vector2
+	// The sprite texture path.
+	TexturePath *string
+}
+
+// Update a 3D animation sprite's state, flags and texture.
+type Animation3dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// The object dimensions.
+	Dimensions *osb.Vector3
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The orientation quaternion.
+	Orientation *osb.Vector4
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The local pivot.
+	Pivot *osb.Vector3
+	// The initial position.
+	Position *osb.Vector3
+	// The initial rotation.
+	Rotation *osb.Vector3
+	// The independent X rotation.
+	RotationX *float64
+	// The independent Y rotation.
+	RotationY *float64
+	// The independent Z rotation.
+	RotationZ *float64
+	// The initial scale.
+	Scale *osb.Vector3
+	// The child ordering strategy.
+	Sorter *osb.SorterType
+	// The sort key used by index sorters.
+	SortIndex *float64
+	// The texture path.
+	TexturePath *string
+	// The painter's-algorithm depth.
+	ZDepth *float64
+}
+
 // An easing evaluation request.
 type ApplyEasingOptions struct {
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.OsbEasing
 	// The normalized time in `0.0..=1.0`.
 	T float64
 }
 
 // NewApplyEasingOptions creates ApplyEasingOptions with its required fields populated.
-func NewApplyEasingOptions(easing osb.Easing, t float64) ApplyEasingOptions {
+func NewApplyEasingOptions(easing osb.OsbEasing, t float64) ApplyEasingOptions {
 	return ApplyEasingOptions{Easing: easing, T: t}
 }
 
@@ -150,6 +246,42 @@ func NewBooleanOptions(clip []osb.Vector2, operation osb.BooleanOperation, subje
 	return BooleanOptions{Clip: clip, Operation: operation, Subject: subject}
 }
 
+// Update a 2D camera node's state and flags.
+type Camera2dConfigureOptions struct {
+	// The initial anchor offset.
+	Anchor *osb.Vector2
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// Whether the object starts horizontally flipped.
+	FlipH *bool
+	// Whether the object starts vertically flipped.
+	FlipV *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The sprite anchor origin.
+	Origin *osb.OsbOrigin
+	// The initial position.
+	Position *osb.Vector2
+	// The initial rotation in radians.
+	Rotation *float64
+	// The initial scale.
+	Scale *osb.Vector2
+}
+
 // A 2D camera distance query for DOF/LOD sampling.
 type Camera2dDistanceOptions struct {
 	// The distance in world units.
@@ -181,6 +313,56 @@ type Camera2dTimeOptions struct {
 // NewCamera2dTimeOptions creates Camera2dTimeOptions with its required fields populated.
 func NewCamera2dTimeOptions(time float64) Camera2dTimeOptions {
 	return Camera2dTimeOptions{Time: time}
+}
+
+// Update a 3D camera node's state and flags.
+type Camera3dConfigureOptions struct {
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// The object dimensions.
+	Dimensions *osb.Vector3
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The orientation quaternion.
+	Orientation *osb.Vector4
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The local pivot.
+	Pivot *osb.Vector3
+	// The initial position.
+	Position *osb.Vector3
+	// The initial rotation.
+	Rotation *osb.Vector3
+	// The independent X rotation.
+	RotationX *float64
+	// The independent Y rotation.
+	RotationY *float64
+	// The independent Z rotation.
+	RotationZ *float64
+	// The initial scale.
+	Scale *osb.Vector3
+	// The child ordering strategy.
+	Sorter *osb.SorterType
+	// The sort key used by index sorters.
+	SortIndex *float64
+	// The texture path.
+	TexturePath *string
+	// The painter's-algorithm depth.
+	ZDepth *float64
 }
 
 // Create an empty 3D camera value of the requested kind.
@@ -783,7 +965,7 @@ type CommandApplyEasingOptions struct {
 	// The input commands.
 	Commands []osb.StoryboardCommand
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.EasingValue
 	// The command kind.
 	Kind osb.StoryboardCommandKind
 	// The sample count.
@@ -791,7 +973,7 @@ type CommandApplyEasingOptions struct {
 }
 
 // NewCommandApplyEasingOptions creates CommandApplyEasingOptions with its required fields populated.
-func NewCommandApplyEasingOptions(commands []osb.StoryboardCommand, easing osb.Easing, kind osb.StoryboardCommandKind) CommandApplyEasingOptions {
+func NewCommandApplyEasingOptions(commands []osb.StoryboardCommand, easing osb.EasingValue, kind osb.StoryboardCommandKind) CommandApplyEasingOptions {
 	return CommandApplyEasingOptions{Commands: commands, Easing: easing, Kind: kind}
 }
 
@@ -923,10 +1105,8 @@ func NewCommandRemoveCommandsOptions(commands []osb.StoryboardCommand) CommandRe
 
 // A sprite command with typed endpoint values.
 type CommandOptions struct {
-	// An optional CSS-style cubic-bezier custom easing.
-	CubicBezier *osb.CubicBezierEasing
-	// The easing function.
-	Easing osb.Easing
+	// The easing function or custom cubic-bezier curve.
+	Easing *osb.EasingValue
 	// The typed end value (scalar, point, color or parameter).
 	End *osb.CommandValue
 	// The command end time in milliseconds.
@@ -942,8 +1122,8 @@ type CommandOptions struct {
 }
 
 // NewCommandOptions creates CommandOptions with its required fields populated.
-func NewCommandOptions(kind osb.CommandRequestKind, startTime float64, endTime float64, easing osb.Easing) CommandOptions {
-	return CommandOptions{Kind: kind, StartTime: startTime, EndTime: endTime, Easing: easing}
+func NewCommandOptions(kind osb.CommandRequestKind, startTime float64, endTime float64) CommandOptions {
+	return CommandOptions{Kind: kind, StartTime: startTime, EndTime: endTime}
 }
 
 // Reverse command order and values in time about a span.
@@ -998,11 +1178,11 @@ type CommandSetEasingOptions struct {
 	// The input commands.
 	Commands []osb.StoryboardCommand
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.EasingValue
 }
 
 // NewCommandSetEasingOptions creates CommandSetEasingOptions with its required fields populated.
-func NewCommandSetEasingOptions(commands []osb.StoryboardCommand, easing osb.Easing) CommandSetEasingOptions {
+func NewCommandSetEasingOptions(commands []osb.StoryboardCommand, easing osb.EasingValue) CommandSetEasingOptions {
 	return CommandSetEasingOptions{Commands: commands, Easing: easing}
 }
 
@@ -1257,13 +1437,13 @@ type EasingAmplifyEasingOptions struct {
 	// The amplification amount.
 	Amount float64
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.OsbEasing
 	// The normalized time.
 	T float64
 }
 
 // NewEasingAmplifyEasingOptions creates EasingAmplifyEasingOptions with its required fields populated.
-func NewEasingAmplifyEasingOptions(amount float64, easing osb.Easing, t float64) EasingAmplifyEasingOptions {
+func NewEasingAmplifyEasingOptions(amount float64, easing osb.OsbEasing, t float64) EasingAmplifyEasingOptions {
 	return EasingAmplifyEasingOptions{Amount: amount, Easing: easing, T: t}
 }
 
@@ -1289,58 +1469,58 @@ func NewEasingBezierValueOptions(t float64, x1 float64, x2 float64, y1 float64, 
 // Blend the outputs of two easing functions by an amount in 0..1.
 type EasingBlendEasingOptions struct {
 	// The first easing.
-	A osb.Easing
+	A osb.OsbEasing
 	// The blend amount (default `0.5`).
 	Amount *float64
 	// The second easing.
-	B osb.Easing
+	B osb.OsbEasing
 	// The normalized time.
 	T float64
 }
 
 // NewEasingBlendEasingOptions creates EasingBlendEasingOptions with its required fields populated.
-func NewEasingBlendEasingOptions(a osb.Easing, b osb.Easing, t float64) EasingBlendEasingOptions {
+func NewEasingBlendEasingOptions(a osb.OsbEasing, b osb.OsbEasing, t float64) EasingBlendEasingOptions {
 	return EasingBlendEasingOptions{A: a, B: b, T: t}
 }
 
 // Compose two easing functions as outer(inner(t)).
 type EasingComposeEasingOptions struct {
 	// The inner easing.
-	Inner osb.Easing
+	Inner osb.OsbEasing
 	// The outer easing.
-	Outer osb.Easing
+	Outer osb.OsbEasing
 	// The normalized time.
 	T float64
 }
 
 // NewEasingComposeEasingOptions creates EasingComposeEasingOptions with its required fields populated.
-func NewEasingComposeEasingOptions(inner osb.Easing, outer osb.Easing, t float64) EasingComposeEasingOptions {
+func NewEasingComposeEasingOptions(inner osb.OsbEasing, outer osb.OsbEasing, t float64) EasingComposeEasingOptions {
 	return EasingComposeEasingOptions{Inner: inner, Outer: outer, T: t}
 }
 
 // Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 type EasingMirrorEasingOptions struct {
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.OsbEasing
 	// The normalized time.
 	T float64
 }
 
 // NewEasingMirrorEasingOptions creates EasingMirrorEasingOptions with its required fields populated.
-func NewEasingMirrorEasingOptions(easing osb.Easing, t float64) EasingMirrorEasingOptions {
+func NewEasingMirrorEasingOptions(easing osb.OsbEasing, t float64) EasingMirrorEasingOptions {
 	return EasingMirrorEasingOptions{Easing: easing, T: t}
 }
 
 // Run an easing forward over the first half and backward over the second.
 type EasingPingPongEasingOptions struct {
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.OsbEasing
 	// The normalized time.
 	T float64
 }
 
 // NewEasingPingPongEasingOptions creates EasingPingPongEasingOptions with its required fields populated.
-func NewEasingPingPongEasingOptions(easing osb.Easing, t float64) EasingPingPongEasingOptions {
+func NewEasingPingPongEasingOptions(easing osb.OsbEasing, t float64) EasingPingPongEasingOptions {
 	return EasingPingPongEasingOptions{Easing: easing, T: t}
 }
 
@@ -1362,26 +1542,26 @@ type EasingRepeatEasingOptions struct {
 	// The repeat count (default `2`).
 	Count *int32
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.OsbEasing
 	// The normalized time.
 	T float64
 }
 
 // NewEasingRepeatEasingOptions creates EasingRepeatEasingOptions with its required fields populated.
-func NewEasingRepeatEasingOptions(easing osb.Easing, t float64) EasingRepeatEasingOptions {
+func NewEasingRepeatEasingOptions(easing osb.OsbEasing, t float64) EasingRepeatEasingOptions {
 	return EasingRepeatEasingOptions{Easing: easing, T: t}
 }
 
 // Time-reverse an easing function while keeping the endpoints fixed.
 type EasingReverseEasingOptions struct {
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.OsbEasing
 	// The normalized time.
 	T float64
 }
 
 // NewEasingReverseEasingOptions creates EasingReverseEasingOptions with its required fields populated.
-func NewEasingReverseEasingOptions(easing osb.Easing, t float64) EasingReverseEasingOptions {
+func NewEasingReverseEasingOptions(easing osb.OsbEasing, t float64) EasingReverseEasingOptions {
 	return EasingReverseEasingOptions{Easing: easing, T: t}
 }
 
@@ -1409,11 +1589,11 @@ type EasingSampleEasingOptions struct {
 	// The sample count (default `8`).
 	Count *int32
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.OsbEasing
 }
 
 // NewEasingSampleEasingOptions creates EasingSampleEasingOptions with its required fields populated.
-func NewEasingSampleEasingOptions(easing osb.Easing) EasingSampleEasingOptions {
+func NewEasingSampleEasingOptions(easing osb.OsbEasing) EasingSampleEasingOptions {
 	return EasingSampleEasingOptions{Easing: easing}
 }
 
@@ -1433,7 +1613,7 @@ func NewEasingStaggerEasingOptions(index int32, step float64) EasingStaggerEasin
 // Evaluate an easing over a subrange by remapping normalized time before applying it.
 type EasingStretchEasingOptions struct {
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.OsbEasing
 	// The remap range start.
 	From float64
 	// The normalized time.
@@ -1443,16 +1623,14 @@ type EasingStretchEasingOptions struct {
 }
 
 // NewEasingStretchEasingOptions creates EasingStretchEasingOptions with its required fields populated.
-func NewEasingStretchEasingOptions(easing osb.Easing, from float64, t float64, to float64) EasingStretchEasingOptions {
+func NewEasingStretchEasingOptions(easing osb.OsbEasing, from float64, t float64, to float64) EasingStretchEasingOptions {
 	return EasingStretchEasingOptions{Easing: easing, From: from, T: t, To: to}
 }
 
 // A named-or-custom easing evaluation request.
 type EasingValueOptions struct {
-	// A CSS-style cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
-	// A named easing (used when `cubicBezier` is absent).
-	Easing *osb.Easing
+	// The easing function or custom cubic-bezier curve.
+	Easing *osb.EasingValue
 	// The normalized time in `0.0..=1.0`.
 	T float64
 }
@@ -1590,7 +1768,7 @@ type FftOptions struct {
 	// A normalization cut-off fraction in `0..=1`.
 	Cutoff *float64
 	// The easing applied across the bins.
-	Easing *osb.Easing
+	Easing *osb.OsbEasing
 	// Number of raw FFT floating-point values (default 1024).
 	FloatingPointValues *int32
 	// A frequency cut-off in hertz.
@@ -1758,7 +1936,7 @@ type GetFftOptions struct {
 	// A normalization cut-off fraction in `0..=1`.
 	Cutoff *float64
 	// The easing applied across the bins.
-	Easing *osb.Easing
+	Easing *osb.OsbEasing
 	// Number of raw FFT floating-point values (default 1024).
 	FloatingPointValues *int32
 	// A frequency cut-off in hertz (enables advanced spectrum sampling).
@@ -1866,10 +2044,8 @@ type GroupClearOptions struct {
 
 // Append a transform command to a group.
 type GroupCommandOptions struct {
-	// An optional CSS-style cubic-bezier custom easing.
-	CubicBezier *osb.CubicBezierEasing
-	// The easing function.
-	Easing osb.Easing
+	// The easing function or custom cubic-bezier curve.
+	Easing *osb.EasingValue
 	// The typed end value (scalar, point, color or parameter).
 	End *osb.CommandValue
 	// The command end time in milliseconds.
@@ -1885,8 +2061,8 @@ type GroupCommandOptions struct {
 }
 
 // NewGroupCommandOptions creates GroupCommandOptions with its required fields populated.
-func NewGroupCommandOptions(kind osb.CommandRequestKind, startTime float64, endTime float64, easing osb.Easing) GroupCommandOptions {
-	return GroupCommandOptions{Kind: kind, StartTime: startTime, EndTime: endTime, Easing: easing}
+func NewGroupCommandOptions(kind osb.CommandRequestKind, startTime float64, endTime float64) GroupCommandOptions {
+	return GroupCommandOptions{Kind: kind, StartTime: startTime, EndTime: endTime}
 }
 
 // Update a group's initial transform state.
@@ -2041,7 +2217,7 @@ type KeyframeEaseKeyframesOptions struct {
 	// A command list to transform through its keyframe channel.
 	Commands []osb.StoryboardCommand
 	// The easing function.
-	Easing osb.Easing
+	Easing osb.EasingValue
 	// The command kind for command-based transforms.
 	Kind *osb.StoryboardCommandKind
 	// The sample count.
@@ -2049,7 +2225,7 @@ type KeyframeEaseKeyframesOptions struct {
 }
 
 // NewKeyframeEaseKeyframesOptions creates KeyframeEaseKeyframesOptions with its required fields populated.
-func NewKeyframeEaseKeyframesOptions(easing osb.Easing) KeyframeEaseKeyframesOptions {
+func NewKeyframeEaseKeyframesOptions(easing osb.EasingValue) KeyframeEaseKeyframesOptions {
 	return KeyframeEaseKeyframesOptions{Easing: easing}
 }
 
@@ -2300,6 +2476,56 @@ type LayerHandleOptions struct {
 	OsbLayer *osb.OsbLayer
 }
 
+// Update a 2D line's state, flags and geometry.
+type Line2dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The initial anchor offset.
+	Anchor *osb.Vector2
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// The line end channel.
+	End *osb.Channel2d
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// Whether the object starts horizontally flipped.
+	FlipH *bool
+	// Whether the object starts vertically flipped.
+	FlipV *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The sprite anchor origin.
+	Origin *osb.OsbOrigin
+	// The initial position.
+	Position *osb.Vector2
+	// The initial rotation in radians.
+	Rotation *float64
+	// The initial scale.
+	Scale *osb.Vector2
+	// The line start channel.
+	Start *osb.Channel2d
+	// The sprite texture path.
+	TexturePath *string
+	// The line thickness channel.
+	Thickness *osb.Channel2d
+}
+
 // Create a 2D line node referencing a line texture with optional origin and bitmap size.
 type Line2dCreateOptions struct {
 	// The texture size used for scale conversion.
@@ -2315,6 +2541,86 @@ type Line2dCreateOptions struct {
 // NewLine2dCreateOptions creates Line2dCreateOptions with its required fields populated.
 func NewLine2dCreateOptions(texturePath string) Line2dCreateOptions {
 	return Line2dCreateOptions{TexturePath: texturePath}
+}
+
+// Update a 3D line's state, flags and geometry.
+type Line3dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The extended-line cap overlap.
+	CapOverlap *float64
+	// The optional extended-line cap sprite.
+	CapSprite *string
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// The object dimensions.
+	Dimensions *osb.Vector3
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// The extended-line edge overlap.
+	EdgeOverlap *float64
+	// The optional extended-line edge sprite.
+	EdgeSprite *string
+	// Whether the extended-line end cap is enabled.
+	EnableEndCap *bool
+	// Whether the extended-line start cap is enabled.
+	EnableStartCap *bool
+	// The line end keyframes.
+	End []osb.Keyframe3
+	// Extended-line end thickness keyframes.
+	EndThickness []osb.Keyframe1
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The orientation quaternion.
+	Orientation *osb.Vector4
+	// Whether extended-line caps rotate with the line direction.
+	OrientedCaps *bool
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The local pivot.
+	Pivot *osb.Vector3
+	// The initial position.
+	Position *osb.Vector3
+	// The initial rotation.
+	Rotation *osb.Vector3
+	// The independent X rotation.
+	RotationX *float64
+	// The independent Y rotation.
+	RotationY *float64
+	// The independent Z rotation.
+	RotationZ *float64
+	// The initial scale.
+	Scale *osb.Vector3
+	// The child ordering strategy.
+	Sorter *osb.SorterType
+	// The sort key used by index sorters.
+	SortIndex *float64
+	// The line start keyframes.
+	Start []osb.Keyframe3
+	// Extended-line start thickness keyframes.
+	StartThickness []osb.Keyframe1
+	// The texture path.
+	TexturePath *string
+	// The line thickness keyframes.
+	Thickness []osb.Keyframe1
+	// The painter's-algorithm depth.
+	ZDepth *float64
 }
 
 // Create a 3D line node referencing a line texture with optional origin and bitmap size.
@@ -3619,6 +3925,58 @@ func NewMathVec4SubtractOptions(a osb.Vector4, b osb.Vector4) MathVec4SubtractOp
 	return MathVec4SubtractOptions{A: a, B: b}
 }
 
+// Update a 2D mesh's state, flags and geometry.
+type Mesh2dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The initial anchor offset.
+	Anchor *osb.Vector2
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The mesh faces.
+	Faces []osb.MeshFace
+	// Whether the object starts horizontally flipped.
+	FlipH *bool
+	// Whether the object starts vertically flipped.
+	FlipV *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// Material name to sprite path.
+	Materials map[string]string
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The sprite anchor origin.
+	Origin *osb.OsbOrigin
+	// The mesh point channels.
+	Points []osb.Channel2d
+	// The initial position.
+	Position *osb.Vector2
+	// The initial rotation in radians.
+	Rotation *float64
+	// The initial scale.
+	Scale *osb.Vector2
+	// The sprite texture path.
+	TexturePath *string
+	// The mesh vertices.
+	Vertices []osb.Vector2
+}
+
 // Create a 2D mesh node with optional texture, origin and bitmap size.
 type Mesh2dCreateOptions struct {
 	// The texture size used for scale conversion.
@@ -3642,6 +4000,70 @@ type Mesh2dRotationFlipOptions struct {
 // NewMesh2dRotationFlipOptions creates Mesh2dRotationFlipOptions with its required fields populated.
 func NewMesh2dRotationFlipOptions(state osb.Object2dState) Mesh2dRotationFlipOptions {
 	return Mesh2dRotationFlipOptions{State: state}
+}
+
+// Update a 3D mesh's state, flags and geometry.
+type Mesh3dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// The object dimensions.
+	Dimensions *osb.Vector3
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The mesh faces.
+	Faces []osb.MeshFace
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// Material name to sprite path.
+	Materials map[string]string
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The orientation quaternion.
+	Orientation *osb.Vector4
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The local pivot.
+	Pivot *osb.Vector3
+	// The mesh point channels.
+	Points [][]osb.Keyframe3
+	// The initial position.
+	Position *osb.Vector3
+	// The initial rotation.
+	Rotation *osb.Vector3
+	// The independent X rotation.
+	RotationX *float64
+	// The independent Y rotation.
+	RotationY *float64
+	// The independent Z rotation.
+	RotationZ *float64
+	// The initial scale.
+	Scale *osb.Vector3
+	// The child ordering strategy.
+	Sorter *osb.SorterType
+	// The sort key used by index sorters.
+	SortIndex *float64
+	// The texture path.
+	TexturePath *string
+	// The mesh vertices.
+	Vertices []osb.Vector3
+	// The painter's-algorithm depth.
+	ZDepth *float64
 }
 
 // Create a 3D mesh node with optional name, texture, origin and bitmap size.
@@ -3722,10 +4144,8 @@ type Node2dClearOptions struct {
 
 // A 2D node command request (also used by scene-embedded nodes).
 type Node2dCommandOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The command's end value payload.
 	End *osb.CommandValue
 	// The command end time in milliseconds.
@@ -3738,6 +4158,42 @@ type Node2dCommandOptions struct {
 	Start *osb.CommandValue
 	// The command start time in milliseconds.
 	StartTime *float64
+}
+
+// Update a 2D node's state and flags.
+type Node2dConfigureOptions struct {
+	// The initial anchor offset.
+	Anchor *osb.Vector2
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// Whether the object starts horizontally flipped.
+	FlipH *bool
+	// Whether the object starts vertically flipped.
+	FlipV *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The sprite anchor origin.
+	Origin *osb.OsbOrigin
+	// The initial position.
+	Position *osb.Vector2
+	// The initial rotation in radians.
+	Rotation *float64
+	// The initial scale.
+	Scale *osb.Vector2
 }
 
 // Create an empty 2D group node with an optional name and layer.
@@ -3764,10 +4220,8 @@ type Node2dNameOptions struct {
 
 // An orientation command request for a 2D node using quaternion interpolation.
 type Node2dOrientationOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The ending orientation quaternion.
 	End *osb.Vector4
 	// The command end time in milliseconds.
@@ -3782,10 +4236,8 @@ type Node2dOrientationOptions struct {
 
 // A parameter command request for a 2D node.
 type Node2dParameterCommandOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The ending scalar amount.
 	End *float64
 	// The command end time in milliseconds.
@@ -3800,10 +4252,8 @@ type Node2dParameterCommandOptions struct {
 
 // A scalar command request for a 2D node.
 type Node2dScalarCommandOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The ending scalar value.
 	End *float64
 	// The command end time in milliseconds.
@@ -3839,10 +4289,8 @@ type Node2dTriggerOptions struct {
 
 // A vector command request for a 2D node.
 type Node2dVectorCommandOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The ending vector value.
 	End *osb.Vector2
 	// The command end time in milliseconds.
@@ -3912,10 +4360,8 @@ type Node3dClearOptions struct {
 
 // A 3D node command request.
 type Node3dCommandOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The command's end value payload.
 	End *osb.CommandValue
 	// The command end time in milliseconds.
@@ -3928,6 +4374,56 @@ type Node3dCommandOptions struct {
 	Start *osb.CommandValue
 	// The command start time in milliseconds.
 	StartTime *float64
+}
+
+// Update a 3D node's state and flags.
+type Node3dConfigureOptions struct {
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// The object dimensions.
+	Dimensions *osb.Vector3
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The orientation quaternion.
+	Orientation *osb.Vector4
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The local pivot.
+	Pivot *osb.Vector3
+	// The initial position.
+	Position *osb.Vector3
+	// The initial rotation.
+	Rotation *osb.Vector3
+	// The independent X rotation.
+	RotationX *float64
+	// The independent Y rotation.
+	RotationY *float64
+	// The independent Z rotation.
+	RotationZ *float64
+	// The initial scale.
+	Scale *osb.Vector3
+	// The child ordering strategy.
+	Sorter *osb.SorterType
+	// The sort key used by index sorters.
+	SortIndex *float64
+	// The texture path.
+	TexturePath *string
+	// The painter's-algorithm depth.
+	ZDepth *float64
 }
 
 // A `Node3d.create` request: an empty group node.
@@ -3954,10 +4450,8 @@ type Node3dNameOptions struct {
 
 // An orientation command request for a 3D node using quaternion interpolation.
 type Node3dOrientationOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The ending orientation quaternion.
 	End *osb.Vector4
 	// The command end time in milliseconds.
@@ -3972,10 +4466,8 @@ type Node3dOrientationOptions struct {
 
 // A parameter command request for a 3D node.
 type Node3dParameterCommandOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The ending scalar amount.
 	End *float64
 	// The command end time in milliseconds.
@@ -3990,10 +4482,8 @@ type Node3dParameterCommandOptions struct {
 
 // A scalar command request for a 3D node.
 type Node3dScalarCommandOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The ending scalar value.
 	End *float64
 	// The command end time in milliseconds.
@@ -4029,10 +4519,8 @@ type Node3dTriggerOptions struct {
 
 // A vector command request for a 3D node.
 type Node3dVectorCommandOptions struct {
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The ending vector value.
 	End *osb.Vector3
 	// The command end time in milliseconds.
@@ -4070,7 +4558,7 @@ type Object2dAdditiveOptions struct {
 	// Whether additive blending is enabled.
 	Additive *bool
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The command end time in milliseconds.
 	EndTime *float64
 	// The command start time in milliseconds.
@@ -4081,10 +4569,8 @@ type Object2dAdditiveOptions struct {
 type Object2dColorOptions struct {
 	// A constant color value.
 	Color *osb.Color4
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The color at the end.
 	End *osb.Color4
 	// The command end time in milliseconds.
@@ -4097,60 +4583,22 @@ type Object2dColorOptions struct {
 
 // Update a 2D object's initial state and flags.
 type Object2dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
-	// The initial anchor offset.
-	Anchor *osb.Vector2
-	// The texture size used for scale conversion.
-	BitmapSize []float64
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
-	// The line end channel.
-	End *osb.Channel2d
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The mesh faces.
-	Faces []osb.MeshFace
-	// Whether the object starts horizontally flipped.
-	FlipH *bool
-	// Whether the object starts vertically flipped.
-	FlipV *bool
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
-	// Material name to sprite path.
-	Materials map[string]string
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The sprite anchor origin.
-	Origin *osb.OsbOrigin
-	// The triangle point channels.
-	Points []osb.Channel2d
-	// The initial position.
-	Position *osb.Vector2
-	// The initial rotation in radians.
-	Rotation *float64
-	// The initial scale.
-	Scale *osb.Vector2
-	// The line start channel.
-	Start *osb.Channel2d
-	// The texture path.
-	TexturePath *string
-	// The line thickness channel.
-	Thickness *osb.Channel2d
-	// The mesh vertices.
-	Vertices []osb.Vector2
 }
 
 // A 2D object exclusion mutation request.
@@ -4167,7 +4615,7 @@ func NewObject2dExcludeOptions(exclude bool) Object2dExcludeOptions {
 // A 2D object fade-opacity mutation request.
 type Object2dFadeOptions struct {
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The opacity at the end.
 	End *float64
 	// The command end time in milliseconds.
@@ -4257,7 +4705,7 @@ type Object3dAdditiveOptions struct {
 	// Whether additive blending is enabled.
 	Additive *bool
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The command end time in milliseconds.
 	EndTime *float64
 	// The command start time in milliseconds.
@@ -4268,10 +4716,8 @@ type Object3dAdditiveOptions struct {
 type Object3dColorOptions struct {
 	// A constant color value.
 	Color *osb.Color4
-	// An optional cubic-bezier easing.
-	CubicBezier *osb.CubicBezierEasing
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The color at the end.
 	End *osb.Color4
 	// The command end time in milliseconds.
@@ -4284,68 +4730,22 @@ type Object3dColorOptions struct {
 
 // Update a 3D object's initial state and flags.
 type Object3dConfigureOptions struct {
-	// Whether the object starts additive.
-	Additive *bool
-	// The texture size used for scale conversion.
-	BitmapSize []float64
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
-	// The object dimensions.
-	Dimensions *osb.Vector3
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
-	// The line end keyframes.
-	End []osb.Keyframe3
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The mesh faces.
-	Faces []osb.MeshFace
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
-	// Material name to sprite path.
-	Materials map[string]string
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The orientation quaternion.
-	Orientation *osb.Vector4
-	// The sprite anchor origin id (`0..8`).
-	Origin *int32
-	// The local pivot.
-	Pivot *osb.Vector3
-	// The triangle point channels.
-	Points [][]osb.Keyframe3
-	// The initial position.
-	Position *osb.Vector3
-	// The initial rotation.
-	Rotation *osb.Vector3
-	// The independent X rotation.
-	RotationX *float64
-	// The independent Y rotation.
-	RotationY *float64
-	// The independent Z rotation.
-	RotationZ *float64
-	// The initial scale.
-	Scale *osb.Vector3
-	// The line start keyframes.
-	Start []osb.Keyframe3
-	// The texture path.
-	TexturePath *string
-	// The line thickness keyframes.
-	Thickness []osb.Keyframe1
-	// The mesh vertices.
-	Vertices []osb.Vector3
-	// The painter's-algorithm depth.
-	ZDepth *float64
 }
 
 // A 3D object exclusion mutation request.
@@ -4362,7 +4762,7 @@ func NewObject3dExcludeOptions(exclude bool) Object3dExcludeOptions {
 // A 3D object fade-opacity mutation request.
 type Object3dFadeOptions struct {
 	// The easing function.
-	Easing *osb.Easing
+	Easing *osb.EasingValue
 	// The opacity at the end.
 	End *float64
 	// The command end time in milliseconds.
@@ -4750,6 +5150,26 @@ func NewScene2dAddTimelineOptions(timeline osb.TimelineContext) Scene2dAddTimeli
 	return Scene2dAddTimelineOptions{Timeline: timeline}
 }
 
+// Update a 2D scene's state and flags.
+type Scene2dConfigureOptions struct {
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+}
+
 // A `Scene2d.createNode` request: an empty group node.
 type Scene2dCreateNodeOptions struct {
 	// The target layer: an osu! layer assignment or a storyboard layer handle.
@@ -4827,6 +5247,26 @@ type Scene3dAddTimelineOptions struct {
 // NewScene3dAddTimelineOptions creates Scene3dAddTimelineOptions with its required fields populated.
 func NewScene3dAddTimelineOptions(timeline osb.TimelineContext) Scene3dAddTimelineOptions {
 	return Scene3dAddTimelineOptions{Timeline: timeline}
+}
+
+// Update a 3D scene's state and flags.
+type Scene3dConfigureOptions struct {
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
 }
 
 // A `Scene3d.generate` request: a plain 3D scene.
@@ -4932,6 +5372,48 @@ func NewSimplifyOptions(points []osb.Vector2, tolerance float64) SimplifyOptions
 	return SimplifyOptions{Points: points, Tolerance: tolerance}
 }
 
+// Update a 2D sprite's state, flags and texture.
+type Sprite2dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The initial anchor offset.
+	Anchor *osb.Vector2
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// Whether the object starts horizontally flipped.
+	FlipH *bool
+	// Whether the object starts vertically flipped.
+	FlipV *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The sprite anchor origin.
+	Origin *osb.OsbOrigin
+	// The initial position.
+	Position *osb.Vector2
+	// The initial rotation in radians.
+	Rotation *float64
+	// The initial scale.
+	Scale *osb.Vector2
+	// The sprite texture path.
+	TexturePath *string
+}
+
 // Create a 2D sprite node value.
 type Sprite2dCreateOptions struct {
 	// Whether the sprite composites additively.
@@ -4953,6 +5435,60 @@ type Sprite2dCreateOptions struct {
 // NewSprite2dCreateOptions creates Sprite2dCreateOptions with its required fields populated.
 func NewSprite2dCreateOptions(texturePath string) Sprite2dCreateOptions {
 	return Sprite2dCreateOptions{TexturePath: texturePath}
+}
+
+// Update a 3D sprite's state, flags and texture.
+type Sprite3dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// The object dimensions.
+	Dimensions *osb.Vector3
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The orientation quaternion.
+	Orientation *osb.Vector4
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The local pivot.
+	Pivot *osb.Vector3
+	// The initial position.
+	Position *osb.Vector3
+	// The initial rotation.
+	Rotation *osb.Vector3
+	// The independent X rotation.
+	RotationX *float64
+	// The independent Y rotation.
+	RotationY *float64
+	// The independent Z rotation.
+	RotationZ *float64
+	// The initial scale.
+	Scale *osb.Vector3
+	// The child ordering strategy.
+	Sorter *osb.SorterType
+	// The sort key used by index sorters.
+	SortIndex *float64
+	// The texture path.
+	TexturePath *string
+	// The painter's-algorithm depth.
+	ZDepth *float64
 }
 
 // Create a 3D sprite node value.
@@ -5578,6 +6114,52 @@ func NewTimingTickSpanOptions(endTime float64, snapDivisor int32, startTime floa
 	return TimingTickSpanOptions{EndTime: endTime, SnapDivisor: snapDivisor, StartTime: startTime}
 }
 
+// Update a 2D triangle's state, flags and geometry.
+type Triangle2dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The initial anchor offset.
+	Anchor *osb.Vector2
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// Whether the object starts horizontally flipped.
+	FlipH *bool
+	// Whether the object starts vertically flipped.
+	FlipV *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The sprite anchor origin.
+	Origin *osb.OsbOrigin
+	// The triangle point channels.
+	Points []osb.Channel2d
+	// The initial position.
+	Position *osb.Vector2
+	// The initial rotation in radians.
+	Rotation *float64
+	// The initial scale.
+	Scale *osb.Vector2
+	// The sprite texture path.
+	TexturePath *string
+}
+
 // Create a 2D triangle node with optional texture, origin and bitmap size.
 type Triangle2dCreateOptions struct {
 	// The texture size used for scale conversion.
@@ -5593,6 +6175,64 @@ type Triangle2dCreateOptions struct {
 // NewTriangle2dCreateOptions creates Triangle2dCreateOptions with its required fields populated.
 func NewTriangle2dCreateOptions(texturePath string) Triangle2dCreateOptions {
 	return Triangle2dCreateOptions{TexturePath: texturePath}
+}
+
+// Update a 3D triangle's state, flags and geometry.
+type Triangle3dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// The object dimensions.
+	Dimensions *osb.Vector3
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The orientation quaternion.
+	Orientation *osb.Vector4
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The local pivot.
+	Pivot *osb.Vector3
+	// The triangle point channels.
+	Points [][]osb.Keyframe3
+	// The initial position.
+	Position *osb.Vector3
+	// The initial rotation.
+	Rotation *osb.Vector3
+	// The independent X rotation.
+	RotationX *float64
+	// The independent Y rotation.
+	RotationY *float64
+	// The independent Z rotation.
+	RotationZ *float64
+	// The initial scale.
+	Scale *osb.Vector3
+	// The child ordering strategy.
+	Sorter *osb.SorterType
+	// The sort key used by index sorters.
+	SortIndex *float64
+	// The texture path.
+	TexturePath *string
+	// The painter's-algorithm depth.
+	ZDepth *float64
 }
 
 // Create a 3D triangle node with optional texture, origin and bitmap size.

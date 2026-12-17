@@ -16,6 +16,7 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+import math
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
@@ -54,6 +55,96 @@ class Vector2(BaseModel):
         if y is not _MODEL_FIELD_UNSET:
             data["y"] = y
         super().__init__(**data)
+
+    def __math_ops__(self) -> None:
+        """Marker for injected math operations."""
+        pass
+
+    def __init__(
+        self,
+        x: Union[StrictFloat, StrictInt] = 0.0,
+        y: Optional[Union[StrictFloat, StrictInt]] = None,
+        **data: Any,
+    ) -> None:
+        if y is None:
+            y = x
+        data["x"] = x
+        data["y"] = y
+        super().__init__(**data)
+
+    @property
+    def length(self) -> float:
+        return math.sqrt(self.x * self.x + self.y * self.y)
+
+    @property
+    def length_squared(self) -> float:
+        return self.x * self.x + self.y * self.y
+
+    def add(self, other: "Vector2") -> "Vector2":
+        return Vector2(self.x + other.x, self.y + other.y)
+
+    def subtract(self, other: "Vector2") -> "Vector2":
+        return Vector2(self.x - other.x, self.y - other.y)
+
+    def multiply(self, factor: float) -> "Vector2":
+        return Vector2(self.x * factor, self.y * factor)
+
+    def divide(self, factor: float) -> "Vector2":
+        return Vector2(self.x / factor, self.y / factor)
+
+    def dot(self, other: "Vector2") -> float:
+        return self.x * other.x + self.y * other.y
+
+    def distance(self, other: "Vector2") -> float:
+        return (self - other).length
+
+    def lerp(self, other: "Vector2", amount: float) -> "Vector2":
+        return Vector2(self.x + (other.x - self.x) * amount, self.y + (other.y - self.y) * amount)
+
+    def normalized(self) -> "Vector2":
+        length = self.length
+        return Vector2(self.x, self.y) if length == 0 else self.divide(length)
+
+    def normalize(self) -> None:
+        normalized = self.normalized()
+        self.x, self.y = normalized.x, normalized.y
+
+    def perpendicular(self) -> "Vector2":
+        return Vector2(-self.y, self.x)
+
+    def clamp(self, minimum: "Vector2", maximum: "Vector2") -> "Vector2":
+        return Vector2(
+            min(max(self.x, minimum.x), maximum.x),
+            min(max(self.y, minimum.y), maximum.y),
+        )
+
+    def min(self, other: "Vector2") -> "Vector2":
+        return Vector2(min(self.x, other.x), min(self.y, other.y))
+
+    def max(self, other: "Vector2") -> "Vector2":
+        return Vector2(max(self.x, other.x), max(self.y, other.y))
+
+    @classmethod
+    def from_scalar(cls, value: float) -> "Vector2":
+        return cls(value, value)
+
+    def __add__(self, other: "Vector2") -> "Vector2":
+        return self.add(other)
+
+    def __sub__(self, other: "Vector2") -> "Vector2":
+        return self.subtract(other)
+
+    def __mul__(self, factor: float) -> "Vector2":
+        return self.multiply(factor)
+
+    def __rmul__(self, factor: float) -> "Vector2":
+        return self.multiply(factor)
+
+    def __truediv__(self, factor: float) -> "Vector2":
+        return self.divide(factor)
+
+    def __neg__(self) -> "Vector2":
+        return Vector2(-self.x, -self.y)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -103,4 +194,11 @@ class Vector2(BaseModel):
         })
         return _obj
 
-
+Vector2.Zero = Vector2(0.0, 0.0)
+Vector2.One = Vector2(1.0, 1.0)
+Vector2.UnitX = Vector2(1.0, 0.0)
+Vector2.UnitY = Vector2(0.0, 1.0)
+Vector2.ZERO = Vector2.Zero
+Vector2.ONE = Vector2.One
+Vector2.UNIT_X = Vector2.UnitX
+Vector2.UNIT_Y = Vector2.UnitY

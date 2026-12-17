@@ -6,7 +6,6 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.EasingAPI;
 import moe.tochi.osbtk.model.ApplyEasingRequest;
-import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.EasingAmplifyBezierRequest;
 import moe.tochi.osbtk.model.EasingAmplifyEasingRequest;
 import moe.tochi.osbtk.model.EasingBezierValueRequest;
@@ -22,8 +21,10 @@ import moe.tochi.osbtk.model.EasingSampleEasingRequest;
 import moe.tochi.osbtk.model.EasingSegment;
 import moe.tochi.osbtk.model.EasingStaggerEasingRequest;
 import moe.tochi.osbtk.model.EasingStretchEasingRequest;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.EasingValueRequest;
 import moe.tochi.osbtk.model.HelperRequest;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.client.ApplyEasingOptions;
 import moe.tochi.osbtk.client.EasingAmplifyBezierOptions;
 import moe.tochi.osbtk.client.EasingAmplifyEasingOptions;
@@ -114,7 +115,7 @@ public abstract class Easing {
      *
      * @return The amplified easing value
      */
-    public static double amplifyEasing(Double amount, moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+    public static double amplifyEasing(Double amount, OsbEasing easing, Double t) throws ApiException {
         return amplifyEasing(EasingAmplifyEasingOptions.builder().amount(amount).easing(easing).t(t).build());
     }
 
@@ -140,7 +141,7 @@ public abstract class Easing {
      *
      * @return The eased value at `t`
      */
-    public static double applyEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+    public static double applyEasing(OsbEasing easing, Double t) throws ApiException {
         return applyEasing(ApplyEasingOptions.builder().easing(easing).t(t).build());
     }
 
@@ -197,7 +198,7 @@ public abstract class Easing {
      *
      * @return The blended easing value
      */
-    public static double blendEasing(moe.tochi.osbtk.model.Easing a, moe.tochi.osbtk.model.Easing b, Double t) throws ApiException {
+    public static double blendEasing(OsbEasing a, OsbEasing b, Double t) throws ApiException {
         return blendEasing(EasingBlendEasingOptions.builder().a(a).b(b).t(t).build());
     }
 
@@ -211,7 +212,7 @@ public abstract class Easing {
      *
      * @return The blended easing value
      */
-    public static double blendEasing(moe.tochi.osbtk.model.Easing a, moe.tochi.osbtk.model.Easing b, Double t, Double amount) throws ApiException {
+    public static double blendEasing(OsbEasing a, OsbEasing b, Double t, Double amount) throws ApiException {
         return blendEasing(EasingBlendEasingOptions.builder().a(a).b(b).t(t).amount(amount).build());
     }
 
@@ -275,7 +276,7 @@ public abstract class Easing {
      *
      * @return The composed easing value
      */
-    public static double composeEasing(moe.tochi.osbtk.model.Easing inner, moe.tochi.osbtk.model.Easing outer, Double t) throws ApiException {
+    public static double composeEasing(OsbEasing inner, OsbEasing outer, Double t) throws ApiException {
         return composeEasing(EasingComposeEasingOptions.builder().inner(inner).outer(outer).t(t).build());
     }
 
@@ -308,11 +309,11 @@ public abstract class Easing {
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param easing The easing function or custom cubic-bezier curve.
      *
      * @return The eased value at `t` for the named or cubic-bezier easing
      */
-    public static double easingValue(Double t, moe.tochi.osbtk.model.Easing easing) throws ApiException {
+    public static double easingValue(Double t, moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
         return easingValue(EasingValueOptions.builder().t(t).easing(easing).build());
     }
 
@@ -320,13 +321,24 @@ public abstract class Easing {
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing A named easing (used when `cubicBezier` is absent).
-     * @param cubicBezier A CSS-style cubic-bezier easing.
+     * @param easing The easing function or custom cubic-bezier curve.
      *
      * @return The eased value at `t` for the named or cubic-bezier easing
      */
-    public static double easingValue(Double t, moe.tochi.osbtk.model.Easing easing, CubicBezierEasing cubicBezier) throws ApiException {
-        return easingValue(EasingValueOptions.builder().t(t).easing(easing).cubicBezier(cubicBezier).build());
+    public static double easingValue(Double t, moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        return easingValue(EasingValueOptions.builder().t(t).easing(easing).build());
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param t The normalized time in `0.0..=1.0`.
+     * @param easing The easing function or custom cubic-bezier curve.
+     *
+     * @return The eased value at `t` for the named or cubic-bezier easing
+     */
+    public static double easingValue(Double t, moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        return easingValue(EasingValueOptions.builder().t(t).easing(easing).build());
     }
 
     /**
@@ -338,7 +350,6 @@ public abstract class Easing {
      */
     public static double easingValue(EasingValueOptions options) throws ApiException {
         return new EasingAPI(configuration()).easingValue(new EasingValueRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -351,7 +362,7 @@ public abstract class Easing {
      *
      * @return The mirrored easing value
      */
-    public static double mirrorEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+    public static double mirrorEasing(OsbEasing easing, Double t) throws ApiException {
         return mirrorEasing(EasingMirrorEasingOptions.builder().easing(easing).t(t).build());
     }
 
@@ -376,7 +387,7 @@ public abstract class Easing {
      *
      * @return The ping-ponged easing value
      */
-    public static double pingPongEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+    public static double pingPongEasing(OsbEasing easing, Double t) throws ApiException {
         return pingPongEasing(EasingPingPongEasingOptions.builder().easing(easing).t(t).build());
     }
 
@@ -426,7 +437,7 @@ public abstract class Easing {
      *
      * @return The repeated easing value
      */
-    public static double repeatEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+    public static double repeatEasing(OsbEasing easing, Double t) throws ApiException {
         return repeatEasing(EasingRepeatEasingOptions.builder().easing(easing).t(t).build());
     }
 
@@ -439,7 +450,7 @@ public abstract class Easing {
      *
      * @return The repeated easing value
      */
-    public static double repeatEasing(moe.tochi.osbtk.model.Easing easing, Double t, Integer count) throws ApiException {
+    public static double repeatEasing(OsbEasing easing, Double t, Integer count) throws ApiException {
         return repeatEasing(EasingRepeatEasingOptions.builder().easing(easing).t(t).count(count).build());
     }
 
@@ -465,7 +476,7 @@ public abstract class Easing {
      *
      * @return The time-reversed easing value
      */
-    public static double reverseEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+    public static double reverseEasing(OsbEasing easing, Double t) throws ApiException {
         return reverseEasing(EasingReverseEasingOptions.builder().easing(easing).t(t).build());
     }
 
@@ -534,7 +545,7 @@ public abstract class Easing {
      *
      * @return The evenly spaced easing samples
      */
-    public static List<Double> sampleEasing(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+    public static List<Double> sampleEasing(OsbEasing easing) throws ApiException {
         return sampleEasing(EasingSampleEasingOptions.builder().easing(easing).build());
     }
 
@@ -546,7 +557,7 @@ public abstract class Easing {
      *
      * @return The evenly spaced easing samples
      */
-    public static List<Double> sampleEasing(moe.tochi.osbtk.model.Easing easing, Integer count) throws ApiException {
+    public static List<Double> sampleEasing(OsbEasing easing, Integer count) throws ApiException {
         return sampleEasing(EasingSampleEasingOptions.builder().easing(easing).count(count).build());
     }
 
@@ -598,7 +609,7 @@ public abstract class Easing {
      *
      * @return The eased value over the remapped subrange
      */
-    public static double stretchEasing(moe.tochi.osbtk.model.Easing easing, Double from, Double t, Double to) throws ApiException {
+    public static double stretchEasing(OsbEasing easing, Double from, Double t, Double to) throws ApiException {
         return stretchEasing(EasingStretchEasingOptions.builder().easing(easing).from(from).t(t).to(to).build());
     }
 

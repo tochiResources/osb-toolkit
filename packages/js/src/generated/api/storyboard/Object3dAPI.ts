@@ -150,6 +150,27 @@ export interface ApiObject3dAPIAnchorAtRequest {
     object3dTimeRequest: Object3dTimeRequest;
 }
 
+export interface ApiObject3dAPIAnchorXAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIAnchorYAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIAnchorZAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiObject3dAPIColorRequest {
     /**
      * 
@@ -227,6 +248,27 @@ export interface ApiObject3dAPIPositionAtRequest {
     object3dTimeRequest: Object3dTimeRequest;
 }
 
+export interface ApiObject3dAPIPositionXAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIPositionYAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIPositionZAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiObject3dAPIRemoveChildRequest {
     /**
      * 
@@ -248,7 +290,49 @@ export interface ApiObject3dAPIRotationAtRequest {
     object3dTimeRequest: Object3dTimeRequest;
 }
 
+export interface ApiObject3dAPIRotationXAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIRotationYAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIRotationZAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
 export interface ApiObject3dAPIScaleAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIScaleXAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIScaleYAtRequest {
+    /**
+     * 
+     */
+    object3dTimeRequest: Object3dTimeRequest;
+}
+
+export interface ApiObject3dAPIScaleZAtRequest {
     /**
      * 
      */
@@ -260,13 +344,6 @@ export interface ApiObject3dAPISetExcludeRequest {
      * 
      */
     object3dExcludeRequest: Object3dExcludeRequest;
-}
-
-export interface ApiObject3dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object3dConfigureRequest: Object3dConfigureRequest;
 }
 
 export interface ApiObject3dAPIStateAtRequest {
@@ -474,6 +551,153 @@ export class Object3dAPI extends runtime.BaseAPI {
      */
     async anchorAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._anchorAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorXAt without sending the request
+     */
+    protected async _anchorXAtRequestOpts(requestParameters: ApiObject3dAPIAnchorXAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling anchorXAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.anchorXAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local X anchor at a time.
+     * Sample the 3D object\'s local X anchor at a time.
+     */
+    protected async _anchorXAtRaw(requestParameters: ApiObject3dAPIAnchorXAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorXAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local X anchor at a time.
+     * Sample the 3D object\'s local X anchor at a time.
+     */
+    async anchorXAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorXAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorYAt without sending the request
+     */
+    protected async _anchorYAtRequestOpts(requestParameters: ApiObject3dAPIAnchorYAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling anchorYAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.anchorYAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local Y anchor at a time.
+     * Sample the 3D object\'s local Y anchor at a time.
+     */
+    protected async _anchorYAtRaw(requestParameters: ApiObject3dAPIAnchorYAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorYAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local Y anchor at a time.
+     * Sample the 3D object\'s local Y anchor at a time.
+     */
+    async anchorYAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorYAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for anchorZAt without sending the request
+     */
+    protected async _anchorZAtRequestOpts(requestParameters: ApiObject3dAPIAnchorZAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling anchorZAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.anchorZAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local Z anchor at a time.
+     * Sample the 3D object\'s local Z anchor at a time.
+     */
+    protected async _anchorZAtRaw(requestParameters: ApiObject3dAPIAnchorZAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._anchorZAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local Z anchor at a time.
+     * Sample the 3D object\'s local Z anchor at a time.
+     */
+    async anchorZAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._anchorZAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1017,6 +1241,153 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for positionXAt without sending the request
+     */
+    protected async _positionXAtRequestOpts(requestParameters: ApiObject3dAPIPositionXAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling positionXAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.positionXAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local X position at a time.
+     * Sample the 3D object\'s local X position at a time.
+     */
+    protected async _positionXAtRaw(requestParameters: ApiObject3dAPIPositionXAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._positionXAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local X position at a time.
+     * Sample the 3D object\'s local X position at a time.
+     */
+    async positionXAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._positionXAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for positionYAt without sending the request
+     */
+    protected async _positionYAtRequestOpts(requestParameters: ApiObject3dAPIPositionYAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling positionYAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.positionYAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local Y position at a time.
+     * Sample the 3D object\'s local Y position at a time.
+     */
+    protected async _positionYAtRaw(requestParameters: ApiObject3dAPIPositionYAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._positionYAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local Y position at a time.
+     * Sample the 3D object\'s local Y position at a time.
+     */
+    async positionYAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._positionYAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for positionZAt without sending the request
+     */
+    protected async _positionZAtRequestOpts(requestParameters: ApiObject3dAPIPositionZAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling positionZAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.positionZAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local Z position at a time.
+     * Sample the 3D object\'s local Z position at a time.
+     */
+    protected async _positionZAtRaw(requestParameters: ApiObject3dAPIPositionZAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._positionZAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local Z position at a time.
+     * Sample the 3D object\'s local Z position at a time.
+     */
+    async positionZAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._positionZAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for removeChild without sending the request
      */
     protected async _removeChildRequestOpts(requestParameters: ApiObject3dAPIRemoveChildRequest): Promise<runtime.RequestOpts> {
@@ -1147,19 +1518,166 @@ export class Object3dAPI extends runtime.BaseAPI {
      * Sample the 2D (3D) object\'s local rotation at a time.
      * Sample the 2D (3D) object\'s local rotation at a time.
      */
-    protected async _rotationAtRaw(requestParameters: ApiObject3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+    protected async _rotationAtRaw(requestParameters: ApiObject3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
         const requestOptions = await this._rotationAtRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
     }
 
     /**
      * Sample the 2D (3D) object\'s local rotation at a time.
      * Sample the 2D (3D) object\'s local rotation at a time.
      */
-    async rotationAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+    async rotationAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._rotationAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotationXAt without sending the request
+     */
+    protected async _rotationXAtRequestOpts(requestParameters: ApiObject3dAPIRotationXAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling rotationXAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.rotationXAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local X rotation at a time.
+     * Sample the 3D object\'s local X rotation at a time.
+     */
+    protected async _rotationXAtRaw(requestParameters: ApiObject3dAPIRotationXAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotationXAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local X rotation at a time.
+     * Sample the 3D object\'s local X rotation at a time.
+     */
+    async rotationXAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotationXAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotationYAt without sending the request
+     */
+    protected async _rotationYAtRequestOpts(requestParameters: ApiObject3dAPIRotationYAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling rotationYAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.rotationYAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local Y rotation at a time.
+     * Sample the 3D object\'s local Y rotation at a time.
+     */
+    protected async _rotationYAtRaw(requestParameters: ApiObject3dAPIRotationYAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotationYAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local Y rotation at a time.
+     * Sample the 3D object\'s local Y rotation at a time.
+     */
+    async rotationYAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotationYAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotationZAt without sending the request
+     */
+    protected async _rotationZAtRequestOpts(requestParameters: ApiObject3dAPIRotationZAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling rotationZAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.rotationZAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local Z rotation at a time.
+     * Sample the 3D object\'s local Z rotation at a time.
+     */
+    protected async _rotationZAtRaw(requestParameters: ApiObject3dAPIRotationZAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotationZAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local Z rotation at a time.
+     * Sample the 3D object\'s local Z rotation at a time.
+     */
+    async rotationZAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotationZAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1213,6 +1731,153 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for scaleXAt without sending the request
+     */
+    protected async _scaleXAtRequestOpts(requestParameters: ApiObject3dAPIScaleXAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling scaleXAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.scaleXAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local X scale at a time.
+     * Sample the 3D object\'s local X scale at a time.
+     */
+    protected async _scaleXAtRaw(requestParameters: ApiObject3dAPIScaleXAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleXAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local X scale at a time.
+     * Sample the 3D object\'s local X scale at a time.
+     */
+    async scaleXAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleXAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleYAt without sending the request
+     */
+    protected async _scaleYAtRequestOpts(requestParameters: ApiObject3dAPIScaleYAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling scaleYAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.scaleYAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local Y scale at a time.
+     * Sample the 3D object\'s local Y scale at a time.
+     */
+    protected async _scaleYAtRaw(requestParameters: ApiObject3dAPIScaleYAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleYAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local Y scale at a time.
+     * Sample the 3D object\'s local Y scale at a time.
+     */
+    async scaleYAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleYAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleZAt without sending the request
+     */
+    protected async _scaleZAtRequestOpts(requestParameters: ApiObject3dAPIScaleZAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dTimeRequest',
+                'Required parameter "object3dTimeRequest" was null or undefined when calling scaleZAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.scaleZAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3D object\'s local Z scale at a time.
+     * Sample the 3D object\'s local Z scale at a time.
+     */
+    protected async _scaleZAtRaw(requestParameters: ApiObject3dAPIScaleZAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._scaleZAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3D object\'s local Z scale at a time.
+     * Sample the 3D object\'s local Z scale at a time.
+     */
+    async scaleZAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._scaleZAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for setExclude without sending the request
      */
     protected async _setExcludeRequestOpts(requestParameters: ApiObject3dAPISetExcludeRequest): Promise<runtime.RequestOpts> {
@@ -1258,55 +1923,6 @@ export class Object3dAPI extends runtime.BaseAPI {
      */
     async setExclude(object3dExcludeRequest: Object3dExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._setExcludeRaw({ object3dExcludeRequest: object3dExcludeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiObject3dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Object3d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 2D (3D) object\'s initial state and return its information.
-     * Update the 2D (3D) object\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiObject3dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 2D (3D) object\'s initial state and return its information.
-     * Update the 2D (3D) object\'s initial state and return its information.
-     */
-    async setInitialState(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3dInfo> {
-        const response = await this._setInitialStateRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1637,18 +2253,18 @@ export class Object3dAPI extends runtime.BaseAPI {
      * Sample the 2D (3D) object\'s world rotation at a time.
      * Sample the 2D (3D) object\'s world rotation at a time.
      */
-    protected async _worldRotationAtRaw(requestParameters: ApiObject3dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+    protected async _worldRotationAtRaw(requestParameters: ApiObject3dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
         const requestOptions = await this._worldRotationAtRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
     }
 
     /**
      * Sample the 2D (3D) object\'s world rotation at a time.
      * Sample the 2D (3D) object\'s world rotation at a time.
      */
-    async worldRotationAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+    async worldRotationAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._worldRotationAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }

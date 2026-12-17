@@ -15,66 +15,54 @@ inline void Node3dBase::additive() {
     Node3dBase::additive(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::additive(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::additive(T&& value) {
     Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::additive(positional_options);
 }
 
-inline void Node3dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::additive(positional_options);
-}
-
-inline void Node3dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::additive(positional_options);
-}
-
-inline void Node3dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::additive(positional_options);
-}
-
-inline void Node3dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node3dBase::additive(positional_options);
-}
-
-inline void Node3dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node3dBase::additive(positional_options);
-}
-
-inline void Node3dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> start_time) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::additive(positional_options);
+}
+
+inline void Node3dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::additive(positional_options);
+}
+
+inline void Node3dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    Node3dBase::additive(positional_options);
+}
+
+inline void Node3dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    Node3dBase::additive(positional_options);
+}
+
+inline void Node3dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::additive(positional_options);
 }
 
@@ -87,54 +75,43 @@ inline void Node3dBase::anchor() {
     Node3dBase::anchor(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::anchor(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::anchor(T&& value) {
     Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::anchor(positional_options);
 }
 
-inline void Node3dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::anchor(positional_options);
-}
-
-inline void Node3dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::anchor(positional_options);
-}
-
-inline void Node3dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::anchor(positional_options);
-}
-
-inline void Node3dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time, std::optional<sdk::Vector3> start) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::anchor(positional_options);
-}
-
-inline void Node3dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<double> start_time) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::anchor(positional_options);
+}
+
+inline void Node3dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::anchor(positional_options);
+}
+
+inline void Node3dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::anchor(positional_options);
+}
+
+inline void Node3dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<sdk::Vector3> end) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::anchor(positional_options);
 }
 
@@ -147,54 +124,43 @@ inline void Node3dBase::anchor_x() {
     Node3dBase::anchor_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::anchor_x(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::anchor_x(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::anchor_x(positional_options);
 }
 
-inline void Node3dBase::anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::anchor_x(positional_options);
-}
-
-inline void Node3dBase::anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::anchor_x(positional_options);
-}
-
-inline void Node3dBase::anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::anchor_x(positional_options);
-}
-
-inline void Node3dBase::anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::anchor_x(positional_options);
-}
-
-inline void Node3dBase::anchor_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::anchor_x(positional_options);
+}
+
+inline void Node3dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::anchor_x(positional_options);
+}
+
+inline void Node3dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::anchor_x(positional_options);
+}
+
+inline void Node3dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::anchor_x(positional_options);
 }
 
@@ -207,54 +173,43 @@ inline void Node3dBase::anchor_y() {
     Node3dBase::anchor_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::anchor_y(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::anchor_y(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::anchor_y(positional_options);
 }
 
-inline void Node3dBase::anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::anchor_y(positional_options);
-}
-
-inline void Node3dBase::anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::anchor_y(positional_options);
-}
-
-inline void Node3dBase::anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::anchor_y(positional_options);
-}
-
-inline void Node3dBase::anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::anchor_y(positional_options);
-}
-
-inline void Node3dBase::anchor_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::anchor_y(positional_options);
+}
+
+inline void Node3dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::anchor_y(positional_options);
+}
+
+inline void Node3dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::anchor_y(positional_options);
+}
+
+inline void Node3dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::anchor_y(positional_options);
 }
 
@@ -267,54 +222,43 @@ inline void Node3dBase::anchor_z() {
     Node3dBase::anchor_z(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::anchor_z(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::anchor_z(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::anchor_z(positional_options);
 }
 
-inline void Node3dBase::anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::anchor_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::anchor_z(positional_options);
-}
-
-inline void Node3dBase::anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::anchor_z(positional_options);
-}
-
-inline void Node3dBase::anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::anchor_z(positional_options);
-}
-
-inline void Node3dBase::anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::anchor_z(positional_options);
-}
-
-inline void Node3dBase::anchor_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::anchor_z(positional_options);
+}
+
+inline void Node3dBase::anchor_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::anchor_z(positional_options);
+}
+
+inline void Node3dBase::anchor_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::anchor_z(positional_options);
+}
+
+inline void Node3dBase::anchor_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::anchor_z(positional_options);
 }
 
@@ -405,79 +349,66 @@ inline void Node3dBase::command() {
     Node3dBase::command(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::command(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::command(T&& value) {
     Node3dCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::command(positional_options);
 }
 
-inline void Node3dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end) {
-    Node3dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time) {
-    Node3dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time, std::optional<std::string> kind) {
-    Node3dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.kind = kind;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time, std::optional<std::string> kind, std::optional<std::string> parameter) {
-    Node3dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.kind = kind;
-    positional_options.parameter = parameter;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time, std::optional<std::string> kind, std::optional<std::string> parameter, std::optional<sdk::CommandValue> start) {
-    Node3dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.kind = kind;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time, std::optional<std::string> kind, std::optional<std::string> parameter, std::optional<sdk::CommandValue> start, std::optional<double> start_time) {
-    Node3dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.kind = kind;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::command(positional_options);
+}
+
+inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::command(positional_options);
+}
+
+inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start) {
+    Node3dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::command(positional_options);
+}
+
+inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
+    Node3dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node3dBase::command(positional_options);
+}
+
+inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
+    Node3dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.parameter = parameter;
+    Node3dBase::command(positional_options);
+}
+
+inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<std::string> kind) {
+    Node3dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.parameter = parameter;
+    positional_options.kind = kind;
     Node3dBase::command(positional_options);
 }
 
@@ -489,7 +420,7 @@ inline Json Node3dBase::commands() {
     return detail::call(*library_, "Node3d.commands", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", "{}"));
 }
 
-inline Json Node3dBase::configure(const Object3dConfigureOptions& options) {
+inline Json Node3dBase::configure(const Node3dConfigureOptions& options) {
     return detail::call(*library_, "Node3d.configure", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
@@ -516,66 +447,54 @@ inline void Node3dBase::flip_h() {
     Node3dBase::flip_h(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::flip_h(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::flip_h(T&& value) {
     Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::flip_h(positional_options);
 }
 
-inline void Node3dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::flip_h(positional_options);
-}
-
-inline void Node3dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::flip_h(positional_options);
-}
-
-inline void Node3dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::flip_h(positional_options);
-}
-
-inline void Node3dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node3dBase::flip_h(positional_options);
-}
-
-inline void Node3dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node3dBase::flip_h(positional_options);
-}
-
-inline void Node3dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> start_time) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::flip_h(positional_options);
+}
+
+inline void Node3dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::flip_h(positional_options);
+}
+
+inline void Node3dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    Node3dBase::flip_h(positional_options);
+}
+
+inline void Node3dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    Node3dBase::flip_h(positional_options);
+}
+
+inline void Node3dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::flip_h(positional_options);
 }
 
@@ -588,66 +507,54 @@ inline void Node3dBase::flip_v() {
     Node3dBase::flip_v(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::flip_v(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::flip_v(T&& value) {
     Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::flip_v(positional_options);
 }
 
-inline void Node3dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::flip_v(positional_options);
-}
-
-inline void Node3dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::flip_v(positional_options);
-}
-
-inline void Node3dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::flip_v(positional_options);
-}
-
-inline void Node3dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node3dBase::flip_v(positional_options);
-}
-
-inline void Node3dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node3dBase::flip_v(positional_options);
-}
-
-inline void Node3dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> start_time) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::flip_v(positional_options);
+}
+
+inline void Node3dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::flip_v(positional_options);
+}
+
+inline void Node3dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    Node3dBase::flip_v(positional_options);
+}
+
+inline void Node3dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    Node3dBase::flip_v(positional_options);
+}
+
+inline void Node3dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::flip_v(positional_options);
 }
 
@@ -692,54 +599,43 @@ inline void Node3dBase::move() {
     Node3dBase::move(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::move(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::move(T&& value) {
     Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::move(positional_options);
 }
 
-inline void Node3dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::move(positional_options);
-}
-
-inline void Node3dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::move(positional_options);
-}
-
-inline void Node3dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::move(positional_options);
-}
-
-inline void Node3dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time, std::optional<sdk::Vector3> start) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::move(positional_options);
-}
-
-inline void Node3dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<double> start_time) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::move(positional_options);
+}
+
+inline void Node3dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::move(positional_options);
+}
+
+inline void Node3dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::move(positional_options);
+}
+
+inline void Node3dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<sdk::Vector3> end) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::move(positional_options);
 }
 
@@ -752,54 +648,43 @@ inline void Node3dBase::move_x() {
     Node3dBase::move_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::move_x(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::move_x(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::move_x(positional_options);
 }
 
-inline void Node3dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::move_x(positional_options);
-}
-
-inline void Node3dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::move_x(positional_options);
-}
-
-inline void Node3dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::move_x(positional_options);
-}
-
-inline void Node3dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::move_x(positional_options);
-}
-
-inline void Node3dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::move_x(positional_options);
+}
+
+inline void Node3dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::move_x(positional_options);
+}
+
+inline void Node3dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::move_x(positional_options);
+}
+
+inline void Node3dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::move_x(positional_options);
 }
 
@@ -812,54 +697,43 @@ inline void Node3dBase::move_y() {
     Node3dBase::move_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::move_y(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::move_y(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::move_y(positional_options);
 }
 
-inline void Node3dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::move_y(positional_options);
-}
-
-inline void Node3dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::move_y(positional_options);
-}
-
-inline void Node3dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::move_y(positional_options);
-}
-
-inline void Node3dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::move_y(positional_options);
-}
-
-inline void Node3dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::move_y(positional_options);
+}
+
+inline void Node3dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::move_y(positional_options);
+}
+
+inline void Node3dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::move_y(positional_options);
+}
+
+inline void Node3dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::move_y(positional_options);
 }
 
@@ -872,54 +746,43 @@ inline void Node3dBase::move_z() {
     Node3dBase::move_z(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::move_z(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::move_z(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::move_z(positional_options);
 }
 
-inline void Node3dBase::move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::move_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::move_z(positional_options);
-}
-
-inline void Node3dBase::move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::move_z(positional_options);
-}
-
-inline void Node3dBase::move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::move_z(positional_options);
-}
-
-inline void Node3dBase::move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::move_z(positional_options);
-}
-
-inline void Node3dBase::move_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::move_z(positional_options);
+}
+
+inline void Node3dBase::move_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::move_z(positional_options);
+}
+
+inline void Node3dBase::move_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::move_z(positional_options);
+}
+
+inline void Node3dBase::move_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::move_z(positional_options);
 }
 
@@ -932,67 +795,65 @@ inline void Node3dBase::orientation() {
     Node3dBase::orientation(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::orientation(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::orientation(T&& value) {
     Node3dOrientationOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::orientation(positional_options);
 }
 
-inline void Node3dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::orientation(positional_options);
-}
-
-inline void Node3dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end) {
-    Node3dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::orientation(positional_options);
-}
-
-inline void Node3dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end, std::optional<double> end_time) {
-    Node3dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::orientation(positional_options);
-}
-
-inline void Node3dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end, std::optional<double> end_time, std::optional<std::vector<sdk::ChannelAxis>> locked_axes) {
-    Node3dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.locked_axes = locked_axes;
-    Node3dBase::orientation(positional_options);
-}
-
-inline void Node3dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end, std::optional<double> end_time, std::optional<std::vector<sdk::ChannelAxis>> locked_axes, std::optional<sdk::Vector4> start) {
-    Node3dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.locked_axes = locked_axes;
-    positional_options.start = start;
-    Node3dBase::orientation(positional_options);
-}
-
-inline void Node3dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end, std::optional<double> end_time, std::optional<std::vector<sdk::ChannelAxis>> locked_axes, std::optional<sdk::Vector4> start, std::optional<double> start_time) {
-    Node3dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.locked_axes = locked_axes;
-    positional_options.start = start;
     positional_options.start_time = start_time;
     Node3dBase::orientation(positional_options);
+}
+
+inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dOrientationOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::orientation(positional_options);
+}
+
+inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start) {
+    Node3dOrientationOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::orientation(positional_options);
+}
+
+inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end) {
+    Node3dOrientationOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node3dBase::orientation(positional_options);
+}
+
+inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end, std::optional<std::vector<sdk::ChannelAxis>> locked_axes) {
+    Node3dOrientationOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.locked_axes = locked_axes;
+    Node3dBase::orientation(positional_options);
+}
+
+inline Json Node3dBase::orientation_at(const Object3dTimeOptions& options) {
+    return detail::call(*library_, "Node3d.orientationAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json Node3dBase::orientation_at(T&& value) {
+    Object3dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node3dBase::orientation_at(positional_options);
 }
 
 inline void Node3dBase::parameter(const Node3dParameterCommandOptions& options) {
@@ -1004,66 +865,54 @@ inline void Node3dBase::parameter() {
     Node3dBase::parameter(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::parameter(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::parameter(T&& value) {
     Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::parameter(positional_options);
 }
 
-inline void Node3dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::parameter(positional_options);
-}
-
-inline void Node3dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::parameter(positional_options);
-}
-
-inline void Node3dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::parameter(positional_options);
-}
-
-inline void Node3dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node3dBase::parameter(positional_options);
-}
-
-inline void Node3dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node3dBase::parameter(positional_options);
-}
-
-inline void Node3dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> start_time) {
-    Node3dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::parameter(positional_options);
+}
+
+inline void Node3dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::parameter(positional_options);
+}
+
+inline void Node3dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    Node3dBase::parameter(positional_options);
+}
+
+inline void Node3dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    Node3dBase::parameter(positional_options);
+}
+
+inline void Node3dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
+    Node3dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::parameter(positional_options);
 }
 
@@ -1076,54 +925,43 @@ inline void Node3dBase::rotate() {
     Node3dBase::rotate(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::rotate(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::rotate(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::rotate(positional_options);
 }
 
-inline void Node3dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::rotate(positional_options);
-}
-
-inline void Node3dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::rotate(positional_options);
-}
-
-inline void Node3dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::rotate(positional_options);
-}
-
-inline void Node3dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::rotate(positional_options);
-}
-
-inline void Node3dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::rotate(positional_options);
+}
+
+inline void Node3dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::rotate(positional_options);
+}
+
+inline void Node3dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::rotate(positional_options);
+}
+
+inline void Node3dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::rotate(positional_options);
 }
 
@@ -1136,54 +974,43 @@ inline void Node3dBase::rotate_x() {
     Node3dBase::rotate_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::rotate_x(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::rotate_x(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::rotate_x(positional_options);
 }
 
-inline void Node3dBase::rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::rotate_x(positional_options);
-}
-
-inline void Node3dBase::rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::rotate_x(positional_options);
-}
-
-inline void Node3dBase::rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::rotate_x(positional_options);
-}
-
-inline void Node3dBase::rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::rotate_x(positional_options);
-}
-
-inline void Node3dBase::rotate_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::rotate_x(positional_options);
+}
+
+inline void Node3dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::rotate_x(positional_options);
+}
+
+inline void Node3dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::rotate_x(positional_options);
+}
+
+inline void Node3dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::rotate_x(positional_options);
 }
 
@@ -1196,54 +1023,43 @@ inline void Node3dBase::rotate_y() {
     Node3dBase::rotate_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::rotate_y(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::rotate_y(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::rotate_y(positional_options);
 }
 
-inline void Node3dBase::rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::rotate_y(positional_options);
-}
-
-inline void Node3dBase::rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::rotate_y(positional_options);
-}
-
-inline void Node3dBase::rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::rotate_y(positional_options);
-}
-
-inline void Node3dBase::rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::rotate_y(positional_options);
-}
-
-inline void Node3dBase::rotate_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::rotate_y(positional_options);
+}
+
+inline void Node3dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::rotate_y(positional_options);
+}
+
+inline void Node3dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::rotate_y(positional_options);
+}
+
+inline void Node3dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::rotate_y(positional_options);
 }
 
@@ -1256,85 +1072,44 @@ inline void Node3dBase::rotate_z() {
     Node3dBase::rotate_z(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::rotate_z(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::rotate_z(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::rotate_z(positional_options);
 }
 
-inline void Node3dBase::rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::rotate_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::rotate_z(positional_options);
-}
-
-inline void Node3dBase::rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::rotate_z(positional_options);
-}
-
-inline void Node3dBase::rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::rotate_z(positional_options);
-}
-
-inline void Node3dBase::rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::rotate_z(positional_options);
-}
-
-inline void Node3dBase::rotate_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
     Node3dBase::rotate_z(positional_options);
 }
 
-inline double Node3dBase::rotation_x_at(const Object3dTimeOptions& options) {
-    return detail::call(*library_, "Node3d.rotationXAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+inline void Node3dBase::rotate_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::rotate_z(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::rotation_x_at(T&& value) {
-    Object3dTimeOptions positional_options;
-    positional_options.time = std::forward<T>(value);
-    return Node3dBase::rotation_x_at(positional_options);
+inline void Node3dBase::rotate_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::rotate_z(positional_options);
 }
 
-inline double Node3dBase::rotation_y_at(const Object3dTimeOptions& options) {
-    return detail::call(*library_, "Node3d.rotationYAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::rotation_y_at(T&& value) {
-    Object3dTimeOptions positional_options;
-    positional_options.time = std::forward<T>(value);
-    return Node3dBase::rotation_y_at(positional_options);
-}
-
-inline double Node3dBase::rotation_z_at(const Object3dTimeOptions& options) {
-    return detail::call(*library_, "Node3d.rotationZAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Node3dBase::rotation_z_at(T&& value) {
-    Object3dTimeOptions positional_options;
-    positional_options.time = std::forward<T>(value);
-    return Node3dBase::rotation_z_at(positional_options);
+inline void Node3dBase::rotate_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node3dBase::rotate_z(positional_options);
 }
 
 inline void Node3dBase::scale(const Node3dScalarCommandOptions& options) {
@@ -1346,54 +1121,43 @@ inline void Node3dBase::scale() {
     Node3dBase::scale(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::scale(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::scale(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::scale(positional_options);
 }
 
-inline void Node3dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::scale(positional_options);
-}
-
-inline void Node3dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::scale(positional_options);
-}
-
-inline void Node3dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::scale(positional_options);
-}
-
-inline void Node3dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::scale(positional_options);
-}
-
-inline void Node3dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::scale(positional_options);
+}
+
+inline void Node3dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::scale(positional_options);
+}
+
+inline void Node3dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::scale(positional_options);
+}
+
+inline void Node3dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::scale(positional_options);
 }
 
@@ -1406,54 +1170,43 @@ inline void Node3dBase::scale_vec() {
     Node3dBase::scale_vec(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::scale_vec(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::scale_vec(T&& value) {
     Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::scale_vec(positional_options);
 }
 
-inline void Node3dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::scale_vec(positional_options);
-}
-
-inline void Node3dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::scale_vec(positional_options);
-}
-
-inline void Node3dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::scale_vec(positional_options);
-}
-
-inline void Node3dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time, std::optional<sdk::Vector3> start) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::scale_vec(positional_options);
-}
-
-inline void Node3dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector3> end, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<double> start_time) {
-    Node3dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::scale_vec(positional_options);
+}
+
+inline void Node3dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::scale_vec(positional_options);
+}
+
+inline void Node3dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::scale_vec(positional_options);
+}
+
+inline void Node3dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<sdk::Vector3> end) {
+    Node3dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::scale_vec(positional_options);
 }
 
@@ -1466,54 +1219,43 @@ inline void Node3dBase::scale_x() {
     Node3dBase::scale_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::scale_x(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::scale_x(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::scale_x(positional_options);
 }
 
-inline void Node3dBase::scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::scale_x(positional_options);
-}
-
-inline void Node3dBase::scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::scale_x(positional_options);
-}
-
-inline void Node3dBase::scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::scale_x(positional_options);
-}
-
-inline void Node3dBase::scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::scale_x(positional_options);
-}
-
-inline void Node3dBase::scale_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::scale_x(positional_options);
+}
+
+inline void Node3dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::scale_x(positional_options);
+}
+
+inline void Node3dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::scale_x(positional_options);
+}
+
+inline void Node3dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::scale_x(positional_options);
 }
 
@@ -1526,54 +1268,43 @@ inline void Node3dBase::scale_y() {
     Node3dBase::scale_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::scale_y(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::scale_y(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::scale_y(positional_options);
 }
 
-inline void Node3dBase::scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::scale_y(positional_options);
-}
-
-inline void Node3dBase::scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::scale_y(positional_options);
-}
-
-inline void Node3dBase::scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::scale_y(positional_options);
-}
-
-inline void Node3dBase::scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::scale_y(positional_options);
-}
-
-inline void Node3dBase::scale_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node3dBase::scale_y(positional_options);
+}
+
+inline void Node3dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::scale_y(positional_options);
+}
+
+inline void Node3dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node3dBase::scale_y(positional_options);
+}
+
+inline void Node3dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node3dBase::scale_y(positional_options);
 }
 
@@ -1586,715 +1317,44 @@ inline void Node3dBase::scale_z() {
     Node3dBase::scale_z(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node3dBase::scale_z(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::scale_z(T&& value) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node3dBase::scale_z(positional_options);
 }
 
-inline void Node3dBase::scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node3dBase::scale_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node3dBase::scale_z(positional_options);
-}
-
-inline void Node3dBase::scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node3dBase::scale_z(positional_options);
-}
-
-inline void Node3dBase::scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node3dBase::scale_z(positional_options);
-}
-
-inline void Node3dBase::scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::scale_z(positional_options);
-}
-
-inline void Node3dBase::scale_z(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node3dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
     Node3dBase::scale_z(positional_options);
 }
 
-inline Json Node3dBase::set_initial_state(const Object3dConfigureOptions& options) {
-    return detail::call(*library_, "Node3d.setInitialState", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+inline void Node3dBase::scale_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node3dBase::scale_z(positional_options);
 }
 
-inline Json Node3dBase::set_initial_state() {
-    Object3dConfigureOptions positional_options;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline Json Node3dBase::set_initial_state(T&& value) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = std::forward<T>(value);
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
+inline void Node3dBase::scale_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
     positional_options.start = start;
-    return Node3dBase::set_initial_state(positional_options);
+    Node3dBase::scale_z(positional_options);
 }
 
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
+inline void Node3dBase::scale_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node3dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
     positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
     positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
-    positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    positional_options.thickness = thickness;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness, std::optional<std::vector<sdk::Vector3>> vertices) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
-    positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    positional_options.thickness = thickness;
-    positional_options.vertices = vertices;
-    return Node3dBase::set_initial_state(positional_options);
-}
-
-inline Json Node3dBase::set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness, std::optional<std::vector<sdk::Vector3>> vertices, std::optional<double> z_depth) {
-    Object3dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dimensions = dimensions;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.origin = origin;
-    positional_options.pivot = pivot;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
-    positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    positional_options.thickness = thickness;
-    positional_options.vertices = vertices;
-    positional_options.z_depth = z_depth;
-    return Node3dBase::set_initial_state(positional_options);
+    Node3dBase::scale_z(positional_options);
 }
 
 inline void Node3dBase::set_name(const Node3dNameOptions& options) {

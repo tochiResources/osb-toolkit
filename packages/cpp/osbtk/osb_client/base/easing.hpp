@@ -78,10 +78,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double easing_value(T&& value);
 
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-    static double easing_value(double t, std::string easing);
-
-    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-    static double easing_value(double t, std::string easing, std::optional<sdk::CubicBezierEasing> cubic_bezier);
+    static double easing_value(double t, sdk::EasingValue easing);
 
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
     static double mirror_easing(const EasingMirrorEasingOptions& options);

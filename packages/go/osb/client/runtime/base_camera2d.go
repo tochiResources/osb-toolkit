@@ -92,22 +92,13 @@ func (c *camera2dBase) ColorAt(ctx context.Context, options osbClient.Camera2dTi
 // Configure: Configure the 2d camera's state and return its information.
 //
 // ctx: The request context.
-// options: Update a 2D object's initial state and flags.
+// options: Update a 2D camera node's state and flags.
 //
 // returns: Configure the 2d camera's state and return its information.
-func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Object2dConfigureOptions) (*osb.Camera2dInfo, *http.Response, error) {
-	body := osb.NewObject2dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
+func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2dConfigureOptions) (*osb.Camera2dInfo, *http.Response, error) {
+	body := osb.NewCamera2dConfigureRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
 	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
@@ -118,14 +109,8 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	if options.DofLevel != nil {
 		body.SetDofLevel(*options.DofLevel)
 	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
 	}
 	if options.FlipH != nil {
 		body.SetFlipH(*options.FlipH)
@@ -142,9 +127,6 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	if options.LodLevel != nil {
 		body.SetLodLevel(*options.LodLevel)
 	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
@@ -157,9 +139,6 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
 	if options.Position != nil {
 		body.SetPosition(*options.Position)
 	}
@@ -169,19 +148,7 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	if options.Scale != nil {
 		body.SetScale(*options.Scale)
 	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(*options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
-	return c.api.Configure(ctx).Object2dConfigureRequest(*body).Execute()
+	return c.api.Configure(ctx).Camera2dConfigureRequest(*body).Execute()
 }
 
 // DofAt: Sample depth-of-field opacity and blur for a 2d camera distance.
@@ -260,101 +227,6 @@ func (c *camera2dBase) RotationAt(ctx context.Context, options osbClient.Camera2
 		return 0, resp, err
 	}
 	return value.Value, resp, nil
-}
-
-// SetInitialState: Update the 2d camera's initial state and return its information.
-//
-// ctx: The request context.
-// options: Update a 2D object's initial state and flags.
-//
-// returns: Update the 2d camera's initial state and return its information.
-func (c *camera2dBase) SetInitialState(ctx context.Context, options osbClient.Object2dConfigureOptions) (*osb.Camera2dInfo, *http.Response, error) {
-	body := osb.NewObject2dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
-	if options.CommandSplitThreshold != nil {
-		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.DofDisabled != nil {
-		body.SetDofDisabled(*options.DofDisabled)
-	}
-	if options.DofLevel != nil {
-		body.SetDofLevel(*options.DofLevel)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
-	if options.Exclude != nil {
-		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
-	}
-	if options.FlipH != nil {
-		body.SetFlipH(*options.FlipH)
-	}
-	if options.FlipV != nil {
-		body.SetFlipV(*options.FlipV)
-	}
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.LodDisabled != nil {
-		body.SetLodDisabled(*options.LodDisabled)
-	}
-	if options.LodLevel != nil {
-		body.SetLodLevel(*options.LodLevel)
-	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(*options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
-	return c.api.SetInitialState(ctx).Object2dConfigureRequest(*body).Execute()
 }
 
 // WorldPositionAt: Sample the 2d camera's world position at a time.

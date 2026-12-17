@@ -3,11 +3,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.object2d_api import Object2dAPI
-from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.color.color4 import Color4
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
-from osbtk.models.storyboard.mesh_face import MeshFace
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.storyboard.node2d import Node2d
 from osbtk.models.storyboard.node2d_child import Node2dChild
 from osbtk.models.storyboard.object2d import Object2d as Object2dModel
@@ -27,7 +24,6 @@ from osbtk.models.api.storyboard.object2d_time_range_request import Object2dTime
 from osbtk.models.api.storyboard.object2d_time_request import Object2dTimeRequest
 from osbtk.models.api.storyboard.optional_object2d_result import OptionalObject2dResult
 from osbtk.models.core.osb_layer import OsbLayer
-from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.api.storyboard.parent_request import ParentRequest
 from osbtk.models.scene.scene2d import Scene2d
 from osbtk.models.scene.scene3d import Scene3d
@@ -226,6 +222,72 @@ class Object2d(Disposable, ABC):
         return Object2dAPI(self._configuration).anchor_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     @overload
+    def anchor_x_at(self, time: float) -> float:
+        """Sample the 2D object's local X anchor at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 2D object's local X anchor at a time.
+        """
+        ...
+
+    @overload
+    def anchor_x_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the 2D object's local X anchor at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the 2D object's local X anchor at a time.
+        """
+        ...
+
+    def anchor_x_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the 2D object's local X anchor at a time.
+
+        Returns:
+            Sample the 2D object's local X anchor at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).anchor_x_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
+    def anchor_y_at(self, time: float) -> float:
+        """Sample the 2D object's local Y anchor at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 2D object's local Y anchor at a time.
+        """
+        ...
+
+    @overload
+    def anchor_y_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the 2D object's local Y anchor at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the 2D object's local Y anchor at a time.
+        """
+        ...
+
+    def anchor_y_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the 2D object's local Y anchor at a time.
+
+        Returns:
+            Sample the 2D object's local Y anchor at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).anchor_y_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
     def color(self) -> None:
         """Apply a color command to the 2D object and its descendants.
 
@@ -235,37 +297,10 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def color(self, color: Optional[Color4]) -> None:
+    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Apply a color command to the 2D object and its descendants.
 
         Args:
-            color: A constant color value.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -274,65 +309,74 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def color(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Color4]) -> None:
+    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Apply a color command to the 2D object and its descendants.
 
         Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The color at the end.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Color4], endTime: Optional[float]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The color at the end.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Color4], endTime: Optional[float], start: Optional[Color4]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The color at the end.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Color4], endTime: Optional[float], start: Optional[Color4], startTime: Optional[float]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The color at the end.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Apply a color command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Apply a color command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Apply a color command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4]) -> None:
+        """Apply a color command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The color at the start.
+
+        Returns:
+            Apply a color command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4], end: Optional[Color4]) -> None:
+        """Apply a color command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The color at the start.
+            end: The color at the end.
+
+        Returns:
+            Apply a color command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4], end: Optional[Color4], color: Optional[Color4]) -> None:
+        """Apply a color command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The color at the start.
+            end: The color at the end.
+            color: A constant color value.
 
         Returns:
             Apply a color command to the 2D object and its descendants.
@@ -403,37 +447,10 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def color_hsb(self, color: Optional[Color4]) -> None:
+    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Apply a color-HSB command to the 2D object and its descendants.
 
         Args:
-            color: A constant color value.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
 
         Returns:
@@ -442,65 +459,74 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def color_hsb(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Color4]) -> None:
+    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Apply a color-HSB command to the 2D object and its descendants.
 
         Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
             easing: The easing function.
-            end: The color at the end.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Color4], endTime: Optional[float]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The color at the end.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Color4], endTime: Optional[float], start: Optional[Color4]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The color at the end.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, color: Optional[Color4], cubicBezier: Optional[CubicBezierEasing], easing: Optional[Easing], end: Optional[Color4], endTime: Optional[float], start: Optional[Color4], startTime: Optional[float]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            color: A constant color value.
-            cubicBezier: An optional cubic-bezier easing.
-            easing: The easing function.
-            end: The color at the end.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Apply a color-HSB command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Apply a color-HSB command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Apply a color-HSB command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4]) -> None:
+        """Apply a color-HSB command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The color at the start.
+
+        Returns:
+            Apply a color-HSB command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4], end: Optional[Color4]) -> None:
+        """Apply a color-HSB command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The color at the start.
+            end: The color at the end.
+
+        Returns:
+            Apply a color-HSB command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4], end: Optional[Color4], color: Optional[Color4]) -> None:
+        """Apply a color-HSB command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The color at the start.
+            end: The color at the end.
+            color: A constant color value.
 
         Returns:
             Apply a color-HSB command to the 2D object and its descendants.
@@ -579,7 +605,7 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def fade(self, easing: Optional[Easing]) -> None:
+    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Apply an opacity fade command to the 2D object and its descendants.
 
         Args:
@@ -591,74 +617,74 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def fade(self, easing: Optional[Easing], end: Optional[float]) -> None:
+    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Apply an opacity fade command to the 2D object and its descendants.
 
         Args:
             easing: The easing function.
-            end: The opacity at the end.
-
-        Returns:
-            Apply an opacity fade command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def fade(self, easing: Optional[Easing], end: Optional[float], endTime: Optional[float]) -> None:
-        """Apply an opacity fade command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            end: The opacity at the end.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Apply an opacity fade command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def fade(self, easing: Optional[Easing], end: Optional[float], endTime: Optional[float], opacity: Optional[float]) -> None:
-        """Apply an opacity fade command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            end: The opacity at the end.
-            endTime: The command end time in milliseconds.
-            opacity: A constant opacity value.
-
-        Returns:
-            Apply an opacity fade command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def fade(self, easing: Optional[Easing], end: Optional[float], endTime: Optional[float], opacity: Optional[float], start: Optional[float]) -> None:
-        """Apply an opacity fade command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            end: The opacity at the end.
-            endTime: The command end time in milliseconds.
-            opacity: A constant opacity value.
-            start: The opacity at the start.
-
-        Returns:
-            Apply an opacity fade command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def fade(self, easing: Optional[Easing], end: Optional[float], endTime: Optional[float], opacity: Optional[float], start: Optional[float], startTime: Optional[float]) -> None:
-        """Apply an opacity fade command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            end: The opacity at the end.
-            endTime: The command end time in milliseconds.
-            opacity: A constant opacity value.
-            start: The opacity at the start.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Apply an opacity fade command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Apply an opacity fade command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Apply an opacity fade command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
+        """Apply an opacity fade command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The opacity at the start.
+
+        Returns:
+            Apply an opacity fade command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
+        """Apply an opacity fade command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The opacity at the start.
+            end: The opacity at the end.
+
+        Returns:
+            Apply an opacity fade command to the 2D object and its descendants.
+        """
+        ...
+
+    @overload
+    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float], opacity: Optional[float]) -> None:
+        """Apply an opacity fade command to the 2D object and its descendants.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            start: The opacity at the start.
+            end: The opacity at the end.
+            opacity: A constant opacity value.
 
         Returns:
             Apply an opacity fade command to the 2D object and its descendants.
@@ -849,6 +875,72 @@ class Object2d(Disposable, ABC):
         return Object2dAPI(self._configuration).position_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     @overload
+    def position_x_at(self, time: float) -> float:
+        """Sample the 2D object's local X position at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 2D object's local X position at a time.
+        """
+        ...
+
+    @overload
+    def position_x_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the 2D object's local X position at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the 2D object's local X position at a time.
+        """
+        ...
+
+    def position_x_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the 2D object's local X position at a time.
+
+        Returns:
+            Sample the 2D object's local X position at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).position_x_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
+    def position_y_at(self, time: float) -> float:
+        """Sample the 2D object's local Y position at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 2D object's local Y position at a time.
+        """
+        ...
+
+    @overload
+    def position_y_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the 2D object's local Y position at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the 2D object's local Y position at a time.
+        """
+        ...
+
+    def position_y_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the 2D object's local Y position at a time.
+
+        Returns:
+            Sample the 2D object's local Y position at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).position_y_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
     def remove_child(self, index: int) -> Object2dRuntime:
         """Remove a child by index from a 2D parent object and return the updated object.
 
@@ -948,6 +1040,72 @@ class Object2d(Disposable, ABC):
         return Object2dAPI(self._configuration).rotation_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     @overload
+    def rotation_x_at(self, time: float) -> float:
+        """Sample the 2D object's local X rotation at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 2D object's local X rotation at a time.
+        """
+        ...
+
+    @overload
+    def rotation_x_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the 2D object's local X rotation at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the 2D object's local X rotation at a time.
+        """
+        ...
+
+    def rotation_x_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the 2D object's local X rotation at a time.
+
+        Returns:
+            Sample the 2D object's local X rotation at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).rotation_x_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
+    def rotation_y_at(self, time: float) -> float:
+        """Sample the 2D object's local Y rotation at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 2D object's local Y rotation at a time.
+        """
+        ...
+
+    @overload
+    def rotation_y_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the 2D object's local Y rotation at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the 2D object's local Y rotation at a time.
+        """
+        ...
+
+    def rotation_y_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the 2D object's local Y rotation at a time.
+
+        Returns:
+            Sample the 2D object's local Y rotation at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).rotation_y_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
     def scale_at(self, time: float) -> Vector2:
         """Sample the 2D object's local scale at a time.
 
@@ -981,6 +1139,72 @@ class Object2d(Disposable, ABC):
         return Object2dAPI(self._configuration).scale_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     @overload
+    def scale_x_at(self, time: float) -> float:
+        """Sample the 2D object's local X scale at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 2D object's local X scale at a time.
+        """
+        ...
+
+    @overload
+    def scale_x_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the 2D object's local X scale at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the 2D object's local X scale at a time.
+        """
+        ...
+
+    def scale_x_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the 2D object's local X scale at a time.
+
+        Returns:
+            Sample the 2D object's local X scale at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).scale_x_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
+    def scale_y_at(self, time: float) -> float:
+        """Sample the 2D object's local Y scale at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            Sample the 2D object's local Y scale at a time.
+        """
+        ...
+
+    @overload
+    def scale_y_at(self, options: Object2dTimeOptions) -> float:
+        """Sample the 2D object's local Y scale at a time.
+
+        Args:
+            options: An active-state query for a 2D object.
+
+        Returns:
+            Sample the 2D object's local Y scale at a time.
+        """
+        ...
+
+    def scale_y_at(self, *args: object, **kwargs: object) -> float:
+        """Sample the 2D object's local Y scale at a time.
+
+        Returns:
+            Sample the 2D object's local Y scale at a time.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
+        return Object2dAPI(self._configuration).scale_y_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
+
+    @overload
     def set_exclude(self, exclude: bool) -> None:
         """Set whether the 2D object is excluded from output.
 
@@ -1012,711 +1236,6 @@ class Object2d(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], Object2dExcludeOptions) else Object2dExcludeOptions(*args, **kwargs)
         Object2dAPI(self._configuration).set_exclude(Object2dExcludeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value)))
-
-    @overload
-    def set_initial_state(self) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], start: Optional[Channel2d]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-            start: The line start channel.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], start: Optional[Channel2d], texturePath: Optional[str]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-            start: The line start channel.
-            texturePath: The texture path.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], start: Optional[Channel2d], texturePath: Optional[str], thickness: Optional[Channel2d]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-            start: The line start channel.
-            texturePath: The texture path.
-            thickness: The line thickness channel.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], start: Optional[Channel2d], texturePath: Optional[str], thickness: Optional[Channel2d], vertices: Optional[List[Vector2]]) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-            start: The line start channel.
-            texturePath: The texture path.
-            thickness: The line thickness channel.
-            vertices: The mesh vertices.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, options: Object2dConfigureOptions) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Args:
-            options: Update a 2D object's initial state and flags.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        ...
-
-    def set_initial_state(self, *args: object, **kwargs: object) -> Object2dInfo:
-        """Update the 2D object's initial state and return its information.
-
-        Returns:
-            Update the 2D object's initial state and return its information.
-        """
-        options = args[0] if args and isinstance(args[0], Object2dConfigureOptions) else Object2dConfigureOptions(*args, **kwargs)
-        return Object2dAPI(self._configuration).set_initial_state(Object2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value)))
 
     def time_range(self) -> TimeRangeResult:
         """Return the 2D object subtree's keyframed time span.

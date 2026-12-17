@@ -123,9 +123,9 @@ func (c *groupBase) ClearCommands(ctx context.Context, options osbClient.GroupCl
 //
 // returns: The transform command was appended to the group
 func (c *groupBase) Command(ctx context.Context, options osbClient.GroupCommandOptions) (*http.Response, error) {
-	body := osb.NewGroupCommandRequest(options.Easing, options.EndTime, options.Kind, c.handle, options.StartTime)
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
+	body := osb.NewGroupCommandRequest(options.EndTime, options.Kind, c.handle, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
 	}
 	if options.End != nil {
 		body.SetEnd(*options.End)

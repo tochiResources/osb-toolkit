@@ -1,7 +1,7 @@
 //! Regression tests for defects found during the SDK/OSB bug hunt.
 
 use osb_runtime::animations::keyframes::Channel;
-use osb_runtime::animations::{Easing, KeyframedValue};
+use osb_runtime::animations::{KeyframedValue, OsbEasing};
 use osb_runtime::diagnostics::{diagnose_osb_text, diagnose_storyboard};
 use osb_runtime::mapset::{Beatmap, CurveType, HitObject, HitObjectKind, SliderPath};
 use osb_runtime::math::{Color4, Vec2, Vec3};

@@ -476,6 +476,260 @@ public class Object2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for anchorXAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.anchorXAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorXAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling anchorXAt(Async)");
+        }
+
+        return anchorXAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X anchor at a time.
+     * Sample the 2D object&#39;s local X anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorXAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorXAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X anchor at a time.
+     * Sample the 2D object&#39;s local X anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorXAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorXAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X anchor at a time. (asynchronously)
+     * Sample the 2D object&#39;s local X anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorXAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorYAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.anchorYAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorYAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling anchorYAt(Async)");
+        }
+
+        return anchorYAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y anchor at a time.
+     * Sample the 2D object&#39;s local Y anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult anchorYAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _anchorYAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y anchor at a time.
+     * Sample the 2D object&#39;s local Y anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _anchorYAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorYAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y anchor at a time. (asynchronously)
+     * Sample the 2D object&#39;s local Y anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorYAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for color
      * @param object2dColorRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -1873,6 +2127,260 @@ public class Object2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for positionXAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionXAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.positionXAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call positionXAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling positionXAt(Async)");
+        }
+
+        return positionXAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X position at a time.
+     * Sample the 2D object&#39;s local X position at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult positionXAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _positionXAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X position at a time.
+     * Sample the 2D object&#39;s local X position at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _positionXAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = positionXAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X position at a time. (asynchronously)
+     * Sample the 2D object&#39;s local X position at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionXAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = positionXAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for positionYAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionYAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.positionYAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call positionYAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling positionYAt(Async)");
+        }
+
+        return positionYAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y position at a time.
+     * Sample the 2D object&#39;s local Y position at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult positionYAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _positionYAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y position at a time.
+     * Sample the 2D object&#39;s local Y position at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _positionYAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = positionYAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y position at a time. (asynchronously)
+     * Sample the 2D object&#39;s local Y position at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionYAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = positionYAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for removeChild
      * @param object2dRemoveChildRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2254,6 +2762,260 @@ public class Object2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for rotationXAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationXAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.rotationXAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotationXAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling rotationXAt(Async)");
+        }
+
+        return rotationXAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X rotation at a time.
+     * Sample the 2D object&#39;s local X rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotationXAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotationXAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X rotation at a time.
+     * Sample the 2D object&#39;s local X rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotationXAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotationXAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X rotation at a time. (asynchronously)
+     * Sample the 2D object&#39;s local X rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationXAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotationXAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotationYAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationYAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.rotationYAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotationYAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling rotationYAt(Async)");
+        }
+
+        return rotationYAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y rotation at a time.
+     * Sample the 2D object&#39;s local Y rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotationYAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotationYAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y rotation at a time.
+     * Sample the 2D object&#39;s local Y rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotationYAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotationYAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y rotation at a time. (asynchronously)
+     * Sample the 2D object&#39;s local Y rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationYAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotationYAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for scaleAt
      * @param object2dTimeRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2381,6 +3143,260 @@ public class Object2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for scaleXAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleXAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.scaleXAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleXAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling scaleXAt(Async)");
+        }
+
+        return scaleXAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X scale at a time.
+     * Sample the 2D object&#39;s local X scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleXAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleXAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X scale at a time.
+     * Sample the 2D object&#39;s local X scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleXAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleXAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local X scale at a time. (asynchronously)
+     * Sample the 2D object&#39;s local X scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local X scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleXAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleXAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleYAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.scaleYAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleYAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling scaleYAt(Async)");
+        }
+
+        return scaleYAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y scale at a time.
+     * Sample the 2D object&#39;s local Y scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult scaleYAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _scaleYAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y scale at a time.
+     * Sample the 2D object&#39;s local Y scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _scaleYAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleYAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local Y scale at a time. (asynchronously)
+     * Sample the 2D object&#39;s local Y scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local Y scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleYAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for setExclude
      * @param object2dExcludeRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2504,133 +3520,6 @@ public class Object2dAPI {
 
         okhttp3.Call localVarCall = setExcludeValidateBeforeCall(object2dExcludeRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for setInitialState
-     * @param object2dConfigureRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2D object&#39;s initial state and return its information. </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call setInitialStateCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = object2dConfigureRequest;
-
-        // create path and map variables
-        String localVarPath = "/runtime/Object2d.setInitialState";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call setInitialStateValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'object2dConfigureRequest' is set
-        if (object2dConfigureRequest == null) {
-            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling setInitialState(Async)");
-        }
-
-        return setInitialStateCall(object2dConfigureRequest, _callback);
-
-    }
-
-    /**
-     * Update the 2D object&#39;s initial state and return its information.
-     * Update the 2D object&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
-     * @return Object2dInfo
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2D object&#39;s initial state and return its information. </td><td>  -  </td></tr>
-     </table>
-     */
-    public Object2dInfo setInitialState(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        ApiResponse<Object2dInfo> localVarResp = _setInitialStateWithHttpInfo(object2dConfigureRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Update the 2D object&#39;s initial state and return its information.
-     * Update the 2D object&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
-     * @return ApiResponse&lt;Object2dInfo&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2D object&#39;s initial state and return its information. </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<Object2dInfo> _setInitialStateWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, null);
-        Type localVarReturnType = new TypeToken<Object2dInfo>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Update the 2D object&#39;s initial state and return its information. (asynchronously)
-     * Update the 2D object&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2D object&#39;s initial state and return its information. </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call setInitialStateAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Object2dInfo> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, _callback);
-        Type localVarReturnType = new TypeToken<Object2dInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

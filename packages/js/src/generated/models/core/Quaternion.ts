@@ -95,3 +95,136 @@ export function QuaternionToJSONTyped(value?: Quaternion | null, ignoreDiscrimin
     };
 }
 
+
+import type { Matrix4 as Matrix4Type } from './Matrix4';
+import { Matrix4 as makeMatrix4 } from './Matrix4';
+import type { Vector3 as Vector3Type } from './Vector3';
+import { Vector3 as makeVector3 } from './Vector3';
+/** A quaternion rotation with OpenTK-style instance helpers. */
+export type QuaternionInstance = Quaternion & {
+    readonly length: number;
+    readonly lengthSquared: number;
+    normalized(): QuaternionInstance;
+    normalize(): void;
+    conjugate(): QuaternionInstance;
+    inverted(): QuaternionInstance;
+    transform(vector: Vector3Type): Vector3Type;
+    toMatrix(): Matrix4Type;
+    multiply(other: Quaternion): QuaternionInstance;
+};
+const __quaternionPrototype = {
+    get length() { const s = this as unknown as QuaternionInstance; return Math.sqrt(s.x * s.x + s.y * s.y + s.z * s.z + s.w * s.w); },
+    get lengthSquared() { const s = this as unknown as QuaternionInstance; return s.x * s.x + s.y * s.y + s.z * s.z + s.w * s.w; },
+    normalized(this: QuaternionInstance): QuaternionInstance {
+        const length = this.length;
+        return length === 0 ? __createQuaternion(0, 0, 0, 1) : __createQuaternion(this.x / length, this.y / length, this.z / length, this.w / length);
+    },
+    normalize(this: QuaternionInstance): void {
+        const length = this.length;
+        if (length === 0) { this.x = 0; this.y = 0; this.z = 0; this.w = 1; return; }
+        this.x /= length; this.y /= length; this.z /= length; this.w /= length;
+    },
+    conjugate(this: QuaternionInstance): QuaternionInstance { return __createQuaternion(-this.x, -this.y, -this.z, this.w); },
+    inverted(this: QuaternionInstance): QuaternionInstance {
+        const lengthSquared = this.lengthSquared;
+        if (lengthSquared === 0) return __createQuaternion(0, 0, 0, 1);
+        return __createQuaternion(-this.x / lengthSquared, -this.y / lengthSquared, -this.z / lengthSquared, this.w / lengthSquared);
+    },
+    transform(this: QuaternionInstance, vector: Vector3Type): Vector3Type {
+        const q = this.normalized();
+        const ux = q.x, uy = q.y, uz = q.z;
+        const tx = 2 * (uy * vector.z - uz * vector.y);
+        const ty = 2 * (uz * vector.x - ux * vector.z);
+        const tz = 2 * (ux * vector.y - uy * vector.x);
+        const cx = uy * tz - uz * ty;
+        const cy = uz * tx - ux * tz;
+        const cz = ux * ty - uy * tx;
+        return makeVector3(vector.x + q.w * tx + cx, vector.y + q.w * ty + cy, vector.z + q.w * tz + cz);
+    },
+    toMatrix(this: QuaternionInstance): Matrix4Type {
+        const q = this.normalized();
+        const xx = q.x * q.x, yy = q.y * q.y, zz = q.z * q.z;
+        const xy = q.x * q.y, xz = q.x * q.z, yz = q.y * q.z;
+        const wx = q.w * q.x, wy = q.w * q.y, wz = q.w * q.z;
+        return makeMatrix4([
+            1 - 2 * (yy + zz), 2 * (xy + wz), 2 * (xz - wy), 0,
+            2 * (xy - wz), 1 - 2 * (xx + zz), 2 * (yz + wx), 0,
+            2 * (xz + wy), 2 * (yz - wx), 1 - 2 * (xx + yy), 0,
+            0, 0, 0, 1,
+        ]);
+    },
+    multiply(this: QuaternionInstance, other: Quaternion): QuaternionInstance {
+        return __createQuaternion(
+            this.w * other.x + this.x * other.w + this.y * other.z - this.z * other.y,
+            this.w * other.y - this.x * other.z + this.y * other.w + this.z * other.x,
+            this.w * other.z + this.x * other.y - this.y * other.x + this.z * other.w,
+            this.w * other.w - this.x * other.x - this.y * other.y - this.z * other.z
+        );
+    },
+};
+function __createQuaternion(x: number, y: number, z: number, w: number): QuaternionInstance {
+    const value = Object.create(__quaternionPrototype) as QuaternionInstance;
+    value.x = x; value.y = y; value.z = z; value.w = w;
+    return value;
+}
+/** Creates a quaternion from its components (x, y, z, w). */
+export function Quaternion(x: number = 0, y: number = 0, z: number = 0, w: number = 1): QuaternionInstance {
+    return __createQuaternion(x, y, z, w);
+}
+function makeQuaternionFrom(value: Quaternion): QuaternionInstance {
+    return __createQuaternion(value.x, value.y, value.z, value.w);
+}
+export namespace Quaternion {
+    export const Identity: QuaternionInstance = __createQuaternion(0, 0, 0, 1);
+    export const Zero: QuaternionInstance = __createQuaternion(0, 0, 0, 0);
+    export const FromAxisAngle = (axis: Vector3Type, angle: number): QuaternionInstance => {
+        const length = Math.sqrt(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z) || 1;
+        const ax = axis.x / length, ay = axis.y / length, az = axis.z / length;
+        const sin = Math.sin(angle * 0.5);
+        return __createQuaternion(ax * sin, ay * sin, az * sin, Math.cos(angle * 0.5));
+    };
+    export const FromEulerAngles = (x: number, y: number, z: number): QuaternionInstance => {
+        const sx = Math.sin(x * 0.5), cx = Math.cos(x * 0.5);
+        const sy = Math.sin(y * 0.5), cy = Math.cos(y * 0.5);
+        const sz = Math.sin(z * 0.5), cz = Math.cos(z * 0.5);
+        return __createQuaternion(
+            sx * cy * cz - cx * sy * sz,
+            cx * sy * cz + sx * cy * sz,
+            cx * cy * sz - sx * sy * cz,
+            cx * cy * cz + sx * sy * sz
+        );
+    };
+    export const FromEuler = FromEulerAngles;
+    export const Slerp = (a: Quaternion, b: Quaternion, amount: number): QuaternionInstance => {
+        let from = makeQuaternionFrom(a);
+        let to = makeQuaternionFrom(b);
+        let dot = from.x * to.x + from.y * to.y + from.z * to.z + from.w * to.w;
+        if (dot < 0) { to = __createQuaternion(-to.x, -to.y, -to.z, -to.w); dot = -dot; }
+        if (dot > 0.9995) {
+            return __createQuaternion(
+                from.x + (to.x - from.x) * amount,
+                from.y + (to.y - from.y) * amount,
+                from.z + (to.z - from.z) * amount,
+                from.w + (to.w - from.w) * amount
+            ).normalized();
+        }
+        const theta = Math.acos(Math.min(Math.max(dot, -1), 1));
+        const sinTheta = Math.sin(theta);
+        const wa = Math.sin((1 - amount) * theta) / sinTheta;
+        const wb = Math.sin(amount * theta) / sinTheta;
+        return __createQuaternion(
+            from.x * wa + to.x * wb,
+            from.y * wa + to.y * wb,
+            from.z * wa + to.z * wb,
+            from.w * wa + to.w * wb
+        ).normalized();
+    };
+    export const Multiply = (a: Quaternion, b: Quaternion): QuaternionInstance => __createQuaternion(
+        a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+        a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+        a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+        a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z
+    );
+    export const Transform = (q: Quaternion, v: Vector3Type): Vector3Type =>
+        makeQuaternionFrom(q).transform(v);
+}

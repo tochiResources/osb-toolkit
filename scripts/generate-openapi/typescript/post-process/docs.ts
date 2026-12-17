@@ -94,16 +94,26 @@ export function documentTypeScriptModels(modelsDir: string): void {
     ) {
       text += `
 /**
- * Creates a \`CubicBezierEasing\` from its control points and optional amplification scalar.
+ * Creates a \`CubicBezierEasing\` from its control points and optional intensity.
  */
 export function CubicBezierEasing(
     x1: number,
     y1: number,
     x2: number,
     y2: number,
-    amplify?: number | null
+    intensity?: number | null
 ): CubicBezierEasing {
-    return { x1, y1, x2, y2, amplify: amplify ?? null };
+    return { x1, y1, x2, y2, intensity: intensity ?? 2 };
+}
+`;
+    }
+    if (/[\\/]Easing\.ts$/.test(path) && !text.includes('export function Easing(')) {
+      text += `
+/**
+ * Creates an \`Easing\` wrapper from a named easing and optional intensity.
+ */
+export function Easing(value: OsbEasing, intensity?: number | null): Easing {
+    return { value, intensity: intensity ?? 1 };
 }
 `;
     }

@@ -34,11 +34,6 @@ import {
     LODSpriteInfoToJSON,
 } from '../../models/storyboard/LODSpriteInfo';
 import {
-    type Object3dConfigureRequest,
-    Object3dConfigureRequestFromJSON,
-    Object3dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object3dConfigureRequest';
-import {
     type Object3dRequest,
     Object3dRequestFromJSON,
     Object3dRequestToJSON,
@@ -68,6 +63,11 @@ import {
     StringResultFromJSON,
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
+import {
+    type Triangle3dConfigureRequest,
+    Triangle3dConfigureRequestFromJSON,
+    Triangle3dConfigureRequestToJSON,
+} from '../../models/api/storyboard/Triangle3dConfigureRequest';
 import {
     type Triangle3dInfo,
     Triangle3dInfoFromJSON,
@@ -109,7 +109,7 @@ export interface ApiTriangle3dAPIConfigureRequest {
     /**
      * 
      */
-    object3dConfigureRequest: Object3dConfigureRequest;
+    triangle3dConfigureRequest: Triangle3dConfigureRequest;
 }
 
 export interface ApiTriangle3dAPIDofAtRequest {
@@ -166,13 +166,6 @@ export interface ApiTriangle3dAPIScaleAtRequest {
      * 
      */
     object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiTriangle3dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object3dConfigureRequest: Object3dConfigureRequest;
 }
 
 export interface ApiTriangle3dAPIStateAtRequest {
@@ -345,10 +338,10 @@ export class Triangle3dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiTriangle3dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
+        if (requestParameters['triangle3dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling configure().'
+                'triangle3dConfigureRequest',
+                'Required parameter "triangle3dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -366,7 +359,7 @@ export class Triangle3dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
+            body: Triangle3dConfigureRequestToJSON(requestParameters['triangle3dConfigureRequest']),
         };
     }
 
@@ -385,8 +378,8 @@ export class Triangle3dAPI extends runtime.BaseAPI {
      * Configure the 3d triangle\'s state and geometry and return its information.
      * Configure the 3d triangle\'s state and geometry and return its information.
      */
-    async configure(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Triangle3dInfo> {
-        const response = await this._configureRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
+    async configure(triangle3dConfigureRequest: Triangle3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Triangle3dInfo> {
+        const response = await this._configureRaw({ triangle3dConfigureRequest: triangle3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -717,18 +710,18 @@ export class Triangle3dAPI extends runtime.BaseAPI {
      * Sample the 3d triangle\'s local rotation at a time.
      * Sample the 3d triangle\'s local rotation at a time.
      */
-    protected async _rotationAtRaw(requestParameters: ApiTriangle3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+    protected async _rotationAtRaw(requestParameters: ApiTriangle3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
         const requestOptions = await this._rotationAtRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
     }
 
     /**
      * Sample the 3d triangle\'s local rotation at a time.
      * Sample the 3d triangle\'s local rotation at a time.
      */
-    async rotationAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+    async rotationAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._rotationAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
         return await response.value();
     }
@@ -779,55 +772,6 @@ export class Triangle3dAPI extends runtime.BaseAPI {
      */
     async scaleAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._scaleAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiTriangle3dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Triangle3d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 3d triangle\'s initial state and return its information.
-     * Update the 3d triangle\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiTriangle3dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Triangle3dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Triangle3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 3d triangle\'s initial state and return its information.
-     * Update the 3d triangle\'s initial state and return its information.
-     */
-    async setInitialState(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Triangle3dInfo> {
-        const response = await this._setInitialStateRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 

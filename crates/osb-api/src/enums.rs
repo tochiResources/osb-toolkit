@@ -7,8 +7,139 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 pub use osb_media::{PixelFormat, VideoCodec};
-pub use osb_runtime::animations::{CubicBezierEasing, Easing};
+pub use osb_runtime::animations::{CubicBezierEasing, OsbEasing};
 pub use osb_runtime::storyboarding::{OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
+
+/// A named easing wrapper used by contract factory helpers.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Easing {
+    /// The named easing function.
+    pub value: OsbEasing,
+    /// How strong the easing should be (`>1` strengthens the deviation from
+    /// linear, `<1` relaxes it toward linear; `1` is unchanged).
+    #[serde(
+        default = "default_easing_intensity",
+        skip_serializing_if = "is_default_easing_intensity"
+    )]
+    #[schema(default = 1.0)]
+    pub intensity: f64,
+}
+
+fn default_easing_intensity() -> f64 {
+    osb_runtime::animations::DEFAULT_NAMED_EASING_INTENSITY
+}
+
+fn is_default_easing_intensity(value: &f64) -> bool {
+    (*value - default_easing_intensity()).abs() < f64::EPSILON
+}
+
+impl Default for Easing {
+    fn default() -> Self {
+        Easing::new(OsbEasing::default())
+    }
+}
+
+impl Easing {
+    /// Creates a named easing wrapper with the default intensity.
+    pub fn new(value: OsbEasing) -> Self {
+        Easing {
+            value,
+            intensity: default_easing_intensity(),
+        }
+    }
+
+    /// Creates a named easing wrapper with an explicit intensity.
+    pub fn with_intensity(value: OsbEasing, intensity: f64) -> Self {
+        Easing { value, intensity }
+    }
+
+    /// Applies the wrapped easing to a normalized time in `0.0..=1.0`.
+    pub fn apply(self, t: f32) -> f32 {
+        let warped = osb_runtime::animations::intensity_time(t as f64, self.intensity) as f32;
+        self.value.apply(warped)
+    }
+}
+
+impl From<OsbEasing> for Easing {
+    fn from(value: OsbEasing) -> Self {
+        Easing::new(value)
+    }
+}
+
+/// The easing accepted by storyboard commands: a named easing or a custom
+/// CSS-style cubic-bezier curve.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(untagged)]
+pub enum EasingValue {
+    /// A named osu! storyboard easing.
+    OsbEasing(OsbEasing),
+    /// A CSS-style cubic-bezier curve.
+    CubicBezier(CubicBezierEasing),
+    /// A named easing with an intensity multiplier.
+    Easing(Easing),
+}
+
+impl Default for EasingValue {
+    fn default() -> Self {
+        EasingValue::OsbEasing(OsbEasing::None)
+    }
+}
+
+impl EasingValue {
+    /// Applies the easing to a normalized time in `0.0..=1.0`.
+    pub fn apply(self, t: f32) -> f32 {
+        match self {
+            EasingValue::OsbEasing(easing) => easing.apply(t),
+            EasingValue::Easing(easing) => easing.apply(t),
+            EasingValue::CubicBezier(curve) => curve.apply(t as f64) as f32,
+        }
+    }
+
+    /// Returns the named easing, when this value uses one.
+    pub const fn osb_easing(self) -> Option<OsbEasing> {
+        match self {
+            EasingValue::OsbEasing(easing) => Some(easing),
+            EasingValue::Easing(easing) => Some(easing.value),
+            EasingValue::CubicBezier(_) => None,
+        }
+    }
+
+    /// Returns the cubic-bezier curve, when this value uses one.
+    pub const fn cubic_bezier(self) -> Option<CubicBezierEasing> {
+        match self {
+            EasingValue::OsbEasing(_) | EasingValue::Easing(_) => None,
+            EasingValue::CubicBezier(curve) => Some(curve),
+        }
+    }
+
+    /// Splits this value into the runtime `(easing, intensity, cubic_bezier)` tuple.
+    pub fn to_runtime(self) -> (OsbEasing, f64, Option<CubicBezierEasing>) {
+        match self {
+            EasingValue::OsbEasing(easing) => (easing, 1.0, None),
+            EasingValue::Easing(easing) => (easing.value, easing.intensity, None),
+            EasingValue::CubicBezier(curve) => (OsbEasing::None, 1.0, Some(curve)),
+        }
+    }
+}
+
+impl From<OsbEasing> for EasingValue {
+    fn from(value: OsbEasing) -> Self {
+        EasingValue::OsbEasing(value)
+    }
+}
+
+impl From<Easing> for EasingValue {
+    fn from(value: Easing) -> Self {
+        EasingValue::Easing(value)
+    }
+}
+
+impl From<CubicBezierEasing> for EasingValue {
+    fn from(value: CubicBezierEasing) -> Self {
+        EasingValue::CubicBezier(value)
+    }
+}
 
 /// A beatmap hit object kind.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]

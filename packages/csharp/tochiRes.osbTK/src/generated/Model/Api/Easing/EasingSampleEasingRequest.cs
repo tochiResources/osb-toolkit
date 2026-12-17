@@ -40,7 +40,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The easing function.</value>
         [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Easing { get; set; }
+        public OsbEasing Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingSampleEasingRequest" /> class.
         /// </summary>
@@ -51,7 +51,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="count">The sample count (default &#x60;8&#x60;)..</param>
         /// <param name="easing">The easing function. (required).</param>
-        public EasingSampleEasingRequest(int? count = default, Easing easing = default)
+        public EasingSampleEasingRequest(int? count = default, OsbEasing easing = default)
         {
             this.Easing = easing;
             this.Count = count;
@@ -61,7 +61,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of EasingSampleEasingRequest with its required fields.
         /// </summary>
         /// <param name="Easing">The Easing value.</param>
-        public EasingSampleEasingRequest(Easing Easing)
+        public EasingSampleEasingRequest(OsbEasing Easing)
         {
             this.Easing = Easing;
         }

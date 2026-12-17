@@ -22,7 +22,7 @@ use osb_api::storyboard::{
 use osb_runtime::animations::easing_ops;
 use osb_runtime::animations::keyframes::Channel;
 use osb_runtime::animations::timeline::{Timeline, TimelineClip};
-use osb_runtime::animations::{color_ops, ColorSpace, ColorStop, Easing, KeyframedValue};
+use osb_runtime::animations::{color_ops, ColorSpace, ColorStop, KeyframedValue, OsbEasing};
 use osb_runtime::context::Rng;
 use osb_runtime::math::{Color4, Vec2, Vec3, Vec4};
 use osb_runtime::storyboarding::helpers as sb;
@@ -244,8 +244,8 @@ fn parse_channel(value: &Value) -> Result<Channel, String> {
             .and_then(Value::as_f64)
             .unwrap_or(0.0)
     };
-    let easing = |key: &Value| -> Easing {
-        crate::json::enum_field::<osb_api::Easing>(key, "easing").unwrap_or(Easing::None)
+    let easing = |key: &Value| -> OsbEasing {
+        crate::json::enum_field::<osb_api::OsbEasing>(key, "easing").unwrap_or(OsbEasing::None)
     };
     match dimension {
         2 => {
@@ -301,8 +301,8 @@ fn parse_channel(value: &Value) -> Result<Channel, String> {
 }
 
 /// A keyframe JSON object, including its easing only when it is not linear.
-fn channel_key_json(time: f64, value: Value, easing: Easing) -> Value {
-    if easing == Easing::None {
+fn channel_key_json(time: f64, value: Value, easing: OsbEasing) -> Value {
+    if easing == OsbEasing::None {
         json!({ "time": time, "value": value })
     } else {
         json!({ "time": time, "value": value, "easing": easing })
@@ -379,7 +379,7 @@ fn write_keyframe_target(
         KeyframeTarget::Channel => Ok(channel_json(channel)),
         KeyframeTarget::Commands(kind) => {
             let commands = parse_commands(input)?;
-            // Easing preservation: the resolved segments keep the input easings.
+            // OsbEasing preservation: the resolved segments keep the input easings.
             let easings = sb::command_easings(&commands, kind);
             Ok(commands_json(&sb::apply_command_channel_eased(
                 &commands, kind, channel, &easings,
@@ -1621,8 +1621,16 @@ fn command_to_api(kind: CommandType, command: Command) -> StoryboardCommand {
         kind: kind.into(),
         start_time: command.start_time,
         end_time: command.end_time,
-        easing: command.easing,
-        cubic_bezier: command.cubic_bezier,
+        easing: match command.cubic_bezier {
+            Some(curve) => osb_api::EasingValue::CubicBezier(curve),
+            None if (command.easing_intensity - 1.0).abs() > f64::EPSILON => {
+                osb_api::EasingValue::Easing(osb_api::Easing::with_intensity(
+                    command.easing,
+                    command.easing_intensity,
+                ))
+            }
+            None => osb_api::EasingValue::OsbEasing(command.easing),
+        },
         start: command.start_value.into(),
         end: command.end_value.into(),
     }
@@ -1641,13 +1649,15 @@ fn parse_command_list(list: &[Value]) -> Result<Vec<sb::KindedCommand>, String> 
     for entry in list {
         let command: StoryboardCommand = serde_json::from_value(entry.clone())
             .map_err(|error| format!("invalid command: {error}"))?;
+        let (easing, easing_intensity, cubic_bezier) = command.easing.to_runtime();
         out.push((
             api_kind(command.kind),
             Command {
                 start_time: command.start_time,
                 end_time: command.end_time,
-                easing: command.easing,
-                cubic_bezier: command.cubic_bezier,
+                easing,
+                easing_intensity,
+                cubic_bezier,
                 start_value: api_value_to_runtime(&command.start),
                 end_value: api_value_to_runtime(&command.end),
             },
@@ -1786,8 +1796,8 @@ fn dispatch_command(name: &str, input: &Value) -> Result<Value, String> {
 
 // -- easing dispatch --------------------------------------------------------
 
-fn easing_field(input: &Value, key: &str) -> Easing {
-    crate::json::enum_field::<osb_api::Easing>(input, key).unwrap_or(Easing::None)
+fn easing_field(input: &Value, key: &str) -> OsbEasing {
+    crate::json::enum_field::<osb_api::OsbEasing>(input, key).unwrap_or(OsbEasing::None)
 }
 
 fn dispatch_easing(name: &str, input: &Value) -> Result<Value, String> {

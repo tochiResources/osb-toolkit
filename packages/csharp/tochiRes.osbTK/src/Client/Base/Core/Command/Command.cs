@@ -118,7 +118,7 @@ public abstract class Command
     /// <param name="Easing">The easing function.</param>
     /// <param name="Kind">The command kind.</param>
     /// <returns>The command list re-eased across the requested spans</returns>
-    public static List<Model.StoryboardCommand> ApplyEasing(List<Model.StoryboardCommand> Commands, Model.Easing Easing, Model.StoryboardCommandKind Kind) =>
+    public static List<Model.StoryboardCommand> ApplyEasing(List<Model.StoryboardCommand> Commands, Model.EasingValue Easing, Model.StoryboardCommandKind Kind) =>
         ApplyEasing(new CommandApplyEasingOptions { Commands = Commands, Easing = Easing, Kind = Kind });
 
     /// <summary>
@@ -129,7 +129,7 @@ public abstract class Command
     /// <param name="Kind">The command kind.</param>
     /// <param name="Samples">The sample count.</param>
     /// <returns>The command list re-eased across the requested spans</returns>
-    public static List<Model.StoryboardCommand> ApplyEasing(List<Model.StoryboardCommand> Commands, Model.Easing Easing, Model.StoryboardCommandKind Kind, int? Samples) =>
+    public static List<Model.StoryboardCommand> ApplyEasing(List<Model.StoryboardCommand> Commands, Model.EasingValue Easing, Model.StoryboardCommandKind Kind, int? Samples) =>
         ApplyEasing(new CommandApplyEasingOptions { Commands = Commands, Easing = Easing, Kind = Kind, Samples = Samples });
 
     /// <summary>
@@ -563,7 +563,7 @@ public abstract class Command
     /// <param name="Commands">The input commands.</param>
     /// <param name="Easing">The easing function.</param>
     /// <returns>The command list with the easing updated</returns>
-    public static List<Model.StoryboardCommand> SetEasing(List<Model.StoryboardCommand> Commands, Model.Easing Easing) =>
+    public static List<Model.StoryboardCommand> SetEasing(List<Model.StoryboardCommand> Commands, Model.EasingValue Easing) =>
         SetEasing(new CommandSetEasingOptions { Commands = Commands, Easing = Easing });
 
     /// <summary>

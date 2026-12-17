@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -15,7 +15,7 @@ public final class EasingSampleEasingOptions {
     /**
      * The easing function.
      */
-    public final Easing easing;
+    public final OsbEasing easing;
 
     private EasingSampleEasingOptions(Builder builder) {
         this.count = builder.count;
@@ -25,7 +25,7 @@ public final class EasingSampleEasingOptions {
     /**
      * Creates options for `EasingSampleEasingOptions` with positional values.
      */
-    public EasingSampleEasingOptions(Easing easing) {
+    public EasingSampleEasingOptions(OsbEasing easing) {
         java.util.Objects.requireNonNull(easing, "easing");
         this.count = null;
         this.easing = easing;
@@ -34,7 +34,7 @@ public final class EasingSampleEasingOptions {
     /**
      * Creates options for `EasingSampleEasingOptions` with positional values.
      */
-    public EasingSampleEasingOptions(Easing easing, Integer count) {
+    public EasingSampleEasingOptions(OsbEasing easing, Integer count) {
         java.util.Objects.requireNonNull(easing, "easing");
         this.count = count;
         this.easing = easing;
@@ -54,7 +54,7 @@ public final class EasingSampleEasingOptions {
      */
     public static final class Builder {
         private Integer count;
-        private Easing easing;
+        private OsbEasing easing;
 
         /**
          * The sample count (default `8`).
@@ -67,7 +67,7 @@ public final class EasingSampleEasingOptions {
         /**
          * The easing function.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(OsbEasing value) {
             this.easing = value;
             return this;
         }

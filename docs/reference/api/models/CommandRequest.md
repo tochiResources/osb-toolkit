@@ -5,8 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **cubicBezier** | [**CubicBezierEasing**](CubicBezierEasing.md) | An optional CSS-style cubic-bezier custom easing. | [optional] [default to null] |
-| **easing** | [**Easing**](Easing.md) | The easing function. | [default to null] |
+| **easing** | [**EasingValue**](EasingValue.md) | The easing function or custom cubic-bezier curve. | [optional] [default to null] |
 | **end** | [**CommandValue**](CommandValue.md) | The typed end value (scalar, point, color or parameter). | [optional] [default to null] |
 | **endTime** | **Double** | The command end time in milliseconds. | [default to null] |
 | **kind** | [**CommandRequestKind**](CommandRequestKind.md) | The command kind. | [default to null] |

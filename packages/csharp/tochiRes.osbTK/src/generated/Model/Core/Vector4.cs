@@ -46,12 +46,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="x">X coordinate. (required).</param>
         /// <param name="y">Y coordinate. (required).</param>
         /// <param name="z">Z coordinate. (required).</param>
-        public Vector4(double w = default, double x = default, double y = default, double z = default)
+        public Vector4(double x = default, double y = default, double z = default, double w = default)
         {
-            this.W = w;
             this.X = x;
             this.Y = y;
             this.Z = z;
+            this.W = w;
         }
 
         /// <summary>
@@ -118,4 +118,84 @@ namespace tochiRes.osbTK.Model
         }
     }
 
+}
+
+
+namespace tochiRes.osbTK.Model
+{
+    /// <summary>Provides OpenTK-style helpers for <c>Vector4</c>.</summary>
+    public partial class Vector4
+    {
+        /// <summary>The <c>Vector4.Zero</c> value.</summary>
+        public static readonly Vector4 Zero = new(0.0, 0.0, 0.0, 0.0);
+        /// <summary>The <c>Vector4.One</c> value.</summary>
+        public static readonly Vector4 One = new(1.0, 1.0, 1.0, 1.0);
+        /// <summary>The <c>Vector4.UnitX</c> value.</summary>
+        public static readonly Vector4 UnitX = new(1.0, 0.0, 0.0, 0.0);
+        /// <summary>The <c>Vector4.UnitY</c> value.</summary>
+        public static readonly Vector4 UnitY = new(0.0, 1.0, 0.0, 0.0);
+        /// <summary>The <c>Vector4.UnitZ</c> value.</summary>
+        public static readonly Vector4 UnitZ = new(0.0, 0.0, 1.0, 0.0);
+        /// <summary>The <c>Vector4.UnitW</c> value.</summary>
+        public static readonly Vector4 UnitW = new(0.0, 0.0, 0.0, 1.0);
+
+        /// <summary>Initializes a new <c>Vector4</c> instance.</summary>
+        public Vector4(double value) : this(value, value, value, value) { }
+        /// <summary>Initializes a new <c>Vector4</c> instance.</summary>
+        public Vector4(Vector4 other) : this(other.X, other.Y, other.Z, other.W) { }
+
+        /// <summary>Gets the <c>Length</c> value.</summary>
+        public double Length => System.Math.Sqrt(X * X + Y * Y + Z * Z + W * W);
+        /// <summary>Gets the <c>LengthSquared</c> value.</summary>
+        public double LengthSquared => X * X + Y * Y + Z * Z + W * W;
+        /// <summary>Returns a unit-length copy of this value.</summary>
+        public Vector4 Normalized()
+        {
+            double length = Length;
+            return length == 0.0 ? new Vector4(this) : new Vector4(X / length, Y / length, Z / length, W / length);
+        }
+        /// <summary>Normalizes the value in place or returns a normalized copy.</summary>
+        public void Normalize() { var n = Normalized(); X = n.X; Y = n.Y; Z = n.Z; W = n.W; }
+        /// <summary>Computes the dot product.</summary>
+        public double Dot(Vector4 other) => X * other.X + Y * other.Y + Z * other.Z + W * other.W;
+        /// <summary>Computes the distance between two values.</summary>
+        public double Distance(Vector4 other) => (this - other).Length;
+        /// <summary>Interpolates between two values.</summary>
+        public Vector4 Lerp(Vector4 other, double amount) =>
+            new(X + (other.X - X) * amount, Y + (other.Y - Y) * amount, Z + (other.Z - Z) * amount, W + (other.W - W) * amount);
+
+        /// <summary>Creates a value with every component set to the scalar.</summary>
+        public static Vector4 FromScalar(double value) => new(value, value, value, value);
+        /// <summary>Adds two values component-wise.</summary>
+        public static Vector4 Add(Vector4 a, Vector4 b) => a + b;
+        /// <summary>Subtracts one value from another component-wise.</summary>
+        public static Vector4 Subtract(Vector4 a, Vector4 b) => a - b;
+        /// <summary>Multiplies this matrix or value by another.</summary>
+        public static Vector4 Multiply(Vector4 a, double factor) => a * factor;
+        /// <summary>Divides a value by a scalar.</summary>
+        public static Vector4 Divide(Vector4 a, double factor) => a / factor;
+        /// <summary>Computes the dot product.</summary>
+        public static double Dot(Vector4 a, Vector4 b) => a.Dot(b);
+        /// <summary>Interpolates between two values.</summary>
+        public static Vector4 Lerp(Vector4 a, Vector4 b, double amount) => a.Lerp(b, amount);
+        /// <summary>Normalizes the value in place or returns a normalized copy.</summary>
+        public static Vector4 Normalize(Vector4 value) => value.Normalized();
+
+        /// <summary>Applies the <c>+</c> operator.</summary>
+        public static Vector4 operator +(Vector4 a, Vector4 b) => new(a.X + b.X, a.Y + b.Y, a.Z + b.Z, a.W + b.W);
+        /// <summary>Applies the <c>-</c> operator.</summary>
+        public static Vector4 operator -(Vector4 a, Vector4 b) => new(a.X - b.X, a.Y - b.Y, a.Z - b.Z, a.W - b.W);
+        /// <summary>Applies the <c>-</c> operator.</summary>
+        public static Vector4 operator -(Vector4 value) => new(-value.X, -value.Y, -value.Z, -value.W);
+        /// <summary>Applies the <c>*</c> operator.</summary>
+        public static Vector4 operator *(Vector4 value, double factor) => new(value.X * factor, value.Y * factor, value.Z * factor, value.W * factor);
+        /// <summary>Applies the <c>*</c> operator.</summary>
+        public static Vector4 operator *(double factor, Vector4 value) => value * factor;
+        /// <summary>Applies the <c>/</c> operator.</summary>
+        public static Vector4 operator /(Vector4 value, double factor) => new(value.X / factor, value.Y / factor, value.Z / factor, value.W / factor);
+        /// <summary>Returns whether this value equals another object.</summary>
+        public override bool Equals(object obj) => obj is Vector4 other && X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z) && W.Equals(other.W);
+        /// <summary>Returns a hash code for this value.</summary>
+        public override int GetHashCode() => System.HashCode.Combine(X, Y, Z, W);
+    }
 }

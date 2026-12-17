@@ -4,9 +4,9 @@ use serde_json::{json, Value};
 use crate::error::Error;
 use crate::models::{
     AtlasRequest, AtlasResult, Beatmap, BoolResult, BooleanOperation, Box2, ContourListResult,
-    CurveSpec, DiagnosticReport, Easing, EasingResult, EncodeVideoRequest, ExportOsuResult,
+    CurveSpec, DiagnosticReport, EasingResult, EncodeVideoRequest, ExportOsuResult,
     ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo, ImageOptions, MediaInfo,
-    OptimizeOptions, OptimizeOsuResult, OptimizeResult, OptionalPointResult, OsbOrigin,
+    OptimizeOptions, OptimizeOsuResult, OptimizeResult, OptionalPointResult, OsbEasing, OsbOrigin,
     OszManifest, ParseOsbResult, PointListResult, RenderShapesRequest, ScalarResult, Scene2d,
     Scene3d, Storyboard, StoryboardVideoRequest, Vector2, VersionResult,
 };
@@ -50,7 +50,7 @@ impl Client {
     }
 
     /// Applies an easing function to a normalized time in `0..1`.
-    pub fn apply_easing(easing: Easing, t: f64) -> Result<f64, Error> {
+    pub fn apply_easing(easing: OsbEasing, t: f64) -> Result<f64, Error> {
         Ok(
             call::<EasingResult>(json!({ "op": "Easing.applyEasing", "easing": easing, "t": t }))?
                 .value,
@@ -60,26 +60,20 @@ impl Client {
     /// Evaluates a CSS-style cubic-bezier easing (`CustomEasing`)
     /// with control points `(x1, y1)`, `(x2, y2)` at a normalized time.
     pub fn apply_cubic_bezier(x1: f64, y1: f64, x2: f64, y2: f64, t: f64) -> Result<f64, Error> {
-        Ok(call::<EasingResult>(
-            json!({ "op": "Easing.easingValue", "cubicBezier": [x1, y1, x2, y2], "t": t }),
-        )?
-        .value)
+        Self::easing_value(t, crate::models::CubicBezierEasing::new(x1, y1, x2, y2))
     }
 
-    /// Evaluates a named or CSS-style cubic-bezier easing at a normalized time.
+    /// Evaluates a unified easing value (named easing or cubic-bezier) at a
+    /// normalized time.
     pub fn easing_value(
         t: f64,
-        easing: Option<Easing>,
-        cubic_bezier: Option<crate::models::CubicBezierEasing>,
+        easing: impl Into<crate::models::EasingValue>,
     ) -> Result<f64, Error> {
-        let mut request = json!({ "op": "Easing.easingValue", "t": t });
-        if let Some(easing) = easing {
-            request["easing"] = json!(easing);
-        }
-        if let Some(curve) = cubic_bezier {
-            request["cubicBezier"] = json!(curve);
-        }
-        Ok(call::<EasingResult>(request)?.value)
+        let easing = easing.into();
+        Ok(
+            call::<EasingResult>(json!({ "op": "Easing.easingValue", "easing": easing, "t": t }))?
+                .value,
+        )
     }
 
     /// Reads FFT magnitudes from a `.wav` file.

@@ -23,6 +23,7 @@ import type { CurveSpec } from '../models/curve/CurveSpec';
 import type { DimensionKind } from '../models/scene/DimensionKind';
 import type { Easing } from '../models/easing/Easing';
 import type { EasingSegment } from '../models/easing/EasingSegment';
+import type { EasingValue } from '../models/easing/EasingValue';
 import type { ExportSettings } from '../models/optimize/ExportSettings';
 import type { FilesystemContext } from '../models/core/FilesystemContext';
 import type { FlattenMode } from '../models/keyframe/FlattenMode';
@@ -44,6 +45,7 @@ import type { ObjParseOptions } from '../models/parsing/ObjParseOptions';
 import type { Object2dState } from '../models/storyboard/Object2dState';
 import type { Object3dState } from '../models/storyboard/Object3dState';
 import type { OptimizeOptions } from '../models/optimize/OptimizeOptions';
+import type { OsbEasing } from '../models/easing/OsbEasing';
 import type { OsbLayer } from '../models/core/OsbLayer';
 import type { OsbLoopType } from '../models/core/OsbLoopType';
 import type { OsbOrigin } from '../models/core/OsbOrigin';
@@ -58,6 +60,7 @@ import type { Scene2d } from '../models/scene/Scene2d';
 import type { Scene3d } from '../models/scene/Scene3d';
 import type { SceneCameraValue } from '../models/scene/SceneCameraValue';
 import type { Shape } from '../models/image/Shape';
+import type { SorterType } from '../models/storyboard/SorterType';
 import type { SpriteOrientation } from '../models/orientation/SpriteOrientation';
 import type { SpriteProjection } from '../models/orientation/SpriteProjection';
 import type { Storyboard } from '../models/storyboard/Storyboard';
@@ -74,13 +77,211 @@ import type { VideoCodec } from '../models/media/VideoCodec';
 import type { WorldSpace } from '../models/scene/WorldSpace';
 
 /**
+ * Update a 2D animation sprite's state, flags and texture.
+ */
+export interface Animation2dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The initial anchor offset.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * Whether the object starts horizontally flipped.
+     */
+    flipH?: boolean | null;
+    /**
+     * Whether the object starts vertically flipped.
+     */
+    flipV?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector2 | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath?: string | null;
+}
+
+/** Type guard for {@link Animation2dConfigureOptions}. */
+export function isAnimation2dConfigureOptions(value: unknown): value is Animation2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'anchor' in value || 'color' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'texturePath' in value);
+}
+
+/**
+ * Update a 3D animation sprite's state, flags and texture.
+ */
+export interface Animation3dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The object dimensions.
+     */
+    dimensions?: Vector3 | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The orientation quaternion.
+     */
+    orientation?: Vector4 | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The local pivot.
+     */
+    pivot?: Vector3 | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector3 | null;
+    /**
+     * The initial rotation.
+     */
+    rotation?: Vector3 | null;
+    /**
+     * The independent X rotation.
+     */
+    rotationX?: number | null;
+    /**
+     * The independent Y rotation.
+     */
+    rotationY?: number | null;
+    /**
+     * The independent Z rotation.
+     */
+    rotationZ?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector3 | null;
+    /**
+     * The child ordering strategy.
+     */
+    sorter?: SorterType | null;
+    /**
+     * The sort key used by index sorters.
+     */
+    sortIndex?: number | null;
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The painter's-algorithm depth.
+     */
+    zDepth?: number | null;
+}
+
+/** Type guard for {@link Animation3dConfigureOptions}. */
+export function isAnimation3dConfigureOptions(value: unknown): value is Animation3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'color' in value || 'commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'origin' in value || 'pivot' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+}
+
+/**
  * An easing evaluation request.
  */
 export interface ApplyEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time in `0.0..=1.0`.
      */
@@ -330,6 +531,81 @@ export function isBooleanOptions(value: unknown): value is BooleanOptions {
 }
 
 /**
+ * Update a 2D camera node's state and flags.
+ */
+export interface Camera2dConfigureOptions {
+    /**
+     * The initial anchor offset.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * Whether the object starts horizontally flipped.
+     */
+    flipH?: boolean | null;
+    /**
+     * Whether the object starts vertically flipped.
+     */
+    flipV?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector2 | null;
+}
+
+/** Type guard for {@link Camera2dConfigureOptions}. */
+export function isCamera2dConfigureOptions(value: unknown): value is Camera2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'position' in value || 'rotation' in value || 'scale' in value);
+}
+
+/**
  * A 2D camera distance query for DOF/LOD sampling.
  */
 export interface Camera2dDistanceOptions {
@@ -372,6 +648,109 @@ export interface Camera2dTimeOptions {
 /** Type guard for {@link Camera2dTimeOptions}. */
 export function isCamera2dTimeOptions(value: unknown): value is Camera2dTimeOptions {
     return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * Update a 3D camera node's state and flags.
+ */
+export interface Camera3dConfigureOptions {
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The object dimensions.
+     */
+    dimensions?: Vector3 | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The orientation quaternion.
+     */
+    orientation?: Vector4 | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The local pivot.
+     */
+    pivot?: Vector3 | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector3 | null;
+    /**
+     * The initial rotation.
+     */
+    rotation?: Vector3 | null;
+    /**
+     * The independent X rotation.
+     */
+    rotationX?: number | null;
+    /**
+     * The independent Y rotation.
+     */
+    rotationY?: number | null;
+    /**
+     * The independent Z rotation.
+     */
+    rotationZ?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector3 | null;
+    /**
+     * The child ordering strategy.
+     */
+    sorter?: SorterType | null;
+    /**
+     * The sort key used by index sorters.
+     */
+    sortIndex?: number | null;
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The painter's-algorithm depth.
+     */
+    zDepth?: number | null;
+}
+
+/** Type guard for {@link Camera3dConfigureOptions}. */
+export function isCamera3dConfigureOptions(value: unknown): value is Camera3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'origin' in value || 'pivot' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -1305,7 +1684,7 @@ export interface CommandApplyEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: CommandEasing;
     /**
      * The command kind.
      */
@@ -1522,13 +1901,9 @@ export function isCommandRemoveCommandsOptions(value: unknown): value is Command
  */
 export interface CommandOptions {
     /**
-     * An optional CSS-style cubic-bezier custom easing.
+     * The easing function or custom cubic-bezier curve.
      */
-    cubicBezier?: CubicBezierEasingInput | null;
-    /**
-     * The easing function.
-     */
-    easing: CommandEasing;
+    easing?: CommandEasing;
     /**
      * The typed end value (scalar, point, color or parameter).
      */
@@ -1557,7 +1932,7 @@ export interface CommandOptions {
 
 /** Type guard for {@link CommandOptions}. */
 export function isCommandOptions(value: unknown): value is CommandOptions {
-    return typeof value === 'object' && value !== null && ('easing' in value && 'endTime' in value && 'kind' in value && 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('endTime' in value && 'kind' in value && 'startTime' in value);
 }
 
 /**
@@ -1644,7 +2019,7 @@ export interface CommandSetEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: CommandEasing;
 }
 
 /** Type guard for {@link CommandSetEasingOptions}. */
@@ -2063,7 +2438,7 @@ export interface EasingAmplifyEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time.
      */
@@ -2113,7 +2488,7 @@ export interface EasingBlendEasingOptions {
     /**
      * The first easing.
      */
-    a: Easing;
+    a: OsbEasing;
     /**
      * The blend amount (default `0.5`).
      */
@@ -2121,7 +2496,7 @@ export interface EasingBlendEasingOptions {
     /**
      * The second easing.
      */
-    b: Easing;
+    b: OsbEasing;
     /**
      * The normalized time.
      */
@@ -2140,11 +2515,11 @@ export interface EasingComposeEasingOptions {
     /**
      * The inner easing.
      */
-    inner: Easing;
+    inner: OsbEasing;
     /**
      * The outer easing.
      */
-    outer: Easing;
+    outer: OsbEasing;
     /**
      * The normalized time.
      */
@@ -2163,7 +2538,7 @@ export interface EasingMirrorEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time.
      */
@@ -2182,7 +2557,7 @@ export interface EasingPingPongEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time.
      */
@@ -2224,7 +2599,7 @@ export interface EasingRepeatEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time.
      */
@@ -2243,7 +2618,7 @@ export interface EasingReverseEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time.
      */
@@ -2297,7 +2672,7 @@ export interface EasingSampleEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
 }
 
 /** Type guard for {@link EasingSampleEasingOptions}. */
@@ -2331,7 +2706,7 @@ export interface EasingStretchEasingOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The remap range start.
      */
@@ -2356,13 +2731,9 @@ export function isEasingStretchEasingOptions(value: unknown): value is EasingStr
  */
 export interface EasingValueOptions {
     /**
-     * A CSS-style cubic-bezier easing.
+     * The easing function or custom cubic-bezier curve.
      */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
-     * A named easing (used when `cubicBezier` is absent).
-     */
-    easing?: Easing | null;
+    easing?: CommandEasing;
     /**
      * The normalized time in `0.0..=1.0`.
      */
@@ -2585,7 +2956,7 @@ export interface FftOptions {
     /**
      * The easing applied across the bins.
      */
-    easing?: Easing | null;
+    easing?: OsbEasing | null;
     /**
      * Number of raw FFT floating-point values (default 1024).
      */
@@ -2897,7 +3268,7 @@ export interface GetFftOptions {
     /**
      * The easing applied across the bins.
      */
-    easing?: Easing | null;
+    easing?: OsbEasing | null;
     /**
      * Number of raw FFT floating-point values (default 1024).
      */
@@ -3073,13 +3444,9 @@ export function isGroupClearOptions(value: unknown): value is GroupClearOptions 
  */
 export interface GroupCommandOptions {
     /**
-     * An optional CSS-style cubic-bezier custom easing.
+     * The easing function or custom cubic-bezier curve.
      */
-    cubicBezier?: CubicBezierEasingInput | null;
-    /**
-     * The easing function.
-     */
-    easing: CommandEasing;
+    easing?: CommandEasing;
     /**
      * The typed end value (scalar, point, color or parameter).
      */
@@ -3108,7 +3475,7 @@ export interface GroupCommandOptions {
 
 /** Type guard for {@link GroupCommandOptions}. */
 export function isGroupCommandOptions(value: unknown): value is GroupCommandOptions {
-    return typeof value === 'object' && value !== null && ('easing' in value && 'endTime' in value && 'kind' in value && 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('endTime' in value && 'kind' in value && 'startTime' in value);
 }
 
 /**
@@ -3365,7 +3732,7 @@ export interface KeyframeEaseKeyframesOptions {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: CommandEasing;
     /**
      * The command kind for command-based transforms.
      */
@@ -3890,6 +4257,109 @@ export function isLayerHandleOptions(value: unknown): value is LayerHandleOption
 }
 
 /**
+ * Update a 2D line's state, flags and geometry.
+ */
+export interface Line2dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The initial anchor offset.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * The line end channel.
+     */
+    end?: Channel2d | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * Whether the object starts horizontally flipped.
+     */
+    flipH?: boolean | null;
+    /**
+     * Whether the object starts vertically flipped.
+     */
+    flipV?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector2 | null;
+    /**
+     * The line start channel.
+     */
+    start?: Channel2d | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The line thickness channel.
+     */
+    thickness?: Channel2d | null;
+}
+
+/** Type guard for {@link Line2dConfigureOptions}. */
+export function isLine2dConfigureOptions(value: unknown): value is Line2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'anchor' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
+}
+
+/**
  * Create a 2D line node referencing a line texture with optional origin and bitmap size.
  */
 export interface Line2dCreateOptions {
@@ -3914,6 +4384,169 @@ export interface Line2dCreateOptions {
 /** Type guard for {@link Line2dCreateOptions}. */
 export function isLine2dCreateOptions(value: unknown): value is Line2dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
+ * Update a 3D line's state, flags and geometry.
+ */
+export interface Line3dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The extended-line cap overlap.
+     */
+    capOverlap?: number | null;
+    /**
+     * The optional extended-line cap sprite.
+     */
+    capSprite?: string | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The object dimensions.
+     */
+    dimensions?: Vector3 | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * The extended-line edge overlap.
+     */
+    edgeOverlap?: number | null;
+    /**
+     * The optional extended-line edge sprite.
+     */
+    edgeSprite?: string | null;
+    /**
+     * Whether the extended-line end cap is enabled.
+     */
+    enableEndCap?: boolean | null;
+    /**
+     * Whether the extended-line start cap is enabled.
+     */
+    enableStartCap?: boolean | null;
+    /**
+     * The line end keyframes.
+     */
+    end?: Keyframe3[];
+    /**
+     * Extended-line end thickness keyframes.
+     */
+    endThickness?: Keyframe1[];
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The orientation quaternion.
+     */
+    orientation?: Vector4 | null;
+    /**
+     * Whether extended-line caps rotate with the line direction.
+     */
+    orientedCaps?: boolean | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The local pivot.
+     */
+    pivot?: Vector3 | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector3 | null;
+    /**
+     * The initial rotation.
+     */
+    rotation?: Vector3 | null;
+    /**
+     * The independent X rotation.
+     */
+    rotationX?: number | null;
+    /**
+     * The independent Y rotation.
+     */
+    rotationY?: number | null;
+    /**
+     * The independent Z rotation.
+     */
+    rotationZ?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector3 | null;
+    /**
+     * The child ordering strategy.
+     */
+    sorter?: SorterType | null;
+    /**
+     * The sort key used by index sorters.
+     */
+    sortIndex?: number | null;
+    /**
+     * The line start keyframes.
+     */
+    start?: Keyframe3[];
+    /**
+     * Extended-line start thickness keyframes.
+     */
+    startThickness?: Keyframe1[];
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The line thickness keyframes.
+     */
+    thickness?: Keyframe1[];
+    /**
+     * The painter's-algorithm depth.
+     */
+    zDepth?: number | null;
+}
+
+/** Type guard for {@link Line3dConfigureOptions}. */
+export function isLine3dConfigureOptions(value: unknown): value is Line3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'color' in value || 'commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'orientedCaps' in value || 'origin' in value || 'pivot' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
 }
 
 /**
@@ -5807,6 +6440,113 @@ export function isMathVec4SubtractOptions(value: unknown): value is MathVec4Subt
 }
 
 /**
+ * Update a 2D mesh's state, flags and geometry.
+ */
+export interface Mesh2dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The initial anchor offset.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The mesh faces.
+     */
+    faces?: MeshFace[];
+    /**
+     * Whether the object starts horizontally flipped.
+     */
+    flipH?: boolean | null;
+    /**
+     * Whether the object starts vertically flipped.
+     */
+    flipV?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * Material name to sprite path.
+     */
+    materials?: unknown;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The mesh point channels.
+     */
+    points?: Channel2d[];
+    /**
+     * The initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector2 | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The mesh vertices.
+     */
+    vertices?: Vector2[];
+}
+
+/** Type guard for {@link Mesh2dConfigureOptions}. */
+export function isMesh2dConfigureOptions(value: unknown): value is Mesh2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'anchor' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'points' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'texturePath' in value || 'vertices' in value);
+}
+
+/**
  * Create a 2D mesh node with optional texture, origin and bitmap size.
  */
 export interface Mesh2dCreateOptions {
@@ -5850,6 +6590,137 @@ export interface Mesh2dRotationFlipOptions {
 /** Type guard for {@link Mesh2dRotationFlipOptions}. */
 export function isMesh2dRotationFlipOptions(value: unknown): value is Mesh2dRotationFlipOptions {
     return typeof value === 'object' && value !== null && ('state' in value);
+}
+
+/**
+ * Update a 3D mesh's state, flags and geometry.
+ */
+export interface Mesh3dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The object dimensions.
+     */
+    dimensions?: Vector3 | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The mesh faces.
+     */
+    faces?: MeshFace[];
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * Material name to sprite path.
+     */
+    materials?: unknown;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The orientation quaternion.
+     */
+    orientation?: Vector4 | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The local pivot.
+     */
+    pivot?: Vector3 | null;
+    /**
+     * The mesh point channels.
+     */
+    points?: Keyframe3[][];
+    /**
+     * The initial position.
+     */
+    position?: Vector3 | null;
+    /**
+     * The initial rotation.
+     */
+    rotation?: Vector3 | null;
+    /**
+     * The independent X rotation.
+     */
+    rotationX?: number | null;
+    /**
+     * The independent Y rotation.
+     */
+    rotationY?: number | null;
+    /**
+     * The independent Z rotation.
+     */
+    rotationZ?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector3 | null;
+    /**
+     * The child ordering strategy.
+     */
+    sorter?: SorterType | null;
+    /**
+     * The sort key used by index sorters.
+     */
+    sortIndex?: number | null;
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The mesh vertices.
+     */
+    vertices?: Vector3[];
+    /**
+     * The painter's-algorithm depth.
+     */
+    zDepth?: number | null;
+}
+
+/** Type guard for {@link Mesh3dConfigureOptions}. */
+export function isMesh3dConfigureOptions(value: unknown): value is Mesh3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
 }
 
 /**
@@ -5985,13 +6856,9 @@ export function isNode2dClearOptions(value: unknown): value is Node2dClearOption
  */
 export interface Node2dCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The command's end value payload.
      */
@@ -6020,7 +6887,82 @@ export interface Node2dCommandOptions {
 
 /** Type guard for {@link Node2dCommandOptions}. */
 export function isNode2dCommandOptions(value: unknown): value is Node2dCommandOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'kind' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'kind' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * Update a 2D node's state and flags.
+ */
+export interface Node2dConfigureOptions {
+    /**
+     * The initial anchor offset.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * Whether the object starts horizontally flipped.
+     */
+    flipH?: boolean | null;
+    /**
+     * Whether the object starts vertically flipped.
+     */
+    flipV?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector2 | null;
+}
+
+/** Type guard for {@link Node2dConfigureOptions}. */
+export function isNode2dConfigureOptions(value: unknown): value is Node2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'position' in value || 'rotation' in value || 'scale' in value);
 }
 
 /**
@@ -6081,13 +7023,9 @@ export function isNode2dNameOptions(value: unknown): value is Node2dNameOptions 
  */
 export interface Node2dOrientationOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The ending orientation quaternion.
      */
@@ -6112,7 +7050,7 @@ export interface Node2dOrientationOptions {
 
 /** Type guard for {@link Node2dOrientationOptions}. */
 export function isNode2dOrientationOptions(value: unknown): value is Node2dOrientationOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'lockedAxes' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'lockedAxes' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -6120,13 +7058,9 @@ export function isNode2dOrientationOptions(value: unknown): value is Node2dOrien
  */
 export interface Node2dParameterCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The ending scalar amount.
      */
@@ -6151,7 +7085,7 @@ export interface Node2dParameterCommandOptions {
 
 /** Type guard for {@link Node2dParameterCommandOptions}. */
 export function isNode2dParameterCommandOptions(value: unknown): value is Node2dParameterCommandOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -6159,13 +7093,9 @@ export function isNode2dParameterCommandOptions(value: unknown): value is Node2d
  */
 export interface Node2dScalarCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The ending scalar value.
      */
@@ -6186,7 +7116,7 @@ export interface Node2dScalarCommandOptions {
 
 /** Type guard for {@link Node2dScalarCommandOptions}. */
 export function isNode2dScalarCommandOptions(value: unknown): value is Node2dScalarCommandOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -6236,13 +7166,9 @@ export function isNode2dTriggerOptions(value: unknown): value is Node2dTriggerOp
  */
 export interface Node2dVectorCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The ending vector value.
      */
@@ -6263,7 +7189,7 @@ export interface Node2dVectorCommandOptions {
 
 /** Type guard for {@link Node2dVectorCommandOptions}. */
 export function isNode2dVectorCommandOptions(value: unknown): value is Node2dVectorCommandOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -6365,13 +7291,9 @@ export function isNode3dClearOptions(value: unknown): value is Node3dClearOption
  */
 export interface Node3dCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The command's end value payload.
      */
@@ -6400,7 +7322,110 @@ export interface Node3dCommandOptions {
 
 /** Type guard for {@link Node3dCommandOptions}. */
 export function isNode3dCommandOptions(value: unknown): value is Node3dCommandOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'kind' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'kind' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * Update a 3D node's state and flags.
+ */
+export interface Node3dConfigureOptions {
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The object dimensions.
+     */
+    dimensions?: Vector3 | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The orientation quaternion.
+     */
+    orientation?: Vector4 | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The local pivot.
+     */
+    pivot?: Vector3 | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector3 | null;
+    /**
+     * The initial rotation.
+     */
+    rotation?: Vector3 | null;
+    /**
+     * The independent X rotation.
+     */
+    rotationX?: number | null;
+    /**
+     * The independent Y rotation.
+     */
+    rotationY?: number | null;
+    /**
+     * The independent Z rotation.
+     */
+    rotationZ?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector3 | null;
+    /**
+     * The child ordering strategy.
+     */
+    sorter?: SorterType | null;
+    /**
+     * The sort key used by index sorters.
+     */
+    sortIndex?: number | null;
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The painter's-algorithm depth.
+     */
+    zDepth?: number | null;
+}
+
+/** Type guard for {@link Node3dConfigureOptions}. */
+export function isNode3dConfigureOptions(value: unknown): value is Node3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'origin' in value || 'pivot' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -6461,13 +7486,9 @@ export function isNode3dNameOptions(value: unknown): value is Node3dNameOptions 
  */
 export interface Node3dOrientationOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The ending orientation quaternion.
      */
@@ -6492,7 +7513,7 @@ export interface Node3dOrientationOptions {
 
 /** Type guard for {@link Node3dOrientationOptions}. */
 export function isNode3dOrientationOptions(value: unknown): value is Node3dOrientationOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'lockedAxes' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'lockedAxes' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -6500,13 +7521,9 @@ export function isNode3dOrientationOptions(value: unknown): value is Node3dOrien
  */
 export interface Node3dParameterCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The ending scalar amount.
      */
@@ -6531,7 +7548,7 @@ export interface Node3dParameterCommandOptions {
 
 /** Type guard for {@link Node3dParameterCommandOptions}. */
 export function isNode3dParameterCommandOptions(value: unknown): value is Node3dParameterCommandOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -6539,13 +7556,9 @@ export function isNode3dParameterCommandOptions(value: unknown): value is Node3d
  */
 export interface Node3dScalarCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The ending scalar value.
      */
@@ -6566,7 +7579,7 @@ export interface Node3dScalarCommandOptions {
 
 /** Type guard for {@link Node3dScalarCommandOptions}. */
 export function isNode3dScalarCommandOptions(value: unknown): value is Node3dScalarCommandOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -6616,13 +7629,9 @@ export function isNode3dTriggerOptions(value: unknown): value is Node3dTriggerOp
  */
 export interface Node3dVectorCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The ending vector value.
      */
@@ -6643,7 +7652,7 @@ export interface Node3dVectorCommandOptions {
 
 /** Type guard for {@link Node3dVectorCommandOptions}. */
 export function isNode3dVectorCommandOptions(value: unknown): value is Node3dVectorCommandOptions {
-    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -6687,7 +7696,7 @@ export interface Object2dAdditiveOptions {
     /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The command end time in milliseconds.
      */
@@ -6712,13 +7721,9 @@ export interface Object2dColorOptions {
      */
     color?: Color4 | null;
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The color at the end.
      */
@@ -6739,29 +7744,13 @@ export interface Object2dColorOptions {
 
 /** Type guard for {@link Object2dColorOptions}. */
 export function isObject2dColorOptions(value: unknown): value is Object2dColorOptions {
-    return typeof value === 'object' && value !== null && ('color' in value || 'cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('color' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
  * Update a 2D object's initial state and flags.
  */
 export interface Object2dConfigureOptions {
-    /**
-     * Whether the sprite starts additive.
-     */
-    additive?: boolean | null;
-    /**
-     * The initial anchor offset.
-     */
-    anchor?: Vector2 | null;
-    /**
-     * The texture size used for scale conversion.
-     */
-    bitmapSize?: number[] | null;
-    /**
-     * The initial tint color.
-     */
-    color?: Color4 | null;
     /**
      * The command split threshold for `.osb` export.
      */
@@ -6775,25 +7764,9 @@ export interface Object2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
-     * The line end channel.
-     */
-    end?: Channel2d | null;
-    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The mesh faces.
-     */
-    faces?: MeshFace[];
-    /**
-     * Whether the object starts horizontally flipped.
-     */
-    flipH?: boolean | null;
-    /**
-     * Whether the object starts vertically flipped.
-     */
-    flipV?: boolean | null;
     /**
      * The osu! layer assignment.
      */
@@ -6807,58 +7780,14 @@ export interface Object2dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
-     * Material name to sprite path.
-     */
-    materials?: unknown;
-    /**
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The initial opacity in `0..=1`.
-     */
-    opacity?: number | null;
-    /**
-     * The sprite anchor origin.
-     */
-    origin?: OsbOrigin | null;
-    /**
-     * The triangle point channels.
-     */
-    points?: Channel2d[];
-    /**
-     * The initial position.
-     */
-    position?: Vector2 | null;
-    /**
-     * The initial rotation in radians.
-     */
-    rotation?: number | null;
-    /**
-     * The initial scale.
-     */
-    scale?: Vector2 | null;
-    /**
-     * The line start channel.
-     */
-    start?: Channel2d | null;
-    /**
-     * The texture path.
-     */
-    texturePath?: string | null;
-    /**
-     * The line thickness channel.
-     */
-    thickness?: Channel2d | null;
-    /**
-     * The mesh vertices.
-     */
-    vertices?: Vector2[];
 }
 
 /** Type guard for {@link Object2dConfigureOptions}. */
 export function isObject2dConfigureOptions(value: unknown): value is Object2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('additive' in value || 'anchor' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'faces' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'points' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'start' in value || 'texturePath' in value || 'thickness' in value || 'vertices' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
 }
 
 /**
@@ -6883,7 +7812,7 @@ export interface Object2dFadeOptions {
     /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The opacity at the end.
      */
@@ -7027,7 +7956,7 @@ export interface Object3dAdditiveOptions {
     /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The command end time in milliseconds.
      */
@@ -7052,13 +7981,9 @@ export interface Object3dColorOptions {
      */
     color?: Color4 | null;
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The color at the end.
      */
@@ -7079,7 +8004,7 @@ export interface Object3dColorOptions {
 
 /** Type guard for {@link Object3dColorOptions}. */
 export function isObject3dColorOptions(value: unknown): value is Object3dColorOptions {
-    return typeof value === 'object' && value !== null && ('color' in value || 'cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('color' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -7087,25 +8012,9 @@ export function isObject3dColorOptions(value: unknown): value is Object3dColorOp
  */
 export interface Object3dConfigureOptions {
     /**
-     * Whether the object starts additive.
-     */
-    additive?: boolean | null;
-    /**
-     * The texture size used for scale conversion.
-     */
-    bitmapSize?: number[] | null;
-    /**
-     * The initial tint color.
-     */
-    color?: Color4 | null;
-    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
-    /**
-     * The object dimensions.
-     */
-    dimensions?: Vector3 | null;
     /**
      * Whether depth-of-field processing is disabled.
      */
@@ -7115,17 +8024,9 @@ export interface Object3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
-     * The line end keyframes.
-     */
-    end?: Keyframe3[];
-    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The mesh faces.
-     */
-    faces?: MeshFace[];
     /**
      * The osu! layer assignment.
      */
@@ -7139,82 +8040,14 @@ export interface Object3dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
-     * Material name to sprite path.
-     */
-    materials?: unknown;
-    /**
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The initial opacity in `0..=1`.
-     */
-    opacity?: number | null;
-    /**
-     * The orientation quaternion.
-     */
-    orientation?: Vector4 | null;
-    /**
-     * The sprite anchor origin id (`0..8`).
-     */
-    origin?: number | null;
-    /**
-     * The local pivot.
-     */
-    pivot?: Vector3 | null;
-    /**
-     * The triangle point channels.
-     */
-    points?: Keyframe3[][];
-    /**
-     * The initial position.
-     */
-    position?: Vector3 | null;
-    /**
-     * The initial rotation.
-     */
-    rotation?: Vector3 | null;
-    /**
-     * The independent X rotation.
-     */
-    rotationX?: number | null;
-    /**
-     * The independent Y rotation.
-     */
-    rotationY?: number | null;
-    /**
-     * The independent Z rotation.
-     */
-    rotationZ?: number | null;
-    /**
-     * The initial scale.
-     */
-    scale?: Vector3 | null;
-    /**
-     * The line start keyframes.
-     */
-    start?: Keyframe3[];
-    /**
-     * The texture path.
-     */
-    texturePath?: string | null;
-    /**
-     * The line thickness keyframes.
-     */
-    thickness?: Keyframe1[];
-    /**
-     * The mesh vertices.
-     */
-    vertices?: Vector3[];
-    /**
-     * The painter's-algorithm depth.
-     */
-    zDepth?: number | null;
 }
 
 /** Type guard for {@link Object3dConfigureOptions}. */
 export function isObject3dConfigureOptions(value: unknown): value is Object3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('additive' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'start' in value || 'texturePath' in value || 'thickness' in value || 'vertices' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
 }
 
 /**
@@ -7239,7 +8072,7 @@ export interface Object3dFadeOptions {
     /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: CommandEasing;
     /**
      * The opacity at the end.
      */
@@ -7847,6 +8680,49 @@ export function isScene2dAddTimelineOptions(value: unknown): value is Scene2dAdd
 }
 
 /**
+ * Update a 2D scene's state and flags.
+ */
+export interface Scene2dConfigureOptions {
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link Scene2dConfigureOptions}. */
+export function isScene2dConfigureOptions(value: unknown): value is Scene2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+}
+
+/**
  * A `Scene2d.createNode` request: an empty group node.
  */
 export interface Scene2dCreateNodeOptions {
@@ -7962,6 +8838,49 @@ export interface Scene3dAddTimelineOptions {
 /** Type guard for {@link Scene3dAddTimelineOptions}. */
 export function isScene3dAddTimelineOptions(value: unknown): value is Scene3dAddTimelineOptions {
     return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * Update a 3D scene's state and flags.
+ */
+export interface Scene3dConfigureOptions {
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link Scene3dConfigureOptions}. */
+export function isScene3dConfigureOptions(value: unknown): value is Scene3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
 }
 
 /**
@@ -8151,6 +9070,93 @@ export function isSimplifyOptions(value: unknown): value is SimplifyOptions {
 }
 
 /**
+ * Update a 2D sprite's state, flags and texture.
+ */
+export interface Sprite2dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The initial anchor offset.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * Whether the object starts horizontally flipped.
+     */
+    flipH?: boolean | null;
+    /**
+     * Whether the object starts vertically flipped.
+     */
+    flipV?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector2 | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath?: string | null;
+}
+
+/** Type guard for {@link Sprite2dConfigureOptions}. */
+export function isSprite2dConfigureOptions(value: unknown): value is Sprite2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'anchor' in value || 'color' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'texturePath' in value);
+}
+
+/**
  * Create a 2D sprite node value.
  */
 export interface Sprite2dCreateOptions {
@@ -8187,6 +9193,117 @@ export interface Sprite2dCreateOptions {
 /** Type guard for {@link Sprite2dCreateOptions}. */
 export function isSprite2dCreateOptions(value: unknown): value is Sprite2dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
+ * Update a 3D sprite's state, flags and texture.
+ */
+export interface Sprite3dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The object dimensions.
+     */
+    dimensions?: Vector3 | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The orientation quaternion.
+     */
+    orientation?: Vector4 | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The local pivot.
+     */
+    pivot?: Vector3 | null;
+    /**
+     * The initial position.
+     */
+    position?: Vector3 | null;
+    /**
+     * The initial rotation.
+     */
+    rotation?: Vector3 | null;
+    /**
+     * The independent X rotation.
+     */
+    rotationX?: number | null;
+    /**
+     * The independent Y rotation.
+     */
+    rotationY?: number | null;
+    /**
+     * The independent Z rotation.
+     */
+    rotationZ?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector3 | null;
+    /**
+     * The child ordering strategy.
+     */
+    sorter?: SorterType | null;
+    /**
+     * The sort key used by index sorters.
+     */
+    sortIndex?: number | null;
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The painter's-algorithm depth.
+     */
+    zDepth?: number | null;
+}
+
+/** Type guard for {@link Sprite3dConfigureOptions}. */
+export function isSprite3dConfigureOptions(value: unknown): value is Sprite3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'color' in value || 'commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'origin' in value || 'pivot' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -9175,6 +10292,101 @@ export function isTimingTickSpanOptions(value: unknown): value is TimingTickSpan
 }
 
 /**
+ * Update a 2D triangle's state, flags and geometry.
+ */
+export interface Triangle2dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The initial anchor offset.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * Whether the object starts horizontally flipped.
+     */
+    flipH?: boolean | null;
+    /**
+     * Whether the object starts vertically flipped.
+     */
+    flipV?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The triangle point channels.
+     */
+    points?: Channel2d[];
+    /**
+     * The initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector2 | null;
+    /**
+     * The sprite texture path.
+     */
+    texturePath?: string | null;
+}
+
+/** Type guard for {@link Triangle2dConfigureOptions}. */
+export function isTriangle2dConfigureOptions(value: unknown): value is Triangle2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'anchor' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'points' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'texturePath' in value);
+}
+
+/**
  * Create a 2D triangle node with optional texture, origin and bitmap size.
  */
 export interface Triangle2dCreateOptions {
@@ -9199,6 +10411,125 @@ export interface Triangle2dCreateOptions {
 /** Type guard for {@link Triangle2dCreateOptions}. */
 export function isTriangle2dCreateOptions(value: unknown): value is Triangle2dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
+ * Update a 3D triangle's state, flags and geometry.
+ */
+export interface Triangle3dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The object dimensions.
+     */
+    dimensions?: Vector3 | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The orientation quaternion.
+     */
+    orientation?: Vector4 | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The local pivot.
+     */
+    pivot?: Vector3 | null;
+    /**
+     * The triangle point channels.
+     */
+    points?: Keyframe3[][];
+    /**
+     * The initial position.
+     */
+    position?: Vector3 | null;
+    /**
+     * The initial rotation.
+     */
+    rotation?: Vector3 | null;
+    /**
+     * The independent X rotation.
+     */
+    rotationX?: number | null;
+    /**
+     * The independent Y rotation.
+     */
+    rotationY?: number | null;
+    /**
+     * The independent Z rotation.
+     */
+    rotationZ?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector3 | null;
+    /**
+     * The child ordering strategy.
+     */
+    sorter?: SorterType | null;
+    /**
+     * The sort key used by index sorters.
+     */
+    sortIndex?: number | null;
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The painter's-algorithm depth.
+     */
+    zDepth?: number | null;
+}
+
+/** Type guard for {@link Triangle3dConfigureOptions}. */
+export function isTriangle3dConfigureOptions(value: unknown): value is Triangle3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -9425,8 +10756,8 @@ export function isStoryboardOptions(value: unknown): value is StoryboardOptions 
 /** A cubic-bezier easing input: the `CubicBezierEasing` model or `[x1, y1, x2, y2]`. */
 export type CubicBezierEasingInput = CubicBezierEasing | readonly [number, number, number, number];
 
-/** An easing accepted by sprite/group command helpers: a named easing, a cubic-bezier model, or its control points. */
-export type CommandEasing = Easing | CubicBezierEasingInput;
+/** An easing accepted by command helpers: a named easing, an `Easing` wrapper, a cubic-bezier model, or its control points. */
+export type CommandEasing = OsbEasing | Easing | CubicBezierEasingInput;
 
 /** Whether `value` is an inline cubic-bezier easing input. */
 export function isCubicBezierEasingInput(value: unknown): value is CubicBezierEasingInput {
@@ -9435,25 +10766,24 @@ export function isCubicBezierEasingInput(value: unknown): value is CubicBezierEa
 
 /** Whether `value` is an accepted command easing input. */
 export function isCommandEasing(value: unknown): value is CommandEasing {
-    return typeof value === 'string' || isCubicBezierEasingInput(value);
+    return typeof value === 'string' || isCubicBezierEasingInput(value) ||
+        (typeof value === 'object' && value !== null && 'value' in value);
 }
 
 function toCubicBezier(value: CubicBezierEasingInput): CubicBezierEasing {
-    return Array.isArray(value)
-        ? { x1: value[0], y1: value[1], x2: value[2], y2: value[3], amplify: null }
-        : (value as CubicBezierEasing);
+    if (Array.isArray(value)) {
+        return { x1: value[0], y1: value[1], x2: value[2], y2: value[3], intensity: 2 };
+    }
+    return value as CubicBezierEasing;
 }
 
-/** Normalizes a command easing into wire easing + cubic-bezier fields. */
+/** Normalizes a command easing into the unified wire easing value. */
 export function normalizeCommandEasing(
-    easing: CommandEasing | null | undefined,
-    cubicBezier?: CubicBezierEasingInput | null
-): { easing: Easing; cubicBezier: CubicBezierEasing | null } {
-    if (isCubicBezierEasingInput(easing)) {
-        return { easing: 'None' as Easing, cubicBezier: toCubicBezier(easing) };
-    }
-    return {
-        easing: (easing ?? ('None' as Easing)) as Easing,
-        cubicBezier: cubicBezier === null || cubicBezier === undefined ? null : toCubicBezier(cubicBezier),
-    };
+    easing: CommandEasing | null | undefined
+): OsbEasing | Easing | CubicBezierEasing {
+    if (easing === null || easing === undefined) return 'None' as OsbEasing;
+    if (typeof easing === 'string') return easing as OsbEasing;
+    if (isCubicBezierEasingInput(easing)) return toCubicBezier(easing);
+    const wrapper = easing as Easing;
+    return { value: wrapper.value, intensity: wrapper.intensity ?? 1 };
 }

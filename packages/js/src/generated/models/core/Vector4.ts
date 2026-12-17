@@ -95,3 +95,79 @@ export function Vector4ToJSONTyped(value?: Vector4 | null, ignoreDiscriminator: 
     };
 }
 
+
+import type { Vector3 as Vector3Type } from './Vector3';
+import { Vector3 as makeVector3 } from './Vector3';
+/** A 4D vector with OpenTK-style instance helpers. */
+export type Vector4Instance = Vector4 & {
+    readonly length: number;
+    readonly lengthSquared: number;
+    add(other: Vector4): Vector4Instance;
+    subtract(other: Vector4): Vector4Instance;
+    multiply(factor: number): Vector4Instance;
+    divide(factor: number): Vector4Instance;
+    dot(other: Vector4): number;
+    distance(other: Vector4): number;
+    lerp(other: Vector4, amount: number): Vector4Instance;
+    normalized(): Vector4Instance;
+    normalize(): void;
+    xyz(): Vector3Type;
+};
+const __vector4Prototype = {
+    get length() { const s = this as unknown as Vector4Instance; return Math.sqrt(s.x * s.x + s.y * s.y + s.z * s.z + s.w * s.w); },
+    get lengthSquared() { const s = this as unknown as Vector4Instance; return s.x * s.x + s.y * s.y + s.z * s.z + s.w * s.w; },
+    add(this: Vector4Instance, other: Vector4): Vector4Instance { return __createVector4(this.x + other.x, this.y + other.y, this.z + other.z, this.w + other.w); },
+    subtract(this: Vector4Instance, other: Vector4): Vector4Instance { return __createVector4(this.x - other.x, this.y - other.y, this.z - other.z, this.w - other.w); },
+    multiply(this: Vector4Instance, factor: number): Vector4Instance { return __createVector4(this.x * factor, this.y * factor, this.z * factor, this.w * factor); },
+    divide(this: Vector4Instance, factor: number): Vector4Instance { return __createVector4(this.x / factor, this.y / factor, this.z / factor, this.w / factor); },
+    dot(this: Vector4Instance, other: Vector4): number { return this.x * other.x + this.y * other.y + this.z * other.z + this.w * other.w; },
+    distance(this: Vector4Instance, other: Vector4): number {
+        return Math.sqrt((this.x - other.x) ** 2 + (this.y - other.y) ** 2 + (this.z - other.z) ** 2 + (this.w - other.w) ** 2);
+    },
+    lerp(this: Vector4Instance, other: Vector4, amount: number): Vector4Instance {
+        return __createVector4(
+            this.x + (other.x - this.x) * amount,
+            this.y + (other.y - this.y) * amount,
+            this.z + (other.z - this.z) * amount,
+            this.w + (other.w - this.w) * amount
+        );
+    },
+    normalized(this: Vector4Instance): Vector4Instance {
+        const length = this.length;
+        return length === 0 ? __createVector4(this.x, this.y, this.z, this.w) : __createVector4(this.x / length, this.y / length, this.z / length, this.w / length);
+    },
+    normalize(this: Vector4Instance): void {
+        const length = this.length;
+        if (length === 0) return;
+        this.x /= length; this.y /= length; this.z /= length; this.w /= length;
+    },
+    xyz(this: Vector4Instance): Vector3Type { return makeVector3(this.x, this.y, this.z); },
+};
+function __createVector4(x: number, y: number, z: number, w: number): Vector4Instance {
+    const value = Object.create(__vector4Prototype) as Vector4Instance;
+    value.x = x; value.y = y; value.z = z; value.w = w;
+    return value;
+}
+/** Creates a 4D vector (a single argument sets all components). */
+export function Vector4(x: number = 0, y: number = x, z: number = x, w: number = x): Vector4Instance {
+    return __createVector4(x, y, z, w);
+}
+export namespace Vector4 {
+    export const Zero: Vector4Instance = __createVector4(0, 0, 0, 0);
+    export const One: Vector4Instance = __createVector4(1, 1, 1, 1);
+    export const UnitX: Vector4Instance = __createVector4(1, 0, 0, 0);
+    export const UnitY: Vector4Instance = __createVector4(0, 1, 0, 0);
+    export const UnitZ: Vector4Instance = __createVector4(0, 0, 1, 0);
+    export const UnitW: Vector4Instance = __createVector4(0, 0, 0, 1);
+    export const FromScalar = (value: number): Vector4Instance => __createVector4(value, value, value, value);
+    export const Add = (a: Vector4, b: Vector4): Vector4Instance => __createVector4(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w);
+    export const Subtract = (a: Vector4, b: Vector4): Vector4Instance => __createVector4(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);
+    export const Multiply = (a: Vector4, factor: number): Vector4Instance => __createVector4(a.x * factor, a.y * factor, a.z * factor, a.w * factor);
+    export const Divide = (a: Vector4, factor: number): Vector4Instance => __createVector4(a.x / factor, a.y / factor, a.z / factor, a.w / factor);
+    export const Dot = (a: Vector4, b: Vector4): number => a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+    export const Distance = (a: Vector4, b: Vector4): number =>
+        Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2 + (a.w - b.w) ** 2);
+    export const Lerp = (a: Vector4, b: Vector4, amount: number): Vector4Instance => __createVector4(
+        a.x + (b.x - a.x) * amount, a.y + (b.y - a.y) * amount, a.z + (b.z - a.z) * amount, a.w + (b.w - a.w) * amount
+    );
+}

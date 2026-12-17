@@ -16,6 +16,7 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+import math
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
@@ -58,6 +59,100 @@ class Vector3(BaseModel):
         if z is not _MODEL_FIELD_UNSET:
             data["z"] = z
         super().__init__(**data)
+
+    def __math_ops__(self) -> None:
+        """Marker for injected math operations."""
+        pass
+
+    def __init__(
+        self,
+        x: Union[StrictFloat, StrictInt] = 0.0,
+        y: Optional[Union[StrictFloat, StrictInt]] = None,
+        z: Optional[Union[StrictFloat, StrictInt]] = None,
+        **data: Any,
+    ) -> None:
+        if y is None:
+            y = x
+        if z is None:
+            z = x
+        data["x"] = x
+        data["y"] = y
+        data["z"] = z
+        super().__init__(**data)
+
+    @property
+    def length(self) -> float:
+        return math.sqrt(self.x * self.x + self.y * self.y + self.z * self.z)
+
+    @property
+    def length_squared(self) -> float:
+        return self.x * self.x + self.y * self.y + self.z * self.z
+
+    def add(self, other: "Vector3") -> "Vector3":
+        return Vector3(self.x + other.x, self.y + other.y, self.z + other.z)
+
+    def subtract(self, other: "Vector3") -> "Vector3":
+        return Vector3(self.x - other.x, self.y - other.y, self.z - other.z)
+
+    def multiply(self, factor: float) -> "Vector3":
+        return Vector3(self.x * factor, self.y * factor, self.z * factor)
+
+    def divide(self, factor: float) -> "Vector3":
+        return Vector3(self.x / factor, self.y / factor, self.z / factor)
+
+    def dot(self, other: "Vector3") -> float:
+        return self.x * other.x + self.y * other.y + self.z * other.z
+
+    def cross(self, other: "Vector3") -> "Vector3":
+        return Vector3(
+            self.y * other.z - self.z * other.y,
+            self.z * other.x - self.x * other.z,
+            self.x * other.y - self.y * other.x,
+        )
+
+    def distance(self, other: "Vector3") -> float:
+        return (self - other).length
+
+    def lerp(self, other: "Vector3", amount: float) -> "Vector3":
+        return Vector3(
+            self.x + (other.x - self.x) * amount,
+            self.y + (other.y - self.y) * amount,
+            self.z + (other.z - self.z) * amount,
+        )
+
+    def normalized(self) -> "Vector3":
+        length = self.length
+        return Vector3(self.x, self.y, self.z) if length == 0 else self.divide(length)
+
+    def normalize(self) -> None:
+        normalized = self.normalized()
+        self.x, self.y, self.z = normalized.x, normalized.y, normalized.z
+
+    def xy(self) -> Any:
+        from osbtk.models.core.vector2 import Vector2
+        return Vector2(self.x, self.y)
+
+    @classmethod
+    def from_scalar(cls, value: float) -> "Vector3":
+        return cls(value, value, value)
+
+    def __add__(self, other: "Vector3") -> "Vector3":
+        return self.add(other)
+
+    def __sub__(self, other: "Vector3") -> "Vector3":
+        return self.subtract(other)
+
+    def __mul__(self, factor: float) -> "Vector3":
+        return self.multiply(factor)
+
+    def __rmul__(self, factor: float) -> "Vector3":
+        return self.multiply(factor)
+
+    def __truediv__(self, factor: float) -> "Vector3":
+        return self.divide(factor)
+
+    def __neg__(self) -> "Vector3":
+        return Vector3(-self.x, -self.y, -self.z)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -108,4 +203,13 @@ class Vector3(BaseModel):
         })
         return _obj
 
-
+Vector3.Zero = Vector3(0.0, 0.0, 0.0)
+Vector3.One = Vector3(1.0, 1.0, 1.0)
+Vector3.UnitX = Vector3(1.0, 0.0, 0.0)
+Vector3.UnitY = Vector3(0.0, 1.0, 0.0)
+Vector3.UnitZ = Vector3(0.0, 0.0, 1.0)
+Vector3.ZERO = Vector3.Zero
+Vector3.ONE = Vector3.One
+Vector3.UNIT_X = Vector3.UnitX
+Vector3.UNIT_Y = Vector3.UnitY
+Vector3.UNIT_Z = Vector3.UnitZ

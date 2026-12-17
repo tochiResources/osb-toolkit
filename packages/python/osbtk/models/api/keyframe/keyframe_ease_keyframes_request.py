@@ -17,17 +17,20 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.keyframe.channel2d import Channel2d
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+from osbtk.models.easing.osb_easing import OsbEasing
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 _MODEL_FIELD_UNSET: Any = object()
 
 
@@ -37,7 +40,7 @@ class KeyframeEaseKeyframesRequest(BaseModel):
     """ # noqa: E501
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")
     commands: Optional[List[StoryboardCommand]] = Field(default=None, description="A command list to transform through its keyframe channel.")
-    easing: Easing = Field(description="The easing function.")
+    easing: EasingValue = Field(description="The easing function.")
     kind: Optional[StoryboardCommandKind] = Field(default=None, description="The command kind for command-based transforms.")
     samples: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sample count.")
     __properties: ClassVar[List[str]] = ["channel", "commands", "easing", "kind", "samples"]
@@ -50,9 +53,18 @@ class KeyframeEaseKeyframesRequest(BaseModel):
     )
 
 
+    @field_validator("easing", mode='before')
+    @classmethod
+    def _coerce_child_union_easing(cls, value):
+        if value is None or isinstance(value, EasingValue):
+            return value
+        if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
+            return EasingValue(value)
+        return value
+
     def __init__(
         self,
-        easing: Easing = _MODEL_FIELD_UNSET,
+        easing: EasingValue = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -100,6 +112,9 @@ class KeyframeEaseKeyframesRequest(BaseModel):
             for _item_commands in self.commands:
                 _items.append(_item_commands.to_dict() if _item_commands is not None else None)
             _dict['commands'] = _items
+        # override the default output from pydantic by calling `to_dict()` of easing
+        if self.easing:
+            _dict['easing'] = self.easing.to_dict()
         # set to None if channel (nullable) is None
         # and model_fields_set contains the field
         if self.channel is None and "channel" in self.model_fields_set:
@@ -134,7 +149,7 @@ class KeyframeEaseKeyframesRequest(BaseModel):
         _obj = cls.model_validate({
             "channel": Channel2d.from_dict(obj["channel"]) if obj.get("channel") is not None else None,
             "commands": [StoryboardCommand.from_dict(_item) for _item in obj["commands"]] if obj.get("commands") is not None else None,
-            "easing": obj.get("easing"),
+            "easing": EasingValue.from_dict(obj["easing"]) if obj.get("easing") is not None else None,
             "kind": obj.get("kind"),
             "samples": obj.get("samples")
         })

@@ -58,11 +58,11 @@ Clear commands of one kind on a sprite, optionally within a time range.
 Append a typed sprite command such as move, scale, fade or parameter.
 
 ```ts
-command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing): void
-command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing, start: CommandValue | null): void
-command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing, start: CommandValue | null, end: CommandValue | null): void
-command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): void
-command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null, cubicBezier: CubicBezierEasing | null): void
+command(kind: CommandRequestKind, startTime: number, endTime: number): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: EasingValue): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: EasingValue, start: CommandValue | null): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: EasingValue, start: CommandValue | null, end: CommandValue | null): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: EasingValue, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): void
 command(options: CommandOptions): void
 ```
 
@@ -75,11 +75,10 @@ A sprite command with typed endpoint values.
 | `kind` | `CommandRequestKind` | yes | The command kind. |
 | `startTime` | `number` | yes | The command start time in milliseconds. |
 | `endTime` | `number` | yes | The command end time in milliseconds. |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `EasingValue` | no | The easing function or custom cubic-bezier curve. |
 | `start` | `CommandValue | null` | no | The typed start value (scalar, point, color or parameter). |
 | `end` | `CommandValue | null` | no | The typed end value (scalar, point, color or parameter). |
 | `parameter` | `ParameterType | null` | no | The parameter kind for a `parameter` command. |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional CSS-style cubic-bezier custom easing. |
 
 ### `commandStats`
 

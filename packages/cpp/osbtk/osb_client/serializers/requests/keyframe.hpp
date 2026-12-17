@@ -35,7 +35,7 @@ inline std::string request_json(const KeyframeEaseKeyframesOptions& value) {
     };
     if (value.channel) add("channel", json(*value.channel));
     if (value.commands) add("commands", json(*value.commands));
-    add("easing", sdk::detail::quote(value.easing));
+    add("easing", sdk::easing_value_json(value.easing));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
     if (value.samples) add("samples", std::to_string(*value.samples));
     body += "}";

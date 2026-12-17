@@ -142,6 +142,36 @@ public abstract class Object2d : IDisposable
     public Model.Vector2 AnchorAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
+    /// Sample the 2D object's local X anchor at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2D object's local X anchor at a time.</returns>
+    public double AnchorXAt(double Time) =>
+        this.AnchorXAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2D object's local X anchor at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2D object's local X anchor at a time.</returns>
+    public double AnchorXAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorXAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 2D object's local Y anchor at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2D object's local Y anchor at a time.</returns>
+    public double AnchorYAt(double Time) =>
+        this.AnchorYAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2D object's local Y anchor at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2D object's local Y anchor at a time.</returns>
+    public double AnchorYAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorYAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
     /// Apply a color command to the 2D object and its descendants.
     /// </summary>
     public void Color() =>
@@ -150,72 +180,59 @@ public abstract class Object2d : IDisposable
     /// <summary>
     /// Apply a color command to the 2D object and its descendants.
     /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    public void Color(Model.Color4 Color) =>
-        this.Color(new Object2dColorOptions { Color = Color });
-
-    /// <summary>
-    /// Apply a color command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier) =>
-        this.Color(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier });
-
-    /// <summary>
-    /// Apply a color command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Color(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing });
+    public void Color(Model.EasingValue Easing) =>
+        this.Color(new Object2dColorOptions { Easing = Easing });
 
     /// <summary>
     /// Apply a color command to the 2D object and its descendants.
     /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End) =>
-        this.Color(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Apply a color command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime) =>
-        this.Color(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Apply a color command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The color at the start.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime, Model.Color4 Start) =>
-        this.Color(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Apply a color command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The color at the start.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime, Model.Color4 Start, double StartTime) =>
-        this.Color(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Color(Model.EasingValue Easing, double StartTime) =>
+        this.Color(new Object2dColorOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Apply a color command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Color(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Color(new Object2dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Apply a color command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    public void Color(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start) =>
+        this.Color(new Object2dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Apply a color command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    /// <param name="End">The color at the end.</param>
+    public void Color(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start, Model.Color4 End) =>
+        this.Color(new Object2dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Apply a color command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    /// <param name="End">The color at the end.</param>
+    /// <param name="Color">A constant color value.</param>
+    public void Color(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start, Model.Color4 End, Model.Color4 Color) =>
+        this.Color(new Object2dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Color = Color });
 
     /// <summary>
     /// Apply a color command to the 2D object and its descendants.
@@ -223,7 +240,7 @@ public abstract class Object2d : IDisposable
     /// <param name="options">A 2D object color mutation request.</param>
     public void Color(Object2dColorOptions options)
     {
-        (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Color(new Model.Object2dColorRequest(options.Color, options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Color(new Model.Object2dColorRequest(options.Color, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -250,72 +267,59 @@ public abstract class Object2d : IDisposable
     /// <summary>
     /// Apply a color-HSB command to the 2D object and its descendants.
     /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    public void ColorHsb(Model.Color4 Color) =>
-        this.ColorHsb(new Object2dColorOptions { Color = Color });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier) =>
-        this.ColorHsb(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.ColorHsb(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing });
+    public void ColorHsb(Model.EasingValue Easing) =>
+        this.ColorHsb(new Object2dColorOptions { Easing = Easing });
 
     /// <summary>
     /// Apply a color-HSB command to the 2D object and its descendants.
     /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End) =>
-        this.ColorHsb(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime) =>
-        this.ColorHsb(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The color at the start.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime, Model.Color4 Start) =>
-        this.ColorHsb(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The color at the start.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime, Model.Color4 Start, double StartTime) =>
-        this.ColorHsb(new Object2dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void ColorHsb(Model.EasingValue Easing, double StartTime) =>
+        this.ColorHsb(new Object2dColorOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ColorHsb(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ColorHsb(new Object2dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    public void ColorHsb(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start) =>
+        this.ColorHsb(new Object2dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    /// <param name="End">The color at the end.</param>
+    public void ColorHsb(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start, Model.Color4 End) =>
+        this.ColorHsb(new Object2dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    /// <param name="End">The color at the end.</param>
+    /// <param name="Color">A constant color value.</param>
+    public void ColorHsb(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start, Model.Color4 End, Model.Color4 Color) =>
+        this.ColorHsb(new Object2dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Color = Color });
 
     /// <summary>
     /// Apply a color-HSB command to the 2D object and its descendants.
@@ -323,7 +327,7 @@ public abstract class Object2d : IDisposable
     /// <param name="options">A 2D object color mutation request.</param>
     public void ColorHsb(Object2dColorOptions options)
     {
-        (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorHsb(new Model.Object2dColorRequest(options.Color, options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
+        (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorHsb(new Model.Object2dColorRequest(options.Color, options.Easing, options.End, options.EndTime, BindModel<Model.Object2d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -346,7 +350,7 @@ public abstract class Object2d : IDisposable
     /// </summary>
     /// <param name="options">Update a 2D object's initial state and flags.</param>
     /// <returns>Configure the 2D object's state, flags and children and return its information.</returns>
-    public Model.Object2dInfo Configure(Object2dConfigureOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Object2dConfigureRequest(options.Additive, options.Anchor, options.BitmapSize, options.Color, options.CommandSplitThreshold, options.DofDisabled, options.DofLevel, options.End, options.Exclude, options.Faces, options.FlipH, options.FlipV, options.Layer, options.LodDisabled, options.LodLevel, options.Materials, options.Name, BindModel<Model.Object2d>(this.RawValue), options.Opacity, options.Origin, options.Points, options.Position, options.Rotation, options.Scale, options.Start, options.TexturePath, options.Thickness, options.Vertices));
+    public Model.Object2dInfo Configure(Object2dConfigureOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Object2dConfigureRequest(options.CommandSplitThreshold, options.DofDisabled, options.DofLevel, options.Exclude, options.Layer, options.LodDisabled, options.LodLevel, options.Name, BindModel<Model.Object2d>(this.RawValue)));
 
     /// <summary>
     /// Apply an opacity fade command to the 2D object and its descendants.
@@ -358,58 +362,58 @@ public abstract class Object2d : IDisposable
     /// Apply an opacity fade command to the 2D object and its descendants.
     /// </summary>
     /// <param name="Easing">The easing function.</param>
-    public void Fade(Model.Easing Easing) =>
+    public void Fade(Model.EasingValue Easing) =>
         this.Fade(new Object2dFadeOptions { Easing = Easing });
 
     /// <summary>
     /// Apply an opacity fade command to the 2D object and its descendants.
     /// </summary>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    public void Fade(Model.Easing Easing, double? End) =>
-        this.Fade(new Object2dFadeOptions { Easing = Easing, End = End });
-
-    /// <summary>
-    /// Apply an opacity fade command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Fade(Model.Easing Easing, double? End, double EndTime) =>
-        this.Fade(new Object2dFadeOptions { Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Apply an opacity fade command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Opacity">A constant opacity value.</param>
-    public void Fade(Model.Easing Easing, double? End, double EndTime, double? Opacity) =>
-        this.Fade(new Object2dFadeOptions { Easing = Easing, End = End, EndTime = EndTime, Opacity = Opacity });
-
-    /// <summary>
-    /// Apply an opacity fade command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Opacity">A constant opacity value.</param>
-    /// <param name="Start">The opacity at the start.</param>
-    public void Fade(Model.Easing Easing, double? End, double EndTime, double? Opacity, double? Start) =>
-        this.Fade(new Object2dFadeOptions { Easing = Easing, End = End, EndTime = EndTime, Opacity = Opacity, Start = Start });
-
-    /// <summary>
-    /// Apply an opacity fade command to the 2D object and its descendants.
-    /// </summary>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Opacity">A constant opacity value.</param>
-    /// <param name="Start">The opacity at the start.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Fade(Model.Easing Easing, double? End, double EndTime, double? Opacity, double? Start, double StartTime) =>
-        this.Fade(new Object2dFadeOptions { Easing = Easing, End = End, EndTime = EndTime, Opacity = Opacity, Start = Start, StartTime = StartTime });
+    public void Fade(Model.EasingValue Easing, double StartTime) =>
+        this.Fade(new Object2dFadeOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Fade(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Fade(new Object2dFadeOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The opacity at the start.</param>
+    public void Fade(Model.EasingValue Easing, double StartTime, double EndTime, double? Start) =>
+        this.Fade(new Object2dFadeOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The opacity at the start.</param>
+    /// <param name="End">The opacity at the end.</param>
+    public void Fade(Model.EasingValue Easing, double StartTime, double EndTime, double? Start, double? End) =>
+        this.Fade(new Object2dFadeOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The opacity at the start.</param>
+    /// <param name="End">The opacity at the end.</param>
+    /// <param name="Opacity">A constant opacity value.</param>
+    public void Fade(Model.EasingValue Easing, double StartTime, double EndTime, double? Start, double? End, double? Opacity) =>
+        this.Fade(new Object2dFadeOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Opacity = Opacity });
 
     /// <summary>
     /// Apply an opacity fade command to the 2D object and its descendants.
@@ -503,6 +507,36 @@ public abstract class Object2d : IDisposable
     public Model.Vector2 PositionAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
+    /// Sample the 2D object's local X position at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2D object's local X position at a time.</returns>
+    public double PositionXAt(double Time) =>
+        this.PositionXAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2D object's local X position at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2D object's local X position at a time.</returns>
+    public double PositionXAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionXAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 2D object's local Y position at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2D object's local Y position at a time.</returns>
+    public double PositionYAt(double Time) =>
+        this.PositionYAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2D object's local Y position at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2D object's local Y position at a time.</returns>
+    public double PositionYAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionYAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
     /// Remove a child by index from a 2D parent object and return the updated object.
     /// </summary>
     /// <param name="Index">The zero-based child index.</param>
@@ -548,6 +582,36 @@ public abstract class Object2d : IDisposable
     public double RotationAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
+    /// Sample the 2D object's local X rotation at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2D object's local X rotation at a time.</returns>
+    public double RotationXAt(double Time) =>
+        this.RotationXAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2D object's local X rotation at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2D object's local X rotation at a time.</returns>
+    public double RotationXAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationXAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 2D object's local Y rotation at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2D object's local Y rotation at a time.</returns>
+    public double RotationYAt(double Time) =>
+        this.RotationYAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2D object's local Y rotation at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2D object's local Y rotation at a time.</returns>
+    public double RotationYAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationYAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
     /// Sample the 2D object's local scale at a time.
     /// </summary>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -561,6 +625,36 @@ public abstract class Object2d : IDisposable
     /// <param name="options">An active-state query for a 2D object.</param>
     /// <returns>Sample the 2D object's local scale at a time.</returns>
     public Model.Vector2 ScaleAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 2D object's local X scale at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2D object's local X scale at a time.</returns>
+    public double ScaleXAt(double Time) =>
+        this.ScaleXAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2D object's local X scale at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2D object's local X scale at a time.</returns>
+    public double ScaleXAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleXAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 2D object's local Y scale at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 2D object's local Y scale at a time.</returns>
+    public double ScaleYAt(double Time) =>
+        this.ScaleYAt(new Object2dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 2D object's local Y scale at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 2D object.</param>
+    /// <returns>Sample the 2D object's local Y scale at a time.</returns>
+    public double ScaleYAt(Object2dTimeOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleYAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
     /// Set whether the 2D object is excluded from output.
@@ -577,587 +671,6 @@ public abstract class Object2d : IDisposable
     {
         (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).SetExclude(new Model.Object2dExcludeRequest(options.Exclude, BindModel<Model.Object2d>(this.RawValue)));
     }
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState() =>
-        this.SetInitialState(new Object2dConfigureOptions {  });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start channel.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, Model.Channel2d Start) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale, Start = Start });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start channel.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, Model.Channel2d Start, string TexturePath) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale, Start = Start, TexturePath = TexturePath });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start channel.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness channel.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, Model.Channel2d Start, string TexturePath, Model.Channel2d Thickness) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the sprite starts additive.</param>
-    /// <param name="Anchor">The initial anchor offset.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end channel.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="FlipH">Whether the object starts horizontally flipped.</param>
-    /// <param name="FlipV">Whether the object starts vertically flipped.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation in radians.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start channel.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness channel.</param>
-    /// <param name="Vertices">The mesh vertices.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(bool? Additive, Model.Vector2 Anchor, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Model.Channel2d End, bool? Exclude, List<Model.MeshFace> Faces, bool? FlipH, bool? FlipV, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.OsbOrigin? Origin, List<Model.Channel2d> Points, Model.Vector2 Position, double? Rotation, Model.Vector2 Scale, Model.Channel2d Start, string TexturePath, Model.Channel2d Thickness, List<Model.Vector2> Vertices) =>
-        this.SetInitialState(new Object2dConfigureOptions { Additive = Additive, Anchor = Anchor, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, FlipH = FlipH, FlipV = FlipV, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Origin = Origin, Points = Points, Position = Position, Rotation = Rotation, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness, Vertices = Vertices });
-
-    /// <summary>
-    /// Update the 2D object's initial state and return its information.
-    /// </summary>
-    /// <param name="options">Update a 2D object's initial state and flags.</param>
-    /// <returns>Update the 2D object's initial state and return its information.</returns>
-    public Model.Object2dInfo SetInitialState(Object2dConfigureOptions options) => (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).SetInitialState(new Model.Object2dConfigureRequest(options.Additive, options.Anchor, options.BitmapSize, options.Color, options.CommandSplitThreshold, options.DofDisabled, options.DofLevel, options.End, options.Exclude, options.Faces, options.FlipH, options.FlipV, options.Layer, options.LodDisabled, options.LodLevel, options.Materials, options.Name, BindModel<Model.Object2d>(this.RawValue), options.Opacity, options.Origin, options.Points, options.Position, options.Rotation, options.Scale, options.Start, options.TexturePath, options.Thickness, options.Vertices));
 
     /// <summary>
     /// Return the 2D object subtree's keyframed time span.

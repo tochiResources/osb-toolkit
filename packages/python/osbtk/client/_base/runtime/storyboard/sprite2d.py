@@ -4,28 +4,26 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.sprite2d_api import Sprite2dAPI
 from osbtk.client._base.runtime.storyboard.node2d import Node2d as Node2dBase
-from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.color.color4 import Color4
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.optimize.export_settings import ExportSettings
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
-from osbtk.models.storyboard.mesh_face import MeshFace
 from osbtk.models.storyboard.node2d import Node2d
 from osbtk.models.storyboard.object2d import Object2d
 from osbtk.models.api.storyboard.object2d_additive_request import Object2dAdditiveRequest
-from osbtk.models.api.storyboard.object2d_configure_request import Object2dConfigureRequest
 from osbtk.models.api.storyboard.object2d_request import Object2dRequest
 from osbtk.models.api.storyboard.object2d_state_request import Object2dStateRequest
 from osbtk.models.api.storyboard.object2d_time_request import Object2dTimeRequest
 from osbtk.models.api.storyboard.object2d_write_osb_request import Object2dWriteOsbRequest
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.api.storyboard.sprite2d_configure_request import Sprite2dConfigureRequest
 from osbtk.models.storyboard.sprite2d_info import Sprite2dInfo
 from osbtk.models.storyboard.sprite2d_state import Sprite2dState
 from osbtk.models.core.vector2 import Vector2
 from osbtk.api_client import ApiClient
-from osbtk.client.options import Object2dAdditiveOptions, Object2dConfigureOptions, Object2dStateOptions, Object2dTimeOptions, Object2dWriteOsbOptions, to_kwargs
+from osbtk.client.options import Object2dAdditiveOptions, Object2dStateOptions, Object2dTimeOptions, Object2dWriteOsbOptions, Sprite2dConfigureOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -86,23 +84,10 @@ class Sprite2d(Node2dBase, ABC):
         ...
 
     @overload
-    def additive(self, additive: Optional[bool]) -> None:
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Apply an additive-blend command to the 2d sprite.
 
         Args:
-            additive: Whether additive blending is enabled.
-
-        Returns:
-            Apply an additive-blend command to the 2d sprite.
-        """
-        ...
-
-    @overload
-    def additive(self, additive: Optional[bool], easing: Optional[Easing]) -> None:
-        """Apply an additive-blend command to the 2d sprite.
-
-        Args:
-            additive: Whether additive blending is enabled.
             easing: The easing function.
 
         Returns:
@@ -111,28 +96,41 @@ class Sprite2d(Node2dBase, ABC):
         ...
 
     @overload
-    def additive(self, additive: Optional[bool], easing: Optional[Easing], endTime: Optional[float]) -> None:
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
         """Apply an additive-blend command to the 2d sprite.
 
         Args:
-            additive: Whether additive blending is enabled.
             easing: The easing function.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Apply an additive-blend command to the 2d sprite.
-        """
-        ...
-
-    @overload
-    def additive(self, additive: Optional[bool], easing: Optional[Easing], endTime: Optional[float], startTime: Optional[float]) -> None:
-        """Apply an additive-blend command to the 2d sprite.
-
-        Args:
-            additive: Whether additive blending is enabled.
-            easing: The easing function.
-            endTime: The command end time in milliseconds.
             startTime: The command start time in milliseconds.
+
+        Returns:
+            Apply an additive-blend command to the 2d sprite.
+        """
+        ...
+
+    @overload
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+        """Apply an additive-blend command to the 2d sprite.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+
+        Returns:
+            Apply an additive-blend command to the 2d sprite.
+        """
+        ...
+
+    @overload
+    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], additive: Optional[bool]) -> None:
+        """Apply an additive-blend command to the 2d sprite.
+
+        Args:
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            additive: Whether additive blending is enabled.
 
         Returns:
             Apply an additive-blend command to the 2d sprite.
@@ -193,13 +191,13 @@ class Sprite2d(Node2dBase, ABC):
         options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
         return Sprite2dAPI(self._configuration).additive_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
-    def configure(self, options: Object2dConfigureOptions) -> Sprite2dInfo:
+    def configure(self, options: Sprite2dConfigureOptions) -> Sprite2dInfo:
         """Configure the 2d sprite's state and flags and return its information.
 
         Returns:
             Configure the 2d sprite's state and flags and return its information.
         """
-        return Sprite2dAPI(self._configuration).configure(Object2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
+        return Sprite2dAPI(self._configuration).configure(Sprite2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
     def dof_at(self, time: float) -> DOFSpriteInfo:
@@ -274,711 +272,6 @@ class Sprite2d(Node2dBase, ABC):
         """
         options = args[0] if args and isinstance(args[0], Object2dTimeOptions) else Object2dTimeOptions(*args, **kwargs)
         return Sprite2dAPI(self._configuration).lod_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
-
-    @overload
-    def set_initial_state(self) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], start: Optional[Channel2d]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-            start: The line start channel.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], start: Optional[Channel2d], texturePath: Optional[str]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-            start: The line start channel.
-            texturePath: The texture path.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], start: Optional[Channel2d], texturePath: Optional[str], thickness: Optional[Channel2d]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-            start: The line start channel.
-            texturePath: The texture path.
-            thickness: The line thickness channel.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], bitmapSize: Optional[List[float]], color: Optional[Color4], commandSplitThreshold: Optional[float], dofDisabled: Optional[bool], dofLevel: Optional[int], end: Optional[Channel2d], exclude: Optional[bool], faces: Optional[List[MeshFace]], flipH: Optional[bool], flipV: Optional[bool], layer: Optional[OsbLayer], lodDisabled: Optional[bool], lodLevel: Optional[int], materials: Optional[Any], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], points: Optional[List[Channel2d]], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], start: Optional[Channel2d], texturePath: Optional[str], thickness: Optional[Channel2d], vertices: Optional[List[Vector2]]) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            additive: Whether the sprite starts additive.
-            anchor: The initial anchor offset.
-            bitmapSize: The texture size used for scale conversion.
-            color: The initial tint color.
-            commandSplitThreshold: The command split threshold for `.osb` export.
-            dofDisabled: Whether depth-of-field processing is disabled.
-            dofLevel: The active depth-of-field level.
-            end: The line end channel.
-            exclude: Whether the object is excluded from output.
-            faces: The mesh faces.
-            flipH: Whether the object starts horizontally flipped.
-            flipV: Whether the object starts vertically flipped.
-            layer: The osu! layer assignment.
-            lodDisabled: Whether level-of-detail processing is disabled.
-            lodLevel: The active level-of-detail level.
-            materials: Material name to sprite path.
-            name: A label for debugging.
-            opacity: The initial opacity in `0..=1`.
-            origin: The sprite anchor origin.
-            points: The triangle point channels.
-            position: The initial position.
-            rotation: The initial rotation in radians.
-            scale: The initial scale.
-            start: The line start channel.
-            texturePath: The texture path.
-            thickness: The line thickness channel.
-            vertices: The mesh vertices.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, options: Object2dConfigureOptions) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Args:
-            options: Update a 2D object's initial state and flags.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        ...
-
-    def set_initial_state(self, *args: object, **kwargs: object) -> Sprite2dInfo:
-        """Update the 2d sprite's initial state and return its information.
-
-        Returns:
-            Update the 2d sprite's initial state and return its information.
-        """
-        options = args[0] if args and isinstance(args[0], Object2dConfigureOptions) else Object2dConfigureOptions(*args, **kwargs)
-        return Sprite2dAPI(self._configuration).set_initial_state(Object2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
     def state_at(self, time: float) -> Sprite2dState:

@@ -36,13 +36,6 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Easing { get; set; }
-
-        /// <summary>
         /// The command kind.
         /// </summary>
         /// <value>The command kind.</value>
@@ -63,8 +56,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CommandRequest" /> class.
         /// </summary>
-        /// <param name="cubicBezier">An optional CSS-style cubic-bezier custom easing..</param>
-        /// <param name="easing">The easing function. (required).</param>
+        /// <param name="easing">The easing function or custom cubic-bezier curve..</param>
         /// <param name="end">The typed end value (scalar, point, color or parameter)..</param>
         /// <param name="endTime">The command end time in milliseconds. (required).</param>
         /// <param name="kind">The command kind. (required).</param>
@@ -73,15 +65,14 @@ namespace tochiRes.osbTK.Model
         /// <param name="sprite">The sprite handle. (required).</param>
         /// <param name="start">The typed start value (scalar, point, color or parameter)..</param>
         /// <param name="startTime">The command start time in milliseconds. (required).</param>
-        public CommandRequest(CubicBezierEasing cubicBezier = default, Easing easing = default, CommandValue end = default, double endTime = default, CommandRequestKind kind = default, int layer = default, ParameterType? varParameter = default, int sprite = default, CommandValue start = default, double startTime = default)
+        public CommandRequest(EasingValue easing = default, CommandValue end = default, double endTime = default, CommandRequestKind kind = default, int layer = default, ParameterType? varParameter = default, int sprite = default, CommandValue start = default, double startTime = default)
         {
-            this.Easing = easing;
             this.EndTime = endTime;
             this.Kind = kind;
             this.Layer = layer;
             this.Sprite = sprite;
             this.StartTime = startTime;
-            this.CubicBezier = cubicBezier;
+            this.Easing = easing;
             this.End = end;
             this.Parameter = varParameter;
             this.Start = start;
@@ -90,15 +81,13 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of CommandRequest with its required fields.
         /// </summary>
-        /// <param name="Easing">The Easing value.</param>
         /// <param name="EndTime">The EndTime value.</param>
         /// <param name="Kind">The Kind value.</param>
         /// <param name="Layer">The Layer value.</param>
         /// <param name="Sprite">The Sprite value.</param>
         /// <param name="StartTime">The StartTime value.</param>
-        public CommandRequest(Easing Easing, double EndTime, CommandRequestKind Kind, int Layer, int Sprite, double StartTime)
+        public CommandRequest(double EndTime, CommandRequestKind Kind, int Layer, int Sprite, double StartTime)
         {
-            this.Easing = Easing;
             this.EndTime = EndTime;
             this.Kind = Kind;
             this.Layer = Layer;
@@ -107,11 +96,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// An optional CSS-style cubic-bezier custom easing.
+        /// The easing function or custom cubic-bezier curve.
         /// </summary>
-        /// <value>An optional CSS-style cubic-bezier custom easing.</value>
-        [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public CubicBezierEasing CubicBezier { get; set; }
+        /// <value>The easing function or custom cubic-bezier curve.</value>
+        [DataMember(Name = "easing", EmitDefaultValue = false)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The typed end value (scalar, point, color or parameter).
@@ -163,7 +152,6 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class CommandRequest {\n");
-            sb.Append("  CubicBezier: ").Append(CubicBezier).Append("\n");
             sb.Append("  Easing: ").Append(Easing).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");

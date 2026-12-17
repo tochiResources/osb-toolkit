@@ -31,13 +31,13 @@ import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.ColorResult;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.LODSpriteInfo;
-import moe.tochi.osbtk.model.Object2dConfigureRequest;
 import moe.tochi.osbtk.model.Object2dRequest;
 import moe.tochi.osbtk.model.Object2dStateRequest;
 import moe.tochi.osbtk.model.Object2dTimeRequest;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.ScalarResult;
 import moe.tochi.osbtk.model.StringResult;
+import moe.tochi.osbtk.model.Triangle2dConfigureRequest;
 import moe.tochi.osbtk.model.Triangle2dInfo;
 import moe.tochi.osbtk.model.Triangle2dState;
 import moe.tochi.osbtk.model.Vector2Result;
@@ -468,7 +468,7 @@ public class Triangle2dAPI {
     }
     /**
      * Build call for configure
-     * @param object2dConfigureRequest  (required)
+     * @param triangle2dConfigureRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -479,7 +479,7 @@ public class Triangle2dAPI {
         <tr><td> 200 </td><td> Configure the 2d triangle&#39;s state and geometry and return its information. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call configureCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call configureCall(@javax.annotation.Nonnull Triangle2dConfigureRequest triangle2dConfigureRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -493,7 +493,7 @@ public class Triangle2dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = object2dConfigureRequest;
+        Object localVarPostBody = triangle2dConfigureRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Triangle2d.configure";
@@ -525,20 +525,20 @@ public class Triangle2dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call configureValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'object2dConfigureRequest' is set
-        if (object2dConfigureRequest == null) {
-            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling configure(Async)");
+    private okhttp3.Call configureValidateBeforeCall(@javax.annotation.Nonnull Triangle2dConfigureRequest triangle2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'triangle2dConfigureRequest' is set
+        if (triangle2dConfigureRequest == null) {
+            throw new ApiException("Missing the required parameter 'triangle2dConfigureRequest' when calling configure(Async)");
         }
 
-        return configureCall(object2dConfigureRequest, _callback);
+        return configureCall(triangle2dConfigureRequest, _callback);
 
     }
 
     /**
      * Configure the 2d triangle&#39;s state and geometry and return its information.
      * Configure the 2d triangle&#39;s state and geometry and return its information.
-     * @param object2dConfigureRequest  (required)
+     * @param triangle2dConfigureRequest  (required)
      * @return Triangle2dInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -548,15 +548,15 @@ public class Triangle2dAPI {
         <tr><td> 200 </td><td> Configure the 2d triangle&#39;s state and geometry and return its information. </td><td>  -  </td></tr>
      </table>
      */
-    public Triangle2dInfo configure(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        ApiResponse<Triangle2dInfo> localVarResp = _configureWithHttpInfo(object2dConfigureRequest);
+    public Triangle2dInfo configure(@javax.annotation.Nonnull Triangle2dConfigureRequest triangle2dConfigureRequest) throws ApiException {
+        ApiResponse<Triangle2dInfo> localVarResp = _configureWithHttpInfo(triangle2dConfigureRequest);
         return localVarResp.getData();
     }
 
     /**
      * Configure the 2d triangle&#39;s state and geometry and return its information.
      * Configure the 2d triangle&#39;s state and geometry and return its information.
-     * @param object2dConfigureRequest  (required)
+     * @param triangle2dConfigureRequest  (required)
      * @return ApiResponse&lt;Triangle2dInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -566,8 +566,8 @@ public class Triangle2dAPI {
         <tr><td> 200 </td><td> Configure the 2d triangle&#39;s state and geometry and return its information. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Triangle2dInfo> _configureWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        okhttp3.Call localVarCall = configureValidateBeforeCall(object2dConfigureRequest, null);
+    protected ApiResponse<Triangle2dInfo> _configureWithHttpInfo(@javax.annotation.Nonnull Triangle2dConfigureRequest triangle2dConfigureRequest) throws ApiException {
+        okhttp3.Call localVarCall = configureValidateBeforeCall(triangle2dConfigureRequest, null);
         Type localVarReturnType = new TypeToken<Triangle2dInfo>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -575,7 +575,7 @@ public class Triangle2dAPI {
     /**
      * Configure the 2d triangle&#39;s state and geometry and return its information. (asynchronously)
      * Configure the 2d triangle&#39;s state and geometry and return its information.
-     * @param object2dConfigureRequest  (required)
+     * @param triangle2dConfigureRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -586,9 +586,9 @@ public class Triangle2dAPI {
         <tr><td> 200 </td><td> Configure the 2d triangle&#39;s state and geometry and return its information. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call configureAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Triangle2dInfo> _callback) throws ApiException {
+    public okhttp3.Call configureAsync(@javax.annotation.Nonnull Triangle2dConfigureRequest triangle2dConfigureRequest, final ApiCallback<Triangle2dInfo> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = configureValidateBeforeCall(object2dConfigureRequest, _callback);
+        okhttp3.Call localVarCall = configureValidateBeforeCall(triangle2dConfigureRequest, _callback);
         Type localVarReturnType = new TypeToken<Triangle2dInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1606,133 +1606,6 @@ public class Triangle2dAPI {
 
         okhttp3.Call localVarCall = scaleAtValidateBeforeCall(object2dTimeRequest, _callback);
         Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for setInitialState
-     * @param object2dConfigureRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2d triangle&#39;s initial state and return its information. </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call setInitialStateCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = object2dConfigureRequest;
-
-        // create path and map variables
-        String localVarPath = "/runtime/Triangle2d.setInitialState";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call setInitialStateValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'object2dConfigureRequest' is set
-        if (object2dConfigureRequest == null) {
-            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling setInitialState(Async)");
-        }
-
-        return setInitialStateCall(object2dConfigureRequest, _callback);
-
-    }
-
-    /**
-     * Update the 2d triangle&#39;s initial state and return its information.
-     * Update the 2d triangle&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
-     * @return Triangle2dInfo
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2d triangle&#39;s initial state and return its information. </td><td>  -  </td></tr>
-     </table>
-     */
-    public Triangle2dInfo setInitialState(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        ApiResponse<Triangle2dInfo> localVarResp = _setInitialStateWithHttpInfo(object2dConfigureRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Update the 2d triangle&#39;s initial state and return its information.
-     * Update the 2d triangle&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
-     * @return ApiResponse&lt;Triangle2dInfo&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2d triangle&#39;s initial state and return its information. </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<Triangle2dInfo> _setInitialStateWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, null);
-        Type localVarReturnType = new TypeToken<Triangle2dInfo>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Update the 2d triangle&#39;s initial state and return its information. (asynchronously)
-     * Update the 2d triangle&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2d triangle&#39;s initial state and return its information. </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call setInitialStateAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Triangle2dInfo> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, _callback);
-        Type localVarReturnType = new TypeToken<Triangle2dInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

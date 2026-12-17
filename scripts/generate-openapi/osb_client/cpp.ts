@@ -68,6 +68,8 @@ const cppOsbClientTags = [
   'Object3d',
   'Triangle2d',
   'Triangle3d',
+  'Animation2d',
+  'Animation3d',
   'World',
   'TimelineContext',
   'Helpers',
@@ -103,7 +105,7 @@ const cppRuntimeTags = [
 /** The C++ member order inside each `<X>Options` struct. */
 const fieldOrder: Record<string, string[]> = {
   ApplyEasingRequest: ['easing', 't'],
-  EasingValueRequest: ['t', 'easing', 'cubicBezier'],
+  EasingValueRequest: ['easing', 't'],
   TextRequest: ['text'],
   CurveRequest: ['curve'],
   CurvePointRequest: ['curve', 't', 'byArcLength'],
@@ -134,18 +136,13 @@ interface CppField {
  */
 const fieldOverrides: Record<string, CppField[]> = {
   EasingValueRequest: [
-    { name: 't', type: 'double', default: '0.0', doc: 'The normalized time in `0.0..=1.0`.' },
     {
       name: 'easing',
-      type: 'std::string',
-      default: '"None"',
-      doc: 'A named easing (used when `cubicBezier` is absent).',
+      type: 'sdk::EasingValue',
+      default: 'sdk::OsbEasing::None',
+      doc: 'The easing function or custom cubic-bezier curve.',
     },
-    {
-      name: 'cubic_bezier',
-      type: 'std::optional<sdk::CubicBezierEasing>',
-      doc: 'A CSS-style cubic-bezier easing.',
-    },
+    { name: 't', type: 'double', default: '0.0', doc: 'The normalized time in `0.0..=1.0`.' },
   ],
   OptimizeRequest: [
     { name: 'text', type: 'std::string', default: '""', doc: 'The storyboard text.' },
@@ -363,11 +360,11 @@ const fieldOverrides: Record<string, CppField[]> = {
     { name: 'kind', type: 'std::string', default: '""', doc: 'The command kind.' },
     { name: 'start_time', type: 'double', default: '0.0', doc: 'The start time.' },
     { name: 'end_time', type: 'double', default: '0.0', doc: 'The end time.' },
-    { name: 'easing', type: 'std::string', default: '"None"', doc: 'The easing function.' },
     {
-      name: 'cubic_bezier',
-      type: 'std::optional<sdk::CubicBezierEasing>',
-      doc: 'An optional CSS-style cubic-bezier custom easing.',
+      name: 'easing',
+      type: 'sdk::EasingValue',
+      default: 'sdk::OsbEasing::None',
+      doc: 'The easing function or custom cubic-bezier curve.',
     },
     {
       name: 'start_json',
@@ -392,11 +389,11 @@ const fieldOverrides: Record<string, CppField[]> = {
     { name: 'kind', type: 'std::string', default: '""', doc: 'The command kind.' },
     { name: 'start_time', type: 'double', default: '0.0', doc: 'The start time.' },
     { name: 'end_time', type: 'double', default: '0.0', doc: 'The end time.' },
-    { name: 'easing', type: 'std::string', default: '"None"', doc: 'The easing function.' },
     {
-      name: 'cubic_bezier',
-      type: 'std::optional<sdk::CubicBezierEasing>',
-      doc: 'An optional CSS-style cubic-bezier custom easing.',
+      name: 'easing',
+      type: 'sdk::EasingValue',
+      default: 'sdk::OsbEasing::None',
+      doc: 'The easing function or custom cubic-bezier curve.',
     },
     {
       name: 'start_json',
@@ -499,7 +496,16 @@ const typedOrder: Record<string, string[]> = {
 };
 
 /** Models the hand-written C++ SDK already provides. */
-const sdkModels = new Set(['Vector2', 'Vector3', 'Vector4', 'Color4', 'CommandValue']);
+const sdkModels = new Set([
+  'Vector2',
+  'Vector3',
+  'Vector4',
+  'Color4',
+  'CommandValue',
+  'Easing',
+  'EasingValue',
+  'CubicBezierEasing',
+]);
 
 /** C++ keywords that cannot be used as method/field identifiers. */
 const CPC_RESERVED = new Set([
@@ -811,7 +817,13 @@ function encodeValue(value: TypedType, expression: string): string {
         ? `detail::vec(${expression})`
         : value.model === 'CommandValue'
           ? `sdk::command_value_json(${expression})`
-          : `json(${expression})`;
+          : value.model === 'EasingValue'
+            ? `sdk::easing_value_json(${expression})`
+            : value.model === 'Easing'
+              ? `sdk::easing_json(${expression})`
+              : value.model === 'CubicBezierEasing'
+                ? `sdk::cubic_bezier_json(${expression})`
+                : `json(${expression})`;
     case 'vector':
       return `json(${expression})`;
     case 'raw':
@@ -880,6 +892,8 @@ function encodeLegacyValue(type: string, expression: string, raw: boolean): stri
   if (type === 'sdk::Vector2') return `detail::vec(${expression})`;
   if (type === 'sdk::CurveSpec') return `detail::curve_spec(${expression})`;
   if (type === 'sdk::CubicBezierEasing') return `sdk::cubic_bezier_json(${expression})`;
+  if (type === 'sdk::EasingValue') return `sdk::easing_value_json(${expression})`;
+  if (type === 'sdk::OsbEasing') return `sdk::detail::quote(sdk::to_string(${expression}))`;
   if (type === 'sdk::Box2') return `detail::box2(${expression})`;
   if (
     type === 'sdk::OsbOrigin' ||
@@ -1026,9 +1040,306 @@ function emitModelStruct(name: string, contract: Contract): string {
     extra = `\n\n    /// Default constructor.\n    ControlPointModel() = default;\n    /// Converts from the hand-written SDK control point.\n    ControlPointModel(const sdk::ControlPoint& source) {\n        beat_duration = source.beat_duration;\n        bpm = source.bpm;\n        time = source.time;\n        timing_change = source.timing_change;\n    }`;
   } else if (name === 'Beatmap') {
     extra = `\n\n    /// Default constructor.\n    BeatmapModel() = default;\n    /// Converts from the hand-written SDK beatmap model.\n    BeatmapModel(const sdk::Beatmap& source) {\n        approach_rate = source.approach_rate;\n        artist = source.artist;\n        audio_filename = source.audio_filename;\n        circle_size = source.circle_size;\n        title = source.title;\n        version = source.version;\n        for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);\n        for (const sdk::HitObject& source_object : source.hit_objects) {\n            HitObject object;\n            object.start_time = source_object.start_time;\n            object.end_time = source_object.end_time;\n            object.x = source_object.x;\n            object.y = source_object.y;\n            switch (source_object.kind) {\n                case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;\n                case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;\n                case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;\n                default: object.kind = "Circle"; break;\n            }\n            hit_objects.push_back(object);\n        }\n    }`;
+  } else if (name === 'Box2') {
+    extra = `
+
+    /// Default constructor.
+    Box2() = default;
+    /// Creates a box from its minimum and maximum corners.
+    Box2(sdk::Vector2 min_value, sdk::Vector2 max_value) : min(min_value), max(max_value) {}
+
+    /// The zero box at the origin.
+    static const Box2 Zero;
+    static Box2 from_center_size(sdk::Vector2 center, sdk::Vector2 size_value) {
+        const sdk::Vector2 half = size_value * 0.5;
+        return Box2{center - half, center + half};
+    }
+    static Box2 from_points(const std::vector<sdk::Vector2>& points) {
+        if (points.empty()) return Zero;
+        sdk::Vector2 minimum = points.front();
+        sdk::Vector2 maximum = points.front();
+        for (const sdk::Vector2& point : points) {
+            minimum = minimum.min(point);
+            maximum = maximum.max(point);
+        }
+        return Box2{minimum, maximum};
+    }
+    double width() const { return max.x - min.x; }
+    double height() const { return max.y - min.y; }
+    sdk::Vector2 size() const { return max - min; }
+    sdk::Vector2 half_size() const { return size() * 0.5; }
+    sdk::Vector2 center() const { return (min + max) * 0.5; }
+    bool contains(sdk::Vector2 point) const {
+        return point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y;
+    }
+    bool intersects(const Box2& other) const {
+        return min.x <= other.max.x && max.x >= other.min.x && min.y <= other.max.y && max.y >= other.min.y;
+    }
+    Box2 inflated(sdk::Vector2 amount) const { return Box2{min - amount, max + amount}; }
+    Box2 translated(sdk::Vector2 offset) const { return Box2{min + offset, max + offset}; }`;
+  } else if (name === 'Quaternion') {
+    extra = `
+
+    /// Default constructor.
+    Quaternion() = default;
+    /// Creates a quaternion from x, y, z, and w components.
+    Quaternion(double x_value, double y_value, double z_value, double w_value)
+        : w(w_value), x(x_value), y(y_value), z(z_value) {}
+
+    /// The identity rotation.
+    static const Quaternion Identity;
+    /// The zero quaternion.
+    static const Quaternion Zero;
+
+    static Quaternion from_axis_angle(sdk::Vector3 axis, double angle) {
+        const sdk::Vector3 normalized = axis.normalized();
+        const double sin_half = std::sin(angle * 0.5);
+        return Quaternion{normalized.x * sin_half, normalized.y * sin_half, normalized.z * sin_half, std::cos(angle * 0.5)};
+    }
+    static Quaternion from_euler_angles(double x_value, double y_value, double z_value) {
+        const double sx = std::sin(x_value * 0.5), cx = std::cos(x_value * 0.5);
+        const double sy = std::sin(y_value * 0.5), cy = std::cos(y_value * 0.5);
+        const double sz = std::sin(z_value * 0.5), cz = std::cos(z_value * 0.5);
+        return Quaternion{
+            sx * cy * cz - cx * sy * sz,
+            cx * sy * cz + sx * cy * sz,
+            cx * cy * sz - sx * sy * cz,
+            cx * cy * cz + sx * sy * sz,
+        };
+    }
+    static Quaternion from_euler(double x_value, double y_value, double z_value) {
+        return from_euler_angles(x_value, y_value, z_value);
+    }
+    double length() const { return std::sqrt(x * x + y * y + z * z + w * w); }
+    double length_squared() const { return x * x + y * y + z * z + w * w; }
+    Quaternion normalized() const {
+        const double len = length();
+        if (len == 0.0) return Identity;
+        return Quaternion{x / len, y / len, z / len, w / len};
+    }
+    void normalize() { *this = normalized(); }
+    Quaternion conjugate() const { return Quaternion{-x, -y, -z, w}; }
+    Quaternion inverted() const {
+        const double length_sq = length_squared();
+        if (length_sq == 0.0) return Identity;
+        const Quaternion c = conjugate();
+        return Quaternion{c.x / length_sq, c.y / length_sq, c.z / length_sq, c.w / length_sq};
+    }
+    sdk::Vector3 transform(sdk::Vector3 vector) const {
+        const Quaternion q = normalized();
+        const sdk::Vector3 u{q.x, q.y, q.z};
+        const sdk::Vector3 t = u.cross(vector) * 2.0;
+        return vector + t * q.w + u.cross(t);
+    }
+    Matrix4 to_matrix() const;
+    Quaternion multiply(const Quaternion& other) const {
+        return Quaternion{
+            w * other.x + x * other.w + y * other.z - z * other.y,
+            w * other.y - x * other.z + y * other.w + z * other.x,
+            w * other.z + x * other.y - y * other.x + z * other.w,
+            w * other.w - x * other.x - y * other.y - z * other.z,
+        };
+    }
+    static Quaternion slerp(Quaternion a, Quaternion b, double amount) {
+        a = a.normalized();
+        b = b.normalized();
+        double dot = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+        if (dot < 0.0) {
+            b = Quaternion{-b.x, -b.y, -b.z, -b.w};
+            dot = -dot;
+        }
+        if (dot > 0.9995) {
+            return Quaternion{
+                a.x + (b.x - a.x) * amount,
+                a.y + (b.y - a.y) * amount,
+                a.z + (b.z - a.z) * amount,
+                a.w + (b.w - a.w) * amount,
+            }.normalized();
+        }
+        const double theta = std::acos(std::clamp(dot, -1.0, 1.0));
+        const double sin_theta = std::sin(theta);
+        const double wa = std::sin((1.0 - amount) * theta) / sin_theta;
+        const double wb = std::sin(amount * theta) / sin_theta;
+        return Quaternion{
+            a.x * wa + b.x * wb,
+            a.y * wa + b.y * wb,
+            a.z * wa + b.z * wb,
+            a.w * wa + b.w * wb,
+        }.normalized();
+    }
+    Quaternion operator*(const Quaternion& other) const { return multiply(other); }
+    sdk::Vector3 operator*(sdk::Vector3 vector) const { return transform(vector); }`;
+  } else if (name === 'Matrix4') {
+    extra = `
+
+    /// Creates the identity matrix.
+    Matrix4()
+        : m{1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+            0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0} {}
+    /// Creates a matrix from its column-major elements.
+    explicit Matrix4(std::vector<double> values) : m(std::move(values)) {}
+    /// Creates a matrix from a braced list of column-major elements.
+    Matrix4(std::initializer_list<double> values) : m(values) {}
+
+    /// The zero matrix.
+    static const Matrix4 Zero;
+    static Matrix4 identity() { return Matrix4{}; }
+    static Matrix4 translation(sdk::Vector3 translation_value) {
+        Matrix4 result;
+        result.m[12] = translation_value.x;
+        result.m[13] = translation_value.y;
+        result.m[14] = translation_value.z;
+        return result;
+    }
+    static Matrix4 scale(sdk::Vector3 scale_value) {
+        Matrix4 result;
+        result.m[0] = scale_value.x;
+        result.m[5] = scale_value.y;
+        result.m[10] = scale_value.z;
+        return result;
+    }
+    static Matrix4 rotation_x(double angle) {
+        const double s = std::sin(angle), c = std::cos(angle);
+        Matrix4 result;
+        result.m[5] = c; result.m[6] = s; result.m[9] = -s; result.m[10] = c;
+        return result;
+    }
+    static Matrix4 rotation_y(double angle) {
+        const double s = std::sin(angle), c = std::cos(angle);
+        Matrix4 result;
+        result.m[0] = c; result.m[2] = -s; result.m[8] = s; result.m[10] = c;
+        return result;
+    }
+    static Matrix4 rotation_z(double angle) {
+        const double s = std::sin(angle), c = std::cos(angle);
+        Matrix4 result;
+        result.m[0] = c; result.m[1] = s; result.m[4] = -s; result.m[5] = c;
+        return result;
+    }
+    static Matrix4 from_euler_xyz(double x_value, double y_value, double z_value) {
+        return rotation_z(z_value).multiply(rotation_y(y_value)).multiply(rotation_x(x_value));
+    }
+    static Matrix4 from_quaternion(const Quaternion& quaternion);
+    static Matrix4 look_at(sdk::Vector3 eye, sdk::Vector3 target, sdk::Vector3 up) {
+        const sdk::Vector3 forward = (target - eye).normalized();
+        const sdk::Vector3 side = forward.cross(up).normalized();
+        const sdk::Vector3 up2 = side.cross(forward);
+        return Matrix4{
+            side.x, up2.x, -forward.x, 0.0,
+            side.y, up2.y, -forward.y, 0.0,
+            side.z, up2.z, -forward.z, 0.0,
+            -side.dot(eye), -up2.dot(eye), forward.dot(eye), 1.0,
+        };
+    }
+    static Matrix4 perspective(double fov_y, double aspect, double near_value, double far_value) {
+        const double f = 1.0 / std::tan(fov_y * 0.5);
+        const double range = 1.0 / (near_value - far_value);
+        Matrix4 result{std::vector<double>(16, 0.0)};
+        result.m[0] = f / aspect;
+        result.m[5] = f;
+        result.m[10] = (near_value + far_value) * range;
+        result.m[11] = -1.0;
+        result.m[14] = 2.0 * near_value * far_value * range;
+        return result;
+    }
+    static Matrix4 orthographic(double left, double right, double bottom, double top, double near_value, double far_value) {
+        Matrix4 result{std::vector<double>(16, 0.0)};
+        result.m[0] = 2.0 / (right - left);
+        result.m[5] = 2.0 / (top - bottom);
+        result.m[10] = -2.0 / (far_value - near_value);
+        result.m[12] = -(right + left) / (right - left);
+        result.m[13] = -(top + bottom) / (top - bottom);
+        result.m[14] = -(far_value + near_value) / (far_value - near_value);
+        result.m[15] = 1.0;
+        return result;
+    }
+    double at(int col, int row) const {
+        const int index = col * 4 + row;
+        return index >= 0 && index < static_cast<int>(m.size()) ? m[static_cast<size_t>(index)] : 0.0;
+    }
+    Matrix4 multiply(const Matrix4& other) const {
+        std::vector<double> out(16, 0.0);
+        for (int col = 0; col < 4; ++col) {
+            for (int row = 0; row < 4; ++row) {
+                for (int k = 0; k < 4; ++k) {
+                    out[static_cast<size_t>(col * 4 + row)] += at(k, row) * other.at(col, k);
+                }
+            }
+        }
+        return Matrix4{std::move(out)};
+    }
+    sdk::Vector4 transform(sdk::Vector4 value) const {
+        return sdk::Vector4{
+            at(0, 0) * value.x + at(1, 0) * value.y + at(2, 0) * value.z + at(3, 0) * value.w,
+            at(0, 1) * value.x + at(1, 1) * value.y + at(2, 1) * value.z + at(3, 1) * value.w,
+            at(0, 2) * value.x + at(1, 2) * value.y + at(2, 2) * value.z + at(3, 2) * value.w,
+            at(0, 3) * value.x + at(1, 3) * value.y + at(2, 3) * value.z + at(3, 3) * value.w,
+        };
+    }
+    sdk::Vector3 transform_point(sdk::Vector3 point) const {
+        const sdk::Vector4 clip = transform(sdk::Vector4{point.x, point.y, point.z, 1.0});
+        if (std::abs(clip.w) < 1e-12) return sdk::Vector3{clip.x, clip.y, clip.z};
+        return sdk::Vector3{clip.x / clip.w, clip.y / clip.w, clip.z / clip.w};
+    }
+    Matrix4 transpose() const {
+        std::vector<double> out(16, 0.0);
+        for (int col = 0; col < 4; ++col) {
+            for (int row = 0; row < 4; ++row) {
+                out[static_cast<size_t>(col * 4 + row)] = at(row, col);
+            }
+        }
+        return Matrix4{std::move(out)};
+    }
+    double determinant() const {
+        const auto minor = [&](int row, int col) {
+            std::vector<double> values;
+            for (int r = 0; r < 4; ++r) {
+                if (r == row) continue;
+                for (int c = 0; c < 4; ++c) {
+                    if (c == col) continue;
+                    values.push_back(at(c, r));
+                }
+            }
+            return values[0] * (values[4] * values[8] - values[5] * values[7])
+                - values[1] * (values[3] * values[8] - values[5] * values[6])
+                + values[2] * (values[3] * values[7] - values[4] * values[6]);
+        };
+        double result = 0.0;
+        for (int col = 0; col < 4; ++col) {
+            result += (col % 2 == 0 ? 1.0 : -1.0) * at(col, 0) * minor(0, col);
+        }
+        return result;
+    }
+    Matrix4 operator*(const Matrix4& other) const { return multiply(other); }
+    sdk::Vector4 operator*(sdk::Vector4 value) const { return transform(value); }`;
   }
   const inheritance = parent ? ` : ${cppModelName(parent)}` : '';
-  return `${doc}struct ${cppModelName(name)}${inheritance} {\n${fields}${extra}\n};`;
+  let definitions = '';
+  if (name === 'Box2') {
+    definitions = '\ninline const Box2 Box2::Zero{sdk::Vector2::Zero, sdk::Vector2::Zero};';
+  } else if (name === 'Quaternion') {
+    definitions = `\ninline const Quaternion Quaternion::Identity{0.0, 0.0, 0.0, 1.0};
+inline const Quaternion Quaternion::Zero{0.0, 0.0, 0.0, 0.0};
+inline Matrix4 Matrix4::from_quaternion(const Quaternion& quaternion) {
+    const Quaternion q = quaternion.normalized();
+    const double xx = q.x * q.x, yy = q.y * q.y, zz = q.z * q.z;
+    const double xy = q.x * q.y, xz = q.x * q.z, yz = q.y * q.z;
+    const double wx = q.w * q.x, wy = q.w * q.y, wz = q.w * q.z;
+    return Matrix4{
+        1.0 - 2.0 * (yy + zz), 2.0 * (xy + wz), 2.0 * (xz - wy), 0.0,
+        2.0 * (xy - wz), 1.0 - 2.0 * (xx + zz), 2.0 * (yz + wx), 0.0,
+        2.0 * (xz + wy), 2.0 * (yz - wx), 1.0 - 2.0 * (xx + yy), 0.0,
+        0.0, 0.0, 0.0, 1.0,
+    };
+}`;
+  } else if (name === 'Matrix4') {
+    definitions = '\ninline const Matrix4 Matrix4::Zero{std::vector<double>(16, 0.0)};';
+  }
+  const forward =
+    name === 'Matrix4'
+      ? '/// Forward declaration of `Quaternion` for matrix construction helpers.\nstruct Quaternion;\n\n'
+      : '';
+  return `${forward}${doc}struct ${cppModelName(name)}${inheritance} {\n${fields}${extra}\n};${definitions}`;
 }
 
 function oneLine(text: string): string {
@@ -1049,7 +1360,10 @@ function cppType(property: OptionProperty): string {
   if (inner?.$ref) {
     const name = refName(inner)!;
     if (cppChildUnions.has(name)) return name;
-    return name === 'Easing' ? 'std::string' : `sdk::${name}`;
+    if (name === 'OsbEasing') return 'sdk::OsbEasing';
+    if (name === 'Easing') return 'sdk::Easing';
+    if (name === 'EasingValue') return 'sdk::EasingValue';
+    return `sdk::${name}`;
   }
   const types = Array.isArray(inner?.type)
     ? inner.type.filter((type: string) => type !== 'null')
@@ -1084,7 +1398,7 @@ function cppDefault(property: OptionProperty, type: string): string | undefined 
   const inner =
     property.schema?.oneOf?.find((part: any) => part.type !== 'null') ?? property.schema;
   if (type === 'std::string') {
-    if (refName(inner) === 'Easing') return '"None"';
+    if (refName(inner) === 'OsbEasing') return 'sdk::OsbEasing::None';
     if (property.name.endsWith('Json') || property.name.endsWith('_json')) return '"{}"';
     return '""';
   }
@@ -1219,13 +1533,7 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.version();';
     case 'Easing.easingValue':
       return [
-        'std::string body = "{\\"t\\":" + sdk::detail::number(options.t);',
-        'if (options.cubic_bezier) {',
-        '    body += ",\\"cubicBezier\\":" + sdk::cubic_bezier_json(*options.cubic_bezier);',
-        '} else {',
-        '    body += ",\\"easing\\":" + sdk::detail::quote(options.easing);',
-        '}',
-        'body += "}";',
+        'std::string body = "{\\"easing\\":" + sdk::easing_value_json(options.easing) + ",\\"t\\":" + sdk::detail::number(options.t) + "}";',
         'return detail::call(*library_, "Easing.easingValue", body).at("value").number();',
       ].join('\n');
     case 'Parsing.parseOsu':
@@ -2715,15 +3023,39 @@ struct ${name} {
 };`;
     })
     .join('\n\n');
+  const quaternionMatrix =
+    modelNames.includes('Quaternion') && modelNames.includes('Matrix4')
+      ? `inline Matrix4 Quaternion::to_matrix() const {
+    const Quaternion q = normalized();
+    const double xx = q.x * q.x, yy = q.y * q.y, zz = q.z * q.z;
+    const double xy = q.x * q.y, xz = q.x * q.z, yz = q.y * q.z;
+    const double wx = q.w * q.x, wy = q.w * q.y, wz = q.w * q.z;
+    return Matrix4{std::vector<double>{
+        1.0 - 2.0 * (yy + zz), 2.0 * (xy + wz), 2.0 * (xz - wy), 0.0,
+        2.0 * (xy - wz), 1.0 - 2.0 * (xx + zz), 2.0 * (yz + wx), 0.0,
+        2.0 * (xz + wy), 2.0 * (yz - wx), 1.0 - 2.0 * (xx + yy), 0.0,
+        0.0, 0.0, 0.0, 1.0,
+    }};
+}`
+      : '';
   const modelText = [
     modelNames.map(name => emitModelStruct(name, contract)).join('\n\n'),
     childUnionModelText,
+    quaternionMatrix,
   ]
     .filter(Boolean)
     .join('\n\n');
   cppWriteClient(
     'models.hpp',
-    ['<optional>', '<string>', '<vector>', '"osbtk_sdk.hpp"'],
+    [
+      '<cmath>',
+      '<initializer_list>',
+      '<optional>',
+      '<string>',
+      '<utility>',
+      '<vector>',
+      '"osbtk_sdk.hpp"',
+    ],
     modelText
   );
 

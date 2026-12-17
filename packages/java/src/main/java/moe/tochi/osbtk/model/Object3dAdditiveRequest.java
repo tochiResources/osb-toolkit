@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.Object3d;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -62,7 +62,7 @@ public class Object3dAdditiveRequest {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nullable
-  private Easing easing;
+  private EasingValue easing;
 
   public static final String SERIALIZED_NAME_END_TIME = "endTime";
   @SerializedName(SERIALIZED_NAME_END_TIME)
@@ -101,7 +101,7 @@ public class Object3dAdditiveRequest {
   }
 
 
-  public Object3dAdditiveRequest easing(@javax.annotation.Nullable Easing easing) {
+  public Object3dAdditiveRequest easing(@javax.annotation.Nullable EasingValue easing) {
     this.easing = easing;
     return this;
   }
@@ -111,11 +111,11 @@ public class Object3dAdditiveRequest {
    * @return easing
    */
   @javax.annotation.Nullable
-  public Easing getEasing() {
+  public EasingValue getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nullable Easing easing) {
+  public void setEasing(@javax.annotation.Nullable EasingValue easing) {
     this.easing = easing;
   }
 
@@ -266,7 +266,7 @@ public class Object3dAdditiveRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `easing`
       if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {
-        Easing.validateJsonElement(jsonObj.get("easing"));
+        EasingValue.validateJsonElement(jsonObj.get("easing"));
       }
       // validate the optional field `object`
       if (jsonObj.get("object") != null && !jsonObj.get("object").isJsonNull()) {

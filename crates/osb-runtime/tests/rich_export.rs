@@ -1,4 +1,4 @@
-use osb_runtime::animations::Easing;
+use osb_runtime::animations::OsbEasing;
 use osb_runtime::diagnostics::{diagnose_osb_text, diagnose_storyboard, summarize};
 use osb_runtime::math::{Color4, Vec2};
 use osb_runtime::optimize::export_osb;
@@ -18,16 +18,16 @@ fn rich_storyboard_exports_cleanly_and_stably() {
         60000.0,
         Vec2::new(320.0, 240.0),
         Vec2::new(320.0, 240.0),
-        Easing::None,
+        OsbEasing::None,
     );
-    bg_sprite.scale(0.0, 60000.0, 1.0, 1.1, Easing::OutSine);
-    bg_sprite.fade(0.0, 1000.0, 0.0, 1.0, Easing::OutQuad);
+    bg_sprite.scale(0.0, 60000.0, 1.0, 1.1, OsbEasing::OutSine);
+    bg_sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::OutQuad);
     bg_sprite.color(
         0.0,
         5000.0,
         Color4::new(1.0, 1.0, 1.0, 1.0),
         Color4::new(0.5, 0.5, 1.0, 1.0),
-        Easing::InOutQuad,
+        OsbEasing::InOutQuad,
     );
 
     // Spectrum: 64 bars on Foreground with loops, scale/color/fade, triggers and additive.
@@ -41,15 +41,21 @@ fn rich_storyboard_exports_cleanly_and_stably() {
             5000.0,
             Vec2::new(0.0, 0.1),
             Vec2::new(0.0, 1.0),
-            Easing::OutQuart,
+            OsbEasing::OutQuart,
         );
-        s.rotate(0.0, 5000.0, 0.0, std::f64::consts::TAU, Easing::InOutCubic);
+        s.rotate(
+            0.0,
+            5000.0,
+            0.0,
+            std::f64::consts::TAU,
+            OsbEasing::InOutCubic,
+        );
         s.color_hsb(
             0.0,
             5000.0,
             Color4::new(1.0, 0.0, 0.0, 1.0),
             Color4::new(0.0, 0.0, 1.0, 1.0),
-            Easing::InOutSine,
+            OsbEasing::InOutSine,
         );
         s.parameter(
             0.0,
@@ -57,7 +63,7 @@ fn rich_storyboard_exports_cleanly_and_stably() {
             ParameterType::Additive,
             0.0,
             1.0,
-            Easing::OutQuad,
+            OsbEasing::OutQuad,
         );
         s.parameter(
             0.0,
@@ -65,7 +71,7 @@ fn rich_storyboard_exports_cleanly_and_stably() {
             ParameterType::FlipHorizontal,
             0.0,
             1.0,
-            Easing::OutQuad,
+            OsbEasing::OutQuad,
         );
         s.parameter(
             0.0,
@@ -73,17 +79,17 @@ fn rich_storyboard_exports_cleanly_and_stably() {
             ParameterType::FlipVertical,
             0.0,
             1.0,
-            Easing::OutQuad,
+            OsbEasing::OutQuad,
         );
-        s.move_x(0.0, 2500.0, x, x + 3.0, Easing::InOutQuad);
-        s.move_y(0.0, 2500.0, 430.0, 420.0, Easing::OutQuad);
+        s.move_x(0.0, 2500.0, x, x + 3.0, OsbEasing::InOutQuad);
+        s.move_y(0.0, 2500.0, 430.0, 420.0, OsbEasing::OutQuad);
         s.start_loop_group(3000.0, 2);
-        s.fade(0.0, 250.0, 0.2, 1.0, Easing::OutQuad);
-        s.fade(250.0, 500.0, 1.0, 0.2, Easing::InQuad);
-        s.scale(0.0, 500.0, 0.5, 1.5, Easing::OutQuad);
+        s.fade(0.0, 250.0, 0.2, 1.0, OsbEasing::OutQuad);
+        s.fade(250.0, 500.0, 1.0, 0.2, OsbEasing::InQuad);
+        s.scale(0.0, 500.0, 0.5, 1.5, OsbEasing::OutQuad);
         s.end_group();
         s.start_trigger_group("Passing", 1000.0, 2000.0, 1);
-        s.fade(0.0, 100.0, 1.0, 0.0, Easing::None);
+        s.fade(0.0, 100.0, 1.0, 0.0, OsbEasing::None);
         s.end_group();
     }
 
@@ -104,11 +110,11 @@ fn rich_storyboard_exports_cleanly_and_stably() {
             4000.0,
             Vec2::new(100.0 + i as f64 * 25.0, 240.0),
             Vec2::new(100.0 + i as f64 * 25.0 + (i as f64 % 2.0) * 20.0, 0.0),
-            Easing::OutExpo,
+            OsbEasing::OutExpo,
         );
-        s.scale(0.0, 4000.0, 1.0, 0.0, Easing::InCirc);
-        s.fade(0.0, 4000.0, 1.0, 0.0, Easing::OutQuad);
-        s.rotate(0.0, 4000.0, 0.0, 2.0, Easing::InSine);
+        s.scale(0.0, 4000.0, 1.0, 0.0, OsbEasing::InCirc);
+        s.fade(0.0, 4000.0, 1.0, 0.0, OsbEasing::OutQuad);
+        s.rotate(0.0, 4000.0, 0.0, 2.0, OsbEasing::InSine);
     }
 
     // Lyrics: named layer with text sprites, fade/slide/scale.
@@ -126,11 +132,11 @@ fn rich_storyboard_exports_cleanly_and_stably() {
             80.0,
             Vec2::new(0.8, 0.8),
             Vec2::new(1.0, 1.0),
-            Easing::OutBack,
+            OsbEasing::OutBack,
         );
-        s.fade(0.0, 500.0, 0.0, 1.0, Easing::OutQuad);
-        s.fade(1500.0, 2000.0, 1.0, 0.0, Easing::InQuad);
-        s.move_y(0.0, 2000.0, 240.0, 200.0, Easing::OutSine);
+        s.fade(0.0, 500.0, 0.0, 1.0, OsbEasing::OutQuad);
+        s.fade(1500.0, 2000.0, 1.0, 0.0, OsbEasing::InQuad);
+        s.move_y(0.0, 2000.0, 240.0, 200.0, OsbEasing::OutSine);
     }
 
     // Nested group and sample.
@@ -143,9 +149,9 @@ fn rich_storyboard_exports_cleanly_and_stably() {
         1000.0,
         Vec2::new(0.0, 0.0),
         Vec2::new(20.0, 10.0),
-        Easing::OutQuad,
+        OsbEasing::OutQuad,
     );
-    seg_sprite.fade(0.0, 1000.0, 0.0, 1.0, Easing::None);
+    seg_sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
     sb.layer("Pass")
         .create_sample("audio/hit.wav", 1500.0, 80.0);
 

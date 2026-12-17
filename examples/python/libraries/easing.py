@@ -1,4 +1,4 @@
-"""Easing helper client: amplification, blending, remapping, sampling and generic call.
+"""OsbEasing helper client: amplification, blending, remapping, sampling and generic call.
 
 Run from the repository root:
     python examples/python/libraries/easing.py
@@ -16,7 +16,7 @@ from shared.helpers import STATELESS
 from osbtk.api import EasingAPI
 from osbtk.client import Easing as EasingClient
 from osbtk.client.options import EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions
-from osbtk.models import Easing, EasingSegment
+from osbtk.models import OsbEasing, EasingSegment
 
 
 def main() -> None:
@@ -28,7 +28,7 @@ def main() -> None:
                 "to": 0.5,
                 "start": 0,
                 "end": 0.5,
-                "easing": Easing.INQUAD,
+                "easing": OsbEasing.INQUAD,
             }
         ),
         EasingSegment(
@@ -37,13 +37,13 @@ def main() -> None:
                 "to": 1,
                 "start": 0.5,
                 "end": 1,
-                "easing": Easing.OUTQUAD,
+                "easing": OsbEasing.OUTQUAD,
             }
         ),
     ]
     results = {
         "amplify": easing.amplify_easing(
-            EasingAmplifyEasingOptions(easing=Easing.INQUAD, t=0.5, amount=2)
+            EasingAmplifyEasingOptions(easing=OsbEasing.INQUAD, t=0.5, amount=2)
         ),
         "amplifyBezier": easing.amplify_bezier(
             EasingAmplifyBezierOptions(
@@ -60,8 +60,8 @@ def main() -> None:
         ),
         "blend": easing.blend_easing(
             EasingBlendEasingOptions(
-                a=Easing.INQUAD,
-                b=Easing.OUTQUAD,
+                a=OsbEasing.INQUAD,
+                b=OsbEasing.OUTQUAD,
                 t=0.5,
                 amount=0.5,
             )
@@ -74,28 +74,28 @@ def main() -> None:
         ),
         "compose": easing.compose_easing(
             EasingComposeEasingOptions(
-                outer=Easing.OUTQUAD,
-                inner=Easing.INQUAD,
+                outer=OsbEasing.OUTQUAD,
+                inner=OsbEasing.INQUAD,
                 t=0.5,
             )
         ),
         "mirror": easing.mirror_easing(
-            EasingMirrorEasingOptions(easing=Easing.INQUAD, t=0.25)
+            EasingMirrorEasingOptions(easing=OsbEasing.INQUAD, t=0.25)
         ),
         "pingPong": easing.ping_pong_easing(
-            EasingPingPongEasingOptions(easing=Easing.INQUAD, t=0.75)
+            EasingPingPongEasingOptions(easing=OsbEasing.INQUAD, t=0.75)
         ),
         "remap": easing.remap_easing(
             EasingRemapEasingOptions(segments=segments, t=0.5)
         ),
         "repeat": easing.repeat_easing(
-            EasingRepeatEasingOptions(easing=Easing.INQUAD, t=1.25, count=2)
+            EasingRepeatEasingOptions(easing=OsbEasing.INQUAD, t=1.25, count=2)
         ),
         "reverse": easing.reverse_easing(
-            EasingReverseEasingOptions(easing=Easing.INQUAD, t=0.25)
+            EasingReverseEasingOptions(easing=OsbEasing.INQUAD, t=0.25)
         ),
         "sample": easing.sample_easing(
-            EasingSampleEasingOptions(easing=Easing.INQUAD, count=5)
+            EasingSampleEasingOptions(easing=OsbEasing.INQUAD, count=5)
         ),
         "sampleBezier": easing.sample_bezier(
             EasingSampleBezierOptions(
@@ -111,7 +111,7 @@ def main() -> None:
         ),
         "stretch": easing.stretch_easing(
             EasingStretchEasingOptions(
-                easing=Easing.INQUAD,
+                easing=OsbEasing.INQUAD,
                 t=50,
                 from_=0,
                 to=100,

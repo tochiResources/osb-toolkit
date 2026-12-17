@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../../easing/OsbEasing';
 
 /**
  * Tile an easing function a number of times across normalized time.
@@ -34,7 +34,7 @@ export interface EasingRepeatEasingRequest {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time.
      */
@@ -69,7 +69,7 @@ export function EasingRepeatEasingRequestFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
-        'easing': EasingFromJSON(json['easing']),
+        'easing': OsbEasingFromJSON(json['easing']),
         't': json['t'],
     };
 }
@@ -92,7 +92,7 @@ export function EasingRepeatEasingRequestToJSONTyped(value?: EasingRepeatEasingR
     return {
         
         'count': value['count'],
-        'easing': EasingToJSON(value['easing']),
+        'easing': OsbEasingToJSON(value['easing']),
         't': value['t'],
     };
 }

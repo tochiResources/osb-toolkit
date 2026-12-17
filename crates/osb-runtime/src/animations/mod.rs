@@ -1,4 +1,4 @@
-//! Easing, keyframes and `KeyframedValue` interpolation.
+//! OsbEasing, keyframes and `KeyframedValue` interpolation.
 //!
 //! The dimension-agnostic animation core (easing, keyframes, `KeyframedValue`,
 //! keyframe channels and the timeline sandbox) lives in `osb-scene`; it is
@@ -12,8 +12,9 @@ pub mod easing_ops;
 pub use crate::common::animations::keyframes;
 pub use crate::common::animations::timeline;
 pub use crate::common::animations::{
-    cubic_bezier, Axis, Channel, CubicBezierEasing, Easing, FlattenMode, Interpolate, Keyframe,
-    KeyframedValue,
+    cubic_bezier, intensity_time, Axis, Channel, CubicBezierEasing, FlattenMode, Interpolate,
+    Keyframe, KeyframedValue, OsbEasing, DEFAULT_CUBIC_BEZIER_INTENSITY,
+    DEFAULT_NAMED_EASING_INTENSITY,
 };
 pub use crate::common::animations::{flush_timeline, merge_timelines, Timeline, TimelineClip};
 

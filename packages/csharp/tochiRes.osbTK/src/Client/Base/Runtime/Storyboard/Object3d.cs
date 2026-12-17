@@ -142,6 +142,51 @@ public abstract class Object3d : IDisposable
     public Model.Vector3 AnchorAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
+    /// Sample the 3D object's local X anchor at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local X anchor at a time.</returns>
+    public double AnchorXAt(double Time) =>
+        this.AnchorXAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local X anchor at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local X anchor at a time.</returns>
+    public double AnchorXAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorXAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local Y anchor at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local Y anchor at a time.</returns>
+    public double AnchorYAt(double Time) =>
+        this.AnchorYAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local Y anchor at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local Y anchor at a time.</returns>
+    public double AnchorYAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorYAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local Z anchor at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local Z anchor at a time.</returns>
+    public double AnchorZAt(double Time) =>
+        this.AnchorZAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local Z anchor at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local Z anchor at a time.</returns>
+    public double AnchorZAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorZAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
     /// Apply a color command to the 2D (3D) object and its descendants.
     /// </summary>
     public void Color() =>
@@ -150,72 +195,59 @@ public abstract class Object3d : IDisposable
     /// <summary>
     /// Apply a color command to the 2D (3D) object and its descendants.
     /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    public void Color(Model.Color4 Color) =>
-        this.Color(new Object3dColorOptions { Color = Color });
-
-    /// <summary>
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier) =>
-        this.Color(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier });
-
-    /// <summary>
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.Color(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing });
+    public void Color(Model.EasingValue Easing) =>
+        this.Color(new Object3dColorOptions { Easing = Easing });
 
     /// <summary>
     /// Apply a color command to the 2D (3D) object and its descendants.
     /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End) =>
-        this.Color(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime) =>
-        this.Color(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The color at the start.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime, Model.Color4 Start) =>
-        this.Color(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The color at the start.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Color(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime, Model.Color4 Start, double StartTime) =>
-        this.Color(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void Color(Model.EasingValue Easing, double StartTime) =>
+        this.Color(new Object3dColorOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Color(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Color(new Object3dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    public void Color(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start) =>
+        this.Color(new Object3dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    /// <param name="End">The color at the end.</param>
+    public void Color(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start, Model.Color4 End) =>
+        this.Color(new Object3dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    /// <param name="End">The color at the end.</param>
+    /// <param name="Color">A constant color value.</param>
+    public void Color(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start, Model.Color4 End, Model.Color4 Color) =>
+        this.Color(new Object3dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Color = Color });
 
     /// <summary>
     /// Apply a color command to the 2D (3D) object and its descendants.
@@ -223,7 +255,7 @@ public abstract class Object3d : IDisposable
     /// <param name="options">A 3D object color mutation request.</param>
     public void Color(Object3dColorOptions options)
     {
-        (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Color(new Model.Object3dColorRequest(options.Color, options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Color(new Model.Object3dColorRequest(options.Color, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -250,72 +282,59 @@ public abstract class Object3d : IDisposable
     /// <summary>
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    public void ColorHsb(Model.Color4 Color) =>
-        this.ColorHsb(new Object3dColorOptions { Color = Color });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier) =>
-        this.ColorHsb(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing) =>
-        this.ColorHsb(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing });
+    public void ColorHsb(Model.EasingValue Easing) =>
+        this.ColorHsb(new Object3dColorOptions { Easing = Easing });
 
     /// <summary>
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
     /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End) =>
-        this.ColorHsb(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime) =>
-        this.ColorHsb(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The color at the start.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime, Model.Color4 Start) =>
-        this.ColorHsb(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start });
-
-    /// <summary>
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Color">A constant color value.</param>
-    /// <param name="CubicBezier">An optional cubic-bezier easing.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The color at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Start">The color at the start.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void ColorHsb(Model.Color4 Color, Model.CubicBezierEasing CubicBezier, Model.Easing Easing, Model.Color4 End, double EndTime, Model.Color4 Start, double StartTime) =>
-        this.ColorHsb(new Object3dColorOptions { Color = Color, CubicBezier = CubicBezier, Easing = Easing, End = End, EndTime = EndTime, Start = Start, StartTime = StartTime });
+    public void ColorHsb(Model.EasingValue Easing, double StartTime) =>
+        this.ColorHsb(new Object3dColorOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void ColorHsb(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.ColorHsb(new Object3dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    public void ColorHsb(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start) =>
+        this.ColorHsb(new Object3dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    /// <param name="End">The color at the end.</param>
+    public void ColorHsb(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start, Model.Color4 End) =>
+        this.ColorHsb(new Object3dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The color at the start.</param>
+    /// <param name="End">The color at the end.</param>
+    /// <param name="Color">A constant color value.</param>
+    public void ColorHsb(Model.EasingValue Easing, double StartTime, double EndTime, Model.Color4 Start, Model.Color4 End, Model.Color4 Color) =>
+        this.ColorHsb(new Object3dColorOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Color = Color });
 
     /// <summary>
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
@@ -323,7 +342,7 @@ public abstract class Object3d : IDisposable
     /// <param name="options">A 3D object color mutation request.</param>
     public void ColorHsb(Object3dColorOptions options)
     {
-        (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorHsb(new Model.Object3dColorRequest(options.Color, options.CubicBezier, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
+        (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorHsb(new Model.Object3dColorRequest(options.Color, options.Easing, options.End, options.EndTime, BindModel<Model.Object3d>(this.RawValue), options.Start, options.StartTime));
     }
 
     /// <summary>
@@ -346,7 +365,7 @@ public abstract class Object3d : IDisposable
     /// </summary>
     /// <param name="options">Update a 3D object's initial state and flags.</param>
     /// <returns>Configure the 2D (3D) object's state, flags and children and return its information.</returns>
-    public Model.Object3dInfo Configure(Object3dConfigureOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Object3dConfigureRequest(options.Additive, options.BitmapSize, options.Color, options.CommandSplitThreshold, options.Dimensions, options.DofDisabled, options.DofLevel, options.End, options.Exclude, options.Faces, options.Layer, options.LodDisabled, options.LodLevel, options.Materials, options.Name, BindModel<Model.Object3d>(this.RawValue), options.Opacity, options.Orientation, options.Origin, options.Pivot, options.Points, options.Position, options.Rotation, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.Start, options.TexturePath, options.Thickness, options.Vertices, options.ZDepth));
+    public Model.Object3dInfo Configure(Object3dConfigureOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Object3dConfigureRequest(options.CommandSplitThreshold, options.DofDisabled, options.DofLevel, options.Exclude, options.Layer, options.LodDisabled, options.LodLevel, options.Name, BindModel<Model.Object3d>(this.RawValue)));
 
     /// <summary>
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
@@ -358,58 +377,58 @@ public abstract class Object3d : IDisposable
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     /// </summary>
     /// <param name="Easing">The easing function.</param>
-    public void Fade(Model.Easing Easing) =>
+    public void Fade(Model.EasingValue Easing) =>
         this.Fade(new Object3dFadeOptions { Easing = Easing });
 
     /// <summary>
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     /// </summary>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    public void Fade(Model.Easing Easing, double? End) =>
-        this.Fade(new Object3dFadeOptions { Easing = Easing, End = End });
-
-    /// <summary>
-    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    public void Fade(Model.Easing Easing, double? End, double EndTime) =>
-        this.Fade(new Object3dFadeOptions { Easing = Easing, End = End, EndTime = EndTime });
-
-    /// <summary>
-    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Opacity">A constant opacity value.</param>
-    public void Fade(Model.Easing Easing, double? End, double EndTime, double? Opacity) =>
-        this.Fade(new Object3dFadeOptions { Easing = Easing, End = End, EndTime = EndTime, Opacity = Opacity });
-
-    /// <summary>
-    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Opacity">A constant opacity value.</param>
-    /// <param name="Start">The opacity at the start.</param>
-    public void Fade(Model.Easing Easing, double? End, double EndTime, double? Opacity, double? Start) =>
-        this.Fade(new Object3dFadeOptions { Easing = Easing, End = End, EndTime = EndTime, Opacity = Opacity, Start = Start });
-
-    /// <summary>
-    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    /// </summary>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="End">The opacity at the end.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Opacity">A constant opacity value.</param>
-    /// <param name="Start">The opacity at the start.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
-    public void Fade(Model.Easing Easing, double? End, double EndTime, double? Opacity, double? Start, double StartTime) =>
-        this.Fade(new Object3dFadeOptions { Easing = Easing, End = End, EndTime = EndTime, Opacity = Opacity, Start = Start, StartTime = StartTime });
+    public void Fade(Model.EasingValue Easing, double StartTime) =>
+        this.Fade(new Object3dFadeOptions { Easing = Easing, StartTime = StartTime });
+
+    /// <summary>
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    public void Fade(Model.EasingValue Easing, double StartTime, double EndTime) =>
+        this.Fade(new Object3dFadeOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The opacity at the start.</param>
+    public void Fade(Model.EasingValue Easing, double StartTime, double EndTime, double? Start) =>
+        this.Fade(new Object3dFadeOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start });
+
+    /// <summary>
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The opacity at the start.</param>
+    /// <param name="End">The opacity at the end.</param>
+    public void Fade(Model.EasingValue Easing, double StartTime, double EndTime, double? Start, double? End) =>
+        this.Fade(new Object3dFadeOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End });
+
+    /// <summary>
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Start">The opacity at the start.</param>
+    /// <param name="End">The opacity at the end.</param>
+    /// <param name="Opacity">A constant opacity value.</param>
+    public void Fade(Model.EasingValue Easing, double StartTime, double EndTime, double? Start, double? End, double? Opacity) =>
+        this.Fade(new Object3dFadeOptions { Easing = Easing, StartTime = StartTime, EndTime = EndTime, Start = Start, End = End, Opacity = Opacity });
 
     /// <summary>
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
@@ -503,6 +522,51 @@ public abstract class Object3d : IDisposable
     public Model.Vector3 PositionAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
+    /// Sample the 3D object's local X position at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local X position at a time.</returns>
+    public double PositionXAt(double Time) =>
+        this.PositionXAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local X position at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local X position at a time.</returns>
+    public double PositionXAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionXAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local Y position at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local Y position at a time.</returns>
+    public double PositionYAt(double Time) =>
+        this.PositionYAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local Y position at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local Y position at a time.</returns>
+    public double PositionYAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionYAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local Z position at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local Z position at a time.</returns>
+    public double PositionZAt(double Time) =>
+        this.PositionZAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local Z position at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local Z position at a time.</returns>
+    public double PositionZAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionZAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
     /// Remove a child by index from a 2D (3D) parent object and return the updated object.
     /// </summary>
     /// <param name="Index">The zero-based child index.</param>
@@ -537,7 +601,7 @@ public abstract class Object3d : IDisposable
     /// </summary>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>Sample the 2D (3D) object's local rotation at a time.</returns>
-    public double RotationAt(double Time) =>
+    public Model.Vector3 RotationAt(double Time) =>
         this.RotationAt(new Object3dTimeOptions { Time = Time });
 
     /// <summary>
@@ -545,7 +609,52 @@ public abstract class Object3d : IDisposable
     /// </summary>
     /// <param name="options">An active-state query for a 3D object.</param>
     /// <returns>Sample the 2D (3D) object's local rotation at a time.</returns>
-    public double RotationAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+    public Model.Vector3 RotationAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local X rotation at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local X rotation at a time.</returns>
+    public double RotationXAt(double Time) =>
+        this.RotationXAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local X rotation at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local X rotation at a time.</returns>
+    public double RotationXAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationXAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local Y rotation at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local Y rotation at a time.</returns>
+    public double RotationYAt(double Time) =>
+        this.RotationYAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local Y rotation at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local Y rotation at a time.</returns>
+    public double RotationYAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationYAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local Z rotation at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local Z rotation at a time.</returns>
+    public double RotationZAt(double Time) =>
+        this.RotationZAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local Z rotation at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local Z rotation at a time.</returns>
+    public double RotationZAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationZAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
     /// Sample the 2D (3D) object's local scale at a time.
@@ -563,6 +672,51 @@ public abstract class Object3d : IDisposable
     public Model.Vector3 ScaleAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
+    /// Sample the 3D object's local X scale at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local X scale at a time.</returns>
+    public double ScaleXAt(double Time) =>
+        this.ScaleXAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local X scale at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local X scale at a time.</returns>
+    public double ScaleXAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleXAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local Y scale at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local Y scale at a time.</returns>
+    public double ScaleYAt(double Time) =>
+        this.ScaleYAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local Y scale at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local Y scale at a time.</returns>
+    public double ScaleYAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleYAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
+    /// Sample the 3D object's local Z scale at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>Sample the 3D object's local Z scale at a time.</returns>
+    public double ScaleZAt(double Time) =>
+        this.ScaleZAt(new Object3dTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the 3D object's local Z scale at a time.
+    /// </summary>
+    /// <param name="options">An active-state query for a 3D object.</param>
+    /// <returns>Sample the 3D object's local Z scale at a time.</returns>
+    public double ScaleZAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ScaleZAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+
+    /// <summary>
     /// Set whether the 2D (3D) object is excluded from output.
     /// </summary>
     /// <param name="Exclude">Whether the object is excluded from output.</param>
@@ -577,733 +731,6 @@ public abstract class Object3d : IDisposable
     {
         (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).SetExclude(new Model.Object3dExcludeRequest(options.Exclude, BindModel<Model.Object3d>(this.RawValue)));
     }
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState() =>
-        this.SetInitialState(new Object3dConfigureOptions {  });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start, string TexturePath) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start, TexturePath = TexturePath });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness keyframes.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start, string TexturePath, List<Model.Keyframe1> Thickness) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness keyframes.</param>
-    /// <param name="Vertices">The mesh vertices.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start, string TexturePath, List<Model.Keyframe1> Thickness, List<Model.Vector3> Vertices) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness, Vertices = Vertices });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="Additive">Whether the object starts additive.</param>
-    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Color">The initial tint color.</param>
-    /// <param name="CommandSplitThreshold">The command split threshold for `.osb` export.</param>
-    /// <param name="Dimensions">The object dimensions.</param>
-    /// <param name="DofDisabled">Whether depth-of-field processing is disabled.</param>
-    /// <param name="DofLevel">The active depth-of-field level.</param>
-    /// <param name="End">The line end keyframes.</param>
-    /// <param name="Exclude">Whether the object is excluded from output.</param>
-    /// <param name="Faces">The mesh faces.</param>
-    /// <param name="Layer">The osu! layer assignment.</param>
-    /// <param name="LodDisabled">Whether level-of-detail processing is disabled.</param>
-    /// <param name="LodLevel">The active level-of-detail level.</param>
-    /// <param name="Materials">Material name to sprite path.</param>
-    /// <param name="Name">A label for debugging.</param>
-    /// <param name="Opacity">The initial opacity in `0..=1`.</param>
-    /// <param name="Orientation">The orientation quaternion.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <param name="Pivot">The local pivot.</param>
-    /// <param name="Points">The triangle point channels.</param>
-    /// <param name="Position">The initial position.</param>
-    /// <param name="Rotation">The initial rotation.</param>
-    /// <param name="RotationX">The independent X rotation.</param>
-    /// <param name="RotationY">The independent Y rotation.</param>
-    /// <param name="RotationZ">The independent Z rotation.</param>
-    /// <param name="Scale">The initial scale.</param>
-    /// <param name="Start">The line start keyframes.</param>
-    /// <param name="TexturePath">The texture path.</param>
-    /// <param name="Thickness">The line thickness keyframes.</param>
-    /// <param name="Vertices">The mesh vertices.</param>
-    /// <param name="ZDepth">The painter's-algorithm depth.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(bool? Additive, List<double> BitmapSize, Model.Color4 Color, double? CommandSplitThreshold, Model.Vector3 Dimensions, bool? DofDisabled, int? DofLevel, List<Model.Keyframe3> End, bool? Exclude, List<Model.MeshFace> Faces, Model.OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Model.Vector4 Orientation, int? Origin, Model.Vector3 Pivot, List<List<Model.Keyframe3>> Points, Model.Vector3 Position, Model.Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Model.Vector3 Scale, List<Model.Keyframe3> Start, string TexturePath, List<Model.Keyframe1> Thickness, List<Model.Vector3> Vertices, double? ZDepth) =>
-        this.SetInitialState(new Object3dConfigureOptions { Additive = Additive, BitmapSize = BitmapSize, Color = Color, CommandSplitThreshold = CommandSplitThreshold, Dimensions = Dimensions, DofDisabled = DofDisabled, DofLevel = DofLevel, End = End, Exclude = Exclude, Faces = Faces, Layer = Layer, LodDisabled = LodDisabled, LodLevel = LodLevel, Materials = Materials, Name = Name, Opacity = Opacity, Orientation = Orientation, Origin = Origin, Pivot = Pivot, Points = Points, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Start = Start, TexturePath = TexturePath, Thickness = Thickness, Vertices = Vertices, ZDepth = ZDepth });
-
-    /// <summary>
-    /// Update the 2D (3D) object's initial state and return its information.
-    /// </summary>
-    /// <param name="options">Update a 3D object's initial state and flags.</param>
-    /// <returns>Update the 2D (3D) object's initial state and return its information.</returns>
-    public Model.Object3dInfo SetInitialState(Object3dConfigureOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).SetInitialState(new Model.Object3dConfigureRequest(options.Additive, options.BitmapSize, options.Color, options.CommandSplitThreshold, options.Dimensions, options.DofDisabled, options.DofLevel, options.End, options.Exclude, options.Faces, options.Layer, options.LodDisabled, options.LodLevel, options.Materials, options.Name, BindModel<Model.Object3d>(this.RawValue), options.Opacity, options.Orientation, options.Origin, options.Pivot, options.Points, options.Position, options.Rotation, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.Start, options.TexturePath, options.Thickness, options.Vertices, options.ZDepth));
 
     /// <summary>
     /// Return the 2D (3D) object subtree's keyframed time span.
@@ -1376,7 +803,7 @@ public abstract class Object3d : IDisposable
     /// </summary>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>Sample the 2D (3D) object's world rotation at a time.</returns>
-    public double WorldRotationAt(double Time) =>
+    public Model.Vector3 WorldRotationAt(double Time) =>
         this.WorldRotationAt(new Object3dTimeOptions { Time = Time });
 
     /// <summary>
@@ -1384,7 +811,7 @@ public abstract class Object3d : IDisposable
     /// </summary>
     /// <param name="options">An active-state query for a 3D object.</param>
     /// <returns>Sample the 2D (3D) object's world rotation at a time.</returns>
-    public double WorldRotationAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).WorldRotationAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
+    public Model.Vector3 WorldRotationAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).WorldRotationAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time)).Value;
 
     /// <summary>
     /// Sample the 2D (3D) object's world scale at a time.

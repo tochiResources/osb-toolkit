@@ -109,3 +109,97 @@ namespace tochiRes.osbTK.Model
     }
 
 }
+
+
+namespace tochiRes.osbTK.Model
+{
+    /// <summary>Provides OpenTK-style helpers for <c>Vector3</c>.</summary>
+    public partial class Vector3
+    {
+        /// <summary>The <c>Vector3.Zero</c> value.</summary>
+        public static readonly Vector3 Zero = new(0.0, 0.0, 0.0);
+        /// <summary>The <c>Vector3.One</c> value.</summary>
+        public static readonly Vector3 One = new(1.0, 1.0, 1.0);
+        /// <summary>The <c>Vector3.UnitX</c> value.</summary>
+        public static readonly Vector3 UnitX = new(1.0, 0.0, 0.0);
+        /// <summary>The <c>Vector3.UnitY</c> value.</summary>
+        public static readonly Vector3 UnitY = new(0.0, 1.0, 0.0);
+        /// <summary>The <c>Vector3.UnitZ</c> value.</summary>
+        public static readonly Vector3 UnitZ = new(0.0, 0.0, 1.0);
+
+        /// <summary>Initializes a new <c>Vector3</c> instance.</summary>
+        public Vector3(double value) : this(value, value, value) { }
+        /// <summary>Initializes a new <c>Vector3</c> instance.</summary>
+        public Vector3(Vector3 other) : this(other.X, other.Y, other.Z) { }
+
+        /// <summary>Gets the <c>Length</c> value.</summary>
+        public double Length => System.Math.Sqrt(X * X + Y * Y + Z * Z);
+        /// <summary>Gets the <c>LengthSquared</c> value.</summary>
+        public double LengthSquared => X * X + Y * Y + Z * Z;
+        /// <summary>Returns a unit-length copy of this value.</summary>
+        public Vector3 Normalized()
+        {
+            double length = Length;
+            return length == 0.0 ? new Vector3(this) : new Vector3(X / length, Y / length, Z / length);
+        }
+        /// <summary>Normalizes the value in place or returns a normalized copy.</summary>
+        public void Normalize() { var n = Normalized(); X = n.X; Y = n.Y; Z = n.Z; }
+        /// <summary>Computes the dot product.</summary>
+        public double Dot(Vector3 other) => X * other.X + Y * other.Y + Z * other.Z;
+        /// <summary>Computes the cross product.</summary>
+        public Vector3 Cross(Vector3 other) =>
+            new(Y * other.Z - Z * other.Y, Z * other.X - X * other.Z, X * other.Y - Y * other.X);
+        /// <summary>Computes the distance between two values.</summary>
+        public double Distance(Vector3 other) => (this - other).Length;
+        /// <summary>Interpolates between two values.</summary>
+        public Vector3 Lerp(Vector3 other, double amount) =>
+            new(X + (other.X - X) * amount, Y + (other.Y - Y) * amount, Z + (other.Z - Z) * amount);
+        /// <summary>Clamps the components to the supplied bounds.</summary>
+        public Vector3 Clamp(Vector3 min, Vector3 max) =>
+            new(System.Math.Clamp(X, min.X, max.X), System.Math.Clamp(Y, min.Y, max.Y), System.Math.Clamp(Z, min.Z, max.Z));
+
+        /// <summary>Creates a value with every component set to the scalar.</summary>
+        public static Vector3 FromScalar(double value) => new(value, value, value);
+        /// <summary>Adds two values component-wise.</summary>
+        public static Vector3 Add(Vector3 a, Vector3 b) => a + b;
+        /// <summary>Subtracts one value from another component-wise.</summary>
+        public static Vector3 Subtract(Vector3 a, Vector3 b) => a - b;
+        /// <summary>Multiplies this matrix or value by another.</summary>
+        public static Vector3 Multiply(Vector3 a, double factor) => a * factor;
+        /// <summary>Divides a value by a scalar.</summary>
+        public static Vector3 Divide(Vector3 a, double factor) => a / factor;
+        /// <summary>Computes the dot product.</summary>
+        public static double Dot(Vector3 a, Vector3 b) => a.Dot(b);
+        /// <summary>Computes the cross product.</summary>
+        public static Vector3 Cross(Vector3 a, Vector3 b) => a.Cross(b);
+        /// <summary>Computes the distance between two values.</summary>
+        public static double Distance(Vector3 a, Vector3 b) => a.Distance(b);
+        /// <summary>Interpolates between two values.</summary>
+        public static Vector3 Lerp(Vector3 a, Vector3 b, double amount) => a.Lerp(b, amount);
+        /// <summary>Returns the component-wise minimum.</summary>
+        public static Vector3 Min(Vector3 a, Vector3 b) =>
+            new(System.Math.Min(a.X, b.X), System.Math.Min(a.Y, b.Y), System.Math.Min(a.Z, b.Z));
+        /// <summary>Returns the component-wise maximum.</summary>
+        public static Vector3 Max(Vector3 a, Vector3 b) =>
+            new(System.Math.Max(a.X, b.X), System.Math.Max(a.Y, b.Y), System.Math.Max(a.Z, b.Z));
+        /// <summary>Normalizes the value in place or returns a normalized copy.</summary>
+        public static Vector3 Normalize(Vector3 value) => value.Normalized();
+
+        /// <summary>Applies the <c>+</c> operator.</summary>
+        public static Vector3 operator +(Vector3 a, Vector3 b) => new(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
+        /// <summary>Applies the <c>-</c> operator.</summary>
+        public static Vector3 operator -(Vector3 a, Vector3 b) => new(a.X - b.X, a.Y - b.Y, a.Z - b.Z);
+        /// <summary>Applies the <c>-</c> operator.</summary>
+        public static Vector3 operator -(Vector3 value) => new(-value.X, -value.Y, -value.Z);
+        /// <summary>Applies the <c>*</c> operator.</summary>
+        public static Vector3 operator *(Vector3 value, double factor) => new(value.X * factor, value.Y * factor, value.Z * factor);
+        /// <summary>Applies the <c>*</c> operator.</summary>
+        public static Vector3 operator *(double factor, Vector3 value) => value * factor;
+        /// <summary>Applies the <c>/</c> operator.</summary>
+        public static Vector3 operator /(Vector3 value, double factor) => new(value.X / factor, value.Y / factor, value.Z / factor);
+        /// <summary>Returns whether this value equals another object.</summary>
+        public override bool Equals(object obj) => obj is Vector3 other && X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z);
+        /// <summary>Returns a hash code for this value.</summary>
+        public override int GetHashCode() => System.HashCode.Combine(X, Y, Z);
+    }
+}

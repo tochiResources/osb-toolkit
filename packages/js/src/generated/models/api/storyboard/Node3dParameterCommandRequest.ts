@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
 import type { ParameterType } from '../../command/ParameterType';
 import {
     ParameterTypeFromJSON,
@@ -27,13 +20,13 @@ import {
     ParameterTypeToJSON,
     ParameterTypeToJSONTyped,
 } from '../../command/ParameterType';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
+import type { EasingValue } from '../../easing/EasingValue';
 import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -49,13 +42,9 @@ import {
  */
 export interface Node3dParameterCommandRequest {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The ending scalar amount.
      */
@@ -107,8 +96,7 @@ export function Node3dParameterCommandRequestFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] == null ? undefined : json['end'],
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
@@ -135,8 +123,7 @@ export function Node3dParameterCommandRequestToJSONTyped(value?: Node3dParameter
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
         'object': Object3dToJSON(value['object']),

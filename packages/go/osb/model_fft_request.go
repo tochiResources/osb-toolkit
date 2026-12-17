@@ -24,7 +24,7 @@ type FftRequest struct {
 	// A normalization cut-off fraction in `0..=1`.
 	Cutoff NullableFloat64 `json:"cutoff,omitempty"`
 	// The easing applied across the bins.
-	Easing NullableEasing `json:"easing,omitempty"`
+	Easing NullableOsbEasing `json:"easing,omitempty"`
 	// Number of raw FFT floating-point values (default 1024).
 	FloatingPointValues NullableInt32 `json:"floatingPointValues,omitempty"`
 	// A frequency cut-off in hertz.
@@ -107,9 +107,9 @@ func (o *FftRequest) UnsetCutoff() {
 }
 
 // GetEasing returns the Easing field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *FftRequest) GetEasing() Easing {
+func (o *FftRequest) GetEasing() OsbEasing {
 	if o == nil || IsNil(o.Easing.Get()) {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 	return *o.Easing.Get()
@@ -118,7 +118,7 @@ func (o *FftRequest) GetEasing() Easing {
 // GetEasingOk returns a tuple with the Easing field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *FftRequest) GetEasingOk() (*Easing, bool) {
+func (o *FftRequest) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -134,8 +134,8 @@ func (o *FftRequest) HasEasing() bool {
 	return false
 }
 
-// SetEasing gets a reference to the given NullableEasing and assigns it to the Easing field.
-func (o *FftRequest) SetEasing(v Easing) {
+// SetEasing gets a reference to the given NullableOsbEasing and assigns it to the Easing field.
+func (o *FftRequest) SetEasing(v OsbEasing) {
 	o.Easing.Set(&v)
 }
 

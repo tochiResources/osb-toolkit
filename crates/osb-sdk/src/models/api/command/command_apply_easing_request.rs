@@ -19,7 +19,7 @@ pub struct CommandApplyEasingRequest {
     pub commands: Vec<models::StoryboardCommand>,
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: Box<models::EasingValue>,
     /// The command kind.
     #[serde(rename = "kind")]
     pub kind: models::StoryboardCommandKind,
@@ -37,12 +37,12 @@ impl CommandApplyEasingRequest {
     /// Re-ease command spans using the requested easing function.
     pub fn new(
         commands: Vec<models::StoryboardCommand>,
-        easing: models::Easing,
+        easing: models::EasingValue,
         kind: models::StoryboardCommandKind,
     ) -> CommandApplyEasingRequest {
         CommandApplyEasingRequest {
             commands,
-            easing,
+            easing: Box::new(easing),
             kind,
             samples: None,
         }

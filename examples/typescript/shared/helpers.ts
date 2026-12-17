@@ -3,7 +3,7 @@
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { client } from '@tochii/osb-sdk-js';
+import { Color4, Matrix4, Vector2, Vector3, client } from '@tochii/osb-sdk-js';
 
 export const OSU = `osu file format v14
 
@@ -31,11 +31,9 @@ Sprite,Foreground,Centre,"sb/dot.png",320,240
  M,0,0,1000,320,240,420,240
 `;
 
-export const RGB = { r: 1, g: 0.5, b: 0.25, a: 1 };
+export const RGB = Color4.FromRgb(1, 0.5, 0.25);
 
-export const IDENTITY = {
-  m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
-};
+export const IDENTITY = Matrix4.Identity;
 
 export const cameraContext = {
   wvp: IDENTITY,
@@ -52,9 +50,9 @@ export const cameraContext = {
     dofRange: 0,
     dofMaxBlur: 0,
   },
-  spriteScale: { x: 1, y: 1 },
-  worldScale: { x: 1, y: 1, z: 1 },
-  rotationXyz: { x: 0, y: 0, z: 0 },
+  spriteScale: Vector2.One,
+  worldScale: Vector3.One,
+  rotationXyz: Vector3.Zero,
   w: 1,
 };
 

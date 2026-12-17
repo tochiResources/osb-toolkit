@@ -25,7 +25,7 @@ import moe.tochi.osbtk.model.CurveRequest;
 import moe.tochi.osbtk.model.CurveSampleRequest;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.DiagnosticReport;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.EasingValueRequest;
 import moe.tochi.osbtk.model.EllipseRequest;
@@ -264,7 +264,7 @@ public final class osb {
         }
 
         /** Amplifies an easing about linear by {@code amount} ({@code >1} stronger). */
-        public static double amplifyEasing(Easing easing, double t, double amount)
+        public static double amplifyEasing(OsbEasing easing, double t, double amount)
                 throws ApiException {
             Map<String, Object> input = new HashMap<>();
             input.put("easing", easing.getValue());
@@ -274,7 +274,7 @@ public final class osb {
         }
 
         /** Samples an easing at {@code count} points in [0, 1]. */
-        public static List<Double> sampleEasing(Easing easing, int count) throws ApiException {
+        public static List<Double> sampleEasing(OsbEasing easing, int count) throws ApiException {
             Map<String, Object> input = new HashMap<>();
             input.put("easing", easing.getValue());
             input.put("count", count);
@@ -294,7 +294,7 @@ public final class osb {
 
         /** Sets an easing on every command (apply an easing to a whole group/scene). */
         public static List<StoryboardCommand> setEasing(
-                List<StoryboardCommand> commands, Easing easing) throws ApiException {
+                List<StoryboardCommand> commands, OsbEasing easing) throws ApiException {
             Map<String, Object> input = new HashMap<>();
             input.put("commands", commands);
             input.put("easing", easing.getValue());
@@ -305,7 +305,7 @@ public final class osb {
         public static List<StoryboardCommand> applyEasing(
                 List<StoryboardCommand> commands,
                 StoryboardCommandKind kind,
-                Easing easing,
+                OsbEasing easing,
                 int samples)
                 throws ApiException {
             Map<String, Object> input = new HashMap<>();
@@ -364,7 +364,7 @@ public final class osb {
         }
 
         /** Re-eases every node and camera channel in a plain 3D scene. */
-        public static Object applyEasingToScene(Object scene, Easing easing, int samples)
+        public static Object applyEasingToScene(Object scene, OsbEasing easing, int samples)
                 throws ApiException {
             Map<String, Object> input = new HashMap<>();
             input.put("scene", scene);

@@ -262,7 +262,7 @@ mod tests {
         storyboard
             .layer(OsbLayer::Background)
             .create_sprite("sb/white.png", OsbOrigin::TopLeft)
-            .fade(0.0, 1.0, 1.0, 1.0, crate::animations::Easing::None);
+            .fade(0.0, 1.0, 1.0, 1.0, crate::animations::OsbEasing::None);
         let mut textures = TextureStore::new();
         textures.insert("sb/white.png", Texture::new(1, 1, vec![255, 0, 0, 255]));
         render(

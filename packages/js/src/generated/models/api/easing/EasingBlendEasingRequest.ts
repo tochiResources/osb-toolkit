@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../../easing/OsbEasing';
 
 /**
  * Blend the outputs of two easing functions by an amount in 0..1.
@@ -30,7 +30,7 @@ export interface EasingBlendEasingRequest {
     /**
      * The first easing.
      */
-    a: Easing;
+    a: OsbEasing;
     /**
      * The blend amount (default `0.5`).
      */
@@ -38,7 +38,7 @@ export interface EasingBlendEasingRequest {
     /**
      * The second easing.
      */
-    b: Easing;
+    b: OsbEasing;
     /**
      * The normalized time.
      */
@@ -73,9 +73,9 @@ export function EasingBlendEasingRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'a': EasingFromJSON(json['a']),
+        'a': OsbEasingFromJSON(json['a']),
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'b': EasingFromJSON(json['b']),
+        'b': OsbEasingFromJSON(json['b']),
         't': json['t'],
     };
 }
@@ -97,9 +97,9 @@ export function EasingBlendEasingRequestToJSONTyped(value?: EasingBlendEasingReq
 
     return {
         
-        'a': EasingToJSON(value['a']),
+        'a': OsbEasingToJSON(value['a']),
         'amount': value['amount'],
-        'b': EasingToJSON(value['b']),
+        'b': OsbEasingToJSON(value['b']),
         't': value['t'],
     };
 }

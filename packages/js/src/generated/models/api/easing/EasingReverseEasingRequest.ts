@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../../easing/OsbEasing';
 
 /**
  * Time-reverse an easing function while keeping the endpoints fixed.
@@ -30,7 +30,7 @@ export interface EasingReverseEasingRequest {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time.
      */
@@ -64,7 +64,7 @@ export function EasingReverseEasingRequestFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'easing': EasingFromJSON(json['easing']),
+        'easing': OsbEasingFromJSON(json['easing']),
         't': json['t'],
     };
 }
@@ -86,7 +86,7 @@ export function EasingReverseEasingRequestToJSONTyped(value?: EasingReverseEasin
 
     return {
         
-        'easing': EasingToJSON(value['easing']),
+        'easing': OsbEasingToJSON(value['easing']),
         't': value['t'],
     };
 }

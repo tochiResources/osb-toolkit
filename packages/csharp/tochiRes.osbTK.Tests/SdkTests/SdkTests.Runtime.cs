@@ -43,18 +43,17 @@ public partial class SdkTests
                 Kind = CommandRequestKind.Fade,
                 StartTime = 0,
                 EndTime = 1000,
-                Easing = Easing.OutQuad,
+                Easing = new CubicBezierEasing { X1 = 0.42, Y1 = 0.0, X2 = 0.58, Y2 = 1.0 },
                 Start = 0.0,
                 End = 1.0,
-                CubicBezier = new CubicBezierEasing { X1 = 0.42, Y1 = 0.0, X2 = 0.58, Y2 = 1.0 },
             }
         );
         Assert.Equal(50.0, sprite.PositionAt(500).X, 4);
         SpriteCommandsResult commands = sprite.Commands();
         Assert.Equal(2, commands.Commands.Count);
         StoryboardCommand fade = commands.Commands.Single(command => command.Kind == StoryboardCommandKind.Fade);
-        Assert.Equal(0.42, fade.CubicBezier.X1);
-        Assert.Equal(1.0, fade.CubicBezier.Y2);
+        Assert.Equal(0.42, fade.Easing.GetCubicBezierEasing().X1);
+        Assert.Equal(1.0, fade.Easing.GetCubicBezierEasing().Y2);
         SpriteCommandStats stats = sprite.CommandStats();
         Assert.Equal(2, stats.CommandCount);
         Assert.Equal(2.0, stats.CommandCost);
@@ -180,7 +179,7 @@ public partial class SdkTests
         Layer layer = sb.GetLayer("Foreground");
         Sprite sprite = layer
             .CreateSprite("sb/dot.png", OsbOrigin.Centre)
-            .Move(Easing.None, 0, 1000, new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 })
+            .Move(OsbEasing.None, 0, 1000, new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 })
             .Fade(0, 1.0);
         Assert.Equal(50.0, sprite.PositionAt(500).X, 4);
 
@@ -342,8 +341,8 @@ public partial class SdkTests
         Assert.NotEmpty(sprites[0].Commands);
 
         CubicBezierEasing ease = new() { X1 = 0.42, Y1 = 0.0, X2 = 0.58, Y2 = 1.0 };
-        Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Easing.EasingValue(0.0, null, ease), 6);
-        Assert.Equal(1.0, tochiRes.osbTK.Client.Core.Easing.EasingValue(1.0, null, ease), 6);
+        Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Easing.EasingValue(0.0, ease), 6);
+        Assert.Equal(1.0, tochiRes.osbTK.Client.Core.Easing.EasingValue(1.0, ease), 6);
     }
 
     [Fact]

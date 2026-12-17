@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -11,11 +11,11 @@ public final class EasingComposeEasingOptions {
     /**
      * The inner easing.
      */
-    public final Easing inner;
+    public final OsbEasing inner;
     /**
      * The outer easing.
      */
-    public final Easing outer;
+    public final OsbEasing outer;
     /**
      * The normalized time.
      */
@@ -30,7 +30,7 @@ public final class EasingComposeEasingOptions {
     /**
      * Creates options for `EasingComposeEasingOptions` with positional values.
      */
-    public EasingComposeEasingOptions(Easing inner, Easing outer, Double t) {
+    public EasingComposeEasingOptions(OsbEasing inner, OsbEasing outer, Double t) {
         java.util.Objects.requireNonNull(inner, "inner");
         java.util.Objects.requireNonNull(outer, "outer");
         java.util.Objects.requireNonNull(t, "t");
@@ -52,14 +52,14 @@ public final class EasingComposeEasingOptions {
      * Builder for {@link EasingComposeEasingOptions}.
      */
     public static final class Builder {
-        private Easing inner;
-        private Easing outer;
+        private OsbEasing inner;
+        private OsbEasing outer;
         private Double t;
 
         /**
          * The inner easing.
          */
-        public Builder inner(Easing value) {
+        public Builder inner(OsbEasing value) {
             this.inner = value;
             return this;
         }
@@ -67,7 +67,7 @@ public final class EasingComposeEasingOptions {
         /**
          * The outer easing.
          */
-        public Builder outer(Easing value) {
+        public Builder outer(OsbEasing value) {
             this.outer = value;
             return this;
         }

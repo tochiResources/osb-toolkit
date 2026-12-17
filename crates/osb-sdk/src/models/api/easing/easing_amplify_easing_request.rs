@@ -19,7 +19,7 @@ pub struct EasingAmplifyEasingRequest {
     pub amount: f64,
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     #[serde(rename = "t")]
     pub t: f64,
@@ -27,7 +27,7 @@ pub struct EasingAmplifyEasingRequest {
 
 impl EasingAmplifyEasingRequest {
     /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
-    pub fn new(amount: f64, easing: models::Easing, t: f64) -> EasingAmplifyEasingRequest {
+    pub fn new(amount: f64, easing: models::OsbEasing, t: f64) -> EasingAmplifyEasingRequest {
         EasingAmplifyEasingRequest { amount, easing, t }
     }
 }

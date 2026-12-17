@@ -34,26 +34,17 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Node2dScalarCommandRequest")]
     public partial class Node2dScalarCommandRequest : IValidatableObject
     {
-
-        /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", EmitDefaultValue = false)]
-        public Easing? Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Node2dScalarCommandRequest" /> class.
         /// </summary>
-        /// <param name="cubicBezier">An optional cubic-bezier easing..</param>
         /// <param name="easing">The easing function..</param>
         /// <param name="end">The ending scalar value..</param>
         /// <param name="endTime">The command end time in milliseconds..</param>
         /// <param name="varObject">The 2D object to update..</param>
         /// <param name="start">The starting scalar value..</param>
         /// <param name="startTime">The command start time in milliseconds..</param>
-        public Node2dScalarCommandRequest(CubicBezierEasing cubicBezier = default, Easing? easing = default, double end = default, double endTime = default, Object2d varObject = default, double start = default, double startTime = default)
+        public Node2dScalarCommandRequest(EasingValue easing = default, double end = default, double endTime = default, Object2d varObject = default, double start = default, double startTime = default)
         {
-            this.CubicBezier = cubicBezier;
             this.Easing = easing;
             this.End = end;
             this.EndTime = endTime;
@@ -63,11 +54,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// An optional cubic-bezier easing.
+        /// The easing function.
         /// </summary>
-        /// <value>An optional cubic-bezier easing.</value>
-        [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public CubicBezierEasing CubicBezier { get; set; }
+        /// <value>The easing function.</value>
+        [DataMember(Name = "easing", EmitDefaultValue = false)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The ending scalar value.
@@ -112,7 +103,6 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Node2dScalarCommandRequest {\n");
-            sb.Append("  CubicBezier: ").Append(CubicBezier).Append("\n");
             sb.Append("  Easing: ").Append(Easing).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");

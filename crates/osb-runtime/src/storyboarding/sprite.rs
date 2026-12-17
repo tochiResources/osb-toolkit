@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::animations::{CubicBezierEasing, Easing};
+use crate::animations::{CubicBezierEasing, OsbEasing};
 use crate::math::{Box2, Color4, Vec2};
 
 use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
@@ -269,7 +269,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Move,
@@ -290,7 +290,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::MoveX,
@@ -311,7 +311,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::MoveY,
@@ -332,7 +332,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Scale,
@@ -353,7 +353,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::ScaleVec,
@@ -374,7 +374,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Rotate,
@@ -395,7 +395,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Fade,
@@ -416,7 +416,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Color4,
         end: Color4,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Color,
@@ -437,7 +437,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Color4,
         end: Color4,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::ColorHsb,
@@ -459,7 +459,7 @@ impl OsbSprite {
         parameter: ParameterType,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         let wrap = |value: f64| match parameter {
             ParameterType::FlipHorizontal => ParameterTypeValue::FlipHorizontal(value),
@@ -493,7 +493,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Anchor,
@@ -910,6 +910,19 @@ impl OsbSprite {
         }
     }
 
+    /// Sets the named-easing intensity on the most recently added command of
+    /// `kind` (top-level or in the active loop/trigger group).
+    pub fn set_last_easing_intensity(&mut self, kind: CommandType, intensity: f64) {
+        let map = match self.active_group {
+            Some(ActiveGroup::Loop(index)) => &mut self.loops[index].commands,
+            Some(ActiveGroup::Trigger(index)) => &mut self.triggers[index].commands,
+            None => &mut self.commands,
+        };
+        if let Some(command) = map.get_mut(&kind).and_then(|commands| commands.last_mut()) {
+            command.easing_intensity = intensity;
+        }
+    }
+
     /// Clears commands matching the optional kind filter and time range.
     ///
     /// With `clean_cut`, overlapping commands are split and trimmed at the cut
@@ -1113,7 +1126,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Move)
@@ -1134,7 +1147,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Fade)
@@ -1155,7 +1168,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Rotate)
@@ -1176,7 +1189,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Scale)
@@ -1198,7 +1211,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Anchor)
@@ -1338,9 +1351,9 @@ mod tests {
             100.0,
             Vec2::new(0.0, 0.0),
             Vec2::new(100.0, 0.0),
-            Easing::None,
+            OsbEasing::None,
         );
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
         assert_eq!(sprite.position_at(0.0), Vec2::new(0.0, 0.0));
         assert!((sprite.position_at(50.0).x - 50.0).abs() < 1e-4);
         assert!((sprite.opacity_at(50.0) - 0.5).abs() < 1e-4);
@@ -1357,7 +1370,7 @@ mod tests {
                 100.0,
                 Vec2::new(0.0, 0.0),
                 Vec2::new(10.0, 0.0),
-                Easing::None,
+                OsbEasing::None,
             );
         }
         assert!((sprite.position_at(50.0).x - 5.0).abs() < 1e-4);
@@ -1375,7 +1388,7 @@ mod tests {
             100.0,
             Vec2::new(0.0, 0.0),
             Vec2::new(10.0, 20.0),
-            Easing::None,
+            OsbEasing::None,
         );
         assert_eq!(sprite.anchor_at(0.0), Vec2::new(0.0, 0.0));
         assert!((sprite.anchor_at(50.0).x - 5.0).abs() < 1e-4);
@@ -1393,7 +1406,7 @@ mod tests {
                 100.0,
                 Vec2::new(0.0, 0.0),
                 Vec2::new(10.0, 0.0),
-                Easing::None,
+                OsbEasing::None,
             );
         }
         assert!((sprite.anchor_at(50.0).x - 5.0).abs() < 1e-4);

@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct ApplyEasingRequest {
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time in `0.0..=1.0`.
     #[serde(rename = "t")]
     pub t: f64,
@@ -24,7 +24,7 @@ pub struct ApplyEasingRequest {
 
 impl ApplyEasingRequest {
     /// An easing evaluation request.
-    pub fn new(easing: models::Easing, t: f64) -> ApplyEasingRequest {
+    pub fn new(easing: models::OsbEasing, t: f64) -> ApplyEasingRequest {
         ApplyEasingRequest { easing, t }
     }
 }

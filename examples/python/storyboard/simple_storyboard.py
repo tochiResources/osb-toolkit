@@ -29,7 +29,7 @@ from osbtk.client.options import (
     OptimizeStoryboardOptions,
     TextRequestOptions,
 )
-from osbtk.models import CubicBezierEasing, Easing, OsbLoopType, OsbOrigin, Vector2
+from osbtk.models import CubicBezierEasing, OsbEasing, OsbLoopType, OsbOrigin, Vector2
 
 
 def author(sb: Generator) -> None:
@@ -41,10 +41,10 @@ def author(sb: Generator) -> None:
             position=Vector2(x=320, y=240),
         )
     )
-    backdrop.fade(Easing.OUTQUAD, 0, 800, 0, 1)
-    backdrop.scale(Easing.OUTSINE, 0, 4000, 1.05, 1.0)
+    backdrop.fade(OsbEasing.OUTQUAD, 0, 800, 0, 1)
+    backdrop.scale(OsbEasing.OUTSINE, 0, 4000, 1.05, 1.0)
     backdrop.move(
-        Easing.OUTQUAD,
+        OsbEasing.OUTQUAD,
         0,
         4000,
         {"x": 320, "y": 245},
@@ -59,19 +59,19 @@ def author(sb: Generator) -> None:
             position=Vector2(x=320, y=220),
         )
     )
-    title.fade(Easing.OUTBACK, 500, 1200, 0, 1)
+    title.fade(OsbEasing.OUTBACK, 500, 1200, 0, 1)
     title.scale_vec(0, {"x": 0.8, "y": 0.8})
-    title.anchor(Easing.OUTQUAD, 500, 1200, {"x": 0, "y": 0}, {"x": 12, "y": 6})
+    title.anchor(OsbEasing.OUTQUAD, 500, 1200, {"x": 0, "y": 0}, {"x": 12, "y": 6})
 
     # A looping pulse, then a trigger-group flash.
     title.start_loop_group(1500, 3)
-    title.fade(Easing.OUTQUAD, 0, 250, 1, 0.35)
-    title.fade(Easing.INQUAD, 250, 500, 0.35, 1)
+    title.fade(OsbEasing.OUTQUAD, 0, 250, 1, 0.35)
+    title.fade(OsbEasing.INQUAD, 250, 500, 0.35, 1)
     title.end_group()
 
     title.start_trigger_group("Passing", 2500, 3200, 1)
-    title.fade(Easing.NONE, 0, 150, 1, 0)
-    title.fade(Easing.NONE, 150, 300, 0, 1)
+    title.fade(OsbEasing.NONE, 0, 150, 1, 0)
+    title.fade(OsbEasing.NONE, 150, 300, 0, 1)
     title.end_group()
 
     # A typed animation handle plus a typed sound sample.
@@ -86,13 +86,13 @@ def author(sb: Generator) -> None:
         )
     )
     particle.move(
-        Easing.OUTEXPO,
+        OsbEasing.OUTEXPO,
         0,
         3000,
         {"x": 160, "y": 320},
         {"x": 500, "y": 120},
     )
-    particle.scale(Easing.INQUAD, 0, 3000, 1, 0)
+    particle.scale(OsbEasing.INQUAD, 0, 3000, 1, 0)
     particle.additive(0, 3000)
     foreground.create_sample(
         CreateSampleOptions(path="audio/hit.wav", time=2500, volume=80)
@@ -101,8 +101,8 @@ def author(sb: Generator) -> None:
     # A nested group with a transform, reversed depth and custom indices.
     group = sb_layer(sb, "Group")
     child = group.create_group()
-    child.rotate(Easing.NONE, 0, 1500, 0.0, 0.35)
-    child.fade(Easing.OUTQUAD, 0, 1500, 1.0, 0.8)
+    child.rotate(OsbEasing.NONE, 0, 1500, 0.0, 0.35)
+    child.fade(OsbEasing.OUTQUAD, 0, 1500, 1.0, 0.8)
     child.reverse_depth(True)
     child.add_index(3)
     child.add_index(-1)
@@ -118,10 +118,9 @@ def author(sb: Generator) -> None:
             kind="move",
             startTime=0,
             endTime=1500,
-            easing=Easing.NONE,
+            easing=CubicBezierEasing(0.42, 0, 0.58, 1),
             start={"x": 320, "y": 360},
             end={"x": 320, "y": 300},
-            cubicBezier=CubicBezierEasing(0.42, 0, 0.58, 1),
         )
     )
 

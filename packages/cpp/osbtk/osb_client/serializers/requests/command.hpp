@@ -52,7 +52,7 @@ inline std::string request_json(const CommandApplyEasingOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("commands", json(value.commands));
-    add("easing", sdk::detail::quote(value.easing));
+    add("easing", sdk::easing_value_json(value.easing));
     add("kind", sdk::detail::quote(value.kind));
     if (value.samples) add("samples", std::to_string(*value.samples));
     body += "}";
@@ -237,7 +237,7 @@ inline std::string request_json(const CommandSetEasingOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("commands", json(value.commands));
-    add("easing", sdk::detail::quote(value.easing));
+    add("easing", sdk::easing_value_json(value.easing));
     body += "}";
     return body;
 }

@@ -14,20 +14,20 @@
 
 import { mapValues } from '../../runtime';
 /**
- * A CSS-style cubic-bezier easing with optional amplification about linear.
+ * A CSS-style cubic-bezier easing with an intensity about linear.
  * 
  * The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`
- * and `(x2, y2)`. When `amplify` is present the curve's deviation from linear
- * is scaled by that amount, keeping both endpoints fixed.
+ * and `(x2, y2)`. `intensity` warps the curve's timing while keeping both
+ * endpoints fixed; the default is `2`.
  * @export
  * @interface CubicBezierEasing
  */
 export interface CubicBezierEasing {
     /**
-     * An optional amplification amount (`>1` strengthens the curve, `<1`
-     * relaxes it toward linear).
+     * How strong the easing should be (`>1` strengthens the deviation from
+     * linear, `<1` relaxes it toward linear).
      */
-    amplify?: number | null;
+    intensity?: number;
     /**
      * The first control point's x coordinate.
      */
@@ -73,7 +73,7 @@ export function CubicBezierEasingFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'amplify': json['amplify'] === undefined ? undefined : json['amplify'] === null ? null : json['amplify'],
+        'intensity': json['intensity'] == null ? undefined : json['intensity'],
         'x1': json['x1'],
         'x2': json['x2'],
         'y1': json['y1'],
@@ -98,7 +98,7 @@ export function CubicBezierEasingToJSONTyped(value?: CubicBezierEasing | null, i
 
     return {
         
-        'amplify': value['amplify'],
+        'intensity': value['intensity'],
         'x1': value['x1'],
         'x2': value['x2'],
         'y1': value['y1'],
@@ -108,14 +108,14 @@ export function CubicBezierEasingToJSONTyped(value?: CubicBezierEasing | null, i
 
 
 /**
- * Creates a `CubicBezierEasing` from its control points and optional amplification scalar.
+ * Creates a `CubicBezierEasing` from its control points and optional intensity.
  */
 export function CubicBezierEasing(
     x1: number,
     y1: number,
     x2: number,
     y2: number,
-    amplify?: number | null
+    intensity?: number | null
 ): CubicBezierEasing {
-    return { x1, y1, x2, y2, amplify: amplify ?? null };
+    return { x1, y1, x2, y2, intensity: intensity ?? 2 };
 }

@@ -62,7 +62,7 @@ int main() {
     }
     osbtk::osb_client::EasingValueOptions bezier_easing;
     bezier_easing.t = 1.0;
-    bezier_easing.cubic_bezier = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
+    bezier_easing.easing = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
     if (std::abs(osbtk::osb_client::Easing::easing_value(bezier_easing) - 1.0) > 1e-6) {
         return fail("client cubic bezier");
     }
@@ -79,7 +79,13 @@ int main() {
     if (osbtk::osb_client::Curve::sample({3, curve, false}).points.size() != 3) {
         return fail("client curve sample");
     }
-    if (osbtk::osb_client::Curve::arc({0.0, 0.0, 10.0, 0.0, 180.0, 3}).points.size() != 3) {
+    osbtk::osb_client::ArcOptions arc_options;
+    arc_options.center = {0.0, 0.0};
+    arc_options.radius = 10.0;
+    arc_options.start_angle = 0.0;
+    arc_options.sweep_angle = 180.0;
+    arc_options.count = 3;
+    if (osbtk::osb_client::Curve::arc(arc_options).points.size() != 3) {
         return fail("client curve arc");
     }
 
@@ -165,7 +171,7 @@ int main() {
     move_command.kind = osbtk::sdk::CommandRequestKind::Move;
     move_command.start_time = 0.0;
     move_command.end_time = 1000.0;
-    move_command.easing = "None";
+    move_command.easing = osbtk::sdk::OsbEasing::None;
     move_command.start = osbtk::sdk::CommandValue::from_vector2({0.0, 0.0});
     move_command.end = osbtk::sdk::CommandValue::from_vector2({100.0, 0.0});
     sprite.command(move_command);

@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class EasingSegment(BaseModel):
     """
     A piecewise easing remap segment.
     """ # noqa: E501
-    easing: Optional[Easing] = Field(default=None, description="The easing applied inside the segment.")
+    easing: Optional[OsbEasing] = Field(default=None, description="The easing applied inside the segment.")
     end: Union[StrictFloat, StrictInt] = Field(description="The segment end in normalized time.")
     var_from: Union[StrictFloat, StrictInt] = Field(description="The output value at start.", alias="from")
     start: Union[StrictFloat, StrictInt] = Field(description="The segment start in normalized time.")

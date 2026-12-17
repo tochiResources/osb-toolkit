@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -61,7 +61,7 @@ public class EasingRepeatEasingRequest {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
-  private Easing easing;
+  private OsbEasing easing;
 
   public static final String SERIALIZED_NAME_T = "t";
   @SerializedName(SERIALIZED_NAME_T)
@@ -77,7 +77,7 @@ public class EasingRepeatEasingRequest {
    * @param easing the easing value
    * @param t the t value
    */
-  public EasingRepeatEasingRequest(Easing easing, Double t) {
+  public EasingRepeatEasingRequest(OsbEasing easing, Double t) {
     this.easing = java.util.Objects.requireNonNull(easing, "easing");
     this.t = java.util.Objects.requireNonNull(t, "t");
   }
@@ -102,7 +102,7 @@ public class EasingRepeatEasingRequest {
   }
 
 
-  public EasingRepeatEasingRequest easing(@javax.annotation.Nonnull Easing easing) {
+  public EasingRepeatEasingRequest easing(@javax.annotation.Nonnull OsbEasing easing) {
     this.easing = easing;
     return this;
   }
@@ -112,11 +112,11 @@ public class EasingRepeatEasingRequest {
    * @return easing
    */
   @javax.annotation.Nonnull
-  public Easing getEasing() {
+  public OsbEasing getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nonnull Easing easing) {
+  public void setEasing(@javax.annotation.Nonnull OsbEasing easing) {
     this.easing = easing;
   }
 
@@ -231,7 +231,7 @@ public class EasingRepeatEasingRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `easing`
-      Easing.validateJsonElement(jsonObj.get("easing"));
+      OsbEasing.validateJsonElement(jsonObj.get("easing"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

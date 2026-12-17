@@ -33,10 +33,10 @@ type _Box2 Box2
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBox2(max Vector2, min Vector2) *Box2 {
+func NewBox2(min Vector2, max Vector2) *Box2 {
 	this := Box2{}
-	this.Max = max
 	this.Min = min
+	this.Max = max
 	return &this
 }
 
@@ -183,4 +183,39 @@ func (v NullableBox2) MarshalJSON() ([]byte, error) {
 func (v *NullableBox2) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
+}
+
+var Box2Zero = Box2{Min: Vector2Zero, Max: Vector2Zero}
+
+func Box2FromCenterSize(center Vector2, size Vector2) Box2 {
+	half := size.Multiply(0.5)
+	return Box2{Min: center.Subtract(half), Max: center.Add(half)}
+}
+func Box2FromPoints(points []Vector2) Box2 {
+	if len(points) == 0 {
+		return Box2Zero
+	}
+	min, max := points[0], points[0]
+	for _, point := range points[1:] {
+		min = min.Min(point)
+		max = max.Max(point)
+	}
+	return Box2{Min: min, Max: max}
+}
+func (b Box2) Center() Vector2   { return b.Min.Add(b.Max).Multiply(0.5) }
+func (b Box2) Size() Vector2     { return b.Max.Subtract(b.Min) }
+func (b Box2) HalfSize() Vector2 { return b.Size().Multiply(0.5) }
+func (b Box2) Width() float64    { return b.Max.X - b.Min.X }
+func (b Box2) Height() float64   { return b.Max.Y - b.Min.Y }
+func (b Box2) Contains(point Vector2) bool {
+	return point.X >= b.Min.X && point.X <= b.Max.X && point.Y >= b.Min.Y && point.Y <= b.Max.Y
+}
+func (b Box2) Intersects(other Box2) bool {
+	return b.Min.X <= other.Max.X && b.Max.X >= other.Min.X && b.Min.Y <= other.Max.Y && b.Max.Y >= other.Min.Y
+}
+func (b Box2) Inflated(amount Vector2) Box2 {
+	return Box2{Min: b.Min.Subtract(amount), Max: b.Max.Add(amount)}
+}
+func (b Box2) Translated(offset Vector2) Box2 {
+	return Box2{Min: b.Min.Add(offset), Max: b.Max.Add(offset)}
 }

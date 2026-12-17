@@ -41,103 +41,30 @@ namespace tochiRes.osbTK.Model
         /// <value>The osu! layer assignment.</value>
         [DataMember(Name = "layer", EmitDefaultValue = true)]
         public OsbLayer? Layer { get; set; }
-
-        /// <summary>
-        /// The sprite anchor origin.
-        /// </summary>
-        /// <value>The sprite anchor origin.</value>
-        [DataMember(Name = "origin", EmitDefaultValue = true)]
-        public OsbOrigin? Origin { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Object2dConfigureRequest" /> class.
         /// </summary>
-        /// <param name="additive">Whether the sprite starts additive..</param>
-        /// <param name="anchor">The initial anchor offset..</param>
-        /// <param name="bitmapSize">The texture size used for scale conversion..</param>
-        /// <param name="color">The initial tint color..</param>
         /// <param name="commandSplitThreshold">The command split threshold for &#x60;.osb&#x60; export..</param>
         /// <param name="dofDisabled">Whether depth-of-field processing is disabled..</param>
         /// <param name="dofLevel">The active depth-of-field level..</param>
-        /// <param name="end">The line end channel..</param>
         /// <param name="exclude">Whether the object is excluded from output..</param>
-        /// <param name="faces">The mesh faces..</param>
-        /// <param name="flipH">Whether the object starts horizontally flipped..</param>
-        /// <param name="flipV">Whether the object starts vertically flipped..</param>
         /// <param name="layer">The osu! layer assignment..</param>
         /// <param name="lodDisabled">Whether level-of-detail processing is disabled..</param>
         /// <param name="lodLevel">The active level-of-detail level..</param>
-        /// <param name="materials">Material name to sprite path..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="varObject">The 2D object to update..</param>
-        /// <param name="opacity">The initial opacity in &#x60;0..&#x3D;1&#x60;..</param>
-        /// <param name="origin">The sprite anchor origin..</param>
-        /// <param name="points">The triangle point channels..</param>
-        /// <param name="position">The initial position..</param>
-        /// <param name="rotation">The initial rotation in radians..</param>
-        /// <param name="scale">The initial scale..</param>
-        /// <param name="start">The line start channel..</param>
-        /// <param name="texturePath">The texture path..</param>
-        /// <param name="thickness">The line thickness channel..</param>
-        /// <param name="vertices">The mesh vertices..</param>
-        public Object2dConfigureRequest(bool? additive = default, Vector2 anchor = default, List<double> bitmapSize = default, Color4 color = default, double? commandSplitThreshold = default, bool? dofDisabled = default, int? dofLevel = default, Channel2d end = default, bool? exclude = default, List<MeshFace> faces = default, bool? flipH = default, bool? flipV = default, OsbLayer? layer = default, bool? lodDisabled = default, int? lodLevel = default, Dictionary<string, string> materials = default, string name = default, Object2d varObject = default, double? opacity = default, OsbOrigin? origin = default, List<Channel2d> points = default, Vector2 position = default, double? rotation = default, Vector2 scale = default, Channel2d start = default, string texturePath = default, Channel2d thickness = default, List<Vector2> vertices = default)
+        public Object2dConfigureRequest(double? commandSplitThreshold = default, bool? dofDisabled = default, int? dofLevel = default, bool? exclude = default, OsbLayer? layer = default, bool? lodDisabled = default, int? lodLevel = default, string name = default, Object2d varObject = default)
         {
-            this.Additive = additive;
-            this.Anchor = anchor;
-            this.BitmapSize = bitmapSize;
-            this.Color = color;
             this.CommandSplitThreshold = commandSplitThreshold;
             this.DofDisabled = dofDisabled;
             this.DofLevel = dofLevel;
-            this.End = end;
             this.Exclude = exclude;
-            this.Faces = faces;
-            this.FlipH = flipH;
-            this.FlipV = flipV;
             this.Layer = layer;
             this.LodDisabled = lodDisabled;
             this.LodLevel = lodLevel;
-            this.Materials = materials;
             this.Name = name;
             this.Object = varObject;
-            this.Opacity = opacity;
-            this.Origin = origin;
-            this.Points = points;
-            this.Position = position;
-            this.Rotation = rotation;
-            this.Scale = scale;
-            this.Start = start;
-            this.TexturePath = texturePath;
-            this.Thickness = thickness;
-            this.Vertices = vertices;
         }
-
-        /// <summary>
-        /// Whether the sprite starts additive.
-        /// </summary>
-        /// <value>Whether the sprite starts additive.</value>
-        [DataMember(Name = "additive", EmitDefaultValue = true)]
-        public bool? Additive { get; set; }
-
-        /// <summary>
-        /// The initial anchor offset.
-        /// </summary>
-        /// <value>The initial anchor offset.</value>
-        [DataMember(Name = "anchor", EmitDefaultValue = true)]
-        public Vector2 Anchor { get; set; }
-
-        /// <summary>
-        /// The texture size used for scale conversion.
-        /// </summary>
-        /// <value>The texture size used for scale conversion.</value>
-        [DataMember(Name = "bitmapSize", EmitDefaultValue = true)]
-        public List<double> BitmapSize { get; set; }
-
-        /// <summary>
-        /// The initial tint color.
-        /// </summary>
-        /// <value>The initial tint color.</value>
-        [DataMember(Name = "color", EmitDefaultValue = true)]
-        public Color4 Color { get; set; }
 
         /// <summary>
         /// The command split threshold for &#x60;.osb&#x60; export.
@@ -161,39 +88,11 @@ namespace tochiRes.osbTK.Model
         public int? DofLevel { get; set; }
 
         /// <summary>
-        /// The line end channel.
-        /// </summary>
-        /// <value>The line end channel.</value>
-        [DataMember(Name = "end", EmitDefaultValue = true)]
-        public Channel2d End { get; set; }
-
-        /// <summary>
         /// Whether the object is excluded from output.
         /// </summary>
         /// <value>Whether the object is excluded from output.</value>
         [DataMember(Name = "exclude", EmitDefaultValue = true)]
         public bool? Exclude { get; set; }
-
-        /// <summary>
-        /// The mesh faces.
-        /// </summary>
-        /// <value>The mesh faces.</value>
-        [DataMember(Name = "faces", EmitDefaultValue = false)]
-        public List<MeshFace> Faces { get; set; }
-
-        /// <summary>
-        /// Whether the object starts horizontally flipped.
-        /// </summary>
-        /// <value>Whether the object starts horizontally flipped.</value>
-        [DataMember(Name = "flipH", EmitDefaultValue = true)]
-        public bool? FlipH { get; set; }
-
-        /// <summary>
-        /// Whether the object starts vertically flipped.
-        /// </summary>
-        /// <value>Whether the object starts vertically flipped.</value>
-        [DataMember(Name = "flipV", EmitDefaultValue = true)]
-        public bool? FlipV { get; set; }
 
         /// <summary>
         /// Whether level-of-detail processing is disabled.
@@ -210,13 +109,6 @@ namespace tochiRes.osbTK.Model
         public int? LodLevel { get; set; }
 
         /// <summary>
-        /// Material name to sprite path.
-        /// </summary>
-        /// <value>Material name to sprite path.</value>
-        [DataMember(Name = "materials", EmitDefaultValue = false)]
-        public Dictionary<string, string> Materials { get; set; }
-
-        /// <summary>
         /// A label for debugging.
         /// </summary>
         /// <value>A label for debugging.</value>
@@ -231,69 +123,6 @@ namespace tochiRes.osbTK.Model
         public Object2d Object { get; set; }
 
         /// <summary>
-        /// The initial opacity in &#x60;0..&#x3D;1&#x60;.
-        /// </summary>
-        /// <value>The initial opacity in &#x60;0..&#x3D;1&#x60;.</value>
-        [DataMember(Name = "opacity", EmitDefaultValue = true)]
-        public double? Opacity { get; set; }
-
-        /// <summary>
-        /// The triangle point channels.
-        /// </summary>
-        /// <value>The triangle point channels.</value>
-        [DataMember(Name = "points", EmitDefaultValue = false)]
-        public List<Channel2d> Points { get; set; }
-
-        /// <summary>
-        /// The initial position.
-        /// </summary>
-        /// <value>The initial position.</value>
-        [DataMember(Name = "position", EmitDefaultValue = true)]
-        public Vector2 Position { get; set; }
-
-        /// <summary>
-        /// The initial rotation in radians.
-        /// </summary>
-        /// <value>The initial rotation in radians.</value>
-        [DataMember(Name = "rotation", EmitDefaultValue = true)]
-        public double? Rotation { get; set; }
-
-        /// <summary>
-        /// The initial scale.
-        /// </summary>
-        /// <value>The initial scale.</value>
-        [DataMember(Name = "scale", EmitDefaultValue = true)]
-        public Vector2 Scale { get; set; }
-
-        /// <summary>
-        /// The line start channel.
-        /// </summary>
-        /// <value>The line start channel.</value>
-        [DataMember(Name = "start", EmitDefaultValue = true)]
-        public Channel2d Start { get; set; }
-
-        /// <summary>
-        /// The texture path.
-        /// </summary>
-        /// <value>The texture path.</value>
-        [DataMember(Name = "texturePath", EmitDefaultValue = true)]
-        public string TexturePath { get; set; }
-
-        /// <summary>
-        /// The line thickness channel.
-        /// </summary>
-        /// <value>The line thickness channel.</value>
-        [DataMember(Name = "thickness", EmitDefaultValue = true)]
-        public Channel2d Thickness { get; set; }
-
-        /// <summary>
-        /// The mesh vertices.
-        /// </summary>
-        /// <value>The mesh vertices.</value>
-        [DataMember(Name = "vertices", EmitDefaultValue = false)]
-        public List<Vector2> Vertices { get; set; }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -301,34 +130,15 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Object2dConfigureRequest {\n");
-            sb.Append("  Additive: ").Append(Additive).Append("\n");
-            sb.Append("  Anchor: ").Append(Anchor).Append("\n");
-            sb.Append("  BitmapSize: ").Append(BitmapSize).Append("\n");
-            sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  CommandSplitThreshold: ").Append(CommandSplitThreshold).Append("\n");
             sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
             sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
-            sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
-            sb.Append("  Faces: ").Append(Faces).Append("\n");
-            sb.Append("  FlipH: ").Append(FlipH).Append("\n");
-            sb.Append("  FlipV: ").Append(FlipV).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");
             sb.Append("  LodLevel: ").Append(LodLevel).Append("\n");
-            sb.Append("  Materials: ").Append(Materials).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Object: ").Append(Object).Append("\n");
-            sb.Append("  Opacity: ").Append(Opacity).Append("\n");
-            sb.Append("  Origin: ").Append(Origin).Append("\n");
-            sb.Append("  Points: ").Append(Points).Append("\n");
-            sb.Append("  Position: ").Append(Position).Append("\n");
-            sb.Append("  Rotation: ").Append(Rotation).Append("\n");
-            sb.Append("  Scale: ").Append(Scale).Append("\n");
-            sb.Append("  Start: ").Append(Start).Append("\n");
-            sb.Append("  TexturePath: ").Append(TexturePath).Append("\n");
-            sb.Append("  Thickness: ").Append(Thickness).Append("\n");
-            sb.Append("  Vertices: ").Append(Vertices).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

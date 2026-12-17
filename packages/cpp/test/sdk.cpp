@@ -118,7 +118,7 @@ int main() {
     }
     osbtk::sdk::Json baked = scene3d.generate(
         "{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"options\":{\"endTime\":0}}");
-    if (baked.find("sprites") == nullptr || baked.at("sprites").array().size() != 1) {
+    if (baked.find("layers") == nullptr || baked.at("layers").array().empty()) {
         return fail("scene3d generate sprites");
     }
 
@@ -240,7 +240,7 @@ int main() {
 
     osbtk::sdk::Layer layer = effect.get_layer("Foreground");
     osbtk::sdk::Sprite sprite = layer.create_sprite("sb/dot.png");
-    sprite.move("None", 0.0, 1000.0, {0.0, 0.0}, {100.0, 0.0})
+    sprite.move(osbtk::sdk::OsbEasing::None, 0.0, 1000.0, {0.0, 0.0}, {100.0, 0.0})
         .start_loop_group(1000.0, 2.0)
         .fade(0.0, 100.0, 0.0, 1.0)
         .fade(200.0, 1.0)
@@ -255,12 +255,12 @@ int main() {
     if (cubic_sprite.opacity_at(250.0) >= 0.05) {
         return fail("amplified cubic opacity");
     }
-    if (cubic_sprite.position_at(250.0).x <= 0.1 || cubic_sprite.position_at(250.0).x >= 0.16) {
+    if (cubic_sprite.position_at(250.0).x <= 0.04 || cubic_sprite.position_at(250.0).x >= 0.05) {
         return fail("inline cubic position");
     }
 
     osbtk::sdk::Sprite anchored = effect.get_layer("Anchor").create_sprite("sb/dot.png");
-    anchored.anchor("None", 0.0, 1000.0, {0.0, 0.0}, {100.0, 50.0});
+    anchored.anchor(osbtk::sdk::OsbEasing::None, 0.0, 1000.0, {0.0, 0.0}, {100.0, 50.0});
     if (std::abs(anchored.anchor_at(500.0).x - 50.0) > 0.1 ||
         std::abs(anchored.anchor_at(500.0).y - 25.0) > 0.1) {
         return fail("sprite anchor");

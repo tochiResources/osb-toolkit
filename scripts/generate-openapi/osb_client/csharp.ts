@@ -244,85 +244,84 @@ function csharpSpriteExtras(typeName = 'Sprite'): string {
   const scalar = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with scalar start/end values.`);
     const k = kindEnum(kind);
-    return `${d}    public ${typeName} ${name}(Easing easing, double startTime, double endTime, double start, double end)
+    return `${d}    public ${typeName} ${name}(Model.EasingValue easing, double startTime, double endTime, double start, double end)
     {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end) });
-        return this;
-    }
-
-${d}    public ${typeName} ${name}(double startTime, double endTime, double start, double end) =>
-        ${name}(Easing.None, startTime, endTime, start, end);
-
-${d}    public ${typeName} ${name}(double time, double value) =>
-        ${name}(Easing.None, time, time, value, value);
-
-${d}    public ${typeName} ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end)
-    {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end), CubicBezier = easing });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, Easing = easing, StartTime = startTime, EndTime = endTime, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end) });
         return this;
     }
 
 ${d}    public ${typeName} ${name}(double[] easing, double startTime, double endTime, double start, double end) =>
-        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);`;
+        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+${d}    public ${typeName} ${name}(double startTime, double endTime, double start, double end) =>
+        ${name}(Model.OsbEasing.None, startTime, endTime, start, end);
+
+${d}    public ${typeName} ${name}(double time, double value) =>
+        ${name}(Model.OsbEasing.None, time, time, value, value);`;
   };
   const vector = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
     const k = kindEnum(kind);
-    return `${d}    public ${typeName} ${name}(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
+    return `${d}    public ${typeName} ${name}(Model.EasingValue easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end) });
-        return this;
-    }
-
-${d}    public ${typeName} ${name}(double startTime, double endTime, Vector2 start, Vector2 end) =>
-        ${name}(Easing.None, startTime, endTime, start, end);
-
-${d}    public ${typeName} ${name}(double time, Vector2 value) =>
-        ${name}(Easing.None, time, time, value, value);
-
-${d}    public ${typeName} ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
-    {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end), CubicBezier = easing });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, Easing = easing, StartTime = startTime, EndTime = endTime, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end) });
         return this;
     }
 
 ${d}    public ${typeName} ${name}(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
-        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);`;
+        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+${d}    public ${typeName} ${name}(double startTime, double endTime, Vector2 start, Vector2 end) =>
+        ${name}(Model.OsbEasing.None, startTime, endTime, start, end);
+
+${d}    public ${typeName} ${name}(double time, Vector2 value) =>
+        ${name}(Model.OsbEasing.None, time, time, value, value);`;
   };
   const color = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
     const k = kindEnum(kind);
-    return `${d}    public ${typeName} ${name}(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
+    return `${d}    public ${typeName} ${name}(Model.EasingValue easing, double startTime, double endTime, Color4 start, Color4 end)
     {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end) });
-        return this;
-    }
-
-${d}    public ${typeName} ${name}(double startTime, double endTime, Color4 start, Color4 end) =>
-        ${name}(Easing.None, startTime, endTime, start, end);
-
-${d}    public ${typeName} ${name}(double time, Color4 value) =>
-        ${name}(Easing.None, time, time, value, value);
-
-${d}    public ${typeName} ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end)
-    {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end), CubicBezier = easing });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, Easing = easing, StartTime = startTime, EndTime = endTime, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end) });
         return this;
     }
 
 ${d}    public ${typeName} ${name}(double[] easing, double startTime, double endTime, Color4 start, Color4 end) =>
-        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);`;
+        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+${d}    public ${typeName} ${name}(double startTime, double endTime, Color4 start, Color4 end) =>
+        ${name}(Model.OsbEasing.None, startTime, endTime, start, end);
+
+${d}    public ${typeName} ${name}(double time, Color4 value) =>
+        ${name}(Model.OsbEasing.None, time, time, value, value);`;
   };
   const parameter = (name: string, parameter: string) => {
     const d = doc(`Adds a \`${parameter}\` parameter command.`);
     return `${d}    public ${typeName} ${name}(double startTime, double endTime)
     {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = ParameterType.${parameter} });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.Parameter, Easing = Model.OsbEasing.None, StartTime = startTime, EndTime = endTime, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = ParameterType.${parameter} });
         return this;
     }
 
 ${d}    public ${typeName} ${name}(double time) =>
         ${name}(time, time);`;
+  };
+  const axisCommand = (name: string, kind: string, axis: 'x' | 'y', other: number) => {
+    const d = doc(`Adds a \`${kind}\` command on the ${axis.toUpperCase()} axis.`);
+    const point = (value: string) =>
+      `new Vector2(${axis === 'x' ? value : String(other)}, ${axis === 'y' ? value : String(other)})`;
+    const k = kindEnum(kind);
+    return `${d}    public ${typeName} ${name}(Model.EasingValue easing, double startTime, double endTime, double start, double end)
+    {
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, Easing = easing, StartTime = startTime, EndTime = endTime, Start = Model.CommandValue.FromVector2(${point('start')}), End = Model.CommandValue.FromVector2(${point('end')}) });
+        return this;
+    }
+
+${d}    public ${typeName} ${name}(double startTime, double endTime, double start, double end) =>
+        ${name}(Model.OsbEasing.None, startTime, endTime, start, end);
+
+${d}    public ${typeName} ${name}(double time, double value) =>
+        ${name}(Model.OsbEasing.None, time, time, value, value);`;
   };
   const getter = (signature: string, summary: string, body: string) =>
     `${doc(summary)}    public ${signature} => ${body};`;
@@ -330,24 +329,25 @@ ${d}    public ${typeName} ${name}(double time) =>
     scalar('MoveX', 'moveX'),
     scalar('MoveY', 'moveY'),
     scalar('Scale', 'scale'),
+    scalar('ScaleX', 'scale'),
+    scalar('ScaleY', 'scale'),
     scalar('Rotate', 'rotate'),
+    scalar('RotateX', 'rotate'),
+    scalar('RotateY', 'rotate'),
     scalar('Fade', 'fade'),
     vector('Move', 'move'),
     vector('ScaleVec', 'scaleVec'),
+    axisCommand('AnchorX', 'anchor', 'x', 0),
+    axisCommand('AnchorY', 'anchor', 'y', 0),
     vector('Anchor', 'anchor'),
     color('Color', 'color'),
     color('ColorHsb', 'colorHsb'),
     parameter('Additive', 'Additive'),
     parameter('FlipH', 'FlipHorizontal'),
     parameter('FlipV', 'FlipVertical'),
-    `${doc('Adds a parameter command with an explicit parameter kind.')}    public ${typeName} Parameter(Easing easing, double startTime, double endTime, ParameterType parameter)
+    `${doc('Adds a parameter command with an explicit parameter kind.')}    public ${typeName} Parameter(Model.EasingValue easing, double startTime, double endTime, ParameterType parameter)
     {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = parameter });
-        return this;
-    }`,
-    `${doc('Adds a parameter command with a cubic-bezier easing.')}    public ${typeName} Parameter(Model.CubicBezierEasing easing, double startTime, double endTime, ParameterType parameter)
-    {
-        Command(new CommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = parameter, CubicBezier = easing });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.Parameter, Easing = easing, StartTime = startTime, EndTime = endTime, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = parameter });
         return this;
     }
 
@@ -357,7 +357,7 @@ ${d}    public ${typeName} ${name}(double time) =>
     private static Model.CubicBezierEasing CubicBezierEasingFromPoints(double[] points)
     {
         if (points.Length != 4) throw new ArgumentException("Cubic-bezier easing needs four control points", nameof(points));
-        return new Model.CubicBezierEasing { X1 = points[0], Y1 = points[1], X2 = points[2], Y2 = points[3] };
+        return new Model.CubicBezierEasing(points[0], points[1], points[2], points[3]);
     }`,
     getter(
       'Model.Vector2 PositionAt(double time)',
@@ -365,12 +365,42 @@ ${d}    public ${typeName} ${name}(double time) =>
       'StateAt(time).Position'
     ),
     getter(
+      'double PositionXAt(double time)',
+      'The sprite X position at `time`.',
+      'StateAt(time).Position.X'
+    ),
+    getter(
+      'double PositionYAt(double time)',
+      'The sprite Y position at `time`.',
+      'StateAt(time).Position.Y'
+    ),
+    getter(
       'Model.Vector2 ScaleAt(double time)',
       'The sprite scale at `time`.',
       'StateAt(time).Scale'
     ),
     getter(
+      'double ScaleXAt(double time)',
+      'The sprite X scale at `time`.',
+      'StateAt(time).Scale.X'
+    ),
+    getter(
+      'double ScaleYAt(double time)',
+      'The sprite Y scale at `time`.',
+      'StateAt(time).Scale.Y'
+    ),
+    getter(
       'double RotationAt(double time)',
+      'The sprite rotation at `time` in radians.',
+      'StateAt(time).Rotation'
+    ),
+    getter(
+      'double RotationXAt(double time)',
+      'The sprite rotation at `time` in radians.',
+      'StateAt(time).Rotation'
+    ),
+    getter(
+      'double RotationYAt(double time)',
       'The sprite rotation at `time` in radians.',
       'StateAt(time).Rotation'
     ),
@@ -388,6 +418,16 @@ ${d}    public ${typeName} ${name}(double time) =>
       'Model.Vector2 AnchorAt(double time)',
       'The sprite origin anchor offset at `time`.',
       'StateAt(time).Anchor'
+    ),
+    getter(
+      'double AnchorXAt(double time)',
+      'The sprite X anchor offset at `time`.',
+      'StateAt(time).Anchor.X'
+    ),
+    getter(
+      'double AnchorYAt(double time)',
+      'The sprite Y anchor offset at `time`.',
+      'StateAt(time).Anchor.Y'
     ),
     getter(
       `${typeName} SetAnchor(Model.Vector2 anchor)`,
@@ -544,7 +584,7 @@ function csharpConstantLiteral(constant: TagConstant): string {
   if (constant.kind === 'box2') {
     const min = constant.value.min;
     const max = constant.value.max;
-    return `new Model.Box2(new Model.Vector2(${max.x}, ${max.y}), new Model.Vector2(${min.x}, ${min.y}))`;
+    return `new Model.Box2(new Model.Vector2(${min.x}, ${min.y}), new Model.Vector2(${max.x}, ${max.y}))`;
   }
   return String(constant.value);
 }

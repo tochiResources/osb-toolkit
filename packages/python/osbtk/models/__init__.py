@@ -294,10 +294,12 @@ from osbtk.models.api.parsing.parse_obj_request import ParseObjRequest
 from osbtk.models.api.parsing.parse_osb_result import ParseOsbResult
 from osbtk.models.api.procedural.sprite_generate_request import SpriteGenerateRequest
 from osbtk.models.api.procedural.sprite_manifest_result import SpriteManifestResult
+from osbtk.models.api.scene.camera2d_configure_request import Camera2dConfigureRequest
 from osbtk.models.api.scene.camera2d_distance_request import Camera2dDistanceRequest
 from osbtk.models.api.scene.camera2d_request import Camera2dRequest
 from osbtk.models.api.scene.camera2d_state_request import Camera2dStateRequest
 from osbtk.models.api.scene.camera2d_time_request import Camera2dTimeRequest
+from osbtk.models.api.scene.camera3d_configure_request import Camera3dConfigureRequest
 from osbtk.models.api.scene.camera3d_create_request import Camera3dCreateRequest
 from osbtk.models.api.scene.camera3d_distance_request import Camera3dDistanceRequest
 from osbtk.models.api.scene.camera3d_linearize_z_request import Camera3dLinearizeZRequest
@@ -317,6 +319,7 @@ from osbtk.models.api.scene.scene_target_request import SceneTargetRequest
 from osbtk.models.api.scene.scene2d_add_child_request import Scene2dAddChildRequest
 from osbtk.models.api.scene.scene2d_add_children_request import Scene2dAddChildrenRequest
 from osbtk.models.api.scene.scene2d_add_timeline_request import Scene2dAddTimelineRequest
+from osbtk.models.api.scene.scene2d_configure_request import Scene2dConfigureRequest
 from osbtk.models.api.scene.scene2d_create_node_request import Scene2dCreateNodeRequest
 from osbtk.models.api.scene.scene2d_generate_request import Scene2dGenerateRequest
 from osbtk.models.api.scene.scene2d_request import Scene2dRequest
@@ -326,6 +329,7 @@ from osbtk.models.api.scene.scene2d_time_range_result import Scene2dTimeRangeRes
 from osbtk.models.api.scene.scene3d_add_child_request import Scene3dAddChildRequest
 from osbtk.models.api.scene.scene3d_add_children_request import Scene3dAddChildrenRequest
 from osbtk.models.api.scene.scene3d_add_timeline_request import Scene3dAddTimelineRequest
+from osbtk.models.api.scene.scene3d_configure_request import Scene3dConfigureRequest
 from osbtk.models.api.scene.scene3d_generate_request import Scene3dGenerateRequest
 from osbtk.models.api.scene.scene3d_request import Scene3dRequest
 from osbtk.models.api.scene.scene3d_state_request import Scene3dStateRequest
@@ -341,6 +345,8 @@ from osbtk.models.api.scene.world_generate_request import WorldGenerateRequest
 from osbtk.models.api.scene.world_request import WorldRequest
 from osbtk.models.api.scene.world_space_result import WorldSpaceResult
 from osbtk.models.api.scene.world_time_request import WorldTimeRequest
+from osbtk.models.api.storyboard.animation2d_configure_request import Animation2dConfigureRequest
+from osbtk.models.api.storyboard.animation3d_configure_request import Animation3dConfigureRequest
 from osbtk.models.api.storyboard.create_animation_request import CreateAnimationRequest
 from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
 from osbtk.models.api.storyboard.create_sprite_request import CreateSpriteRequest
@@ -370,13 +376,17 @@ from osbtk.models.api.storyboard.group_reverse_depth_request import GroupReverse
 from osbtk.models.api.storyboard.group_time_request import GroupTimeRequest
 from osbtk.models.api.storyboard.handle_request import HandleRequest
 from osbtk.models.api.storyboard.layer_handle_request import LayerHandleRequest
+from osbtk.models.api.storyboard.line2d_configure_request import Line2dConfigureRequest
 from osbtk.models.api.storyboard.line2d_create_request import Line2dCreateRequest
+from osbtk.models.api.storyboard.line3d_configure_request import Line3dConfigureRequest
 from osbtk.models.api.storyboard.line3d_create_request import Line3dCreateRequest
 from osbtk.models.api.storyboard.line3d_ex_create_request import Line3dExCreateRequest
 from osbtk.models.api.storyboard.mesh_faces_result import MeshFacesResult
 from osbtk.models.api.storyboard.mesh_materials_result import MeshMaterialsResult
+from osbtk.models.api.storyboard.mesh2d_configure_request import Mesh2dConfigureRequest
 from osbtk.models.api.storyboard.mesh2d_create_request import Mesh2dCreateRequest
 from osbtk.models.api.storyboard.mesh2d_rotation_flip_request import Mesh2dRotationFlipRequest
+from osbtk.models.api.storyboard.mesh3d_configure_request import Mesh3dConfigureRequest
 from osbtk.models.api.storyboard.mesh3d_create_request import Mesh3dCreateRequest
 from osbtk.models.api.storyboard.mesh3d_rotation_flip_request import Mesh3dRotationFlipRequest
 from osbtk.models.api.storyboard.node2d_add_child_request import Node2dAddChildRequest
@@ -384,6 +394,7 @@ from osbtk.models.api.storyboard.node2d_add_children_request import Node2dAddChi
 from osbtk.models.api.storyboard.node2d_bounds_request import Node2dBoundsRequest
 from osbtk.models.api.storyboard.node2d_clear_request import Node2dClearRequest
 from osbtk.models.api.storyboard.node2d_command_request import Node2dCommandRequest
+from osbtk.models.api.storyboard.node2d_configure_request import Node2dConfigureRequest
 from osbtk.models.api.storyboard.node2d_create_request import Node2dCreateRequest
 from osbtk.models.api.storyboard.node2d_loop_request import Node2dLoopRequest
 from osbtk.models.api.storyboard.node2d_name_request import Node2dNameRequest
@@ -399,6 +410,7 @@ from osbtk.models.api.storyboard.node3d_add_children_request import Node3dAddChi
 from osbtk.models.api.storyboard.node3d_bounds_request import Node3dBoundsRequest
 from osbtk.models.api.storyboard.node3d_clear_request import Node3dClearRequest
 from osbtk.models.api.storyboard.node3d_command_request import Node3dCommandRequest
+from osbtk.models.api.storyboard.node3d_configure_request import Node3dConfigureRequest
 from osbtk.models.api.storyboard.node3d_create_request import Node3dCreateRequest
 from osbtk.models.api.storyboard.node3d_loop_request import Node3dLoopRequest
 from osbtk.models.api.storyboard.node3d_name_request import Node3dNameRequest
@@ -456,12 +468,16 @@ from osbtk.models.api.storyboard.sprite_initial_state_request import SpriteIniti
 from osbtk.models.api.storyboard.sprite_name_request import SpriteNameRequest
 from osbtk.models.api.storyboard.sprite_time_request import SpriteTimeRequest
 from osbtk.models.api.storyboard.sprite_write_osb_request import SpriteWriteOsbRequest
+from osbtk.models.api.storyboard.sprite2d_configure_request import Sprite2dConfigureRequest
 from osbtk.models.api.storyboard.sprite2d_create_request import Sprite2dCreateRequest
+from osbtk.models.api.storyboard.sprite3d_configure_request import Sprite3dConfigureRequest
 from osbtk.models.api.storyboard.sprite3d_create_request import Sprite3dCreateRequest
 from osbtk.models.api.storyboard.sprites_result import SpritesResult
 from osbtk.models.api.storyboard.start_loop_group_request import StartLoopGroupRequest
 from osbtk.models.api.storyboard.start_trigger_group_request import StartTriggerGroupRequest
+from osbtk.models.api.storyboard.triangle2d_configure_request import Triangle2dConfigureRequest
 from osbtk.models.api.storyboard.triangle2d_create_request import Triangle2dCreateRequest
+from osbtk.models.api.storyboard.triangle3d_configure_request import Triangle3dConfigureRequest
 from osbtk.models.api.storyboard.triangle3d_create_request import Triangle3dCreateRequest
 from osbtk.models.api.storyboarding.origin_get_origin_vector_request import OriginGetOriginVectorRequest
 from osbtk.models.api.storyboarding.origin_in_screen_bounds_request import OriginInScreenBoundsRequest
@@ -554,6 +570,8 @@ from osbtk.models.diagnostics.diagnostic_severity import DiagnosticSeverity
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_segment import EasingSegment
+from osbtk.models.easing.easing_value import EasingValue
+from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.image.atlas_frame import AtlasFrame
 from osbtk.models.image.bitmap_info import BitmapInfo
 from osbtk.models.image.image_bevel import ImageBevel

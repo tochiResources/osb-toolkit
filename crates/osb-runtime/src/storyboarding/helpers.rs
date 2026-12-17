@@ -10,7 +10,7 @@
 
 use crate::animations::keyframes::{Channel, FlattenMode};
 use crate::animations::timeline::Timeline;
-use crate::animations::{Easing, KeyframedValue};
+use crate::animations::{KeyframedValue, OsbEasing};
 use crate::context::Rng;
 use crate::math::{Color4, Vec2};
 
@@ -82,6 +82,7 @@ pub fn reverse_commands(commands: &[KindedCommand], start: f64, end: f64) -> Vec
                     start_time: start + end - command.end_time,
                     end_time: start + end - command.start_time,
                     easing: command.easing,
+                    easing_intensity: command.easing_intensity,
                     cubic_bezier: command.cubic_bezier,
                     start_value: command.end_value,
                     end_value: command.start_value,
@@ -108,7 +109,8 @@ pub fn split_commands(commands: &[KindedCommand], at: f64) -> Vec<KindedCommand>
                 Command {
                     start_time: command.start_time,
                     end_time: at,
-                    easing: Easing::None,
+                    easing: OsbEasing::None,
+                    easing_intensity: 1.0,
                     cubic_bezier: None,
                     start_value: command.start_value,
                     end_value: mid,
@@ -119,7 +121,8 @@ pub fn split_commands(commands: &[KindedCommand], at: f64) -> Vec<KindedCommand>
                 Command {
                     start_time: at,
                     end_time: command.end_time,
-                    easing: Easing::None,
+                    easing: OsbEasing::None,
+                    easing_intensity: 1.0,
                     cubic_bezier: None,
                     start_value: mid,
                     end_value: command.end_value,
@@ -176,7 +179,8 @@ pub fn flatten_commands(
         Command {
             start_time: start,
             end_time: end,
-            easing: Easing::None,
+            easing: OsbEasing::None,
+            easing_intensity: 1.0,
             cubic_bezier: None,
             start_value: constant_value,
             end_value: constant_value,
@@ -366,9 +370,9 @@ pub fn transform_command_values(
 /// colors, and the scalar kinds (`MoveX`/`MoveY`/`Scale`/`Rotate`/`Fade`/
 /// `Parameter`) are one-component channels.
 pub fn command_channel(commands: &[KindedCommand], kind: CommandType) -> Option<Channel> {
-    let mut scalars: Vec<(f64, f64, Easing)> = Vec::new();
-    let mut vectors: Vec<(f64, Vec2, Easing)> = Vec::new();
-    let mut colors: Vec<(f64, Color4, Easing)> = Vec::new();
+    let mut scalars: Vec<(f64, f64, OsbEasing)> = Vec::new();
+    let mut vectors: Vec<(f64, Vec2, OsbEasing)> = Vec::new();
+    let mut colors: Vec<(f64, Color4, OsbEasing)> = Vec::new();
     let mut shape = ChannelShape::Scalar;
     let mut any = false;
     for (command_kind, command) in commands {
@@ -445,7 +449,7 @@ pub fn apply_command_channel(
     kind: CommandType,
     channel: &Channel,
 ) -> Vec<KindedCommand> {
-    apply_command_channel_with(commands, kind, channel, |_, _| Easing::None)
+    apply_command_channel_with(commands, kind, channel, |_, _| OsbEasing::None)
 }
 
 /// Bridges a command channel through a keyframe transform: extract `kind`'s
@@ -474,7 +478,7 @@ pub fn timeline_commands(timeline: &Timeline, kind: CommandType) -> Vec<KindedCo
 // --- easing-aware bridging and group/scene easing -------------------
 
 /// The per-command easings of `kind`, in command order.
-pub fn command_easings(commands: &[KindedCommand], kind: CommandType) -> Vec<Easing> {
+pub fn command_easings(commands: &[KindedCommand], kind: CommandType) -> Vec<OsbEasing> {
     commands
         .iter()
         .filter(|(command_kind, _)| *command_kind == kind)
@@ -484,27 +488,27 @@ pub fn command_easings(commands: &[KindedCommand], kind: CommandType) -> Vec<Eas
 
 /// Like [`apply_command_channel`], but re-attaches the **original easing** of the
 /// command whose interval contains each resolved segment, so a transform returns
-/// the same easing shape with resolved commands instead of `Easing::None`.
+/// the same easing shape with resolved commands instead of `OsbEasing::None`.
 pub fn apply_command_channel_eased(
     commands: &[KindedCommand],
     kind: CommandType,
     channel: &Channel,
-    easings: &[Easing],
+    easings: &[OsbEasing],
 ) -> Vec<KindedCommand> {
     let matching: Vec<&Command> = commands
         .iter()
         .filter(|(command_kind, _)| *command_kind == kind)
         .map(|(_, command)| command)
         .collect();
-    let easing_at = |time: f64| -> Easing {
+    let easing_at = |time: f64| -> OsbEasing {
         matching
             .iter()
             .find(|command| time >= command.start_time && time < command.end_time)
             .or_else(|| matching.last())
             .map(|command| command.easing)
-            .unwrap_or(Easing::None)
+            .unwrap_or(OsbEasing::None)
     };
-    let fallback = easings.first().copied().unwrap_or(Easing::None);
+    let fallback = easings.first().copied().unwrap_or(OsbEasing::None);
     apply_command_channel_with(commands, kind, channel, |time, index| {
         if matching.is_empty() || (index == 0 && channel.len() == 1) {
             fallback
@@ -515,7 +519,7 @@ pub fn apply_command_channel_eased(
 }
 
 /// Sets `easing` on every command (apply an easing to a whole group/scene).
-pub fn set_easing(commands: &[KindedCommand], easing: Easing) -> Vec<KindedCommand> {
+pub fn set_easing(commands: &[KindedCommand], easing: OsbEasing) -> Vec<KindedCommand> {
     commands
         .iter()
         .map(|(kind, command)| {
@@ -523,6 +527,7 @@ pub fn set_easing(commands: &[KindedCommand], easing: Easing) -> Vec<KindedComma
                 *kind,
                 Command {
                     easing,
+                    easing_intensity: 1.0,
                     cubic_bezier: None,
                     ..*command
                 },
@@ -536,7 +541,7 @@ pub fn set_easing(commands: &[KindedCommand], easing: Easing) -> Vec<KindedComma
 pub fn retime_easing(
     commands: &[KindedCommand],
     kind: CommandType,
-    easing: Easing,
+    easing: OsbEasing,
     samples: usize,
 ) -> Option<Vec<KindedCommand>> {
     let easings = command_easings(commands, kind);
@@ -570,7 +575,7 @@ fn apply_command_channel_with(
     commands: &[KindedCommand],
     kind: CommandType,
     channel: &Channel,
-    easing_for: impl Fn(f64, usize) -> Easing,
+    easing_for: impl Fn(f64, usize) -> OsbEasing,
 ) -> Vec<KindedCommand> {
     let mut range: Option<(f64, f64)> = None;
     for (command_kind, command) in commands {
@@ -623,8 +628,8 @@ fn apply_command_channel_with(
     // A channel key carries the easing of its outgoing segment; when it is linear
     // (`None`), the caller's `easing_for` fallback applies (e.g. a flattened
     // channel re-attaches the original command's easing).
-    let pick = |key_easing: Easing, time: f64, index: usize| {
-        if key_easing != Easing::None {
+    let pick = |key_easing: OsbEasing, time: f64, index: usize| {
+        if key_easing != OsbEasing::None {
             key_easing
         } else {
             easing_for(time, index)
@@ -640,6 +645,7 @@ fn apply_command_channel_with(
                     start_time: start,
                     end_time: end,
                     easing,
+                    easing_intensity: 1.0,
                     cubic_bezier: None,
                     start_value: value,
                     end_value: value,
@@ -657,6 +663,7 @@ fn apply_command_channel_with(
                     start_time: pair[0].0,
                     end_time: pair[1].0,
                     easing,
+                    easing_intensity: 1.0,
                     cubic_bezier: None,
                     start_value: coerce(pair[0].1, subtype),
                     end_value: coerce(pair[1].1, subtype),
@@ -668,7 +675,7 @@ fn apply_command_channel_with(
     out
 }
 
-fn channel_keys(channel: &Channel) -> Vec<(f64, CommandValue, Easing)> {
+fn channel_keys(channel: &Channel) -> Vec<(f64, CommandValue, OsbEasing)> {
     match channel {
         Channel::Scalar(kv) => kv
             .keyframes()
@@ -812,7 +819,7 @@ mod tests {
             Command::new(
                 start,
                 end,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Scalar(a),
                 CommandValue::Scalar(b),
             ),
@@ -829,7 +836,7 @@ mod tests {
                 Command::new(
                     0.0,
                     100.0,
-                    Easing::None,
+                    OsbEasing::None,
                     CommandValue::Vector2(Vec2::ZERO),
                     CommandValue::Vector2(Vec2::ONE),
                 ),
@@ -878,7 +885,7 @@ mod tests {
                 Command::new(
                     100.0,
                     200.0,
-                    Easing::None,
+                    OsbEasing::None,
                     CommandValue::Scalar(1.0),
                     CommandValue::Scalar(0.0),
                 ),
@@ -962,7 +969,7 @@ mod tests {
             Command::new(
                 start,
                 end,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Color(a),
                 CommandValue::Color(b),
             ),
@@ -996,7 +1003,7 @@ mod tests {
             Command::new(
                 0.0,
                 100.0,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Parameter(ParameterTypeValue::Additive(0.0)),
                 CommandValue::Parameter(ParameterTypeValue::Additive(1.0)),
             ),
@@ -1040,7 +1047,7 @@ mod tests {
             Command::new(
                 0.0,
                 100.0,
-                Easing::InQuad,
+                OsbEasing::InQuad,
                 CommandValue::Scalar(0.0),
                 CommandValue::Scalar(1.0),
             ),
@@ -1052,16 +1059,16 @@ mod tests {
                 .component(crate::animations::keyframes::Axis::X)
                 .unwrap()
                 .easing_at(50.0),
-            Easing::InQuad
+            OsbEasing::InQuad
         );
         // Writing the channel back preserves it.
         let rebuilt = apply_command_channel(&commands, CommandType::Fade, &channel);
-        assert_eq!(rebuilt[0].1.easing, Easing::InQuad);
+        assert_eq!(rebuilt[0].1.easing, OsbEasing::InQuad);
 
         // A value transform keeps the easing (no `apply_command_channel_eased` needed).
         let scaled = channel.scale(2.0);
         let rebuilt = apply_command_channel(&commands, CommandType::Fade, &scaled);
-        assert_eq!(rebuilt[0].1.easing, Easing::InQuad);
+        assert_eq!(rebuilt[0].1.easing, OsbEasing::InQuad);
         assert_eq!(rebuilt[0].1.end_value, CommandValue::Scalar(2.0));
     }
 }

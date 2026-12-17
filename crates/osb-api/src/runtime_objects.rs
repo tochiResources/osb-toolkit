@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::enums::{CubicBezierEasing, Easing, OsbLayer, OsbOrigin};
+use crate::enums::{EasingValue, OsbLayer, OsbOrigin};
 use crate::math::{Color4, Quaternion, Vector2, Vector3, Vector4};
 use crate::model::AnimationMeta;
 use crate::storyboarding2d::{Channel2d, Node2d, Node2dChild, Scene2d, TransformTimeline2d};
@@ -1256,7 +1256,7 @@ pub struct Object3dTimeRangeRequest {
 #[serde(rename_all = "camelCase")]
 pub struct Object2dConfigureRequest {
     /// The 2D object to update.
-    #[serde(default, alias = "node")]
+    #[serde(default)]
     pub object: Option<Object2d>,
     /// A label for debugging.
     #[serde(default)]
@@ -1264,9 +1264,57 @@ pub struct Object2dConfigureRequest {
     /// The osu! layer assignment.
     #[serde(default)]
     pub layer: Option<OsbLayer>,
-    /// The texture path.
+    /// Whether the object is excluded from output.
     #[serde(default)]
-    pub texture_path: Option<String>,
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+}
+
+/// Update a 2D node's state and flags.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dConfigureRequest {
+    /// The 2D object to update.
+    #[serde(default)]
+    pub object: Option<Object2d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
     /// The sprite anchor origin.
     #[serde(default)]
     pub origin: Option<OsbOrigin>,
@@ -1282,21 +1330,30 @@ pub struct Object2dConfigureRequest {
     /// The initial opacity in `0..=1`.
     #[serde(default)]
     pub opacity: Option<f64>,
-    /// The initial tint color.
-    #[serde(default)]
-    pub color: Option<Color4>,
     /// The initial anchor offset.
     #[serde(default)]
     pub anchor: Option<Vector2>,
-    /// Whether the sprite starts additive.
-    #[serde(default)]
-    pub additive: Option<bool>,
     /// Whether the object starts horizontally flipped.
     #[serde(default)]
     pub flip_h: Option<bool>,
     /// Whether the object starts vertically flipped.
     #[serde(default)]
     pub flip_v: Option<bool>,
+}
+
+/// Update a 2D sprite's state, flags and texture.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Sprite2dConfigureRequest {
+    /// The 2D object to update.
+    #[serde(default)]
+    pub object: Option<Object2d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
     /// Whether the object is excluded from output.
     #[serde(default)]
     pub exclude: Option<bool>,
@@ -1309,6 +1366,111 @@ pub struct Object2dConfigureRequest {
     /// The command split threshold for `.osb` export.
     #[serde(default)]
     pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The sprite anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector2>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector2>,
+    /// The initial rotation in radians.
+    #[serde(default)]
+    pub rotation: Option<f64>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The initial anchor offset.
+    #[serde(default)]
+    pub anchor: Option<Vector2>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(default)]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(default)]
+    pub flip_v: Option<bool>,
+    /// The sprite texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// Update a 2D line's state, flags and geometry.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Line2dConfigureRequest {
+    /// The 2D object to update.
+    #[serde(default)]
+    pub object: Option<Object2d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The sprite anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector2>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector2>,
+    /// The initial rotation in radians.
+    #[serde(default)]
+    pub rotation: Option<f64>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The initial anchor offset.
+    #[serde(default)]
+    pub anchor: Option<Vector2>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(default)]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(default)]
+    pub flip_v: Option<bool>,
+    /// The sprite texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
     /// The line start channel.
     #[serde(default)]
     pub start: Option<Channel2d>,
@@ -1318,12 +1480,153 @@ pub struct Object2dConfigureRequest {
     /// The line thickness channel.
     #[serde(default)]
     pub thickness: Option<Channel2d>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// Update a 2D triangle's state, flags and geometry.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Triangle2dConfigureRequest {
+    /// The 2D object to update.
+    #[serde(default)]
+    pub object: Option<Object2d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The sprite anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector2>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector2>,
+    /// The initial rotation in radians.
+    #[serde(default)]
+    pub rotation: Option<f64>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The initial anchor offset.
+    #[serde(default)]
+    pub anchor: Option<Vector2>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(default)]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(default)]
+    pub flip_v: Option<bool>,
+    /// The sprite texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
     /// The triangle point channels.
     #[serde(default)]
     pub points: Vec<Channel2d>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// Update a 2D mesh's state, flags and geometry.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Mesh2dConfigureRequest {
+    /// The 2D object to update.
+    #[serde(default)]
+    pub object: Option<Object2d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The sprite anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector2>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector2>,
+    /// The initial rotation in radians.
+    #[serde(default)]
+    pub rotation: Option<f64>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The initial anchor offset.
+    #[serde(default)]
+    pub anchor: Option<Vector2>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(default)]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(default)]
+    pub flip_v: Option<bool>,
+    /// The sprite texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
     /// The mesh vertices.
     #[serde(default)]
     pub vertices: Vec<Vector2>,
+    /// The mesh point channels.
+    #[serde(default)]
+    pub points: Vec<Channel2d>,
     /// The mesh faces.
     #[serde(default)]
     pub faces: Vec<MeshFace>,
@@ -1333,6 +1636,156 @@ pub struct Object2dConfigureRequest {
     /// The texture size used for scale conversion.
     #[serde(default)]
     pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// Update a 2D animation sprite's state, flags and texture.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Animation2dConfigureRequest {
+    /// The 2D object to update.
+    #[serde(default)]
+    pub object: Option<Object2d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The sprite anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector2>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector2>,
+    /// The initial rotation in radians.
+    #[serde(default)]
+    pub rotation: Option<f64>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The initial anchor offset.
+    #[serde(default)]
+    pub anchor: Option<Vector2>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(default)]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(default)]
+    pub flip_v: Option<bool>,
+    /// The sprite texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// Update a 2D camera node's state and flags.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera2dConfigureRequest {
+    /// The 2D object to update.
+    #[serde(default)]
+    pub object: Option<Object2d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The sprite anchor origin.
+    #[serde(default)]
+    pub origin: Option<OsbOrigin>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector2>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector2>,
+    /// The initial rotation in radians.
+    #[serde(default)]
+    pub rotation: Option<f64>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The initial anchor offset.
+    #[serde(default)]
+    pub anchor: Option<Vector2>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(default)]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(default)]
+    pub flip_v: Option<bool>,
+}
+
+/// Update a 2D scene's state and flags.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene2dConfigureRequest {
+    /// The 2D scene to update.
+    #[serde(default)]
+    pub scene: Option<Scene2d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
     /// The active depth-of-field level.
     #[serde(default)]
     pub dof_level: Option<usize>,
@@ -1346,7 +1799,7 @@ pub struct Object2dConfigureRequest {
 #[serde(rename_all = "camelCase")]
 pub struct Object3dConfigureRequest {
     /// The 3D object to update.
-    #[serde(default, alias = "node")]
+    #[serde(default)]
     pub object: Option<Object3d>,
     /// A label for debugging.
     #[serde(default)]
@@ -1354,6 +1807,57 @@ pub struct Object3dConfigureRequest {
     /// The osu! layer assignment.
     #[serde(default)]
     pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+}
+
+/// Update a 3D node's state and flags.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dConfigureRequest {
+    /// The 3D object to update.
+    #[serde(default)]
+    pub object: Option<Object3d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
     /// The texture path.
     #[serde(default)]
     pub texture_path: Option<String>,
@@ -1393,12 +1897,27 @@ pub struct Object3dConfigureRequest {
     /// The initial opacity in `0..=1`.
     #[serde(default)]
     pub opacity: Option<f64>,
-    /// The initial tint color.
+    /// The child ordering strategy.
     #[serde(default)]
-    pub color: Option<Color4>,
-    /// Whether the object starts additive.
+    pub sorter: Option<SorterType>,
+    /// The sort key used by index sorters.
     #[serde(default)]
-    pub additive: Option<bool>,
+    pub sort_index: Option<f64>,
+}
+
+/// Update a 3D sprite's state, flags and texture.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Sprite3dConfigureRequest {
+    /// The 3D object to update.
+    #[serde(default)]
+    pub object: Option<Object3d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
     /// Whether the object is excluded from output.
     #[serde(default)]
     pub exclude: Option<bool>,
@@ -1411,6 +1930,147 @@ pub struct Object3dConfigureRequest {
     /// The command split threshold for `.osb` export.
     #[serde(default)]
     pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector3>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector3>,
+    /// The initial rotation.
+    #[serde(default)]
+    pub rotation: Option<Vector3>,
+    /// The independent X rotation.
+    #[serde(default)]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(default)]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(default)]
+    pub rotation_z: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(default)]
+    pub orientation: Option<Vector4>,
+    /// The local pivot.
+    #[serde(default)]
+    pub pivot: Option<Vector3>,
+    /// The painter's-algorithm depth.
+    #[serde(default)]
+    pub z_depth: Option<f64>,
+    /// The object dimensions.
+    #[serde(default)]
+    pub dimensions: Option<Vector3>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The child ordering strategy.
+    #[serde(default)]
+    pub sorter: Option<SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(default)]
+    pub sort_index: Option<f64>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// Update a 3D line's state, flags and geometry.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Line3dConfigureRequest {
+    /// The 3D object to update.
+    #[serde(default)]
+    pub object: Option<Object3d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector3>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector3>,
+    /// The initial rotation.
+    #[serde(default)]
+    pub rotation: Option<Vector3>,
+    /// The independent X rotation.
+    #[serde(default)]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(default)]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(default)]
+    pub rotation_z: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(default)]
+    pub orientation: Option<Vector4>,
+    /// The local pivot.
+    #[serde(default)]
+    pub pivot: Option<Vector3>,
+    /// The painter's-algorithm depth.
+    #[serde(default)]
+    pub z_depth: Option<f64>,
+    /// The object dimensions.
+    #[serde(default)]
+    pub dimensions: Option<Vector3>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The child ordering strategy.
+    #[serde(default)]
+    pub sorter: Option<SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(default)]
+    pub sort_index: Option<f64>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
     /// The line start keyframes.
     #[serde(default)]
     pub start: Vec<Keyframe3>,
@@ -1420,12 +2080,216 @@ pub struct Object3dConfigureRequest {
     /// The line thickness keyframes.
     #[serde(default)]
     pub thickness: Vec<Keyframe1>,
+    /// Extended-line start thickness keyframes.
+    #[serde(default)]
+    pub start_thickness: Vec<Keyframe1>,
+    /// Extended-line end thickness keyframes.
+    #[serde(default)]
+    pub end_thickness: Vec<Keyframe1>,
+    /// The optional extended-line edge sprite.
+    #[serde(default)]
+    pub edge_sprite: Option<String>,
+    /// The optional extended-line cap sprite.
+    #[serde(default)]
+    pub cap_sprite: Option<String>,
+    /// Whether extended-line caps rotate with the line direction.
+    #[serde(default)]
+    pub oriented_caps: Option<bool>,
+    /// The extended-line edge overlap.
+    #[serde(default)]
+    pub edge_overlap: Option<f64>,
+    /// The extended-line cap overlap.
+    #[serde(default)]
+    pub cap_overlap: Option<f64>,
+    /// Whether the extended-line start cap is enabled.
+    #[serde(default)]
+    pub enable_start_cap: Option<bool>,
+    /// Whether the extended-line end cap is enabled.
+    #[serde(default)]
+    pub enable_end_cap: Option<bool>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// Update a 3D triangle's state, flags and geometry.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Triangle3dConfigureRequest {
+    /// The 3D object to update.
+    #[serde(default)]
+    pub object: Option<Object3d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector3>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector3>,
+    /// The initial rotation.
+    #[serde(default)]
+    pub rotation: Option<Vector3>,
+    /// The independent X rotation.
+    #[serde(default)]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(default)]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(default)]
+    pub rotation_z: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(default)]
+    pub orientation: Option<Vector4>,
+    /// The local pivot.
+    #[serde(default)]
+    pub pivot: Option<Vector3>,
+    /// The painter's-algorithm depth.
+    #[serde(default)]
+    pub z_depth: Option<f64>,
+    /// The object dimensions.
+    #[serde(default)]
+    pub dimensions: Option<Vector3>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The child ordering strategy.
+    #[serde(default)]
+    pub sorter: Option<SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(default)]
+    pub sort_index: Option<f64>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
     /// The triangle point channels.
     #[serde(default)]
     pub points: Vec<Vec<Keyframe3>>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// Update a 3D mesh's state, flags and geometry.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Mesh3dConfigureRequest {
+    /// The 3D object to update.
+    #[serde(default)]
+    pub object: Option<Object3d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector3>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector3>,
+    /// The initial rotation.
+    #[serde(default)]
+    pub rotation: Option<Vector3>,
+    /// The independent X rotation.
+    #[serde(default)]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(default)]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(default)]
+    pub rotation_z: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(default)]
+    pub orientation: Option<Vector4>,
+    /// The local pivot.
+    #[serde(default)]
+    pub pivot: Option<Vector3>,
+    /// The painter's-algorithm depth.
+    #[serde(default)]
+    pub z_depth: Option<f64>,
+    /// The object dimensions.
+    #[serde(default)]
+    pub dimensions: Option<Vector3>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The child ordering strategy.
+    #[serde(default)]
+    pub sorter: Option<SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(default)]
+    pub sort_index: Option<f64>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
     /// The mesh vertices.
     #[serde(default)]
     pub vertices: Vec<Vector3>,
+    /// The mesh point channels.
+    #[serde(default)]
+    pub points: Vec<Vec<Keyframe3>>,
     /// The mesh faces.
     #[serde(default)]
     pub faces: Vec<MeshFace>,
@@ -1435,6 +2299,195 @@ pub struct Object3dConfigureRequest {
     /// The texture size used for scale conversion.
     #[serde(default)]
     pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// Update a 3D animation sprite's state, flags and texture.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Animation3dConfigureRequest {
+    /// The 3D object to update.
+    #[serde(default)]
+    pub object: Option<Object3d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector3>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector3>,
+    /// The initial rotation.
+    #[serde(default)]
+    pub rotation: Option<Vector3>,
+    /// The independent X rotation.
+    #[serde(default)]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(default)]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(default)]
+    pub rotation_z: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(default)]
+    pub orientation: Option<Vector4>,
+    /// The local pivot.
+    #[serde(default)]
+    pub pivot: Option<Vector3>,
+    /// The painter's-algorithm depth.
+    #[serde(default)]
+    pub z_depth: Option<f64>,
+    /// The object dimensions.
+    #[serde(default)]
+    pub dimensions: Option<Vector3>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The child ordering strategy.
+    #[serde(default)]
+    pub sorter: Option<SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(default)]
+    pub sort_index: Option<f64>,
+    /// The initial tint color.
+    #[serde(default)]
+    pub color: Option<Color4>,
+    /// Whether the sprite starts additive.
+    #[serde(default)]
+    pub additive: Option<bool>,
+}
+
+/// Update a 3D camera node's state and flags.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera3dConfigureRequest {
+    /// The 3D object to update.
+    #[serde(default)]
+    pub object: Option<Object3d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
+    /// The active depth-of-field level.
+    #[serde(default)]
+    pub dof_level: Option<usize>,
+    /// The active level-of-detail level.
+    #[serde(default)]
+    pub lod_level: Option<usize>,
+    /// The texture path.
+    #[serde(default)]
+    pub texture_path: Option<String>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The initial position.
+    #[serde(default)]
+    pub position: Option<Vector3>,
+    /// The initial scale.
+    #[serde(default)]
+    pub scale: Option<Vector3>,
+    /// The initial rotation.
+    #[serde(default)]
+    pub rotation: Option<Vector3>,
+    /// The independent X rotation.
+    #[serde(default)]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(default)]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(default)]
+    pub rotation_z: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(default)]
+    pub orientation: Option<Vector4>,
+    /// The local pivot.
+    #[serde(default)]
+    pub pivot: Option<Vector3>,
+    /// The painter's-algorithm depth.
+    #[serde(default)]
+    pub z_depth: Option<f64>,
+    /// The object dimensions.
+    #[serde(default)]
+    pub dimensions: Option<Vector3>,
+    /// The initial opacity in `0..=1`.
+    #[serde(default)]
+    pub opacity: Option<f64>,
+    /// The child ordering strategy.
+    #[serde(default)]
+    pub sorter: Option<SorterType>,
+    /// The sort key used by index sorters.
+    #[serde(default)]
+    pub sort_index: Option<f64>,
+}
+
+/// Update a 3D scene's state and flags.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct Scene3dConfigureRequest {
+    /// The 3D scene to update.
+    #[serde(default)]
+    pub scene: Option<Scene3d>,
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The osu! layer assignment.
+    #[serde(default)]
+    pub layer: Option<OsbLayer>,
+    /// Whether the object is excluded from output.
+    #[serde(default)]
+    pub exclude: Option<bool>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(default)]
+    pub dof_disabled: Option<bool>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(default)]
+    pub lod_disabled: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default)]
+    pub command_split_threshold: Option<f64>,
     /// The active depth-of-field level.
     #[serde(default)]
     pub dof_level: Option<usize>,
@@ -1458,7 +2511,7 @@ pub struct Object2dFadeRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The opacity at the start.
     #[serde(default)]
     pub start: Option<f64>,
@@ -1485,7 +2538,7 @@ pub struct Object3dFadeRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The opacity at the start.
     #[serde(default)]
     pub start: Option<f64>,
@@ -1512,7 +2565,7 @@ pub struct Object2dColorRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The color at the start.
     #[serde(default)]
     pub start: Option<Color4>,
@@ -1522,9 +2575,6 @@ pub struct Object2dColorRequest {
     /// A constant color value.
     #[serde(default)]
     pub color: Option<Color4>,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A 3D object color mutation request.
@@ -1542,7 +2592,7 @@ pub struct Object3dColorRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The color at the start.
     #[serde(default)]
     pub start: Option<Color4>,
@@ -1552,9 +2602,6 @@ pub struct Object3dColorRequest {
     /// A constant color value.
     #[serde(default)]
     pub color: Option<Color4>,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// An additive-blend mutation request for a 2D sprite.
@@ -1572,7 +2619,7 @@ pub struct Object2dAdditiveRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// Whether additive blending is enabled.
     #[serde(default)]
     pub additive: Option<bool>,
@@ -1593,7 +2640,7 @@ pub struct Object3dAdditiveRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// Whether additive blending is enabled.
     #[serde(default)]
     pub additive: Option<bool>,
@@ -2005,7 +3052,7 @@ pub struct Node2dCommandRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The command's start value payload.
     #[serde(default)]
     pub start: Option<crate::storyboard::CommandValue>,
@@ -2015,9 +3062,6 @@ pub struct Node2dCommandRequest {
     /// The parameter kind for a parameter command.
     #[serde(default)]
     pub parameter: Option<crate::enums::ParameterType>,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A 3D node command request.
@@ -2038,7 +3082,7 @@ pub struct Node3dCommandRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The command's start value payload.
     #[serde(default)]
     pub start: Option<crate::storyboard::CommandValue>,
@@ -2048,9 +3092,6 @@ pub struct Node3dCommandRequest {
     /// The parameter kind for a parameter command.
     #[serde(default)]
     pub parameter: Option<crate::enums::ParameterType>,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// An orientation command request for a 2D node using quaternion interpolation.
@@ -2068,7 +3109,7 @@ pub struct Node2dOrientationRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The starting orientation quaternion.
     #[serde(default)]
     pub start: Vector4,
@@ -2078,9 +3119,6 @@ pub struct Node2dOrientationRequest {
     /// The axes locked during quaternion interpolation.
     #[serde(default)]
     pub locked_axes: Vec<crate::enums::ChannelAxis>,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// An orientation command request for a 3D node using quaternion interpolation.
@@ -2098,7 +3136,7 @@ pub struct Node3dOrientationRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The starting orientation quaternion.
     #[serde(default)]
     pub start: Vector4,
@@ -2108,9 +3146,6 @@ pub struct Node3dOrientationRequest {
     /// The axes locked during quaternion interpolation.
     #[serde(default)]
     pub locked_axes: Vec<crate::enums::ChannelAxis>,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A scalar command request for a 2D node.
@@ -2128,16 +3163,13 @@ pub struct Node2dScalarCommandRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The starting scalar value.
     #[serde(default)]
     pub start: f64,
     /// The ending scalar value.
     #[serde(default)]
     pub end: f64,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A vector command request for a 2D node.
@@ -2155,16 +3187,13 @@ pub struct Node2dVectorCommandRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The starting vector value.
     #[serde(default)]
     pub start: Vector2,
     /// The ending vector value.
     #[serde(default)]
     pub end: Vector2,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A parameter command request for a 2D node.
@@ -2182,7 +3211,7 @@ pub struct Node2dParameterCommandRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The parameter kind.
     #[serde(default)]
     pub parameter: Option<crate::enums::ParameterType>,
@@ -2192,9 +3221,6 @@ pub struct Node2dParameterCommandRequest {
     /// The ending scalar amount.
     #[serde(default)]
     pub end: f64,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A scalar command request for a 3D node.
@@ -2212,16 +3238,13 @@ pub struct Node3dScalarCommandRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The starting scalar value.
     #[serde(default)]
     pub start: f64,
     /// The ending scalar value.
     #[serde(default)]
     pub end: f64,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A vector command request for a 3D node.
@@ -2239,16 +3262,13 @@ pub struct Node3dVectorCommandRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The starting vector value.
     #[serde(default)]
     pub start: Vector3,
     /// The ending vector value.
     #[serde(default)]
     pub end: Vector3,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A parameter command request for a 3D node.
@@ -2266,7 +3286,7 @@ pub struct Node3dParameterCommandRequest {
     pub end_time: f64,
     /// The easing function.
     #[serde(default)]
-    pub easing: Easing,
+    pub easing: EasingValue,
     /// The parameter kind.
     #[serde(default)]
     pub parameter: Option<crate::enums::ParameterType>,
@@ -2276,9 +3296,6 @@ pub struct Node3dParameterCommandRequest {
     /// The ending scalar amount.
     #[serde(default)]
     pub end: f64,
-    /// An optional cubic-bezier easing.
-    #[serde(default)]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// A 2D camera distance query for DOF/LOD sampling.

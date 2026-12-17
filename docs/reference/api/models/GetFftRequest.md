@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **cutoff** | **Double** | A normalization cut-off fraction in &#x60;0..&#x3D;1&#x60;. | [optional] [default to null] |
-| **easing** | [**Easing**](Easing.md) | The easing applied across the bins. | [optional] [default to null] |
+| **easing** | [**OsbEasing**](OsbEasing.md) | The easing applied across the bins. | [optional] [default to null] |
 | **floatingPointValues** | **Integer** | Number of raw FFT floating-point values (default 1024). | [optional] [default to null] |
 | **frequencyCutoff** | **Double** | A frequency cut-off in hertz (enables advanced spectrum sampling). | [optional] [default to null] |
 | **lengthMultiplier** | **Integer** | Output length multiplier (source default 10 for advanced sampling). | [optional] [default to null] |

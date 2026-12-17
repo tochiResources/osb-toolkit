@@ -20,7 +20,7 @@ var _ MappedNullable = &Object2dFadeRequest{}
 // Object2dFadeRequest A 2D object fade-opacity mutation request.
 type Object2dFadeRequest struct {
 	// The easing function.
-	Easing *Easing `json:"easing,omitempty"`
+	Easing *EasingValue `json:"easing,omitempty"`
 	// The opacity at the end.
 	End NullableFloat64 `json:"end,omitempty"`
 	// The command end time in milliseconds.
@@ -53,9 +53,9 @@ func NewObject2dFadeRequestWithDefaults() *Object2dFadeRequest {
 }
 
 // GetEasing returns the Easing field value if set, zero value otherwise.
-func (o *Object2dFadeRequest) GetEasing() Easing {
+func (o *Object2dFadeRequest) GetEasing() EasingValue {
 	if o == nil || IsNil(o.Easing) {
-		var ret Easing
+		var ret EasingValue
 		return ret
 	}
 	return *o.Easing
@@ -63,7 +63,7 @@ func (o *Object2dFadeRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Object2dFadeRequest) GetEasingOk() (*Easing, bool) {
+func (o *Object2dFadeRequest) GetEasingOk() (*EasingValue, bool) {
 	if o == nil || IsNil(o.Easing) {
 		return nil, false
 	}
@@ -79,8 +79,8 @@ func (o *Object2dFadeRequest) HasEasing() bool {
 	return false
 }
 
-// SetEasing gets a reference to the given Easing and assigns it to the Easing field.
-func (o *Object2dFadeRequest) SetEasing(v Easing) {
+// SetEasing gets a reference to the given EasingValue and assigns it to the Easing field.
+func (o *Object2dFadeRequest) SetEasing(v EasingValue) {
 	o.Easing = &v
 }
 

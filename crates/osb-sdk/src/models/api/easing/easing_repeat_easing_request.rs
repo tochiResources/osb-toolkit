@@ -24,7 +24,7 @@ pub struct EasingRepeatEasingRequest {
     pub count: Option<Option<i32>>,
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     #[serde(rename = "t")]
     pub t: f64,
@@ -32,7 +32,7 @@ pub struct EasingRepeatEasingRequest {
 
 impl EasingRepeatEasingRequest {
     /// Tile an easing function a number of times across normalized time.
-    pub fn new(easing: models::Easing, t: f64) -> EasingRepeatEasingRequest {
+    pub fn new(easing: models::OsbEasing, t: f64) -> EasingRepeatEasingRequest {
         EasingRepeatEasingRequest {
             count: None,
             easing,

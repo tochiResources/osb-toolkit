@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  Easing,
+  OsbEasing,
   EffectGenerator,
   Generator,
   OsbLoopType,
@@ -19,11 +19,11 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           x: 320,
           y: 240,
         });
-        await bg.move(Easing.OutQuad, 0, 5000, { x: 320, y: 240 }, { x: 320, y: 230 });
-        await bg.scale(Easing.OutQuad, 0, 5000, 1, 1.1);
-        await bg.fade(Easing.None, 0, 1000, 0, 1);
+        await bg.move(OsbEasing.OutQuad, 0, 5000, { x: 320, y: 240 }, { x: 320, y: 230 });
+        await bg.scale(OsbEasing.OutQuad, 0, 5000, 1, 1.1);
+        await bg.fade(OsbEasing.None, 0, 1000, 0, 1);
         await bg.colorHsb(
-          Easing.InOutSine,
+          OsbEasing.InOutSine,
           0,
           1000,
           { r: 0, g: 1, b: 1, a: 1 },
@@ -37,20 +37,20 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
             x,
             y: 430,
           });
-          await bar.scaleVec(Easing.OutQuart, 0, 5000, { x: 0, y: 0.1 }, { x: 0, y: 1 });
-          await bar.rotate(Easing.InOutCubic, 0, 5000, 0, 6.283185307179586);
+          await bar.scaleVec(OsbEasing.OutQuart, 0, 5000, { x: 0, y: 0.1 }, { x: 0, y: 1 });
+          await bar.rotate(OsbEasing.InOutCubic, 0, 5000, 0, 6.283185307179586);
           await bar.additive(0, 1000);
           await bar.flipH(100, 500);
           await bar.flipV(200, 600);
-          await bar.moveX(Easing.InOutQuad, 0, 2500, x, x + 3);
-          await bar.moveY(Easing.OutQuad, 0, 2500, 430, 420);
+          await bar.moveX(OsbEasing.InOutQuad, 0, 2500, x, x + 3);
+          await bar.moveY(OsbEasing.OutQuad, 0, 2500, 430, 420);
           await bar.startLoopGroup(3000, 2);
-          await bar.fade(Easing.OutQuad, 0, 250, 0.2, 1);
-          await bar.fade(Easing.InQuad, 250, 500, 1, 0.2);
-          await bar.scale(Easing.OutQuad, 0, 500, 0.5, 1.5);
+          await bar.fade(OsbEasing.OutQuad, 0, 250, 0.2, 1);
+          await bar.fade(OsbEasing.InQuad, 250, 500, 1, 0.2);
+          await bar.scale(OsbEasing.OutQuad, 0, 500, 0.5, 1.5);
           await bar.endGroup();
           await bar.startTriggerGroup('Passing', 1000, 2000, 1);
-          await bar.fade(Easing.None, 0, 100, 1, 0);
+          await bar.fade(OsbEasing.None, 0, 100, 1, 0);
           await bar.endGroup();
         }
 
@@ -65,14 +65,14 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
             position: { x: 100 + i * 25, y: 200 },
           });
           await particle.move(
-            Easing.OutExpo,
+            OsbEasing.OutExpo,
             0,
             4000,
             { x: 100 + i * 25, y: 240 },
             { x: 120 + i * 25, y: 0 }
           );
-          await particle.scale(Easing.InCirc, 0, 4000, 1, 0);
-          await particle.fade(Easing.OutQuad, 0, 4000, 1, 0);
+          await particle.scale(OsbEasing.InCirc, 0, 4000, 1, 0);
+          await particle.fade(OsbEasing.OutQuad, 0, 4000, 1, 0);
           await pass.createSample('audio/hit.wav', 1500 + i * 100, 80);
         }
 
@@ -82,10 +82,10 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
             x: 320,
             y: 200 + i * 40,
           });
-          await line.scaleVec(Easing.OutBack, 0, 80, { x: 0.8, y: 0.8 }, { x: 1, y: 1 });
-          await line.fade(Easing.OutQuad, 0, 500, 0, 1);
-          await line.fade(Easing.InQuad, 1500, 2000, 1, 0);
-          await line.moveY(Easing.OutSine, 0, 2000, 240, 200);
+          await line.scaleVec(OsbEasing.OutBack, 0, 80, { x: 0.8, y: 0.8 }, { x: 1, y: 1 });
+          await line.fade(OsbEasing.OutQuad, 0, 500, 0, 1);
+          await line.fade(OsbEasing.InQuad, 1500, 2000, 1, 0);
+          await line.moveY(OsbEasing.OutSine, 0, 2000, 240, 200);
         }
 
         const group = await this.getLayer('Group');
@@ -96,8 +96,8 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           x: 10,
           y: 10,
         });
-        await groupSprite.anchor(Easing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 20, y: 10 });
-        await groupSprite.fade(Easing.None, 0, 1000, 0, 1);
+        await groupSprite.anchor(OsbEasing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 20, y: 10 });
+        await groupSprite.fade(OsbEasing.None, 0, 1000, 0, 1);
         return super.generate();
       }
     }
@@ -151,7 +151,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         kind: 'parameter',
         startTime: 0,
         endTime: 100,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'parameter', value: { additive: 1 } },
         end: { kind: 'parameter', value: { additive: 1 } },
       },
@@ -159,7 +159,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         kind: 'parameter',
         startTime: 100,
         endTime: 200,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'parameter', value: { flipHorizontal: 1 } },
         end: { kind: 'parameter', value: { flipHorizontal: 1 } },
       },
@@ -305,7 +305,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           'fade',
           0,
           1000,
-          Easing.None,
+          OsbEasing.None,
           { kind: 'scalar', value: 0 },
           { kind: 'scalar', value: 1 }
         );
@@ -333,7 +333,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           'move',
           0,
           1000,
-          Easing.None,
+          OsbEasing.None,
           { kind: 'vector2', value: { x: 0, y: 0 } },
           { kind: 'vector2', value: { x: 100, y: 0 } }
         );
@@ -342,7 +342,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           'fade',
           0,
           100,
-          Easing.None,
+          OsbEasing.None,
           { kind: 'scalar', value: 0 },
           { kind: 'scalar', value: 1 }
         );
@@ -350,7 +350,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           'fade',
           150,
           150,
-          Easing.None,
+          OsbEasing.None,
           { kind: 'scalar', value: 1 },
           { kind: 'scalar', value: 1 }
         );
@@ -377,7 +377,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           'anchor',
           0,
           1000,
-          Easing.None,
+          OsbEasing.None,
           { kind: 'vector2', value: { x: 0, y: 0 } },
           { kind: 'vector2', value: { x: 100, y: 50 } }
         );

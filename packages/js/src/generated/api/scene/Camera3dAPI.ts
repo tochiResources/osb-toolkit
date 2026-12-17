@@ -14,6 +14,11 @@
 
 import * as runtime from '../../runtime';
 import {
+    type Camera3dConfigureRequest,
+    Camera3dConfigureRequestFromJSON,
+    Camera3dConfigureRequestToJSON,
+} from '../../models/api/scene/Camera3dConfigureRequest';
+import {
     type Camera3dDistanceRequest,
     Camera3dDistanceRequestFromJSON,
     Camera3dDistanceRequestToJSON,
@@ -64,11 +69,6 @@ import {
     LodSampleResultToJSON,
 } from '../../models/api/media/LodSampleResult';
 import {
-    type Object3dConfigureRequest,
-    Object3dConfigureRequestFromJSON,
-    Object3dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object3dConfigureRequest';
-import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
@@ -107,7 +107,7 @@ export interface ApiCamera3dAPIConfigureRequest {
     /**
      * 
      */
-    object3dConfigureRequest: Object3dConfigureRequest;
+    camera3dConfigureRequest: Camera3dConfigureRequest;
 }
 
 export interface ApiCamera3dAPIDofAtRequest {
@@ -157,34 +157,6 @@ export interface ApiCamera3dAPIRotationAtRequest {
      * 
      */
     camera3dTimeRequest: Camera3dTimeRequest;
-}
-
-export interface ApiCamera3dAPIRotationXAtRequest {
-    /**
-     * 
-     */
-    camera3dTimeRequest: Camera3dTimeRequest;
-}
-
-export interface ApiCamera3dAPIRotationYAtRequest {
-    /**
-     * 
-     */
-    camera3dTimeRequest: Camera3dTimeRequest;
-}
-
-export interface ApiCamera3dAPIRotationZAtRequest {
-    /**
-     * 
-     */
-    camera3dTimeRequest: Camera3dTimeRequest;
-}
-
-export interface ApiCamera3dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object3dConfigureRequest: Object3dConfigureRequest;
 }
 
 export interface ApiCamera3dAPIStateAtRequest {
@@ -329,10 +301,10 @@ export class Camera3dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiCamera3dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
+        if (requestParameters['camera3dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling configure().'
+                'camera3dConfigureRequest',
+                'Required parameter "camera3dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -350,7 +322,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
+            body: Camera3dConfigureRequestToJSON(requestParameters['camera3dConfigureRequest']),
         };
     }
 
@@ -369,8 +341,8 @@ export class Camera3dAPI extends runtime.BaseAPI {
      * Configure the 3d camera\'s state and return its information.
      * Configure the 3d camera\'s state and return its information.
      */
-    async configure(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3dInfo> {
-        const response = await this._configureRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
+    async configure(camera3dConfigureRequest: Camera3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3dInfo> {
+        const response = await this._configureRaw({ camera3dConfigureRequest: camera3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -701,215 +673,19 @@ export class Camera3dAPI extends runtime.BaseAPI {
      * Sample the 3d camera\'s rotation at a time.
      * Sample the 3d camera\'s rotation at a time.
      */
-    protected async _rotationAtRaw(requestParameters: ApiCamera3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+    protected async _rotationAtRaw(requestParameters: ApiCamera3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
         const requestOptions = await this._rotationAtRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
     }
 
     /**
      * Sample the 3d camera\'s rotation at a time.
      * Sample the 3d camera\'s rotation at a time.
      */
-    async rotationAt(camera3dTimeRequest: Camera3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+    async rotationAt(camera3dTimeRequest: Camera3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._rotationAtRaw({ camera3dTimeRequest: camera3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationXAt without sending the request
-     */
-    protected async _rotationXAtRequestOpts(requestParameters: ApiCamera3dAPIRotationXAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera3dTimeRequest'] == null) {
-            throw new runtime.RequiredError(
-                'camera3dTimeRequest',
-                'Required parameter "camera3dTimeRequest" was null or undefined when calling rotationXAt().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera3d.rotationXAt`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
-        };
-    }
-
-    /**
-     * Sample the 3d camera\'s X rotation at a time.
-     * Sample the 3d camera\'s X rotation at a time.
-     */
-    protected async _rotationXAtRaw(requestParameters: ApiCamera3dAPIRotationXAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._rotationXAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d camera\'s X rotation at a time.
-     * Sample the 3d camera\'s X rotation at a time.
-     */
-    async rotationXAt(camera3dTimeRequest: Camera3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._rotationXAtRaw({ camera3dTimeRequest: camera3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationYAt without sending the request
-     */
-    protected async _rotationYAtRequestOpts(requestParameters: ApiCamera3dAPIRotationYAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera3dTimeRequest'] == null) {
-            throw new runtime.RequiredError(
-                'camera3dTimeRequest',
-                'Required parameter "camera3dTimeRequest" was null or undefined when calling rotationYAt().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera3d.rotationYAt`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
-        };
-    }
-
-    /**
-     * Sample the 3d camera\'s Y rotation at a time.
-     * Sample the 3d camera\'s Y rotation at a time.
-     */
-    protected async _rotationYAtRaw(requestParameters: ApiCamera3dAPIRotationYAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._rotationYAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d camera\'s Y rotation at a time.
-     * Sample the 3d camera\'s Y rotation at a time.
-     */
-    async rotationYAt(camera3dTimeRequest: Camera3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._rotationYAtRaw({ camera3dTimeRequest: camera3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationZAt without sending the request
-     */
-    protected async _rotationZAtRequestOpts(requestParameters: ApiCamera3dAPIRotationZAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera3dTimeRequest'] == null) {
-            throw new runtime.RequiredError(
-                'camera3dTimeRequest',
-                'Required parameter "camera3dTimeRequest" was null or undefined when calling rotationZAt().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera3d.rotationZAt`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
-        };
-    }
-
-    /**
-     * Sample the 3d camera\'s Z rotation at a time.
-     * Sample the 3d camera\'s Z rotation at a time.
-     */
-    protected async _rotationZAtRaw(requestParameters: ApiCamera3dAPIRotationZAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._rotationZAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d camera\'s Z rotation at a time.
-     * Sample the 3d camera\'s Z rotation at a time.
-     */
-    async rotationZAt(camera3dTimeRequest: Camera3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._rotationZAtRaw({ camera3dTimeRequest: camera3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiCamera3dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera3d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 3d camera\'s initial state and return its information.
-     * Update the 3d camera\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiCamera3dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 3d camera\'s initial state and return its information.
-     * Update the 3d camera\'s initial state and return its information.
-     */
-    async setInitialState(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3dInfo> {
-        const response = await this._setInitialStateRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1093,18 +869,18 @@ export class Camera3dAPI extends runtime.BaseAPI {
      * Sample the 3d camera\'s world rotation at a time.
      * Sample the 3d camera\'s world rotation at a time.
      */
-    protected async _worldRotationAtRaw(requestParameters: ApiCamera3dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+    protected async _worldRotationAtRaw(requestParameters: ApiCamera3dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
         const requestOptions = await this._worldRotationAtRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
     }
 
     /**
      * Sample the 3d camera\'s world rotation at a time.
      * Sample the 3d camera\'s world rotation at a time.
      */
-    async worldRotationAt(camera3dTimeRequest: Camera3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+    async worldRotationAt(camera3dTimeRequest: Camera3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._worldRotationAtRaw({ camera3dTimeRequest: camera3dTimeRequest }, initOverrides);
         return await response.value();
     }

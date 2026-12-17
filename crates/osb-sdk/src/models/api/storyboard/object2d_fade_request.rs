@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct Object2dFadeRequest {
     /// The easing function.
     #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
+    pub easing: Option<Box<models::EasingValue>>,
     /// The opacity at the end.
     #[serde(
         rename = "end",

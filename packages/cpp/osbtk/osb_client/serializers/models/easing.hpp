@@ -7,23 +7,6 @@
 
 namespace osbtk::osb_client {
 
-inline std::string json(const CubicBezierEasing& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.amplify) add("amplify", sdk::detail::number(*value.amplify));
-    add("x1", sdk::detail::number(value.x1));
-    add("x2", sdk::detail::number(value.x2));
-    add("y1", sdk::detail::number(value.y1));
-    add("y2", sdk::detail::number(value.y2));
-    body += "}";
-    return body;
-}
-
 inline std::string json(const EasingSegment& value) {
     std::string body = "{";
     bool first = true;

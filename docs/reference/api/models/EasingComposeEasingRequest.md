@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **inner** | [**Easing**](Easing.md) | The inner easing. | [default to null] |
-| **outer** | [**Easing**](Easing.md) | The outer easing. | [default to null] |
+| **inner** | [**OsbEasing**](OsbEasing.md) | The inner easing. | [default to null] |
+| **outer** | [**OsbEasing**](OsbEasing.md) | The outer easing. | [default to null] |
 | **t** | **Double** | The normalized time. | [default to null] |
 
 

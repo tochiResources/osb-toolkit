@@ -4,6 +4,8 @@ import moe.tochi.osbtk.model.CommandRequestKind;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.ParameterType;
 import java.util.List;
 import java.util.Map;
@@ -13,13 +15,9 @@ import java.util.Map;
  */
 public final class CommandOptions {
     /**
-     * An optional CSS-style cubic-bezier custom easing.
+     * The easing function or custom cubic-bezier curve.
      */
-    public final CubicBezierEasing cubicBezier;
-    /**
-     * The easing function.
-     */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The typed end value (scalar, point, color or parameter).
      */
@@ -46,7 +44,6 @@ public final class CommandOptions {
     public final Double startTime;
 
     private CommandOptions(Builder builder) {
-        this.cubicBezier = builder.cubicBezier;
         this.easing = builder.easing;
         this.end = builder.end;
         this.endTime = builder.endTime;
@@ -59,12 +56,26 @@ public final class CommandOptions {
     /**
      * Creates options for `CommandOptions` with positional values.
      */
-    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, Easing easing) {
+    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime) {
         java.util.Objects.requireNonNull(kind, "kind");
         java.util.Objects.requireNonNull(startTime, "startTime");
         java.util.Objects.requireNonNull(endTime, "endTime");
-        java.util.Objects.requireNonNull(easing, "easing");
-        this.cubicBezier = null;
+        this.easing = null;
+        this.end = null;
+        this.endTime = endTime;
+        this.kind = kind;
+        this.parameter = null;
+        this.start = null;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `CommandOptions` with positional values.
+     */
+    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, EasingValue easing) {
+        java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(endTime, "endTime");
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -77,12 +88,10 @@ public final class CommandOptions {
     /**
      * Creates options for `CommandOptions` with positional values.
      */
-    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, Easing easing, CommandValue start) {
+    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, EasingValue easing, CommandValue start) {
         java.util.Objects.requireNonNull(kind, "kind");
         java.util.Objects.requireNonNull(startTime, "startTime");
         java.util.Objects.requireNonNull(endTime, "endTime");
-        java.util.Objects.requireNonNull(easing, "easing");
-        this.cubicBezier = null;
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -95,12 +104,10 @@ public final class CommandOptions {
     /**
      * Creates options for `CommandOptions` with positional values.
      */
-    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, Easing easing, CommandValue start, CommandValue end) {
+    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, EasingValue easing, CommandValue start, CommandValue end) {
         java.util.Objects.requireNonNull(kind, "kind");
         java.util.Objects.requireNonNull(startTime, "startTime");
         java.util.Objects.requireNonNull(endTime, "endTime");
-        java.util.Objects.requireNonNull(easing, "easing");
-        this.cubicBezier = null;
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -113,30 +120,10 @@ public final class CommandOptions {
     /**
      * Creates options for `CommandOptions` with positional values.
      */
-    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, Easing easing, CommandValue start, CommandValue end, ParameterType parameter) {
+    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, EasingValue easing, CommandValue start, CommandValue end, ParameterType parameter) {
         java.util.Objects.requireNonNull(kind, "kind");
         java.util.Objects.requireNonNull(startTime, "startTime");
         java.util.Objects.requireNonNull(endTime, "endTime");
-        java.util.Objects.requireNonNull(easing, "easing");
-        this.cubicBezier = null;
-        this.easing = easing;
-        this.end = end;
-        this.endTime = endTime;
-        this.kind = kind;
-        this.parameter = parameter;
-        this.start = start;
-        this.startTime = startTime;
-    }
-
-    /**
-     * Creates options for `CommandOptions` with positional values.
-     */
-    public CommandOptions(CommandRequestKind kind, Double startTime, Double endTime, Easing easing, CommandValue start, CommandValue end, ParameterType parameter, CubicBezierEasing cubicBezier) {
-        java.util.Objects.requireNonNull(kind, "kind");
-        java.util.Objects.requireNonNull(startTime, "startTime");
-        java.util.Objects.requireNonNull(endTime, "endTime");
-        java.util.Objects.requireNonNull(easing, "easing");
-        this.cubicBezier = cubicBezier;
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -159,8 +146,7 @@ public final class CommandOptions {
      * Builder for {@link CommandOptions}.
      */
     public static final class Builder {
-        private CubicBezierEasing cubicBezier;
-        private Easing easing;
+        private EasingValue easing;
         private CommandValue end;
         private Double endTime;
         private CommandRequestKind kind;
@@ -169,18 +155,34 @@ public final class CommandOptions {
         private Double startTime;
 
         /**
-         * An optional CSS-style cubic-bezier custom easing.
+         * The easing function or custom cubic-bezier curve.
          */
-        public Builder cubicBezier(CubicBezierEasing value) {
-            this.cubicBezier = value;
+        public Builder easing(EasingValue value) {
+            this.easing = value;
             return this;
         }
 
         /**
-         * The easing function.
+         * The easing function or custom cubic-bezier curve.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function or custom cubic-bezier curve.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function or custom cubic-bezier curve.
          */
         public Builder easing(Easing value) {
-            this.easing = value;
+            this.easing = new EasingValue(value);
             return this;
         }
 
@@ -238,7 +240,6 @@ public final class CommandOptions {
          * @return the built options
          */
         public CommandOptions build() {
-            java.util.Objects.requireNonNull(easing, "easing");
             java.util.Objects.requireNonNull(endTime, "endTime");
             java.util.Objects.requireNonNull(kind, "kind");
             java.util.Objects.requireNonNull(startTime, "startTime");

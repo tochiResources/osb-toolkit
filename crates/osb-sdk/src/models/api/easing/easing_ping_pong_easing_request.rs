@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct EasingPingPongEasingRequest {
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The normalized time.
     #[serde(rename = "t")]
     pub t: f64,
@@ -24,7 +24,7 @@ pub struct EasingPingPongEasingRequest {
 
 impl EasingPingPongEasingRequest {
     /// Run an easing forward over the first half and backward over the second.
-    pub fn new(easing: models::Easing, t: f64) -> EasingPingPongEasingRequest {
+    pub fn new(easing: models::OsbEasing, t: f64) -> EasingPingPongEasingRequest {
         EasingPingPongEasingRequest { easing, t }
     }
 }

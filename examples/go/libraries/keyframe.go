@@ -24,7 +24,7 @@ func main() {
 	}
 
 	channel := shared.Channel()
-	outQuad := osb.EASING_OUT_QUAD
+	outQuad := osb.OSBEASING_OUT_QUAD
 
 	results := map[string]any{
 		"align": shared.Call(func(o options.KeyframeAlignKeyframesOptions) (any, error) {
@@ -34,7 +34,7 @@ func main() {
 		"ease": shared.Call(func(o options.KeyframeEaseKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.EaseKeyframes(ctx, o)
 			return v, e
-		}, options.KeyframeEaseKeyframesOptions{Channel: shared.Ptr(channel), Easing: outQuad}),
+		}, options.KeyframeEaseKeyframesOptions{Channel: shared.Ptr(channel), Easing: *osb.OsbEasingValue(outQuad)}),
 		"flatten": shared.Call(func(o options.KeyframeFlattenOptions) (any, error) {
 			v, _, e := client.Keyframe.Flatten(ctx, o)
 			return v, e

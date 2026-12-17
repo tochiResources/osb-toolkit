@@ -119,13 +119,7 @@ inline double EasingBase::compose_easing(std::string inner, std::string outer, d
 }
 
 inline double EasingBase::easing_value(const EasingValueOptions& options) {
-    std::string body = "{\"t\":" + sdk::detail::number(options.t);
-    if (options.cubic_bezier) {
-        body += ",\"cubicBezier\":" + sdk::cubic_bezier_json(*options.cubic_bezier);
-    } else {
-        body += ",\"easing\":" + sdk::detail::quote(options.easing);
-    }
-    body += "}";
+    std::string body = "{\"easing\":" + sdk::easing_value_json(options.easing) + ",\"t\":" + sdk::detail::number(options.t) + "}";
     return detail::call(configuration(), "Easing.easingValue", body).at("value").number();
 }
 
@@ -135,18 +129,10 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return EasingBase::easing_value(positional_options);
 }
 
-inline double EasingBase::easing_value(double t, std::string easing) {
+inline double EasingBase::easing_value(double t, sdk::EasingValue easing) {
     EasingValueOptions positional_options;
     positional_options.t = t;
     positional_options.easing = easing;
-    return EasingBase::easing_value(positional_options);
-}
-
-inline double EasingBase::easing_value(double t, std::string easing, std::optional<sdk::CubicBezierEasing> cubic_bezier) {
-    EasingValueOptions positional_options;
-    positional_options.t = t;
-    positional_options.easing = easing;
-    positional_options.cubic_bezier = cubic_bezier;
     return EasingBase::easing_value(positional_options);
 }
 

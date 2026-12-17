@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Color4 } from '../../color/Color4';
-import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
-} from '../../color/Color4';
-import type { MeshFace } from '../../storyboard/MeshFace';
-import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
-} from '../../storyboard/MeshFace';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -34,27 +20,6 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../../core/OsbLayer';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
-import type { Channel2d } from '../../keyframe/Channel2d';
-import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
-} from '../../keyframe/Channel2d';
-import type { OsbOrigin } from '../../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../../core/OsbOrigin';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
     Object2dFromJSON,
@@ -70,22 +35,6 @@ import {
  */
 export interface Object2dConfigureRequest {
     /**
-     * Whether the sprite starts additive.
-     */
-    additive?: boolean | null;
-    /**
-     * The initial anchor offset.
-     */
-    anchor?: Vector2 | null;
-    /**
-     * The texture size used for scale conversion.
-     */
-    bitmapSize?: Array<number> | null;
-    /**
-     * The initial tint color.
-     */
-    color?: Color4 | null;
-    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -98,25 +47,9 @@ export interface Object2dConfigureRequest {
      */
     dofLevel?: number | null;
     /**
-     * The line end channel.
-     */
-    end?: Channel2d | null;
-    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The mesh faces.
-     */
-    faces?: Array<MeshFace>;
-    /**
-     * Whether the object starts horizontally flipped.
-     */
-    flipH?: boolean | null;
-    /**
-     * Whether the object starts vertically flipped.
-     */
-    flipV?: boolean | null;
     /**
      * The osu! layer assignment.
      */
@@ -130,10 +63,6 @@ export interface Object2dConfigureRequest {
      */
     lodLevel?: number | null;
     /**
-     * Material name to sprite path.
-     */
-    materials?: { [key: string]: string; };
-    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -141,46 +70,6 @@ export interface Object2dConfigureRequest {
      * The 2D object to update.
      */
     object?: Object2d | null;
-    /**
-     * The initial opacity in `0..=1`.
-     */
-    opacity?: number | null;
-    /**
-     * The sprite anchor origin.
-     */
-    origin?: OsbOrigin | null;
-    /**
-     * The triangle point channels.
-     */
-    points?: Array<Channel2d>;
-    /**
-     * The initial position.
-     */
-    position?: Vector2 | null;
-    /**
-     * The initial rotation in radians.
-     */
-    rotation?: number | null;
-    /**
-     * The initial scale.
-     */
-    scale?: Vector2 | null;
-    /**
-     * The line start channel.
-     */
-    start?: Channel2d | null;
-    /**
-     * The texture path.
-     */
-    texturePath?: string | null;
-    /**
-     * The line thickness channel.
-     */
-    thickness?: Channel2d | null;
-    /**
-     * The mesh vertices.
-     */
-    vertices?: Array<Vector2>;
 }
 
 
@@ -208,34 +97,15 @@ export function Object2dConfigureRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
-        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromJSON(json['anchor']),
-        'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Channel2dFromJSON(json['end']),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
-        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromJSON)),
-        'flipH': json['flipH'] === undefined ? undefined : json['flipH'] === null ? null : json['flipH'],
-        'flipV': json['flipV'] === undefined ? undefined : json['flipV'] === null ? null : json['flipV'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
         'lodLevel': json['lodLevel'] === undefined ? undefined : json['lodLevel'] === null ? null : json['lodLevel'],
-        'materials': json['materials'] == null ? undefined : json['materials'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
-        'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
-        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(Channel2dFromJSON)),
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromJSON(json['position']),
-        'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : json['rotation'],
-        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : Vector2FromJSON(json['scale']),
-        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Channel2dFromJSON(json['start']),
-        'texturePath': json['texturePath'] === undefined ? undefined : json['texturePath'] === null ? null : json['texturePath'],
-        'thickness': json['thickness'] === undefined ? undefined : json['thickness'] === null ? null : Channel2dFromJSON(json['thickness']),
-        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector2FromJSON)),
     };
 }
 
@@ -256,34 +126,15 @@ export function Object2dConfigureRequestToJSONTyped(value?: Object2dConfigureReq
 
     return {
         
-        'additive': value['additive'],
-        'anchor': Vector2ToJSON(value['anchor']),
-        'bitmapSize': value['bitmapSize'],
-        'color': Color4ToJSON(value['color']),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'end': Channel2dToJSON(value['end']),
         'exclude': value['exclude'],
-        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToJSON)),
-        'flipH': value['flipH'],
-        'flipV': value['flipV'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'materials': value['materials'],
         'name': value['name'],
         'object': Object2dToJSON(value['object']),
-        'opacity': value['opacity'],
-        'origin': OsbOriginToJSON(value['origin']),
-        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Channel2dToJSON)),
-        'position': Vector2ToJSON(value['position']),
-        'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
-        'start': Channel2dToJSON(value['start']),
-        'texturePath': value['texturePath'],
-        'thickness': Channel2dToJSON(value['thickness']),
-        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector2ToJSON)),
     };
 }
 

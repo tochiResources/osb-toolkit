@@ -8,8 +8,6 @@ using tochiRes.osbTK.Model;
 
 using OsbExamples.Shared;
 
-using EasingValue = tochiRes.osbTK.Model.Easing;
-
 namespace OsbExamples.Libraries;
 
 public static class Helpers
@@ -26,7 +24,7 @@ public static class Helpers
                 "easing.stretchEasing",
                 new JObject
                 {
-                    ["easing"] = JToken.FromObject(EasingValue.InQuad),
+                    ["easing"] = JToken.FromObject(OsbEasing.InQuad),
                     ["t"] = 50,
                     ["from"] = 0,
                     ["to"] = 100,
@@ -50,7 +48,7 @@ public static class Helpers
             easingCall = tochiRes.osbTK.Client.Core.Easing.StretchEasing(
                 new EasingStretchEasingOptions
                 {
-                    Easing = EasingValue.InQuad,
+                    Easing = OsbEasing.InQuad,
                     T = 50,
                     From = 0,
                     To = 100,
@@ -82,7 +80,7 @@ public static class Helpers
                     Name = "easing.stretchEasing",
                     Input = new JObject
                     {
-                        ["easing"] = JToken.FromObject(EasingValue.InQuad),
+                        ["easing"] = JToken.FromObject(OsbEasing.InQuad),
                         ["t"] = 50,
                         ["from"] = 0,
                         ["to"] = 100,

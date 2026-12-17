@@ -14,8 +14,11 @@ import { join } from 'node:path';
 import { specPath, runGenerator, targets } from '../shared';
 import {
   addCubicBezierConstructors,
+  addEasingConstructors,
   addCommandValueFactories,
   addRequiredModelConstructors,
+  addJavaMathConvenience,
+  fixJavaMathConstructors,
   emitJavaClient,
   protectJavaTransport,
 } from './post-process';
@@ -321,8 +324,11 @@ export function generateJava(): void {
     }
     protectJavaTransport(apiDir);
     addCubicBezierConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
+    addEasingConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     addCommandValueFactories(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
+    addJavaMathConvenience(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     addRequiredModelConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
+    fixJavaMathConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     addAllOfModelInheritance(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     restrictModelTypeAdapters(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     emitJavaClient();

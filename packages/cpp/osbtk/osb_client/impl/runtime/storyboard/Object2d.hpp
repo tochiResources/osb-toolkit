@@ -48,6 +48,26 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Object2dBase::anchor_at(positional_options);
 }
 
+inline double Object2dBase::anchor_x_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.anchorXAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::anchor_x_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::anchor_x_at(positional_options);
+}
+
+inline double Object2dBase::anchor_y_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.anchorYAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::anchor_y_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::anchor_y_at(positional_options);
+}
+
 inline void Object2dBase::color(const Object2dColorOptions& options) {
     detail::call(*library_, "Object2d.color", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -57,66 +77,54 @@ inline void Object2dBase::color() {
     Object2dBase::color(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::Color4>, T>, int>> inline void Object2dBase::color(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object2dBase::color(T&& value) {
     Object2dColorOptions positional_options;
-    positional_options.color = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Object2dBase::color(positional_options);
 }
 
-inline void Object2dBase::color(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier) {
+inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Color4> end) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Color4> end, std::optional<double> end_time) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Color4> end, std::optional<double> end_time, std::optional<sdk::Color4> start) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Color4> end, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<double> start_time) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Object2dBase::color(positional_options);
+}
+
+inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Object2dColorOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Object2dBase::color(positional_options);
+}
+
+inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start) {
+    Object2dColorOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Object2dBase::color(positional_options);
+}
+
+inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end) {
+    Object2dColorOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Object2dBase::color(positional_options);
+}
+
+inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color) {
+    Object2dColorOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.color = color;
     Object2dBase::color(positional_options);
 }
 
@@ -139,66 +147,54 @@ inline void Object2dBase::color_hsb() {
     Object2dBase::color_hsb(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::Color4>, T>, int>> inline void Object2dBase::color_hsb(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object2dBase::color_hsb(T&& value) {
     Object2dColorOptions positional_options;
-    positional_options.color = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Object2dBase::color_hsb(positional_options);
 }
 
-inline void Object2dBase::color_hsb(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier) {
+inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Color4> end) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Color4> end, std::optional<double> end_time) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Color4> end, std::optional<double> end_time, std::optional<sdk::Color4> start) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::Color4> color, std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Color4> end, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<double> start_time) {
-    Object2dColorOptions positional_options;
-    positional_options.color = color;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Object2dBase::color_hsb(positional_options);
+}
+
+inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Object2dColorOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Object2dBase::color_hsb(positional_options);
+}
+
+inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start) {
+    Object2dColorOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Object2dBase::color_hsb(positional_options);
+}
+
+inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end) {
+    Object2dColorOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Object2dBase::color_hsb(positional_options);
+}
+
+inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color) {
+    Object2dColorOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.color = color;
     Object2dBase::color_hsb(positional_options);
 }
 
@@ -225,54 +221,54 @@ inline void Object2dBase::fade() {
     Object2dBase::fade(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline void Object2dBase::fade(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object2dBase::fade(T&& value) {
     Object2dFadeOptions positional_options;
     positional_options.easing = std::forward<T>(value);
     Object2dBase::fade(positional_options);
 }
 
-inline void Object2dBase::fade(std::optional<std::string> easing, std::optional<double> end) {
+inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Object2dFadeOptions positional_options;
     positional_options.easing = easing;
-    positional_options.end = end;
-    Object2dBase::fade(positional_options);
-}
-
-inline void Object2dBase::fade(std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Object2dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Object2dBase::fade(positional_options);
-}
-
-inline void Object2dBase::fade(std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> opacity) {
-    Object2dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.opacity = opacity;
-    Object2dBase::fade(positional_options);
-}
-
-inline void Object2dBase::fade(std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> opacity, std::optional<double> start) {
-    Object2dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.opacity = opacity;
-    positional_options.start = start;
-    Object2dBase::fade(positional_options);
-}
-
-inline void Object2dBase::fade(std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> opacity, std::optional<double> start, std::optional<double> start_time) {
-    Object2dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.opacity = opacity;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Object2dBase::fade(positional_options);
+}
+
+inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Object2dFadeOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Object2dBase::fade(positional_options);
+}
+
+inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Object2dFadeOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Object2dBase::fade(positional_options);
+}
+
+inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Object2dFadeOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Object2dBase::fade(positional_options);
+}
+
+inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end, std::optional<double> opacity) {
+    Object2dFadeOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.opacity = opacity;
     Object2dBase::fade(positional_options);
 }
 
@@ -332,6 +328,26 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Object2dBase::position_at(positional_options);
 }
 
+inline double Object2dBase::position_x_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.positionXAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::position_x_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::position_x_at(positional_options);
+}
+
+inline double Object2dBase::position_y_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.positionYAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::position_y_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::position_y_at(positional_options);
+}
+
 inline Object2d Object2dBase::remove_child(const Object2dRemoveChildOptions& options) {
     Json response = detail::call(*library_, "Object2d.removeChild", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
             return Object2d(response, *library_);
@@ -364,6 +380,26 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Object2dBase::rotation_at(positional_options);
 }
 
+inline double Object2dBase::rotation_x_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.rotationXAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::rotation_x_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::rotation_x_at(positional_options);
+}
+
+inline double Object2dBase::rotation_y_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.rotationYAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::rotation_y_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::rotation_y_at(positional_options);
+}
+
 inline sdk::Vector2 Object2dBase::scale_at(const Object2dTimeOptions& options) {
     return sdk::parse_vec2(detail::call(*library_, "Object2d.scaleAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value"));
 }
@@ -374,6 +410,26 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
     return Object2dBase::scale_at(positional_options);
 }
 
+inline double Object2dBase::scale_x_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.scaleXAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::scale_x_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::scale_x_at(positional_options);
+}
+
+inline double Object2dBase::scale_y_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Object2d.scaleYAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double Object2dBase::scale_y_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Object2dBase::scale_y_at(positional_options);
+}
+
 inline void Object2dBase::set_exclude(const Object2dExcludeOptions& options) {
     detail::call(*library_, "Object2d.setExclude", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -382,528 +438,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> i
     Object2dExcludeOptions positional_options;
     positional_options.exclude = std::forward<T>(value);
     Object2dBase::set_exclude(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(const Object2dConfigureOptions& options) {
-    return detail::call(*library_, "Object2d.setInitialState", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-inline Json Object2dBase::set_initial_state() {
-    Object2dConfigureOptions positional_options;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline Json Object2dBase::set_initial_state(T&& value) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = std::forward<T>(value);
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
-    positional_options.start = start;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
-    positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path, std::optional<Channel2d> thickness) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
-    positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    positional_options.thickness = thickness;
-    return Object2dBase::set_initial_state(positional_options);
-}
-
-inline Json Object2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path, std::optional<Channel2d> thickness, std::optional<std::vector<sdk::Vector2>> vertices) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
-    positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    positional_options.thickness = thickness;
-    positional_options.vertices = vertices;
-    return Object2dBase::set_initial_state(positional_options);
 }
 
 inline Json Object2dBase::time_range() {

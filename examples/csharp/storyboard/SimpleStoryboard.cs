@@ -97,10 +97,10 @@ public static class SimpleStoryboard
                 OsbOrigin.Centre,
                 new Vector2(320, 240)
             );
-            backdrop.Fade(Easing.OutQuad, 0, 800, 0, 1);
-            backdrop.Scale(Easing.OutSine, 0, 4000, 1.05, 1.0);
+            backdrop.Fade(OsbEasing.OutQuad, 0, 800, 0, 1);
+            backdrop.Scale(OsbEasing.OutSine, 0, 4000, 1.05, 1.0);
             backdrop.Move(
-                Easing.OutQuad,
+                OsbEasing.OutQuad,
                 0,
                 4000,
                 new Vector2(320, 245),
@@ -113,10 +113,10 @@ public static class SimpleStoryboard
                 OsbOrigin.Centre,
                 new Vector2(320, 220)
             );
-            title.Fade(Easing.OutBack, 500, 1200, 0, 1);
+            title.Fade(OsbEasing.OutBack, 500, 1200, 0, 1);
             title.ScaleVec(0, new Vector2(0.8, 0.8));
             title.Anchor(
-                Easing.OutQuad,
+                OsbEasing.OutQuad,
                 500,
                 1200,
                 new Vector2(0, 0),
@@ -125,13 +125,13 @@ public static class SimpleStoryboard
 
             // A looping pulse, then a trigger-group flash.
             title.StartLoopGroup(1500, 3);
-            title.Fade(Easing.OutQuad, 0, 250, 1, 0.35);
-            title.Fade(Easing.InQuad, 250, 500, 0.35, 1);
+            title.Fade(OsbEasing.OutQuad, 0, 250, 1, 0.35);
+            title.Fade(OsbEasing.InQuad, 250, 500, 0.35, 1);
             title.EndGroup();
 
             title.StartTriggerGroup("Passing", 2500, 3200, 1);
-            title.Fade(Easing.None, 0, 150, 1, 0);
-            title.Fade(Easing.None, 150, 300, 0, 1);
+            title.Fade(OsbEasing.None, 0, 150, 1, 0);
+            title.Fade(OsbEasing.None, 150, 300, 0, 1);
             title.EndGroup();
 
             // A typed animation handle plus a typed sound sample.
@@ -144,21 +144,21 @@ public static class SimpleStoryboard
                 new Vector2(160, 320)
             );
             particle.Move(
-                Easing.OutExpo,
+                OsbEasing.OutExpo,
                 0,
                 3000,
                 new Vector2(160, 320),
                 new Vector2(500, 120)
             );
-            particle.Scale(Easing.InQuad, 0, 3000, 1, 0);
+            particle.Scale(OsbEasing.InQuad, 0, 3000, 1, 0);
             particle.Additive(0, 3000);
             foreground.CreateSample("audio/hit.wav", 2500, 80);
 
             // A nested group with a transform, reversed depth and custom indices.
             Layer group = sb.GetLayer("Group");
             Group child = group.CreateGroup();
-            child.Rotate(Easing.InOutSine, 0, 1500, 0, 0.35);
-            child.Fade(Easing.OutQuad, 0, 1500, 1, 0.8);
+            child.Rotate(OsbEasing.InOutSine, 0, 1500, 0, 0.35);
+            child.Fade(OsbEasing.OutQuad, 0, 1500, 1, 0.8);
             child.ReverseDepth(true);
             child.AddIndex(3);
             child.AddIndex(-1);
@@ -173,10 +173,9 @@ public static class SimpleStoryboard
                     Kind = CommandRequestKind.Move,
                     StartTime = 0,
                     EndTime = 1500,
-                    Easing = Easing.None,
+                    Easing = new CubicBezierEasing(0.42, 0, 0.58, 1),
                     Start = new Vector2(320, 360),
                     End = new Vector2(320, 300),
-                    CubicBezier = new CubicBezierEasing { X1 = 0.42, Y1 = 0, X2 = 0.58, Y2 = 1 },
                 }
             );
         }

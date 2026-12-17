@@ -51,7 +51,7 @@ from osbtk.models import (
     CreateSpriteRequest,
     CurveKind,
     CurveSpec,
-    Easing,
+    OsbEasing,
     Keyframe3,
     Node2d as Node2dModel,
     Node3d as Node3dModel,
@@ -216,7 +216,7 @@ class SdkTestsRuntime(unittest.TestCase):
 
     def test_maps_reserved_option_names_to_wire_fields(self) -> None:
         options = EasingStretchEasingOptions(
-            easing=Easing.INQUAD, t=25.0, from_=0.0, to=100.0
+            easing=OsbEasing.INQUAD, t=25.0, from_=0.0, to=100.0
         )
         self.assertEqual(to_kwargs(options)["from"], 0.0)
         eased = OsbClientEasing.stretch_easing(options)
@@ -235,7 +235,7 @@ class SdkTestsRuntime(unittest.TestCase):
             self.assertAlmostEqual(sprite.state_at(SpriteTimeOptions(time=500)).position.x, 0.5, places=3)
             early = sprite.state_at(SpriteTimeOptions(time=250))
             self.assertLess(early.opacity, 0.05)
-            self.assertAlmostEqual(early.position.x, 0.1291619, places=3)
+            self.assertAlmostEqual(early.position.x, 0.04296875, places=5)
         finally:
             sb.close()
 

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../../easing/OsbEasing';
 
 /**
  * Compose two easing functions as outer(inner(t)).
@@ -30,11 +30,11 @@ export interface EasingComposeEasingRequest {
     /**
      * The inner easing.
      */
-    inner: Easing;
+    inner: OsbEasing;
     /**
      * The outer easing.
      */
-    outer: Easing;
+    outer: OsbEasing;
     /**
      * The normalized time.
      */
@@ -69,8 +69,8 @@ export function EasingComposeEasingRequestFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'inner': EasingFromJSON(json['inner']),
-        'outer': EasingFromJSON(json['outer']),
+        'inner': OsbEasingFromJSON(json['inner']),
+        'outer': OsbEasingFromJSON(json['outer']),
         't': json['t'],
     };
 }
@@ -92,8 +92,8 @@ export function EasingComposeEasingRequestToJSONTyped(value?: EasingComposeEasin
 
     return {
         
-        'inner': EasingToJSON(value['inner']),
-        'outer': EasingToJSON(value['outer']),
+        'inner': OsbEasingToJSON(value['inner']),
+        'outer': OsbEasingToJSON(value['outer']),
         't': value['t'],
     };
 }

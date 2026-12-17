@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,7 +33,7 @@ class FftRequest(BaseModel):
     An FFT request against a `.wav` file.
     """ # noqa: E501
     cutoff: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="A normalization cut-off fraction in `0..=1`.")
-    easing: Optional[Easing] = Field(default=None, description="The easing applied across the bins.")
+    easing: Optional[OsbEasing] = Field(default=None, description="The easing applied across the bins.")
     floating_point_values: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Number of raw FFT floating-point values (default 1024).", alias="floatingPointValues")
     frequency_cutoff: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="A frequency cut-off in hertz.", alias="frequencyCutoff")
     length_multiplier: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Output length multiplier (source default 10 for advanced sampling).", alias="lengthMultiplier")

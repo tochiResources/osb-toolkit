@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,7 +55,7 @@ public class EasingPingPongEasingRequest {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
-  private Easing easing;
+  private OsbEasing easing;
 
   public static final String SERIALIZED_NAME_T = "t";
   @SerializedName(SERIALIZED_NAME_T)
@@ -71,12 +71,12 @@ public class EasingPingPongEasingRequest {
    * @param easing the easing value
    * @param t the t value
    */
-  public EasingPingPongEasingRequest(Easing easing, Double t) {
+  public EasingPingPongEasingRequest(OsbEasing easing, Double t) {
     this.easing = java.util.Objects.requireNonNull(easing, "easing");
     this.t = java.util.Objects.requireNonNull(t, "t");
   }
 
-  public EasingPingPongEasingRequest easing(@javax.annotation.Nonnull Easing easing) {
+  public EasingPingPongEasingRequest easing(@javax.annotation.Nonnull OsbEasing easing) {
     this.easing = easing;
     return this;
   }
@@ -86,11 +86,11 @@ public class EasingPingPongEasingRequest {
    * @return easing
    */
   @javax.annotation.Nonnull
-  public Easing getEasing() {
+  public OsbEasing getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nonnull Easing easing) {
+  public void setEasing(@javax.annotation.Nonnull OsbEasing easing) {
     this.easing = easing;
   }
 
@@ -192,7 +192,7 @@ public class EasingPingPongEasingRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `easing`
-      Easing.validateJsonElement(jsonObj.get("easing"));
+      OsbEasing.validateJsonElement(jsonObj.get("easing"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

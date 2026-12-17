@@ -24,7 +24,7 @@ type EasingRepeatEasingRequest struct {
 	// The repeat count (default `2`).
 	Count NullableInt32 `json:"count,omitempty"`
 	// The easing function.
-	Easing Easing `json:"easing"`
+	Easing OsbEasing `json:"easing"`
 	// The normalized time.
 	T float64 `json:"t"`
 }
@@ -35,7 +35,7 @@ type _EasingRepeatEasingRequest EasingRepeatEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingRepeatEasingRequest(easing Easing, t float64) *EasingRepeatEasingRequest {
+func NewEasingRepeatEasingRequest(easing OsbEasing, t float64) *EasingRepeatEasingRequest {
 	this := EasingRepeatEasingRequest{}
 	this.Easing = easing
 	this.T = t
@@ -94,9 +94,9 @@ func (o *EasingRepeatEasingRequest) UnsetCount() {
 }
 
 // GetEasing returns the Easing field value
-func (o *EasingRepeatEasingRequest) GetEasing() Easing {
+func (o *EasingRepeatEasingRequest) GetEasing() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -105,7 +105,7 @@ func (o *EasingRepeatEasingRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value
 // and a boolean to check if the value has been set.
-func (o *EasingRepeatEasingRequest) GetEasingOk() (*Easing, bool) {
+func (o *EasingRepeatEasingRequest) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -113,7 +113,7 @@ func (o *EasingRepeatEasingRequest) GetEasingOk() (*Easing, bool) {
 }
 
 // SetEasing sets field value
-func (o *EasingRepeatEasingRequest) SetEasing(v Easing) {
+func (o *EasingRepeatEasingRequest) SetEasing(v OsbEasing) {
 	o.Easing = v
 }
 

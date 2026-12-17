@@ -2,6 +2,8 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.Vector3;
 import java.util.List;
 import java.util.Map;
@@ -11,13 +13,9 @@ import java.util.Map;
  */
 public final class Node3dVectorCommandOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    public final CubicBezierEasing cubicBezier;
-    /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The ending vector value.
      */
@@ -36,7 +34,6 @@ public final class Node3dVectorCommandOptions {
     public final Double startTime;
 
     private Node3dVectorCommandOptions(Builder builder) {
-        this.cubicBezier = builder.cubicBezier;
         this.easing = builder.easing;
         this.end = builder.end;
         this.endTime = builder.endTime;
@@ -48,7 +45,6 @@ public final class Node3dVectorCommandOptions {
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
     public Node3dVectorCommandOptions() {
-        this.cubicBezier = null;
         this.easing = null;
         this.end = null;
         this.endTime = null;
@@ -59,20 +55,7 @@ public final class Node3dVectorCommandOptions {
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions(CubicBezierEasing cubicBezier) {
-        this.cubicBezier = cubicBezier;
-        this.easing = null;
-        this.end = null;
-        this.endTime = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node3dVectorCommandOptions` with positional values.
-     */
-    public Node3dVectorCommandOptions(CubicBezierEasing cubicBezier, Easing easing) {
-        this.cubicBezier = cubicBezier;
+    public Node3dVectorCommandOptions(EasingValue easing) {
         this.easing = easing;
         this.end = null;
         this.endTime = null;
@@ -83,44 +66,40 @@ public final class Node3dVectorCommandOptions {
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Vector3 end) {
-        this.cubicBezier = cubicBezier;
+    public Node3dVectorCommandOptions(EasingValue easing, Double startTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Vector3 end, Double endTime) {
-        this.cubicBezier = cubicBezier;
+    public Node3dVectorCommandOptions(EasingValue easing, Double startTime, Double endTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Vector3 end, Double endTime, Vector3 start) {
-        this.cubicBezier = cubicBezier;
+    public Node3dVectorCommandOptions(EasingValue easing, Double startTime, Double endTime, Vector3 start) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
         this.start = start;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions(CubicBezierEasing cubicBezier, Easing easing, Vector3 end, Double endTime, Vector3 start, Double startTime) {
-        this.cubicBezier = cubicBezier;
+    public Node3dVectorCommandOptions(EasingValue easing, Double startTime, Double endTime, Vector3 start, Vector3 end) {
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -141,18 +120,33 @@ public final class Node3dVectorCommandOptions {
      * Builder for {@link Node3dVectorCommandOptions}.
      */
     public static final class Builder {
-        private CubicBezierEasing cubicBezier;
-        private Easing easing;
+        private EasingValue easing;
         private Vector3 end;
         private Double endTime;
         private Vector3 start;
         private Double startTime;
 
         /**
-         * An optional cubic-bezier easing.
+         * The easing function.
          */
-        public Builder cubicBezier(CubicBezierEasing value) {
-            this.cubicBezier = value;
+        public Builder easing(EasingValue value) {
+            this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 
@@ -160,7 +154,7 @@ public final class Node3dVectorCommandOptions {
          * The easing function.
          */
         public Builder easing(Easing value) {
-            this.easing = value;
+            this.easing = new EasingValue(value);
             return this;
         }
 

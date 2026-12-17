@@ -40,7 +40,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The easing applied inside the segment.</value>
         [DataMember(Name = "easing", EmitDefaultValue = true)]
-        public Easing? Easing { get; set; }
+        public OsbEasing? Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingSegment" /> class.
         /// </summary>
@@ -54,7 +54,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="from">The output value at start. (required).</param>
         /// <param name="start">The segment start in normalized time. (required).</param>
         /// <param name="to">The output value at end. (required).</param>
-        public EasingSegment(Easing? easing = default, double end = default, double from = default, double start = default, double to = default)
+        public EasingSegment(OsbEasing? easing = default, double end = default, double from = default, double start = default, double to = default)
         {
             this.End = end;
             this.From = from;

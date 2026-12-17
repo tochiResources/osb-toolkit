@@ -16,7 +16,7 @@ use osb_runtime::storyboarding::{
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::enums::{CubicBezierEasing, Easing, OsbLayer, OsbLoopType, OsbOrigin};
+use crate::enums::{EasingValue, OsbLayer, OsbLoopType, OsbOrigin};
 use crate::math::{Color4, Vector2};
 use crate::model::AnimationMeta;
 
@@ -87,10 +87,8 @@ pub struct StoryboardCommand {
     pub start_time: f64,
     /// The end time in milliseconds.
     pub end_time: f64,
-    /// The easing function.
-    pub easing: Easing,
-    /// An optional CSS-style cubic-bezier custom easing.
-    pub cubic_bezier: Option<CubicBezierEasing>,
+    /// The easing function or custom cubic-bezier curve.
+    pub easing: EasingValue,
     /// The value at the command start time.
     pub start: CommandValue,
     /// The value at the command end time.
@@ -361,8 +359,7 @@ fn commands(map: &HashMap<RuntimeCommandType, Vec<RuntimeCommand>>) -> Vec<Story
                     kind: kind.into(),
                     start_time: command.start_time,
                     end_time: command.end_time,
-                    easing: command.easing,
-                    cubic_bezier: command.cubic_bezier,
+                    easing: command_easing_value(command),
                     start: command.start_value.into(),
                     end: command.end_value.into(),
                 });
@@ -516,16 +513,28 @@ impl StoryboardCommandKind {
     }
 }
 
+fn command_easing_value(command: &RuntimeCommand) -> EasingValue {
+    match command.cubic_bezier {
+        Some(curve) => EasingValue::CubicBezier(curve),
+        None if (command.easing_intensity - 1.0).abs() > f64::EPSILON => EasingValue::Easing(
+            crate::enums::Easing::with_intensity(command.easing, command.easing_intensity),
+        ),
+        None => EasingValue::OsbEasing(command.easing),
+    }
+}
+
 fn push_commands(sprite: &mut RuntimeSprite, commands: &[StoryboardCommand]) {
     for command in commands {
+        let (easing, easing_intensity, cubic_bezier) = command.easing.to_runtime();
         let mut runtime = RuntimeCommand::new(
             command.start_time,
             command.end_time,
-            command.easing,
+            easing,
             command.start.to_runtime(),
             command.end.to_runtime(),
         );
-        runtime.cubic_bezier = command.cubic_bezier;
+        runtime.easing_intensity = easing_intensity;
+        runtime.cubic_bezier = cubic_bezier;
         sprite.push_command(command.kind.to_runtime(), runtime);
     }
 }

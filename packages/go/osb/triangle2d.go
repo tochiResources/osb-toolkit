@@ -355,13 +355,13 @@ func (a *Triangle2dService) colorAtExecute(r Triangle2dAPIColorAtRequest) (*Colo
 }
 
 type Triangle2dAPIConfigureRequest struct {
-	ctx                      context.Context
-	ApiService               *Triangle2dService
-	object2dConfigureRequest *Object2dConfigureRequest
+	ctx                        context.Context
+	ApiService                 *Triangle2dService
+	triangle2dConfigureRequest *Triangle2dConfigureRequest
 }
 
-func (r Triangle2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Triangle2dAPIConfigureRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
+func (r Triangle2dAPIConfigureRequest) Triangle2dConfigureRequest(triangle2dConfigureRequest Triangle2dConfigureRequest) Triangle2dAPIConfigureRequest {
+	r.triangle2dConfigureRequest = &triangle2dConfigureRequest
 	return r
 }
 
@@ -405,8 +405,8 @@ func (a *Triangle2dService) configureExecute(r Triangle2dAPIConfigureRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	if r.triangle2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("triangle2dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -427,7 +427,7 @@ func (a *Triangle2dService) configureExecute(r Triangle2dAPIConfigureRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object2dConfigureRequest
+	localVarPostBody = r.triangle2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1316,117 +1316,6 @@ func (a *Triangle2dService) scaleAtExecute(r Triangle2dAPIScaleAtRequest) (*Vect
 	}
 	// body params
 	localVarPostBody = r.object2dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Triangle2dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Triangle2dService
-	object2dConfigureRequest *Object2dConfigureRequest
-}
-
-func (r Triangle2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Triangle2dAPISetInitialStateRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
-	return r
-}
-
-func (r Triangle2dAPISetInitialStateRequest) Execute() (*Triangle2dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
-}
-
-/*
-SetInitialState Update the 2d triangle's initial state and return its information.
-
-Update the 2d triangle's initial state and return its information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Triangle2dAPISetInitialStateRequest
-*/
-func (a *Triangle2dService) SetInitialState(ctx context.Context) Triangle2dAPISetInitialStateRequest {
-	return Triangle2dAPISetInitialStateRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Triangle2dInfo
-func (a *Triangle2dService) setInitialStateExecute(r Triangle2dAPISetInitialStateRequest) (*Triangle2dInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Triangle2dInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Triangle2dService.SetInitialState")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Triangle2d.setInitialState"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.object2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

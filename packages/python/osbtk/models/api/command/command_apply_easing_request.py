@@ -17,16 +17,19 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+from osbtk.models.easing.osb_easing import OsbEasing
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 _MODEL_FIELD_UNSET: Any = object()
 
 
@@ -35,7 +38,7 @@ class CommandApplyEasingRequest(BaseModel):
     Re-ease command spans using the requested easing function.
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
-    easing: Easing = Field(description="The easing function.")
+    easing: EasingValue = Field(description="The easing function.")
     kind: StoryboardCommandKind = Field(description="The command kind.")
     samples: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sample count.")
     __properties: ClassVar[List[str]] = ["commands", "easing", "kind", "samples"]
@@ -48,10 +51,19 @@ class CommandApplyEasingRequest(BaseModel):
     )
 
 
+    @field_validator("easing", mode='before')
+    @classmethod
+    def _coerce_child_union_easing(cls, value):
+        if value is None or isinstance(value, EasingValue):
+            return value
+        if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
+            return EasingValue(value)
+        return value
+
     def __init__(
         self,
         commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
-        easing: Easing = _MODEL_FIELD_UNSET,
+        easing: EasingValue = _MODEL_FIELD_UNSET,
         kind: StoryboardCommandKind = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -101,6 +113,9 @@ class CommandApplyEasingRequest(BaseModel):
             for _item_commands in self.commands:
                 _items.append(_item_commands.to_dict() if _item_commands is not None else None)
             _dict['commands'] = _items
+        # override the default output from pydantic by calling `to_dict()` of easing
+        if self.easing:
+            _dict['easing'] = self.easing.to_dict()
         # set to None if samples (nullable) is None
         # and model_fields_set contains the field
         if self.samples is None and "samples" in self.model_fields_set:
@@ -119,7 +134,7 @@ class CommandApplyEasingRequest(BaseModel):
 
         _obj = cls.model_validate({
             "commands": [StoryboardCommand.from_dict(_item) for _item in obj["commands"]] if obj.get("commands") is not None else None,
-            "easing": obj.get("easing"),
+            "easing": EasingValue.from_dict(obj["easing"]) if obj.get("easing") is not None else None,
             "kind": obj.get("kind"),
             "samples": obj.get("samples")
         })

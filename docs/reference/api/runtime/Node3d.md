@@ -14,13 +14,12 @@ Append an additive-blend parameter command to the 3d node.
 
 ```ts
 additive(): void
-additive(cubicBezier: CubicBezierEasing | null): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): void
+additive(easing: EasingValue): void
+additive(easing: EasingValue, startTime: number): void
+additive(easing: EasingValue, startTime: number, endTime: number): void
+additive(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null): void
+additive(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number): void
+additive(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): void
 additive(options: Node3dParameterCommandOptions): void
 ```
 
@@ -30,13 +29,12 @@ A parameter command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar amount. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `parameter` | `ParameterType | null` | no | The parameter kind. |
 | `start` | `number` | no | The starting scalar amount. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar amount. |
 
 ### `anchor`
 
@@ -44,12 +42,11 @@ Append an anchor command to the 3d node.
 
 ```ts
 anchor(): void
-anchor(cubicBezier: CubicBezierEasing | null): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3, startTime: number): void
+anchor(easing: EasingValue): void
+anchor(easing: EasingValue, startTime: number): void
+anchor(easing: EasingValue, startTime: number, endTime: number): void
+anchor(easing: EasingValue, startTime: number, endTime: number, start: Vector3): void
+anchor(easing: EasingValue, startTime: number, endTime: number, start: Vector3, end: Vector3): void
 anchor(options: Node3dVectorCommandOptions): void
 ```
 
@@ -59,12 +56,11 @@ A vector command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Vector3` | no | The ending vector value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Vector3` | no | The starting vector value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Vector3` | no | The ending vector value. |
 
 ### `anchorAt`
 
@@ -89,12 +85,11 @@ Append an X-axis anchor command to the 3d node.
 
 ```ts
 anchorX(): void
-anchorX(cubicBezier: CubicBezierEasing | null): void
-anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+anchorX(easing: EasingValue): void
+anchorX(easing: EasingValue, startTime: number): void
+anchorX(easing: EasingValue, startTime: number, endTime: number): void
+anchorX(easing: EasingValue, startTime: number, endTime: number, start: number): void
+anchorX(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 anchorX(options: Node3dScalarCommandOptions): void
 ```
 
@@ -104,12 +99,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `anchorY`
 
@@ -117,12 +111,11 @@ Append a Y-axis anchor command to the 3d node.
 
 ```ts
 anchorY(): void
-anchorY(cubicBezier: CubicBezierEasing | null): void
-anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+anchorY(easing: EasingValue): void
+anchorY(easing: EasingValue, startTime: number): void
+anchorY(easing: EasingValue, startTime: number, endTime: number): void
+anchorY(easing: EasingValue, startTime: number, endTime: number, start: number): void
+anchorY(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 anchorY(options: Node3dScalarCommandOptions): void
 ```
 
@@ -132,12 +125,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `anchorZ`
 
@@ -145,12 +137,11 @@ Append a Z-axis anchor command to the 3d node.
 
 ```ts
 anchorZ(): void
-anchorZ(cubicBezier: CubicBezierEasing | null): void
-anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+anchorZ(easing: EasingValue): void
+anchorZ(easing: EasingValue, startTime: number): void
+anchorZ(easing: EasingValue, startTime: number, endTime: number): void
+anchorZ(easing: EasingValue, startTime: number, endTime: number, start: number): void
+anchorZ(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 anchorZ(options: Node3dScalarCommandOptions): void
 ```
 
@@ -160,12 +151,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `clearAllCommands`
 
@@ -221,14 +211,13 @@ Append a transform command to the 3d node.
 
 ```ts
 command(): void
-command(cubicBezier: CubicBezierEasing | null): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null, start: CommandValue | null): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null, start: CommandValue | null, startTime: number): void
+command(easing: EasingValue): void
+command(easing: EasingValue, startTime: number): void
+command(easing: EasingValue, startTime: number, endTime: number): void
+command(easing: EasingValue, startTime: number, endTime: number, start: CommandValue | null): void
+command(easing: EasingValue, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null): void
+command(easing: EasingValue, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): void
+command(easing: EasingValue, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null, kind: StoryboardCommandKind): void
 command(options: Node3dCommandOptions): void
 ```
 
@@ -238,14 +227,13 @@ A 3D node command request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `CommandValue | null` | no | The command's end value payload. |
-| `endTime` | `number` | no | The command end time in milliseconds. |
-| `kind` | `StoryboardCommandKind` | no | The command kind. |
-| `parameter` | `ParameterType | null` | no | The parameter kind for a parameter command. |
-| `start` | `CommandValue | null` | no | The command's start value payload. |
+| `easing` | `EasingValue` | no | The easing function. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `CommandValue | null` | no | The command's start value payload. |
+| `end` | `CommandValue | null` | no | The command's end value payload. |
+| `parameter` | `ParameterType | null` | no | The parameter kind for a parameter command. |
+| `kind` | `StoryboardCommandKind` | no | The command kind. |
 
 ### `commandStats`
 
@@ -269,76 +257,60 @@ Configure the 3d node's state and flags and return its information.
 
 ```ts
 configure(): Node3dInfo
-configure(additive: boolean | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[]): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[]): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][]): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[]): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[]): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[]): Node3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[], zDepth: number | null): Node3dInfo
-configure(options: Object3dConfigureOptions): Node3dInfo
+configure(commandSplitThreshold: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, sorter: SorterType | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, sorter: SorterType | null, sortIndex: number | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, sorter: SorterType | null, sortIndex: number | null, texturePath: string | null): Node3dInfo
+configure(commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, sorter: SorterType | null, sortIndex: number | null, texturePath: string | null, zDepth: number | null): Node3dInfo
+configure(options: Node3dConfigureOptions): Node3dInfo
 ```
 
-**Options — `Object3dConfigureOptions`**
+**Options — `Node3dConfigureOptions`**
 
-Update a 3D object's initial state and flags.
+Update a 3D node's state and flags.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `additive` | `boolean | null` | no | Whether the object starts additive. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `color` | `Color4 | null` | no | The initial tint color. |
 | `commandSplitThreshold` | `number | null` | no | The command split threshold for `.osb` export. |
 | `dimensions` | `Vector3 | null` | no | The object dimensions. |
 | `dofDisabled` | `boolean | null` | no | Whether depth-of-field processing is disabled. |
 | `dofLevel` | `number | null` | no | The active depth-of-field level. |
-| `end` | `Keyframe3[]` | no | The line end keyframes. |
 | `exclude` | `boolean | null` | no | Whether the object is excluded from output. |
-| `faces` | `MeshFace[]` | no | The mesh faces. |
 | `layer` | `OsbLayer | null` | no | The osu! layer assignment. |
 | `lodDisabled` | `boolean | null` | no | Whether level-of-detail processing is disabled. |
 | `lodLevel` | `number | null` | no | The active level-of-detail level. |
-| `materials` | `unknown` | no | Material name to sprite path. |
 | `name` | `string | null` | no | A label for debugging. |
 | `opacity` | `number | null` | no | The initial opacity in `0..=1`. |
 | `orientation` | `Vector4 | null` | no | The orientation quaternion. |
 | `origin` | `number | null` | no | The sprite anchor origin id (`0..8`). |
 | `pivot` | `Vector3 | null` | no | The local pivot. |
-| `points` | `Keyframe3[][]` | no | The triangle point channels. |
 | `position` | `Vector3 | null` | no | The initial position. |
 | `rotation` | `Vector3 | null` | no | The initial rotation. |
 | `rotationX` | `number | null` | no | The independent X rotation. |
 | `rotationY` | `number | null` | no | The independent Y rotation. |
 | `rotationZ` | `number | null` | no | The independent Z rotation. |
 | `scale` | `Vector3 | null` | no | The initial scale. |
-| `start` | `Keyframe3[]` | no | The line start keyframes. |
+| `sorter` | `SorterType | null` | no | The child ordering strategy. |
+| `sortIndex` | `number | null` | no | The sort key used by index sorters. |
 | `texturePath` | `string | null` | no | The texture path. |
-| `thickness` | `Keyframe1[]` | no | The line thickness keyframes. |
-| `vertices` | `Vector3[]` | no | The mesh vertices. |
 | `zDepth` | `number | null` | no | The painter's-algorithm depth. |
 
 ### `dimensionsAt`
@@ -372,13 +344,12 @@ Append a horizontal-flip parameter command to the 3d node.
 
 ```ts
 flipH(): void
-flipH(cubicBezier: CubicBezierEasing | null): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): void
+flipH(easing: EasingValue): void
+flipH(easing: EasingValue, startTime: number): void
+flipH(easing: EasingValue, startTime: number, endTime: number): void
+flipH(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null): void
+flipH(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number): void
+flipH(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): void
 flipH(options: Node3dParameterCommandOptions): void
 ```
 
@@ -388,13 +359,12 @@ A parameter command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar amount. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `parameter` | `ParameterType | null` | no | The parameter kind. |
 | `start` | `number` | no | The starting scalar amount. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar amount. |
 
 ### `flipV`
 
@@ -402,13 +372,12 @@ Append a vertical-flip parameter command to the 3d node.
 
 ```ts
 flipV(): void
-flipV(cubicBezier: CubicBezierEasing | null): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): void
+flipV(easing: EasingValue): void
+flipV(easing: EasingValue, startTime: number): void
+flipV(easing: EasingValue, startTime: number, endTime: number): void
+flipV(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null): void
+flipV(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number): void
+flipV(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): void
 flipV(options: Node3dParameterCommandOptions): void
 ```
 
@@ -418,13 +387,12 @@ A parameter command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar amount. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `parameter` | `ParameterType | null` | no | The parameter kind. |
 | `start` | `number` | no | The starting scalar amount. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar amount. |
 
 ### `inScreenBounds`
 
@@ -462,12 +430,11 @@ Append a move command to the 3d node.
 
 ```ts
 move(): void
-move(cubicBezier: CubicBezierEasing | null): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3, startTime: number): void
+move(easing: EasingValue): void
+move(easing: EasingValue, startTime: number): void
+move(easing: EasingValue, startTime: number, endTime: number): void
+move(easing: EasingValue, startTime: number, endTime: number, start: Vector3): void
+move(easing: EasingValue, startTime: number, endTime: number, start: Vector3, end: Vector3): void
 move(options: Node3dVectorCommandOptions): void
 ```
 
@@ -477,12 +444,11 @@ A vector command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Vector3` | no | The ending vector value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Vector3` | no | The starting vector value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Vector3` | no | The ending vector value. |
 
 ### `moveX`
 
@@ -490,12 +456,11 @@ Append a horizontal move command to the 3d node.
 
 ```ts
 moveX(): void
-moveX(cubicBezier: CubicBezierEasing | null): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+moveX(easing: EasingValue): void
+moveX(easing: EasingValue, startTime: number): void
+moveX(easing: EasingValue, startTime: number, endTime: number): void
+moveX(easing: EasingValue, startTime: number, endTime: number, start: number): void
+moveX(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 moveX(options: Node3dScalarCommandOptions): void
 ```
 
@@ -505,12 +470,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `moveY`
 
@@ -518,12 +482,11 @@ Append a vertical move command to the 3d node.
 
 ```ts
 moveY(): void
-moveY(cubicBezier: CubicBezierEasing | null): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+moveY(easing: EasingValue): void
+moveY(easing: EasingValue, startTime: number): void
+moveY(easing: EasingValue, startTime: number, endTime: number): void
+moveY(easing: EasingValue, startTime: number, endTime: number, start: number): void
+moveY(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 moveY(options: Node3dScalarCommandOptions): void
 ```
 
@@ -533,12 +496,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `moveZ`
 
@@ -546,12 +508,11 @@ Append a Z-axis move command to the 3d node.
 
 ```ts
 moveZ(): void
-moveZ(cubicBezier: CubicBezierEasing | null): void
-moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+moveZ(easing: EasingValue): void
+moveZ(easing: EasingValue, startTime: number): void
+moveZ(easing: EasingValue, startTime: number, endTime: number): void
+moveZ(easing: EasingValue, startTime: number, endTime: number, start: number): void
+moveZ(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 moveZ(options: Node3dScalarCommandOptions): void
 ```
 
@@ -561,12 +522,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `orientation`
 
@@ -574,13 +534,12 @@ Append a quaternion orientation command to the 3d node.
 
 ```ts
 orientation(): void
-orientation(cubicBezier: CubicBezierEasing | null): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[]): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[], start: Vector4): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[], start: Vector4, startTime: number): void
+orientation(easing: EasingValue): void
+orientation(easing: EasingValue, startTime: number): void
+orientation(easing: EasingValue, startTime: number, endTime: number): void
+orientation(easing: EasingValue, startTime: number, endTime: number, start: Vector4): void
+orientation(easing: EasingValue, startTime: number, endTime: number, start: Vector4, end: Vector4): void
+orientation(easing: EasingValue, startTime: number, endTime: number, start: Vector4, end: Vector4, lockedAxes: ChannelAxis[]): void
 orientation(options: Node3dOrientationOptions): void
 ```
 
@@ -590,13 +549,29 @@ An orientation command request for a 3D node using quaternion interpolation.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Vector4` | no | The ending orientation quaternion. |
-| `endTime` | `number` | no | The command end time in milliseconds. |
-| `lockedAxes` | `ChannelAxis[]` | no | The axes locked during quaternion interpolation. |
-| `start` | `Vector4` | no | The starting orientation quaternion. |
+| `easing` | `EasingValue` | no | The easing function. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `Vector4` | no | The starting orientation quaternion. |
+| `end` | `Vector4` | no | The ending orientation quaternion. |
+| `lockedAxes` | `ChannelAxis[]` | no | The axes locked during quaternion interpolation. |
+
+### `orientationAt`
+
+Sample the 3d node's orientation quaternion at a time.
+
+```ts
+orientationAt(time: number): Vector4
+orientationAt(options: Object3dTimeOptions): Vector4
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
 
 ### `parameter`
 
@@ -604,13 +579,12 @@ Append a parameter command to the 3d node.
 
 ```ts
 parameter(): void
-parameter(cubicBezier: CubicBezierEasing | null): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): void
+parameter(easing: EasingValue): void
+parameter(easing: EasingValue, startTime: number): void
+parameter(easing: EasingValue, startTime: number, endTime: number): void
+parameter(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null): void
+parameter(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number): void
+parameter(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): void
 parameter(options: Node3dParameterCommandOptions): void
 ```
 
@@ -620,13 +594,12 @@ A parameter command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar amount. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `parameter` | `ParameterType | null` | no | The parameter kind. |
 | `start` | `number` | no | The starting scalar amount. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar amount. |
 
 ### `positionAt`
 
@@ -651,12 +624,11 @@ Append a rotation command to the 3d node.
 
 ```ts
 rotate(): void
-rotate(cubicBezier: CubicBezierEasing | null): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+rotate(easing: EasingValue): void
+rotate(easing: EasingValue, startTime: number): void
+rotate(easing: EasingValue, startTime: number, endTime: number): void
+rotate(easing: EasingValue, startTime: number, endTime: number, start: number): void
+rotate(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 rotate(options: Node3dScalarCommandOptions): void
 ```
 
@@ -666,12 +638,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `rotateX`
 
@@ -679,12 +650,11 @@ Append an X-axis rotation command to the 3d node.
 
 ```ts
 rotateX(): void
-rotateX(cubicBezier: CubicBezierEasing | null): void
-rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+rotateX(easing: EasingValue): void
+rotateX(easing: EasingValue, startTime: number): void
+rotateX(easing: EasingValue, startTime: number, endTime: number): void
+rotateX(easing: EasingValue, startTime: number, endTime: number, start: number): void
+rotateX(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 rotateX(options: Node3dScalarCommandOptions): void
 ```
 
@@ -694,12 +664,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `rotateY`
 
@@ -707,12 +676,11 @@ Append a Y-axis rotation command to the 3d node.
 
 ```ts
 rotateY(): void
-rotateY(cubicBezier: CubicBezierEasing | null): void
-rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+rotateY(easing: EasingValue): void
+rotateY(easing: EasingValue, startTime: number): void
+rotateY(easing: EasingValue, startTime: number, endTime: number): void
+rotateY(easing: EasingValue, startTime: number, endTime: number, start: number): void
+rotateY(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 rotateY(options: Node3dScalarCommandOptions): void
 ```
 
@@ -722,12 +690,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `rotateZ`
 
@@ -735,12 +702,11 @@ Append a Z-axis rotation command to the 3d node.
 
 ```ts
 rotateZ(): void
-rotateZ(cubicBezier: CubicBezierEasing | null): void
-rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+rotateZ(easing: EasingValue): void
+rotateZ(easing: EasingValue, startTime: number): void
+rotateZ(easing: EasingValue, startTime: number, endTime: number): void
+rotateZ(easing: EasingValue, startTime: number, endTime: number, start: number): void
+rotateZ(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 rotateZ(options: Node3dScalarCommandOptions): void
 ```
 
@@ -750,71 +716,19 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `rotationAt`
 
 Sample the 3d node's local rotation at a time.
 
 ```ts
-rotationAt(time: number): number
-rotationAt(options: Object3dTimeOptions): number
-```
-
-**Options — `Object3dTimeOptions`**
-
-An active-state query for a 3D object.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `time` | `number` | yes | The sample time in milliseconds. |
-
-### `rotationXAt`
-
-Sample the 3d node's X rotation at a time.
-
-```ts
-rotationXAt(time: number): number
-rotationXAt(options: Object3dTimeOptions): number
-```
-
-**Options — `Object3dTimeOptions`**
-
-An active-state query for a 3D object.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `time` | `number` | yes | The sample time in milliseconds. |
-
-### `rotationYAt`
-
-Sample the 3d node's Y rotation at a time.
-
-```ts
-rotationYAt(time: number): number
-rotationYAt(options: Object3dTimeOptions): number
-```
-
-**Options — `Object3dTimeOptions`**
-
-An active-state query for a 3D object.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `time` | `number` | yes | The sample time in milliseconds. |
-
-### `rotationZAt`
-
-Sample the 3d node's Z rotation at a time.
-
-```ts
-rotationZAt(time: number): number
-rotationZAt(options: Object3dTimeOptions): number
+rotationAt(time: number): Vector3
+rotationAt(options: Object3dTimeOptions): Vector3
 ```
 
 **Options — `Object3dTimeOptions`**
@@ -831,12 +745,11 @@ Append a uniform scale command to the 3d node.
 
 ```ts
 scale(): void
-scale(cubicBezier: CubicBezierEasing | null): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+scale(easing: EasingValue): void
+scale(easing: EasingValue, startTime: number): void
+scale(easing: EasingValue, startTime: number, endTime: number): void
+scale(easing: EasingValue, startTime: number, endTime: number, start: number): void
+scale(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 scale(options: Node3dScalarCommandOptions): void
 ```
 
@@ -846,12 +759,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `scaleAt`
 
@@ -876,12 +788,11 @@ Append a per-axis scale command to the 3d node.
 
 ```ts
 scaleVec(): void
-scaleVec(cubicBezier: CubicBezierEasing | null): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3, startTime: number): void
+scaleVec(easing: EasingValue): void
+scaleVec(easing: EasingValue, startTime: number): void
+scaleVec(easing: EasingValue, startTime: number, endTime: number): void
+scaleVec(easing: EasingValue, startTime: number, endTime: number, start: Vector3): void
+scaleVec(easing: EasingValue, startTime: number, endTime: number, start: Vector3, end: Vector3): void
 scaleVec(options: Node3dVectorCommandOptions): void
 ```
 
@@ -891,12 +802,11 @@ A vector command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Vector3` | no | The ending vector value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Vector3` | no | The starting vector value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Vector3` | no | The ending vector value. |
 
 ### `scaleX`
 
@@ -904,12 +814,11 @@ Append an X-axis scale command to the 3d node.
 
 ```ts
 scaleX(): void
-scaleX(cubicBezier: CubicBezierEasing | null): void
-scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+scaleX(easing: EasingValue): void
+scaleX(easing: EasingValue, startTime: number): void
+scaleX(easing: EasingValue, startTime: number, endTime: number): void
+scaleX(easing: EasingValue, startTime: number, endTime: number, start: number): void
+scaleX(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 scaleX(options: Node3dScalarCommandOptions): void
 ```
 
@@ -919,12 +828,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `scaleY`
 
@@ -932,12 +840,11 @@ Append a Y-axis scale command to the 3d node.
 
 ```ts
 scaleY(): void
-scaleY(cubicBezier: CubicBezierEasing | null): void
-scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+scaleY(easing: EasingValue): void
+scaleY(easing: EasingValue, startTime: number): void
+scaleY(easing: EasingValue, startTime: number, endTime: number): void
+scaleY(easing: EasingValue, startTime: number, endTime: number, start: number): void
+scaleY(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 scaleY(options: Node3dScalarCommandOptions): void
 ```
 
@@ -947,12 +854,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `scaleZ`
 
@@ -960,12 +866,11 @@ Append a Z-axis scale command to the 3d node.
 
 ```ts
 scaleZ(): void
-scaleZ(cubicBezier: CubicBezierEasing | null): void
-scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+scaleZ(easing: EasingValue): void
+scaleZ(easing: EasingValue, startTime: number): void
+scaleZ(easing: EasingValue, startTime: number, endTime: number): void
+scaleZ(easing: EasingValue, startTime: number, endTime: number, start: number): void
+scaleZ(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 scaleZ(options: Node3dScalarCommandOptions): void
 ```
 
@@ -975,90 +880,11 @@ A scalar command request for a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
-
-### `setInitialState`
-
-Update the 3d node's initial state and return its information.
-
-```ts
-setInitialState(): Node3dInfo
-setInitialState(additive: boolean | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[]): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[]): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][]): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[]): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[]): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[]): Node3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[], zDepth: number | null): Node3dInfo
-setInitialState(options: Object3dConfigureOptions): Node3dInfo
-```
-
-**Options — `Object3dConfigureOptions`**
-
-Update a 3D object's initial state and flags.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `additive` | `boolean | null` | no | Whether the object starts additive. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `color` | `Color4 | null` | no | The initial tint color. |
-| `commandSplitThreshold` | `number | null` | no | The command split threshold for `.osb` export. |
-| `dimensions` | `Vector3 | null` | no | The object dimensions. |
-| `dofDisabled` | `boolean | null` | no | Whether depth-of-field processing is disabled. |
-| `dofLevel` | `number | null` | no | The active depth-of-field level. |
-| `end` | `Keyframe3[]` | no | The line end keyframes. |
-| `exclude` | `boolean | null` | no | Whether the object is excluded from output. |
-| `faces` | `MeshFace[]` | no | The mesh faces. |
-| `layer` | `OsbLayer | null` | no | The osu! layer assignment. |
-| `lodDisabled` | `boolean | null` | no | Whether level-of-detail processing is disabled. |
-| `lodLevel` | `number | null` | no | The active level-of-detail level. |
-| `materials` | `unknown` | no | Material name to sprite path. |
-| `name` | `string | null` | no | A label for debugging. |
-| `opacity` | `number | null` | no | The initial opacity in `0..=1`. |
-| `orientation` | `Vector4 | null` | no | The orientation quaternion. |
-| `origin` | `number | null` | no | The sprite anchor origin id (`0..8`). |
-| `pivot` | `Vector3 | null` | no | The local pivot. |
-| `points` | `Keyframe3[][]` | no | The triangle point channels. |
-| `position` | `Vector3 | null` | no | The initial position. |
-| `rotation` | `Vector3 | null` | no | The initial rotation. |
-| `rotationX` | `number | null` | no | The independent X rotation. |
-| `rotationY` | `number | null` | no | The independent Y rotation. |
-| `rotationZ` | `number | null` | no | The independent Z rotation. |
-| `scale` | `Vector3 | null` | no | The initial scale. |
-| `start` | `Keyframe3[]` | no | The line start keyframes. |
-| `texturePath` | `string | null` | no | The texture path. |
-| `thickness` | `Keyframe1[]` | no | The line thickness keyframes. |
-| `vertices` | `Vector3[]` | no | The mesh vertices. |
-| `zDepth` | `number | null` | no | The painter's-algorithm depth. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `setName`
 
@@ -1195,8 +1021,8 @@ An active-state query for a 3D object.
 Sample the 3d node's world rotation at a time.
 
 ```ts
-worldRotationAt(time: number): number
-worldRotationAt(options: Object3dTimeOptions): number
+worldRotationAt(time: number): Vector3
+worldRotationAt(options: Object3dTimeOptions): Vector3
 ```
 
 **Options — `Object3dTimeOptions`**

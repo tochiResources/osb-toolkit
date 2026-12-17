@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -56,7 +56,7 @@ public class EasingBlendEasingRequest {
   public static final String SERIALIZED_NAME_A = "a";
   @SerializedName(SERIALIZED_NAME_A)
   @javax.annotation.Nonnull
-  private Easing a;
+  private OsbEasing a;
 
   public static final String SERIALIZED_NAME_AMOUNT = "amount";
   @SerializedName(SERIALIZED_NAME_AMOUNT)
@@ -66,7 +66,7 @@ public class EasingBlendEasingRequest {
   public static final String SERIALIZED_NAME_B = "b";
   @SerializedName(SERIALIZED_NAME_B)
   @javax.annotation.Nonnull
-  private Easing b;
+  private OsbEasing b;
 
   public static final String SERIALIZED_NAME_T = "t";
   @SerializedName(SERIALIZED_NAME_T)
@@ -83,13 +83,13 @@ public class EasingBlendEasingRequest {
    * @param b the b value
    * @param t the t value
    */
-  public EasingBlendEasingRequest(Easing a, Easing b, Double t) {
+  public EasingBlendEasingRequest(OsbEasing a, OsbEasing b, Double t) {
     this.a = java.util.Objects.requireNonNull(a, "a");
     this.b = java.util.Objects.requireNonNull(b, "b");
     this.t = java.util.Objects.requireNonNull(t, "t");
   }
 
-  public EasingBlendEasingRequest a(@javax.annotation.Nonnull Easing a) {
+  public EasingBlendEasingRequest a(@javax.annotation.Nonnull OsbEasing a) {
     this.a = a;
     return this;
   }
@@ -99,11 +99,11 @@ public class EasingBlendEasingRequest {
    * @return a
    */
   @javax.annotation.Nonnull
-  public Easing getA() {
+  public OsbEasing getA() {
     return a;
   }
 
-  public void setA(@javax.annotation.Nonnull Easing a) {
+  public void setA(@javax.annotation.Nonnull OsbEasing a) {
     this.a = a;
   }
 
@@ -127,7 +127,7 @@ public class EasingBlendEasingRequest {
   }
 
 
-  public EasingBlendEasingRequest b(@javax.annotation.Nonnull Easing b) {
+  public EasingBlendEasingRequest b(@javax.annotation.Nonnull OsbEasing b) {
     this.b = b;
     return this;
   }
@@ -137,11 +137,11 @@ public class EasingBlendEasingRequest {
    * @return b
    */
   @javax.annotation.Nonnull
-  public Easing getB() {
+  public OsbEasing getB() {
     return b;
   }
 
-  public void setB(@javax.annotation.Nonnull Easing b) {
+  public void setB(@javax.annotation.Nonnull OsbEasing b) {
     this.b = b;
   }
 
@@ -258,9 +258,9 @@ public class EasingBlendEasingRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `a`
-      Easing.validateJsonElement(jsonObj.get("a"));
+      OsbEasing.validateJsonElement(jsonObj.get("a"));
       // validate the required field `b`
-      Easing.validateJsonElement(jsonObj.get("b"));
+      OsbEasing.validateJsonElement(jsonObj.get("b"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

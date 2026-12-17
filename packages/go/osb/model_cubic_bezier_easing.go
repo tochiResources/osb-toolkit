@@ -19,10 +19,10 @@ import (
 // checks if the CubicBezierEasing type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CubicBezierEasing{}
 
-// CubicBezierEasing A CSS-style cubic-bezier easing with optional amplification about linear.  The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. When `amplify` is present the curve's deviation from linear is scaled by that amount, keeping both endpoints fixed.
+// CubicBezierEasing A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. `intensity` warps the curve's timing while keeping both endpoints fixed; the default is `2`.
 type CubicBezierEasing struct {
-	// An optional amplification amount (`>1` strengthens the curve, `<1` relaxes it toward linear).
-	Amplify NullableFloat64 `json:"amplify,omitempty"`
+	// How strong the easing should be (`>1` strengthens the deviation from linear, `<1` relaxes it toward linear).
+	Intensity *float64 `json:"intensity,omitempty"`
 	// The first control point's x coordinate.
 	X1 float64 `json:"x1"`
 	// The second control point's x coordinate.
@@ -39,8 +39,13 @@ type _CubicBezierEasing CubicBezierEasing
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64) *CubicBezierEasing {
+func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64, intensity ...float64) *CubicBezierEasing {
 	this := CubicBezierEasing{}
+	value := 2.0
+	if len(intensity) > 0 {
+		value = intensity[0]
+	}
+	this.Intensity = &value
 	this.X1 = x1
 	this.Y1 = y1
 	this.X2 = x2
@@ -48,62 +53,46 @@ func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64) *Cubic
 	return &this
 }
 
-// NewCubicBezierEasingWithAmplify instantiates a CubicBezierEasing with an amplification scalar.
-func NewCubicBezierEasingWithAmplify(x1 float64, y1 float64, x2 float64, y2 float64, amplify float64) *CubicBezierEasing {
-	this := NewCubicBezierEasing(x1, y1, x2, y2)
-	this.SetAmplify(amplify)
-	return this
-}
-
 // NewCubicBezierEasingWithDefaults instantiates a new CubicBezierEasing object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
 func NewCubicBezierEasingWithDefaults() *CubicBezierEasing {
 	this := CubicBezierEasing{}
+	var intensity float64 = 2
+	this.Intensity = &intensity
 	return &this
 }
 
-// GetAmplify returns the Amplify field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CubicBezierEasing) GetAmplify() float64 {
-	if o == nil || IsNil(o.Amplify.Get()) {
+// GetIntensity returns the Intensity field value if set, zero value otherwise.
+func (o *CubicBezierEasing) GetIntensity() float64 {
+	if o == nil || IsNil(o.Intensity) {
 		var ret float64
 		return ret
 	}
-	return *o.Amplify.Get()
+	return *o.Intensity
 }
 
-// GetAmplifyOk returns a tuple with the Amplify field value if set, nil otherwise
+// GetIntensityOk returns a tuple with the Intensity field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CubicBezierEasing) GetAmplifyOk() (*float64, bool) {
-	if o == nil {
+func (o *CubicBezierEasing) GetIntensityOk() (*float64, bool) {
+	if o == nil || IsNil(o.Intensity) {
 		return nil, false
 	}
-	return o.Amplify.Get(), o.Amplify.IsSet()
+	return o.Intensity, true
 }
 
-// HasAmplify returns a boolean if a field has been set.
-func (o *CubicBezierEasing) HasAmplify() bool {
-	if o != nil && o.Amplify.IsSet() {
+// HasIntensity returns a boolean if a field has been set.
+func (o *CubicBezierEasing) HasIntensity() bool {
+	if o != nil && !IsNil(o.Intensity) {
 		return true
 	}
 
 	return false
 }
 
-// SetAmplify gets a reference to the given NullableFloat64 and assigns it to the Amplify field.
-func (o *CubicBezierEasing) SetAmplify(v float64) {
-	o.Amplify.Set(&v)
-}
-
-// SetAmplifyNil sets the value for Amplify to be an explicit nil
-func (o *CubicBezierEasing) SetAmplifyNil() {
-	o.Amplify.Set(nil)
-}
-
-// UnsetAmplify ensures that no value is present for Amplify, not even an explicit nil
-func (o *CubicBezierEasing) UnsetAmplify() {
-	o.Amplify.Unset()
+// SetIntensity gets a reference to the given float64 and assigns it to the Intensity field.
+func (o *CubicBezierEasing) SetIntensity(v float64) {
+	o.Intensity = &v
 }
 
 // GetX1 returns the X1 field value
@@ -212,8 +201,8 @@ func (o CubicBezierEasing) MarshalJSON() ([]byte, error) {
 
 func (o CubicBezierEasing) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Amplify.IsSet() {
-		toSerialize["amplify"] = o.Amplify.Get()
+	if !IsNil(o.Intensity) {
+		toSerialize["intensity"] = o.Intensity
 	}
 	toSerialize["x1"] = o.X1
 	toSerialize["x2"] = o.X2

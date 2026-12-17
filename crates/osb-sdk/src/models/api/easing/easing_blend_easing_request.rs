@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct EasingBlendEasingRequest {
     /// The first easing.
     #[serde(rename = "a")]
-    pub a: models::Easing,
+    pub a: models::OsbEasing,
     /// The blend amount (default `0.5`).
     #[serde(
         rename = "amount",
@@ -27,7 +27,7 @@ pub struct EasingBlendEasingRequest {
     pub amount: Option<Option<f64>>,
     /// The second easing.
     #[serde(rename = "b")]
-    pub b: models::Easing,
+    pub b: models::OsbEasing,
     /// The normalized time.
     #[serde(rename = "t")]
     pub t: f64,
@@ -35,7 +35,7 @@ pub struct EasingBlendEasingRequest {
 
 impl EasingBlendEasingRequest {
     /// Blend the outputs of two easing functions by an amount in 0..1.
-    pub fn new(a: models::Easing, b: models::Easing, t: f64) -> EasingBlendEasingRequest {
+    pub fn new(a: models::OsbEasing, b: models::OsbEasing, t: f64) -> EasingBlendEasingRequest {
         EasingBlendEasingRequest {
             a,
             amount: None,

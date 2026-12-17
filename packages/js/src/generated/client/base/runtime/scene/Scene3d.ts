@@ -5,9 +5,6 @@ import { Scene3dAPI } from '../../../../api/scene/Scene3dAPI';
 import { Object3d as Object3dBase } from '../storyboard/Object3d';
 import type { Camera3dKind } from '../../../../models/scene/Camera3dKind';
 import type { Color4 } from '../../../../models/color/Color4';
-import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
-import type { MeshFace } from '../../../../models/storyboard/MeshFace';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
@@ -16,7 +13,6 @@ import type { Scene3dInfo } from '../../../../models/scene/Scene3dInfo';
 import type { Scene3dState } from '../../../../models/scene/Scene3dState';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
 import type { Vector3 } from '../../../../models/core/Vector3';
-import type { Vector4 } from '../../../../models/core/Vector4';
 import type { Animation3d } from '../../../runtime/storyboard/Animation3d';
 import type { Camera2d } from '../../../runtime/scene/Camera2d';
 import type { Camera3d } from '../../../runtime/scene/Camera3d';
@@ -26,8 +22,8 @@ import type { Node3d } from '../../../runtime/storyboard/Node3d';
 import type { Scene3d as Scene3dRuntime } from '../../../runtime/scene/Scene3d';
 import type { Sprite3d } from '../../../runtime/storyboard/Sprite3d';
 import type { Triangle3d } from '../../../runtime/storyboard/Triangle3d';
-import type { Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Object3dConfigureOptions, RuntimeObjectLookupOptions, Scene3dAddTimelineOptions, Scene3dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions, Sprite3dCreateOptions, Triangle3dCreateOptions } from '../../../options';
-import { isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isObject3dConfigureOptions, isRuntimeObjectLookupOptions, isScene3dAddTimelineOptions, isScene3dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions, isSprite3dCreateOptions, isTriangle3dCreateOptions } from '../../../options';
+import type { Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, RuntimeObjectLookupOptions, Scene3dAddTimelineOptions, Scene3dConfigureOptions, Scene3dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions, Sprite3dCreateOptions, Triangle3dCreateOptions } from '../../../options';
+import { isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isRuntimeObjectLookupOptions, isScene3dAddTimelineOptions, isScene3dConfigureOptions, isScene3dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions, isSprite3dCreateOptions, isTriangle3dCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Scene3d` base client.
@@ -124,8 +120,8 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Configure the 3d scene's state and return its information.
      */
-    async configure(options: Object3dConfigureOptions): Promise<Scene3dInfo> {
-        return new Scene3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Scene3dAPI['configure']>[0]);
+    async configure(options: Scene3dConfigureOptions): Promise<Scene3dInfo> {
+        return new Scene3dAPI(this.configuration).configure({ ...options, scene: this.value } as Parameters<Scene3dAPI['configure']>[0]);
     }
 
     /**
@@ -1134,7 +1130,7 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's rotation at a time.
      */
-    async rotationAt(time: number): Promise<number>;
+    async rotationAt(time: number): Promise<Vector3>;
     /**
      * Sample the 3d scene's rotation at a time.
      *
@@ -1142,7 +1138,7 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's rotation at a time.
      */
-    async rotationAt(options: Scene3dStateOptions): Promise<number>;
+    async rotationAt(options: Scene3dStateOptions): Promise<Vector3>;
     /**
      * Sample the 3d scene's rotation at a time.
      *
@@ -1150,7 +1146,7 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's rotation at a time.
      */
-    async rotationAt(optionsOrTime?: Scene3dStateOptions | number): Promise<number> {
+    async rotationAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Vector3> {
         const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
             ? optionsOrTime
             : ({ time: optionsOrTime } as Scene3dStateOptions);
@@ -1185,747 +1181,6 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
             ? optionsOrTime
             : ({ time: optionsOrTime } as Scene3dStateOptions);
         return (await new Scene3dAPI(this.configuration).scaleAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['scaleAt']>[0])).value;
-    }
-
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[]): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[]): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][]): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[]): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[]): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     * @param vertices The mesh vertices.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[]): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     * @param vertices The mesh vertices.
-     * @param zDepth The painter's-algorithm depth.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[], zDepth: number | null): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param options Update a 3D object's initial state and flags.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(options: Object3dConfigureOptions): Promise<Scene3dInfo>;
-    /**
-     * Update the 3d scene's initial state and return its information.
-     *
-     * @param options Update a 3D object's initial state and flags.
-     *
-     * @returns Update the 3d scene's initial state and return its information.
-     */
-    async setInitialState(optionsOrAdditive?: Object3dConfigureOptions | boolean | null, bitmapSize?: number[] | null, color?: Color4 | null, commandSplitThreshold?: number | null, dimensions?: Vector3 | null, dofDisabled?: boolean | null, dofLevel?: number | null, end?: Keyframe3[], exclude?: boolean | null, faces?: MeshFace[], layer?: OsbLayer | null, lodDisabled?: boolean | null, lodLevel?: number | null, materials?: unknown, name?: string | null, opacity?: number | null, orientation?: Vector4 | null, origin?: number | null, pivot?: Vector3 | null, points?: Keyframe3[][], position?: Vector3 | null, rotation?: Vector3 | null, rotationX?: number | null, rotationY?: number | null, rotationZ?: number | null, scale?: Vector3 | null, start?: Keyframe3[], texturePath?: string | null, thickness?: Keyframe1[], vertices?: Vector3[], zDepth?: number | null): Promise<Scene3dInfo> {
-        const options: Object3dConfigureOptions = isObject3dConfigureOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, bitmapSize: bitmapSize, color: color, commandSplitThreshold: commandSplitThreshold, dimensions: dimensions, dofDisabled: dofDisabled, dofLevel: dofLevel, end: end, exclude: exclude, faces: faces, layer: layer, lodDisabled: lodDisabled, lodLevel: lodLevel, materials: materials, name: name, opacity: opacity, orientation: orientation, origin: origin, pivot: pivot, points: points, position: position, rotation: rotation, rotationX: rotationX, rotationY: rotationY, rotationZ: rotationZ, scale: scale, start: start, texturePath: texturePath, thickness: thickness, vertices: vertices, zDepth: zDepth } as Object3dConfigureOptions);
-        return new Scene3dAPI(this.configuration).setInitialState({ ...options, object: this.value } as Parameters<Scene3dAPI['setInitialState']>[0]);
     }
 
     /**
@@ -2055,7 +1310,7 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's world rotation at a time.
      */
-    async worldRotationAt(time: number): Promise<number>;
+    async worldRotationAt(time: number): Promise<Vector3>;
     /**
      * Sample the 3d scene's world rotation at a time.
      *
@@ -2063,7 +1318,7 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's world rotation at a time.
      */
-    async worldRotationAt(options: Scene3dStateOptions): Promise<number>;
+    async worldRotationAt(options: Scene3dStateOptions): Promise<Vector3>;
     /**
      * Sample the 3d scene's world rotation at a time.
      *
@@ -2071,7 +1326,7 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's world rotation at a time.
      */
-    async worldRotationAt(optionsOrTime?: Scene3dStateOptions | number): Promise<number> {
+    async worldRotationAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Vector3> {
         const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
             ? optionsOrTime
             : ({ time: optionsOrTime } as Scene3dStateOptions);

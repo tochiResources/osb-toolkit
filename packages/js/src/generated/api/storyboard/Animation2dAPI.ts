@@ -14,6 +14,11 @@
 
 import * as runtime from '../../runtime';
 import {
+    type Animation2dConfigureRequest,
+    Animation2dConfigureRequestFromJSON,
+    Animation2dConfigureRequestToJSON,
+} from '../../models/api/storyboard/Animation2dConfigureRequest';
+import {
     type Animation2dInfo,
     Animation2dInfoFromJSON,
     Animation2dInfoToJSON,
@@ -28,11 +33,6 @@ import {
     IntResultFromJSON,
     IntResultToJSON,
 } from '../../models/api/core/IntResult';
-import {
-    type Object2dConfigureRequest,
-    Object2dConfigureRequestFromJSON,
-    Object2dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object2dConfigureRequest';
 import {
     type Object2dRequest,
     Object2dRequestFromJSON,
@@ -82,7 +82,7 @@ export interface ApiAnimation2dAPIConfigureRequest {
     /**
      * 
      */
-    object2dConfigureRequest: Object2dConfigureRequest;
+    animation2dConfigureRequest: Animation2dConfigureRequest;
 }
 
 export interface ApiAnimation2dAPIEndTimeRequest {
@@ -111,13 +111,6 @@ export interface ApiAnimation2dAPILoopDurationRequest {
      * 
      */
     object2dRequest: Object2dRequest;
-}
-
-export interface ApiAnimation2dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object2dConfigureRequest: Object2dConfigureRequest;
 }
 
 export interface ApiAnimation2dAPIStateAtRequest {
@@ -241,10 +234,10 @@ export class Animation2dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiAnimation2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
+        if (requestParameters['animation2dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling configure().'
+                'animation2dConfigureRequest',
+                'Required parameter "animation2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -262,7 +255,7 @@ export class Animation2dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
+            body: Animation2dConfigureRequestToJSON(requestParameters['animation2dConfigureRequest']),
         };
     }
 
@@ -281,8 +274,8 @@ export class Animation2dAPI extends runtime.BaseAPI {
      * Configure the 2d animation sprite\'s state and return its information.
      * Configure the 2d animation sprite\'s state and return its information.
      */
-    async configure(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation2dInfo> {
-        const response = await this._configureRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
+    async configure(animation2dConfigureRequest: Animation2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation2dInfo> {
+        const response = await this._configureRaw({ animation2dConfigureRequest: animation2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -479,55 +472,6 @@ export class Animation2dAPI extends runtime.BaseAPI {
      */
     async loopDuration(object2dRequest: Object2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._loopDurationRaw({ object2dRequest: object2dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiAnimation2dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation2d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 2d animation sprite\'s initial state and return its information.
-     * Update the 2d animation sprite\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiAnimation2dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Animation2dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Animation2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 2d animation sprite\'s initial state and return its information.
-     * Update the 2d animation sprite\'s initial state and return its information.
-     */
-    async setInitialState(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation2dInfo> {
-        const response = await this._setInitialStateRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 

@@ -15,7 +15,7 @@ int main() {
 
         osbtk::osb_client::EasingValueOptions custom;
         custom.t = 0.5;
-        custom.cubic_bezier = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
+        custom.easing = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
         examples::print_field("customEased", osbtk::osb_client::Easing::easing_value(custom));
 
         osbtk::osb_client::OriginGetOriginVectorOptions origin_options;
@@ -40,15 +40,18 @@ int main() {
         examples::print_field("clamp", osbtk::osb_client::Math::clamp(clamp));
 
         osbtk::osb_client::MathVec2AddOptions add;
-        add.a = osbtk::sdk::Vector2{1.0, 2.0};
+        add.a = osbtk::sdk::Vector2::One;
         add.b = osbtk::sdk::Vector2{3.0, 4.0};
         examples::print_field("vec2Add", osbtk::osb_client::Math::vec2_add(add));
+        examples::print_field("vec2Dot", osbtk::sdk::Vector2{1.0, 2.0}.dot(osbtk::sdk::Vector2{3.0, 4.0}));
+        examples::print_field("vec2Length", osbtk::sdk::Vector2{3.0, 4.0}.length());
 
         osbtk::osb_client::MathColorLerpOptions lerp;
-        lerp.a = osbtk::sdk::Color4{1.0, 0.0, 0.0, 1.0};
-        lerp.b = osbtk::sdk::Color4{0.0, 0.0, 1.0, 1.0};
+        lerp.a = osbtk::sdk::Color4::Red;
+        lerp.b = osbtk::sdk::Color4::Blue;
         lerp.t = 0.5;
         examples::print_field("colorLerp", osbtk::osb_client::Math::color_lerp(lerp));
+        examples::print_field("colorMix", osbtk::sdk::Color4::Red.lerp(osbtk::sdk::Color4::Blue, 0.5));
         examples::print_field("pi", osbtk::osb_client::Math::PI);
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **easing** | [**Easing**](Easing.md) | The easing function. | [optional] [default to null] |
+| **easing** | [**EasingValue**](EasingValue.md) | The easing function. | [optional] [default to null] |
 | **end** | **Double** | The opacity at the end. | [optional] [default to null] |
 | **endTime** | **Double** | The command end time in milliseconds. | [optional] [default to null] |
 | **object** | [**Object3d**](Object3d.md) | The 3D object to update. | [optional] [default to null] |

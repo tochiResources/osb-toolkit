@@ -5,8 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **cubicBezier** | [**CubicBezierEasing**](CubicBezierEasing.md) | An optional cubic-bezier easing. | [optional] [default to null] |
-| **easing** | [**Easing**](Easing.md) | The easing function. | [optional] [default to null] |
+| **easing** | [**EasingValue**](EasingValue.md) | The easing function. | [optional] [default to null] |
 | **end** | **Double** | The ending scalar amount. | [optional] [default to null] |
 | **endTime** | **Double** | The command end time in milliseconds. | [optional] [default to null] |
 | **object** | [**Object2d**](Object2d.md) | The 2D object to update. | [optional] [default to null] |

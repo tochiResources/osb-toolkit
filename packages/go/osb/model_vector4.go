@@ -14,6 +14,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"math"
 )
 
 // checks if the Vector4 type satisfies the MappedNullable interface at compile time
@@ -37,12 +38,12 @@ type _Vector4 Vector4
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVector4(w float64, x float64, y float64, z float64) *Vector4 {
+func NewVector4(x float64, y float64, z float64, w float64) *Vector4 {
 	this := Vector4{}
-	this.W = w
 	this.X = x
 	this.Y = y
 	this.Z = z
+	this.W = w
 	return &this
 }
 
@@ -242,3 +243,49 @@ func (v *NullableVector4) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+var (
+	Vector4Zero  = Vector4{X: 0, Y: 0, Z: 0, W: 0}
+	Vector4One   = Vector4{X: 1, Y: 1, Z: 1, W: 1}
+	Vector4UnitX = Vector4{X: 1, Y: 0, Z: 0, W: 0}
+	Vector4UnitY = Vector4{X: 0, Y: 1, Z: 0, W: 0}
+	Vector4UnitZ = Vector4{X: 0, Y: 0, Z: 1, W: 0}
+	Vector4UnitW = Vector4{X: 0, Y: 0, Z: 0, W: 1}
+)
+
+func Vector4FromScalar(value float64) Vector4 { return Vector4{X: value, Y: value, Z: value, W: value} }
+func (v Vector4) Length() float64             { return math.Sqrt(v.X*v.X + v.Y*v.Y + v.Z*v.Z + v.W*v.W) }
+func (v Vector4) LengthSquared() float64      { return v.X*v.X + v.Y*v.Y + v.Z*v.Z + v.W*v.W }
+func (v Vector4) Add(other Vector4) Vector4 {
+	return Vector4{X: v.X + other.X, Y: v.Y + other.Y, Z: v.Z + other.Z, W: v.W + other.W}
+}
+func (v Vector4) Subtract(other Vector4) Vector4 {
+	return Vector4{X: v.X - other.X, Y: v.Y - other.Y, Z: v.Z - other.Z, W: v.W - other.W}
+}
+func (v Vector4) Multiply(factor float64) Vector4 {
+	return Vector4{X: v.X * factor, Y: v.Y * factor, Z: v.Z * factor, W: v.W * factor}
+}
+func (v Vector4) Divide(factor float64) Vector4 {
+	return Vector4{X: v.X / factor, Y: v.Y / factor, Z: v.Z / factor, W: v.W / factor}
+}
+func (v Vector4) Dot(other Vector4) float64 {
+	return v.X*other.X + v.Y*other.Y + v.Z*other.Z + v.W*other.W
+}
+func (v Vector4) Distance(other Vector4) float64 { return v.Subtract(other).Length() }
+func (v Vector4) Lerp(other Vector4, amount float64) Vector4 {
+	return Vector4{
+		X: v.X + (other.X-v.X)*amount,
+		Y: v.Y + (other.Y-v.Y)*amount,
+		Z: v.Z + (other.Z-v.Z)*amount,
+		W: v.W + (other.W-v.W)*amount,
+	}
+}
+func (v Vector4) Normalized() Vector4 {
+	length := v.Length()
+	if length == 0 {
+		return v
+	}
+	return v.Divide(length)
+}
+func (v *Vector4) Normalize()  { *v = v.Normalized() }
+func (v Vector4) XYZ() Vector3 { return Vector3{X: v.X, Y: v.Y, Z: v.Z} }

@@ -29,7 +29,7 @@ int main() {
                 fade.kind = osbtk::sdk::CommandRequestKind::Fade;
                 fade.start_time = 0.0;
                 fade.end_time = 1000.0;
-                fade.easing = "None";
+                fade.easing = osbtk::sdk::OsbEasing::None;
                 fade.start = osbtk::sdk::CommandValue::from_scalar(0.0);
                 fade.end = osbtk::sdk::CommandValue::from_scalar(1.0);
                 animation.command(fade);

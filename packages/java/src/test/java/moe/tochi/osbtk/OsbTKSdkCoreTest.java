@@ -43,7 +43,7 @@ import moe.tochi.osbtk.model.CurveKind;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.FftRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HitObjectKind;
@@ -105,7 +105,7 @@ class OsbTKSdkCoreTest {
     void appliesEasing() throws Exception {
         assertEquals(
                 0.25,
-                moe.tochi.osbtk.client.core.Easing.applyEasing(Easing.IN_QUAD, 0.5),
+                moe.tochi.osbtk.client.core.Easing.applyEasing(OsbEasing.IN_QUAD, 0.5),
                 1e-6);
     }
 
@@ -240,7 +240,7 @@ class OsbTKSdkCoreTest {
                             .kind(CommandRequestKind.MOVE)
                             .startTime(0.0)
                             .endTime(1000.0)
-                            .easing(Easing.NONE)
+                            .easing(OsbEasing.NONE)
                             .start(CommandValue.vector2(new Vector2().x(0.0).y(0.0)))
                             .end(CommandValue.vector2(new Vector2().x(100.0).y(0.0)))
                             .build());
@@ -272,7 +272,7 @@ class OsbTKSdkCoreTest {
                             .kind(CommandRequestKind.MOVE)
                             .startTime(0.0)
                             .endTime(1000.0)
-                            .easing(Easing.NONE)
+                            .easing(OsbEasing.NONE)
                             .start(CommandValue.vector2(new Vector2().x(0.0).y(0.0)))
                             .end(CommandValue.vector2(new Vector2().x(100.0).y(0.0)))
                             .build());
@@ -293,15 +293,15 @@ class OsbTKSdkCoreTest {
                                     .build());
             CubicBezierEasing amplified = new CubicBezierEasing(0.42, 0.0, 0.58, 1.0, 2.0);
             assertEquals(0.42, amplified.getX1(), 1e-6);
-            assertEquals(2.0, amplified.getAmplify(), 1e-6);
+            assertEquals(2.0, amplified.getIntensity(), 1e-6);
             sprite.fade(amplified, 0.0, 1000.0, 0.0, 1.0);
             sprite.moveX(new double[] {0.42, 0.0, 0.58, 1.0}, 0.0, 1000.0, 0.0, 1.0);
             SpriteState early =
                     sprite.stateAt(
                             SpriteTimeOptions.builder().time(250.0).build());
             assertTrue(early.getOpacity() < 0.05);
-            assertTrue(early.getPosition().getX() > 0.1);
-            assertTrue(early.getPosition().getX() < 0.16);
+            assertTrue(early.getPosition().getX() > 0.04);
+            assertTrue(early.getPosition().getX() < 0.05);
         }
     }
 

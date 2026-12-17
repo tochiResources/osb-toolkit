@@ -22,7 +22,7 @@ var _ MappedNullable = &EasingReverseEasingRequest{}
 // EasingReverseEasingRequest Time-reverse an easing function while keeping the endpoints fixed.
 type EasingReverseEasingRequest struct {
 	// The easing function.
-	Easing Easing `json:"easing"`
+	Easing OsbEasing `json:"easing"`
 	// The normalized time.
 	T float64 `json:"t"`
 }
@@ -33,7 +33,7 @@ type _EasingReverseEasingRequest EasingReverseEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingReverseEasingRequest(easing Easing, t float64) *EasingReverseEasingRequest {
+func NewEasingReverseEasingRequest(easing OsbEasing, t float64) *EasingReverseEasingRequest {
 	this := EasingReverseEasingRequest{}
 	this.Easing = easing
 	this.T = t
@@ -49,9 +49,9 @@ func NewEasingReverseEasingRequestWithDefaults() *EasingReverseEasingRequest {
 }
 
 // GetEasing returns the Easing field value
-func (o *EasingReverseEasingRequest) GetEasing() Easing {
+func (o *EasingReverseEasingRequest) GetEasing() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *EasingReverseEasingRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value
 // and a boolean to check if the value has been set.
-func (o *EasingReverseEasingRequest) GetEasingOk() (*Easing, bool) {
+func (o *EasingReverseEasingRequest) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *EasingReverseEasingRequest) GetEasingOk() (*Easing, bool) {
 }
 
 // SetEasing sets field value
-func (o *EasingReverseEasingRequest) SetEasing(v Easing) {
+func (o *EasingReverseEasingRequest) SetEasing(v OsbEasing) {
 	o.Easing = v
 }
 

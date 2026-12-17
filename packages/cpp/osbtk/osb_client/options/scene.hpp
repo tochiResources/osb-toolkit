@@ -10,6 +10,42 @@
 
 namespace osbtk::osb_client {
 
+/// Update a 2D camera node's state and flags.
+struct Camera2dConfigureOptions {
+    /// The initial anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// Whether the object starts horizontally flipped.
+    std::optional<bool> flip_h;
+    /// Whether the object starts vertically flipped.
+    std::optional<bool> flip_v;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The sprite anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The initial position.
+    std::optional<sdk::Vector2> position;
+    /// The initial rotation in radians.
+    std::optional<double> rotation;
+    /// The initial scale.
+    std::optional<sdk::Vector2> scale;
+};
+
 /// A 2D camera distance query for DOF/LOD sampling.
 struct Camera2dDistanceOptions {
     /// The distance in world units.
@@ -26,6 +62,56 @@ struct Camera2dStateOptions {
 struct Camera2dTimeOptions {
     /// The sample time in milliseconds.
     double time = 0.0;
+};
+
+/// Update a 3D camera node's state and flags.
+struct Camera3dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The orientation quaternion.
+    std::optional<sdk::Vector4> orientation;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot.
+    std::optional<sdk::Vector3> pivot;
+    /// The initial position.
+    std::optional<sdk::Vector3> position;
+    /// The initial rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// The independent X rotation.
+    std::optional<double> rotation_x;
+    /// The independent Y rotation.
+    std::optional<double> rotation_y;
+    /// The independent Z rotation.
+    std::optional<double> rotation_z;
+    /// The initial scale.
+    std::optional<sdk::Vector3> scale;
+    /// The child ordering strategy.
+    std::optional<std::string> sorter;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The painter's-algorithm depth.
+    std::optional<double> z_depth;
 };
 
 /// A 3D camera distance query for DOF/LOD sampling.
@@ -122,130 +208,6 @@ struct Node3dCreateOptions {
     std::string name = "";
 };
 
-/// Update a 2D object's initial state and flags.
-struct Object2dConfigureOptions {
-    /// Whether the sprite starts additive.
-    std::optional<bool> additive;
-    /// The initial anchor offset.
-    std::optional<sdk::Vector2> anchor;
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// The initial tint color.
-    std::optional<sdk::Color4> color;
-    /// The command split threshold for `.osb` export.
-    std::optional<double> command_split_threshold;
-    /// Whether depth-of-field processing is disabled.
-    std::optional<bool> dof_disabled;
-    /// The active depth-of-field level.
-    std::optional<int> dof_level;
-    /// The line end channel.
-    std::optional<Channel2d> end;
-    /// Whether the object is excluded from output.
-    std::optional<bool> exclude;
-    /// The mesh faces.
-    std::optional<std::vector<MeshFace>> faces;
-    /// Whether the object starts horizontally flipped.
-    std::optional<bool> flip_h;
-    /// Whether the object starts vertically flipped.
-    std::optional<bool> flip_v;
-    /// The osu! layer assignment.
-    std::optional<sdk::OsbLayer> layer;
-    /// Whether level-of-detail processing is disabled.
-    std::optional<bool> lod_disabled;
-    /// The active level-of-detail level.
-    std::optional<int> lod_level;
-    /// Material name to sprite path.
-    std::optional<std::string> materials;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// The initial opacity in `0..=1`.
-    std::optional<double> opacity;
-    /// The sprite anchor origin.
-    std::optional<sdk::OsbOrigin> origin;
-    /// The triangle point channels.
-    std::optional<std::vector<Channel2d>> points;
-    /// The initial position.
-    std::optional<sdk::Vector2> position;
-    /// The initial rotation in radians.
-    std::optional<double> rotation;
-    /// The initial scale.
-    std::optional<sdk::Vector2> scale;
-    /// The line start channel.
-    std::optional<Channel2d> start;
-    /// The texture path.
-    std::optional<std::string> texture_path;
-    /// The line thickness channel.
-    std::optional<Channel2d> thickness;
-    /// The mesh vertices.
-    std::optional<std::vector<sdk::Vector2>> vertices;
-};
-
-/// Update a 3D object's initial state and flags.
-struct Object3dConfigureOptions {
-    /// Whether the object starts additive.
-    std::optional<bool> additive;
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// The initial tint color.
-    std::optional<sdk::Color4> color;
-    /// The command split threshold for `.osb` export.
-    std::optional<double> command_split_threshold;
-    /// The object dimensions.
-    std::optional<sdk::Vector3> dimensions;
-    /// Whether depth-of-field processing is disabled.
-    std::optional<bool> dof_disabled;
-    /// The active depth-of-field level.
-    std::optional<int> dof_level;
-    /// The line end keyframes.
-    std::optional<std::vector<Keyframe3>> end;
-    /// Whether the object is excluded from output.
-    std::optional<bool> exclude;
-    /// The mesh faces.
-    std::optional<std::vector<MeshFace>> faces;
-    /// The osu! layer assignment.
-    std::optional<sdk::OsbLayer> layer;
-    /// Whether level-of-detail processing is disabled.
-    std::optional<bool> lod_disabled;
-    /// The active level-of-detail level.
-    std::optional<int> lod_level;
-    /// Material name to sprite path.
-    std::optional<std::string> materials;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// The initial opacity in `0..=1`.
-    std::optional<double> opacity;
-    /// The orientation quaternion.
-    std::optional<sdk::Vector4> orientation;
-    /// The sprite anchor origin id (`0..8`).
-    std::optional<int> origin;
-    /// The local pivot.
-    std::optional<sdk::Vector3> pivot;
-    /// The triangle point channels.
-    std::optional<std::vector<std::vector<Keyframe3>>> points;
-    /// The initial position.
-    std::optional<sdk::Vector3> position;
-    /// The initial rotation.
-    std::optional<sdk::Vector3> rotation;
-    /// The independent X rotation.
-    std::optional<double> rotation_x;
-    /// The independent Y rotation.
-    std::optional<double> rotation_y;
-    /// The independent Z rotation.
-    std::optional<double> rotation_z;
-    /// The initial scale.
-    std::optional<sdk::Vector3> scale;
-    /// The line start keyframes.
-    std::optional<std::vector<Keyframe3>> start;
-    /// The texture path.
-    std::optional<std::string> texture_path;
-    /// The line thickness keyframes.
-    std::optional<std::vector<Keyframe1>> thickness;
-    /// The mesh vertices.
-    std::optional<std::vector<sdk::Vector3>> vertices;
-    /// The painter's-algorithm depth.
-    std::optional<double> z_depth;
-};
-
 /// A generic object lookup request against a scene or the generator runtime.
 struct RuntimeObjectLookupOptions {
     /// The object index to look up.
@@ -260,6 +222,26 @@ struct Scene2dAddTimelineOptions {
     TimelineContextModel timeline = {};
 };
 
+/// Update a 2D scene's state and flags.
+struct Scene2dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
+};
+
 /// A 2D scene sampling request.
 struct Scene2dStateOptions {
     /// The sample time in milliseconds.
@@ -270,6 +252,26 @@ struct Scene2dStateOptions {
 struct Scene3dAddTimelineOptions {
     /// The timeline to add.
     TimelineContextModel timeline = {};
+};
+
+/// Update a 3D scene's state and flags.
+struct Scene3dConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// A label for debugging.
+    std::optional<std::string> name;
 };
 
 /// A 3D scene sampling request.

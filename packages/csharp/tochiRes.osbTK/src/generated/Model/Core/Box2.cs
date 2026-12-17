@@ -44,20 +44,10 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="max">The maximum corner. (required).</param>
         /// <param name="min">The minimum corner. (required).</param>
-        public Box2(Vector2 max = default, Vector2 min = default)
+        public Box2(Vector2 min = default, Vector2 max = default)
         {
-            // to ensure "max" is required (not null)
-            if (max == null)
-            {
-                throw new ArgumentNullException("max is a required property for Box2 and cannot be null");
-            }
-            this.Max = max;
-            // to ensure "min" is required (not null)
-            if (min == null)
-            {
-                throw new ArgumentNullException("min is a required property for Box2 and cannot be null");
-            }
             this.Min = min;
+            this.Max = max;
         }
 
         /// <summary>
@@ -108,4 +98,57 @@ namespace tochiRes.osbTK.Model
         }
     }
 
+}
+
+
+namespace tochiRes.osbTK.Model
+{
+    /// <summary>Provides OpenTK-style helpers for <c>Box2</c>.</summary>
+    public partial class Box2
+    {
+        /// <summary>The <c>Box2.Zero</c> value.</summary>
+        public static readonly Box2 Zero = new(Vector2.Zero, Vector2.Zero);
+        /// <summary>Initializes a new <c>Box2</c> instance.</summary>
+        public Box2(Box2 other) : this(new Vector2(other.Min), new Vector2(other.Max)) { }
+        /// <summary>Gets the <c>Center</c> value.</summary>
+        public Vector2 Center => (Min + Max) * 0.5;
+        /// <summary>Gets the <c>Size</c> value.</summary>
+        public Vector2 Size => Max - Min;
+        /// <summary>Gets the <c>HalfSize</c> value.</summary>
+        public Vector2 HalfSize => Size * 0.5;
+        /// <summary>Gets the <c>Width</c> value.</summary>
+        public double Width => Max.X - Min.X;
+        /// <summary>Gets the <c>Height</c> value.</summary>
+        public double Height => Max.Y - Min.Y;
+        /// <summary>Returns whether the box contains the point.</summary>
+        public bool Contains(Vector2 point) => point.X >= Min.X && point.X <= Max.X && point.Y >= Min.Y && point.Y <= Max.Y;
+        /// <summary>Returns whether the box intersects another box.</summary>
+        public bool Intersects(Box2 other) =>
+            Min.X <= other.Max.X && Max.X >= other.Min.X && Min.Y <= other.Max.Y && Max.Y >= other.Min.Y;
+        /// <summary>Returns a box expanded by the supplied amount.</summary>
+        public Box2 Inflated(Vector2 amount) => new(Min - amount, Max + amount);
+        /// <summary>Returns a box translated by the supplied offset.</summary>
+        public Box2 Translated(Vector2 offset) => new(Min + offset, Max + offset);
+
+        /// <summary>Creates a box from its center and size.</summary>
+        public static Box2 FromCenterSize(Vector2 center, Vector2 size)
+        {
+            Vector2 half = size * 0.5;
+            return new(center - half, center + half);
+        }
+        /// <summary>Creates a box enclosing the supplied points.</summary>
+        public static Box2 FromPoints(System.Collections.Generic.IEnumerable<Vector2> points)
+        {
+            using var enumerator = points.GetEnumerator();
+            if (!enumerator.MoveNext()) return Zero;
+            Vector2 min = enumerator.Current;
+            Vector2 max = enumerator.Current;
+            while (enumerator.MoveNext())
+            {
+                min = Vector2.Min(min, enumerator.Current);
+                max = Vector2.Max(max, enumerator.Current);
+            }
+            return new(min, max);
+        }
+    }
 }

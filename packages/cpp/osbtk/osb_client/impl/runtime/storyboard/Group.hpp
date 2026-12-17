@@ -94,7 +94,15 @@ inline void GroupBase::command(const GroupCommandOptions& options) {
     sb_->exec("Group.command", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
 }
 
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing) {
+inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time) {
+    GroupCommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    GroupBase::command(positional_options);
+}
+
+inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing) {
     GroupCommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
@@ -103,7 +111,7 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     GroupBase::command(positional_options);
 }
 
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start) {
+inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start) {
     GroupCommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
@@ -113,18 +121,7 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     GroupBase::command(positional_options);
 }
 
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
-    GroupCommandOptions positional_options;
-    positional_options.kind = kind;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.easing = easing;
-    positional_options.start = start;
-    positional_options.end = end;
-    GroupBase::command(positional_options);
-}
-
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
+inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
     GroupCommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
@@ -132,11 +129,10 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     positional_options.easing = easing;
     positional_options.start = start;
     positional_options.end = end;
-    positional_options.parameter = parameter;
     GroupBase::command(positional_options);
 }
 
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<CubicBezierEasing> cubic_bezier) {
+inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
     GroupCommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
@@ -145,7 +141,6 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     positional_options.start = start;
     positional_options.end = end;
     positional_options.parameter = parameter;
-    positional_options.cubic_bezier = cubic_bezier;
     GroupBase::command(positional_options);
 }
 

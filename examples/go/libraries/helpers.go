@@ -28,7 +28,7 @@ func main() {
 		Kind:      osb.STORYBOARDCOMMANDKIND_FADE,
 		StartTime: 0,
 		EndTime:   100,
-		Easing:    osb.EASING_NONE,
+		Easing:    *osb.OsbEasingValue(osb.OSBEASING_NONE),
 		Start:     shared.ScalarCommandValue(0),
 		End:       shared.ScalarCommandValue(1),
 	}}
@@ -57,7 +57,7 @@ func main() {
 	}
 
 	stretchInput := map[string]any{
-		"easing": osb.EASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
+		"easing": osb.OSBEASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
 	}
 	helperResults := map[string]any{
 		"call":         call("easing.stretchEasing", stretchInput),
@@ -78,7 +78,7 @@ func main() {
 		"scene3dCall": call("scene3d.orbit", map[string]any{"radius": 10.0, "count": 5}),
 	}
 
-	typedAmplify, err := osb.Helpers.AmplifyEasing(osb.EASING_IN_QUAD, 50, 0)
+	typedAmplify, err := osb.Helpers.AmplifyEasing(osb.OSBEASING_IN_QUAD, 50, 0)
 	if err != nil {
 		panic(err)
 	}
@@ -93,7 +93,7 @@ func main() {
 
 	helperService := map[string]any{
 		"call": call("easing.stretchEasing", map[string]any{
-			"easing": osb.EASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
+			"easing": osb.OSBEASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
 		}),
 		"commands":  commandsResult("command.shiftCommands", map[string]any{"commands": commands, "delta": 50.0}),
 		"keyframes": keyframes("keyframe.scaleKeyframes", map[string]any{"channel": channel, "factor": 2.0}),

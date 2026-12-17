@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct EasingStretchEasingRequest {
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
     /// The remap range start.
     #[serde(rename = "from")]
     pub from: f64,
@@ -30,7 +30,12 @@ pub struct EasingStretchEasingRequest {
 
 impl EasingStretchEasingRequest {
     /// Evaluate an easing over a subrange by remapping normalized time before applying it.
-    pub fn new(easing: models::Easing, from: f64, t: f64, to: f64) -> EasingStretchEasingRequest {
+    pub fn new(
+        easing: models::OsbEasing,
+        from: f64,
+        t: f64,
+        to: f64,
+    ) -> EasingStretchEasingRequest {
         EasingStretchEasingRequest {
             easing,
             from,

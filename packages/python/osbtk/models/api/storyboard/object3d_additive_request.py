@@ -17,20 +17,23 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.storyboard.object3d import Object3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+from osbtk.models.easing.osb_easing import OsbEasing
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 class Object3dAdditiveRequest(BaseModel):
     """
     An additive-blend mutation request for a 3D sprite.
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=None, description="Whether additive blending is enabled.")
-    easing: Optional[Easing] = Field(default=None, description="The easing function.")
+    easing: Optional[EasingValue] = Field(default=None, description="The easing function.")
     end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command end time in milliseconds.", alias="endTime")
     object: Optional[Object3d] = Field(default=None, description="The 3D sprite to update.")
     start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command start time in milliseconds.", alias="startTime")
@@ -43,6 +46,15 @@ class Object3dAdditiveRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    @field_validator("easing", mode='before')
+    @classmethod
+    def _coerce_child_union_easing(cls, value):
+        if value is None or isinstance(value, EasingValue):
+            return value
+        if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
+            return EasingValue(value)
+        return value
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -75,6 +87,9 @@ class Object3dAdditiveRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of easing
+        if self.easing:
+            _dict['easing'] = self.easing.to_dict()
         # override the default output from pydantic by calling `to_dict()` of object
         if self.object:
             _dict['object'] = self.object.to_dict()
@@ -101,7 +116,7 @@ class Object3dAdditiveRequest(BaseModel):
 
         _obj = cls.model_validate({
             "additive": obj.get("additive"),
-            "easing": obj.get("easing"),
+            "easing": EasingValue.from_dict(obj["easing"]) if obj.get("easing") is not None else None,
             "endTime": obj.get("endTime"),
             "object": Object3d.from_dict(obj["object"]) if obj.get("object") is not None else None,
             "startTime": obj.get("startTime")

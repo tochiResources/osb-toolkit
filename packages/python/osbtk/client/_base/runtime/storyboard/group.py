@@ -3,6 +3,9 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.group_api import GroupAPI
+from osbtk.models.easing.osb_easing import OsbEasing
+from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.core.box2 import Box2
 from osbtk.models.color.color4 import Color4
 from osbtk.models.command.command_request_kind import CommandRequestKind
@@ -10,8 +13,7 @@ from osbtk.models.command.command_value import CommandValue
 from osbtk.models.api.storyboard.create_animation_request import CreateAnimationRequest
 from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
 from osbtk.models.api.storyboard.create_sprite_request import CreateSpriteRequest
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.api.storyboard.group_add_index_request import GroupAddIndexRequest
 from osbtk.models.api.storyboard.group_bounds_request import GroupBoundsRequest
 from osbtk.models.api.storyboard.group_change_position_request import GroupChangePositionRequest
@@ -322,14 +324,13 @@ class Group(Disposable, ABC):
         return self._api.clear_commands(GroupClearCommandsRequest(layer=self._handle, **to_kwargs(options))).value
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]]) -> None:
+    def command(self, kind: CommandRequestKind, startTime: float, endTime: float) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
             kind: The command kind.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function.
 
         Returns:
             The transform command was appended to the group
@@ -337,14 +338,29 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[CommandValue]) -> None:
+    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
             kind: The command kind.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function.
+            easing: The easing function or custom cubic-bezier curve.
+
+        Returns:
+            The transform command was appended to the group
+        """
+        ...
+
+    @overload
+    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue]) -> None:
+        """Append a transform command to the group that applies vector math to all descendant sprites.
+
+        Args:
+            kind: The command kind.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            easing: The easing function or custom cubic-bezier curve.
             start: The typed start value (scalar, point, color or parameter).
 
         Returns:
@@ -353,34 +369,16 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[CommandValue], end: Optional[CommandValue]) -> None:
+    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue], end: Optional[CommandValue]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
             kind: The command kind.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function.
-            start: The typed start value (scalar, point, color or parameter).
-            end: The typed end value (scalar, point, color or parameter).
-
-        Returns:
-            The transform command was appended to the group
-        """
-        ...
-
-    @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType]) -> None:
-        """Append a transform command to the group that applies vector math to all descendant sprites.
-
-        Args:
-            kind: The command kind.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            easing: The easing function.
+            easing: The easing function or custom cubic-bezier curve.
             start: The typed start value (scalar, point, color or parameter).
             end: The typed end value (scalar, point, color or parameter).
-            parameter: The parameter kind for a `parameter` command.
 
         Returns:
             The transform command was appended to the group
@@ -388,18 +386,17 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType], cubicBezier: Optional[Union[CubicBezierEasing, List[float]]]) -> None:
+    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
             kind: The command kind.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function.
+            easing: The easing function or custom cubic-bezier curve.
             start: The typed start value (scalar, point, color or parameter).
             end: The typed end value (scalar, point, color or parameter).
             parameter: The parameter kind for a `parameter` command.
-            cubicBezier: An optional CSS-style cubic-bezier custom easing.
 
         Returns:
             The transform command was appended to the group
@@ -428,7 +425,7 @@ class Group(Disposable, ABC):
         options.kind = normalize_command_kind(options.kind)
         options.start = normalize_command_value(options.start)
         options.end = normalize_command_value(options.end)
-        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)
+        options.easing = normalize_command_easing(options.easing)
         self._api.command(GroupCommandRequest(layer=self._handle, **to_kwargs(options)))
 
     def command_stats(self) -> SpriteCommandStats:
@@ -1054,121 +1051,195 @@ class Group(Disposable, ABC):
 
     def move_x(self, *args: object) -> None:
         """Adds a `moveX` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="moveX", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def move_y(self, *args: object) -> None:
         """Adds a `moveY` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="moveY", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def scale(self, *args: object) -> None:
         """Adds a `scale` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(GroupCommandOptions(kind="scale", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def scale_x(self, *args: object) -> None:
+        """Adds a `scale` command to the group."""
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(GroupCommandOptions(kind="scale", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def scale_y(self, *args: object) -> None:
+        """Adds a `scale` command to the group."""
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="scale", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def rotate(self, *args: object) -> None:
         """Adds a `rotate` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(GroupCommandOptions(kind="rotate", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def rotate_x(self, *args: object) -> None:
+        """Adds a `rotate` command to the group."""
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        self.command(GroupCommandOptions(kind="rotate", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
+
+    def rotate_y(self, *args: object) -> None:
+        """Adds a `rotate` command to the group."""
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="rotate", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def fade(self, *args: object) -> None:
         """Adds a `fade` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="fade", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def move(self, *args: object) -> None:
         """Adds a `move` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="move", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def scale_vec(self, *args: object) -> None:
         """Adds a `scaleVec` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="scaleVec", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
-    def anchor(self, *args: object) -> None:
-        """Adds a `anchor` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+    def anchor_x(self, *args: object) -> None:
+        """Adds a `anchor` command on the X axis to the group."""
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        point = lambda value: {"x": value if "x" == "x" else 0, "y": value if "x" == "y" else 0}
+        self.command(GroupCommandOptions(kind="anchor", easing=easing, startTime=start_time, endTime=end_time, start=point(start), end=point(end)))
+
+    def anchor_y(self, *args: object) -> None:
+        """Adds a `anchor` command on the Y axis to the group."""
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        point = lambda value: {"x": value if "y" == "x" else 0, "y": value if "y" == "y" else 0}
+        self.command(GroupCommandOptions(kind="anchor", easing=easing, startTime=start_time, endTime=end_time, start=point(start), end=point(end)))
+
+    def anchor(self, *args: object) -> None:
+        """Adds a `anchor` command to the group."""
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="anchor", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def color(self, *args: object) -> None:
         """Adds a `color` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="color", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def color_hsb(self, *args: object) -> None:
         """Adds a `colorHsb` command to the group."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(GroupCommandOptions(kind="colorHsb", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
@@ -1177,7 +1248,7 @@ class Group(Disposable, ABC):
         self.command(
             GroupCommandOptions(
                 kind="parameter",
-                easing=Easing.NONE,
+                easing=OsbEasing.NONE,
                 startTime=start_time,
                 endTime=start_time if end_time is None else end_time,
                 start=1,
@@ -1191,7 +1262,7 @@ class Group(Disposable, ABC):
         self.command(
             GroupCommandOptions(
                 kind="parameter",
-                easing=Easing.NONE,
+                easing=OsbEasing.NONE,
                 startTime=start_time,
                 endTime=start_time if end_time is None else end_time,
                 start=1,
@@ -1205,7 +1276,7 @@ class Group(Disposable, ABC):
         self.command(
             GroupCommandOptions(
                 kind="parameter",
-                easing=Easing.NONE,
+                easing=OsbEasing.NONE,
                 startTime=start_time,
                 endTime=start_time if end_time is None else end_time,
                 start=1,
@@ -1217,3 +1288,88 @@ class Group(Disposable, ABC):
     def parameter(self, easing: Any, start_time: float, end_time: float, parameter: ParameterType) -> None:
         """Adds a `parameter` command to the group."""
         self.command(GroupCommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))
+
+    def position_at(self, time: float) -> Any:
+        """Samples position at at `time`."""
+        state = self.state_at(time)
+        return state["position"]
+
+    def position_x_at(self, time: float) -> Any:
+        """Samples position x at at `time`."""
+        state = self.state_at(time)
+        return state["position"]["x"]
+
+    def position_y_at(self, time: float) -> Any:
+        """Samples position y at at `time`."""
+        state = self.state_at(time)
+        return state["position"]["y"]
+
+    def scale_at(self, time: float) -> Any:
+        """Samples scale at at `time`."""
+        state = self.state_at(time)
+        return state["scale"]
+
+    def scale_x_at(self, time: float) -> Any:
+        """Samples scale x at at `time`."""
+        state = self.state_at(time)
+        return state["scale"]["x"]
+
+    def scale_y_at(self, time: float) -> Any:
+        """Samples scale y at at `time`."""
+        state = self.state_at(time)
+        return state["scale"]["y"]
+
+    def rotation_at(self, time: float) -> Any:
+        """Samples rotation at at `time`."""
+        state = self.state_at(time)
+        return state["rotation"]
+
+    def rotation_x_at(self, time: float) -> Any:
+        """Samples rotation x at at `time`."""
+        state = self.state_at(time)
+        return state["rotation"]
+
+    def rotation_y_at(self, time: float) -> Any:
+        """Samples rotation y at at `time`."""
+        state = self.state_at(time)
+        return state["rotation"]
+
+    def opacity_at(self, time: float) -> Any:
+        """Samples opacity at at `time`."""
+        state = self.state_at(time)
+        return state["opacity"]
+
+    def color_at(self, time: float) -> Any:
+        """Samples color at at `time`."""
+        state = self.state_at(time)
+        return state["color"]
+
+    def anchor_at(self, time: float) -> Any:
+        """Samples anchor at at `time`."""
+        state = self.state_at(time)
+        return state["anchor"]
+
+    def anchor_x_at(self, time: float) -> Any:
+        """Samples anchor x at at `time`."""
+        state = self.state_at(time)
+        return state["anchor"]["x"]
+
+    def anchor_y_at(self, time: float) -> Any:
+        """Samples anchor y at at `time`."""
+        state = self.state_at(time)
+        return state["anchor"]["y"]
+
+    def additive_at(self, time: float) -> Any:
+        """Samples additive at at `time`."""
+        state = self.state_at(time)
+        return state["additive"]
+
+    def flip_h_at(self, time: float) -> Any:
+        """Samples flip h at at `time`."""
+        state = self.state_at(time)
+        return state["flipH"]
+
+    def flip_v_at(self, time: float) -> Any:
+        """Samples flip v at at `time`."""
+        state = self.state_at(time)
+        return state["flipV"]

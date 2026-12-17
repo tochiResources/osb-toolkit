@@ -14,17 +14,9 @@ use serde::{Deserialize, Serialize};
 /// StoryboardCommand : A single time-based command on a sprite timeline.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StoryboardCommand {
-    /// An optional CSS-style cubic-bezier custom easing.
-    #[serde(
-        rename = "cubicBezier",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
-    /// The easing function.
+    /// The easing function or custom cubic-bezier curve.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: Box<models::EasingValue>,
     /// The value at the command end time.
     #[serde(rename = "end")]
     pub end: Box<models::CommandValue>,
@@ -45,7 +37,7 @@ pub struct StoryboardCommand {
 impl StoryboardCommand {
     /// A single time-based command on a sprite timeline.
     pub fn new(
-        easing: models::Easing,
+        easing: models::EasingValue,
         end: models::CommandValue,
         end_time: f64,
         kind: models::StoryboardCommandKind,
@@ -53,8 +45,7 @@ impl StoryboardCommand {
         start_time: f64,
     ) -> StoryboardCommand {
         StoryboardCommand {
-            cubic_bezier: None,
-            easing,
+            easing: Box::new(easing),
             end: Box::new(end),
             end_time,
             kind,

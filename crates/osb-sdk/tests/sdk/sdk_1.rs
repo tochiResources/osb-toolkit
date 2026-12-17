@@ -15,14 +15,16 @@ fn parses_a_beatmap_into_the_typed_model() {
 
 #[test]
 fn applies_easing() {
-    assert!((Client::apply_easing(Easing::InQuad, 0.5).unwrap() - 0.25).abs() < 1e-6);
+    assert!((Client::apply_easing(OsbEasing::InQuad, 0.5).unwrap() - 0.25).abs() < 1e-6);
 }
 
 #[test]
 fn nests_the_libraries() {
     let beatmap = osb_sdk::storyboarding::parse_osu(OSU).unwrap();
     assert_eq!(beatmap.audio_filename, "song.mp3");
-    assert!((osb_sdk::animations::apply_easing(Easing::InQuad, 0.5).unwrap() - 0.25).abs() < 1e-6);
+    assert!(
+        (osb_sdk::animations::apply_easing(OsbEasing::InQuad, 0.5).unwrap() - 0.25).abs() < 1e-6
+    );
 }
 
 #[test]
@@ -46,7 +48,7 @@ fn drives_the_storyboard_through_the_bridge() {
         1000.0,
         Vector2::new(0.0, 0.0),
         Vector2::new(100.0, 0.0),
-        Easing::None,
+        OsbEasing::None,
     )
     .unwrap();
     sb.flip_h(&handle, 0.0, 1000.0).unwrap();
@@ -68,7 +70,7 @@ fn create_storyboard_scopes_the_runtime() {
             1000.0,
             Vector2::new(0.0, 0.0),
             Vector2::new(100.0, 0.0),
-            Easing::None,
+            OsbEasing::None,
         )?;
         sb.storyboard()
     })
@@ -277,7 +279,7 @@ fn group_transforms_reach_descendant_sprites() {
                 "rotate",
                 0.0,
                 1000.0,
-                Easing::None,
+                OsbEasing::None,
                 serde_json::json!(0.0),
                 serde_json::json!(std::f64::consts::FRAC_PI_2),
             )

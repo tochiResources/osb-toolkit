@@ -21,7 +21,7 @@ std::string point_json(Vector2 point) {
            osbtk::sdk::detail::number(point.y) + "}";
 }
 
-void fade(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, double from,
+void fade(osbtk::osb_client::detail::SpriteBase& sprite, osbtk::sdk::OsbEasing easing, double start, double end, double from,
           double to) {
     CommandOptions command;
     command.kind = osbtk::sdk::CommandRequestKind::Fade;
@@ -33,7 +33,7 @@ void fade(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easi
     sprite.command(command);
 }
 
-void scale(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, double from,
+void scale(osbtk::osb_client::detail::SpriteBase& sprite, osbtk::sdk::OsbEasing easing, double start, double end, double from,
            double to) {
     CommandOptions command;
     command.kind = osbtk::sdk::CommandRequestKind::Scale;
@@ -45,7 +45,7 @@ void scale(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& eas
     sprite.command(command);
 }
 
-void move(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, Vector2 from,
+void move(osbtk::osb_client::detail::SpriteBase& sprite, osbtk::sdk::OsbEasing easing, double start, double end, Vector2 from,
           Vector2 to) {
     CommandOptions command;
     command.kind = osbtk::sdk::CommandRequestKind::Move;
@@ -57,7 +57,7 @@ void move(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easi
     sprite.command(command);
 }
 
-void anchor(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, Vector2 from,
+void anchor(osbtk::osb_client::detail::SpriteBase& sprite, osbtk::sdk::OsbEasing easing, double start, double end, Vector2 from,
             Vector2 to) {
     CommandOptions command;
     command.kind = osbtk::sdk::CommandRequestKind::Anchor;
@@ -74,7 +74,7 @@ void scale_vec(osbtk::osb_client::detail::SpriteBase& sprite, double time, Vecto
     command.kind = osbtk::sdk::CommandRequestKind::ScaleVec;
     command.start_time = time;
     command.end_time = time;
-    command.easing = "None";
+    command.easing = osbtk::sdk::OsbEasing::None;
     command.start = osbtk::sdk::CommandValue::from_vector2(value);
     command.end = osbtk::sdk::CommandValue::from_vector2(value);
     sprite.command(command);
@@ -95,9 +95,9 @@ public:
         background_options.origin = osbtk::sdk::OsbOrigin::Centre;
         background_options.position = Vector2{320.0, 240.0};
         Sprite backdrop = background.create_sprite(background_options);
-        fade(backdrop, "OutQuad", 0.0, 800.0, 0.0, 1.0);
-        scale(backdrop, "OutSine", 0.0, 4000.0, 1.05, 1.0);
-        move(backdrop, "OutQuad", 0.0, 4000.0, {320.0, 245.0}, {320.0, 235.0});
+        fade(backdrop, osbtk::sdk::OsbEasing::OutQuad, 0.0, 800.0, 0.0, 1.0);
+        scale(backdrop, osbtk::sdk::OsbEasing::OutSine, 0.0, 4000.0, 1.05, 1.0);
+        move(backdrop, osbtk::sdk::OsbEasing::OutQuad, 0.0, 4000.0, {320.0, 245.0}, {320.0, 235.0});
 
         Layer foreground = layer_for("Foreground");
         CreateSpriteOptions title_options;
@@ -105,17 +105,17 @@ public:
         title_options.origin = osbtk::sdk::OsbOrigin::Centre;
         title_options.position = Vector2{320.0, 220.0};
         Sprite title = foreground.create_sprite(title_options);
-        fade(title, "OutBack", 500.0, 1200.0, 0.0, 1.0);
+        fade(title, osbtk::sdk::OsbEasing::OutBack, 500.0, 1200.0, 0.0, 1.0);
         scale_vec(title, 0.0, {0.8, 0.8});
-        anchor(title, "OutQuad", 500.0, 1200.0, {0.0, 0.0}, {12.0, 6.0});
+        anchor(title, osbtk::sdk::OsbEasing::OutQuad, 500.0, 1200.0, {0.0, 0.0}, {12.0, 6.0});
 
         // A looping pulse, then a trigger-group flash.
         osbtk::osb_client::StartLoopGroupOptions loop;
         loop.start_time = 1500.0;
         loop.count = 3.0;
         title.start_loop_group(loop);
-        fade(title, "OutQuad", 0.0, 250.0, 1.0, 0.35);
-        fade(title, "InQuad", 250.0, 500.0, 0.35, 1.0);
+        fade(title, osbtk::sdk::OsbEasing::OutQuad, 0.0, 250.0, 1.0, 0.35);
+        fade(title, osbtk::sdk::OsbEasing::InQuad, 250.0, 500.0, 0.35, 1.0);
         title.end_group();
 
         osbtk::osb_client::StartTriggerGroupOptions trigger;
@@ -124,8 +124,8 @@ public:
         trigger.end_time = 3200.0;
         trigger.group = 1;
         title.start_trigger_group(trigger);
-        fade(title, "None", 0.0, 150.0, 1.0, 0.0);
-        fade(title, "None", 150.0, 300.0, 0.0, 1.0);
+        fade(title, osbtk::sdk::OsbEasing::None, 0.0, 150.0, 1.0, 0.0);
+        fade(title, osbtk::sdk::OsbEasing::None, 150.0, 300.0, 0.0, 1.0);
         title.end_group();
 
         // A typed animation handle plus a typed sound sample.
@@ -137,14 +137,14 @@ public:
         animation_options.origin = osbtk::sdk::OsbOrigin::Centre;
         animation_options.position = Vector2{160.0, 320.0};
         Animation particle = foreground.create_animation(animation_options);
-        move(particle, "OutExpo", 0.0, 3000.0, {160.0, 320.0}, {500.0, 120.0});
-        scale(particle, "InQuad", 0.0, 3000.0, 1.0, 0.0);
+        move(particle, osbtk::sdk::OsbEasing::OutExpo, 0.0, 3000.0, {160.0, 320.0}, {500.0, 120.0});
+        scale(particle, osbtk::sdk::OsbEasing::InQuad, 0.0, 3000.0, 1.0, 0.0);
         CommandOptions additive;
         additive.kind = osbtk::sdk::CommandRequestKind::Parameter;
         additive.parameter = "Additive";
         additive.start_time = 0.0;
         additive.end_time = 3000.0;
-        additive.easing = "None";
+        additive.easing = osbtk::sdk::OsbEasing::None;
         additive.start = osbtk::sdk::CommandValue::from_scalar(1.0);
         additive.end = osbtk::sdk::CommandValue::from_scalar(1.0);
         particle.command(additive);
@@ -162,7 +162,7 @@ public:
         rotate.kind = osbtk::sdk::CommandRequestKind::Rotate;
         rotate.start_time = 0.0;
         rotate.end_time = 1500.0;
-        rotate.easing = "InOutSine";
+        rotate.easing = osbtk::sdk::OsbEasing::InOutSine;
         rotate.start = osbtk::sdk::CommandValue::from_scalar(0.0);
         rotate.end = osbtk::sdk::CommandValue::from_scalar(0.35);
         child.command(rotate);

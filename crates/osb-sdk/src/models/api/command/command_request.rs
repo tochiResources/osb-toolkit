@@ -14,17 +14,9 @@ use serde::{Deserialize, Serialize};
 /// CommandRequest : A sprite command with typed endpoint values.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandRequest {
-    /// An optional CSS-style cubic-bezier custom easing.
-    #[serde(
-        rename = "cubicBezier",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
-    /// The easing function.
-    #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    /// The easing function or custom cubic-bezier curve.
+    #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
+    pub easing: Option<Box<models::EasingValue>>,
     /// The typed end value (scalar, point, color or parameter).
     #[serde(
         rename = "end",
@@ -69,7 +61,6 @@ pub struct CommandRequest {
 impl CommandRequest {
     /// A sprite command with typed endpoint values.
     pub fn new(
-        easing: models::Easing,
         end_time: f64,
         kind: models::CommandRequestKind,
         layer: i32,
@@ -77,8 +68,7 @@ impl CommandRequest {
         start_time: f64,
     ) -> CommandRequest {
         CommandRequest {
-            cubic_bezier: None,
-            easing,
+            easing: None,
             end: None,
             end_time,
             kind,

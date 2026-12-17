@@ -36,13 +36,6 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Easing { get; set; }
-
-        /// <summary>
         /// The command kind.
         /// </summary>
         /// <value>The command kind.</value>
@@ -56,15 +49,19 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="StoryboardCommand" /> class.
         /// </summary>
-        /// <param name="cubicBezier">An optional CSS-style cubic-bezier custom easing..</param>
-        /// <param name="easing">The easing function. (required).</param>
+        /// <param name="easing">The easing function or custom cubic-bezier curve. (required).</param>
         /// <param name="end">The value at the command end time. (required).</param>
         /// <param name="endTime">The end time in milliseconds. (required).</param>
         /// <param name="kind">The command kind. (required).</param>
         /// <param name="start">The value at the command start time. (required).</param>
         /// <param name="startTime">The start time in milliseconds. (required).</param>
-        public StoryboardCommand(CubicBezierEasing cubicBezier = default, Easing easing = default, CommandValue end = default, double endTime = default, StoryboardCommandKind kind = default, CommandValue start = default, double startTime = default)
+        public StoryboardCommand(EasingValue easing = default, CommandValue end = default, double endTime = default, StoryboardCommandKind kind = default, CommandValue start = default, double startTime = default)
         {
+            // to ensure "easing" is required (not null)
+            if (easing == null)
+            {
+                throw new ArgumentNullException("easing is a required property for StoryboardCommand and cannot be null");
+            }
             this.Easing = easing;
             // to ensure "end" is required (not null)
             if (end == null)
@@ -81,34 +78,14 @@ namespace tochiRes.osbTK.Model
             }
             this.Start = start;
             this.StartTime = startTime;
-            this.CubicBezier = cubicBezier;
         }
 
         /// <summary>
-        /// Initializes a new instance of StoryboardCommand with its required fields.
+        /// The easing function or custom cubic-bezier curve.
         /// </summary>
-        /// <param name="Easing">The Easing value.</param>
-        /// <param name="End">The End value.</param>
-        /// <param name="EndTime">The EndTime value.</param>
-        /// <param name="Kind">The Kind value.</param>
-        /// <param name="Start">The Start value.</param>
-        /// <param name="StartTime">The StartTime value.</param>
-        public StoryboardCommand(Easing Easing, CommandValue End, double EndTime, StoryboardCommandKind Kind, CommandValue Start, double StartTime)
-        {
-            this.Easing = Easing;
-            this.End = End;
-            this.EndTime = EndTime;
-            this.Kind = Kind;
-            this.Start = Start;
-            this.StartTime = StartTime;
-        }
-
-        /// <summary>
-        /// An optional CSS-style cubic-bezier custom easing.
-        /// </summary>
-        /// <value>An optional CSS-style cubic-bezier custom easing.</value>
-        [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public CubicBezierEasing CubicBezier { get; set; }
+        /// <value>The easing function or custom cubic-bezier curve.</value>
+        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The value at the command end time.
@@ -146,7 +123,6 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class StoryboardCommand {\n");
-            sb.Append("  CubicBezier: ").Append(CubicBezier).Append("\n");
             sb.Append("  Easing: ").Append(Easing).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");

@@ -3,6 +3,8 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.ChannelAxis;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 import java.util.Map;
@@ -12,13 +14,9 @@ import java.util.Map;
  */
 public final class Node3dOrientationOptions {
     /**
-     * An optional cubic-bezier easing.
-     */
-    public final CubicBezierEasing cubicBezier;
-    /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The ending orientation quaternion.
      */
@@ -41,7 +39,6 @@ public final class Node3dOrientationOptions {
     public final Double startTime;
 
     private Node3dOrientationOptions(Builder builder) {
-        this.cubicBezier = builder.cubicBezier;
         this.easing = builder.easing;
         this.end = builder.end;
         this.endTime = builder.endTime;
@@ -54,7 +51,6 @@ public final class Node3dOrientationOptions {
      * Creates options for `Node3dOrientationOptions` with positional values.
      */
     public Node3dOrientationOptions() {
-        this.cubicBezier = null;
         this.easing = null;
         this.end = null;
         this.endTime = null;
@@ -66,21 +62,7 @@ public final class Node3dOrientationOptions {
     /**
      * Creates options for `Node3dOrientationOptions` with positional values.
      */
-    public Node3dOrientationOptions(CubicBezierEasing cubicBezier) {
-        this.cubicBezier = cubicBezier;
-        this.easing = null;
-        this.end = null;
-        this.endTime = null;
-        this.lockedAxes = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node3dOrientationOptions` with positional values.
-     */
-    public Node3dOrientationOptions(CubicBezierEasing cubicBezier, Easing easing) {
-        this.cubicBezier = cubicBezier;
+    public Node3dOrientationOptions(EasingValue easing) {
         this.easing = easing;
         this.end = null;
         this.endTime = null;
@@ -92,60 +74,55 @@ public final class Node3dOrientationOptions {
     /**
      * Creates options for `Node3dOrientationOptions` with positional values.
      */
-    public Node3dOrientationOptions(CubicBezierEasing cubicBezier, Easing easing, Vector4 end) {
-        this.cubicBezier = cubicBezier;
+    public Node3dOrientationOptions(EasingValue easing, Double startTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = null;
         this.lockedAxes = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dOrientationOptions` with positional values.
      */
-    public Node3dOrientationOptions(CubicBezierEasing cubicBezier, Easing easing, Vector4 end, Double endTime) {
-        this.cubicBezier = cubicBezier;
+    public Node3dOrientationOptions(EasingValue easing, Double startTime, Double endTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
         this.lockedAxes = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dOrientationOptions` with positional values.
      */
-    public Node3dOrientationOptions(CubicBezierEasing cubicBezier, Easing easing, Vector4 end, Double endTime, List<ChannelAxis> lockedAxes) {
-        this.cubicBezier = cubicBezier;
+    public Node3dOrientationOptions(EasingValue easing, Double startTime, Double endTime, Vector4 start) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = endTime;
-        this.lockedAxes = lockedAxes;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node3dOrientationOptions` with positional values.
-     */
-    public Node3dOrientationOptions(CubicBezierEasing cubicBezier, Easing easing, Vector4 end, Double endTime, List<ChannelAxis> lockedAxes, Vector4 start) {
-        this.cubicBezier = cubicBezier;
-        this.easing = easing;
-        this.end = end;
-        this.endTime = endTime;
-        this.lockedAxes = lockedAxes;
+        this.lockedAxes = null;
         this.start = start;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dOrientationOptions` with positional values.
      */
-    public Node3dOrientationOptions(CubicBezierEasing cubicBezier, Easing easing, Vector4 end, Double endTime, List<ChannelAxis> lockedAxes, Vector4 start, Double startTime) {
-        this.cubicBezier = cubicBezier;
+    public Node3dOrientationOptions(EasingValue easing, Double startTime, Double endTime, Vector4 start, Vector4 end) {
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.lockedAxes = null;
+        this.start = start;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Node3dOrientationOptions` with positional values.
+     */
+    public Node3dOrientationOptions(EasingValue easing, Double startTime, Double endTime, Vector4 start, Vector4 end, List<ChannelAxis> lockedAxes) {
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -167,8 +144,7 @@ public final class Node3dOrientationOptions {
      * Builder for {@link Node3dOrientationOptions}.
      */
     public static final class Builder {
-        private CubicBezierEasing cubicBezier;
-        private Easing easing;
+        private EasingValue easing;
         private Vector4 end;
         private Double endTime;
         private List<ChannelAxis> lockedAxes;
@@ -176,10 +152,26 @@ public final class Node3dOrientationOptions {
         private Double startTime;
 
         /**
-         * An optional cubic-bezier easing.
+         * The easing function.
          */
-        public Builder cubicBezier(CubicBezierEasing value) {
-            this.cubicBezier = value;
+        public Builder easing(EasingValue value) {
+            this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 
@@ -187,7 +179,7 @@ public final class Node3dOrientationOptions {
          * The easing function.
          */
         public Builder easing(Easing value) {
-            this.easing = value;
+            this.easing = new EasingValue(value);
             return this;
         }
 

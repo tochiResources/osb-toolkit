@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
     Object2dFromJSON,
@@ -41,7 +41,7 @@ export interface Object2dAdditiveRequest {
     /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The command end time in milliseconds.
      */
@@ -55,8 +55,6 @@ export interface Object2dAdditiveRequest {
      */
     startTime?: number;
 }
-
-
 
 /**
  * Check if a given object implements the Object2dAdditiveRequest interface.
@@ -82,7 +80,7 @@ export function Object2dAdditiveRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
@@ -107,7 +105,7 @@ export function Object2dAdditiveRequestToJSONTyped(value?: Object2dAdditiveReque
     return {
         
         'additive': value['additive'],
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'endTime': value['endTime'],
         'object': Object2dToJSON(value['object']),
         'startTime': value['startTime'],

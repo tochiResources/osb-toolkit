@@ -468,11 +468,11 @@ func (a *Sprite3dService) colorAtExecute(r Sprite3dAPIColorAtRequest) (*ColorRes
 type Sprite3dAPIConfigureRequest struct {
 	ctx                      context.Context
 	ApiService               *Sprite3dService
-	object3dConfigureRequest *Object3dConfigureRequest
+	sprite3dConfigureRequest *Sprite3dConfigureRequest
 }
 
-func (r Sprite3dAPIConfigureRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Sprite3dAPIConfigureRequest {
-	r.object3dConfigureRequest = &object3dConfigureRequest
+func (r Sprite3dAPIConfigureRequest) Sprite3dConfigureRequest(sprite3dConfigureRequest Sprite3dConfigureRequest) Sprite3dAPIConfigureRequest {
+	r.sprite3dConfigureRequest = &sprite3dConfigureRequest
 	return r
 }
 
@@ -516,8 +516,8 @@ func (a *Sprite3dService) configureExecute(r Sprite3dAPIConfigureRequest) (*Spri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object3dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
+	if r.sprite3dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("sprite3dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -538,7 +538,7 @@ func (a *Sprite3dService) configureExecute(r Sprite3dAPIConfigureRequest) (*Spri
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object3dConfigureRequest
+	localVarPostBody = r.sprite3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1142,7 +1142,7 @@ func (r Sprite3dAPIRotationAtRequest) Object3dTimeRequest(object3dTimeRequest Ob
 	return r
 }
 
-func (r Sprite3dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+func (r Sprite3dAPIRotationAtRequest) Execute() (*Vector3Result, *http.Response, error) {
 	return r.ApiService.rotationAtExecute(r)
 }
 
@@ -1163,13 +1163,13 @@ func (a *Sprite3dService) RotationAt(ctx context.Context) Sprite3dAPIRotationAtR
 
 // Execute executes the request
 //
-//	@return ScalarResult
-func (a *Sprite3dService) rotationAtExecute(r Sprite3dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+//	@return Vector3Result
+func (a *Sprite3dService) rotationAtExecute(r Sprite3dAPIRotationAtRequest) (*Vector3Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ScalarResult
+		localVarReturnValue *Vector3Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Sprite3dService.RotationAt")
@@ -1316,117 +1316,6 @@ func (a *Sprite3dService) scaleAtExecute(r Sprite3dAPIScaleAtRequest) (*Vector3R
 	}
 	// body params
 	localVarPostBody = r.object3dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Sprite3dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Sprite3dService
-	object3dConfigureRequest *Object3dConfigureRequest
-}
-
-func (r Sprite3dAPISetInitialStateRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Sprite3dAPISetInitialStateRequest {
-	r.object3dConfigureRequest = &object3dConfigureRequest
-	return r
-}
-
-func (r Sprite3dAPISetInitialStateRequest) Execute() (*Sprite3dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
-}
-
-/*
-SetInitialState Update the 3d sprite's initial state and return its information.
-
-Update the 3d sprite's initial state and return its information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Sprite3dAPISetInitialStateRequest
-*/
-func (a *Sprite3dService) SetInitialState(ctx context.Context) Sprite3dAPISetInitialStateRequest {
-	return Sprite3dAPISetInitialStateRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Sprite3dInfo
-func (a *Sprite3dService) setInitialStateExecute(r Sprite3dAPISetInitialStateRequest) (*Sprite3dInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Sprite3dInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Sprite3dService.SetInitialState")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Sprite3d.setInitialState"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.object3dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.object3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2030,7 +1919,7 @@ func (r Sprite3dAPIWorldRotationAtRequest) Object3dTimeRequest(object3dTimeReque
 	return r
 }
 
-func (r Sprite3dAPIWorldRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+func (r Sprite3dAPIWorldRotationAtRequest) Execute() (*Vector3Result, *http.Response, error) {
 	return r.ApiService.worldRotationAtExecute(r)
 }
 
@@ -2051,13 +1940,13 @@ func (a *Sprite3dService) WorldRotationAt(ctx context.Context) Sprite3dAPIWorldR
 
 // Execute executes the request
 //
-//	@return ScalarResult
-func (a *Sprite3dService) worldRotationAtExecute(r Sprite3dAPIWorldRotationAtRequest) (*ScalarResult, *http.Response, error) {
+//	@return Vector3Result
+func (a *Sprite3dService) worldRotationAtExecute(r Sprite3dAPIWorldRotationAtRequest) (*Vector3Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ScalarResult
+		localVarReturnValue *Vector3Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Sprite3dService.WorldRotationAt")

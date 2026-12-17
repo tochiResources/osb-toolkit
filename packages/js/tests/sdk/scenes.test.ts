@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   Camera3d,
   DimensionKind,
-  Easing,
+  OsbEasing,
   Generator,
   Mesh3d,
   Object2d,
@@ -170,7 +170,7 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
         x: 10.26,
         y: 40.74,
       });
-      await sprite.move(Easing.None, 0.7, 100.2, { x: 10.55, y: 20.45 }, { x: 30.25, y: 40.75 });
+      await sprite.move(OsbEasing.None, 0.7, 100.2, { x: 10.55, y: 20.45 }, { x: 30.25, y: 40.75 });
       const written = await sprite.writeOsb({
         exportSettings: {
           useFloatForMove: false,
@@ -188,7 +188,7 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       const split = await layer.createSprite('sb/split.png', OsbOrigin.Centre);
       await split.setInitialState({ commandSplitThreshold: 2 });
       for (let index = 0; index < 5; index += 1) {
-        await split.fade(Easing.None, index * 100, (index + 1) * 100, 0, 1);
+        await split.fade(OsbEasing.None, index * 100, (index + 1) * 100, 0, 1);
       }
       const splitText = await split.writeOsb();
       expect(splitText.match(/^Sprite,/gm)).toHaveLength(3);

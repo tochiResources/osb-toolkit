@@ -13,7 +13,7 @@ use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::animations::Easing;
+use crate::animations::OsbEasing;
 use crate::math::Color4;
 use crate::storyboarding::{
     Command, CommandType, CommandValue, ExportItemOwned, Loop, OsbSprite, ParameterTypeValue,
@@ -258,9 +258,9 @@ pub fn merge_commands(
             let continuous = values_close(&last.end_value, &command.start_value, tolerance);
             // Merging two commands into one linear span is only safe for linear
             // (non-eased) segments; merging eased segments changes their curve.
-            let linear = last.easing == Easing::None
+            let linear = last.easing == OsbEasing::None
                 && last.cubic_bezier.is_none()
-                && command.easing == Easing::None
+                && command.easing == OsbEasing::None
                 && command.cubic_bezier.is_none();
             if *last_kind == kind && touching && continuous && linear {
                 last.end_time = command.end_time;
@@ -305,9 +305,9 @@ fn values_close(a: &CommandValue, b: &CommandValue, tolerance: f64) -> bool {
 
 fn can_merge(first: &Command, second: &Command) -> bool {
     // Only linear spans can be merged without changing the easing shape.
-    first.easing == Easing::None
+    first.easing == OsbEasing::None
         && first.cubic_bezier.is_none()
-        && second.easing == Easing::None
+        && second.easing == OsbEasing::None
         && second.cubic_bezier.is_none()
         && first.end_time == second.start_time
         && first.end_value == second.start_value
@@ -329,7 +329,8 @@ fn split_command(command: &Command, threshold: f64) -> Vec<Command> {
             Command {
                 start_time: start,
                 end_time: end,
-                easing: Easing::None,
+                easing: OsbEasing::None,
+                easing_intensity: 1.0,
                 cubic_bezier: command.cubic_bezier,
                 start_value: command.value_at(start),
                 end_value: command.value_at(end),
@@ -944,6 +945,7 @@ fn split_sprite_commands(sprite: &OsbSprite, threshold: f64) -> Vec<Vec<(Command
                     start_time: start,
                     end_time: end,
                     easing: command.easing,
+                    easing_intensity: command.easing_intensity,
                     cubic_bezier: command.cubic_bezier,
                     start_value: command.value_at(start),
                     end_value: command.value_at(end),
@@ -957,6 +959,7 @@ fn split_sprite_commands(sprite: &OsbSprite, threshold: f64) -> Vec<Vec<(Command
                         start_time: seg_end,
                         end_time: command.end_time,
                         easing: command.easing,
+                        easing_intensity: command.easing_intensity,
                         cubic_bezier: command.cubic_bezier,
                         start_value: command.value_at(seg_end),
                         end_value: command.value_at(command.end_time),
@@ -978,7 +981,7 @@ fn split_sprite_commands(sprite: &OsbSprite, threshold: f64) -> Vec<Vec<(Command
             if let Some(value) = sprite_kind_value_at(sprite.commands(), *kind, seg_start) {
                 segment.push((
                     *kind,
-                    Command::new(seg_start, seg_start, Easing::None, value, value),
+                    Command::new(seg_start, seg_start, OsbEasing::None, value, value),
                 ));
             }
         }
@@ -1002,22 +1005,22 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None); // duplicate
-        sprite.fade(200.0, 200.0, 1.0, 1.0, Easing::None); // redundant no-op
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None); // duplicate
+        sprite.fade(200.0, 200.0, 1.0, 1.0, OsbEasing::None); // redundant no-op
         sprite.move_(
             100.0,
             200.0,
             Vec2::new(0.0, 0.0),
             Vec2::new(10.0, 0.0),
-            Easing::None,
+            OsbEasing::None,
         );
         sprite.move_(
             200.0,
             300.0,
             Vec2::new(10.0, 0.0),
             Vec2::new(20.0, 0.0),
-            Easing::None,
+            OsbEasing::None,
         );
         storyboard
     }
@@ -1053,7 +1056,7 @@ mod tests {
             1000.0,
             Vec2::new(0.0, 0.0),
             Vec2::new(100.0, 0.0),
-            Easing::None,
+            OsbEasing::None,
         );
         let stats = optimize_storyboard(
             &mut storyboard,
@@ -1073,7 +1076,7 @@ mod tests {
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
         sprite.start_loop_group(0.0, 2.0);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
         sprite.end_group();
         let stats = optimize_storyboard(
             &mut storyboard,
@@ -1121,7 +1124,7 @@ mod tests {
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
         sprite.start_trigger_group("Passing", 0.0, 100.0, 0);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
         sprite.end_group();
 
         let stats = optimize_storyboard(
@@ -1149,7 +1152,7 @@ mod tests {
             let sprite = storyboard
                 .layer("Foreground")
                 .create_sprite(path, OsbOrigin::Centre);
-            sprite.fade(time, time + 100.0, 0.0, 1.0, Easing::None);
+            sprite.fade(time, time + 100.0, 0.0, 1.0, OsbEasing::None);
         }
         let stats = optimize_storyboard(
             &mut storyboard,
@@ -1177,7 +1180,7 @@ mod tests {
             100.2,
             Vec2::new(10.55, 20.45),
             Vec2::new(30.25, 40.75),
-            Easing::None,
+            OsbEasing::None,
         );
         layer.create_sample("audio/hit.wav", 50.8, 80.6);
         let settings = ExportSettings {
@@ -1215,7 +1218,7 @@ mod tests {
         sprite.command_split_threshold = 2.0;
         for index in 0..5 {
             let start = index as f64 * 100.0;
-            sprite.fade(start, start + 100.0, 0.0, 1.0, Easing::None);
+            sprite.fade(start, start + 100.0, 0.0, 1.0, OsbEasing::None);
         }
         let text = export_osb_with_settings(&storyboard, &ExportSettings::default());
         let sprite_lines = text
@@ -1257,7 +1260,7 @@ mod tests {
         animation.command_split_threshold = 1.0;
         for index in 0..4 {
             let start = index as f64 * 100.0;
-            animation.fade(start, start + 100.0, 0.0, 1.0, Easing::None);
+            animation.fade(start, start + 100.0, 0.0, 1.0, OsbEasing::None);
         }
         let text = export_osb_with_settings(&storyboard, &ExportSettings::default());
         assert_eq!(text.matches("Animation,").count(), 3, "{text}");

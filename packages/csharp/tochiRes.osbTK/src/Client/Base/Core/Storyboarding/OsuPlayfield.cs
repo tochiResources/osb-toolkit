@@ -118,7 +118,7 @@ public abstract class OsuPlayfield
     /// <summary>
     /// The compact storyboard bounds (0, 0) to (640, 480).
     /// </summary>
-    public static readonly Model.Box2 StoryboardBounds = new Model.Box2(new Model.Vector2(640, 480), new Model.Vector2(0, 0));
+    public static readonly Model.Box2 StoryboardBounds = new Model.Box2(new Model.Vector2(0, 0), new Model.Vector2(640, 480));
 
     /// <summary>
     /// The offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
@@ -133,7 +133,7 @@ public abstract class OsuPlayfield
     /// <summary>
     /// The widescreen storyboard bounds (-107, 0) to (747, 480).
     /// </summary>
-    public static readonly Model.Box2 StoryboardWidescreenBounds = new Model.Box2(new Model.Vector2(747, 480), new Model.Vector2(-107, 0));
+    public static readonly Model.Box2 StoryboardWidescreenBounds = new Model.Box2(new Model.Vector2(-107, 0), new Model.Vector2(747, 480));
 
     /// <summary>
     /// The widescreen storyboard canvas size (854x480).

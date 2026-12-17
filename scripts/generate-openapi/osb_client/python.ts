@@ -155,18 +155,6 @@ function pythonOptionType(
   option: OptionModel,
   property: { name: string; schema: any; required: boolean }
 ): string {
-  if (
-    (option.source === 'CommandRequest' || option.source === 'GroupCommandRequest') &&
-    property.name === 'easing'
-  ) {
-    return 'Union[Easing, CubicBezierEasing, List[float]]';
-  }
-  if (
-    (option.source === 'CommandRequest' || option.source === 'GroupCommandRequest') &&
-    property.name === 'cubicBezier'
-  ) {
-    return 'Optional[Union[CubicBezierEasing, List[float]]]';
-  }
   const inner =
     property.schema?.oneOf?.find((part: any) => part.type !== 'null') ?? property.schema;
   const types = Array.isArray(inner?.type) ? inner.type : [inner?.type];
@@ -323,29 +311,30 @@ def normalize_command_value(value: Any) -> Optional[CommandValue]:
         )
     raise TypeError(f"Unsupported command value: {value!r}")
 
-def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any, Any]:
-    \"\"\"Normalize a named, cubic-bezier model, or control-point array command easing.\"\"\"
-    def as_cubic(value: Any) -> CubicBezierEasing:
-        \"\"\"Coerce a cubic-bezier model, mapping, or point sequence.\"\"\"
-        if isinstance(value, CubicBezierEasing):
-            return value
-        if isinstance(value, dict):
-            return CubicBezierEasing.from_dict(value)
-        if isinstance(value, (list, tuple)):
-            if len(value) != 4:
-                raise ValueError("Cubic-bezier easing needs four control points [x1, y1, x2, y2]")
-            return CubicBezierEasing(x1=value[0], y1=value[1], x2=value[2], y2=value[3])
-        raise TypeError("Unsupported cubic-bezier easing value")
-
-    if isinstance(easing, (CubicBezierEasing, list, tuple)) or (
-        isinstance(easing, dict) and "x1" in easing
-    ):
-        return Easing.NONE, as_cubic(easing)
-    if cubic_bezier is not None and not isinstance(cubic_bezier, CubicBezierEasing):
-        cubic_bezier = as_cubic(cubic_bezier)
+def normalize_command_easing(easing: Any) -> Any:
+    \"\"\"Normalize a named easing, easing wrapper, cubic-bezier model, or control-point array.\"\"\"
     if easing is None:
-        easing = Easing.NONE
-    return easing, cubic_bezier
+        return OsbEasing.NONE
+    if isinstance(easing, OsbEasing):
+        return easing
+    if isinstance(easing, str):
+        return OsbEasing(easing)
+    if isinstance(easing, Easing):
+        return easing
+    if isinstance(easing, CubicBezierEasing):
+        return easing
+    if isinstance(easing, dict):
+        if "value" in easing:
+            return Easing(
+                OsbEasing(easing["value"]),
+                easing.get("intensity", 1),
+            )
+        return CubicBezierEasing.from_dict(easing)
+    if isinstance(easing, (list, tuple)):
+        if len(easing) != 4:
+            raise ValueError("Cubic-bezier easing needs four control points [x1, y1, x2, y2]")
+        return CubicBezierEasing(x1=easing[0], y1=easing[1], x2=easing[2], y2=easing[3])
+    return easing
 `;
   const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional, Union\nfrom osbtk.api_client import ApiClient\n${[
     ...refs,
@@ -357,7 +346,7 @@ def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any
     )
     .join(
       ''
-    )}\n\n${classes}\n\n${customClasses}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n${normalizeHelpers}`;
+    )}\n\n${classes}\n\n${customClasses}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    data = {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n    if "easing" in data:\n        data["easing"] = normalize_command_easing(data["easing"])\n    return data\n${normalizeHelpers}`;
   writeFileSync(join(dir, 'options.py'), text, 'utf8');
 }
 
@@ -487,24 +476,24 @@ function pythonRequest(tag: string, source: string, options: boolean, contract: 
 function pythonSpriteExtras(): string {
   const scalar = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
         """Adds a \`${kind}\` command to the sprite."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(CommandOptions(kind="${kind}", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))`;
   const vector = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
         """Adds a \`${kind}\` command to the sprite."""
-        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args
         else:
-            easing = Easing.NONE
+            easing = OsbEasing.NONE
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(CommandOptions(kind="${kind}", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))`;
   const parameter = (
@@ -515,7 +504,7 @@ function pythonSpriteExtras(): string {
         self.command(
             CommandOptions(
                 kind="parameter",
-                easing=Easing.NONE,
+                easing=OsbEasing.NONE,
                 startTime=start_time,
                 endTime=start_time if end_time is None else end_time,
                 start=1,
@@ -523,14 +512,41 @@ function pythonSpriteExtras(): string {
                 parameter=ParameterType.${parameter},
             )
         )`;
+  const axis = (
+    name: string,
+    kind: string,
+    axis: 'x' | 'y',
+    other: number
+  ) => `    def ${name}(self, *args: object) -> None:
+        """Adds a \`${kind}\` command on the ${axis.toUpperCase()} axis to the sprite."""
+        if isinstance(args[0], (OsbEasing, Easing, CubicBezierEasing, list, tuple, str)) or (isinstance(args[0], dict) and "x1" in args[0]):
+            easing, start_time, end_time, start, end = args
+        elif len(args) == 4:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args
+        else:
+            easing = OsbEasing.NONE
+            start_time, end_time, start, end = args[0], args[0], args[1], args[1]
+        point = lambda value: {"x": value if "${axis}" == "x" else ${other}, "y": value if "${axis}" == "y" else ${other}}
+        self.command(CommandOptions(kind="${kind}", easing=easing, startTime=start_time, endTime=end_time, start=point(start), end=point(end)))`;
+  const getter = (name: string, body: string) => `    def ${name}(self, time: float) -> Any:
+        """Samples ${name.replaceAll('_', ' ')} at \`time\`."""
+        state = self.state_at(time)
+        return ${body}`;
   return [
     scalar('move_x', 'moveX'),
     scalar('move_y', 'moveY'),
     scalar('scale', 'scale'),
+    scalar('scale_x', 'scale'),
+    scalar('scale_y', 'scale'),
     scalar('rotate', 'rotate'),
+    scalar('rotate_x', 'rotate'),
+    scalar('rotate_y', 'rotate'),
     scalar('fade', 'fade'),
     vector('move', 'move'),
     vector('scale_vec', 'scaleVec'),
+    axis('anchor_x', 'anchor', 'x', 0),
+    axis('anchor_y', 'anchor', 'y', 0),
     vector('anchor', 'anchor'),
     vector('color', 'color'),
     vector('color_hsb', 'colorHsb'),
@@ -540,6 +556,23 @@ function pythonSpriteExtras(): string {
     `    def parameter(self, easing: Any, start_time: float, end_time: float, parameter: ParameterType) -> None:
         """Adds a \`parameter\` command to the sprite."""
         self.command(CommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))`,
+    getter('position_at', 'state["position"]'),
+    getter('position_x_at', 'state["position"]["x"]'),
+    getter('position_y_at', 'state["position"]["y"]'),
+    getter('scale_at', 'state["scale"]'),
+    getter('scale_x_at', 'state["scale"]["x"]'),
+    getter('scale_y_at', 'state["scale"]["y"]'),
+    getter('rotation_at', 'state["rotation"]'),
+    getter('rotation_x_at', 'state["rotation"]'),
+    getter('rotation_y_at', 'state["rotation"]'),
+    getter('opacity_at', 'state["opacity"]'),
+    getter('color_at', 'state["color"]'),
+    getter('anchor_at', 'state["anchor"]'),
+    getter('anchor_x_at', 'state["anchor"]["x"]'),
+    getter('anchor_y_at', 'state["anchor"]["y"]'),
+    getter('additive_at', 'state["additive"]'),
+    getter('flip_h_at', 'state["flipH"]'),
+    getter('flip_v_at', 'state["flipV"]'),
   ].join('\n\n');
 }
 
@@ -817,6 +850,13 @@ function emitPython(contract: Contract): void {
             `from ${baseModulePath('Sprite')} import Sprite`,
           ]
         : []),
+      ...(isRuntime && ['Sprite', 'Group'].includes(tag)
+        ? [
+            'from osbtk.models.easing.osb_easing import OsbEasing',
+            'from osbtk.models.easing.easing import Easing',
+            'from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing',
+          ]
+        : []),
       ...[...models]
         .sort()
         .map(
@@ -890,7 +930,7 @@ function emitPython(contract: Contract): void {
           const info = osbClientResultInfo(tag, op);
           const commandPrelude =
             op.name === 'command' && option
-              ? `        options.kind = normalize_command_kind(options.kind)\n        options.start = normalize_command_value(options.start)\n        options.end = normalize_command_value(options.end)\n        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)\n`
+              ? `        options.kind = normalize_command_kind(options.kind)\n        options.start = normalize_command_value(options.start)\n        options.end = normalize_command_value(options.end)\n        options.easing = normalize_command_easing(options.easing)\n`
               : '';
           if (info.kind === 'groupClient' || info.kind === 'groupObject') {
             body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_group_client(handle.layer)`;

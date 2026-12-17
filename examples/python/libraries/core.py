@@ -23,14 +23,14 @@ from osbtk.client.options import (
     MathColorLerpOptions,
     MathVec2AddOptions,
 )
-from osbtk.models import Color4, CubicBezierEasing, Easing, OsbOrigin, Vector2
+from osbtk.models import Color4, CubicBezierEasing, OsbEasing, OsbOrigin, Vector2
 
 
 def main() -> None:
     version = client.version()
-    eased = client.easing.apply_easing(ApplyEasingOptions(easing=Easing.INQUAD, t=0.5))
+    eased = client.easing.apply_easing(ApplyEasingOptions(easing=OsbEasing.INQUAD, t=0.5))
     custom_eased = client.easing.easing_value(
-        EasingValueOptions(t=0.5, cubicBezier=CubicBezierEasing(0.42, 0, 0.58, 1))
+        EasingValueOptions(t=0.5, easing=CubicBezierEasing(0.42, 0, 0.58, 1))
     )
     origin_vector = client.origin.get_origin_vector(
         OriginGetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
@@ -47,17 +47,20 @@ def main() -> None:
         "clamp": client.math.clamp(MathClampOptions(value=5, min=0, max=1)),
         "vec2Add": client.math.vec2_add(
             MathVec2AddOptions(
-                a=Vector2(x=1, y=2),
-                b=Vector2(x=3, y=4),
+                a=Vector2(1, 2),
+                b=Vector2(3, 4),
             )
         ),
+        "vec2Dot": Vector2(1, 2).dot(Vector2(3, 4)),
+        "vec2Length": Vector2(3, 4).length,
         "colorLerp": client.math.color_lerp(
             MathColorLerpOptions(
-                a=Color4(r=1, g=0, b=0, a=1),
-                b=Color4(r=0, g=0, b=1, a=1),
+                a=Color4.Red,
+                b=Color4.Blue,
                 t=0.5,
             )
         ),
+        "colorMix": Color4.Red.lerp(Color4.Blue, 0.5),
         "pi": client.math.PI,
     }
 

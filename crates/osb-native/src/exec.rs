@@ -494,17 +494,9 @@ fn io_remove_dir_all_op(value: &Value) -> String {
 }
 
 fn easing_value(value: &Value) -> String {
-    let t = value.get("t").and_then(Value::as_f64).unwrap_or(0.0);
-    if let Some(curve) = value
-        .get("cubicBezier")
-        .and_then(|value| serde_json::from_value::<osb_api::CubicBezierEasing>(value.clone()).ok())
-    {
-        return to_json(&EasingResult {
-            value: curve.apply(t),
-        });
-    }
+    let t = value.get("t").and_then(Value::as_f64).unwrap_or(0.0) as f32;
     to_json(&EasingResult {
-        value: crate::json::easing(value).apply(t as f32) as f64,
+        value: crate::json::easing_value(value).apply(t) as f64,
     })
 }
 

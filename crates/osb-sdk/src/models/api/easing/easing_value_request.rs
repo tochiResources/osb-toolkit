@@ -14,22 +14,9 @@ use serde::{Deserialize, Serialize};
 /// EasingValueRequest : A named-or-custom easing evaluation request.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingValueRequest {
-    /// A CSS-style cubic-bezier easing.
-    #[serde(
-        rename = "cubicBezier",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
-    /// A named easing (used when `cubicBezier` is absent).
-    #[serde(
-        rename = "easing",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub easing: Option<Option<models::Easing>>,
+    /// The easing function or custom cubic-bezier curve.
+    #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
+    pub easing: Option<Box<models::EasingValue>>,
     /// The normalized time in `0.0..=1.0`.
     #[serde(rename = "t")]
     pub t: f64,
@@ -38,10 +25,6 @@ pub struct EasingValueRequest {
 impl EasingValueRequest {
     /// A named-or-custom easing evaluation request.
     pub fn new(t: f64) -> EasingValueRequest {
-        EasingValueRequest {
-            cubic_bezier: None,
-            easing: None,
-            t,
-        }
+        EasingValueRequest { easing: None, t }
     }
 }

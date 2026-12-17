@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Easing } from '../easing/Easing';
+import type { OsbEasing } from '../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../easing/OsbEasing';
 
 /**
  * A keyframe with a scalar, vector or color value.
@@ -30,7 +30,7 @@ export interface ChannelKeyframe {
     /**
      * The easing applied from this keyframe to the next.
      */
-    easing?: Easing | null;
+    easing?: OsbEasing | null;
     /**
      * The keyframe time in milliseconds.
      */
@@ -68,7 +68,7 @@ export function ChannelKeyframeFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : EasingFromJSON(json['easing']),
+        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromJSON(json['easing']),
         'time': json['time'],
         'value': json['value'],
     };
@@ -91,7 +91,7 @@ export function ChannelKeyframeToJSONTyped(value?: ChannelKeyframe | null, ignor
 
     return {
         
-        'easing': EasingToJSON(value['easing']),
+        'easing': OsbEasingToJSON(value['easing']),
         'time': value['time'],
         'value': value['value'],
     };

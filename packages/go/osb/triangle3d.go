@@ -355,13 +355,13 @@ func (a *Triangle3dService) colorAtExecute(r Triangle3dAPIColorAtRequest) (*Colo
 }
 
 type Triangle3dAPIConfigureRequest struct {
-	ctx                      context.Context
-	ApiService               *Triangle3dService
-	object3dConfigureRequest *Object3dConfigureRequest
+	ctx                        context.Context
+	ApiService                 *Triangle3dService
+	triangle3dConfigureRequest *Triangle3dConfigureRequest
 }
 
-func (r Triangle3dAPIConfigureRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Triangle3dAPIConfigureRequest {
-	r.object3dConfigureRequest = &object3dConfigureRequest
+func (r Triangle3dAPIConfigureRequest) Triangle3dConfigureRequest(triangle3dConfigureRequest Triangle3dConfigureRequest) Triangle3dAPIConfigureRequest {
+	r.triangle3dConfigureRequest = &triangle3dConfigureRequest
 	return r
 }
 
@@ -405,8 +405,8 @@ func (a *Triangle3dService) configureExecute(r Triangle3dAPIConfigureRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object3dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
+	if r.triangle3dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("triangle3dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -427,7 +427,7 @@ func (a *Triangle3dService) configureExecute(r Triangle3dAPIConfigureRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object3dConfigureRequest
+	localVarPostBody = r.triangle3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1142,7 +1142,7 @@ func (r Triangle3dAPIRotationAtRequest) Object3dTimeRequest(object3dTimeRequest 
 	return r
 }
 
-func (r Triangle3dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+func (r Triangle3dAPIRotationAtRequest) Execute() (*Vector3Result, *http.Response, error) {
 	return r.ApiService.rotationAtExecute(r)
 }
 
@@ -1163,13 +1163,13 @@ func (a *Triangle3dService) RotationAt(ctx context.Context) Triangle3dAPIRotatio
 
 // Execute executes the request
 //
-//	@return ScalarResult
-func (a *Triangle3dService) rotationAtExecute(r Triangle3dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+//	@return Vector3Result
+func (a *Triangle3dService) rotationAtExecute(r Triangle3dAPIRotationAtRequest) (*Vector3Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ScalarResult
+		localVarReturnValue *Vector3Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Triangle3dService.RotationAt")
@@ -1316,117 +1316,6 @@ func (a *Triangle3dService) scaleAtExecute(r Triangle3dAPIScaleAtRequest) (*Vect
 	}
 	// body params
 	localVarPostBody = r.object3dTimeRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Triangle3dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Triangle3dService
-	object3dConfigureRequest *Object3dConfigureRequest
-}
-
-func (r Triangle3dAPISetInitialStateRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Triangle3dAPISetInitialStateRequest {
-	r.object3dConfigureRequest = &object3dConfigureRequest
-	return r
-}
-
-func (r Triangle3dAPISetInitialStateRequest) Execute() (*Triangle3dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
-}
-
-/*
-SetInitialState Update the 3d triangle's initial state and return its information.
-
-Update the 3d triangle's initial state and return its information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Triangle3dAPISetInitialStateRequest
-*/
-func (a *Triangle3dService) SetInitialState(ctx context.Context) Triangle3dAPISetInitialStateRequest {
-	return Triangle3dAPISetInitialStateRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Triangle3dInfo
-func (a *Triangle3dService) setInitialStateExecute(r Triangle3dAPISetInitialStateRequest) (*Triangle3dInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Triangle3dInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Triangle3dService.SetInitialState")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Triangle3d.setInitialState"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.object3dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.object3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

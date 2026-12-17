@@ -16,6 +16,7 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+import math
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
@@ -62,6 +63,130 @@ class Quaternion(BaseModel):
         if z is not _MODEL_FIELD_UNSET:
             data["z"] = z
         super().__init__(**data)
+
+    def __math_ops__(self) -> None:
+        """Marker for injected math operations."""
+        pass
+
+    def __init__(
+        self,
+        x: Union[StrictFloat, StrictInt] = 0.0,
+        y: Union[StrictFloat, StrictInt] = 0.0,
+        z: Union[StrictFloat, StrictInt] = 0.0,
+        w: Union[StrictFloat, StrictInt] = 1.0,
+        **data: Any,
+    ) -> None:
+        data.update({"x": x, "y": y, "z": z, "w": w})
+        super().__init__(**data)
+
+    @property
+    def length(self) -> float:
+        return math.sqrt(self.x * self.x + self.y * self.y + self.z * self.z + self.w * self.w)
+
+    @property
+    def length_squared(self) -> float:
+        return self.x * self.x + self.y * self.y + self.z * self.z + self.w * self.w
+
+    def normalized(self) -> "Quaternion":
+        length = self.length
+        if length == 0:
+            return Quaternion(0.0, 0.0, 0.0, 1.0)
+        return Quaternion(self.x / length, self.y / length, self.z / length, self.w / length)
+
+    def normalize(self) -> None:
+        normalized = self.normalized()
+        self.x, self.y, self.z, self.w = normalized.x, normalized.y, normalized.z, normalized.w
+
+    def conjugate(self) -> "Quaternion":
+        return Quaternion(-self.x, -self.y, -self.z, self.w)
+
+    def inverted(self) -> "Quaternion":
+        length_squared = self.length_squared
+        if length_squared == 0:
+            return Quaternion(0.0, 0.0, 0.0, 1.0)
+        c = self.conjugate()
+        return Quaternion(c.x / length_squared, c.y / length_squared, c.z / length_squared, c.w / length_squared)
+
+    def transform(self, vector: Any) -> Any:
+        from osbtk.models.core.vector3 import Vector3
+        q = self.normalized()
+        u = Vector3(q.x, q.y, q.z)
+        t = u.cross(vector).multiply(2.0)
+        return vector.add(t.multiply(q.w)).add(u.cross(t))
+
+    def to_matrix(self) -> Any:
+        from osbtk.models.core.matrix4 import Matrix4
+        q = self.normalized()
+        xx, yy, zz = q.x * q.x, q.y * q.y, q.z * q.z
+        xy, xz, yz = q.x * q.y, q.x * q.z, q.y * q.z
+        wx, wy, wz = q.w * q.x, q.w * q.y, q.w * q.z
+        return Matrix4([
+            1 - 2 * (yy + zz), 2 * (xy + wz), 2 * (xz - wy), 0.0,
+            2 * (xy - wz), 1 - 2 * (xx + zz), 2 * (yz + wx), 0.0,
+            2 * (xz + wy), 2 * (yz - wx), 1 - 2 * (xx + yy), 0.0,
+            0.0, 0.0, 0.0, 1.0,
+        ])
+
+    @classmethod
+    def from_axis_angle(cls, axis: Any, angle: float) -> "Quaternion":
+        normalized = axis.normalized()
+        s = math.sin(angle * 0.5)
+        return cls(normalized.x * s, normalized.y * s, normalized.z * s, math.cos(angle * 0.5))
+
+    @classmethod
+    def from_euler_angles(cls, x: float, y: float, z: float) -> "Quaternion":
+        sx, cx = math.sin(x * 0.5), math.cos(x * 0.5)
+        sy, cy = math.sin(y * 0.5), math.cos(y * 0.5)
+        sz, cz = math.sin(z * 0.5), math.cos(z * 0.5)
+        return cls(
+            sx * cy * cz - cx * sy * sz,
+            cx * sy * cz + sx * cy * sz,
+            cx * cy * sz - sx * sy * cz,
+            cx * cy * cz + sx * sy * sz,
+        )
+
+    @classmethod
+    def from_euler(cls, x: float, y: float, z: float) -> "Quaternion":
+        return cls.from_euler_angles(x, y, z)
+
+    def multiply(self, other: "Quaternion") -> "Quaternion":
+        return Quaternion(
+            self.w * other.x + self.x * other.w + self.y * other.z - self.z * other.y,
+            self.w * other.y - self.x * other.z + self.y * other.w + self.z * other.x,
+            self.w * other.z + self.x * other.y - self.y * other.x + self.z * other.w,
+            self.w * other.w - self.x * other.x - self.y * other.y - self.z * other.z,
+        )
+
+    @classmethod
+    def slerp(cls, a: "Quaternion", b: "Quaternion", amount: float) -> "Quaternion":
+        first = a.normalized()
+        second = b.normalized()
+        dot = first.x * second.x + first.y * second.y + first.z * second.z + first.w * second.w
+        if dot < 0:
+            second = Quaternion(-second.x, -second.y, -second.z, -second.w)
+            dot = -dot
+        if dot > 0.9995:
+            return cls(
+                first.x + (second.x - first.x) * amount,
+                first.y + (second.y - first.y) * amount,
+                first.z + (second.z - first.z) * amount,
+                first.w + (second.w - first.w) * amount,
+            ).normalized()
+        theta = math.acos(min(max(dot, -1.0), 1.0))
+        sin_theta = math.sin(theta)
+        wa = math.sin((1.0 - amount) * theta) / sin_theta
+        wb = math.sin(amount * theta) / sin_theta
+        return cls(
+            first.x * wa + second.x * wb,
+            first.y * wa + second.y * wb,
+            first.z * wa + second.z * wb,
+            first.w * wa + second.w * wb,
+        ).normalized()
+
+    def __mul__(self, other: Any) -> Any:
+        if isinstance(other, Quaternion):
+            return self.multiply(other)
+        return self.transform(other)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -113,4 +238,7 @@ class Quaternion(BaseModel):
         })
         return _obj
 
-
+Quaternion.Identity = Quaternion(0.0, 0.0, 0.0, 1.0)
+Quaternion.Zero = Quaternion(0.0, 0.0, 0.0, 0.0)
+Quaternion.IDENTITY = Quaternion.Identity
+Quaternion.ZERO = Quaternion.Zero

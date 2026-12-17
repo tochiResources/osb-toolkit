@@ -40,14 +40,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The inner easing.</value>
         [DataMember(Name = "inner", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Inner { get; set; }
+        public OsbEasing Inner { get; set; }
 
         /// <summary>
         /// The outer easing.
         /// </summary>
         /// <value>The outer easing.</value>
         [DataMember(Name = "outer", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Outer { get; set; }
+        public OsbEasing Outer { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingComposeEasingRequest" /> class.
         /// </summary>
@@ -59,7 +59,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="inner">The inner easing. (required).</param>
         /// <param name="outer">The outer easing. (required).</param>
         /// <param name="t">The normalized time. (required).</param>
-        public EasingComposeEasingRequest(Easing inner = default, Easing outer = default, double t = default)
+        public EasingComposeEasingRequest(OsbEasing inner = default, OsbEasing outer = default, double t = default)
         {
             this.Inner = inner;
             this.Outer = outer;

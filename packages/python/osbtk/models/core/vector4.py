@@ -16,6 +16,7 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+import math
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
@@ -62,6 +63,95 @@ class Vector4(BaseModel):
         if z is not _MODEL_FIELD_UNSET:
             data["z"] = z
         super().__init__(**data)
+
+    def __math_ops__(self) -> None:
+        """Marker for injected math operations."""
+        pass
+
+    def __init__(
+        self,
+        x: Union[StrictFloat, StrictInt] = 0.0,
+        y: Optional[Union[StrictFloat, StrictInt]] = None,
+        z: Optional[Union[StrictFloat, StrictInt]] = None,
+        w: Optional[Union[StrictFloat, StrictInt]] = None,
+        **data: Any,
+    ) -> None:
+        if y is None:
+            y = x
+        if z is None:
+            z = x
+        if w is None:
+            w = x
+        data.update({"x": x, "y": y, "z": z, "w": w})
+        super().__init__(**data)
+
+    @property
+    def length(self) -> float:
+        return math.sqrt(self.x * self.x + self.y * self.y + self.z * self.z + self.w * self.w)
+
+    @property
+    def length_squared(self) -> float:
+        return self.x * self.x + self.y * self.y + self.z * self.z + self.w * self.w
+
+    def add(self, other: "Vector4") -> "Vector4":
+        return Vector4(self.x + other.x, self.y + other.y, self.z + other.z, self.w + other.w)
+
+    def subtract(self, other: "Vector4") -> "Vector4":
+        return Vector4(self.x - other.x, self.y - other.y, self.z - other.z, self.w - other.w)
+
+    def multiply(self, factor: float) -> "Vector4":
+        return Vector4(self.x * factor, self.y * factor, self.z * factor, self.w * factor)
+
+    def divide(self, factor: float) -> "Vector4":
+        return Vector4(self.x / factor, self.y / factor, self.z / factor, self.w / factor)
+
+    def dot(self, other: "Vector4") -> float:
+        return self.x * other.x + self.y * other.y + self.z * other.z + self.w * other.w
+
+    def distance(self, other: "Vector4") -> float:
+        return (self - other).length
+
+    def lerp(self, other: "Vector4", amount: float) -> "Vector4":
+        return Vector4(
+            self.x + (other.x - self.x) * amount,
+            self.y + (other.y - self.y) * amount,
+            self.z + (other.z - self.z) * amount,
+            self.w + (other.w - self.w) * amount,
+        )
+
+    def normalized(self) -> "Vector4":
+        length = self.length
+        return Vector4(self.x, self.y, self.z, self.w) if length == 0 else self.divide(length)
+
+    def normalize(self) -> None:
+        normalized = self.normalized()
+        self.x, self.y, self.z, self.w = normalized.x, normalized.y, normalized.z, normalized.w
+
+    def xyz(self) -> Any:
+        from osbtk.models.core.vector3 import Vector3
+        return Vector3(self.x, self.y, self.z)
+
+    @classmethod
+    def from_scalar(cls, value: float) -> "Vector4":
+        return cls(value, value, value, value)
+
+    def __add__(self, other: "Vector4") -> "Vector4":
+        return self.add(other)
+
+    def __sub__(self, other: "Vector4") -> "Vector4":
+        return self.subtract(other)
+
+    def __mul__(self, factor: float) -> "Vector4":
+        return self.multiply(factor)
+
+    def __rmul__(self, factor: float) -> "Vector4":
+        return self.multiply(factor)
+
+    def __truediv__(self, factor: float) -> "Vector4":
+        return self.divide(factor)
+
+    def __neg__(self) -> "Vector4":
+        return Vector4(-self.x, -self.y, -self.z, -self.w)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -113,4 +203,15 @@ class Vector4(BaseModel):
         })
         return _obj
 
-
+Vector4.Zero = Vector4(0.0, 0.0, 0.0, 0.0)
+Vector4.One = Vector4(1.0, 1.0, 1.0, 1.0)
+Vector4.UnitX = Vector4(1.0, 0.0, 0.0, 0.0)
+Vector4.UnitY = Vector4(0.0, 1.0, 0.0, 0.0)
+Vector4.UnitZ = Vector4(0.0, 0.0, 1.0, 0.0)
+Vector4.UnitW = Vector4(0.0, 0.0, 0.0, 1.0)
+Vector4.ZERO = Vector4.Zero
+Vector4.ONE = Vector4.One
+Vector4.UNIT_X = Vector4.UnitX
+Vector4.UNIT_Y = Vector4.UnitY
+Vector4.UNIT_Z = Vector4.UnitZ
+Vector4.UNIT_W = Vector4.UnitW

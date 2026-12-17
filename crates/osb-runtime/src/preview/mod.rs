@@ -189,28 +189,28 @@ fn build_object(
             start,
             object.color,
             object.color,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.fade(
             start - approach,
             start,
             0.0,
             1.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.fade(
             start,
             start + FADE_OUT,
             1.0,
             0.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.scale(
             start,
             start,
             radius / 64.0,
             radius / 64.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         stats.sprites_created += 1;
     }
@@ -228,21 +228,21 @@ fn build_object(
             start - approach + 200.0,
             0.0,
             1.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.scale(
             start - approach,
             start,
             4.0,
             1.0,
-            crate::animations::Easing::Out,
+            crate::animations::OsbEasing::Out,
         );
         sprite.fade(
             start,
             start + FADE_OUT,
             1.0,
             0.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         stats.sprites_created += 1;
     }
@@ -269,8 +269,8 @@ fn build_object(
                     pair[0],
                 );
                 let sprite = storyboard.sprite_mut(handle);
-                sprite.fade(start, end, 1.0, 1.0, crate::animations::Easing::None);
-                sprite.scale(start, start, 1.0, 1.0, crate::animations::Easing::None);
+                sprite.fade(start, end, 1.0, 1.0, crate::animations::OsbEasing::None);
+                sprite.scale(start, start, 1.0, 1.0, crate::animations::OsbEasing::None);
                 let _ = duration;
                 stats.sprites_created += 1;
             }
@@ -283,7 +283,7 @@ fn build_object(
                 position,
             );
             let sprite = storyboard.sprite_mut(handle);
-            sprite.fade(start, end, 1.0, 1.0, crate::animations::Easing::None);
+            sprite.fade(start, end, 1.0, 1.0, crate::animations::OsbEasing::None);
             let sampled: Vec<Vec2> = path
                 .sampled()
                 .iter()
@@ -303,7 +303,7 @@ fn build_object(
                     next_time,
                     *point,
                     *point,
-                    crate::animations::Easing::None,
+                    crate::animations::OsbEasing::None,
                 );
                 time = next_time;
             }
@@ -333,14 +333,14 @@ fn build_object(
                 start,
                 0.0,
                 1.0,
-                crate::animations::Easing::None,
+                crate::animations::OsbEasing::None,
             );
             sprite.fade(
                 start,
                 start + FADE_OUT,
                 1.0,
                 0.0,
-                crate::animations::Easing::None,
+                crate::animations::OsbEasing::None,
             );
             stats.sprites_created += 1;
         }
@@ -369,23 +369,23 @@ fn build_spinner(
             start + 200.0,
             0.0,
             1.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.fade(
             end,
             end + FADE_OUT,
             1.0,
             0.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.scale(
             start,
             start + (end - start) * 0.5,
             0.6,
             1.0,
-            crate::animations::Easing::Out,
+            crate::animations::OsbEasing::Out,
         );
-        sprite.rotate(start, end, 0.0, 4.0, crate::animations::Easing::None);
+        sprite.rotate(start, end, 0.0, 4.0, crate::animations::OsbEasing::None);
         stats.sprites_created += 1;
     }
 }

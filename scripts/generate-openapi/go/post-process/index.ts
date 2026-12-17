@@ -5,3 +5,4 @@ export {
   normalizeGoNames,
   renameGoTransport,
 } from './naming';
+export { addGoMathConvenience } from './math';

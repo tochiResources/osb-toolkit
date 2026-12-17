@@ -15,66 +15,54 @@ inline void Node2dBase::additive() {
     Node2dBase::additive(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::additive(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::additive(T&& value) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::additive(positional_options);
 }
 
-inline void Node2dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> start_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::additive(positional_options);
+}
+
+inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::additive(positional_options);
+}
+
+inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    Node2dBase::additive(positional_options);
+}
+
+inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    Node2dBase::additive(positional_options);
+}
+
+inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    positional_options.end = end;
     Node2dBase::additive(positional_options);
 }
 
@@ -87,55 +75,142 @@ inline void Node2dBase::anchor() {
     Node2dBase::anchor(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::anchor(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::anchor(T&& value) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::anchor(positional_options);
 }
 
-inline void Node2dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::anchor(positional_options);
-}
-
-inline void Node2dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::anchor(positional_options);
-}
-
-inline void Node2dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::anchor(positional_options);
-}
-
-inline void Node2dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::anchor(positional_options);
-}
-
-inline void Node2dBase::anchor(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<double> start_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
     Node2dBase::anchor(positional_options);
+}
+
+inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::anchor(positional_options);
+}
+
+inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::anchor(positional_options);
+}
+
+inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::anchor(positional_options);
+}
+
+inline void Node2dBase::anchor_x(const Node2dScalarCommandOptions& options) {
+    detail::call(*library_, "Node2d.anchorX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+}
+
+inline void Node2dBase::anchor_x() {
+    Node2dScalarCommandOptions positional_options;
+    Node2dBase::anchor_x(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::anchor_x(T&& value) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = std::forward<T>(value);
+    Node2dBase::anchor_x(positional_options);
+}
+
+inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    Node2dBase::anchor_x(positional_options);
+}
+
+inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::anchor_x(positional_options);
+}
+
+inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::anchor_x(positional_options);
+}
+
+inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::anchor_x(positional_options);
+}
+
+inline void Node2dBase::anchor_y(const Node2dScalarCommandOptions& options) {
+    detail::call(*library_, "Node2d.anchorY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+}
+
+inline void Node2dBase::anchor_y() {
+    Node2dScalarCommandOptions positional_options;
+    Node2dBase::anchor_y(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::anchor_y(T&& value) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = std::forward<T>(value);
+    Node2dBase::anchor_y(positional_options);
+}
+
+inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    Node2dBase::anchor_y(positional_options);
+}
+
+inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::anchor_y(positional_options);
+}
+
+inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::anchor_y(positional_options);
+}
+
+inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::anchor_y(positional_options);
 }
 
 inline bool Node2dBase::clear_all_commands(const Node2dClearOptions& options) {
@@ -225,79 +300,66 @@ inline void Node2dBase::command() {
     Node2dBase::command(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::command(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::command(T&& value) {
     Node2dCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::command(positional_options);
 }
 
-inline void Node2dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::command(positional_options);
-}
-
-inline void Node2dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end) {
-    Node2dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::command(positional_options);
-}
-
-inline void Node2dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time) {
-    Node2dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::command(positional_options);
-}
-
-inline void Node2dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time, std::optional<std::string> kind) {
-    Node2dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.kind = kind;
-    Node2dBase::command(positional_options);
-}
-
-inline void Node2dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time, std::optional<std::string> kind, std::optional<std::string> parameter) {
-    Node2dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.kind = kind;
-    positional_options.parameter = parameter;
-    Node2dBase::command(positional_options);
-}
-
-inline void Node2dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time, std::optional<std::string> kind, std::optional<std::string> parameter, std::optional<sdk::CommandValue> start) {
-    Node2dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.kind = kind;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::command(positional_options);
-}
-
-inline void Node2dBase::command(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::CommandValue> end, std::optional<double> end_time, std::optional<std::string> kind, std::optional<std::string> parameter, std::optional<sdk::CommandValue> start, std::optional<double> start_time) {
-    Node2dCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.kind = kind;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::command(positional_options);
+}
+
+inline void Node2dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::command(positional_options);
+}
+
+inline void Node2dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start) {
+    Node2dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::command(positional_options);
+}
+
+inline void Node2dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
+    Node2dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::command(positional_options);
+}
+
+inline void Node2dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
+    Node2dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.parameter = parameter;
+    Node2dBase::command(positional_options);
+}
+
+inline void Node2dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<std::string> kind) {
+    Node2dCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.parameter = parameter;
+    positional_options.kind = kind;
     Node2dBase::command(positional_options);
 }
 
@@ -309,7 +371,7 @@ inline Json Node2dBase::commands() {
     return detail::call(*library_, "Node2d.commands", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", "{}"));
 }
 
-inline Json Node2dBase::configure(const Object2dConfigureOptions& options) {
+inline Json Node2dBase::configure(const Node2dConfigureOptions& options) {
     return detail::call(*library_, "Node2d.configure", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
@@ -326,66 +388,54 @@ inline void Node2dBase::flip_h() {
     Node2dBase::flip_h(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::flip_h(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::flip_h(T&& value) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::flip_h(positional_options);
 }
 
-inline void Node2dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> start_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::flip_h(positional_options);
+}
+
+inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::flip_h(positional_options);
+}
+
+inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    Node2dBase::flip_h(positional_options);
+}
+
+inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    Node2dBase::flip_h(positional_options);
+}
+
+inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    positional_options.end = end;
     Node2dBase::flip_h(positional_options);
 }
 
@@ -398,66 +448,54 @@ inline void Node2dBase::flip_v() {
     Node2dBase::flip_v(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::flip_v(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::flip_v(T&& value) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::flip_v(positional_options);
 }
 
-inline void Node2dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> start_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::flip_v(positional_options);
+}
+
+inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::flip_v(positional_options);
+}
+
+inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    Node2dBase::flip_v(positional_options);
+}
+
+inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    Node2dBase::flip_v(positional_options);
+}
+
+inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    positional_options.end = end;
     Node2dBase::flip_v(positional_options);
 }
 
@@ -502,54 +540,43 @@ inline void Node2dBase::move() {
     Node2dBase::move(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::move(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::move(T&& value) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::move(positional_options);
 }
 
-inline void Node2dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::move(positional_options);
-}
-
-inline void Node2dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::move(positional_options);
-}
-
-inline void Node2dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::move(positional_options);
-}
-
-inline void Node2dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::move(positional_options);
-}
-
-inline void Node2dBase::move(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<double> start_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::move(positional_options);
+}
+
+inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::move(positional_options);
+}
+
+inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::move(positional_options);
+}
+
+inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node2dBase::move(positional_options);
 }
 
@@ -562,54 +589,43 @@ inline void Node2dBase::move_x() {
     Node2dBase::move_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::move_x(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::move_x(T&& value) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::move_x(positional_options);
 }
 
-inline void Node2dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::move_x(positional_options);
-}
-
-inline void Node2dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::move_x(positional_options);
-}
-
-inline void Node2dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::move_x(positional_options);
-}
-
-inline void Node2dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::move_x(positional_options);
-}
-
-inline void Node2dBase::move_x(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::move_x(positional_options);
+}
+
+inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::move_x(positional_options);
+}
+
+inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::move_x(positional_options);
+}
+
+inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node2dBase::move_x(positional_options);
 }
 
@@ -622,54 +638,43 @@ inline void Node2dBase::move_y() {
     Node2dBase::move_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::move_y(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::move_y(T&& value) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::move_y(positional_options);
 }
 
-inline void Node2dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::move_y(positional_options);
-}
-
-inline void Node2dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::move_y(positional_options);
-}
-
-inline void Node2dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::move_y(positional_options);
-}
-
-inline void Node2dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::move_y(positional_options);
-}
-
-inline void Node2dBase::move_y(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::move_y(positional_options);
+}
+
+inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::move_y(positional_options);
+}
+
+inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::move_y(positional_options);
+}
+
+inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node2dBase::move_y(positional_options);
 }
 
@@ -682,67 +687,65 @@ inline void Node2dBase::orientation() {
     Node2dBase::orientation(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::orientation(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::orientation(T&& value) {
     Node2dOrientationOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::orientation(positional_options);
 }
 
-inline void Node2dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::orientation(positional_options);
-}
-
-inline void Node2dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end) {
-    Node2dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::orientation(positional_options);
-}
-
-inline void Node2dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end, std::optional<double> end_time) {
-    Node2dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::orientation(positional_options);
-}
-
-inline void Node2dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end, std::optional<double> end_time, std::optional<std::vector<sdk::ChannelAxis>> locked_axes) {
-    Node2dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.locked_axes = locked_axes;
-    Node2dBase::orientation(positional_options);
-}
-
-inline void Node2dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end, std::optional<double> end_time, std::optional<std::vector<sdk::ChannelAxis>> locked_axes, std::optional<sdk::Vector4> start) {
-    Node2dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.locked_axes = locked_axes;
-    positional_options.start = start;
-    Node2dBase::orientation(positional_options);
-}
-
-inline void Node2dBase::orientation(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector4> end, std::optional<double> end_time, std::optional<std::vector<sdk::ChannelAxis>> locked_axes, std::optional<sdk::Vector4> start, std::optional<double> start_time) {
-    Node2dOrientationOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.locked_axes = locked_axes;
-    positional_options.start = start;
     positional_options.start_time = start_time;
     Node2dBase::orientation(positional_options);
+}
+
+inline void Node2dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dOrientationOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::orientation(positional_options);
+}
+
+inline void Node2dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start) {
+    Node2dOrientationOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::orientation(positional_options);
+}
+
+inline void Node2dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end) {
+    Node2dOrientationOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::orientation(positional_options);
+}
+
+inline void Node2dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end, std::optional<std::vector<sdk::ChannelAxis>> locked_axes) {
+    Node2dOrientationOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    positional_options.locked_axes = locked_axes;
+    Node2dBase::orientation(positional_options);
+}
+
+inline Json Node2dBase::orientation_at(const Object2dTimeOptions& options) {
+    return detail::call(*library_, "Node2d.orientationAt", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value");
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json Node2dBase::orientation_at(T&& value) {
+    Object2dTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return Node2dBase::orientation_at(positional_options);
 }
 
 inline void Node2dBase::parameter(const Node2dParameterCommandOptions& options) {
@@ -754,66 +757,54 @@ inline void Node2dBase::parameter() {
     Node2dBase::parameter(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::parameter(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::parameter(T&& value) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::parameter(positional_options);
 }
 
-inline void Node2dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> start_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::parameter(positional_options);
+}
+
+inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::parameter(positional_options);
+}
+
+inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    Node2dBase::parameter(positional_options);
+}
+
+inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    Node2dBase::parameter(positional_options);
+}
+
+inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
+    Node2dParameterCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.parameter = parameter;
+    positional_options.start = start;
+    positional_options.end = end;
     Node2dBase::parameter(positional_options);
 }
 
@@ -826,55 +817,142 @@ inline void Node2dBase::rotate() {
     Node2dBase::rotate(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::rotate(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::rotate(T&& value) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::rotate(positional_options);
 }
 
-inline void Node2dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::rotate(positional_options);
-}
-
-inline void Node2dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::rotate(positional_options);
-}
-
-inline void Node2dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::rotate(positional_options);
-}
-
-inline void Node2dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::rotate(positional_options);
-}
-
-inline void Node2dBase::rotate(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
     Node2dBase::rotate(positional_options);
+}
+
+inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::rotate(positional_options);
+}
+
+inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::rotate(positional_options);
+}
+
+inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::rotate(positional_options);
+}
+
+inline void Node2dBase::rotate_x(const Node2dScalarCommandOptions& options) {
+    detail::call(*library_, "Node2d.rotateX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+}
+
+inline void Node2dBase::rotate_x() {
+    Node2dScalarCommandOptions positional_options;
+    Node2dBase::rotate_x(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::rotate_x(T&& value) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = std::forward<T>(value);
+    Node2dBase::rotate_x(positional_options);
+}
+
+inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    Node2dBase::rotate_x(positional_options);
+}
+
+inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::rotate_x(positional_options);
+}
+
+inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::rotate_x(positional_options);
+}
+
+inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::rotate_x(positional_options);
+}
+
+inline void Node2dBase::rotate_y(const Node2dScalarCommandOptions& options) {
+    detail::call(*library_, "Node2d.rotateY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+}
+
+inline void Node2dBase::rotate_y() {
+    Node2dScalarCommandOptions positional_options;
+    Node2dBase::rotate_y(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::rotate_y(T&& value) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = std::forward<T>(value);
+    Node2dBase::rotate_y(positional_options);
+}
+
+inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    Node2dBase::rotate_y(positional_options);
+}
+
+inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::rotate_y(positional_options);
+}
+
+inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::rotate_y(positional_options);
+}
+
+inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::rotate_y(positional_options);
 }
 
 inline void Node2dBase::scale(const Node2dScalarCommandOptions& options) {
@@ -886,54 +964,43 @@ inline void Node2dBase::scale() {
     Node2dBase::scale(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::scale(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::scale(T&& value) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::scale(positional_options);
 }
 
-inline void Node2dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::scale(positional_options);
-}
-
-inline void Node2dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::scale(positional_options);
-}
-
-inline void Node2dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::scale(positional_options);
-}
-
-inline void Node2dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::scale(positional_options);
-}
-
-inline void Node2dBase::scale(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<double> end, std::optional<double> end_time, std::optional<double> start, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
+    Node2dBase::scale(positional_options);
+}
+
+inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::scale(positional_options);
+}
+
+inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::scale(positional_options);
+}
+
+inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
     Node2dBase::scale(positional_options);
 }
 
@@ -946,577 +1013,142 @@ inline void Node2dBase::scale_vec() {
     Node2dBase::scale_vec(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CubicBezierEasing>, T>, int>> inline void Node2dBase::scale_vec(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::scale_vec(T&& value) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = std::forward<T>(value);
+    positional_options.easing = std::forward<T>(value);
     Node2dBase::scale_vec(positional_options);
 }
 
-inline void Node2dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing) {
+inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
     positional_options.easing = easing;
-    Node2dBase::scale_vec(positional_options);
-}
-
-inline void Node2dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    Node2dBase::scale_vec(positional_options);
-}
-
-inline void Node2dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    Node2dBase::scale_vec(positional_options);
-}
-
-inline void Node2dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::scale_vec(positional_options);
-}
-
-inline void Node2dBase::scale_vec(std::optional<CubicBezierEasing> cubic_bezier, std::optional<std::string> easing, std::optional<sdk::Vector2> end, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<double> start_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.cubic_bezier = cubic_bezier;
-    positional_options.easing = easing;
-    positional_options.end = end;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
     positional_options.start_time = start_time;
     Node2dBase::scale_vec(positional_options);
 }
 
-inline Json Node2dBase::set_initial_state(const Object2dConfigureOptions& options) {
-    return detail::call(*library_, "Node2d.setInitialState", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::scale_vec(positional_options);
 }
 
-inline Json Node2dBase::set_initial_state() {
-    Object2dConfigureOptions positional_options;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline Json Node2dBase::set_initial_state(T&& value) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = std::forward<T>(value);
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
-    return Node2dBase::set_initial_state(positional_options);
-}
-
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
+inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
     positional_options.start = start;
-    return Node2dBase::set_initial_state(positional_options);
+    Node2dBase::scale_vec(positional_options);
 }
 
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
+inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end) {
+    Node2dVectorCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
     positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    return Node2dBase::set_initial_state(positional_options);
+    positional_options.end = end;
+    Node2dBase::scale_vec(positional_options);
 }
 
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path, std::optional<Channel2d> thickness) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
-    positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    positional_options.thickness = thickness;
-    return Node2dBase::set_initial_state(positional_options);
+inline void Node2dBase::scale_x(const Node2dScalarCommandOptions& options) {
+    detail::call(*library_, "Node2d.scaleX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline Json Node2dBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path, std::optional<Channel2d> thickness, std::optional<std::vector<sdk::Vector2>> vertices) {
-    Object2dConfigureOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.color = color;
-    positional_options.command_split_threshold = command_split_threshold;
-    positional_options.dof_disabled = dof_disabled;
-    positional_options.dof_level = dof_level;
-    positional_options.end = end;
-    positional_options.exclude = exclude;
-    positional_options.faces = faces;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.layer = layer;
-    positional_options.lod_disabled = lod_disabled;
-    positional_options.lod_level = lod_level;
-    positional_options.materials = materials;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.origin = origin;
-    positional_options.points = points;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
+inline void Node2dBase::scale_x() {
+    Node2dScalarCommandOptions positional_options;
+    Node2dBase::scale_x(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::scale_x(T&& value) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = std::forward<T>(value);
+    Node2dBase::scale_x(positional_options);
+}
+
+inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    Node2dBase::scale_x(positional_options);
+}
+
+inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::scale_x(positional_options);
+}
+
+inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
     positional_options.start = start;
-    positional_options.texture_path = texture_path;
-    positional_options.thickness = thickness;
-    positional_options.vertices = vertices;
-    return Node2dBase::set_initial_state(positional_options);
+    Node2dBase::scale_x(positional_options);
+}
+
+inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::scale_x(positional_options);
+}
+
+inline void Node2dBase::scale_y(const Node2dScalarCommandOptions& options) {
+    detail::call(*library_, "Node2d.scaleY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+}
+
+inline void Node2dBase::scale_y() {
+    Node2dScalarCommandOptions positional_options;
+    Node2dBase::scale_y(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::scale_y(T&& value) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = std::forward<T>(value);
+    Node2dBase::scale_y(positional_options);
+}
+
+inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    Node2dBase::scale_y(positional_options);
+}
+
+inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    Node2dBase::scale_y(positional_options);
+}
+
+inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    Node2dBase::scale_y(positional_options);
+}
+
+inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
+    Node2dScalarCommandOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start;
+    positional_options.end = end;
+    Node2dBase::scale_y(positional_options);
 }
 
 inline void Node2dBase::set_name(const Node2dNameOptions& options) {

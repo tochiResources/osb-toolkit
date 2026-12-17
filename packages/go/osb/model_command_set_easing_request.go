@@ -24,7 +24,7 @@ type CommandSetEasingRequest struct {
 	// The input commands.
 	Commands []StoryboardCommand `json:"commands"`
 	// The easing function.
-	Easing Easing `json:"easing"`
+	Easing EasingValue `json:"easing"`
 }
 
 type _CommandSetEasingRequest CommandSetEasingRequest
@@ -33,7 +33,7 @@ type _CommandSetEasingRequest CommandSetEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCommandSetEasingRequest(commands []StoryboardCommand, easing Easing) *CommandSetEasingRequest {
+func NewCommandSetEasingRequest(commands []StoryboardCommand, easing EasingValue) *CommandSetEasingRequest {
 	this := CommandSetEasingRequest{}
 	this.Commands = commands
 	this.Easing = easing
@@ -73,9 +73,9 @@ func (o *CommandSetEasingRequest) SetCommands(v []StoryboardCommand) {
 }
 
 // GetEasing returns the Easing field value
-func (o *CommandSetEasingRequest) GetEasing() Easing {
+func (o *CommandSetEasingRequest) GetEasing() EasingValue {
 	if o == nil {
-		var ret Easing
+		var ret EasingValue
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *CommandSetEasingRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value
 // and a boolean to check if the value has been set.
-func (o *CommandSetEasingRequest) GetEasingOk() (*Easing, bool) {
+func (o *CommandSetEasingRequest) GetEasingOk() (*EasingValue, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *CommandSetEasingRequest) GetEasingOk() (*Easing, bool) {
 }
 
 // SetEasing sets field value
-func (o *CommandSetEasingRequest) SetEasing(v Easing) {
+func (o *CommandSetEasingRequest) SetEasing(v EasingValue) {
 	o.Easing = v
 }
 

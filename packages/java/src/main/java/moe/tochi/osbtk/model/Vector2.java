@@ -114,6 +114,63 @@ public class Vector2 {
 
 
 
+  public static final Vector2 ZERO = new Vector2(0.0, 0.0);
+  public static final Vector2 Zero = ZERO;
+  public static final Vector2 ONE = new Vector2(1.0, 1.0);
+  public static final Vector2 One = ONE;
+  public static final Vector2 UNIT_X = new Vector2(1.0, 0.0);
+  public static final Vector2 UnitX = UNIT_X;
+  public static final Vector2 UNIT_Y = new Vector2(0.0, 1.0);
+  public static final Vector2 UnitY = UNIT_Y;
+
+  public Vector2(Double value) {
+    this(value, value);
+  }
+
+  public static Vector2 zero() { return new Vector2(0.0, 0.0); }
+  public static Vector2 one() { return new Vector2(1.0, 1.0); }
+  public static Vector2 unitX() { return new Vector2(1.0, 0.0); }
+  public static Vector2 unitY() { return new Vector2(0.0, 1.0); }
+  public static Vector2 fromScalar(double value) { return new Vector2(value, value); }
+  public double length() { return Math.sqrt(getX() * getX() + getY() * getY()); }
+  public double lengthSquared() { return getX() * getX() + getY() * getY(); }
+  public Vector2 add(Vector2 other) { return new Vector2(getX() + other.getX(), getY() + other.getY()); }
+  public Vector2 subtract(Vector2 other) { return new Vector2(getX() - other.getX(), getY() - other.getY()); }
+  public Vector2 multiply(double factor) { return new Vector2(getX() * factor, getY() * factor); }
+  public Vector2 divide(double factor) { return new Vector2(getX() / factor, getY() / factor); }
+  public double dot(Vector2 other) { return getX() * other.getX() + getY() * other.getY(); }
+  public double distance(Vector2 other) { return subtract(other).length(); }
+  public Vector2 lerp(Vector2 other, double amount) {
+    return new Vector2(getX() + (other.getX() - getX()) * amount, getY() + (other.getY() - getY()) * amount);
+  }
+  public Vector2 normalized() {
+    double length = length();
+    return length == 0.0 ? new Vector2(getX(), getY()) : divide(length);
+  }
+  public void normalize() {
+    Vector2 value = normalized();
+    setX(value.getX());
+    setY(value.getY());
+  }
+  public Vector2 perpendicular() { return new Vector2(-getY(), getX()); }
+  public Vector2 clamp(Vector2 min, Vector2 max) {
+    return new Vector2(
+        Math.min(Math.max(getX(), min.getX()), max.getX()),
+        Math.min(Math.max(getY(), min.getY()), max.getY()));
+  }
+  public Vector2 min(Vector2 other) { return new Vector2(Math.min(getX(), other.getX()), Math.min(getY(), other.getY())); }
+  public Vector2 max(Vector2 other) { return new Vector2(Math.max(getX(), other.getX()), Math.max(getY(), other.getY())); }
+  public static Vector2 add(Vector2 a, Vector2 b) { return a.add(b); }
+  public static Vector2 subtract(Vector2 a, Vector2 b) { return a.subtract(b); }
+  public static Vector2 multiply(Vector2 a, double factor) { return a.multiply(factor); }
+  public static Vector2 divide(Vector2 a, double factor) { return a.divide(factor); }
+  public static double dot(Vector2 a, Vector2 b) { return a.dot(b); }
+  public static double distance(Vector2 a, Vector2 b) { return a.distance(b); }
+  public static Vector2 lerp(Vector2 a, Vector2 b, double amount) { return a.lerp(b, amount); }
+  public static Vector2 min(Vector2 a, Vector2 b) { return a.min(b); }
+  public static Vector2 max(Vector2 a, Vector2 b) { return a.max(b); }
+  public static Vector2 normalize(Vector2 a) { return a.normalized(); }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {

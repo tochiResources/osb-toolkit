@@ -5,11 +5,11 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.AudioAPI;
-import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.FftFrequencyRequest;
 import moe.tochi.osbtk.model.FftRequest;
 import moe.tochi.osbtk.model.FftResult;
 import moe.tochi.osbtk.model.GetFftRequest;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.client.FftFrequencyOptions;
 import moe.tochi.osbtk.client.FftOptions;
 import moe.tochi.osbtk.client.GetFftOptions;
@@ -114,7 +114,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, Easing easing) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing) throws ApiException {
         return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).build());
     }
 
@@ -128,7 +128,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, Easing easing, Integer floatingPointValues) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues) throws ApiException {
         return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).build());
     }
 
@@ -143,7 +143,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff) throws ApiException {
         return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).build());
     }
 
@@ -159,7 +159,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) throws ApiException {
         return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).build());
     }
 
@@ -176,7 +176,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes) throws ApiException {
         return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).magnitudes(magnitudes).build());
     }
 
@@ -194,7 +194,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels) throws ApiException {
         return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).magnitudes(magnitudes).splitChannels(splitChannels).build());
     }
 
@@ -213,7 +213,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels, Double stretch) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels, Double stretch) throws ApiException {
         return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).magnitudes(magnitudes).splitChannels(splitChannels).stretch(stretch).build());
     }
 
@@ -233,7 +233,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels, Double stretch, Double time) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels, Double stretch, Double time) throws ApiException {
         return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).magnitudes(magnitudes).splitChannels(splitChannels).stretch(stretch).time(time).build());
     }
 
@@ -293,7 +293,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).build());
     }
 
@@ -308,7 +308,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).build());
     }
 
@@ -324,7 +324,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).build());
     }
 
@@ -341,7 +341,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).build());
     }
 
@@ -359,7 +359,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).build());
     }
 
@@ -378,7 +378,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).splitChannels(splitChannels).build());
     }
 
@@ -398,7 +398,7 @@ public abstract class Audio implements AutoCloseable {
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, Easing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels, Double stretch) throws ApiException {
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels, Double stretch) throws ApiException {
         return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).splitChannels(splitChannels).stretch(stretch).build());
     }
 

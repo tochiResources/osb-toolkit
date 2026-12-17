@@ -2,13 +2,11 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Sprite2dAPI } from '../../../../api/storyboard/Sprite2dAPI';
 import { Node2d as Node2dBase } from './Node2d';
-import type { Channel2d } from '../../../../models/keyframe/Channel2d';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { DOFSpriteInfo } from '../../../../models/storyboard/DOFSpriteInfo';
-import type { Easing } from '../../../../models/easing/Easing';
+import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { ExportSettings } from '../../../../models/optimize/ExportSettings';
 import type { LODSpriteInfo } from '../../../../models/storyboard/LODSpriteInfo';
-import type { MeshFace } from '../../../../models/storyboard/MeshFace';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
@@ -16,8 +14,10 @@ import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Sprite2dInfo } from '../../../../models/storyboard/Sprite2dInfo';
 import type { Sprite2dState } from '../../../../models/storyboard/Sprite2dState';
 import type { Vector2 } from '../../../../models/core/Vector2';
-import type { Object2dAdditiveOptions, Object2dConfigureOptions, Object2dStateOptions, Object2dTimeOptions, Object2dWriteOsbOptions } from '../../../options';
-import { isObject2dAdditiveOptions, isObject2dConfigureOptions, isObject2dStateOptions, isObject2dTimeOptions, isObject2dWriteOsbOptions } from '../../../options';
+import type { Object2dAdditiveOptions, Object2dStateOptions, Object2dTimeOptions, Object2dWriteOsbOptions, Sprite2dConfigureOptions } from '../../../options';
+import { isObject2dAdditiveOptions, isObject2dStateOptions, isObject2dTimeOptions, isObject2dWriteOsbOptions, isSprite2dConfigureOptions } from '../../../options';
+import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Sprite2d` base client.
@@ -57,41 +57,41 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
     /**
      * Apply an additive-blend command to the 2d sprite.
      *
-     * @param additive Whether additive blending is enabled.
-     *
-     * @returns Apply an additive-blend command to the 2d sprite.
-     */
-    async additive(additive: boolean | null): Promise<void>;
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param additive Whether additive blending is enabled.
      * @param easing The easing function.
      *
      * @returns Apply an additive-blend command to the 2d sprite.
      */
-    async additive(additive: boolean | null, easing: Easing): Promise<void>;
+    async additive(easing: CommandEasing): Promise<void>;
     /**
      * Apply an additive-blend command to the 2d sprite.
      *
-     * @param additive Whether additive blending is enabled.
      * @param easing The easing function.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Apply an additive-blend command to the 2d sprite.
-     */
-    async additive(additive: boolean | null, easing: Easing, endTime: number): Promise<void>;
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param additive Whether additive blending is enabled.
-     * @param easing The easing function.
-     * @param endTime The command end time in milliseconds.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Apply an additive-blend command to the 2d sprite.
      */
-    async additive(additive: boolean | null, easing: Easing, endTime: number, startTime: number): Promise<void>;
+    async additive(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Apply an additive-blend command to the 2d sprite.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Apply an additive-blend command to the 2d sprite.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Apply an additive-blend command to the 2d sprite.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param additive Whether additive blending is enabled.
+     *
+     * @returns Apply an additive-blend command to the 2d sprite.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number, additive: boolean | null): Promise<void>;
     /**
      * Apply an additive-blend command to the 2d sprite.
      *
@@ -107,11 +107,11 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
      *
      * @returns Apply an additive-blend command to the 2d sprite.
      */
-    async additive(optionsOrAdditive?: Object2dAdditiveOptions | boolean | null, easing?: Easing, endTime?: number, startTime?: number): Promise<void> {
-        const options: Object2dAdditiveOptions = isObject2dAdditiveOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, easing: easing, endTime: endTime, startTime: startTime } as Object2dAdditiveOptions);
-        await new Sprite2dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Sprite2dAPI['additive']>[0]);
+    async additive(optionsOrEasing?: Object2dAdditiveOptions | CommandEasing, startTime?: number, endTime?: number, additive?: boolean | null): Promise<void> {
+        const options: Object2dAdditiveOptions = isObject2dAdditiveOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, additive: additive } as Object2dAdditiveOptions);
+        await new Sprite2dAPI(this.configuration).additive({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Sprite2dAPI['additive']>[0]), object: this.value } as Parameters<Sprite2dAPI['additive']>[0]);
     }
 
     /**
@@ -149,7 +149,7 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
      *
      * @returns Configure the 2d sprite's state and flags and return its information.
      */
-    async configure(options: Object2dConfigureOptions): Promise<Sprite2dInfo> {
+    async configure(options: Sprite2dConfigureOptions): Promise<Sprite2dInfo> {
         return new Sprite2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Sprite2dAPI['configure']>[0]);
     }
 
@@ -220,601 +220,6 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
             ? optionsOrTime
             : ({ time: optionsOrTime } as Object2dTimeOptions);
         return new Sprite2dAPI(this.configuration).lodAt({ ...options, object: this.value } as Parameters<Sprite2dAPI['lodAt']>[0]);
-    }
-
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[]): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[]): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     * @param vertices The mesh vertices.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null, vertices: Vector2[]): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param options Update a 2D object's initial state and flags.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(options: Object2dConfigureOptions): Promise<Sprite2dInfo>;
-    /**
-     * Update the 2d sprite's initial state and return its information.
-     *
-     * @param options Update a 2D object's initial state and flags.
-     *
-     * @returns Update the 2d sprite's initial state and return its information.
-     */
-    async setInitialState(optionsOrAdditive?: Object2dConfigureOptions | boolean | null, anchor?: Vector2 | null, bitmapSize?: number[] | null, color?: Color4 | null, commandSplitThreshold?: number | null, dofDisabled?: boolean | null, dofLevel?: number | null, end?: Channel2d | null, exclude?: boolean | null, faces?: MeshFace[], flipH?: boolean | null, flipV?: boolean | null, layer?: OsbLayer | null, lodDisabled?: boolean | null, lodLevel?: number | null, materials?: unknown, name?: string | null, opacity?: number | null, origin?: OsbOrigin | null, points?: Channel2d[], position?: Vector2 | null, rotation?: number | null, scale?: Vector2 | null, start?: Channel2d | null, texturePath?: string | null, thickness?: Channel2d | null, vertices?: Vector2[]): Promise<Sprite2dInfo> {
-        const options: Object2dConfigureOptions = isObject2dConfigureOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, anchor: anchor, bitmapSize: bitmapSize, color: color, commandSplitThreshold: commandSplitThreshold, dofDisabled: dofDisabled, dofLevel: dofLevel, end: end, exclude: exclude, faces: faces, flipH: flipH, flipV: flipV, layer: layer, lodDisabled: lodDisabled, lodLevel: lodLevel, materials: materials, name: name, opacity: opacity, origin: origin, points: points, position: position, rotation: rotation, scale: scale, start: start, texturePath: texturePath, thickness: thickness, vertices: vertices } as Object2dConfigureOptions);
-        return new Sprite2dAPI(this.configuration).setInitialState({ ...options, object: this.value } as Parameters<Sprite2dAPI['setInitialState']>[0]);
     }
 
     /**

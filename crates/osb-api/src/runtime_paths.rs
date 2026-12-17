@@ -3,6 +3,7 @@
 
 use crate::helper::{ColorResult, Vector2Result, Vector3ListResult, Vector3Result};
 use crate::mapset::{Beatmap, ControlPoint};
+use crate::math_ops::Vector4Result;
 use crate::request::GeneratorObjectRequest;
 use crate::response::{
     BoolResult, IntResult, OkResult, PointListResult, ScalarResult, StringResult,
@@ -87,15 +88,6 @@ runtime_op!(
     "/runtime/Object2d.info",
     "Return the 2D object's identity, hierarchy and configuration information.",
     Object2dRequest,
-    Object2dInfo
-);
-runtime_op!(
-    object2d_set_initial_state,
-    "Object2d",
-    "Object2d.setInitialState",
-    "/runtime/Object2d.setInitialState",
-    "Update the 2D object's initial state and return its information.",
-    Object2dConfigureRequest,
     Object2dInfo
 );
 runtime_op!(
@@ -279,6 +271,85 @@ runtime_op!(
     Vector2Result
 );
 runtime_op!(
+    object2d_position_x_at,
+    "Object2d",
+    "Object2d.positionXAt",
+    "/runtime/Object2d.positionXAt",
+    "Sample the 2D object's local X position at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_position_y_at,
+    "Object2d",
+    "Object2d.positionYAt",
+    "/runtime/Object2d.positionYAt",
+    "Sample the 2D object's local Y position at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_scale_x_at,
+    "Object2d",
+    "Object2d.scaleXAt",
+    "/runtime/Object2d.scaleXAt",
+    "Sample the 2D object's local X scale at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_scale_y_at,
+    "Object2d",
+    "Object2d.scaleYAt",
+    "/runtime/Object2d.scaleYAt",
+    "Sample the 2D object's local Y scale at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_rotation_x_at,
+    "Object2d",
+    "Object2d.rotationXAt",
+    "/runtime/Object2d.rotationXAt",
+    "Sample the 2D object's local X rotation at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_rotation_y_at,
+    "Object2d",
+    "Object2d.rotationYAt",
+    "/runtime/Object2d.rotationYAt",
+    "Sample the 2D object's local Y rotation at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_anchor_x_at,
+    "Object2d",
+    "Object2d.anchorXAt",
+    "/runtime/Object2d.anchorXAt",
+    "Sample the 2D object's local X anchor at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object2d_anchor_y_at,
+    "Object2d",
+    "Object2d.anchorYAt",
+    "/runtime/Object2d.anchorYAt",
+    "Sample the 2D object's local Y anchor at a time.",
+    Object2dTimeRequest,
+    ScalarResult
+);
+runtime_op!(
     object3d_add_child,
     "Object3d",
     "Object3d.addChild",
@@ -330,15 +401,6 @@ runtime_op!(
     "/runtime/Object3d.info",
     "Return the 2D (3D) object's identity, hierarchy and configuration information.",
     Object3dRequest,
-    Object3dInfo
-);
-runtime_op!(
-    object3d_set_initial_state,
-    "Object3d",
-    "Object3d.setInitialState",
-    "/runtime/Object3d.setInitialState",
-    "Update the 2D (3D) object's initial state and return its information.",
-    Object3dConfigureRequest,
     Object3dInfo
 );
 runtime_op!(
@@ -456,7 +518,7 @@ runtime_op!(
     "/runtime/Object3d.rotationAt",
     "Sample the 2D (3D) object's local rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     object3d_anchor_at,
@@ -492,7 +554,7 @@ runtime_op!(
     "/runtime/Object3d.worldRotationAt",
     "Sample the 2D (3D) object's world rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     object3d_world_opacity_at,
@@ -522,6 +584,125 @@ runtime_op!(
     Vector3Result
 );
 runtime_op!(
+    object3d_position_x_at,
+    "Object3d",
+    "Object3d.positionXAt",
+    "/runtime/Object3d.positionXAt",
+    "Sample the 3D object's local X position at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_position_y_at,
+    "Object3d",
+    "Object3d.positionYAt",
+    "/runtime/Object3d.positionYAt",
+    "Sample the 3D object's local Y position at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_position_z_at,
+    "Object3d",
+    "Object3d.positionZAt",
+    "/runtime/Object3d.positionZAt",
+    "Sample the 3D object's local Z position at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_scale_x_at,
+    "Object3d",
+    "Object3d.scaleXAt",
+    "/runtime/Object3d.scaleXAt",
+    "Sample the 3D object's local X scale at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_scale_y_at,
+    "Object3d",
+    "Object3d.scaleYAt",
+    "/runtime/Object3d.scaleYAt",
+    "Sample the 3D object's local Y scale at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_scale_z_at,
+    "Object3d",
+    "Object3d.scaleZAt",
+    "/runtime/Object3d.scaleZAt",
+    "Sample the 3D object's local Z scale at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_rotation_x_at,
+    "Object3d",
+    "Object3d.rotationXAt",
+    "/runtime/Object3d.rotationXAt",
+    "Sample the 3D object's local X rotation at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_rotation_y_at,
+    "Object3d",
+    "Object3d.rotationYAt",
+    "/runtime/Object3d.rotationYAt",
+    "Sample the 3D object's local Y rotation at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_rotation_z_at,
+    "Object3d",
+    "Object3d.rotationZAt",
+    "/runtime/Object3d.rotationZAt",
+    "Sample the 3D object's local Z rotation at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_anchor_x_at,
+    "Object3d",
+    "Object3d.anchorXAt",
+    "/runtime/Object3d.anchorXAt",
+    "Sample the 3D object's local X anchor at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_anchor_y_at,
+    "Object3d",
+    "Object3d.anchorYAt",
+    "/runtime/Object3d.anchorYAt",
+    "Sample the 3D object's local Y anchor at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+
+runtime_op!(
+    object3d_anchor_z_at,
+    "Object3d",
+    "Object3d.anchorZAt",
+    "/runtime/Object3d.anchorZAt",
+    "Sample the 3D object's local Z anchor at a time.",
+    Object3dTimeRequest,
+    ScalarResult
+);
+runtime_op!(
     node2d_state_at,
     "Node2d",
     "Node2d.stateAt",
@@ -540,21 +721,12 @@ runtime_op!(
     Node2dInfo
 );
 runtime_op!(
-    node2d_set_initial_state,
-    "Node2d",
-    "Node2d.setInitialState",
-    "/runtime/Node2d.setInitialState",
-    "Update the 2d node's initial state and return its information.",
-    Object2dConfigureRequest,
-    Node2dInfo
-);
-runtime_op!(
     node2d_configure,
     "Node2d",
     "Node2d.configure",
     "/runtime/Node2d.configure",
     "Configure the 2d node's state and flags and return its information.",
-    Object2dConfigureRequest,
+    Node2dConfigureRequest,
     Node2dInfo
 );
 runtime_op!(
@@ -738,21 +910,12 @@ runtime_op!(
     Node3dInfo
 );
 runtime_op!(
-    node3d_set_initial_state,
-    "Node3d",
-    "Node3d.setInitialState",
-    "/runtime/Node3d.setInitialState",
-    "Update the 3d node's initial state and return its information.",
-    Object3dConfigureRequest,
-    Node3dInfo
-);
-runtime_op!(
     node3d_configure,
     "Node3d",
     "Node3d.configure",
     "/runtime/Node3d.configure",
     "Configure the 3d node's state and flags and return its information.",
-    Object3dConfigureRequest,
+    Node3dConfigureRequest,
     Node3dInfo
 );
 runtime_op!(
@@ -870,7 +1033,7 @@ runtime_op!(
     "/runtime/Node3d.rotationAt",
     "Sample the 3d node's local rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     node3d_anchor_at,
@@ -906,7 +1069,7 @@ runtime_op!(
     "/runtime/Node3d.worldRotationAt",
     "Sample the 3d node's world rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     node3d_world_opacity_at,
@@ -923,33 +1086,6 @@ runtime_op!(
     "Node3d.zDepthAt",
     "/runtime/Node3d.zDepthAt",
     "Sample the 3d node's local depth at a time.",
-    Object3dTimeRequest,
-    ScalarResult
-);
-runtime_op!(
-    node3d_rotation_xat,
-    "Node3d",
-    "Node3d.rotationXAt",
-    "/runtime/Node3d.rotationXAt",
-    "Sample the 3d node's X rotation at a time.",
-    Object3dTimeRequest,
-    ScalarResult
-);
-runtime_op!(
-    node3d_rotation_yat,
-    "Node3d",
-    "Node3d.rotationYAt",
-    "/runtime/Node3d.rotationYAt",
-    "Sample the 3d node's Y rotation at a time.",
-    Object3dTimeRequest,
-    ScalarResult
-);
-runtime_op!(
-    node3d_rotation_zat,
-    "Node3d",
-    "Node3d.rotationZAt",
-    "/runtime/Node3d.rotationZAt",
-    "Sample the 3d node's Z rotation at a time.",
     Object3dTimeRequest,
     ScalarResult
 );
@@ -991,21 +1127,12 @@ runtime_op!(
     Sprite2dInfo
 );
 runtime_op!(
-    sprite2d_set_initial_state,
-    "Sprite2d",
-    "Sprite2d.setInitialState",
-    "/runtime/Sprite2d.setInitialState",
-    "Update the 2d sprite's initial state and return its information.",
-    Object2dConfigureRequest,
-    Sprite2dInfo
-);
-runtime_op!(
     sprite2d_configure,
     "Sprite2d",
     "Sprite2d.configure",
     "/runtime/Sprite2d.configure",
     "Configure the 2d sprite's state and flags and return its information.",
-    Object2dConfigureRequest,
+    Sprite2dConfigureRequest,
     Sprite2dInfo
 );
 runtime_op!(
@@ -1172,21 +1299,12 @@ runtime_op!(
     Sprite3dInfo
 );
 runtime_op!(
-    sprite3d_set_initial_state,
-    "Sprite3d",
-    "Sprite3d.setInitialState",
-    "/runtime/Sprite3d.setInitialState",
-    "Update the 3d sprite's initial state and return its information.",
-    Object3dConfigureRequest,
-    Sprite3dInfo
-);
-runtime_op!(
     sprite3d_configure,
     "Sprite3d",
     "Sprite3d.configure",
     "/runtime/Sprite3d.configure",
     "Configure the 3d sprite's state and flags and return its information.",
-    Object3dConfigureRequest,
+    Sprite3dConfigureRequest,
     Sprite3dInfo
 );
 runtime_op!(
@@ -1268,7 +1386,7 @@ runtime_op!(
     "/runtime/Sprite3d.rotationAt",
     "Sample the 3d sprite's local rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     sprite3d_anchor_at,
@@ -1322,7 +1440,7 @@ runtime_op!(
     "/runtime/Sprite3d.worldRotationAt",
     "Sample the 3d sprite's world rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     sprite3d_world_opacity_at,
@@ -1361,21 +1479,12 @@ runtime_op!(
     Line2dInfo
 );
 runtime_op!(
-    line2d_set_initial_state,
-    "Line2d",
-    "Line2d.setInitialState",
-    "/runtime/Line2d.setInitialState",
-    "Update the 2d line's initial state and return its information.",
-    Object2dConfigureRequest,
-    Line2dInfo
-);
-runtime_op!(
     line2d_configure,
     "Line2d",
     "Line2d.configure",
     "/runtime/Line2d.configure",
     "Configure the 2d line's state and geometry and return its information.",
-    Object2dConfigureRequest,
+    Line2dConfigureRequest,
     Line2dInfo
 );
 runtime_op!(
@@ -1514,21 +1623,12 @@ runtime_op!(
     Line3dInfo
 );
 runtime_op!(
-    line3d_set_initial_state,
-    "Line3d",
-    "Line3d.setInitialState",
-    "/runtime/Line3d.setInitialState",
-    "Update the 3d line's initial state and return its information.",
-    Object3dConfigureRequest,
-    Line3dInfo
-);
-runtime_op!(
     line3d_configure,
     "Line3d",
     "Line3d.configure",
     "/runtime/Line3d.configure",
     "Configure the 3d line's state and geometry and return its information.",
-    Object3dConfigureRequest,
+    Line3dConfigureRequest,
     Line3dInfo
 );
 runtime_op!(
@@ -1619,7 +1719,7 @@ runtime_op!(
     "/runtime/Line3d.rotationAt",
     "Sample the 3d line's local rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     line3d_anchor_at,
@@ -1667,21 +1767,12 @@ runtime_op!(
     Triangle2dInfo
 );
 runtime_op!(
-    triangle2d_set_initial_state,
-    "Triangle2d",
-    "Triangle2d.setInitialState",
-    "/runtime/Triangle2d.setInitialState",
-    "Update the 2d triangle's initial state and return its information.",
-    Object2dConfigureRequest,
-    Triangle2dInfo
-);
-runtime_op!(
     triangle2d_configure,
     "Triangle2d",
     "Triangle2d.configure",
     "/runtime/Triangle2d.configure",
     "Configure the 2d triangle's state and geometry and return its information.",
-    Object2dConfigureRequest,
+    Triangle2dConfigureRequest,
     Triangle2dInfo
 );
 runtime_op!(
@@ -1802,21 +1893,12 @@ runtime_op!(
     Triangle3dInfo
 );
 runtime_op!(
-    triangle3d_set_initial_state,
-    "Triangle3d",
-    "Triangle3d.setInitialState",
-    "/runtime/Triangle3d.setInitialState",
-    "Update the 3d triangle's initial state and return its information.",
-    Object3dConfigureRequest,
-    Triangle3dInfo
-);
-runtime_op!(
     triangle3d_configure,
     "Triangle3d",
     "Triangle3d.configure",
     "/runtime/Triangle3d.configure",
     "Configure the 3d triangle's state and geometry and return its information.",
-    Object3dConfigureRequest,
+    Triangle3dConfigureRequest,
     Triangle3dInfo
 );
 runtime_op!(
@@ -1889,7 +1971,7 @@ runtime_op!(
     "/runtime/Triangle3d.rotationAt",
     "Sample the 3d triangle's local rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     triangle3d_anchor_at,
@@ -1927,14 +2009,13 @@ runtime_op!(
     Object2dStateRequest,
     Mesh2dState
 );
-runtime_op!(mesh2d_info, "Mesh2d", "Mesh2d.info", "/runtime/Mesh2d.info", "Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.", Object2dRequest, Mesh2dInfo);
 runtime_op!(
-    mesh2d_set_initial_state,
+    mesh2d_info,
     "Mesh2d",
-    "Mesh2d.setInitialState",
-    "/runtime/Mesh2d.setInitialState",
-    "Update the 2d mesh's initial state and return its information.",
-    Object2dConfigureRequest,
+    "Mesh2d.info",
+    "/runtime/Mesh2d.info",
+    "Return the 2d mesh's identity, transform and geometry information.",
+    Object2dRequest,
     Mesh2dInfo
 );
 runtime_op!(
@@ -1943,7 +2024,7 @@ runtime_op!(
     "Mesh2d.configure",
     "/runtime/Mesh2d.configure",
     "Configure the 2d mesh's state and geometry and return its information.",
-    Object2dConfigureRequest,
+    Mesh2dConfigureRequest,
     Mesh2dInfo
 );
 runtime_op!(
@@ -2090,14 +2171,13 @@ runtime_op!(
     Object3dStateRequest,
     Mesh3dState
 );
-runtime_op!(mesh3d_info, "Mesh3d", "Mesh3d.info", "/runtime/Mesh3d.info", "Return the 3d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.", Object3dRequest, Mesh3dInfo);
 runtime_op!(
-    mesh3d_set_initial_state,
+    mesh3d_info,
     "Mesh3d",
-    "Mesh3d.setInitialState",
-    "/runtime/Mesh3d.setInitialState",
-    "Update the 3d mesh's initial state and return its information.",
-    Object3dConfigureRequest,
+    "Mesh3d.info",
+    "/runtime/Mesh3d.info",
+    "Return the 3d mesh's identity, transform and geometry information.",
+    Object3dRequest,
     Mesh3dInfo
 );
 runtime_op!(
@@ -2106,7 +2186,7 @@ runtime_op!(
     "Mesh3d.configure",
     "/runtime/Mesh3d.configure",
     "Configure the 3d mesh's state and geometry and return its information.",
-    Object3dConfigureRequest,
+    Mesh3dConfigureRequest,
     Mesh3dInfo
 );
 runtime_op!(
@@ -2215,7 +2295,7 @@ runtime_op!(
     "/runtime/Mesh3d.rotationAt",
     "Sample the 3d mesh's local rotation at a time.",
     Object3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     mesh3d_anchor_at,
@@ -2254,21 +2334,12 @@ runtime_op!(
     Camera2dInfo
 );
 runtime_op!(
-    camera2d_set_initial_state,
-    "Camera2d",
-    "Camera2d.setInitialState",
-    "/runtime/Camera2d.setInitialState",
-    "Update the 2d camera's initial state and return its information.",
-    Object2dConfigureRequest,
-    Camera2dInfo
-);
-runtime_op!(
     camera2d_configure,
     "Camera2d",
     "Camera2d.configure",
     "/runtime/Camera2d.configure",
     "Configure the 2d camera's state and return its information.",
-    Object2dConfigureRequest,
+    Camera2dConfigureRequest,
     Camera2dInfo
 );
 runtime_op!(
@@ -2353,21 +2424,12 @@ runtime_op!(
     Camera3dInfo
 );
 runtime_op!(
-    camera3d_set_initial_state,
-    "Camera3d",
-    "Camera3d.setInitialState",
-    "/runtime/Camera3d.setInitialState",
-    "Update the 3d camera's initial state and return its information.",
-    Object3dConfigureRequest,
-    Camera3dInfo
-);
-runtime_op!(
     camera3d_configure,
     "Camera3d",
     "Camera3d.configure",
     "/runtime/Camera3d.configure",
     "Configure the 3d camera's state and return its information.",
-    Object3dConfigureRequest,
+    Camera3dConfigureRequest,
     Camera3dInfo
 );
 runtime_op!(
@@ -2386,7 +2448,7 @@ runtime_op!(
     "/runtime/Camera3d.rotationAt",
     "Sample the 3d camera's rotation at a time.",
     Camera3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     camera3d_anchor_at,
@@ -2431,7 +2493,7 @@ runtime_op!(
     "/runtime/Camera3d.worldRotationAt",
     "Sample the 3d camera's world rotation at a time.",
     Camera3dTimeRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     camera3d_z_depth_at,
@@ -2439,33 +2501,6 @@ runtime_op!(
     "Camera3d.zDepthAt",
     "/runtime/Camera3d.zDepthAt",
     "Sample the 3d camera's depth at a time.",
-    Camera3dTimeRequest,
-    ScalarResult
-);
-runtime_op!(
-    camera3d_rotation_xat,
-    "Camera3d",
-    "Camera3d.rotationXAt",
-    "/runtime/Camera3d.rotationXAt",
-    "Sample the 3d camera's X rotation at a time.",
-    Camera3dTimeRequest,
-    ScalarResult
-);
-runtime_op!(
-    camera3d_rotation_yat,
-    "Camera3d",
-    "Camera3d.rotationYAt",
-    "/runtime/Camera3d.rotationYAt",
-    "Sample the 3d camera's Y rotation at a time.",
-    Camera3dTimeRequest,
-    ScalarResult
-);
-runtime_op!(
-    camera3d_rotation_zat,
-    "Camera3d",
-    "Camera3d.rotationZAt",
-    "/runtime/Camera3d.rotationZAt",
-    "Sample the 3d camera's Z rotation at a time.",
     Camera3dTimeRequest,
     ScalarResult
 );
@@ -2488,21 +2523,12 @@ runtime_op!(
     Scene2dState
 );
 runtime_op!(
-    scene2d_set_initial_state,
-    "Scene2d",
-    "Scene2d.setInitialState",
-    "/runtime/Scene2d.setInitialState",
-    "Update the 2d scene's initial state and return its information.",
-    Object2dConfigureRequest,
-    Scene2dInfo
-);
-runtime_op!(
     scene2d_configure,
     "Scene2d",
     "Scene2d.configure",
     "/runtime/Scene2d.configure",
     "Configure the 2d scene's state and return its information.",
-    Object2dConfigureRequest,
+    Scene2dConfigureRequest,
     Scene2dInfo
 );
 runtime_op!(
@@ -2749,21 +2775,12 @@ runtime_op!(
     Scene3dState
 );
 runtime_op!(
-    scene3d_set_initial_state,
-    "Scene3d",
-    "Scene3d.setInitialState",
-    "/runtime/Scene3d.setInitialState",
-    "Update the 3d scene's initial state and return its information.",
-    Object3dConfigureRequest,
-    Scene3dInfo
-);
-runtime_op!(
     scene3d_configure,
     "Scene3d",
     "Scene3d.configure",
     "/runtime/Scene3d.configure",
     "Configure the 3d scene's state and return its information.",
-    Object3dConfigureRequest,
+    Scene3dConfigureRequest,
     Scene3dInfo
 );
 runtime_op!(
@@ -2926,7 +2943,7 @@ runtime_op!(
     "/runtime/Scene3d.rotationAt",
     "Sample the 3d scene's rotation at a time.",
     Scene3dStateRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     scene3d_opacity_at,
@@ -2971,7 +2988,7 @@ runtime_op!(
     "/runtime/Scene3d.worldRotationAt",
     "Sample the 3d scene's world rotation at a time.",
     Scene3dStateRequest,
-    ScalarResult
+    Vector3Result
 );
 runtime_op!(
     scene3d_world_opacity_at,
@@ -3245,21 +3262,12 @@ runtime_op!(
     Animation2dInfo
 );
 runtime_op!(
-    animation2d_set_initial_state,
-    "Animation2d",
-    "Animation2d.setInitialState",
-    "/runtime/Animation2d.setInitialState",
-    "Update the 2d animation sprite's initial state and return its information.",
-    Object2dConfigureRequest,
-    Animation2dInfo
-);
-runtime_op!(
     animation2d_configure,
     "Animation2d",
     "Animation2d.configure",
     "/runtime/Animation2d.configure",
     "Configure the 2d animation sprite's state and return its information.",
-    Object2dConfigureRequest,
+    Animation2dConfigureRequest,
     Animation2dInfo
 );
 runtime_op!(
@@ -3335,21 +3343,12 @@ runtime_op!(
     Animation3dInfo
 );
 runtime_op!(
-    animation3d_set_initial_state,
-    "Animation3d",
-    "Animation3d.setInitialState",
-    "/runtime/Animation3d.setInitialState",
-    "Update the 3d animation sprite's initial state and return its information.",
-    Object3dConfigureRequest,
-    Animation3dInfo
-);
-runtime_op!(
     animation3d_configure,
     "Animation3d",
     "Animation3d.configure",
     "/runtime/Animation3d.configure",
     "Configure the 3d animation sprite's state and return its information.",
-    Object3dConfigureRequest,
+    Animation3dConfigureRequest,
     Animation3dInfo
 );
 runtime_op!(
@@ -3416,6 +3415,15 @@ runtime_op!(
     OkResult
 );
 runtime_op!(
+    node2d_orientation_at,
+    "Node2d",
+    "Node2d.orientationAt",
+    "/runtime/Node2d.orientationAt",
+    "Sample the 2d node's orientation quaternion at a time.",
+    Object2dTimeRequest,
+    Vector4Result
+);
+runtime_op!(
     node3d_orientation,
     "Node3d",
     "Node3d.orientation",
@@ -3423,6 +3431,15 @@ runtime_op!(
     "Append a quaternion orientation command to the 3d node.",
     Node3dOrientationRequest,
     OkResult
+);
+runtime_op!(
+    node3d_orientation_at,
+    "Node3d",
+    "Node3d.orientationAt",
+    "/runtime/Node3d.orientationAt",
+    "Sample the 3d node's orientation quaternion at a time.",
+    Object3dTimeRequest,
+    Vector4Result
 );
 runtime_op!(
     camera2d_dof_at,
@@ -3593,6 +3610,60 @@ runtime_op!(
     "/runtime/Node2d.anchor",
     "Append an anchor command to the 2d node.",
     Node2dVectorCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node2d_scale_x,
+    "Node2d",
+    "Node2d.scaleX",
+    "/runtime/Node2d.scaleX",
+    "Append an X-axis scale command to the 2d node.",
+    Node2dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node2d_scale_y,
+    "Node2d",
+    "Node2d.scaleY",
+    "/runtime/Node2d.scaleY",
+    "Append a Y-axis scale command to the 2d node.",
+    Node2dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node2d_rotate_x,
+    "Node2d",
+    "Node2d.rotateX",
+    "/runtime/Node2d.rotateX",
+    "Append an X-axis rotation command to the 2d node.",
+    Node2dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node2d_rotate_y,
+    "Node2d",
+    "Node2d.rotateY",
+    "/runtime/Node2d.rotateY",
+    "Append a Y-axis rotation command to the 2d node.",
+    Node2dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node2d_anchor_x,
+    "Node2d",
+    "Node2d.anchorX",
+    "/runtime/Node2d.anchorX",
+    "Append an X-axis anchor command to the 2d node.",
+    Node2dScalarCommandRequest,
+    OkResult
+);
+runtime_op!(
+    node2d_anchor_y,
+    "Node2d",
+    "Node2d.anchorY",
+    "/runtime/Node2d.anchorY",
+    "Append a Y-axis anchor command to the 2d node.",
+    Node2dScalarCommandRequest,
     OkResult
 );
 runtime_op!(

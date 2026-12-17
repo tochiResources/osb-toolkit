@@ -41,7 +41,7 @@ import moe.tochi.osbtk.model.CurveKind;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.FftRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HitObjectKind;
@@ -123,7 +123,7 @@ class OsbTKSdkRuntimeTest {
                 moe.tochi.osbtk.client.core.Easing
                         .stretchEasing(
                                 EasingStretchEasingOptions.builder()
-                                        .easing(Easing.IN_QUAD)
+                                        .easing(OsbEasing.IN_QUAD)
                                         .t(25.0)
                                         .from(0.0)
                                         .to(100.0)
@@ -370,13 +370,13 @@ class OsbTKSdkRuntimeTest {
                 Layer layer = getLayer("Foreground");
                 Sprite sprite = layer.createSprite("sb/dot.png", OsbOrigin.CENTRE);
                 sprite.move(
-                        Easing.NONE,
+                        OsbEasing.NONE,
                         0.0,
                         1000.0,
                         new Vector2().x(0.0).y(0.0),
                         new Vector2().x(100.0).y(0.0));
                 sprite.startLoopGroup(1000.0, 2.0);
-                sprite.fade(Easing.NONE, 0.0, 100.0, 0.0, 1.0);
+                sprite.fade(OsbEasing.NONE, 0.0, 100.0, 0.0, 1.0);
                 sprite.endGroup();
                 positionX[0] = sprite.stateAt(500.0).getPosition().getX();
                 return super.generate();

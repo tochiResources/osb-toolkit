@@ -34,6 +34,11 @@ import {
     LODSpriteInfoToJSON,
 } from '../../models/storyboard/LODSpriteInfo';
 import {
+    type Line2dConfigureRequest,
+    Line2dConfigureRequestFromJSON,
+    Line2dConfigureRequestToJSON,
+} from '../../models/api/storyboard/Line2dConfigureRequest';
+import {
     type Line2dInfo,
     Line2dInfoFromJSON,
     Line2dInfoToJSON,
@@ -43,11 +48,6 @@ import {
     Line2dStateFromJSON,
     Line2dStateToJSON,
 } from '../../models/storyboard/Line2dState';
-import {
-    type Object2dConfigureRequest,
-    Object2dConfigureRequestFromJSON,
-    Object2dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object2dConfigureRequest';
 import {
     type Object2dRequest,
     Object2dRequestFromJSON,
@@ -104,7 +104,7 @@ export interface ApiLine2dAPIConfigureRequest {
     /**
      * 
      */
-    object2dConfigureRequest: Object2dConfigureRequest;
+    line2dConfigureRequest: Line2dConfigureRequest;
 }
 
 export interface ApiLine2dAPIDofAtRequest {
@@ -161,13 +161,6 @@ export interface ApiLine2dAPIScaleAtRequest {
      * 
      */
     object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiLine2dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object2dConfigureRequest: Object2dConfigureRequest;
 }
 
 export interface ApiLine2dAPIStartAtRequest {
@@ -354,10 +347,10 @@ export class Line2dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiLine2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
+        if (requestParameters['line2dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling configure().'
+                'line2dConfigureRequest',
+                'Required parameter "line2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -375,7 +368,7 @@ export class Line2dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
+            body: Line2dConfigureRequestToJSON(requestParameters['line2dConfigureRequest']),
         };
     }
 
@@ -394,8 +387,8 @@ export class Line2dAPI extends runtime.BaseAPI {
      * Configure the 2d line\'s state and geometry and return its information.
      * Configure the 2d line\'s state and geometry and return its information.
      */
-    async configure(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Line2dInfo> {
-        const response = await this._configureRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
+    async configure(line2dConfigureRequest: Line2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Line2dInfo> {
+        const response = await this._configureRaw({ line2dConfigureRequest: line2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -788,55 +781,6 @@ export class Line2dAPI extends runtime.BaseAPI {
      */
     async scaleAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
         const response = await this._scaleAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiLine2dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object2dConfigureRequest',
-                'Required parameter "object2dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line2d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 2d line\'s initial state and return its information.
-     * Update the 2d line\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiLine2dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Line2dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Line2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 2d line\'s initial state and return its information.
-     * Update the 2d line\'s initial state and return its information.
-     */
-    async setInitialState(object2dConfigureRequest: Object2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Line2dInfo> {
-        const response = await this._setInitialStateRaw({ object2dConfigureRequest: object2dConfigureRequest }, initOverrides);
         return await response.value();
     }
 

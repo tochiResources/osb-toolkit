@@ -340,7 +340,7 @@ function rustBody(tag: string, op: Operation): string {
     case 'Easing.applyEasing':
       return 'crate::Client::apply_easing(options.easing, options.t)';
     case 'Easing.easingValue':
-      return 'crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)';
+      return 'crate::Client::easing_value(options.t, options.easing.unwrap_or_default())';
     case 'Parsing.parseOsu':
       return 'crate::Client::parse_beatmap(&options.text)';
     case 'Parsing.parseOsb':
@@ -712,7 +712,6 @@ function rustRuntimeBody(tag: string, op: Operation, contract?: Contract): strin
         '        if let Some(start) = options.start { request["start"] = json!(start); }',
         '        if let Some(end) = options.end { request["end"] = json!(end); }',
         '        if let Some(parameter) = options.parameter { request["parameter"] = json!(parameter); }',
-        '        if let Some(cubic_bezier) = options.cubic_bezier { request["cubicBezier"] = json!(cubic_bezier); }',
         '        let _: models::OkResult = self.sb.exec(request)?;',
         '        Ok(())',
       ].join('\n');

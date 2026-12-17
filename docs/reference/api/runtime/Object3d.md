@@ -76,19 +76,69 @@ An active-state query for a 3D object.
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
 
+### `anchorXAt`
+
+Sample the 3D object's local X anchor at a time.
+
+```ts
+anchorXAt(time: number): number
+anchorXAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `anchorYAt`
+
+Sample the 3D object's local Y anchor at a time.
+
+```ts
+anchorYAt(time: number): number
+anchorYAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `anchorZAt`
+
+Sample the 3D object's local Z anchor at a time.
+
+```ts
+anchorZAt(time: number): number
+anchorZAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
 ### `color`
 
 Apply a color command to the 2D (3D) object and its descendants.
 
 ```ts
 color(): void
-color(color: Color4 | null): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null): void
-color(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null, startTime: number): void
+color(easing: EasingValue): void
+color(easing: EasingValue, startTime: number): void
+color(easing: EasingValue, startTime: number, endTime: number): void
+color(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null): void
+color(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null): void
+color(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null, color: Color4 | null): void
 color(options: Object3dColorOptions): void
 ```
 
@@ -98,13 +148,12 @@ A 3D object color mutation request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `color` | `Color4 | null` | no | A constant color value. |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Color4 | null` | no | The color at the end. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Color4 | null` | no | The color at the start. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Color4 | null` | no | The color at the end. |
+| `color` | `Color4 | null` | no | A constant color value. |
 
 ### `colorAt`
 
@@ -129,13 +178,12 @@ Apply a color-HSB command to the 2D (3D) object and its descendants.
 
 ```ts
 colorHsb(): void
-colorHsb(color: Color4 | null): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null): void
-colorHsb(color: Color4 | null, cubicBezier: CubicBezierEasing | null, easing: Easing, end: Color4 | null, endTime: number, start: Color4 | null, startTime: number): void
+colorHsb(easing: EasingValue): void
+colorHsb(easing: EasingValue, startTime: number): void
+colorHsb(easing: EasingValue, startTime: number, endTime: number): void
+colorHsb(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null): void
+colorHsb(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null): void
+colorHsb(easing: EasingValue, startTime: number, endTime: number, start: Color4 | null, end: Color4 | null, color: Color4 | null): void
 colorHsb(options: Object3dColorOptions): void
 ```
 
@@ -145,13 +193,12 @@ A 3D object color mutation request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `color` | `Color4 | null` | no | A constant color value. |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Color4 | null` | no | The color at the end. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Color4 | null` | no | The color at the start. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Color4 | null` | no | The color at the end. |
+| `color` | `Color4 | null` | no | A constant color value. |
 
 ### `colorHsbAt`
 
@@ -176,37 +223,14 @@ Configure the 2D (3D) object's state, flags and children and return its informat
 
 ```ts
 configure(): Object3dInfo
-configure(additive: boolean | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[]): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[]): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][]): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[]): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[]): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[]): Object3dInfo
-configure(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[], zDepth: number | null): Object3dInfo
+configure(commandSplitThreshold: number | null): Object3dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null): Object3dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Object3dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null): Object3dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null): Object3dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Object3dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Object3dInfo
+configure(commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null): Object3dInfo
 configure(options: Object3dConfigureOptions): Object3dInfo
 ```
 
@@ -216,37 +240,14 @@ Update a 3D object's initial state and flags.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `additive` | `boolean | null` | no | Whether the object starts additive. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `color` | `Color4 | null` | no | The initial tint color. |
 | `commandSplitThreshold` | `number | null` | no | The command split threshold for `.osb` export. |
-| `dimensions` | `Vector3 | null` | no | The object dimensions. |
 | `dofDisabled` | `boolean | null` | no | Whether depth-of-field processing is disabled. |
 | `dofLevel` | `number | null` | no | The active depth-of-field level. |
-| `end` | `Keyframe3[]` | no | The line end keyframes. |
 | `exclude` | `boolean | null` | no | Whether the object is excluded from output. |
-| `faces` | `MeshFace[]` | no | The mesh faces. |
 | `layer` | `OsbLayer | null` | no | The osu! layer assignment. |
 | `lodDisabled` | `boolean | null` | no | Whether level-of-detail processing is disabled. |
 | `lodLevel` | `number | null` | no | The active level-of-detail level. |
-| `materials` | `unknown` | no | Material name to sprite path. |
 | `name` | `string | null` | no | A label for debugging. |
-| `opacity` | `number | null` | no | The initial opacity in `0..=1`. |
-| `orientation` | `Vector4 | null` | no | The orientation quaternion. |
-| `origin` | `number | null` | no | The sprite anchor origin id (`0..8`). |
-| `pivot` | `Vector3 | null` | no | The local pivot. |
-| `points` | `Keyframe3[][]` | no | The triangle point channels. |
-| `position` | `Vector3 | null` | no | The initial position. |
-| `rotation` | `Vector3 | null` | no | The initial rotation. |
-| `rotationX` | `number | null` | no | The independent X rotation. |
-| `rotationY` | `number | null` | no | The independent Y rotation. |
-| `rotationZ` | `number | null` | no | The independent Z rotation. |
-| `scale` | `Vector3 | null` | no | The initial scale. |
-| `start` | `Keyframe3[]` | no | The line start keyframes. |
-| `texturePath` | `string | null` | no | The texture path. |
-| `thickness` | `Keyframe1[]` | no | The line thickness keyframes. |
-| `vertices` | `Vector3[]` | no | The mesh vertices. |
-| `zDepth` | `number | null` | no | The painter's-algorithm depth. |
 
 ### `fade`
 
@@ -254,12 +255,12 @@ Apply an opacity fade command to the 2D (3D) object and its descendants.
 
 ```ts
 fade(): void
-fade(easing: Easing): void
-fade(easing: Easing, end: number | null): void
-fade(easing: Easing, end: number | null, endTime: number): void
-fade(easing: Easing, end: number | null, endTime: number, opacity: number | null): void
-fade(easing: Easing, end: number | null, endTime: number, opacity: number | null, start: number | null): void
-fade(easing: Easing, end: number | null, endTime: number, opacity: number | null, start: number | null, startTime: number): void
+fade(easing: EasingValue): void
+fade(easing: EasingValue, startTime: number): void
+fade(easing: EasingValue, startTime: number, endTime: number): void
+fade(easing: EasingValue, startTime: number, endTime: number, start: number | null): void
+fade(easing: EasingValue, startTime: number, endTime: number, start: number | null, end: number | null): void
+fade(easing: EasingValue, startTime: number, endTime: number, start: number | null, end: number | null, opacity: number | null): void
 fade(options: Object3dFadeOptions): void
 ```
 
@@ -269,12 +270,12 @@ A 3D object fade-opacity mutation request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number | null` | no | The opacity at the end. |
-| `endTime` | `number` | no | The command end time in milliseconds. |
-| `opacity` | `number | null` | no | A constant opacity value. |
-| `start` | `number | null` | no | The opacity at the start. |
+| `easing` | `EasingValue` | no | The easing function. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number | null` | no | The opacity at the start. |
+| `end` | `number | null` | no | The opacity at the end. |
+| `opacity` | `number | null` | no | A constant opacity value. |
 
 ### `info`
 
@@ -355,6 +356,57 @@ An active-state query for a 3D object.
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
 
+### `positionXAt`
+
+Sample the 3D object's local X position at a time.
+
+```ts
+positionXAt(time: number): number
+positionXAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `positionYAt`
+
+Sample the 3D object's local Y position at a time.
+
+```ts
+positionYAt(time: number): number
+positionYAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `positionZAt`
+
+Sample the 3D object's local Z position at a time.
+
+```ts
+positionZAt(time: number): number
+positionZAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
 ### `removeChild`
 
 Remove a child by index from a 2D (3D) parent object and return the updated object.
@@ -394,8 +446,59 @@ Remove several children from a 3D object by index.
 Sample the 2D (3D) object's local rotation at a time.
 
 ```ts
-rotationAt(time: number): number
-rotationAt(options: Object3dTimeOptions): number
+rotationAt(time: number): Vector3
+rotationAt(options: Object3dTimeOptions): Vector3
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `rotationXAt`
+
+Sample the 3D object's local X rotation at a time.
+
+```ts
+rotationXAt(time: number): number
+rotationXAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `rotationYAt`
+
+Sample the 3D object's local Y rotation at a time.
+
+```ts
+rotationYAt(time: number): number
+rotationYAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `rotationZAt`
+
+Sample the 3D object's local Z rotation at a time.
+
+```ts
+rotationZAt(time: number): number
+rotationZAt(options: Object3dTimeOptions): number
 ```
 
 **Options — `Object3dTimeOptions`**
@@ -423,6 +526,57 @@ An active-state query for a 3D object.
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
 
+### `scaleXAt`
+
+Sample the 3D object's local X scale at a time.
+
+```ts
+scaleXAt(time: number): number
+scaleXAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `scaleYAt`
+
+Sample the 3D object's local Y scale at a time.
+
+```ts
+scaleYAt(time: number): number
+scaleYAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
+### `scaleZAt`
+
+Sample the 3D object's local Z scale at a time.
+
+```ts
+scaleZAt(time: number): number
+scaleZAt(options: Object3dTimeOptions): number
+```
+
+**Options — `Object3dTimeOptions`**
+
+An active-state query for a 3D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
+
 ### `setExclude`
 
 Set whether the 2D (3D) object is excluded from output.
@@ -439,84 +593,6 @@ A 3D object exclusion mutation request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `exclude` | `boolean` | yes | Whether the object is excluded from output. |
-
-### `setInitialState`
-
-Update the 2D (3D) object's initial state and return its information.
-
-```ts
-setInitialState(): Object3dInfo
-setInitialState(additive: boolean | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[]): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[]): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][]): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[]): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[]): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[]): Object3dInfo
-setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[], zDepth: number | null): Object3dInfo
-setInitialState(options: Object3dConfigureOptions): Object3dInfo
-```
-
-**Options — `Object3dConfigureOptions`**
-
-Update a 3D object's initial state and flags.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `additive` | `boolean | null` | no | Whether the object starts additive. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `color` | `Color4 | null` | no | The initial tint color. |
-| `commandSplitThreshold` | `number | null` | no | The command split threshold for `.osb` export. |
-| `dimensions` | `Vector3 | null` | no | The object dimensions. |
-| `dofDisabled` | `boolean | null` | no | Whether depth-of-field processing is disabled. |
-| `dofLevel` | `number | null` | no | The active depth-of-field level. |
-| `end` | `Keyframe3[]` | no | The line end keyframes. |
-| `exclude` | `boolean | null` | no | Whether the object is excluded from output. |
-| `faces` | `MeshFace[]` | no | The mesh faces. |
-| `layer` | `OsbLayer | null` | no | The osu! layer assignment. |
-| `lodDisabled` | `boolean | null` | no | Whether level-of-detail processing is disabled. |
-| `lodLevel` | `number | null` | no | The active level-of-detail level. |
-| `materials` | `unknown` | no | Material name to sprite path. |
-| `name` | `string | null` | no | A label for debugging. |
-| `opacity` | `number | null` | no | The initial opacity in `0..=1`. |
-| `orientation` | `Vector4 | null` | no | The orientation quaternion. |
-| `origin` | `number | null` | no | The sprite anchor origin id (`0..8`). |
-| `pivot` | `Vector3 | null` | no | The local pivot. |
-| `points` | `Keyframe3[][]` | no | The triangle point channels. |
-| `position` | `Vector3 | null` | no | The initial position. |
-| `rotation` | `Vector3 | null` | no | The initial rotation. |
-| `rotationX` | `number | null` | no | The independent X rotation. |
-| `rotationY` | `number | null` | no | The independent Y rotation. |
-| `rotationZ` | `number | null` | no | The independent Z rotation. |
-| `scale` | `Vector3 | null` | no | The initial scale. |
-| `start` | `Keyframe3[]` | no | The line start keyframes. |
-| `texturePath` | `string | null` | no | The texture path. |
-| `thickness` | `Keyframe1[]` | no | The line thickness keyframes. |
-| `vertices` | `Vector3[]` | no | The mesh vertices. |
-| `zDepth` | `number | null` | no | The painter's-algorithm depth. |
 
 ### `timeRange`
 
@@ -599,8 +675,8 @@ An active-state query for a 3D object.
 Sample the 2D (3D) object's world rotation at a time.
 
 ```ts
-worldRotationAt(time: number): number
-worldRotationAt(options: Object3dTimeOptions): number
+worldRotationAt(time: number): Vector3
+worldRotationAt(options: Object3dTimeOptions): Vector3
 ```
 
 **Options — `Object3dTimeOptions`**

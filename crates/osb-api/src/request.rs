@@ -5,7 +5,7 @@ use utoipa::ToSchema;
 
 use crate::curve::CurveSpec;
 use crate::enums::{
-    CommandRequestKind, CubicBezierEasing, Easing, FilesystemContext, OsbLayer, OsbLoopType,
+    CommandRequestKind, EasingValue, FilesystemContext, OsbEasing, OsbLayer, OsbLoopType,
     OsbOrigin, ParameterType,
 };
 use crate::math::{Box2, Color4, Vector2};
@@ -40,7 +40,7 @@ pub struct FftRequest {
     pub magnitudes: Option<usize>,
     /// The easing applied across the bins.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<Easing>,
+    pub easing: Option<OsbEasing>,
     /// A normalization cut-off fraction in `0..=1`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cutoff: Option<f64>,
@@ -152,8 +152,9 @@ pub struct CommandRequest {
     pub start_time: f64,
     /// The command end time in milliseconds.
     pub end_time: f64,
-    /// The easing function.
-    pub easing: Easing,
+    /// The easing function or custom cubic-bezier curve.
+    #[serde(default)]
+    pub easing: EasingValue,
     /// The typed start value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<CommandValue>,
@@ -163,9 +164,6 @@ pub struct CommandRequest {
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<ParameterType>,
-    /// An optional CSS-style cubic-bezier custom easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// Update a sprite's initial state, name or exclusion flag.
@@ -450,7 +448,7 @@ pub struct RandomRequest {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 pub struct ApplyEasingRequest {
     /// The easing function.
-    pub easing: Easing,
+    pub easing: OsbEasing,
     /// The normalized time in `0.0..=1.0`.
     pub t: f64,
 }
@@ -459,12 +457,9 @@ pub struct ApplyEasingRequest {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingValueRequest {
-    /// A named easing (used when `cubicBezier` is absent).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<Easing>,
-    /// A CSS-style cubic-bezier easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<CubicBezierEasing>,
+    /// The easing function or custom cubic-bezier curve.
+    #[serde(default)]
+    pub easing: EasingValue,
     /// The normalized time in `0.0..=1.0`.
     pub t: f64,
 }
@@ -569,8 +564,9 @@ pub struct GroupCommandRequest {
     pub start_time: f64,
     /// The command end time in milliseconds.
     pub end_time: f64,
-    /// The easing function.
-    pub easing: Easing,
+    /// The easing function or custom cubic-bezier curve.
+    #[serde(default)]
+    pub easing: EasingValue,
     /// The typed start value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<CommandValue>,
@@ -580,9 +576,6 @@ pub struct GroupCommandRequest {
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<ParameterType>,
-    /// An optional CSS-style cubic-bezier custom easing.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// Sample a group's transform at a time.
@@ -753,7 +746,7 @@ pub struct GetFftRequest {
     pub magnitudes: usize,
     /// The easing applied across the bins.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing: Option<Easing>,
+    pub easing: Option<OsbEasing>,
     /// A normalization cut-off fraction in `0..=1`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cutoff: Option<f64>,

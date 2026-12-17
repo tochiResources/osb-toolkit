@@ -1,6 +1,9 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
@@ -17,7 +20,7 @@ public final class CommandApplyEasingOptions {
     /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The command kind.
      */
@@ -37,7 +40,7 @@ public final class CommandApplyEasingOptions {
     /**
      * Creates options for `CommandApplyEasingOptions` with positional values.
      */
-    public CommandApplyEasingOptions(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind) {
+    public CommandApplyEasingOptions(List<StoryboardCommand> commands, EasingValue easing, StoryboardCommandKind kind) {
         java.util.Objects.requireNonNull(commands, "commands");
         java.util.Objects.requireNonNull(easing, "easing");
         java.util.Objects.requireNonNull(kind, "kind");
@@ -50,7 +53,7 @@ public final class CommandApplyEasingOptions {
     /**
      * Creates options for `CommandApplyEasingOptions` with positional values.
      */
-    public CommandApplyEasingOptions(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind, Integer samples) {
+    public CommandApplyEasingOptions(List<StoryboardCommand> commands, EasingValue easing, StoryboardCommandKind kind, Integer samples) {
         java.util.Objects.requireNonNull(commands, "commands");
         java.util.Objects.requireNonNull(easing, "easing");
         java.util.Objects.requireNonNull(kind, "kind");
@@ -74,7 +77,7 @@ public final class CommandApplyEasingOptions {
      */
     public static final class Builder {
         private List<StoryboardCommand> commands;
-        private Easing easing;
+        private EasingValue easing;
         private StoryboardCommandKind kind;
         private Integer samples;
 
@@ -89,8 +92,32 @@ public final class CommandApplyEasingOptions {
         /**
          * The easing function.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(EasingValue value) {
             this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 

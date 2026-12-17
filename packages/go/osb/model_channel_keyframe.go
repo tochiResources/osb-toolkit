@@ -22,7 +22,7 @@ var _ MappedNullable = &ChannelKeyframe{}
 // ChannelKeyframe A keyframe with a scalar, vector or color value.
 type ChannelKeyframe struct {
 	// The easing applied from this keyframe to the next.
-	Easing NullableEasing `json:"easing,omitempty"`
+	Easing NullableOsbEasing `json:"easing,omitempty"`
 	// The keyframe time in milliseconds.
 	Time float64 `json:"time"`
 	// The value components (`[x, y]`, `[x, y, z]`, a color, ...).
@@ -51,9 +51,9 @@ func NewChannelKeyframeWithDefaults() *ChannelKeyframe {
 }
 
 // GetEasing returns the Easing field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ChannelKeyframe) GetEasing() Easing {
+func (o *ChannelKeyframe) GetEasing() OsbEasing {
 	if o == nil || IsNil(o.Easing.Get()) {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 	return *o.Easing.Get()
@@ -62,7 +62,7 @@ func (o *ChannelKeyframe) GetEasing() Easing {
 // GetEasingOk returns a tuple with the Easing field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ChannelKeyframe) GetEasingOk() (*Easing, bool) {
+func (o *ChannelKeyframe) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -78,8 +78,8 @@ func (o *ChannelKeyframe) HasEasing() bool {
 	return false
 }
 
-// SetEasing gets a reference to the given NullableEasing and assigns it to the Easing field.
-func (o *ChannelKeyframe) SetEasing(v Easing) {
+// SetEasing gets a reference to the given NullableOsbEasing and assigns it to the Easing field.
+func (o *ChannelKeyframe) SetEasing(v OsbEasing) {
 	o.Easing.Set(&v)
 }
 

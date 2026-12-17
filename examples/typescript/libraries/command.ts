@@ -3,7 +3,7 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/command.ts
 
-import { CoreCommand, Easing, type StoryboardCommand } from '@tochii/osb-sdk-js';
+import { CoreCommand, OsbEasing, type StoryboardCommand } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   const commands: StoryboardCommand[] = [
@@ -11,8 +11,7 @@ async function main(): Promise<void> {
       kind: 'fade',
       startTime: 0,
       endTime: 100,
-      easing: Easing.None,
-      cubicBezier: undefined,
+      easing: OsbEasing.None,
       start: { kind: 'scalar', value: 0 },
       end: { kind: 'scalar', value: 1 },
     },
@@ -20,8 +19,7 @@ async function main(): Promise<void> {
       kind: 'fade',
       startTime: 200,
       endTime: 300,
-      easing: Easing.None,
-      cubicBezier: undefined,
+      easing: OsbEasing.None,
       start: { kind: 'scalar', value: 1 },
       end: { kind: 'scalar', value: 0 },
     },
@@ -47,7 +45,7 @@ async function main(): Promise<void> {
     applyEasing: await CoreCommand.applyEasing({
       ...commandOptions,
       kind: 'fade',
-      easing: Easing.OutQuad,
+      easing: OsbEasing.OutQuad,
       samples: 4,
     }),
     call: await CoreCommand.call({
@@ -96,7 +94,7 @@ async function main(): Promise<void> {
       anchor: 0,
     }),
     select: await CoreCommand.selectCommands({ ...commandOptions, start: 150 }),
-    setEasing: await CoreCommand.setEasing({ ...commandOptions, easing: Easing.OutQuad }),
+    setEasing: await CoreCommand.setEasing({ ...commandOptions, easing: OsbEasing.OutQuad }),
     shift: await CoreCommand.shiftCommands({ ...commandOptions, delta: 100 }),
     split: await CoreCommand.splitCommands({ ...commandOptions, at: 150 }),
   };

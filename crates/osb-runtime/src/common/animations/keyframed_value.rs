@@ -1,6 +1,6 @@
 use crate::math::{Color4, Quaternion, Vec2, Vec3};
 
-use super::{Easing, Keyframe};
+use super::{Keyframe, OsbEasing};
 
 /// Linear interpolation between two values.
 pub trait Interpolate: Clone {
@@ -129,7 +129,7 @@ impl<T: Interpolate> KeyframedValue<T> {
     }
 
     /// Inserts a keyframe whose outgoing segment uses `easing`.
-    pub fn add_eased(&mut self, time: f64, value: T, easing: Easing) {
+    pub fn add_eased(&mut self, time: f64, value: T, easing: OsbEasing) {
         match self
             .keyframes
             .binary_search_by(|k| k.time.partial_cmp(&time).unwrap())
@@ -145,9 +145,9 @@ impl<T: Interpolate> KeyframedValue<T> {
     }
 
     /// The easing governing the segment that contains `time`.
-    pub fn easing_at(&self, time: f64) -> Easing {
+    pub fn easing_at(&self, time: f64) -> OsbEasing {
         if self.keyframes.is_empty() {
-            return Easing::None;
+            return OsbEasing::None;
         }
         let index = self
             .keyframes
@@ -156,7 +156,7 @@ impl<T: Interpolate> KeyframedValue<T> {
         self.keyframes
             .get(index)
             .map(|keyframe| keyframe.easing)
-            .unwrap_or(Easing::None)
+            .unwrap_or(OsbEasing::None)
     }
 
     /// Alias for [`add`](Self::add), so transpiled `KeyframedValue.Add` maps onto

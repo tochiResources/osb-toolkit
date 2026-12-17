@@ -6,16 +6,13 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Node2dAPI;
 import moe.tochi.osbtk.model.Box2;
-import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.ChannelAxis;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.CommandValue;
-import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
-import moe.tochi.osbtk.model.MeshFace;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.Node2dBoundsRequest;
 import moe.tochi.osbtk.model.Node2dClearRequest;
 import moe.tochi.osbtk.model.Node2dCommandRequest;
+import moe.tochi.osbtk.model.Node2dConfigureRequest;
 import moe.tochi.osbtk.model.Node2dInfo;
 import moe.tochi.osbtk.model.Node2dLoopRequest;
 import moe.tochi.osbtk.model.Node2dNameRequest;
@@ -26,9 +23,9 @@ import moe.tochi.osbtk.model.Node2dScalarCommandRequest;
 import moe.tochi.osbtk.model.Node2dState;
 import moe.tochi.osbtk.model.Node2dTriggerRequest;
 import moe.tochi.osbtk.model.Node2dVectorCommandRequest;
-import moe.tochi.osbtk.model.Object2dConfigureRequest;
 import moe.tochi.osbtk.model.Object2dRequest;
 import moe.tochi.osbtk.model.Object2dStateRequest;
+import moe.tochi.osbtk.model.Object2dTimeRequest;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.ParameterType;
@@ -41,6 +38,7 @@ import moe.tochi.osbtk.model.Vector4;
 import moe.tochi.osbtk.client.Node2dBoundsOptions;
 import moe.tochi.osbtk.client.Node2dClearOptions;
 import moe.tochi.osbtk.client.Node2dCommandOptions;
+import moe.tochi.osbtk.client.Node2dConfigureOptions;
 import moe.tochi.osbtk.client.Node2dLoopOptions;
 import moe.tochi.osbtk.client.Node2dNameOptions;
 import moe.tochi.osbtk.client.Node2dOrientationOptions;
@@ -48,8 +46,8 @@ import moe.tochi.osbtk.client.Node2dParameterCommandOptions;
 import moe.tochi.osbtk.client.Node2dScalarCommandOptions;
 import moe.tochi.osbtk.client.Node2dTriggerOptions;
 import moe.tochi.osbtk.client.Node2dVectorCommandOptions;
-import moe.tochi.osbtk.client.Object2dConfigureOptions;
 import moe.tochi.osbtk.client.Object2dStateOptions;
+import moe.tochi.osbtk.client.Object2dTimeOptions;
 import java.util.List;
 import java.util.Map;
 
@@ -123,85 +121,208 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append an additive-blend parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void additive(CubicBezierEasing cubicBezier) throws ApiException {
-        additive(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void additive(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append an additive-blend parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void additive(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        additive(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append an additive-blend parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
      */
-    public void additive(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
-        additive(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void additive(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append an additive-blend parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void additive(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
-        additive(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void additive(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter) throws ApiException {
-        additive(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void additive(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        additive(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      */
-    public void additive(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start, Double startTime) throws ApiException {
-        additive(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).start(start).startTime(startTime).build());
+    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
+    }
+
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        additive(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
     }
 
     /**
@@ -211,7 +332,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void additive(Node2dParameterCommandOptions options) throws ApiException {
         api.additive(new Node2dParameterCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -231,70 +351,166 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append an anchor command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void anchor(CubicBezierEasing cubicBezier) throws ApiException {
-        anchor(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void anchor(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append an anchor command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void anchor(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        anchor(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append an anchor command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
      */
-    public void anchor(CubicBezierEasing cubicBezier, Easing easing, Vector2 end) throws ApiException {
-        anchor(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void anchor(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append an anchor command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void anchor(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime) throws ApiException {
-        anchor(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append an anchor command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void anchor(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime, Vector2 start) throws ApiException {
-        anchor(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an anchor command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      */
-    public void anchor(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime, Vector2 start, Double startTime) throws ApiException {
-        anchor(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        anchor(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
@@ -304,7 +520,380 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void anchor(Node2dVectorCommandOptions options) throws ApiException {
         api.anchor(new Node2dVectorCommandRequest()
-            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     */
+    public void anchorX() throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void anchorX(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        anchorX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     */
+    public void anchorX(Node2dScalarCommandOptions options) throws ApiException {
+        api.anchorX(new Node2dScalarCommandRequest()
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     */
+    public void anchorY() throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void anchorY(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        anchorY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     */
+    public void anchorY(Node2dScalarCommandOptions options) throws ApiException {
+        api.anchorY(new Node2dScalarCommandRequest()
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -473,101 +1062,253 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a transform command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void command(CubicBezierEasing cubicBezier) throws ApiException {
-        command(Node2dCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void command(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a transform command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void command(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        command(Node2dCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a transform command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The command's end value payload.
      */
-    public void command(CubicBezierEasing cubicBezier, Easing easing, CommandValue end) throws ApiException {
-        command(Node2dCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void command(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a transform command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void command(CubicBezierEasing cubicBezier, Easing easing, CommandValue end, Double endTime) throws ApiException {
-        command(Node2dCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     */
-    public void command(CubicBezierEasing cubicBezier, Easing easing, CommandValue end, Double endTime, StoryboardCommandKind kind) throws ApiException {
-        command(Node2dCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).kind(kind).build());
-    }
-
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     */
-    public void command(CubicBezierEasing cubicBezier, Easing easing, CommandValue end, Double endTime, StoryboardCommandKind kind, ParameterType parameter) throws ApiException {
-        command(Node2dCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).kind(kind).parameter(parameter).build());
-    }
-
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     * @param start The command's start value payload.
-     */
-    public void command(CubicBezierEasing cubicBezier, Easing easing, CommandValue end, Double endTime, StoryboardCommandKind kind, ParameterType parameter, CommandValue start) throws ApiException {
-        command(Node2dCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).kind(kind).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     * @param start The command's start value payload.
      * @param startTime The command start time in milliseconds.
      */
-    public void command(CubicBezierEasing cubicBezier, Easing easing, CommandValue end, Double endTime, StoryboardCommandKind kind, ParameterType parameter, CommandValue start, Double startTime) throws ApiException {
-        command(Node2dCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).kind(kind).parameter(parameter).start(start).startTime(startTime).build());
+    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     */
+    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue start) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     */
+    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue start) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     */
+    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue start) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     */
+    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     */
+    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     */
+    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue start, CommandValue end) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     */
+    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     */
+    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     */
+    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     * @param kind The command kind.
+     */
+    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter, StoryboardCommandKind kind) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).kind(kind).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     * @param kind The command kind.
+     */
+    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter, StoryboardCommandKind kind) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).kind(kind).build());
+    }
+
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     * @param kind The command kind.
+     */
+    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter, StoryboardCommandKind kind) throws ApiException {
+        command(Node2dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).kind(kind).build());
     }
 
     /**
@@ -577,7 +1318,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void command(Node2dCommandOptions options) throws ApiException {
         api.command(new Node2dCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -611,40 +1351,29 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Configure the 2d node's state and flags and return its information.
      *
-     * @param options Update a 2D object's initial state and flags.
+     * @param options Update a 2D node's state and flags.
      *
      * @return Configure the 2d node's state and flags and return its information.
      */
-    public moe.tochi.osbtk.model.Node2dInfo configure(Object2dConfigureOptions options) throws ApiException {
-        return api.configure(new Object2dConfigureRequest()
-            .additive(options.additive)
+    public moe.tochi.osbtk.model.Node2dInfo configure(Node2dConfigureOptions options) throws ApiException {
+        return api.configure(new Node2dConfigureRequest()
             .anchor(options.anchor)
-            .bitmapSize(options.bitmapSize)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
-            .end(options.end)
             .exclude(options.exclude)
-            .faces(options.faces)
             .flipH(options.flipH)
             .flipV(options.flipV)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
-            .materials(options.materials)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .opacity(options.opacity)
             .origin(options.origin)
-            .points(options.points)
             .position(options.position)
             .rotation(options.rotation)
-            .scale(options.scale)
-            .start(options.start)
-            .texturePath(options.texturePath)
-            .thickness(options.thickness)
-            .vertices(options.vertices));
+            .scale(options.scale));
     }
 
     /**
@@ -665,85 +1394,208 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a horizontal-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void flipH(CubicBezierEasing cubicBezier) throws ApiException {
-        flipH(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void flipH(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a horizontal-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void flipH(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        flipH(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a horizontal-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
      */
-    public void flipH(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
-        flipH(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void flipH(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a horizontal-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void flipH(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
-        flipH(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void flipH(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter) throws ApiException {
-        flipH(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void flipH(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        flipH(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      */
-    public void flipH(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start, Double startTime) throws ApiException {
-        flipH(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).start(start).startTime(startTime).build());
+    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
+    }
+
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        flipH(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
     }
 
     /**
@@ -753,7 +1605,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void flipH(Node2dParameterCommandOptions options) throws ApiException {
         api.flipH(new Node2dParameterCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -773,85 +1624,208 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a vertical-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void flipV(CubicBezierEasing cubicBezier) throws ApiException {
-        flipV(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void flipV(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a vertical-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void flipV(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        flipV(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a vertical-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
      */
-    public void flipV(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
-        flipV(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void flipV(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a vertical-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void flipV(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
-        flipV(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void flipV(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter) throws ApiException {
-        flipV(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void flipV(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        flipV(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      */
-    public void flipV(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start, Double startTime) throws ApiException {
-        flipV(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).start(start).startTime(startTime).build());
+    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
+    }
+
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        flipV(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
     }
 
     /**
@@ -861,7 +1835,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void flipV(Node2dParameterCommandOptions options) throws ApiException {
         api.flipV(new Node2dParameterCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -946,70 +1919,166 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void move(CubicBezierEasing cubicBezier) throws ApiException {
-        move(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void move(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void move(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        move(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
      */
-    public void move(CubicBezierEasing cubicBezier, Easing easing, Vector2 end) throws ApiException {
-        move(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void move(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void move(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime) throws ApiException {
-        move(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void move(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime, Vector2 start) throws ApiException {
-        move(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      */
-    public void move(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime, Vector2 start, Double startTime) throws ApiException {
-        move(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        move(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
@@ -1019,7 +2088,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void move(Node2dVectorCommandOptions options) throws ApiException {
         api.move(new Node2dVectorCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -1038,70 +2106,166 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a horizontal move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void moveX(CubicBezierEasing cubicBezier) throws ApiException {
-        moveX(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void moveX(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a horizontal move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void moveX(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        moveX(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a horizontal move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
      */
-    public void moveX(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
-        moveX(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void moveX(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a horizontal move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void moveX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
-        moveX(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
-        moveX(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      */
-    public void moveX(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
-        moveX(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
@@ -1111,7 +2275,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void moveX(Node2dScalarCommandOptions options) throws ApiException {
         api.moveX(new Node2dScalarCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -1130,70 +2293,166 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a vertical move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void moveY(CubicBezierEasing cubicBezier) throws ApiException {
-        moveY(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void moveY(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a vertical move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void moveY(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        moveY(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a vertical move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
      */
-    public void moveY(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
-        moveY(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void moveY(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a vertical move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void moveY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
-        moveY(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a vertical move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
-        moveY(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a vertical move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      */
-    public void moveY(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
-        moveY(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
@@ -1203,7 +2462,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void moveY(Node2dScalarCommandOptions options) throws ApiException {
         api.moveY(new Node2dScalarCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -1222,85 +2480,208 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a quaternion orientation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void orientation(CubicBezierEasing cubicBezier) throws ApiException {
-        orientation(Node2dOrientationOptions.builder().cubicBezier(cubicBezier).build());
+    public void orientation(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a quaternion orientation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void orientation(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        orientation(Node2dOrientationOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a quaternion orientation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending orientation quaternion.
      */
-    public void orientation(CubicBezierEasing cubicBezier, Easing easing, Vector4 end) throws ApiException {
-        orientation(Node2dOrientationOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void orientation(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a quaternion orientation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void orientation(CubicBezierEasing cubicBezier, Easing easing, Vector4 end, Double endTime) throws ApiException {
-        orientation(Node2dOrientationOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     */
-    public void orientation(CubicBezierEasing cubicBezier, Easing easing, Vector4 end, Double endTime, List<ChannelAxis> lockedAxes) throws ApiException {
-        orientation(Node2dOrientationOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).lockedAxes(lockedAxes).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     * @param start The starting orientation quaternion.
-     */
-    public void orientation(CubicBezierEasing cubicBezier, Easing easing, Vector4 end, Double endTime, List<ChannelAxis> lockedAxes, Vector4 start) throws ApiException {
-        orientation(Node2dOrientationOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).lockedAxes(lockedAxes).start(start).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     * @param start The starting orientation quaternion.
      * @param startTime The command start time in milliseconds.
      */
-    public void orientation(CubicBezierEasing cubicBezier, Easing easing, Vector4 end, Double endTime, List<ChannelAxis> lockedAxes, Vector4 start, Double startTime) throws ApiException {
-        orientation(Node2dOrientationOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).lockedAxes(lockedAxes).start(start).startTime(startTime).build());
+    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     */
+    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector4 start) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     */
+    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector4 start) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     */
+    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector4 start) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     */
+    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector4 start, Vector4 end) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     */
+    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector4 start, Vector4 end) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     */
+    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector4 start, Vector4 end) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     * @param lockedAxes The axes locked during quaternion interpolation.
+     */
+    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector4 start, Vector4 end, List<ChannelAxis> lockedAxes) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).lockedAxes(lockedAxes).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     * @param lockedAxes The axes locked during quaternion interpolation.
+     */
+    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector4 start, Vector4 end, List<ChannelAxis> lockedAxes) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).lockedAxes(lockedAxes).build());
+    }
+
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     * @param lockedAxes The axes locked during quaternion interpolation.
+     */
+    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector4 start, Vector4 end, List<ChannelAxis> lockedAxes) throws ApiException {
+        orientation(Node2dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).lockedAxes(lockedAxes).build());
     }
 
     /**
@@ -1310,7 +2691,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void orientation(Node2dOrientationOptions options) throws ApiException {
         api.orientation(new Node2dOrientationRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -1318,6 +2698,30 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Sample the 2d node's orientation quaternion at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Sample the 2d node's orientation quaternion at a time.
+     */
+    public moe.tochi.osbtk.model.Vector4 orientationAt(Double time) throws ApiException {
+        return orientationAt(Object2dTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the 2d node's orientation quaternion at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @return Sample the 2d node's orientation quaternion at a time.
+     */
+    public moe.tochi.osbtk.model.Vector4 orientationAt(Object2dTimeOptions options) throws ApiException {
+        return api.orientationAt(new Object2dTimeRequest()
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .time(options.time)).getValue();
     }
 
     /**
@@ -1330,85 +2734,208 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void parameter(CubicBezierEasing cubicBezier) throws ApiException {
-        parameter(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void parameter(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void parameter(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        parameter(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
      */
-    public void parameter(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
-        parameter(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void parameter(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void parameter(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
-        parameter(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void parameter(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter) throws ApiException {
-        parameter(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void parameter(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        parameter(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      */
-    public void parameter(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, ParameterType parameter, Double start, Double startTime) throws ApiException {
-        parameter(Node2dParameterCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).parameter(parameter).start(start).startTime(startTime).build());
+    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     */
+    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     */
+    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
+    }
+
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     */
+    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
+        parameter(Node2dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
     }
 
     /**
@@ -1418,7 +2945,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void parameter(Node2dParameterCommandOptions options) throws ApiException {
         api.parameter(new Node2dParameterCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -1438,70 +2964,166 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a rotation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void rotate(CubicBezierEasing cubicBezier) throws ApiException {
-        rotate(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void rotate(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a rotation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void rotate(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        rotate(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a rotation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
      */
-    public void rotate(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
-        rotate(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void rotate(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a rotation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void rotate(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
-        rotate(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a rotation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotate(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
-        rotate(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a rotation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      */
-    public void rotate(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
-        rotate(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotate(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
@@ -1511,7 +3133,380 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void rotate(Node2dScalarCommandOptions options) throws ApiException {
         api.rotate(new Node2dScalarCommandRequest()
-            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     */
+    public void rotateX() throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void rotateX(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotateX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     */
+    public void rotateX(Node2dScalarCommandOptions options) throws ApiException {
+        api.rotateX(new Node2dScalarCommandRequest()
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     */
+    public void rotateY() throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void rotateY(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotateY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     */
+    public void rotateY(Node2dScalarCommandOptions options) throws ApiException {
+        api.rotateY(new Node2dScalarCommandRequest()
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -1530,70 +3525,166 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a uniform scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void scale(CubicBezierEasing cubicBezier) throws ApiException {
-        scale(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void scale(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a uniform scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void scale(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        scale(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a uniform scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
      */
-    public void scale(CubicBezierEasing cubicBezier, Easing easing, Double end) throws ApiException {
-        scale(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void scale(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a uniform scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void scale(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime) throws ApiException {
-        scale(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scale(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start) throws ApiException {
-        scale(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      */
-    public void scale(CubicBezierEasing cubicBezier, Easing easing, Double end, Double endTime, Double start, Double startTime) throws ApiException {
-        scale(Node2dScalarCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scale(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
@@ -1603,7 +3694,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void scale(Node2dScalarCommandOptions options) throws ApiException {
         api.scale(new Node2dScalarCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -1622,70 +3712,166 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     /**
      * Append a per-axis scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
+     * @param easing The easing function.
      */
-    public void scaleVec(CubicBezierEasing cubicBezier) throws ApiException {
-        scaleVec(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).build());
+    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a per-axis scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      */
-    public void scaleVec(CubicBezierEasing cubicBezier, Easing easing) throws ApiException {
-        scaleVec(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).build());
+    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a per-axis scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
      */
-    public void scaleVec(CubicBezierEasing cubicBezier, Easing easing, Vector2 end) throws ApiException {
-        scaleVec(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).build());
+    public void scaleVec(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).build());
     }
 
     /**
      * Append a per-axis scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void scaleVec(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime) throws ApiException {
-        scaleVec(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void scaleVec(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime, Vector2 start) throws ApiException {
-        scaleVec(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      */
-    public void scaleVec(CubicBezierEasing cubicBezier, Easing easing, Vector2 end, Double endTime, Vector2 start, Double startTime) throws ApiException {
-        scaleVec(Node2dVectorCommandOptions.builder().cubicBezier(cubicBezier).easing(easing).end(end).endTime(endTime).start(start).startTime(startTime).build());
+    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector2 start) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     */
+    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        scaleVec(Node2dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
@@ -1695,7 +3881,6 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
      */
     public void scaleVec(Node2dVectorCommandOptions options) throws ApiException {
         api.scaleVec(new Node2dVectorCommandRequest()
-            .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
@@ -1705,699 +3890,377 @@ public abstract class Node2d extends Object2d implements AutoCloseable {
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState() throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().build());
+    public void scaleX() throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).build());
+    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).build());
+    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).build());
+    public void scaleX(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).build());
+    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).build());
+    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).build());
+    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).build());
+    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).build());
+    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).build());
+    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).build());
+    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).build());
+    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).build());
+    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).build());
+    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).build());
+    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).build());
+    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scaleX(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     *
-     * @return Update the 2d node's initial state and return its information.
+     * @param options A scalar command request for a 2D node.
      */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale, Channel2d start) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).start(start).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale, Channel2d start, String texturePath) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).start(start).texturePath(texturePath).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale, Channel2d start, String texturePath, Channel2d thickness) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).start(start).texturePath(texturePath).thickness(thickness).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     * @param vertices The mesh vertices.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Boolean additive, Vector2 anchor, List<Double> bitmapSize, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, List<MeshFace> faces, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, Double opacity, OsbOrigin origin, List<Channel2d> points, Vector2 position, Double rotation, Vector2 scale, Channel2d start, String texturePath, Channel2d thickness, List<Vector2> vertices) throws ApiException {
-        return setInitialState(Object2dConfigureOptions.builder().additive(additive).anchor(anchor).bitmapSize(bitmapSize).color(color).commandSplitThreshold(commandSplitThreshold).dofDisabled(dofDisabled).dofLevel(dofLevel).end(end).exclude(exclude).faces(faces).flipH(flipH).flipV(flipV).layer(layer).lodDisabled(lodDisabled).lodLevel(lodLevel).materials(materials).name(name).opacity(opacity).origin(origin).points(points).position(position).rotation(rotation).scale(scale).start(start).texturePath(texturePath).thickness(thickness).vertices(vertices).build());
-    }
-
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param options Update a 2D object's initial state and flags.
-     *
-     * @return Update the 2d node's initial state and return its information.
-     */
-    public moe.tochi.osbtk.model.Node2dInfo setInitialState(Object2dConfigureOptions options) throws ApiException {
-        return api.setInitialState(new Object2dConfigureRequest()
-            .additive(options.additive)
-            .anchor(options.anchor)
-            .bitmapSize(options.bitmapSize)
-            .color(options.color)
-            .commandSplitThreshold(options.commandSplitThreshold)
-            .dofDisabled(options.dofDisabled)
-            .dofLevel(options.dofLevel)
+    public void scaleX(Node2dScalarCommandOptions options) throws ApiException {
+        api.scaleX(new Node2dScalarCommandRequest()
+            .easing(options.easing)
             .end(options.end)
-            .exclude(options.exclude)
-            .faces(options.faces)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
-            .layer(options.layer)
-            .lodDisabled(options.lodDisabled)
-            .lodLevel(options.lodLevel)
-            .materials(options.materials)
-            .name(options.name)
+            .endTime(options.endTime)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
-            .origin(options.origin)
-            .points(options.points)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale)
             .start(options.start)
-            .texturePath(options.texturePath)
-            .thickness(options.thickness)
-            .vertices(options.vertices));
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     */
+    public void scaleY() throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     */
+    public void scaleY(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     */
+    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     */
+    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     */
+    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     */
+    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scaleY(Node2dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     */
+    public void scaleY(Node2dScalarCommandOptions options) throws ApiException {
+        api.scaleY(new Node2dScalarCommandRequest()
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .start(options.start)
+            .startTime(options.startTime));
     }
 
     /**

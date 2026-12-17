@@ -40,7 +40,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The easing function.</value>
         [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Easing { get; set; }
+        public OsbEasing Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingStretchEasingRequest" /> class.
         /// </summary>
@@ -53,7 +53,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="from">The remap range start. (required).</param>
         /// <param name="t">The normalized time. (required).</param>
         /// <param name="to">The remap range end. (required).</param>
-        public EasingStretchEasingRequest(Easing easing = default, double from = default, double t = default, double to = default)
+        public EasingStretchEasingRequest(OsbEasing easing = default, double from = default, double t = default, double to = default)
         {
             this.Easing = easing;
             this.From = from;

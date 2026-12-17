@@ -43,7 +43,7 @@ func TestHandleBoundOsbClient(t *testing.T) {
 			Kind:      osb.COMMANDREQUESTKIND_MOVE,
 			StartTime: 0,
 			EndTime:   1000,
-			Easing:    osb.EASING_NONE,
+			Easing:    osb.OsbEasingValue(osb.OSBEASING_NONE),
 			Start:     ptr(vectorValue(0, 0)),
 			End:       ptr(vectorValue(100, 0)),
 		},

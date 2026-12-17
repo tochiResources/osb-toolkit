@@ -29,221 +29,76 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// The 35 osu! storyboard easing functions.
+    /// A named easing wrapper used by contract factory helpers.
     /// </summary>
-    /// <value>The 35 osu! storyboard easing functions.</value>
-    [JsonConverter(typeof(StringEnumConverter))]
-    public enum Easing
+    [DataContract(Name = "Easing")]
+    public partial class Easing : IValidatableObject
     {
-        /// <summary>
-        /// Enum None for value: None
-        /// </summary>
-        [EnumMember(Value = "None")]
-        None = 1,
 
         /// <summary>
-        /// Enum Out for value: Out
+        /// The named easing function.
         /// </summary>
-        [EnumMember(Value = "Out")]
-        Out = 2,
+        /// <value>The named easing function.</value>
+        [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
+        public OsbEasing Value { get; set; }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Easing" /> class.
+        /// </summary>
+        [JsonConstructorAttribute]
+        public Easing()
+        {
+            this.Intensity = 1D;
+        }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Easing" /> class.
+        /// </summary>
+        /// <param name="intensity">How strong the easing should be (&#x60;&gt;1&#x60; strengthens the deviation from linear, &#x60;&lt;1&#x60; relaxes it toward linear; &#x60;1&#x60; is unchanged). (default to 1D).</param>
+        /// <param name="value">The named easing function. (required).</param>
+        public Easing(OsbEasing value, double intensity = 1D)
+        {
+            this.Value = value;
+            this.Intensity = intensity;
+        }
 
         /// <summary>
-        /// Enum In for value: In
+        /// How strong the easing should be (&#x60;&gt;1&#x60; strengthens the deviation from linear, &#x60;&lt;1&#x60; relaxes it toward linear; &#x60;1&#x60; is unchanged).
         /// </summary>
-        [EnumMember(Value = "In")]
-        In = 3,
+        /// <value>How strong the easing should be (&#x60;&gt;1&#x60; strengthens the deviation from linear, &#x60;&lt;1&#x60; relaxes it toward linear; &#x60;1&#x60; is unchanged).</value>
+        [DataMember(Name = "intensity", EmitDefaultValue = false)]
+        public double Intensity { get; set; }
 
         /// <summary>
-        /// Enum InQuad for value: InQuad
+        /// Returns the string presentation of the object
         /// </summary>
-        [EnumMember(Value = "InQuad")]
-        InQuad = 4,
+        /// <returns>String presentation of the object</returns>
+        public override string ToString()
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append("class Easing {\n");
+            sb.Append("  Intensity: ").Append(Intensity).Append("\n");
+            sb.Append("  Value: ").Append(Value).Append("\n");
+            sb.Append("}\n");
+            return sb.ToString();
+        }
 
         /// <summary>
-        /// Enum OutQuad for value: OutQuad
+        /// Returns the JSON string presentation of the object
         /// </summary>
-        [EnumMember(Value = "OutQuad")]
-        OutQuad = 5,
+        /// <returns>JSON string presentation of the object</returns>
+        public virtual string ToJson()
+        {
+            return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
+        }
 
         /// <summary>
-        /// Enum InOutQuad for value: InOutQuad
+        /// To validate all properties of the instance
         /// </summary>
-        [EnumMember(Value = "InOutQuad")]
-        InOutQuad = 6,
-
-        /// <summary>
-        /// Enum InCubic for value: InCubic
-        /// </summary>
-        [EnumMember(Value = "InCubic")]
-        InCubic = 7,
-
-        /// <summary>
-        /// Enum OutCubic for value: OutCubic
-        /// </summary>
-        [EnumMember(Value = "OutCubic")]
-        OutCubic = 8,
-
-        /// <summary>
-        /// Enum InOutCubic for value: InOutCubic
-        /// </summary>
-        [EnumMember(Value = "InOutCubic")]
-        InOutCubic = 9,
-
-        /// <summary>
-        /// Enum InQuart for value: InQuart
-        /// </summary>
-        [EnumMember(Value = "InQuart")]
-        InQuart = 10,
-
-        /// <summary>
-        /// Enum OutQuart for value: OutQuart
-        /// </summary>
-        [EnumMember(Value = "OutQuart")]
-        OutQuart = 11,
-
-        /// <summary>
-        /// Enum InOutQuart for value: InOutQuart
-        /// </summary>
-        [EnumMember(Value = "InOutQuart")]
-        InOutQuart = 12,
-
-        /// <summary>
-        /// Enum InQuint for value: InQuint
-        /// </summary>
-        [EnumMember(Value = "InQuint")]
-        InQuint = 13,
-
-        /// <summary>
-        /// Enum OutQuint for value: OutQuint
-        /// </summary>
-        [EnumMember(Value = "OutQuint")]
-        OutQuint = 14,
-
-        /// <summary>
-        /// Enum InOutQuint for value: InOutQuint
-        /// </summary>
-        [EnumMember(Value = "InOutQuint")]
-        InOutQuint = 15,
-
-        /// <summary>
-        /// Enum InSine for value: InSine
-        /// </summary>
-        [EnumMember(Value = "InSine")]
-        InSine = 16,
-
-        /// <summary>
-        /// Enum OutSine for value: OutSine
-        /// </summary>
-        [EnumMember(Value = "OutSine")]
-        OutSine = 17,
-
-        /// <summary>
-        /// Enum InOutSine for value: InOutSine
-        /// </summary>
-        [EnumMember(Value = "InOutSine")]
-        InOutSine = 18,
-
-        /// <summary>
-        /// Enum InExpo for value: InExpo
-        /// </summary>
-        [EnumMember(Value = "InExpo")]
-        InExpo = 19,
-
-        /// <summary>
-        /// Enum OutExpo for value: OutExpo
-        /// </summary>
-        [EnumMember(Value = "OutExpo")]
-        OutExpo = 20,
-
-        /// <summary>
-        /// Enum InOutExpo for value: InOutExpo
-        /// </summary>
-        [EnumMember(Value = "InOutExpo")]
-        InOutExpo = 21,
-
-        /// <summary>
-        /// Enum InCirc for value: InCirc
-        /// </summary>
-        [EnumMember(Value = "InCirc")]
-        InCirc = 22,
-
-        /// <summary>
-        /// Enum OutCirc for value: OutCirc
-        /// </summary>
-        [EnumMember(Value = "OutCirc")]
-        OutCirc = 23,
-
-        /// <summary>
-        /// Enum InOutCirc for value: InOutCirc
-        /// </summary>
-        [EnumMember(Value = "InOutCirc")]
-        InOutCirc = 24,
-
-        /// <summary>
-        /// Enum InElastic for value: InElastic
-        /// </summary>
-        [EnumMember(Value = "InElastic")]
-        InElastic = 25,
-
-        /// <summary>
-        /// Enum OutElastic for value: OutElastic
-        /// </summary>
-        [EnumMember(Value = "OutElastic")]
-        OutElastic = 26,
-
-        /// <summary>
-        /// Enum OutElasticHalf for value: OutElasticHalf
-        /// </summary>
-        [EnumMember(Value = "OutElasticHalf")]
-        OutElasticHalf = 27,
-
-        /// <summary>
-        /// Enum OutElasticQuarter for value: OutElasticQuarter
-        /// </summary>
-        [EnumMember(Value = "OutElasticQuarter")]
-        OutElasticQuarter = 28,
-
-        /// <summary>
-        /// Enum InOutElastic for value: InOutElastic
-        /// </summary>
-        [EnumMember(Value = "InOutElastic")]
-        InOutElastic = 29,
-
-        /// <summary>
-        /// Enum InBack for value: InBack
-        /// </summary>
-        [EnumMember(Value = "InBack")]
-        InBack = 30,
-
-        /// <summary>
-        /// Enum OutBack for value: OutBack
-        /// </summary>
-        [EnumMember(Value = "OutBack")]
-        OutBack = 31,
-
-        /// <summary>
-        /// Enum InOutBack for value: InOutBack
-        /// </summary>
-        [EnumMember(Value = "InOutBack")]
-        InOutBack = 32,
-
-        /// <summary>
-        /// Enum InBounce for value: InBounce
-        /// </summary>
-        [EnumMember(Value = "InBounce")]
-        InBounce = 33,
-
-        /// <summary>
-        /// Enum OutBounce for value: OutBounce
-        /// </summary>
-        [EnumMember(Value = "OutBounce")]
-        OutBounce = 34,
-
-        /// <summary>
-        /// Enum InOutBounce for value: InOutBounce
-        /// </summary>
-        [EnumMember(Value = "InOutBounce")]
-        InOutBounce = 35
+        /// <param name="validationContext">Validation context</param>
+        /// <returns>Validation Result</returns>
+        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            yield break;
+        }
     }
 
 }

@@ -35,7 +35,7 @@ public static class LayersAndGroups
                     OsbOrigin.Centre,
                     new Vector2(100, 100)
                 );
-                animation.Fade(Easing.None, 0, 1000, 0, 1);
+                animation.Fade(OsbEasing.None, 0, 1000, 0, 1);
                 AnimationInfo animationInfo = animation.Info();
                 foreground.CreateSample("audio/hit.wav", 500, 80);
 

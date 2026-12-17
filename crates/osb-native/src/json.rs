@@ -1,8 +1,8 @@
 //! Shared JSON request helpers for the stateless (`exec`) and stateful
 //! (`runtime`) bridges, so enum parsing lives in one place.
 
-use osb_api::{Easing as ApiEasing, EasingResult};
-use osb_runtime::animations::Easing;
+use osb_api::{EasingResult, EasingValue, OsbEasing as ApiEasing};
+use osb_runtime::animations::OsbEasing;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
@@ -17,16 +17,31 @@ pub(crate) fn enum_field<T: DeserializeOwned>(value: &Value, key: &str) -> Optio
 
 /// Parses an easing from its contract name, falling back to the legacy numeric
 /// id (`easing` or `id` field).
-pub(crate) fn easing(value: &Value) -> Easing {
+pub(crate) fn easing(value: &Value) -> OsbEasing {
     if let Some(easing) = enum_field::<ApiEasing>(value, "easing") {
         return easing;
+    }
+    if let Some(nested) = value
+        .get("easing")
+        .and_then(|field| enum_field::<ApiEasing>(field, "value"))
+    {
+        return nested;
     }
     value
         .get("easing")
         .or_else(|| value.get("id"))
         .and_then(Value::as_u64)
-        .and_then(|id| Easing::from_id(id as u8))
-        .unwrap_or(Easing::None)
+        .and_then(|id| OsbEasing::from_id(id as u8))
+        .unwrap_or(OsbEasing::None)
+}
+
+/// Parses a unified `EasingValue` (named easing string or cubic-bezier
+/// object/array) from the `easing` field.
+pub(crate) fn easing_value(value: &Value) -> EasingValue {
+    value
+        .get("easing")
+        .and_then(|field| serde_json::from_value::<EasingValue>(field.clone()).ok())
+        .unwrap_or_default()
 }
 
 /// Handles the stateless `applyEasing` operation.

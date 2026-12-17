@@ -19,7 +19,8 @@ from osbtk.client import Command
 from osbtk.client.options import CommandAlignCommandsOptions, CommandApplyBezierOptions, CommandApplyEasingOptions, CommandDuplicateCommandsOptions, CommandFilterCommandsOptions, CommandFlattenCommandsOptions, CommandMapCommandsOptions, CommandMergeCommandsOptions, CommandQuantizeCommandsOptions, CommandRandomizeCommandsOptions, CommandRemoveCommandsOptions, CommandReverseCommandsOptions, CommandScaleCommandsOptions, CommandSelectCommandsOptions, CommandSetEasingOptions, CommandShiftCommandsOptions, CommandSplitCommandsOptions, HelperOptions
 from osbtk.models import (
     CommandValue,
-    Easing,
+    EasingValue,
+    OsbEasing,
     FlattenMode,
     StoryboardCommand,
     StoryboardCommandKind,
@@ -42,7 +43,7 @@ def fade_command(
         kind=StoryboardCommandKind.FADE,
         startTime=start_time,
         endTime=end_time,
-        easing=Easing.NONE,
+        easing=EasingValue(OsbEasing.NONE),
         start=scalar(start),
         end=scalar(end),
     )
@@ -79,7 +80,7 @@ def main() -> None:
             CommandApplyEasingOptions(
                 commands=commands,
                 kind=StoryboardCommandKind.FADE,
-                easing=Easing.OUTQUAD,
+                easing=OsbEasing.OUTQUAD,
                 samples=4,
             )
         ),
@@ -149,7 +150,7 @@ def main() -> None:
             CommandSelectCommandsOptions(commands=commands, start=150)
         ),
         "setEasing": command_client.set_easing(
-            CommandSetEasingOptions(commands=commands, easing=Easing.OUTQUAD)
+            CommandSetEasingOptions(commands=commands, easing=OsbEasing.OUTQUAD)
         ),
         "shift": command_client.shift_commands(
             CommandShiftCommandsOptions(commands=commands, delta=100)

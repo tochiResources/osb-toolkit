@@ -36,13 +36,6 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Easing { get; set; }
-
-        /// <summary>
         /// The command kind for command-based transforms.
         /// </summary>
         /// <value>The command kind for command-based transforms.</value>
@@ -61,8 +54,13 @@ namespace tochiRes.osbTK.Model
         /// <param name="easing">The easing function. (required).</param>
         /// <param name="kind">The command kind for command-based transforms..</param>
         /// <param name="samples">The sample count..</param>
-        public KeyframeEaseKeyframesRequest(Channel2d channel = default, List<StoryboardCommand> commands = default, Easing easing = default, StoryboardCommandKind? kind = default, int? samples = default)
+        public KeyframeEaseKeyframesRequest(Channel2d channel = default, List<StoryboardCommand> commands = default, EasingValue easing = default, StoryboardCommandKind? kind = default, int? samples = default)
         {
+            // to ensure "easing" is required (not null)
+            if (easing == null)
+            {
+                throw new ArgumentNullException("easing is a required property for KeyframeEaseKeyframesRequest and cannot be null");
+            }
             this.Easing = easing;
             this.Channel = channel;
             this.Commands = commands;
@@ -74,7 +72,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of KeyframeEaseKeyframesRequest with its required fields.
         /// </summary>
         /// <param name="Easing">The Easing value.</param>
-        public KeyframeEaseKeyframesRequest(Easing Easing)
+        public KeyframeEaseKeyframesRequest(EasingValue Easing)
         {
             this.Easing = Easing;
         }
@@ -92,6 +90,13 @@ namespace tochiRes.osbTK.Model
         /// <value>A command list to transform through its keyframe channel.</value>
         [DataMember(Name = "commands", EmitDefaultValue = true)]
         public List<StoryboardCommand> Commands { get; set; }
+
+        /// <summary>
+        /// The easing function.
+        /// </summary>
+        /// <value>The easing function.</value>
+        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The sample count.

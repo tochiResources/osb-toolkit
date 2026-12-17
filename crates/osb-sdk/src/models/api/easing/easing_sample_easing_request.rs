@@ -24,12 +24,12 @@ pub struct EasingSampleEasingRequest {
     pub count: Option<Option<i32>>,
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: models::OsbEasing,
 }
 
 impl EasingSampleEasingRequest {
     /// Sample a named easing function into a list of evenly spaced values.
-    pub fn new(easing: models::Easing) -> EasingSampleEasingRequest {
+    pub fn new(easing: models::OsbEasing) -> EasingSampleEasingRequest {
         EasingSampleEasingRequest {
             count: None,
             easing,

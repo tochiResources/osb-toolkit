@@ -207,8 +207,17 @@ public abstract class Group : IDisposable
     /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Easing">The easing function.</param>
-    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing) =>
+    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime) =>
+        this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime });
+
+    /// <summary>
+    /// Append a transform command to the group that applies vector math to all descendant sprites.
+    /// </summary>
+    /// <param name="Kind">The command kind.</param>
+    /// <param name="StartTime">The command start time in milliseconds.</param>
+    /// <param name="EndTime">The command end time in milliseconds.</param>
+    /// <param name="Easing">The easing function or custom cubic-bezier curve.</param>
+    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.EasingValue Easing) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing });
 
     /// <summary>
@@ -217,9 +226,9 @@ public abstract class Group : IDisposable
     /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Easing">The easing function.</param>
+    /// <param name="Easing">The easing function or custom cubic-bezier curve.</param>
     /// <param name="Start">The typed start value (scalar, point, color or parameter).</param>
-    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing, Model.CommandValue Start) =>
+    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.EasingValue Easing, Model.CommandValue Start) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start });
 
     /// <summary>
@@ -228,10 +237,10 @@ public abstract class Group : IDisposable
     /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Easing">The easing function.</param>
+    /// <param name="Easing">The easing function or custom cubic-bezier curve.</param>
     /// <param name="Start">The typed start value (scalar, point, color or parameter).</param>
     /// <param name="End">The typed end value (scalar, point, color or parameter).</param>
-    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing, Model.CommandValue Start, Model.CommandValue End) =>
+    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.EasingValue Easing, Model.CommandValue Start, Model.CommandValue End) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End });
 
     /// <summary>
@@ -240,26 +249,12 @@ public abstract class Group : IDisposable
     /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Easing">The easing function.</param>
+    /// <param name="Easing">The easing function or custom cubic-bezier curve.</param>
     /// <param name="Start">The typed start value (scalar, point, color or parameter).</param>
     /// <param name="End">The typed end value (scalar, point, color or parameter).</param>
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
-    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter) =>
+    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.EasingValue Easing, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter });
-
-    /// <summary>
-    /// Append a transform command to the group that applies vector math to all descendant sprites.
-    /// </summary>
-    /// <param name="Kind">The command kind.</param>
-    /// <param name="StartTime">The command start time in milliseconds.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="Start">The typed start value (scalar, point, color or parameter).</param>
-    /// <param name="End">The typed end value (scalar, point, color or parameter).</param>
-    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
-    public GroupRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
-        this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
 
     /// <summary>
     /// Append a transform command to the group that applies vector math to all descendant sprites.
@@ -267,7 +262,7 @@ public abstract class Group : IDisposable
     /// <param name="options">Append a transform command to a group.</param>
     public GroupRuntime Command(GroupCommandOptions options)
     {
-        api.Command(new Model.GroupCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.Kind, this.handle, options.Parameter, options.Start, options.StartTime));
+        api.Command(new Model.GroupCommandRequest(options.Easing, options.End, options.EndTime, options.Kind, this.handle, options.Parameter, options.Start, options.StartTime));
         return (GroupRuntime)this;
     }
 

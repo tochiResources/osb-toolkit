@@ -61,7 +61,7 @@ fn drives_the_osb_client_runtime_clients() {
                     kind: models::CommandRequestKind::Move,
                     start_time: 0.0,
                     end_time: 1000.0,
-                    easing: models::Easing::None,
+                    easing: Some(models::OsbEasing::None.into()),
                     start: Some(models::CommandValue::vector2(models::Vector2 {
                         x: 0.0,
                         y: 0.0,
@@ -71,7 +71,6 @@ fn drives_the_osb_client_runtime_clients() {
                         y: 0.0,
                     })),
                     parameter: None,
-                    cubic_bezier: None,
                 })
                 .unwrap();
             let state = sprite.state_at(SpriteTimeOptions { time: 500.0 }).unwrap();

@@ -24,7 +24,7 @@ type EasingSampleEasingRequest struct {
 	// The sample count (default `8`).
 	Count NullableInt32 `json:"count,omitempty"`
 	// The easing function.
-	Easing Easing `json:"easing"`
+	Easing OsbEasing `json:"easing"`
 }
 
 type _EasingSampleEasingRequest EasingSampleEasingRequest
@@ -33,7 +33,7 @@ type _EasingSampleEasingRequest EasingSampleEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingSampleEasingRequest(easing Easing) *EasingSampleEasingRequest {
+func NewEasingSampleEasingRequest(easing OsbEasing) *EasingSampleEasingRequest {
 	this := EasingSampleEasingRequest{}
 	this.Easing = easing
 	return &this
@@ -91,9 +91,9 @@ func (o *EasingSampleEasingRequest) UnsetCount() {
 }
 
 // GetEasing returns the Easing field value
-func (o *EasingSampleEasingRequest) GetEasing() Easing {
+func (o *EasingSampleEasingRequest) GetEasing() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *EasingSampleEasingRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value
 // and a boolean to check if the value has been set.
-func (o *EasingSampleEasingRequest) GetEasingOk() (*Easing, bool) {
+func (o *EasingSampleEasingRequest) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *EasingSampleEasingRequest) GetEasingOk() (*Easing, bool) {
 }
 
 // SetEasing sets field value
-func (o *EasingSampleEasingRequest) SetEasing(v Easing) {
+func (o *EasingSampleEasingRequest) SetEasing(v OsbEasing) {
 	o.Easing = v
 }
 

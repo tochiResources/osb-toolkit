@@ -14,6 +14,11 @@
 
 import * as runtime from '../../runtime';
 import {
+    type Animation3dConfigureRequest,
+    Animation3dConfigureRequestFromJSON,
+    Animation3dConfigureRequestToJSON,
+} from '../../models/api/storyboard/Animation3dConfigureRequest';
+import {
     type Animation3dInfo,
     Animation3dInfoFromJSON,
     Animation3dInfoToJSON,
@@ -28,11 +33,6 @@ import {
     IntResultFromJSON,
     IntResultToJSON,
 } from '../../models/api/core/IntResult';
-import {
-    type Object3dConfigureRequest,
-    Object3dConfigureRequestFromJSON,
-    Object3dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object3dConfigureRequest';
 import {
     type Object3dRequest,
     Object3dRequestFromJSON,
@@ -82,7 +82,7 @@ export interface ApiAnimation3dAPIConfigureRequest {
     /**
      * 
      */
-    object3dConfigureRequest: Object3dConfigureRequest;
+    animation3dConfigureRequest: Animation3dConfigureRequest;
 }
 
 export interface ApiAnimation3dAPIEndTimeRequest {
@@ -111,13 +111,6 @@ export interface ApiAnimation3dAPILoopDurationRequest {
      * 
      */
     object3dRequest: Object3dRequest;
-}
-
-export interface ApiAnimation3dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object3dConfigureRequest: Object3dConfigureRequest;
 }
 
 export interface ApiAnimation3dAPIStateAtRequest {
@@ -241,10 +234,10 @@ export class Animation3dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiAnimation3dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
+        if (requestParameters['animation3dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling configure().'
+                'animation3dConfigureRequest',
+                'Required parameter "animation3dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -262,7 +255,7 @@ export class Animation3dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
+            body: Animation3dConfigureRequestToJSON(requestParameters['animation3dConfigureRequest']),
         };
     }
 
@@ -281,8 +274,8 @@ export class Animation3dAPI extends runtime.BaseAPI {
      * Configure the 3d animation sprite\'s state and return its information.
      * Configure the 3d animation sprite\'s state and return its information.
      */
-    async configure(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation3dInfo> {
-        const response = await this._configureRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
+    async configure(animation3dConfigureRequest: Animation3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation3dInfo> {
+        const response = await this._configureRaw({ animation3dConfigureRequest: animation3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -479,55 +472,6 @@ export class Animation3dAPI extends runtime.BaseAPI {
      */
     async loopDuration(object3dRequest: Object3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._loopDurationRaw({ object3dRequest: object3dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiAnimation3dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 3d animation sprite\'s initial state and return its information.
-     * Update the 3d animation sprite\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiAnimation3dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Animation3dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Animation3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 3d animation sprite\'s initial state and return its information.
-     * Update the 3d animation sprite\'s initial state and return its information.
-     */
-    async setInitialState(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation3dInfo> {
-        const response = await this._setInitialStateRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 

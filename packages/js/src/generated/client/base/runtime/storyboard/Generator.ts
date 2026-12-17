@@ -11,7 +11,6 @@ import type { Color4 } from '../../../../models/color/Color4';
 import type { ControlPoint as ControlPointModel } from '../../../../models/beatmap/ControlPoint';
 import type { ControlPointsResult } from '../../../../models/api/beatmap/ControlPointsResult';
 import type { DimensionKind } from '../../../../models/scene/DimensionKind';
-import type { Easing } from '../../../../models/easing/Easing';
 import type { FftResult } from '../../../../models/api/audio/FftResult';
 import type { FilesystemContext } from '../../../../models/core/FilesystemContext';
 import type { GeneratorContextInfo } from '../../../../models/storyboard/GeneratorContextInfo';
@@ -25,6 +24,7 @@ import type { LoadBeatmapResult } from '../../../../models/api/beatmap/LoadBeatm
 import type { Mapset } from '../../../../models/timeline/Mapset';
 import type { Node3d as Node3dModel } from '../../../../models/storyboard/Node3d';
 import type { OptionalWorldResult } from '../../../../models/api/scene/OptionalWorldResult';
+import type { OsbEasing } from '../../../../models/easing/OsbEasing';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
@@ -3291,7 +3291,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3303,7 +3303,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3316,7 +3316,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3330,7 +3330,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3345,7 +3345,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3361,7 +3361,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3378,7 +3378,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3394,7 +3394,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(optionsOrTime?: GetFftOptions | number, magnitudes?: number, cutoff?: number | null, easing?: Easing | null, floatingPointValues?: number | null, frequencyCutoff?: number | null, lengthMultiplier?: number | null, path?: string | null, splitChannels?: boolean | null, stretch?: number | null): Promise<FftResult> {
+    async getFft(optionsOrTime?: GetFftOptions | number, magnitudes?: number, cutoff?: number | null, easing?: OsbEasing | null, floatingPointValues?: number | null, frequencyCutoff?: number | null, lengthMultiplier?: number | null, path?: string | null, splitChannels?: boolean | null, stretch?: number | null): Promise<FftResult> {
         const options: GetFftOptions = isGetFftOptions(optionsOrTime)
             ? optionsOrTime
             : ({ time: optionsOrTime, magnitudes: magnitudes, cutoff: cutoff, easing: easing, floatingPointValues: floatingPointValues, frequencyCutoff: frequencyCutoff, lengthMultiplier: lengthMultiplier, path: path, splitChannels: splitChannels, stretch: stretch } as GetFftOptions);

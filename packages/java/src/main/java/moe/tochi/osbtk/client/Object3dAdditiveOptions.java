@@ -1,6 +1,9 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -15,7 +18,7 @@ public final class Object3dAdditiveOptions {
     /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The command end time in milliseconds.
      */
@@ -45,18 +48,8 @@ public final class Object3dAdditiveOptions {
     /**
      * Creates options for `Object3dAdditiveOptions` with positional values.
      */
-    public Object3dAdditiveOptions(Boolean additive) {
-        this.additive = additive;
-        this.easing = null;
-        this.endTime = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Object3dAdditiveOptions` with positional values.
-     */
-    public Object3dAdditiveOptions(Boolean additive, Easing easing) {
-        this.additive = additive;
+    public Object3dAdditiveOptions(EasingValue easing) {
+        this.additive = null;
         this.easing = easing;
         this.endTime = null;
         this.startTime = null;
@@ -65,17 +58,27 @@ public final class Object3dAdditiveOptions {
     /**
      * Creates options for `Object3dAdditiveOptions` with positional values.
      */
-    public Object3dAdditiveOptions(Boolean additive, Easing easing, Double endTime) {
-        this.additive = additive;
+    public Object3dAdditiveOptions(EasingValue easing, Double startTime) {
+        this.additive = null;
+        this.easing = easing;
+        this.endTime = null;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Object3dAdditiveOptions` with positional values.
+     */
+    public Object3dAdditiveOptions(EasingValue easing, Double startTime, Double endTime) {
+        this.additive = null;
         this.easing = easing;
         this.endTime = endTime;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Object3dAdditiveOptions` with positional values.
      */
-    public Object3dAdditiveOptions(Boolean additive, Easing easing, Double endTime, Double startTime) {
+    public Object3dAdditiveOptions(EasingValue easing, Double startTime, Double endTime, Boolean additive) {
         this.additive = additive;
         this.easing = easing;
         this.endTime = endTime;
@@ -96,7 +99,7 @@ public final class Object3dAdditiveOptions {
      */
     public static final class Builder {
         private Boolean additive;
-        private Easing easing;
+        private EasingValue easing;
         private Double endTime;
         private Double startTime;
 
@@ -111,8 +114,32 @@ public final class Object3dAdditiveOptions {
         /**
          * The easing function.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(EasingValue value) {
             this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 

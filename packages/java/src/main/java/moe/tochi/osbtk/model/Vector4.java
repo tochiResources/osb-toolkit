@@ -82,11 +82,11 @@ public class Vector4 {
    * @param y the y value
    * @param z the z value
    */
-  public Vector4(Double w, Double x, Double y, Double z) {
-    this.w = java.util.Objects.requireNonNull(w, "w");
+  public Vector4(Double x, Double y, Double z, Double w) {
     this.x = java.util.Objects.requireNonNull(x, "x");
     this.y = java.util.Objects.requireNonNull(y, "y");
     this.z = java.util.Objects.requireNonNull(z, "z");
+    this.w = java.util.Objects.requireNonNull(w, "w");
   }
 
   public Vector4 w(@javax.annotation.Nonnull Double w) {
@@ -165,6 +165,69 @@ public class Vector4 {
   }
 
 
+
+  public static final Vector4 ZERO = new Vector4(0.0, 0.0, 0.0, 0.0);
+  public static final Vector4 Zero = ZERO;
+  public static final Vector4 ONE = new Vector4(1.0, 1.0, 1.0, 1.0);
+  public static final Vector4 One = ONE;
+  public static final Vector4 UNIT_X = new Vector4(1.0, 0.0, 0.0, 0.0);
+  public static final Vector4 UnitX = UNIT_X;
+  public static final Vector4 UNIT_Y = new Vector4(0.0, 1.0, 0.0, 0.0);
+  public static final Vector4 UnitY = UNIT_Y;
+  public static final Vector4 UNIT_Z = new Vector4(0.0, 0.0, 1.0, 0.0);
+  public static final Vector4 UnitZ = UNIT_Z;
+  public static final Vector4 UNIT_W = new Vector4(0.0, 0.0, 0.0, 1.0);
+  public static final Vector4 UnitW = UNIT_W;
+
+  public Vector4(Double value) { this(value, value, value, value); }
+
+  public static Vector4 zero() { return new Vector4(0.0, 0.0, 0.0, 0.0); }
+  public static Vector4 one() { return new Vector4(1.0, 1.0, 1.0, 1.0); }
+  public static Vector4 fromScalar(double value) { return new Vector4(value, value, value, value); }
+  public double length() { return Math.sqrt(getX() * getX() + getY() * getY() + getZ() * getZ() + getW() * getW()); }
+  public double lengthSquared() { return getX() * getX() + getY() * getY() + getZ() * getZ() + getW() * getW(); }
+  public Vector4 add(Vector4 other) {
+    return new Vector4(getX() + other.getX(), getY() + other.getY(), getZ() + other.getZ(), getW() + other.getW());
+  }
+  public Vector4 subtract(Vector4 other) {
+    return new Vector4(getX() - other.getX(), getY() - other.getY(), getZ() - other.getZ(), getW() - other.getW());
+  }
+  public Vector4 multiply(double factor) {
+    return new Vector4(getX() * factor, getY() * factor, getZ() * factor, getW() * factor);
+  }
+  public Vector4 divide(double factor) {
+    return new Vector4(getX() / factor, getY() / factor, getZ() / factor, getW() / factor);
+  }
+  public double dot(Vector4 other) {
+    return getX() * other.getX() + getY() * other.getY() + getZ() * other.getZ() + getW() * other.getW();
+  }
+  public double distance(Vector4 other) { return subtract(other).length(); }
+  public Vector4 lerp(Vector4 other, double amount) {
+    return new Vector4(
+        getX() + (other.getX() - getX()) * amount,
+        getY() + (other.getY() - getY()) * amount,
+        getZ() + (other.getZ() - getZ()) * amount,
+        getW() + (other.getW() - getW()) * amount);
+  }
+  public Vector4 normalized() {
+    double length = length();
+    return length == 0.0 ? new Vector4(getX(), getY(), getZ(), getW()) : divide(length);
+  }
+  public void normalize() {
+    Vector4 value = normalized();
+    setX(value.getX());
+    setY(value.getY());
+    setZ(value.getZ());
+    setW(value.getW());
+  }
+  public Vector3 xyz() { return new Vector3(getX(), getY(), getZ()); }
+  public static Vector4 add(Vector4 a, Vector4 b) { return a.add(b); }
+  public static Vector4 subtract(Vector4 a, Vector4 b) { return a.subtract(b); }
+  public static Vector4 multiply(Vector4 a, double factor) { return a.multiply(factor); }
+  public static Vector4 divide(Vector4 a, double factor) { return a.divide(factor); }
+  public static double dot(Vector4 a, Vector4 b) { return a.dot(b); }
+  public static Vector4 lerp(Vector4 a, Vector4 b, double amount) { return a.lerp(b, amount); }
+  public static Vector4 normalize(Vector4 a) { return a.normalized(); }
 
   @Override
   public boolean equals(Object o) {

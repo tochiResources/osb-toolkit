@@ -14,13 +14,12 @@ Append an additive-blend parameter command to the 2d node.
 
 ```ts
 additive(): void
-additive(cubicBezier: CubicBezierEasing | null): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): void
-additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): void
+additive(easing: EasingValue): void
+additive(easing: EasingValue, startTime: number): void
+additive(easing: EasingValue, startTime: number, endTime: number): void
+additive(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null): void
+additive(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number): void
+additive(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): void
 additive(options: Node2dParameterCommandOptions): void
 ```
 
@@ -30,13 +29,12 @@ A parameter command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar amount. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `parameter` | `ParameterType | null` | no | The parameter kind. |
 | `start` | `number` | no | The starting scalar amount. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar amount. |
 
 ### `anchor`
 
@@ -44,12 +42,11 @@ Append an anchor command to the 2d node.
 
 ```ts
 anchor(): void
-anchor(cubicBezier: CubicBezierEasing | null): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2): void
-anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2, startTime: number): void
+anchor(easing: EasingValue): void
+anchor(easing: EasingValue, startTime: number): void
+anchor(easing: EasingValue, startTime: number, endTime: number): void
+anchor(easing: EasingValue, startTime: number, endTime: number, start: Vector2): void
+anchor(easing: EasingValue, startTime: number, endTime: number, start: Vector2, end: Vector2): void
 anchor(options: Node2dVectorCommandOptions): void
 ```
 
@@ -59,12 +56,11 @@ A vector command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Vector2` | no | The ending vector value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Vector2` | no | The starting vector value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Vector2` | no | The ending vector value. |
 
 ### `anchorAt`
 
@@ -82,6 +78,58 @@ An active-state query for a 2D object.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `time` | `number` | yes | The sample time in milliseconds. |
+
+### `anchorX`
+
+Append an X-axis anchor command to the 2d node.
+
+```ts
+anchorX(): void
+anchorX(easing: EasingValue): void
+anchorX(easing: EasingValue, startTime: number): void
+anchorX(easing: EasingValue, startTime: number, endTime: number): void
+anchorX(easing: EasingValue, startTime: number, endTime: number, start: number): void
+anchorX(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
+anchorX(options: Node2dScalarCommandOptions): void
+```
+
+**Options — `Node2dScalarCommandOptions`**
+
+A scalar command request for a 2D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `end` | `number` | no | The ending scalar value. |
+
+### `anchorY`
+
+Append a Y-axis anchor command to the 2d node.
+
+```ts
+anchorY(): void
+anchorY(easing: EasingValue): void
+anchorY(easing: EasingValue, startTime: number): void
+anchorY(easing: EasingValue, startTime: number, endTime: number): void
+anchorY(easing: EasingValue, startTime: number, endTime: number, start: number): void
+anchorY(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
+anchorY(options: Node2dScalarCommandOptions): void
+```
+
+**Options — `Node2dScalarCommandOptions`**
+
+A scalar command request for a 2D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `clearAllCommands`
 
@@ -137,14 +185,13 @@ Append a transform command to the 2d node.
 
 ```ts
 command(): void
-command(cubicBezier: CubicBezierEasing | null): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null, start: CommandValue | null): void
-command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null, start: CommandValue | null, startTime: number): void
+command(easing: EasingValue): void
+command(easing: EasingValue, startTime: number): void
+command(easing: EasingValue, startTime: number, endTime: number): void
+command(easing: EasingValue, startTime: number, endTime: number, start: CommandValue | null): void
+command(easing: EasingValue, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null): void
+command(easing: EasingValue, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): void
+command(easing: EasingValue, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null, kind: StoryboardCommandKind): void
 command(options: Node2dCommandOptions): void
 ```
 
@@ -154,14 +201,13 @@ A 2D node command request (also used by scene-embedded nodes).
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `CommandValue | null` | no | The command's end value payload. |
-| `endTime` | `number` | no | The command end time in milliseconds. |
-| `kind` | `StoryboardCommandKind` | no | The command kind. |
-| `parameter` | `ParameterType | null` | no | The parameter kind for a parameter command. |
-| `start` | `CommandValue | null` | no | The command's start value payload. |
+| `easing` | `EasingValue` | no | The easing function. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `CommandValue | null` | no | The command's start value payload. |
+| `end` | `CommandValue | null` | no | The command's end value payload. |
+| `parameter` | `ParameterType | null` | no | The parameter kind for a parameter command. |
+| `kind` | `StoryboardCommandKind` | no | The command kind. |
 
 ### `commandStats`
 
@@ -185,69 +231,47 @@ Configure the 2d node's state and flags and return its information.
 
 ```ts
 configure(): Node2dInfo
-configure(additive: boolean | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[]): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[]): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null): Node2dInfo
-configure(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null, vertices: Vector2[]): Node2dInfo
-configure(options: Object2dConfigureOptions): Node2dInfo
+configure(anchor: Vector2 | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, origin: OsbOrigin | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null): Node2dInfo
+configure(anchor: Vector2 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Node2dInfo
+configure(options: Node2dConfigureOptions): Node2dInfo
 ```
 
-**Options — `Object2dConfigureOptions`**
+**Options — `Node2dConfigureOptions`**
 
-Update a 2D object's initial state and flags.
+Update a 2D node's state and flags.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `additive` | `boolean | null` | no | Whether the sprite starts additive. |
 | `anchor` | `Vector2 | null` | no | The initial anchor offset. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `color` | `Color4 | null` | no | The initial tint color. |
 | `commandSplitThreshold` | `number | null` | no | The command split threshold for `.osb` export. |
 | `dofDisabled` | `boolean | null` | no | Whether depth-of-field processing is disabled. |
 | `dofLevel` | `number | null` | no | The active depth-of-field level. |
-| `end` | `Channel2d | null` | no | The line end channel. |
 | `exclude` | `boolean | null` | no | Whether the object is excluded from output. |
-| `faces` | `MeshFace[]` | no | The mesh faces. |
 | `flipH` | `boolean | null` | no | Whether the object starts horizontally flipped. |
 | `flipV` | `boolean | null` | no | Whether the object starts vertically flipped. |
 | `layer` | `OsbLayer | null` | no | The osu! layer assignment. |
 | `lodDisabled` | `boolean | null` | no | Whether level-of-detail processing is disabled. |
 | `lodLevel` | `number | null` | no | The active level-of-detail level. |
-| `materials` | `unknown` | no | Material name to sprite path. |
 | `name` | `string | null` | no | A label for debugging. |
 | `opacity` | `number | null` | no | The initial opacity in `0..=1`. |
 | `origin` | `OsbOrigin | null` | no | The sprite anchor origin. |
-| `points` | `Channel2d[]` | no | The triangle point channels. |
 | `position` | `Vector2 | null` | no | The initial position. |
 | `rotation` | `number | null` | no | The initial rotation in radians. |
 | `scale` | `Vector2 | null` | no | The initial scale. |
-| `start` | `Channel2d | null` | no | The line start channel. |
-| `texturePath` | `string | null` | no | The texture path. |
-| `thickness` | `Channel2d | null` | no | The line thickness channel. |
-| `vertices` | `Vector2[]` | no | The mesh vertices. |
 
 ### `endGroup`
 
@@ -263,13 +287,12 @@ Append a horizontal-flip parameter command to the 2d node.
 
 ```ts
 flipH(): void
-flipH(cubicBezier: CubicBezierEasing | null): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): void
-flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): void
+flipH(easing: EasingValue): void
+flipH(easing: EasingValue, startTime: number): void
+flipH(easing: EasingValue, startTime: number, endTime: number): void
+flipH(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null): void
+flipH(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number): void
+flipH(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): void
 flipH(options: Node2dParameterCommandOptions): void
 ```
 
@@ -279,13 +302,12 @@ A parameter command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar amount. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `parameter` | `ParameterType | null` | no | The parameter kind. |
 | `start` | `number` | no | The starting scalar amount. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar amount. |
 
 ### `flipV`
 
@@ -293,13 +315,12 @@ Append a vertical-flip parameter command to the 2d node.
 
 ```ts
 flipV(): void
-flipV(cubicBezier: CubicBezierEasing | null): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): void
-flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): void
+flipV(easing: EasingValue): void
+flipV(easing: EasingValue, startTime: number): void
+flipV(easing: EasingValue, startTime: number, endTime: number): void
+flipV(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null): void
+flipV(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number): void
+flipV(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): void
 flipV(options: Node2dParameterCommandOptions): void
 ```
 
@@ -309,13 +330,12 @@ A parameter command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar amount. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `parameter` | `ParameterType | null` | no | The parameter kind. |
 | `start` | `number` | no | The starting scalar amount. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar amount. |
 
 ### `inScreenBounds`
 
@@ -353,12 +373,11 @@ Append a move command to the 2d node.
 
 ```ts
 move(): void
-move(cubicBezier: CubicBezierEasing | null): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2): void
-move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2, startTime: number): void
+move(easing: EasingValue): void
+move(easing: EasingValue, startTime: number): void
+move(easing: EasingValue, startTime: number, endTime: number): void
+move(easing: EasingValue, startTime: number, endTime: number, start: Vector2): void
+move(easing: EasingValue, startTime: number, endTime: number, start: Vector2, end: Vector2): void
 move(options: Node2dVectorCommandOptions): void
 ```
 
@@ -368,12 +387,11 @@ A vector command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Vector2` | no | The ending vector value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Vector2` | no | The starting vector value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Vector2` | no | The ending vector value. |
 
 ### `moveX`
 
@@ -381,12 +399,11 @@ Append a horizontal move command to the 2d node.
 
 ```ts
 moveX(): void
-moveX(cubicBezier: CubicBezierEasing | null): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+moveX(easing: EasingValue): void
+moveX(easing: EasingValue, startTime: number): void
+moveX(easing: EasingValue, startTime: number, endTime: number): void
+moveX(easing: EasingValue, startTime: number, endTime: number, start: number): void
+moveX(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 moveX(options: Node2dScalarCommandOptions): void
 ```
 
@@ -396,12 +413,11 @@ A scalar command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `moveY`
 
@@ -409,12 +425,11 @@ Append a vertical move command to the 2d node.
 
 ```ts
 moveY(): void
-moveY(cubicBezier: CubicBezierEasing | null): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+moveY(easing: EasingValue): void
+moveY(easing: EasingValue, startTime: number): void
+moveY(easing: EasingValue, startTime: number, endTime: number): void
+moveY(easing: EasingValue, startTime: number, endTime: number, start: number): void
+moveY(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 moveY(options: Node2dScalarCommandOptions): void
 ```
 
@@ -424,12 +439,11 @@ A scalar command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `orientation`
 
@@ -437,13 +451,12 @@ Append a quaternion orientation command to the 2d node.
 
 ```ts
 orientation(): void
-orientation(cubicBezier: CubicBezierEasing | null): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[]): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[], start: Vector4): void
-orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[], start: Vector4, startTime: number): void
+orientation(easing: EasingValue): void
+orientation(easing: EasingValue, startTime: number): void
+orientation(easing: EasingValue, startTime: number, endTime: number): void
+orientation(easing: EasingValue, startTime: number, endTime: number, start: Vector4): void
+orientation(easing: EasingValue, startTime: number, endTime: number, start: Vector4, end: Vector4): void
+orientation(easing: EasingValue, startTime: number, endTime: number, start: Vector4, end: Vector4, lockedAxes: ChannelAxis[]): void
 orientation(options: Node2dOrientationOptions): void
 ```
 
@@ -453,13 +466,29 @@ An orientation command request for a 2D node using quaternion interpolation.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Vector4` | no | The ending orientation quaternion. |
-| `endTime` | `number` | no | The command end time in milliseconds. |
-| `lockedAxes` | `ChannelAxis[]` | no | The axes locked during quaternion interpolation. |
-| `start` | `Vector4` | no | The starting orientation quaternion. |
+| `easing` | `EasingValue` | no | The easing function. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `Vector4` | no | The starting orientation quaternion. |
+| `end` | `Vector4` | no | The ending orientation quaternion. |
+| `lockedAxes` | `ChannelAxis[]` | no | The axes locked during quaternion interpolation. |
+
+### `orientationAt`
+
+Sample the 2d node's orientation quaternion at a time.
+
+```ts
+orientationAt(time: number): Vector4
+orientationAt(options: Object2dTimeOptions): Vector4
+```
+
+**Options — `Object2dTimeOptions`**
+
+An active-state query for a 2D object.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
 
 ### `parameter`
 
@@ -467,13 +496,12 @@ Append a parameter command to the 2d node.
 
 ```ts
 parameter(): void
-parameter(cubicBezier: CubicBezierEasing | null): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): void
-parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): void
+parameter(easing: EasingValue): void
+parameter(easing: EasingValue, startTime: number): void
+parameter(easing: EasingValue, startTime: number, endTime: number): void
+parameter(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null): void
+parameter(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number): void
+parameter(easing: EasingValue, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): void
 parameter(options: Node2dParameterCommandOptions): void
 ```
 
@@ -483,13 +511,12 @@ A parameter command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar amount. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `parameter` | `ParameterType | null` | no | The parameter kind. |
 | `start` | `number` | no | The starting scalar amount. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar amount. |
 
 ### `positionAt`
 
@@ -514,12 +541,11 @@ Append a rotation command to the 2d node.
 
 ```ts
 rotate(): void
-rotate(cubicBezier: CubicBezierEasing | null): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+rotate(easing: EasingValue): void
+rotate(easing: EasingValue, startTime: number): void
+rotate(easing: EasingValue, startTime: number, endTime: number): void
+rotate(easing: EasingValue, startTime: number, endTime: number, start: number): void
+rotate(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 rotate(options: Node2dScalarCommandOptions): void
 ```
 
@@ -529,12 +555,63 @@ A scalar command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
+| `end` | `number` | no | The ending scalar value. |
+
+### `rotateX`
+
+Append an X-axis rotation command to the 2d node.
+
+```ts
+rotateX(): void
+rotateX(easing: EasingValue): void
+rotateX(easing: EasingValue, startTime: number): void
+rotateX(easing: EasingValue, startTime: number, endTime: number): void
+rotateX(easing: EasingValue, startTime: number, endTime: number, start: number): void
+rotateX(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
+rotateX(options: Node2dScalarCommandOptions): void
+```
+
+**Options — `Node2dScalarCommandOptions`**
+
+A scalar command request for a 2D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `easing` | `EasingValue` | no | The easing function. |
 | `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `end` | `number` | no | The ending scalar value. |
+
+### `rotateY`
+
+Append a Y-axis rotation command to the 2d node.
+
+```ts
+rotateY(): void
+rotateY(easing: EasingValue): void
+rotateY(easing: EasingValue, startTime: number): void
+rotateY(easing: EasingValue, startTime: number, endTime: number): void
+rotateY(easing: EasingValue, startTime: number, endTime: number, start: number): void
+rotateY(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
+rotateY(options: Node2dScalarCommandOptions): void
+```
+
+**Options — `Node2dScalarCommandOptions`**
+
+A scalar command request for a 2D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `rotationAt`
 
@@ -559,12 +636,11 @@ Append a uniform scale command to the 2d node.
 
 ```ts
 scale(): void
-scale(cubicBezier: CubicBezierEasing | null): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): void
-scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): void
+scale(easing: EasingValue): void
+scale(easing: EasingValue, startTime: number): void
+scale(easing: EasingValue, startTime: number, endTime: number): void
+scale(easing: EasingValue, startTime: number, endTime: number, start: number): void
+scale(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
 scale(options: Node2dScalarCommandOptions): void
 ```
 
@@ -574,12 +650,11 @@ A scalar command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `number` | no | The ending scalar value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `number` | no | The starting scalar value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `scaleAt`
 
@@ -604,12 +679,11 @@ Append a per-axis scale command to the 2d node.
 
 ```ts
 scaleVec(): void
-scaleVec(cubicBezier: CubicBezierEasing | null): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2): void
-scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2, startTime: number): void
+scaleVec(easing: EasingValue): void
+scaleVec(easing: EasingValue, startTime: number): void
+scaleVec(easing: EasingValue, startTime: number, endTime: number): void
+scaleVec(easing: EasingValue, startTime: number, endTime: number, start: Vector2): void
+scaleVec(easing: EasingValue, startTime: number, endTime: number, start: Vector2, end: Vector2): void
 scaleVec(options: Node2dVectorCommandOptions): void
 ```
 
@@ -619,82 +693,63 @@ A vector command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `cubicBezier` | `CubicBezierEasing | null` | no | An optional cubic-bezier easing. |
-| `easing` | `Easing` | no | The easing function. |
-| `end` | `Vector2` | no | The ending vector value. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
 | `endTime` | `number` | no | The command end time in milliseconds. |
 | `start` | `Vector2` | no | The starting vector value. |
-| `startTime` | `number` | no | The command start time in milliseconds. |
+| `end` | `Vector2` | no | The ending vector value. |
 
-### `setInitialState`
+### `scaleX`
 
-Update the 2d node's initial state and return its information.
+Append an X-axis scale command to the 2d node.
 
 ```ts
-setInitialState(): Node2dInfo
-setInitialState(additive: boolean | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[]): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[]): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null): Node2dInfo
-setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null, vertices: Vector2[]): Node2dInfo
-setInitialState(options: Object2dConfigureOptions): Node2dInfo
+scaleX(): void
+scaleX(easing: EasingValue): void
+scaleX(easing: EasingValue, startTime: number): void
+scaleX(easing: EasingValue, startTime: number, endTime: number): void
+scaleX(easing: EasingValue, startTime: number, endTime: number, start: number): void
+scaleX(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
+scaleX(options: Node2dScalarCommandOptions): void
 ```
 
-**Options — `Object2dConfigureOptions`**
+**Options — `Node2dScalarCommandOptions`**
 
-Update a 2D object's initial state and flags.
+A scalar command request for a 2D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `additive` | `boolean | null` | no | Whether the sprite starts additive. |
-| `anchor` | `Vector2 | null` | no | The initial anchor offset. |
-| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `color` | `Color4 | null` | no | The initial tint color. |
-| `commandSplitThreshold` | `number | null` | no | The command split threshold for `.osb` export. |
-| `dofDisabled` | `boolean | null` | no | Whether depth-of-field processing is disabled. |
-| `dofLevel` | `number | null` | no | The active depth-of-field level. |
-| `end` | `Channel2d | null` | no | The line end channel. |
-| `exclude` | `boolean | null` | no | Whether the object is excluded from output. |
-| `faces` | `MeshFace[]` | no | The mesh faces. |
-| `flipH` | `boolean | null` | no | Whether the object starts horizontally flipped. |
-| `flipV` | `boolean | null` | no | Whether the object starts vertically flipped. |
-| `layer` | `OsbLayer | null` | no | The osu! layer assignment. |
-| `lodDisabled` | `boolean | null` | no | Whether level-of-detail processing is disabled. |
-| `lodLevel` | `number | null` | no | The active level-of-detail level. |
-| `materials` | `unknown` | no | Material name to sprite path. |
-| `name` | `string | null` | no | A label for debugging. |
-| `opacity` | `number | null` | no | The initial opacity in `0..=1`. |
-| `origin` | `OsbOrigin | null` | no | The sprite anchor origin. |
-| `points` | `Channel2d[]` | no | The triangle point channels. |
-| `position` | `Vector2 | null` | no | The initial position. |
-| `rotation` | `number | null` | no | The initial rotation in radians. |
-| `scale` | `Vector2 | null` | no | The initial scale. |
-| `start` | `Channel2d | null` | no | The line start channel. |
-| `texturePath` | `string | null` | no | The texture path. |
-| `thickness` | `Channel2d | null` | no | The line thickness channel. |
-| `vertices` | `Vector2[]` | no | The mesh vertices. |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `end` | `number` | no | The ending scalar value. |
+
+### `scaleY`
+
+Append a Y-axis scale command to the 2d node.
+
+```ts
+scaleY(): void
+scaleY(easing: EasingValue): void
+scaleY(easing: EasingValue, startTime: number): void
+scaleY(easing: EasingValue, startTime: number, endTime: number): void
+scaleY(easing: EasingValue, startTime: number, endTime: number, start: number): void
+scaleY(easing: EasingValue, startTime: number, endTime: number, start: number, end: number): void
+scaleY(options: Node2dScalarCommandOptions): void
+```
+
+**Options — `Node2dScalarCommandOptions`**
+
+A scalar command request for a 2D node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `easing` | `EasingValue` | no | The easing function. |
+| `startTime` | `number` | no | The command start time in milliseconds. |
+| `endTime` | `number` | no | The command end time in milliseconds. |
+| `start` | `number` | no | The starting scalar value. |
+| `end` | `number` | no | The ending scalar value. |
 
 ### `setName`
 

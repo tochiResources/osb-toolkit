@@ -29,7 +29,7 @@ pub struct GetFftRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub easing: Option<Option<models::Easing>>,
+    pub easing: Option<Option<models::OsbEasing>>,
     /// Number of raw FFT floating-point values (default 1024).
     #[serde(
         rename = "floatingPointValues",

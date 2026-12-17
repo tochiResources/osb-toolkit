@@ -14,30 +14,6 @@ use serde::{Deserialize, Serialize};
 /// Object3dConfigureRequest : Update a 3D object's initial state and flags.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Object3dConfigureRequest {
-    /// Whether the object starts additive.
-    #[serde(
-        rename = "additive",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub additive: Option<Option<bool>>,
-    /// The texture size used for scale conversion.
-    #[serde(
-        rename = "bitmapSize",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub bitmap_size: Option<Option<Vec<f64>>>,
-    /// The initial tint color.
-    #[serde(
-        rename = "color",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub color: Option<Option<Box<models::Color4>>>,
     /// The command split threshold for `.osb` export.
     #[serde(
         rename = "commandSplitThreshold",
@@ -46,14 +22,6 @@ pub struct Object3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub command_split_threshold: Option<Option<f64>>,
-    /// The object dimensions.
-    #[serde(
-        rename = "dimensions",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub dimensions: Option<Option<Box<models::Vector3>>>,
     /// Whether depth-of-field processing is disabled.
     #[serde(
         rename = "dofDisabled",
@@ -70,9 +38,6 @@ pub struct Object3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub dof_level: Option<Option<i32>>,
-    /// The line end keyframes.
-    #[serde(rename = "end", skip_serializing_if = "Option::is_none")]
-    pub end: Option<Vec<models::Keyframe3>>,
     /// Whether the object is excluded from output.
     #[serde(
         rename = "exclude",
@@ -81,9 +46,6 @@ pub struct Object3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub exclude: Option<Option<bool>>,
-    /// The mesh faces.
-    #[serde(rename = "faces", skip_serializing_if = "Option::is_none")]
-    pub faces: Option<Vec<models::MeshFace>>,
     /// The osu! layer assignment.
     #[serde(
         rename = "layer",
@@ -108,9 +70,6 @@ pub struct Object3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub lod_level: Option<Option<i32>>,
-    /// Material name to sprite path.
-    #[serde(rename = "materials", skip_serializing_if = "Option::is_none")]
-    pub materials: Option<std::collections::HashMap<String, String>>,
     /// A label for debugging.
     #[serde(
         rename = "name",
@@ -127,152 +86,21 @@ pub struct Object3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub object: Option<Option<Box<models::Object3d>>>,
-    /// The initial opacity in `0..=1`.
-    #[serde(
-        rename = "opacity",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub opacity: Option<Option<f64>>,
-    /// The orientation quaternion.
-    #[serde(
-        rename = "orientation",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub orientation: Option<Option<Box<models::Vector4>>>,
-    /// The sprite anchor origin id (`0..8`).
-    #[serde(
-        rename = "origin",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub origin: Option<Option<i32>>,
-    /// The local pivot.
-    #[serde(
-        rename = "pivot",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub pivot: Option<Option<Box<models::Vector3>>>,
-    /// The triangle point channels.
-    #[serde(rename = "points", skip_serializing_if = "Option::is_none")]
-    pub points: Option<Vec<Vec<models::Keyframe3>>>,
-    /// The initial position.
-    #[serde(
-        rename = "position",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub position: Option<Option<Box<models::Vector3>>>,
-    /// The initial rotation.
-    #[serde(
-        rename = "rotation",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub rotation: Option<Option<Box<models::Vector3>>>,
-    /// The independent X rotation.
-    #[serde(
-        rename = "rotationX",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub rotation_x: Option<Option<f64>>,
-    /// The independent Y rotation.
-    #[serde(
-        rename = "rotationY",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub rotation_y: Option<Option<f64>>,
-    /// The independent Z rotation.
-    #[serde(
-        rename = "rotationZ",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub rotation_z: Option<Option<f64>>,
-    /// The initial scale.
-    #[serde(
-        rename = "scale",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub scale: Option<Option<Box<models::Vector3>>>,
-    /// The line start keyframes.
-    #[serde(rename = "start", skip_serializing_if = "Option::is_none")]
-    pub start: Option<Vec<models::Keyframe3>>,
-    /// The texture path.
-    #[serde(
-        rename = "texturePath",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub texture_path: Option<Option<String>>,
-    /// The line thickness keyframes.
-    #[serde(rename = "thickness", skip_serializing_if = "Option::is_none")]
-    pub thickness: Option<Vec<models::Keyframe1>>,
-    /// The mesh vertices.
-    #[serde(rename = "vertices", skip_serializing_if = "Option::is_none")]
-    pub vertices: Option<Vec<models::Vector3>>,
-    /// The painter's-algorithm depth.
-    #[serde(
-        rename = "zDepth",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub z_depth: Option<Option<f64>>,
 }
 
 impl Object3dConfigureRequest {
     /// Update a 3D object's initial state and flags.
     pub fn new() -> Object3dConfigureRequest {
         Object3dConfigureRequest {
-            additive: None,
-            bitmap_size: None,
-            color: None,
             command_split_threshold: None,
-            dimensions: None,
             dof_disabled: None,
             dof_level: None,
-            end: None,
             exclude: None,
-            faces: None,
             layer: None,
             lod_disabled: None,
             lod_level: None,
-            materials: None,
             name: None,
             object: None,
-            opacity: None,
-            orientation: None,
-            origin: None,
-            pivot: None,
-            points: None,
-            position: None,
-            rotation: None,
-            rotation_x: None,
-            rotation_y: None,
-            rotation_z: None,
-            scale: None,
-            start: None,
-            texture_path: None,
-            thickness: None,
-            vertices: None,
-            z_depth: None,
         }
     }
 }

@@ -22,11 +22,11 @@ var _ MappedNullable = &EasingBlendEasingRequest{}
 // EasingBlendEasingRequest Blend the outputs of two easing functions by an amount in 0..1.
 type EasingBlendEasingRequest struct {
 	// The first easing.
-	A Easing `json:"a"`
+	A OsbEasing `json:"a"`
 	// The blend amount (default `0.5`).
 	Amount NullableFloat64 `json:"amount,omitempty"`
 	// The second easing.
-	B Easing `json:"b"`
+	B OsbEasing `json:"b"`
 	// The normalized time.
 	T float64 `json:"t"`
 }
@@ -37,7 +37,7 @@ type _EasingBlendEasingRequest EasingBlendEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingBlendEasingRequest(a Easing, b Easing, t float64) *EasingBlendEasingRequest {
+func NewEasingBlendEasingRequest(a OsbEasing, b OsbEasing, t float64) *EasingBlendEasingRequest {
 	this := EasingBlendEasingRequest{}
 	this.A = a
 	this.B = b
@@ -54,9 +54,9 @@ func NewEasingBlendEasingRequestWithDefaults() *EasingBlendEasingRequest {
 }
 
 // GetA returns the A field value
-func (o *EasingBlendEasingRequest) GetA() Easing {
+func (o *EasingBlendEasingRequest) GetA() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -65,7 +65,7 @@ func (o *EasingBlendEasingRequest) GetA() Easing {
 
 // GetAOk returns a tuple with the A field value
 // and a boolean to check if the value has been set.
-func (o *EasingBlendEasingRequest) GetAOk() (*Easing, bool) {
+func (o *EasingBlendEasingRequest) GetAOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -73,7 +73,7 @@ func (o *EasingBlendEasingRequest) GetAOk() (*Easing, bool) {
 }
 
 // SetA sets field value
-func (o *EasingBlendEasingRequest) SetA(v Easing) {
+func (o *EasingBlendEasingRequest) SetA(v OsbEasing) {
 	o.A = v
 }
 
@@ -121,9 +121,9 @@ func (o *EasingBlendEasingRequest) UnsetAmount() {
 }
 
 // GetB returns the B field value
-func (o *EasingBlendEasingRequest) GetB() Easing {
+func (o *EasingBlendEasingRequest) GetB() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -132,7 +132,7 @@ func (o *EasingBlendEasingRequest) GetB() Easing {
 
 // GetBOk returns a tuple with the B field value
 // and a boolean to check if the value has been set.
-func (o *EasingBlendEasingRequest) GetBOk() (*Easing, bool) {
+func (o *EasingBlendEasingRequest) GetBOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -140,7 +140,7 @@ func (o *EasingBlendEasingRequest) GetBOk() (*Easing, bool) {
 }
 
 // SetB sets field value
-func (o *EasingBlendEasingRequest) SetB(v Easing) {
+func (o *EasingBlendEasingRequest) SetB(v OsbEasing) {
 	o.B = v
 }
 

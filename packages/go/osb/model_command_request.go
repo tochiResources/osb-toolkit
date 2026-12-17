@@ -21,10 +21,8 @@ var _ MappedNullable = &CommandRequest{}
 
 // CommandRequest A sprite command with typed endpoint values.
 type CommandRequest struct {
-	// An optional CSS-style cubic-bezier custom easing.
-	CubicBezier NullableCubicBezierEasing `json:"cubicBezier,omitempty"`
-	// The easing function.
-	Easing Easing `json:"easing"`
+	// The easing function or custom cubic-bezier curve.
+	Easing *EasingValue `json:"easing,omitempty"`
 	// The typed end value (scalar, point, color or parameter).
 	End NullableCommandValue `json:"end,omitempty"`
 	// The command end time in milliseconds.
@@ -49,9 +47,8 @@ type _CommandRequest CommandRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCommandRequest(easing Easing, endTime float64, kind CommandRequestKind, layer int32, sprite int32, startTime float64) *CommandRequest {
+func NewCommandRequest(endTime float64, kind CommandRequestKind, layer int32, sprite int32, startTime float64) *CommandRequest {
 	this := CommandRequest{}
-	this.Easing = easing
 	this.EndTime = endTime
 	this.Kind = kind
 	this.Layer = layer
@@ -68,71 +65,36 @@ func NewCommandRequestWithDefaults() *CommandRequest {
 	return &this
 }
 
-// GetCubicBezier returns the CubicBezier field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CommandRequest) GetCubicBezier() CubicBezierEasing {
-	if o == nil || IsNil(o.CubicBezier.Get()) {
-		var ret CubicBezierEasing
+// GetEasing returns the Easing field value if set, zero value otherwise.
+func (o *CommandRequest) GetEasing() EasingValue {
+	if o == nil || IsNil(o.Easing) {
+		var ret EasingValue
 		return ret
 	}
-	return *o.CubicBezier.Get()
+	return *o.Easing
 }
 
-// GetCubicBezierOk returns a tuple with the CubicBezier field value if set, nil otherwise
+// GetEasingOk returns a tuple with the Easing field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CommandRequest) GetCubicBezierOk() (*CubicBezierEasing, bool) {
-	if o == nil {
+func (o *CommandRequest) GetEasingOk() (*EasingValue, bool) {
+	if o == nil || IsNil(o.Easing) {
 		return nil, false
 	}
-	return o.CubicBezier.Get(), o.CubicBezier.IsSet()
+	return o.Easing, true
 }
 
-// HasCubicBezier returns a boolean if a field has been set.
-func (o *CommandRequest) HasCubicBezier() bool {
-	if o != nil && o.CubicBezier.IsSet() {
+// HasEasing returns a boolean if a field has been set.
+func (o *CommandRequest) HasEasing() bool {
+	if o != nil && !IsNil(o.Easing) {
 		return true
 	}
 
 	return false
 }
 
-// SetCubicBezier gets a reference to the given NullableCubicBezierEasing and assigns it to the CubicBezier field.
-func (o *CommandRequest) SetCubicBezier(v CubicBezierEasing) {
-	o.CubicBezier.Set(&v)
-}
-
-// SetCubicBezierNil sets the value for CubicBezier to be an explicit nil
-func (o *CommandRequest) SetCubicBezierNil() {
-	o.CubicBezier.Set(nil)
-}
-
-// UnsetCubicBezier ensures that no value is present for CubicBezier, not even an explicit nil
-func (o *CommandRequest) UnsetCubicBezier() {
-	o.CubicBezier.Unset()
-}
-
-// GetEasing returns the Easing field value
-func (o *CommandRequest) GetEasing() Easing {
-	if o == nil {
-		var ret Easing
-		return ret
-	}
-
-	return o.Easing
-}
-
-// GetEasingOk returns a tuple with the Easing field value
-// and a boolean to check if the value has been set.
-func (o *CommandRequest) GetEasingOk() (*Easing, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Easing, true
-}
-
-// SetEasing sets field value
-func (o *CommandRequest) SetEasing(v Easing) {
-	o.Easing = v
+// SetEasing gets a reference to the given EasingValue and assigns it to the Easing field.
+func (o *CommandRequest) SetEasing(v EasingValue) {
+	o.Easing = &v
 }
 
 // GetEnd returns the End field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -394,10 +356,9 @@ func (o CommandRequest) MarshalJSON() ([]byte, error) {
 
 func (o CommandRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.CubicBezier.IsSet() {
-		toSerialize["cubicBezier"] = o.CubicBezier.Get()
+	if !IsNil(o.Easing) {
+		toSerialize["easing"] = o.Easing
 	}
-	toSerialize["easing"] = o.Easing
 	if o.End.IsSet() {
 		toSerialize["end"] = o.End.Get()
 	}
@@ -420,7 +381,6 @@ func (o *CommandRequest) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"easing",
 		"endTime",
 		"kind",
 		"layer",

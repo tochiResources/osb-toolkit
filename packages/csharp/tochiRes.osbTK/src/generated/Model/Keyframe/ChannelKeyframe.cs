@@ -40,7 +40,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The easing applied from this keyframe to the next.</value>
         [DataMember(Name = "easing", EmitDefaultValue = true)]
-        public Easing? Easing { get; set; }
+        public OsbEasing? Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ChannelKeyframe" /> class.
         /// </summary>
@@ -52,7 +52,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="easing">The easing applied from this keyframe to the next..</param>
         /// <param name="time">The keyframe time in milliseconds. (required).</param>
         /// <param name="value">The value components (&#x60;[x, y]&#x60;, &#x60;[x, y, z]&#x60;, a color, ...). (required).</param>
-        public ChannelKeyframe(Easing? easing = default, double time = default, List<double> value = default)
+        public ChannelKeyframe(OsbEasing? easing = default, double time = default, List<double> value = default)
         {
             this.Time = time;
             // to ensure "value" is required (not null)

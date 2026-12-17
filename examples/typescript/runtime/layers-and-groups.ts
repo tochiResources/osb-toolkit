@@ -3,7 +3,7 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/layers-and-groups.ts
 
-import { Easing, OsbLoopType, OsbLayer, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
+import { OsbEasing, OsbLoopType, OsbLayer, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   await createStoryboard({ width: 640, height: 480 }, async generator => {
@@ -21,7 +21,7 @@ async function main(): Promise<void> {
       origin: OsbOrigin.Centre,
       position: { x: 100, y: 100 },
     });
-    await animation.fade(Easing.None, 0, 1000, 0, 1);
+    await animation.fade(OsbEasing.None, 0, 1000, 0, 1);
     const animationInfo = await animation.info();
     await foreground.createSample('audio/hit.wav', 500, 80);
 

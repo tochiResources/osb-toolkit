@@ -3,13 +3,9 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../../br
 import { Node2dAPI } from '../../../../api/storyboard/Node2dAPI';
 import { Object2d as Object2dBase } from './Object2d';
 import type { Box2 } from '../../../../models/core/Box2';
-import type { Channel2d } from '../../../../models/keyframe/Channel2d';
 import type { ChannelAxis } from '../../../../models/keyframe/ChannelAxis';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { CommandValue } from '../../../../models/command/CommandValue';
-import type { CubicBezierEasing } from '../../../../models/easing/CubicBezierEasing';
-import type { Easing } from '../../../../models/easing/Easing';
-import type { MeshFace } from '../../../../models/storyboard/MeshFace';
+import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { Node2d as Node2dModel } from '../../../../models/storyboard/Node2d';
 import type { Node2dInfo } from '../../../../models/storyboard/Node2dInfo';
 import type { Node2dState } from '../../../../models/storyboard/Node2dState';
@@ -23,8 +19,10 @@ import type { StoryboardCommandKind } from '../../../../models/command/Storyboar
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Vector4 } from '../../../../models/core/Vector4';
-import type { Node2dBoundsOptions, Node2dClearOptions, Node2dCommandOptions, Node2dLoopOptions, Node2dNameOptions, Node2dOrientationOptions, Node2dParameterCommandOptions, Node2dScalarCommandOptions, Node2dTriggerOptions, Node2dVectorCommandOptions, Object2dConfigureOptions, Object2dStateOptions } from '../../../options';
-import { isNode2dBoundsOptions, isNode2dClearOptions, isNode2dCommandOptions, isNode2dLoopOptions, isNode2dNameOptions, isNode2dOrientationOptions, isNode2dParameterCommandOptions, isNode2dScalarCommandOptions, isNode2dTriggerOptions, isNode2dVectorCommandOptions, isObject2dConfigureOptions, isObject2dStateOptions } from '../../../options';
+import type { Node2dBoundsOptions, Node2dClearOptions, Node2dCommandOptions, Node2dConfigureOptions, Node2dLoopOptions, Node2dNameOptions, Node2dOrientationOptions, Node2dParameterCommandOptions, Node2dScalarCommandOptions, Node2dTriggerOptions, Node2dVectorCommandOptions, Object2dStateOptions, Object2dTimeOptions } from '../../../options';
+import { isNode2dBoundsOptions, isNode2dClearOptions, isNode2dCommandOptions, isNode2dConfigureOptions, isNode2dLoopOptions, isNode2dNameOptions, isNode2dOrientationOptions, isNode2dParameterCommandOptions, isNode2dScalarCommandOptions, isNode2dTriggerOptions, isNode2dVectorCommandOptions, isObject2dStateOptions, isObject2dTimeOptions } from '../../../options';
+import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Node2d` base client.
@@ -64,80 +62,66 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append an additive-blend parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append an additive-blend parameter command to the 2d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append an additive-blend parameter command to the 2d node.
      */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async additive(easing: CommandEasing): Promise<void>;
     /**
      * Append an additive-blend parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append an additive-blend parameter command to the 2d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append an additive-blend parameter command to the 2d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append an additive-blend parameter command to the 2d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append an additive-blend parameter command to the 2d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append an additive-blend parameter command to the 2d node.
      */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): Promise<void>;
+    async additive(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an additive-blend parameter command to the 2d node.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     *
+     * @returns Append an additive-blend parameter command to the 2d node.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     *
+     * @returns Append an additive-blend parameter command to the 2d node.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
+    /**
+     * Append an additive-blend parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     *
+     * @returns Append an additive-blend parameter command to the 2d node.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append an additive-blend parameter command to the 2d node.
      *
@@ -153,11 +137,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append an additive-blend parameter command to the 2d node.
      */
-    async additive(optionsOrCubicBezier?: Node2dParameterCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, parameter?: ParameterType | null, start?: number, startTime?: number): Promise<void> {
-        const options: Node2dParameterCommandOptions = isNode2dParameterCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, parameter: parameter, start: start, startTime: startTime } as Node2dParameterCommandOptions);
-        await new Node2dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node2dAPI['additive']>[0]);
+    async additive(optionsOrEasing?: Node2dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
+        const options: Node2dParameterCommandOptions = isNode2dParameterCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node2dParameterCommandOptions);
+        await new Node2dAPI(this.configuration).additive({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['additive']>[0]), object: this.value } as Parameters<Node2dAPI['additive']>[0]);
     }
 
     /**
@@ -169,66 +153,53 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append an anchor command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append an anchor command to the 2d node.
-     */
-    async anchor(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append an anchor command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append an anchor command to the 2d node.
      */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async anchor(easing: CommandEasing): Promise<void>;
     /**
      * Append an anchor command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     *
-     * @returns Append an anchor command to the 2d node.
-     */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2): Promise<void>;
-    /**
-     * Append an anchor command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append an anchor command to the 2d node.
-     */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number): Promise<void>;
-    /**
-     * Append an anchor command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append an anchor command to the 2d node.
-     */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2): Promise<void>;
-    /**
-     * Append an anchor command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append an anchor command to the 2d node.
      */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2, startTime: number): Promise<void>;
+    async anchor(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an anchor command to the 2d node.
+     */
+    async anchor(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     *
+     * @returns Append an anchor command to the 2d node.
+     */
+    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: Vector2): Promise<void>;
+    /**
+     * Append an anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     *
+     * @returns Append an anchor command to the 2d node.
+     */
+    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: Vector2, end: Vector2): Promise<void>;
     /**
      * Append an anchor command to the 2d node.
      *
@@ -244,11 +215,167 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append an anchor command to the 2d node.
      */
-    async anchor(optionsOrCubicBezier?: Node2dVectorCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: Vector2, endTime?: number, start?: Vector2, startTime?: number): Promise<void> {
-        const options: Node2dVectorCommandOptions = isNode2dVectorCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node2dVectorCommandOptions);
-        await new Node2dAPI(this.configuration).anchor({ ...options, object: this.value } as Parameters<Node2dAPI['anchor']>[0]);
+    async anchor(optionsOrEasing?: Node2dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector2, end?: Vector2): Promise<void> {
+        const options: Node2dVectorCommandOptions = isNode2dVectorCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dVectorCommandOptions);
+        await new Node2dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchor']>[0]), object: this.value } as Parameters<Node2dAPI['anchor']>[0]);
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @returns Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     *
+     * @returns Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(easing: CommandEasing): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     *
+     * @returns Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     *
+     * @returns Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(options: Node2dScalarCommandOptions): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     *
+     * @returns Append an X-axis anchor command to the 2d node.
+     */
+    async anchorX(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchorX']>[0]), object: this.value } as Parameters<Node2dAPI['anchorX']>[0]);
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @returns Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     *
+     * @returns Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(easing: CommandEasing): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     *
+     * @returns Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     *
+     * @returns Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(options: Node2dScalarCommandOptions): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     *
+     * @returns Append a Y-axis anchor command to the 2d node.
+     */
+    async anchorY(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchorY']>[0]), object: this.value } as Parameters<Node2dAPI['anchorY']>[0]);
     }
 
     /**
@@ -392,95 +519,80 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a transform command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a transform command to the 2d node.
      */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async command(easing: CommandEasing): Promise<void>;
     /**
      * Append a transform command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The command's end value payload.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     * @param start The command's start value payload.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null, start: CommandValue | null): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     * @param start The command's start value payload.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a transform command to the 2d node.
      */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null, start: CommandValue | null, startTime: number): Promise<void>;
+    async command(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a transform command to the 2d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     *
+     * @returns Append a transform command to the 2d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     *
+     * @returns Append a transform command to the 2d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     *
+     * @returns Append a transform command to the 2d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     * @param kind The command kind.
+     *
+     * @returns Append a transform command to the 2d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null, kind: StoryboardCommandKind): Promise<void>;
     /**
      * Append a transform command to the 2d node.
      *
@@ -496,11 +608,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a transform command to the 2d node.
      */
-    async command(optionsOrCubicBezier?: Node2dCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: CommandValue | null, endTime?: number, kind?: StoryboardCommandKind, parameter?: ParameterType | null, start?: CommandValue | null, startTime?: number): Promise<void> {
-        const options: Node2dCommandOptions = isNode2dCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, kind: kind, parameter: parameter, start: start, startTime: startTime } as Node2dCommandOptions);
-        await new Node2dAPI(this.configuration).command({ ...options, object: this.value } as Parameters<Node2dAPI['command']>[0]);
+    async command(optionsOrEasing?: Node2dCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: CommandValue | null, end?: CommandValue | null, parameter?: ParameterType | null, kind?: StoryboardCommandKind): Promise<void> {
+        const options: Node2dCommandOptions = isNode2dCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, parameter: parameter, kind: kind } as Node2dCommandOptions);
+        await new Node2dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['command']>[0]), object: this.value } as Parameters<Node2dAPI['command']>[0]);
     }
 
     /**
@@ -526,7 +638,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Configure the 2d node's state and flags and return its information.
      */
-    async configure(options: Object2dConfigureOptions): Promise<Node2dInfo> {
+    async configure(options: Node2dConfigureOptions): Promise<Node2dInfo> {
         return new Node2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Node2dAPI['configure']>[0]);
     }
 
@@ -548,80 +660,66 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a horizontal-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a horizontal-flip parameter command to the 2d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a horizontal-flip parameter command to the 2d node.
      */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async flipH(easing: CommandEasing): Promise<void>;
     /**
      * Append a horizontal-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a horizontal-flip parameter command to the 2d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a horizontal-flip parameter command to the 2d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append a horizontal-flip parameter command to the 2d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a horizontal-flip parameter command to the 2d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a horizontal-flip parameter command to the 2d node.
      */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): Promise<void>;
+    async flipH(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a horizontal-flip parameter command to the 2d node.
+     */
+    async flipH(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     *
+     * @returns Append a horizontal-flip parameter command to the 2d node.
+     */
+    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     *
+     * @returns Append a horizontal-flip parameter command to the 2d node.
+     */
+    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
+    /**
+     * Append a horizontal-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     *
+     * @returns Append a horizontal-flip parameter command to the 2d node.
+     */
+    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append a horizontal-flip parameter command to the 2d node.
      *
@@ -637,11 +735,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a horizontal-flip parameter command to the 2d node.
      */
-    async flipH(optionsOrCubicBezier?: Node2dParameterCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, parameter?: ParameterType | null, start?: number, startTime?: number): Promise<void> {
-        const options: Node2dParameterCommandOptions = isNode2dParameterCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, parameter: parameter, start: start, startTime: startTime } as Node2dParameterCommandOptions);
-        await new Node2dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node2dAPI['flipH']>[0]);
+    async flipH(optionsOrEasing?: Node2dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
+        const options: Node2dParameterCommandOptions = isNode2dParameterCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node2dParameterCommandOptions);
+        await new Node2dAPI(this.configuration).flipH({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['flipH']>[0]), object: this.value } as Parameters<Node2dAPI['flipH']>[0]);
     }
 
     /**
@@ -653,80 +751,66 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a vertical-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a vertical-flip parameter command to the 2d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a vertical-flip parameter command to the 2d node.
      */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async flipV(easing: CommandEasing): Promise<void>;
     /**
      * Append a vertical-flip parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a vertical-flip parameter command to the 2d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a vertical-flip parameter command to the 2d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append a vertical-flip parameter command to the 2d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a vertical-flip parameter command to the 2d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a vertical-flip parameter command to the 2d node.
      */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): Promise<void>;
+    async flipV(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a vertical-flip parameter command to the 2d node.
+     */
+    async flipV(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     *
+     * @returns Append a vertical-flip parameter command to the 2d node.
+     */
+    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     *
+     * @returns Append a vertical-flip parameter command to the 2d node.
+     */
+    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
+    /**
+     * Append a vertical-flip parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     *
+     * @returns Append a vertical-flip parameter command to the 2d node.
+     */
+    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append a vertical-flip parameter command to the 2d node.
      *
@@ -742,11 +826,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a vertical-flip parameter command to the 2d node.
      */
-    async flipV(optionsOrCubicBezier?: Node2dParameterCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, parameter?: ParameterType | null, start?: number, startTime?: number): Promise<void> {
-        const options: Node2dParameterCommandOptions = isNode2dParameterCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, parameter: parameter, start: start, startTime: startTime } as Node2dParameterCommandOptions);
-        await new Node2dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node2dAPI['flipV']>[0]);
+    async flipV(optionsOrEasing?: Node2dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
+        const options: Node2dParameterCommandOptions = isNode2dParameterCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node2dParameterCommandOptions);
+        await new Node2dAPI(this.configuration).flipV({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['flipV']>[0]), object: this.value } as Parameters<Node2dAPI['flipV']>[0]);
     }
 
     /**
@@ -819,66 +903,53 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a move command to the 2d node.
-     */
-    async move(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a move command to the 2d node.
      */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async move(easing: CommandEasing): Promise<void>;
     /**
      * Append a move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     *
-     * @returns Append a move command to the 2d node.
-     */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2): Promise<void>;
-    /**
-     * Append a move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a move command to the 2d node.
-     */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number): Promise<void>;
-    /**
-     * Append a move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append a move command to the 2d node.
-     */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2): Promise<void>;
-    /**
-     * Append a move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a move command to the 2d node.
      */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2, startTime: number): Promise<void>;
+    async move(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a move command to the 2d node.
+     */
+    async move(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     *
+     * @returns Append a move command to the 2d node.
+     */
+    async move(easing: CommandEasing, startTime: number, endTime: number, start: Vector2): Promise<void>;
+    /**
+     * Append a move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     *
+     * @returns Append a move command to the 2d node.
+     */
+    async move(easing: CommandEasing, startTime: number, endTime: number, start: Vector2, end: Vector2): Promise<void>;
     /**
      * Append a move command to the 2d node.
      *
@@ -894,11 +965,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a move command to the 2d node.
      */
-    async move(optionsOrCubicBezier?: Node2dVectorCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: Vector2, endTime?: number, start?: Vector2, startTime?: number): Promise<void> {
-        const options: Node2dVectorCommandOptions = isNode2dVectorCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node2dVectorCommandOptions);
-        await new Node2dAPI(this.configuration).move({ ...options, object: this.value } as Parameters<Node2dAPI['move']>[0]);
+    async move(optionsOrEasing?: Node2dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector2, end?: Vector2): Promise<void> {
+        const options: Node2dVectorCommandOptions = isNode2dVectorCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dVectorCommandOptions);
+        await new Node2dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['move']>[0]), object: this.value } as Parameters<Node2dAPI['move']>[0]);
     }
 
     /**
@@ -910,66 +981,53 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a horizontal move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a horizontal move command to the 2d node.
-     */
-    async moveX(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a horizontal move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a horizontal move command to the 2d node.
      */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async moveX(easing: CommandEasing): Promise<void>;
     /**
      * Append a horizontal move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a horizontal move command to the 2d node.
-     */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a horizontal move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a horizontal move command to the 2d node.
-     */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a horizontal move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a horizontal move command to the 2d node.
-     */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a horizontal move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a horizontal move command to the 2d node.
      */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async moveX(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a horizontal move command to the 2d node.
+     */
+    async moveX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a horizontal move command to the 2d node.
+     */
+    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a horizontal move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a horizontal move command to the 2d node.
+     */
+    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a horizontal move command to the 2d node.
      *
@@ -985,11 +1043,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a horizontal move command to the 2d node.
      */
-    async moveX(optionsOrCubicBezier?: Node2dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node2dScalarCommandOptions);
-        await new Node2dAPI(this.configuration).moveX({ ...options, object: this.value } as Parameters<Node2dAPI['moveX']>[0]);
+    async moveX(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['moveX']>[0]), object: this.value } as Parameters<Node2dAPI['moveX']>[0]);
     }
 
     /**
@@ -1001,66 +1059,53 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a vertical move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a vertical move command to the 2d node.
-     */
-    async moveY(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a vertical move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a vertical move command to the 2d node.
      */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async moveY(easing: CommandEasing): Promise<void>;
     /**
      * Append a vertical move command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a vertical move command to the 2d node.
-     */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a vertical move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a vertical move command to the 2d node.
-     */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a vertical move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a vertical move command to the 2d node.
-     */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a vertical move command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a vertical move command to the 2d node.
      */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async moveY(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a vertical move command to the 2d node.
+     */
+    async moveY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a vertical move command to the 2d node.
+     */
+    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a vertical move command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a vertical move command to the 2d node.
+     */
+    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a vertical move command to the 2d node.
      *
@@ -1076,11 +1121,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a vertical move command to the 2d node.
      */
-    async moveY(optionsOrCubicBezier?: Node2dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node2dScalarCommandOptions);
-        await new Node2dAPI(this.configuration).moveY({ ...options, object: this.value } as Parameters<Node2dAPI['moveY']>[0]);
+    async moveY(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['moveY']>[0]), object: this.value } as Parameters<Node2dAPI['moveY']>[0]);
     }
 
     /**
@@ -1092,80 +1137,66 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a quaternion orientation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a quaternion orientation command to the 2d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a quaternion orientation command to the 2d node.
      */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async orientation(easing: CommandEasing): Promise<void>;
     /**
      * Append a quaternion orientation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     *
-     * @returns Append a quaternion orientation command to the 2d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a quaternion orientation command to the 2d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     *
-     * @returns Append a quaternion orientation command to the 2d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[]): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     * @param start The starting orientation quaternion.
-     *
-     * @returns Append a quaternion orientation command to the 2d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[], start: Vector4): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     * @param start The starting orientation quaternion.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a quaternion orientation command to the 2d node.
      */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[], start: Vector4, startTime: number): Promise<void>;
+    async orientation(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a quaternion orientation command to the 2d node.
+     */
+    async orientation(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     *
+     * @returns Append a quaternion orientation command to the 2d node.
+     */
+    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4): Promise<void>;
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     *
+     * @returns Append a quaternion orientation command to the 2d node.
+     */
+    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4, end: Vector4): Promise<void>;
+    /**
+     * Append a quaternion orientation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     * @param lockedAxes The axes locked during quaternion interpolation.
+     *
+     * @returns Append a quaternion orientation command to the 2d node.
+     */
+    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4, end: Vector4, lockedAxes: ChannelAxis[]): Promise<void>;
     /**
      * Append a quaternion orientation command to the 2d node.
      *
@@ -1181,11 +1212,41 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 2d node.
      */
-    async orientation(optionsOrCubicBezier?: Node2dOrientationOptions | CubicBezierEasing | null, easing?: Easing, end?: Vector4, endTime?: number, lockedAxes?: ChannelAxis[], start?: Vector4, startTime?: number): Promise<void> {
-        const options: Node2dOrientationOptions = isNode2dOrientationOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, lockedAxes: lockedAxes, start: start, startTime: startTime } as Node2dOrientationOptions);
-        await new Node2dAPI(this.configuration).orientation({ ...options, object: this.value } as Parameters<Node2dAPI['orientation']>[0]);
+    async orientation(optionsOrEasing?: Node2dOrientationOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector4, end?: Vector4, lockedAxes?: ChannelAxis[]): Promise<void> {
+        const options: Node2dOrientationOptions = isNode2dOrientationOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, lockedAxes: lockedAxes } as Node2dOrientationOptions);
+        await new Node2dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['orientation']>[0]), object: this.value } as Parameters<Node2dAPI['orientation']>[0]);
+    }
+
+    /**
+     * Sample the 2d node's orientation quaternion at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2d node's orientation quaternion at a time.
+     */
+    async orientationAt(time: number): Promise<Vector4>;
+    /**
+     * Sample the 2d node's orientation quaternion at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2d node's orientation quaternion at a time.
+     */
+    async orientationAt(options: Object2dTimeOptions): Promise<Vector4>;
+    /**
+     * Sample the 2d node's orientation quaternion at a time.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Sample the 2d node's orientation quaternion at a time.
+     */
+    async orientationAt(optionsOrTime?: Object2dTimeOptions | number): Promise<Vector4> {
+        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object2dTimeOptions);
+        return (await new Node2dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node2dAPI['orientationAt']>[0])).value;
     }
 
     /**
@@ -1197,80 +1258,66 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a parameter command to the 2d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a parameter command to the 2d node.
      */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async parameter(easing: CommandEasing): Promise<void>;
     /**
      * Append a parameter command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a parameter command to the 2d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a parameter command to the 2d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append a parameter command to the 2d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a parameter command to the 2d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a parameter command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a parameter command to the 2d node.
      */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): Promise<void>;
+    async parameter(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a parameter command to the 2d node.
+     */
+    async parameter(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     *
+     * @returns Append a parameter command to the 2d node.
+     */
+    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     *
+     * @returns Append a parameter command to the 2d node.
+     */
+    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
+    /**
+     * Append a parameter command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     *
+     * @returns Append a parameter command to the 2d node.
+     */
+    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append a parameter command to the 2d node.
      *
@@ -1286,11 +1333,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a parameter command to the 2d node.
      */
-    async parameter(optionsOrCubicBezier?: Node2dParameterCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, parameter?: ParameterType | null, start?: number, startTime?: number): Promise<void> {
-        const options: Node2dParameterCommandOptions = isNode2dParameterCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, parameter: parameter, start: start, startTime: startTime } as Node2dParameterCommandOptions);
-        await new Node2dAPI(this.configuration).parameter({ ...options, object: this.value } as Parameters<Node2dAPI['parameter']>[0]);
+    async parameter(optionsOrEasing?: Node2dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
+        const options: Node2dParameterCommandOptions = isNode2dParameterCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node2dParameterCommandOptions);
+        await new Node2dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['parameter']>[0]), object: this.value } as Parameters<Node2dAPI['parameter']>[0]);
     }
 
     /**
@@ -1302,66 +1349,53 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a rotation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a rotation command to the 2d node.
-     */
-    async rotate(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a rotation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a rotation command to the 2d node.
      */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async rotate(easing: CommandEasing): Promise<void>;
     /**
      * Append a rotation command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a rotation command to the 2d node.
-     */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a rotation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a rotation command to the 2d node.
-     */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a rotation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a rotation command to the 2d node.
-     */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a rotation command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a rotation command to the 2d node.
      */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async rotate(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a rotation command to the 2d node.
+     */
+    async rotate(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a rotation command to the 2d node.
+     */
+    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a rotation command to the 2d node.
+     */
+    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a rotation command to the 2d node.
      *
@@ -1377,11 +1411,167 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a rotation command to the 2d node.
      */
-    async rotate(optionsOrCubicBezier?: Node2dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node2dScalarCommandOptions);
-        await new Node2dAPI(this.configuration).rotate({ ...options, object: this.value } as Parameters<Node2dAPI['rotate']>[0]);
+    async rotate(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotate']>[0]), object: this.value } as Parameters<Node2dAPI['rotate']>[0]);
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @returns Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     *
+     * @returns Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(easing: CommandEasing): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     *
+     * @returns Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     *
+     * @returns Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(options: Node2dScalarCommandOptions): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     *
+     * @returns Append an X-axis rotation command to the 2d node.
+     */
+    async rotateX(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotateX']>[0]), object: this.value } as Parameters<Node2dAPI['rotateX']>[0]);
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @returns Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     *
+     * @returns Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(easing: CommandEasing): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     *
+     * @returns Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     *
+     * @returns Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(options: Node2dScalarCommandOptions): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     *
+     * @param options A scalar command request for a 2D node.
+     *
+     * @returns Append a Y-axis rotation command to the 2d node.
+     */
+    async rotateY(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotateY']>[0]), object: this.value } as Parameters<Node2dAPI['rotateY']>[0]);
     }
 
     /**
@@ -1393,66 +1583,53 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a uniform scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a uniform scale command to the 2d node.
-     */
-    async scale(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a uniform scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a uniform scale command to the 2d node.
      */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async scale(easing: CommandEasing): Promise<void>;
     /**
      * Append a uniform scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a uniform scale command to the 2d node.
-     */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a uniform scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a uniform scale command to the 2d node.
-     */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a uniform scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a uniform scale command to the 2d node.
-     */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a uniform scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a uniform scale command to the 2d node.
      */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async scale(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a uniform scale command to the 2d node.
+     */
+    async scale(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a uniform scale command to the 2d node.
+     */
+    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a uniform scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a uniform scale command to the 2d node.
+     */
+    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a uniform scale command to the 2d node.
      *
@@ -1468,11 +1645,11 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a uniform scale command to the 2d node.
      */
-    async scale(optionsOrCubicBezier?: Node2dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node2dScalarCommandOptions);
-        await new Node2dAPI(this.configuration).scale({ ...options, object: this.value } as Parameters<Node2dAPI['scale']>[0]);
+    async scale(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scale']>[0]), object: this.value } as Parameters<Node2dAPI['scale']>[0]);
     }
 
     /**
@@ -1484,66 +1661,53 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a per-axis scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a per-axis scale command to the 2d node.
-     */
-    async scaleVec(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a per-axis scale command to the 2d node.
      */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async scaleVec(easing: CommandEasing): Promise<void>;
     /**
      * Append a per-axis scale command to the 2d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     *
-     * @returns Append a per-axis scale command to the 2d node.
-     */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a per-axis scale command to the 2d node.
-     */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append a per-axis scale command to the 2d node.
-     */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 2d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a per-axis scale command to the 2d node.
      */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector2, endTime: number, start: Vector2, startTime: number): Promise<void>;
+    async scaleVec(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a per-axis scale command to the 2d node.
+     */
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     *
+     * @returns Append a per-axis scale command to the 2d node.
+     */
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: Vector2): Promise<void>;
+    /**
+     * Append a per-axis scale command to the 2d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     *
+     * @returns Append a per-axis scale command to the 2d node.
+     */
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: Vector2, end: Vector2): Promise<void>;
     /**
      * Append a per-axis scale command to the 2d node.
      *
@@ -1559,606 +1723,167 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      *
      * @returns Append a per-axis scale command to the 2d node.
      */
-    async scaleVec(optionsOrCubicBezier?: Node2dVectorCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: Vector2, endTime?: number, start?: Vector2, startTime?: number): Promise<void> {
-        const options: Node2dVectorCommandOptions = isNode2dVectorCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node2dVectorCommandOptions);
-        await new Node2dAPI(this.configuration).scaleVec({ ...options, object: this.value } as Parameters<Node2dAPI['scaleVec']>[0]);
+    async scaleVec(optionsOrEasing?: Node2dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector2, end?: Vector2): Promise<void> {
+        const options: Node2dVectorCommandOptions = isNode2dVectorCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dVectorCommandOptions);
+        await new Node2dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node2dAPI['scaleVec']>[0]);
     }
 
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(): Promise<Node2dInfo>;
+    async scaleX(): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
+     * @param easing The easing function.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null): Promise<Node2dInfo>;
+    async scaleX(easing: CommandEasing): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null): Promise<Node2dInfo>;
+    async scaleX(easing: CommandEasing, startTime: number): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null): Promise<Node2dInfo>;
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null): Promise<Node2dInfo>;
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Promise<Node2dInfo>;
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
+     * @param options A scalar command request for a 2D node.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null): Promise<Node2dInfo>;
+    async scaleX(options: Node2dScalarCommandOptions): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append an X-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
+     * @param options A scalar command request for a 2D node.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append an X-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null): Promise<Node2dInfo>;
+    async scaleX(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleX']>[0]), object: this.value } as Parameters<Node2dAPI['scaleX']>[0]);
+    }
+
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append a Y-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append a Y-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null): Promise<Node2dInfo>;
+    async scaleY(): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append a Y-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
+     * @param easing The easing function.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append a Y-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null): Promise<Node2dInfo>;
+    async scaleY(easing: CommandEasing): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append a Y-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append a Y-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[]): Promise<Node2dInfo>;
+    async scaleY(easing: CommandEasing, startTime: number): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append a Y-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append a Y-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null): Promise<Node2dInfo>;
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append a Y-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append a Y-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null): Promise<Node2dInfo>;
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append a Y-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append a Y-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null): Promise<Node2dInfo>;
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append a Y-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
+     * @param options A scalar command request for a 2D node.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append a Y-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null): Promise<Node2dInfo>;
+    async scaleY(options: Node2dScalarCommandOptions): Promise<void>;
     /**
-     * Update the 2d node's initial state and return its information.
+     * Append a Y-axis scale command to the 2d node.
      *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
+     * @param options A scalar command request for a 2D node.
      *
-     * @returns Update the 2d node's initial state and return its information.
+     * @returns Append a Y-axis scale command to the 2d node.
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[]): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param additive Whether the sprite starts additive.
-     * @param anchor The initial anchor offset.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end channel.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param flipH Whether the object starts horizontally flipped.
-     * @param flipV Whether the object starts vertically flipped.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param origin The sprite anchor origin.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation in radians.
-     * @param scale The initial scale.
-     * @param start The line start channel.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness channel.
-     * @param vertices The mesh vertices.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dofDisabled: boolean | null, dofLevel: number | null, end: Channel2d | null, exclude: boolean | null, faces: MeshFace[], flipH: boolean | null, flipV: boolean | null, layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, origin: OsbOrigin | null, points: Channel2d[], position: Vector2 | null, rotation: number | null, scale: Vector2 | null, start: Channel2d | null, texturePath: string | null, thickness: Channel2d | null, vertices: Vector2[]): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param options Update a 2D object's initial state and flags.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(options: Object2dConfigureOptions): Promise<Node2dInfo>;
-    /**
-     * Update the 2d node's initial state and return its information.
-     *
-     * @param options Update a 2D object's initial state and flags.
-     *
-     * @returns Update the 2d node's initial state and return its information.
-     */
-    async setInitialState(optionsOrAdditive?: Object2dConfigureOptions | boolean | null, anchor?: Vector2 | null, bitmapSize?: number[] | null, color?: Color4 | null, commandSplitThreshold?: number | null, dofDisabled?: boolean | null, dofLevel?: number | null, end?: Channel2d | null, exclude?: boolean | null, faces?: MeshFace[], flipH?: boolean | null, flipV?: boolean | null, layer?: OsbLayer | null, lodDisabled?: boolean | null, lodLevel?: number | null, materials?: unknown, name?: string | null, opacity?: number | null, origin?: OsbOrigin | null, points?: Channel2d[], position?: Vector2 | null, rotation?: number | null, scale?: Vector2 | null, start?: Channel2d | null, texturePath?: string | null, thickness?: Channel2d | null, vertices?: Vector2[]): Promise<Node2dInfo> {
-        const options: Object2dConfigureOptions = isObject2dConfigureOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, anchor: anchor, bitmapSize: bitmapSize, color: color, commandSplitThreshold: commandSplitThreshold, dofDisabled: dofDisabled, dofLevel: dofLevel, end: end, exclude: exclude, faces: faces, flipH: flipH, flipV: flipV, layer: layer, lodDisabled: lodDisabled, lodLevel: lodLevel, materials: materials, name: name, opacity: opacity, origin: origin, points: points, position: position, rotation: rotation, scale: scale, start: start, texturePath: texturePath, thickness: thickness, vertices: vertices } as Object2dConfigureOptions);
-        return new Node2dAPI(this.configuration).setInitialState({ ...options, object: this.value } as Parameters<Node2dAPI['setInitialState']>[0]);
+    async scaleY(optionsOrEasing?: Node2dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node2dScalarCommandOptions = isNode2dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node2dScalarCommandOptions);
+        await new Node2dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleY']>[0]), object: this.value } as Parameters<Node2dAPI['scaleY']>[0]);
     }
 
     /**

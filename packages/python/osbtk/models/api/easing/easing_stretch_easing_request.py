@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class EasingStretchEasingRequest(BaseModel):
     """
     Evaluate an easing over a subrange by remapping normalized time before applying it.
     """ # noqa: E501
-    easing: Easing = Field(description="The easing function.")
+    easing: OsbEasing = Field(description="The easing function.")
     var_from: Union[StrictFloat, StrictInt] = Field(description="The remap range start.", alias="from")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")
     to: Union[StrictFloat, StrictInt] = Field(description="The remap range end.")
@@ -47,7 +47,7 @@ class EasingStretchEasingRequest(BaseModel):
 
     def __init__(
         self,
-        easing: Easing = _MODEL_FIELD_UNSET,
+        easing: OsbEasing = _MODEL_FIELD_UNSET,
         var_from: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
         t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
         to: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,

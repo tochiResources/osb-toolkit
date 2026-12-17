@@ -31,6 +31,7 @@ import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.Node2dBoundsRequest;
 import moe.tochi.osbtk.model.Node2dClearRequest;
 import moe.tochi.osbtk.model.Node2dCommandRequest;
+import moe.tochi.osbtk.model.Node2dConfigureRequest;
 import moe.tochi.osbtk.model.Node2dInfo;
 import moe.tochi.osbtk.model.Node2dLoopRequest;
 import moe.tochi.osbtk.model.Node2dNameRequest;
@@ -41,7 +42,6 @@ import moe.tochi.osbtk.model.Node2dScalarCommandRequest;
 import moe.tochi.osbtk.model.Node2dState;
 import moe.tochi.osbtk.model.Node2dTriggerRequest;
 import moe.tochi.osbtk.model.Node2dVectorCommandRequest;
-import moe.tochi.osbtk.model.Object2dConfigureRequest;
 import moe.tochi.osbtk.model.Object2dRequest;
 import moe.tochi.osbtk.model.Object2dStateRequest;
 import moe.tochi.osbtk.model.Object2dTimeRequest;
@@ -50,6 +50,7 @@ import moe.tochi.osbtk.model.ScalarResult;
 import moe.tochi.osbtk.model.SpriteCommandStats;
 import moe.tochi.osbtk.model.SpriteCommandsResult;
 import moe.tochi.osbtk.model.Vector2Result;
+import moe.tochi.osbtk.model.Vector4Result;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -472,6 +473,260 @@ public class Node2dAPI {
 
         okhttp3.Call localVarCall = anchorAtValidateBeforeCall(object2dTimeRequest, _callback);
         Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorX
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis anchor command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node2dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.anchorX";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorXValidateBeforeCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dScalarCommandRequest' is set
+        if (node2dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dScalarCommandRequest' when calling anchorX(Async)");
+        }
+
+        return anchorXCall(node2dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     * Append an X-axis anchor command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis anchor command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult anchorX(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _anchorXWithHttpInfo(node2dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node.
+     * Append an X-axis anchor command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis anchor command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _anchorXWithHttpInfo(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorXValidateBeforeCall(node2dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append an X-axis anchor command to the 2d node. (asynchronously)
+     * Append an X-axis anchor command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis anchor command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorXAsync(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorXValidateBeforeCall(node2dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorY
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis anchor command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node2dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.anchorY";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorYValidateBeforeCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dScalarCommandRequest' is set
+        if (node2dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dScalarCommandRequest' when calling anchorY(Async)");
+        }
+
+        return anchorYCall(node2dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     * Append a Y-axis anchor command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis anchor command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult anchorY(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _anchorYWithHttpInfo(node2dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node.
+     * Append a Y-axis anchor command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis anchor command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _anchorYWithHttpInfo(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorYValidateBeforeCall(node2dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Y-axis anchor command to the 2d node. (asynchronously)
+     * Append a Y-axis anchor command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis anchor command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorYAsync(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorYValidateBeforeCall(node2dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1112,7 +1367,7 @@ public class Node2dAPI {
     }
     /**
      * Build call for configure
-     * @param object2dConfigureRequest  (required)
+     * @param node2dConfigureRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1123,7 +1378,7 @@ public class Node2dAPI {
         <tr><td> 200 </td><td> Configure the 2d node&#39;s state and flags and return its information. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call configureCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call configureCall(@javax.annotation.Nonnull Node2dConfigureRequest node2dConfigureRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1137,7 +1392,7 @@ public class Node2dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = object2dConfigureRequest;
+        Object localVarPostBody = node2dConfigureRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Node2d.configure";
@@ -1169,20 +1424,20 @@ public class Node2dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call configureValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'object2dConfigureRequest' is set
-        if (object2dConfigureRequest == null) {
-            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling configure(Async)");
+    private okhttp3.Call configureValidateBeforeCall(@javax.annotation.Nonnull Node2dConfigureRequest node2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dConfigureRequest' is set
+        if (node2dConfigureRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dConfigureRequest' when calling configure(Async)");
         }
 
-        return configureCall(object2dConfigureRequest, _callback);
+        return configureCall(node2dConfigureRequest, _callback);
 
     }
 
     /**
      * Configure the 2d node&#39;s state and flags and return its information.
      * Configure the 2d node&#39;s state and flags and return its information.
-     * @param object2dConfigureRequest  (required)
+     * @param node2dConfigureRequest  (required)
      * @return Node2dInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1192,15 +1447,15 @@ public class Node2dAPI {
         <tr><td> 200 </td><td> Configure the 2d node&#39;s state and flags and return its information. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2dInfo configure(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        ApiResponse<Node2dInfo> localVarResp = _configureWithHttpInfo(object2dConfigureRequest);
+    public Node2dInfo configure(@javax.annotation.Nonnull Node2dConfigureRequest node2dConfigureRequest) throws ApiException {
+        ApiResponse<Node2dInfo> localVarResp = _configureWithHttpInfo(node2dConfigureRequest);
         return localVarResp.getData();
     }
 
     /**
      * Configure the 2d node&#39;s state and flags and return its information.
      * Configure the 2d node&#39;s state and flags and return its information.
-     * @param object2dConfigureRequest  (required)
+     * @param node2dConfigureRequest  (required)
      * @return ApiResponse&lt;Node2dInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1210,8 +1465,8 @@ public class Node2dAPI {
         <tr><td> 200 </td><td> Configure the 2d node&#39;s state and flags and return its information. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2dInfo> _configureWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        okhttp3.Call localVarCall = configureValidateBeforeCall(object2dConfigureRequest, null);
+    protected ApiResponse<Node2dInfo> _configureWithHttpInfo(@javax.annotation.Nonnull Node2dConfigureRequest node2dConfigureRequest) throws ApiException {
+        okhttp3.Call localVarCall = configureValidateBeforeCall(node2dConfigureRequest, null);
         Type localVarReturnType = new TypeToken<Node2dInfo>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1219,7 +1474,7 @@ public class Node2dAPI {
     /**
      * Configure the 2d node&#39;s state and flags and return its information. (asynchronously)
      * Configure the 2d node&#39;s state and flags and return its information.
-     * @param object2dConfigureRequest  (required)
+     * @param node2dConfigureRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1230,9 +1485,9 @@ public class Node2dAPI {
         <tr><td> 200 </td><td> Configure the 2d node&#39;s state and flags and return its information. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call configureAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Node2dInfo> _callback) throws ApiException {
+    public okhttp3.Call configureAsync(@javax.annotation.Nonnull Node2dConfigureRequest node2dConfigureRequest, final ApiCallback<Node2dInfo> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = configureValidateBeforeCall(object2dConfigureRequest, _callback);
+        okhttp3.Call localVarCall = configureValidateBeforeCall(node2dConfigureRequest, _callback);
         Type localVarReturnType = new TypeToken<Node2dInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2381,6 +2636,133 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for orientationAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d node&#39;s orientation quaternion at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call orientationAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.orientationAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call orientationAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling orientationAt(Async)");
+        }
+
+        return orientationAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d node&#39;s orientation quaternion at a time.
+     * Sample the 2d node&#39;s orientation quaternion at a time.
+     * @param object2dTimeRequest  (required)
+     * @return Vector4Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d node&#39;s orientation quaternion at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector4Result orientationAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<Vector4Result> localVarResp = _orientationAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d node&#39;s orientation quaternion at a time.
+     * Sample the 2d node&#39;s orientation quaternion at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector4Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d node&#39;s orientation quaternion at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector4Result> _orientationAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = orientationAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector4Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d node&#39;s orientation quaternion at a time. (asynchronously)
+     * Sample the 2d node&#39;s orientation quaternion at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d node&#39;s orientation quaternion at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call orientationAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<Vector4Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = orientationAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector4Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for parameter
      * @param node2dParameterCommandRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2757,6 +3139,260 @@ public class Node2dAPI {
     public okhttp3.Call rotateAsync(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = rotateValidateBeforeCall(node2dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateX
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis rotation command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateXCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node2dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.rotateX";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateXValidateBeforeCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dScalarCommandRequest' is set
+        if (node2dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dScalarCommandRequest' when calling rotateX(Async)");
+        }
+
+        return rotateXCall(node2dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     * Append an X-axis rotation command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis rotation command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult rotateX(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _rotateXWithHttpInfo(node2dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node.
+     * Append an X-axis rotation command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis rotation command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _rotateXWithHttpInfo(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateXValidateBeforeCall(node2dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append an X-axis rotation command to the 2d node. (asynchronously)
+     * Append an X-axis rotation command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis rotation command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateXAsync(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateXValidateBeforeCall(node2dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotateY
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis rotation command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateYCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node2dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.rotateY";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotateYValidateBeforeCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dScalarCommandRequest' is set
+        if (node2dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dScalarCommandRequest' when calling rotateY(Async)");
+        }
+
+        return rotateYCall(node2dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     * Append a Y-axis rotation command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis rotation command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult rotateY(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _rotateYWithHttpInfo(node2dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node.
+     * Append a Y-axis rotation command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis rotation command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _rotateYWithHttpInfo(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateYValidateBeforeCall(node2dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Y-axis rotation command to the 2d node. (asynchronously)
+     * Append a Y-axis rotation command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis rotation command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotateYAsync(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotateYValidateBeforeCall(node2dScalarCommandRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3270,8 +3906,8 @@ public class Node2dAPI {
         return localVarCall;
     }
     /**
-     * Build call for setInitialState
-     * @param object2dConfigureRequest  (required)
+     * Build call for scaleX
+     * @param node2dScalarCommandRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3279,10 +3915,10 @@ public class Node2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2d node&#39;s initial state and return its information. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis scale command to the 2d node. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call setInitialStateCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call scaleXCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3296,10 +3932,10 @@ public class Node2dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = object2dConfigureRequest;
+        Object localVarPostBody = node2dScalarCommandRequest;
 
         // create path and map variables
-        String localVarPath = "/runtime/Node2d.setInitialState";
+        String localVarPath = "/runtime/Node2d.scaleX";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -3328,57 +3964,57 @@ public class Node2dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call setInitialStateValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'object2dConfigureRequest' is set
-        if (object2dConfigureRequest == null) {
-            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling setInitialState(Async)");
+    private okhttp3.Call scaleXValidateBeforeCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dScalarCommandRequest' is set
+        if (node2dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dScalarCommandRequest' when calling scaleX(Async)");
         }
 
-        return setInitialStateCall(object2dConfigureRequest, _callback);
+        return scaleXCall(node2dScalarCommandRequest, _callback);
 
     }
 
     /**
-     * Update the 2d node&#39;s initial state and return its information.
-     * Update the 2d node&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
-     * @return Node2dInfo
+     * Append an X-axis scale command to the 2d node.
+     * Append an X-axis scale command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2d node&#39;s initial state and return its information. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis scale command to the 2d node. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2dInfo setInitialState(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        ApiResponse<Node2dInfo> localVarResp = _setInitialStateWithHttpInfo(object2dConfigureRequest);
+    public OkResult scaleX(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _scaleXWithHttpInfo(node2dScalarCommandRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Update the 2d node&#39;s initial state and return its information.
-     * Update the 2d node&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
-     * @return ApiResponse&lt;Node2dInfo&gt;
+     * Append an X-axis scale command to the 2d node.
+     * Append an X-axis scale command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2d node&#39;s initial state and return its information. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis scale command to the 2d node. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2dInfo> _setInitialStateWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
-        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, null);
-        Type localVarReturnType = new TypeToken<Node2dInfo>(){}.getType();
+    protected ApiResponse<OkResult> _scaleXWithHttpInfo(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleXValidateBeforeCall(node2dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Update the 2d node&#39;s initial state and return its information. (asynchronously)
-     * Update the 2d node&#39;s initial state and return its information.
-     * @param object2dConfigureRequest  (required)
+     * Append an X-axis scale command to the 2d node. (asynchronously)
+     * Append an X-axis scale command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3386,13 +4022,140 @@ public class Node2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Update the 2d node&#39;s initial state and return its information. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append an X-axis scale command to the 2d node. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call setInitialStateAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Node2dInfo> _callback) throws ApiException {
+    public okhttp3.Call scaleXAsync(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2dInfo>(){}.getType();
+        okhttp3.Call localVarCall = scaleXValidateBeforeCall(node2dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleY
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis scale command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node2dScalarCommandRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Node2d.scaleY";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleYValidateBeforeCall(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dScalarCommandRequest' is set
+        if (node2dScalarCommandRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dScalarCommandRequest' when calling scaleY(Async)");
+        }
+
+        return scaleYCall(node2dScalarCommandRequest, _callback);
+
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     * Append a Y-axis scale command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis scale command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult scaleY(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _scaleYWithHttpInfo(node2dScalarCommandRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node.
+     * Append a Y-axis scale command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis scale command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _scaleYWithHttpInfo(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleYValidateBeforeCall(node2dScalarCommandRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a Y-axis scale command to the 2d node. (asynchronously)
+     * Append a Y-axis scale command to the 2d node.
+     * @param node2dScalarCommandRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Append a Y-axis scale command to the 2d node. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleYAsync(@javax.annotation.Nonnull Node2dScalarCommandRequest node2dScalarCommandRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleYValidateBeforeCall(node2dScalarCommandRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

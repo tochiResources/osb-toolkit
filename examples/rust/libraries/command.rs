@@ -4,7 +4,7 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example command
 
-use osb_sdk::models::{Easing, StoryboardCommand, StoryboardCommandKind};
+use osb_sdk::models::{OsbEasing, StoryboardCommand, StoryboardCommandKind};
 use osb_sdk::storyboarding::commands;
 use serde_json::json;
 
@@ -41,7 +41,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let apply_easing = commands::apply_easing(
         commands_input.clone(),
         StoryboardCommandKind::Fade,
-        Easing::OutQuad,
+        OsbEasing::OutQuad,
         4,
     )?;
     let call_value = commands::call(
@@ -69,7 +69,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let reverse = commands::reverse_commands(commands_input.clone(), 0.0, 300.0)?;
     let scale = commands::scale_commands(commands_input.clone(), 2.0, 0.0)?;
     let select = commands::select_commands(commands_input.clone(), None, Some(150.0), None)?;
-    let set_easing = commands::set_easing(commands_input.clone(), Easing::OutQuad)?;
+    let set_easing = commands::set_easing(commands_input.clone(), OsbEasing::OutQuad)?;
     let shift = commands::shift_commands(commands_input.clone(), 100.0)?;
     let split = commands::split_commands(commands_input.clone(), 150.0)?;
     let keyframe = commands::keyframe_transform(
@@ -95,7 +95,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "reverse": reverse.len(),
         "scale": scale.len(),
         "select": select.len(),
-        "setEasing": set_easing.first().map(|command| command.easing),
+        "setEasing": set_easing.first().map(|command| command.easing.clone()),
         "shift": shift.first().map(|command| command.start_time),
         "split": split.len(),
         "keyframeTransform": keyframe.len(),

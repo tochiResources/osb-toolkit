@@ -36,13 +36,6 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", EmitDefaultValue = false)]
-        public Easing? Easing { get; set; }
-
-        /// <summary>
         /// The command kind.
         /// </summary>
         /// <value>The command kind.</value>
@@ -58,7 +51,6 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Node2dCommandRequest" /> class.
         /// </summary>
-        /// <param name="cubicBezier">An optional cubic-bezier easing..</param>
         /// <param name="easing">The easing function..</param>
         /// <param name="end">The command&#39;s end value payload..</param>
         /// <param name="endTime">The command end time in milliseconds..</param>
@@ -67,9 +59,8 @@ namespace tochiRes.osbTK.Model
         /// <param name="varParameter">The parameter kind for a parameter command..</param>
         /// <param name="start">The command&#39;s start value payload..</param>
         /// <param name="startTime">The command start time in milliseconds..</param>
-        public Node2dCommandRequest(CubicBezierEasing cubicBezier = default, Easing? easing = default, CommandValue end = default, double endTime = default, StoryboardCommandKind? kind = default, Object2d varObject = default, ParameterType? varParameter = default, CommandValue start = default, double startTime = default)
+        public Node2dCommandRequest(EasingValue easing = default, CommandValue end = default, double endTime = default, StoryboardCommandKind? kind = default, Object2d varObject = default, ParameterType? varParameter = default, CommandValue start = default, double startTime = default)
         {
-            this.CubicBezier = cubicBezier;
             this.Easing = easing;
             this.End = end;
             this.EndTime = endTime;
@@ -81,11 +72,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// An optional cubic-bezier easing.
+        /// The easing function.
         /// </summary>
-        /// <value>An optional cubic-bezier easing.</value>
-        [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public CubicBezierEasing CubicBezier { get; set; }
+        /// <value>The easing function.</value>
+        [DataMember(Name = "easing", EmitDefaultValue = false)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The command&#39;s end value payload.
@@ -130,7 +121,6 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Node2dCommandRequest {\n");
-            sb.Append("  CubicBezier: ").Append(CubicBezier).Append("\n");
             sb.Append("  Easing: ").Append(Easing).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");

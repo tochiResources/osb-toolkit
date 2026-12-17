@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::animations::keyframes::Channel;
 use crate::animations::timeline::Timeline;
-use crate::animations::{Easing, KeyframedValue};
+use crate::animations::{KeyframedValue, OsbEasing};
 use crate::math::{Color4, Quaternion, Vec2, Vec3};
 use crate::storyboarding::{OsbLayer, OsbOrigin};
 
@@ -246,7 +246,7 @@ pub enum CameraKind {
 
 /// A plain keyframe in a timeline clip's channel: its component count (the
 /// `value` length) selects the channel shape (1/2/3/4), and `easing` is the
-/// [`Easing`] id of the segment from this key to the next (omitted = linear).
+/// [`OsbEasing`] id of the segment from this key to the next (omitted = linear).
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct TimelineKeyInput {
     pub time: f64,
@@ -431,7 +431,7 @@ fn write_4(channel: Channel, keys: &mut Vec<Keyframe4>) {
     }
 }
 
-fn ease_4(keys: &mut Vec<Keyframe4>, easing: Easing, samples: usize) {
+fn ease_4(keys: &mut Vec<Keyframe4>, easing: OsbEasing, samples: usize) {
     if keys.len() >= 2 {
         write_4(channel_from_4(keys).ease(easing, samples), keys);
     }
@@ -518,19 +518,19 @@ fn write_1(channel: Channel, keys: &mut Vec<Keyframe1>) {
     }
 }
 
-fn ease_3(keys: &mut Vec<Keyframe3>, easing: Easing, samples: usize) {
+fn ease_3(keys: &mut Vec<Keyframe3>, easing: OsbEasing, samples: usize) {
     if keys.len() >= 2 {
         write_3(channel_from_3(keys).ease(easing, samples), keys);
     }
 }
 
-fn ease_2(keys: &mut Vec<Keyframe2>, easing: Easing, samples: usize) {
+fn ease_2(keys: &mut Vec<Keyframe2>, easing: OsbEasing, samples: usize) {
     if keys.len() >= 2 {
         write_2(channel_from_2(keys).ease(easing, samples), keys);
     }
 }
 
-fn ease_1(keys: &mut Vec<Keyframe1>, easing: Easing, samples: usize) {
+fn ease_1(keys: &mut Vec<Keyframe1>, easing: OsbEasing, samples: usize) {
     if keys.len() >= 2 {
         write_1(channel_from_1(keys).ease(easing, samples), keys);
     }
@@ -649,7 +649,7 @@ fn write_clip_channel(clip: &mut TimelineClipInput, channel: Channel) {
     }
 }
 
-fn ease_timeline(timeline: &mut TimelineInput, easing: Easing, samples: usize) {
+fn ease_timeline(timeline: &mut TimelineInput, easing: OsbEasing, samples: usize) {
     for clip in &mut timeline.clips {
         if let Some(channel) = clip_channel(clip) {
             write_clip_channel(clip, channel.ease(easing, samples));
@@ -707,7 +707,7 @@ fn retime_1(keys: &mut [Keyframe1], factor: f64, anchor: f64) {
 impl NodeInput {
     /// Re-eases every keyframe channel (including the per-field timeline and
     /// descendant nodes) so the resulting linear channel follows `easing`.
-    pub fn apply_easing(&mut self, easing: Easing, samples: usize) {
+    pub fn apply_easing(&mut self, easing: OsbEasing, samples: usize) {
         ease_3(&mut self.position, easing, samples);
         ease_3(&mut self.scale, easing, samples);
         ease_3(&mut self.rotation, easing, samples);
@@ -811,7 +811,7 @@ impl NodeInput {
 
 impl CameraInput {
     /// Re-eases every camera channel.
-    pub fn apply_easing(&mut self, easing: Easing, samples: usize) {
+    pub fn apply_easing(&mut self, easing: OsbEasing, samples: usize) {
         ease_3(&mut self.position, easing, samples);
         ease_3(&mut self.target, easing, samples);
         ease_3(&mut self.up, easing, samples);
@@ -858,7 +858,7 @@ impl CameraInput {
 
 impl Bake3dInput {
     /// Re-eases every node and camera channel in the whole scene.
-    pub fn apply_easing(&mut self, easing: Easing, samples: usize) {
+    pub fn apply_easing(&mut self, easing: OsbEasing, samples: usize) {
         for node in &mut self.nodes {
             node.apply_easing(easing, samples);
         }
@@ -1349,8 +1349,11 @@ fn add_children(node: &mut Node3d, children: &[NodeInput]) {
 /// length selects the shape (1/2/3/4 components).
 fn build_timeline_channel(keys: &[TimelineKeyInput]) -> Channel {
     let dimension = keys.first().map(|key| key.value.len()).unwrap_or(1);
-    let easing =
-        |key: &TimelineKeyInput| key.easing.and_then(Easing::from_id).unwrap_or(Easing::None);
+    let easing = |key: &TimelineKeyInput| {
+        key.easing
+            .and_then(OsbEasing::from_id)
+            .unwrap_or(OsbEasing::None)
+    };
     let component =
         |key: &TimelineKeyInput, index: usize| key.value.get(index).copied().unwrap_or(0.0);
     match dimension {
@@ -1520,7 +1523,7 @@ mod tests {
             }"#,
         )
         .unwrap();
-        scene.apply_easing(crate::animations::Easing::InQuad, 4);
+        scene.apply_easing(crate::animations::OsbEasing::InQuad, 4);
         assert!(scene.nodes[0].position.len() > 2);
         assert!(scene.nodes[0].children[0].z_depth.len() > 2);
         assert!(scene.camera.position.len() > 2);

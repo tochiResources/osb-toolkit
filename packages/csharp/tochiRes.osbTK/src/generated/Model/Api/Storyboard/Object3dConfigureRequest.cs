@@ -44,94 +44,27 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Object3dConfigureRequest" /> class.
         /// </summary>
-        /// <param name="additive">Whether the object starts additive..</param>
-        /// <param name="bitmapSize">The texture size used for scale conversion..</param>
-        /// <param name="color">The initial tint color..</param>
         /// <param name="commandSplitThreshold">The command split threshold for &#x60;.osb&#x60; export..</param>
-        /// <param name="dimensions">The object dimensions..</param>
         /// <param name="dofDisabled">Whether depth-of-field processing is disabled..</param>
         /// <param name="dofLevel">The active depth-of-field level..</param>
-        /// <param name="end">The line end keyframes..</param>
         /// <param name="exclude">Whether the object is excluded from output..</param>
-        /// <param name="faces">The mesh faces..</param>
         /// <param name="layer">The osu! layer assignment..</param>
         /// <param name="lodDisabled">Whether level-of-detail processing is disabled..</param>
         /// <param name="lodLevel">The active level-of-detail level..</param>
-        /// <param name="materials">Material name to sprite path..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="varObject">The 3D object to update..</param>
-        /// <param name="opacity">The initial opacity in &#x60;0..&#x3D;1&#x60;..</param>
-        /// <param name="orientation">The orientation quaternion..</param>
-        /// <param name="origin">The sprite anchor origin id (&#x60;0..8&#x60;)..</param>
-        /// <param name="pivot">The local pivot..</param>
-        /// <param name="points">The triangle point channels..</param>
-        /// <param name="position">The initial position..</param>
-        /// <param name="rotation">The initial rotation..</param>
-        /// <param name="rotationX">The independent X rotation..</param>
-        /// <param name="rotationY">The independent Y rotation..</param>
-        /// <param name="rotationZ">The independent Z rotation..</param>
-        /// <param name="scale">The initial scale..</param>
-        /// <param name="start">The line start keyframes..</param>
-        /// <param name="texturePath">The texture path..</param>
-        /// <param name="thickness">The line thickness keyframes..</param>
-        /// <param name="vertices">The mesh vertices..</param>
-        /// <param name="zDepth">The painter&#39;s-algorithm depth..</param>
-        public Object3dConfigureRequest(bool? additive = default, List<double> bitmapSize = default, Color4 color = default, double? commandSplitThreshold = default, Vector3 dimensions = default, bool? dofDisabled = default, int? dofLevel = default, List<Keyframe3> end = default, bool? exclude = default, List<MeshFace> faces = default, OsbLayer? layer = default, bool? lodDisabled = default, int? lodLevel = default, Dictionary<string, string> materials = default, string name = default, Object3d varObject = default, double? opacity = default, Vector4 orientation = default, int? origin = default, Vector3 pivot = default, List<List<Keyframe3>> points = default, Vector3 position = default, Vector3 rotation = default, double? rotationX = default, double? rotationY = default, double? rotationZ = default, Vector3 scale = default, List<Keyframe3> start = default, string texturePath = default, List<Keyframe1> thickness = default, List<Vector3> vertices = default, double? zDepth = default)
+        public Object3dConfigureRequest(double? commandSplitThreshold = default, bool? dofDisabled = default, int? dofLevel = default, bool? exclude = default, OsbLayer? layer = default, bool? lodDisabled = default, int? lodLevel = default, string name = default, Object3d varObject = default)
         {
-            this.Additive = additive;
-            this.BitmapSize = bitmapSize;
-            this.Color = color;
             this.CommandSplitThreshold = commandSplitThreshold;
-            this.Dimensions = dimensions;
             this.DofDisabled = dofDisabled;
             this.DofLevel = dofLevel;
-            this.End = end;
             this.Exclude = exclude;
-            this.Faces = faces;
             this.Layer = layer;
             this.LodDisabled = lodDisabled;
             this.LodLevel = lodLevel;
-            this.Materials = materials;
             this.Name = name;
             this.Object = varObject;
-            this.Opacity = opacity;
-            this.Orientation = orientation;
-            this.Origin = origin;
-            this.Pivot = pivot;
-            this.Points = points;
-            this.Position = position;
-            this.Rotation = rotation;
-            this.RotationX = rotationX;
-            this.RotationY = rotationY;
-            this.RotationZ = rotationZ;
-            this.Scale = scale;
-            this.Start = start;
-            this.TexturePath = texturePath;
-            this.Thickness = thickness;
-            this.Vertices = vertices;
-            this.ZDepth = zDepth;
         }
-
-        /// <summary>
-        /// Whether the object starts additive.
-        /// </summary>
-        /// <value>Whether the object starts additive.</value>
-        [DataMember(Name = "additive", EmitDefaultValue = true)]
-        public bool? Additive { get; set; }
-
-        /// <summary>
-        /// The texture size used for scale conversion.
-        /// </summary>
-        /// <value>The texture size used for scale conversion.</value>
-        [DataMember(Name = "bitmapSize", EmitDefaultValue = true)]
-        public List<double> BitmapSize { get; set; }
-
-        /// <summary>
-        /// The initial tint color.
-        /// </summary>
-        /// <value>The initial tint color.</value>
-        [DataMember(Name = "color", EmitDefaultValue = true)]
-        public Color4 Color { get; set; }
 
         /// <summary>
         /// The command split threshold for &#x60;.osb&#x60; export.
@@ -139,13 +72,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The command split threshold for &#x60;.osb&#x60; export.</value>
         [DataMember(Name = "commandSplitThreshold", EmitDefaultValue = true)]
         public double? CommandSplitThreshold { get; set; }
-
-        /// <summary>
-        /// The object dimensions.
-        /// </summary>
-        /// <value>The object dimensions.</value>
-        [DataMember(Name = "dimensions", EmitDefaultValue = true)]
-        public Vector3 Dimensions { get; set; }
 
         /// <summary>
         /// Whether depth-of-field processing is disabled.
@@ -162,25 +88,11 @@ namespace tochiRes.osbTK.Model
         public int? DofLevel { get; set; }
 
         /// <summary>
-        /// The line end keyframes.
-        /// </summary>
-        /// <value>The line end keyframes.</value>
-        [DataMember(Name = "end", EmitDefaultValue = false)]
-        public List<Keyframe3> End { get; set; }
-
-        /// <summary>
         /// Whether the object is excluded from output.
         /// </summary>
         /// <value>Whether the object is excluded from output.</value>
         [DataMember(Name = "exclude", EmitDefaultValue = true)]
         public bool? Exclude { get; set; }
-
-        /// <summary>
-        /// The mesh faces.
-        /// </summary>
-        /// <value>The mesh faces.</value>
-        [DataMember(Name = "faces", EmitDefaultValue = false)]
-        public List<MeshFace> Faces { get; set; }
 
         /// <summary>
         /// Whether level-of-detail processing is disabled.
@@ -197,13 +109,6 @@ namespace tochiRes.osbTK.Model
         public int? LodLevel { get; set; }
 
         /// <summary>
-        /// Material name to sprite path.
-        /// </summary>
-        /// <value>Material name to sprite path.</value>
-        [DataMember(Name = "materials", EmitDefaultValue = false)]
-        public Dictionary<string, string> Materials { get; set; }
-
-        /// <summary>
         /// A label for debugging.
         /// </summary>
         /// <value>A label for debugging.</value>
@@ -218,118 +123,6 @@ namespace tochiRes.osbTK.Model
         public Object3d Object { get; set; }
 
         /// <summary>
-        /// The initial opacity in &#x60;0..&#x3D;1&#x60;.
-        /// </summary>
-        /// <value>The initial opacity in &#x60;0..&#x3D;1&#x60;.</value>
-        [DataMember(Name = "opacity", EmitDefaultValue = true)]
-        public double? Opacity { get; set; }
-
-        /// <summary>
-        /// The orientation quaternion.
-        /// </summary>
-        /// <value>The orientation quaternion.</value>
-        [DataMember(Name = "orientation", EmitDefaultValue = true)]
-        public Vector4 Orientation { get; set; }
-
-        /// <summary>
-        /// The sprite anchor origin id (&#x60;0..8&#x60;).
-        /// </summary>
-        /// <value>The sprite anchor origin id (&#x60;0..8&#x60;).</value>
-        [DataMember(Name = "origin", EmitDefaultValue = true)]
-        public int? Origin { get; set; }
-
-        /// <summary>
-        /// The local pivot.
-        /// </summary>
-        /// <value>The local pivot.</value>
-        [DataMember(Name = "pivot", EmitDefaultValue = true)]
-        public Vector3 Pivot { get; set; }
-
-        /// <summary>
-        /// The triangle point channels.
-        /// </summary>
-        /// <value>The triangle point channels.</value>
-        [DataMember(Name = "points", EmitDefaultValue = false)]
-        public List<List<Keyframe3>> Points { get; set; }
-
-        /// <summary>
-        /// The initial position.
-        /// </summary>
-        /// <value>The initial position.</value>
-        [DataMember(Name = "position", EmitDefaultValue = true)]
-        public Vector3 Position { get; set; }
-
-        /// <summary>
-        /// The initial rotation.
-        /// </summary>
-        /// <value>The initial rotation.</value>
-        [DataMember(Name = "rotation", EmitDefaultValue = true)]
-        public Vector3 Rotation { get; set; }
-
-        /// <summary>
-        /// The independent X rotation.
-        /// </summary>
-        /// <value>The independent X rotation.</value>
-        [DataMember(Name = "rotationX", EmitDefaultValue = true)]
-        public double? RotationX { get; set; }
-
-        /// <summary>
-        /// The independent Y rotation.
-        /// </summary>
-        /// <value>The independent Y rotation.</value>
-        [DataMember(Name = "rotationY", EmitDefaultValue = true)]
-        public double? RotationY { get; set; }
-
-        /// <summary>
-        /// The independent Z rotation.
-        /// </summary>
-        /// <value>The independent Z rotation.</value>
-        [DataMember(Name = "rotationZ", EmitDefaultValue = true)]
-        public double? RotationZ { get; set; }
-
-        /// <summary>
-        /// The initial scale.
-        /// </summary>
-        /// <value>The initial scale.</value>
-        [DataMember(Name = "scale", EmitDefaultValue = true)]
-        public Vector3 Scale { get; set; }
-
-        /// <summary>
-        /// The line start keyframes.
-        /// </summary>
-        /// <value>The line start keyframes.</value>
-        [DataMember(Name = "start", EmitDefaultValue = false)]
-        public List<Keyframe3> Start { get; set; }
-
-        /// <summary>
-        /// The texture path.
-        /// </summary>
-        /// <value>The texture path.</value>
-        [DataMember(Name = "texturePath", EmitDefaultValue = true)]
-        public string TexturePath { get; set; }
-
-        /// <summary>
-        /// The line thickness keyframes.
-        /// </summary>
-        /// <value>The line thickness keyframes.</value>
-        [DataMember(Name = "thickness", EmitDefaultValue = false)]
-        public List<Keyframe1> Thickness { get; set; }
-
-        /// <summary>
-        /// The mesh vertices.
-        /// </summary>
-        /// <value>The mesh vertices.</value>
-        [DataMember(Name = "vertices", EmitDefaultValue = false)]
-        public List<Vector3> Vertices { get; set; }
-
-        /// <summary>
-        /// The painter&#39;s-algorithm depth.
-        /// </summary>
-        /// <value>The painter&#39;s-algorithm depth.</value>
-        [DataMember(Name = "zDepth", EmitDefaultValue = true)]
-        public double? ZDepth { get; set; }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -337,38 +130,15 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Object3dConfigureRequest {\n");
-            sb.Append("  Additive: ").Append(Additive).Append("\n");
-            sb.Append("  BitmapSize: ").Append(BitmapSize).Append("\n");
-            sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  CommandSplitThreshold: ").Append(CommandSplitThreshold).Append("\n");
-            sb.Append("  Dimensions: ").Append(Dimensions).Append("\n");
             sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
             sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
-            sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
-            sb.Append("  Faces: ").Append(Faces).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");
             sb.Append("  LodLevel: ").Append(LodLevel).Append("\n");
-            sb.Append("  Materials: ").Append(Materials).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Object: ").Append(Object).Append("\n");
-            sb.Append("  Opacity: ").Append(Opacity).Append("\n");
-            sb.Append("  Orientation: ").Append(Orientation).Append("\n");
-            sb.Append("  Origin: ").Append(Origin).Append("\n");
-            sb.Append("  Pivot: ").Append(Pivot).Append("\n");
-            sb.Append("  Points: ").Append(Points).Append("\n");
-            sb.Append("  Position: ").Append(Position).Append("\n");
-            sb.Append("  Rotation: ").Append(Rotation).Append("\n");
-            sb.Append("  RotationX: ").Append(RotationX).Append("\n");
-            sb.Append("  RotationY: ").Append(RotationY).Append("\n");
-            sb.Append("  RotationZ: ").Append(RotationZ).Append("\n");
-            sb.Append("  Scale: ").Append(Scale).Append("\n");
-            sb.Append("  Start: ").Append(Start).Append("\n");
-            sb.Append("  TexturePath: ").Append(TexturePath).Append("\n");
-            sb.Append("  Thickness: ").Append(Thickness).Append("\n");
-            sb.Append("  Vertices: ").Append(Vertices).Append("\n");
-            sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -399,12 +169,6 @@ namespace tochiRes.osbTK.Model
             if (this.LodLevel < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for LodLevel, must be a value greater than or equal to 0.", new [] { "LodLevel" });
-            }
-
-            // Origin (int?) minimum
-            if (this.Origin < (int?)0)
-            {
-                yield return new ValidationResult("Invalid value for Origin, must be a value greater than or equal to 0.", new [] { "Origin" });
             }
 
             yield break;

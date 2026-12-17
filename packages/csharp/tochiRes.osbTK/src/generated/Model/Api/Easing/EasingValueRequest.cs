@@ -34,13 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "EasingValueRequest")]
     public partial class EasingValueRequest : IValidatableObject
     {
-
-        /// <summary>
-        /// A named easing (used when &#x60;cubicBezier&#x60; is absent).
-        /// </summary>
-        /// <value>A named easing (used when &#x60;cubicBezier&#x60; is absent).</value>
-        [DataMember(Name = "easing", EmitDefaultValue = true)]
-        public Easing? Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingValueRequest" /> class.
         /// </summary>
@@ -49,13 +42,11 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingValueRequest" /> class.
         /// </summary>
-        /// <param name="cubicBezier">A CSS-style cubic-bezier easing..</param>
-        /// <param name="easing">A named easing (used when &#x60;cubicBezier&#x60; is absent)..</param>
+        /// <param name="easing">The easing function or custom cubic-bezier curve..</param>
         /// <param name="t">The normalized time in &#x60;0.0..&#x3D;1.0&#x60;. (required).</param>
-        public EasingValueRequest(CubicBezierEasing cubicBezier = default, Easing? easing = default, double t = default)
+        public EasingValueRequest(EasingValue easing = default, double t = default)
         {
             this.T = t;
-            this.CubicBezier = cubicBezier;
             this.Easing = easing;
         }
 
@@ -69,11 +60,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// A CSS-style cubic-bezier easing.
+        /// The easing function or custom cubic-bezier curve.
         /// </summary>
-        /// <value>A CSS-style cubic-bezier easing.</value>
-        [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public CubicBezierEasing CubicBezier { get; set; }
+        /// <value>The easing function or custom cubic-bezier curve.</value>
+        [DataMember(Name = "easing", EmitDefaultValue = false)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The normalized time in &#x60;0.0..&#x3D;1.0&#x60;.
@@ -90,7 +81,6 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class EasingValueRequest {\n");
-            sb.Append("  CubicBezier: ").Append(CubicBezier).Append("\n");
             sb.Append("  Easing: ").Append(Easing).Append("\n");
             sb.Append("  T: ").Append(T).Append("\n");
             sb.Append("}\n");

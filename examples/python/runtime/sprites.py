@@ -28,7 +28,7 @@ from osbtk.client.options import (
 )
 from osbtk.models import (
     CubicBezierEasing,
-    Easing,
+    OsbEasing,
     OsbOrigin,
     ParameterType,
     StoryboardCommandKind,
@@ -52,7 +52,7 @@ def main() -> None:
             "move",
             0,
             1000,
-            Easing.OUTQUAD,
+            OsbEasing.OUTQUAD,
             {"x": 0, "y": 0},
             {"x": 100, "y": 0},
         )
@@ -61,18 +61,17 @@ def main() -> None:
                 kind="fade",
                 startTime=0,
                 endTime=1000,
-                easing=Easing.NONE,
+                easing=CubicBezierEasing(0.42, 0, 0.58, 1),
                 start=0,
                 end=1,
-                cubicBezier=CubicBezierEasing(0.42, 0, 0.58, 1),
             )
         )
-        sprite.move(Easing.OUTQUAD, 0, 1000, {"x": 0, "y": 0}, {"x": 200, "y": 0})
+        sprite.move(OsbEasing.OUTQUAD, 0, 1000, {"x": 0, "y": 0}, {"x": 200, "y": 0})
         sprite.move_x(0, 10)
         sprite.move_y(0, 20)
         sprite.scale(0, 1.2)
         sprite.scale_vec(
-            Easing.NONE, 0, 1000, {"x": 1, "y": 1}, {"x": 2, "y": 2}
+            OsbEasing.NONE, 0, 1000, {"x": 1, "y": 1}, {"x": 2, "y": 2}
         )
         sprite.rotate(0, 0.5)
         sprite.fade(0, 1)
@@ -82,7 +81,7 @@ def main() -> None:
         sprite.additive(0, 500)
         sprite.flip_h(0, 500)
         sprite.flip_v(0, 500)
-        sprite.parameter(Easing.NONE, 0, 500, ParameterType.ADDITIVE)
+        sprite.parameter(OsbEasing.NONE, 0, 500, ParameterType.ADDITIVE)
         sprite.start_loop_group(1000, 2)
         sprite.fade(0, 1)
         sprite.end_group()

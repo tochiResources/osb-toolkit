@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A CSS-style cubic-bezier easing with optional amplification about linear.  The curve runs from &#x60;(0, 0)&#x60; to &#x60;(1, 1)&#x60; through control points &#x60;(x1, y1)&#x60; and &#x60;(x2, y2)&#x60;. When &#x60;amplify&#x60; is present the curve&#39;s deviation from linear is scaled by that amount, keeping both endpoints fixed.
+    /// A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from &#x60;(0, 0)&#x60; to &#x60;(1, 1)&#x60; through control points &#x60;(x1, y1)&#x60; and &#x60;(x2, y2)&#x60;. &#x60;intensity&#x60; warps the curve&#39;s timing while keeping both endpoints fixed; the default is &#x60;2&#x60;.
     /// </summary>
     [DataContract(Name = "CubicBezierEasing")]
     public partial class CubicBezierEasing : IValidatableObject
@@ -38,30 +38,33 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="CubicBezierEasing" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        public CubicBezierEasing() { }
+        public CubicBezierEasing()
+        {
+            this.Intensity = 2D;
+        }
         /// <summary>
         /// Initializes a new instance of the <see cref="CubicBezierEasing" /> class.
         /// </summary>
-        /// <param name="amplify">An optional amplification amount (&#x60;&gt;1&#x60; strengthens the curve, &#x60;&lt;1&#x60; relaxes it toward linear)..</param>
+        /// <param name="intensity">How strong the easing should be (&#x60;&gt;1&#x60; strengthens the deviation from linear, &#x60;&lt;1&#x60; relaxes it toward linear). (default to 2D).</param>
         /// <param name="x1">The first control point&#39;s x coordinate. (required).</param>
         /// <param name="x2">The second control point&#39;s x coordinate. (required).</param>
         /// <param name="y1">The first control point&#39;s y coordinate. (required).</param>
         /// <param name="y2">The second control point&#39;s y coordinate. (required).</param>
-        public CubicBezierEasing(double x1, double y1, double x2, double y2, double? amplify = null)
+        public CubicBezierEasing(double x1, double y1, double x2, double y2, double intensity = 2D)
         {
             this.X1 = x1;
             this.Y1 = y1;
             this.X2 = x2;
             this.Y2 = y2;
-            this.Amplify = amplify;
+            this.Intensity = intensity;
         }
 
         /// <summary>
-        /// An optional amplification amount (&#x60;&gt;1&#x60; strengthens the curve, &#x60;&lt;1&#x60; relaxes it toward linear).
+        /// How strong the easing should be (&#x60;&gt;1&#x60; strengthens the deviation from linear, &#x60;&lt;1&#x60; relaxes it toward linear).
         /// </summary>
-        /// <value>An optional amplification amount (&#x60;&gt;1&#x60; strengthens the curve, &#x60;&lt;1&#x60; relaxes it toward linear).</value>
-        [DataMember(Name = "amplify", EmitDefaultValue = true)]
-        public double? Amplify { get; set; }
+        /// <value>How strong the easing should be (&#x60;&gt;1&#x60; strengthens the deviation from linear, &#x60;&lt;1&#x60; relaxes it toward linear).</value>
+        [DataMember(Name = "intensity", EmitDefaultValue = false)]
+        public double Intensity { get; set; }
 
         /// <summary>
         /// The first control point&#39;s x coordinate.
@@ -99,7 +102,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class CubicBezierEasing {\n");
-            sb.Append("  Amplify: ").Append(Amplify).Append("\n");
+            sb.Append("  Intensity: ").Append(Intensity).Append("\n");
             sb.Append("  X1: ").Append(X1).Append("\n");
             sb.Append("  X2: ").Append(X2).Append("\n");
             sb.Append("  Y1: ").Append(Y1).Append("\n");

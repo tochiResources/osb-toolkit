@@ -8,8 +8,6 @@ using tochiRes.osbTK.Model;
 
 using OsbExamples.Shared;
 
-using EasingValue = tochiRes.osbTK.Model.Easing;
-
 namespace OsbExamples.Libraries;
 
 public static class Keyframe
@@ -23,7 +21,7 @@ public static class Keyframe
                 new KeyframeAlignKeyframesOptions { Channel = channel, Beat = 250 }
             ),
             ease = tochiRes.osbTK.Client.Core.Keyframe.EaseKeyframes(
-                new KeyframeEaseKeyframesOptions { Channel = channel, Easing = EasingValue.OutQuad }
+                new KeyframeEaseKeyframesOptions { Channel = channel, Easing = OsbEasing.OutQuad }
             ),
             flatten = tochiRes.osbTK.Client.Core.Keyframe.Flatten(
                 new KeyframeFlattenOptions { Channel = channel, Mode = FlattenMode.Mean }

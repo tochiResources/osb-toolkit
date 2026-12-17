@@ -5,7 +5,7 @@ import {
   CoreEasing,
   createStoryboard,
   CubicBezierEasing,
-  Easing,
+  OsbEasing,
   Engine,
   Generator,
   Layer as OsbClientLayer,
@@ -90,10 +90,10 @@ describe('@tochii/osb-sdk-js (core)', () => {
   });
 
   it('applies easing', async () => {
-    expect(await CoreEasing.applyEasing({ easing: Easing.InQuad, t: 0.5 })).toBeCloseTo(0.25, 6);
+    expect(await CoreEasing.applyEasing({ easing: OsbEasing.InQuad, t: 0.5 })).toBeCloseTo(0.25, 6);
     expect(
       await CoreEasing.easingValue({
-        cubicBezier: CubicBezierEasing(0.42, 0.0, 0.58, 1.0),
+        easing: CubicBezierEasing(0.42, 0.0, 0.58, 1.0),
         t: 1.0,
       })
     ).toBeCloseTo(1.0, 6);
@@ -108,7 +108,7 @@ describe('@tochii/osb-sdk-js (core)', () => {
         'move',
         0,
         1000,
-        Easing.None,
+        OsbEasing.None,
         { kind: 'vector2', value: { x: 0, y: 0 } },
         { kind: 'vector2', value: { x: 100, y: 0 } }
       );
@@ -212,13 +212,13 @@ describe('@tochii/osb-sdk-js (core)', () => {
       await sprite.moveX([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
       const early = await sprite.stateAt(250);
       expect(early.opacity).toBeLessThan(0.05);
-      expect(early.position.x).toBeGreaterThan(0.1);
-      expect(early.position.x).toBeLessThan(0.16);
+      expect(early.position.x).toBeGreaterThan(0.04);
+      expect(early.position.x).toBeLessThan(0.05);
       const commands = await sprite.commands();
       const fade = commands.commands.find(command => command.kind === 'fade');
-      expect(fade?.cubicBezier).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1, amplify: 2 });
+      expect(fade?.easing).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1 });
       const moveX = commands.commands.find(command => command.kind === 'moveX');
-      expect(moveX?.cubicBezier).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1 });
+      expect(moveX?.easing).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1 });
     } finally {
       generator.dispose();
     }
@@ -308,18 +308,18 @@ describe('@tochii/osb-sdk-js (core)', () => {
       const layer = await generator.getLayer('Foreground');
       const sprite = await layer.createSprite('generator/dot.png', OsbOrigin.Centre);
 
-      await sprite.move(Easing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 200, y: 0 });
-      await sprite.scale(Easing.None, 0, 1000, 1, 2);
+      await sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 200, y: 0 });
+      await sprite.scale(OsbEasing.None, 0, 1000, 1, 2);
       await sprite.scaleVec(0, { x: 1, y: 1 });
       await sprite.rotate(0, 0.5);
-      await sprite.fade(Easing.OutQuad, 0, 400, 0, 1);
+      await sprite.fade(OsbEasing.OutQuad, 0, 400, 0, 1);
       await sprite.color(0, { r: 1, g: 0, b: 0, a: 1 });
       await sprite.colorHsb(0, { r: 1, g: 0, b: 0, a: 1 });
       await sprite.anchor(0, { x: 10, y: 10 });
       await sprite.additive(0, 100);
       await sprite.flipH(0);
       await sprite.flipV(0);
-      await sprite.parameter(Easing.None, 0, 0, 'Additive');
+      await sprite.parameter(OsbEasing.None, 0, 0, 'Additive');
 
       const axis = await layer.createSprite('generator/dot.png', OsbOrigin.Centre);
       await axis.moveX(0, 50);

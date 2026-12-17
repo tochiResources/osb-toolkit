@@ -59,7 +59,7 @@ public abstract class Easing
     /// <param name="Easing">The easing function.</param>
     /// <param name="T">The normalized time.</param>
     /// <returns>The amplified easing value</returns>
-    public static double AmplifyEasing(double Amount, Model.Easing Easing, double T) =>
+    public static double AmplifyEasing(double Amount, Model.OsbEasing Easing, double T) =>
         AmplifyEasing(new EasingAmplifyEasingOptions { Amount = Amount, Easing = Easing, T = T });
 
     /// <summary>
@@ -75,7 +75,7 @@ public abstract class Easing
     /// <param name="Easing">The easing function.</param>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
     /// <returns>The eased value at `t`</returns>
-    public static double ApplyEasing(Model.Easing Easing, double T) =>
+    public static double ApplyEasing(Model.OsbEasing Easing, double T) =>
         ApplyEasing(new ApplyEasingOptions { Easing = Easing, T = T });
 
     /// <summary>
@@ -111,7 +111,7 @@ public abstract class Easing
     /// <param name="B">The second easing.</param>
     /// <param name="T">The normalized time.</param>
     /// <returns>The blended easing value</returns>
-    public static double BlendEasing(Model.Easing A, Model.Easing B, double T) =>
+    public static double BlendEasing(Model.OsbEasing A, Model.OsbEasing B, double T) =>
         BlendEasing(new EasingBlendEasingOptions { A = A, B = B, T = T });
 
     /// <summary>
@@ -122,7 +122,7 @@ public abstract class Easing
     /// <param name="T">The normalized time.</param>
     /// <param name="Amount">The blend amount (default `0.5`).</param>
     /// <returns>The blended easing value</returns>
-    public static double BlendEasing(Model.Easing A, Model.Easing B, double T, double? Amount) =>
+    public static double BlendEasing(Model.OsbEasing A, Model.OsbEasing B, double T, double? Amount) =>
         BlendEasing(new EasingBlendEasingOptions { A = A, B = B, T = T, Amount = Amount });
 
     /// <summary>
@@ -163,7 +163,7 @@ public abstract class Easing
     /// <param name="Outer">The outer easing.</param>
     /// <param name="T">The normalized time.</param>
     /// <returns>The composed easing value</returns>
-    public static double ComposeEasing(Model.Easing Inner, Model.Easing Outer, double T) =>
+    public static double ComposeEasing(Model.OsbEasing Inner, Model.OsbEasing Outer, double T) =>
         ComposeEasing(new EasingComposeEasingOptions { Inner = Inner, Outer = Outer, T = T });
 
     /// <summary>
@@ -185,27 +185,17 @@ public abstract class Easing
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
-    /// <param name="Easing">A named easing (used when `cubicBezier` is absent).</param>
+    /// <param name="Easing">The easing function or custom cubic-bezier curve.</param>
     /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
-    public static double EasingValue(double T, Model.Easing? Easing) =>
+    public static double EasingValue(double T, Model.EasingValue Easing) =>
         EasingValue(new EasingValueOptions { T = T, Easing = Easing });
-
-    /// <summary>
-    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-    /// </summary>
-    /// <param name="T">The normalized time in `0.0..=1.0`.</param>
-    /// <param name="Easing">A named easing (used when `cubicBezier` is absent).</param>
-    /// <param name="CubicBezier">A CSS-style cubic-bezier easing.</param>
-    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
-    public static double EasingValue(double T, Model.Easing? Easing, Model.CubicBezierEasing CubicBezier) =>
-        EasingValue(new EasingValueOptions { T = T, Easing = Easing, CubicBezier = CubicBezier });
 
     /// <summary>
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="options">A named-or-custom easing evaluation request.</param>
     /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
-    public static double EasingValue(EasingValueOptions options) => Api.EasingValue(new Model.EasingValueRequest(options.CubicBezier, options.Easing, options.T)).Value;
+    public static double EasingValue(EasingValueOptions options) => Api.EasingValue(new Model.EasingValueRequest(options.Easing, options.T)).Value;
 
     /// <summary>
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
@@ -213,7 +203,7 @@ public abstract class Easing
     /// <param name="Easing">The easing function.</param>
     /// <param name="T">The normalized time.</param>
     /// <returns>The mirrored easing value</returns>
-    public static double MirrorEasing(Model.Easing Easing, double T) =>
+    public static double MirrorEasing(Model.OsbEasing Easing, double T) =>
         MirrorEasing(new EasingMirrorEasingOptions { Easing = Easing, T = T });
 
     /// <summary>
@@ -229,7 +219,7 @@ public abstract class Easing
     /// <param name="Easing">The easing function.</param>
     /// <param name="T">The normalized time.</param>
     /// <returns>The ping-ponged easing value</returns>
-    public static double PingPongEasing(Model.Easing Easing, double T) =>
+    public static double PingPongEasing(Model.OsbEasing Easing, double T) =>
         PingPongEasing(new EasingPingPongEasingOptions { Easing = Easing, T = T });
 
     /// <summary>
@@ -261,7 +251,7 @@ public abstract class Easing
     /// <param name="Easing">The easing function.</param>
     /// <param name="T">The normalized time.</param>
     /// <returns>The repeated easing value</returns>
-    public static double RepeatEasing(Model.Easing Easing, double T) =>
+    public static double RepeatEasing(Model.OsbEasing Easing, double T) =>
         RepeatEasing(new EasingRepeatEasingOptions { Easing = Easing, T = T });
 
     /// <summary>
@@ -271,7 +261,7 @@ public abstract class Easing
     /// <param name="T">The normalized time.</param>
     /// <param name="Count">The repeat count (default `2`).</param>
     /// <returns>The repeated easing value</returns>
-    public static double RepeatEasing(Model.Easing Easing, double T, int? Count) =>
+    public static double RepeatEasing(Model.OsbEasing Easing, double T, int? Count) =>
         RepeatEasing(new EasingRepeatEasingOptions { Easing = Easing, T = T, Count = Count });
 
     /// <summary>
@@ -287,7 +277,7 @@ public abstract class Easing
     /// <param name="Easing">The easing function.</param>
     /// <param name="T">The normalized time.</param>
     /// <returns>The time-reversed easing value</returns>
-    public static double ReverseEasing(Model.Easing Easing, double T) =>
+    public static double ReverseEasing(Model.OsbEasing Easing, double T) =>
         ReverseEasing(new EasingReverseEasingOptions { Easing = Easing, T = T });
 
     /// <summary>
@@ -332,7 +322,7 @@ public abstract class Easing
     /// </summary>
     /// <param name="Easing">The easing function.</param>
     /// <returns>The evenly spaced easing samples</returns>
-    public static List<double> SampleEasing(Model.Easing Easing) =>
+    public static List<double> SampleEasing(Model.OsbEasing Easing) =>
         SampleEasing(new EasingSampleEasingOptions { Easing = Easing });
 
     /// <summary>
@@ -341,7 +331,7 @@ public abstract class Easing
     /// <param name="Easing">The easing function.</param>
     /// <param name="Count">The sample count (default `8`).</param>
     /// <returns>The evenly spaced easing samples</returns>
-    public static List<double> SampleEasing(Model.Easing Easing, int? Count) =>
+    public static List<double> SampleEasing(Model.OsbEasing Easing, int? Count) =>
         SampleEasing(new EasingSampleEasingOptions { Easing = Easing, Count = Count });
 
     /// <summary>
@@ -375,7 +365,7 @@ public abstract class Easing
     /// <param name="T">The normalized time.</param>
     /// <param name="To">The remap range end.</param>
     /// <returns>The eased value over the remapped subrange</returns>
-    public static double StretchEasing(Model.Easing Easing, double From, double T, double To) =>
+    public static double StretchEasing(Model.OsbEasing Easing, double From, double T, double To) =>
         StretchEasing(new EasingStretchEasingOptions { Easing = Easing, From = From, T = T, To = To });
 
     /// <summary>

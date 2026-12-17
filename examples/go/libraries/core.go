@@ -27,11 +27,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	eased, _, err := client.Easing.ApplyEasing(ctx, options.ApplyEasingOptions{Easing: osb.EASING_IN_QUAD, T: 0.5})
+	eased, _, err := client.Easing.ApplyEasing(ctx, options.ApplyEasingOptions{Easing: osb.OSBEASING_IN_QUAD, T: 0.5})
 	if err != nil {
 		panic(err)
 	}
-	customEased, _, err := client.Easing.EasingValue(ctx, options.EasingValueOptions{CubicBezier: osb.NewCubicBezierEasing(0.42, 0, 0.58, 1), T: 0.5})
+	customEased, _, err := client.Easing.EasingValue(ctx, options.EasingValueOptions{Easing: osb.CubicBezierEasingValue(0.42, 0, 0.58, 1), T: 0.5})
 	if err != nil {
 		panic(err)
 	}
@@ -48,15 +48,15 @@ func main() {
 		panic(err)
 	}
 	vec2Add, _, err := client.Math.Vec2Add(ctx, options.MathVec2AddOptions{
-		A: osb.Vector2{X: 1, Y: 2},
+		A: osb.Vector2One,
 		B: osb.Vector2{X: 3, Y: 4},
 	})
 	if err != nil {
 		panic(err)
 	}
 	colorLerp, _, err := client.Math.ColorLerp(ctx, options.MathColorLerpOptions{
-		A: osb.Color4{R: 1, G: 0, B: 0, A: 1},
-		B: osb.Color4{R: 0, G: 0, B: 1, A: 1},
+		A: osb.Color4Red,
+		B: osb.Color4Blue,
 		T: 0.5,
 	})
 	if err != nil {
@@ -71,7 +71,10 @@ func main() {
 		"inBounds":     inBounds,
 		"clamp":        clamp,
 		"vec2Add":      vec2Add,
+		"vec2Dot":      osb.Vector2{X: 1, Y: 2}.Dot(osb.Vector2{X: 3, Y: 4}),
+		"vec2Length":   osb.Vector2{X: 3, Y: 4}.Length(),
 		"colorLerp":    colorLerp,
+		"colorMix":     osb.Color4Red.Lerp(osb.Color4Blue, 0.5),
 		"pi":           client.Math.PI(),
 	})
 }

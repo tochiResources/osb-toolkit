@@ -23,14 +23,14 @@ Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 ```ts
 fft(path: string): FftResult
 fft(path: string, cutoff: number | null): FftResult
-fft(path: string, cutoff: number | null, easing: Easing | null): FftResult
-fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): FftResult
-fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): FftResult
-fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): FftResult
-fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null): FftResult
-fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null): FftResult
-fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null): FftResult
-fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null, time: number | null): FftResult
+fft(path: string, cutoff: number | null, easing: OsbEasing | null): FftResult
+fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null): FftResult
+fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null): FftResult
+fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): FftResult
+fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null): FftResult
+fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null): FftResult
+fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null): FftResult
+fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null, time: number | null): FftResult
 fft(options: FftOptions): FftResult
 ```
 
@@ -42,7 +42,7 @@ An FFT request against a `.wav` file.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | Path to the audio file. |
 | `cutoff` | `number | null` | no | A normalization cut-off fraction in `0..=1`. |
-| `easing` | `Easing | null` | no | The easing applied across the bins. |
+| `easing` | `OsbEasing | null` | no | The easing applied across the bins. |
 | `floatingPointValues` | `number | null` | no | Number of raw FFT floating-point values (default 1024). |
 | `frequencyCutoff` | `number | null` | no | A frequency cut-off in hertz. |
 | `lengthMultiplier` | `number | null` | no | Output length multiplier (source default 10 for advanced sampling). |
@@ -58,13 +58,13 @@ Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and a
 ```ts
 getFft(time: number, magnitudes: number): FftResult
 getFft(time: number, magnitudes: number, cutoff: number | null): FftResult
-getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null): FftResult
-getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): FftResult
-getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): FftResult
-getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): FftResult
-getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): FftResult
-getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): FftResult
-getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): FftResult
+getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null): FftResult
+getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null): FftResult
+getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null): FftResult
+getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): FftResult
+getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): FftResult
+getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): FftResult
+getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): FftResult
 getFft(options: GetFftOptions): FftResult
 ```
 
@@ -77,7 +77,7 @@ An FFT request against the runtime's loaded audio.
 | `time` | `number` | yes | Sample time in milliseconds. |
 | `magnitudes` | `number` | yes | Number of frequency bins. |
 | `cutoff` | `number | null` | no | A normalization cut-off fraction in `0..=1`. |
-| `easing` | `Easing | null` | no | The easing applied across the bins. |
+| `easing` | `OsbEasing | null` | no | The easing applied across the bins. |
 | `floatingPointValues` | `number | null` | no | Number of raw FFT floating-point values (default 1024). |
 | `frequencyCutoff` | `number | null` | no | A frequency cut-off in hertz (enables advanced spectrum sampling). |
 | `lengthMultiplier` | `number | null` | no | Output length multiplier (source default 10 for advanced sampling). |

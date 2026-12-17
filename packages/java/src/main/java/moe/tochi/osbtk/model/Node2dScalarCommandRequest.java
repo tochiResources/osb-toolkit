@@ -21,8 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.Object2d;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -55,15 +54,10 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Node2dScalarCommandRequest {
-  public static final String SERIALIZED_NAME_CUBIC_BEZIER = "cubicBezier";
-  @SerializedName(SERIALIZED_NAME_CUBIC_BEZIER)
-  @javax.annotation.Nullable
-  private CubicBezierEasing cubicBezier;
-
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nullable
-  private Easing easing;
+  private EasingValue easing;
 
   public static final String SERIALIZED_NAME_END = "end";
   @SerializedName(SERIALIZED_NAME_END)
@@ -93,26 +87,7 @@ public class Node2dScalarCommandRequest {
   public Node2dScalarCommandRequest() {
   }
 
-  public Node2dScalarCommandRequest cubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
-    this.cubicBezier = cubicBezier;
-    return this;
-  }
-
-  /**
-   * An optional cubic-bezier easing.
-   * @return cubicBezier
-   */
-  @javax.annotation.Nullable
-  public CubicBezierEasing getCubicBezier() {
-    return cubicBezier;
-  }
-
-  public void setCubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
-    this.cubicBezier = cubicBezier;
-  }
-
-
-  public Node2dScalarCommandRequest easing(@javax.annotation.Nullable Easing easing) {
+  public Node2dScalarCommandRequest easing(@javax.annotation.Nullable EasingValue easing) {
     this.easing = easing;
     return this;
   }
@@ -122,11 +97,11 @@ public class Node2dScalarCommandRequest {
    * @return easing
    */
   @javax.annotation.Nullable
-  public Easing getEasing() {
+  public EasingValue getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nullable Easing easing) {
+  public void setEasing(@javax.annotation.Nullable EasingValue easing) {
     this.easing = easing;
   }
 
@@ -236,8 +211,7 @@ public class Node2dScalarCommandRequest {
       return false;
     }
     Node2dScalarCommandRequest node2dScalarCommandRequest = (Node2dScalarCommandRequest) o;
-    return Objects.equals(this.cubicBezier, node2dScalarCommandRequest.cubicBezier) &&
-        Objects.equals(this.easing, node2dScalarCommandRequest.easing) &&
+    return Objects.equals(this.easing, node2dScalarCommandRequest.easing) &&
         Objects.equals(this.end, node2dScalarCommandRequest.end) &&
         Objects.equals(this.endTime, node2dScalarCommandRequest.endTime) &&
         Objects.equals(this._object, node2dScalarCommandRequest._object) &&
@@ -251,7 +225,7 @@ public class Node2dScalarCommandRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cubicBezier, easing, end, endTime, _object, start, startTime);
+    return Objects.hash(easing, end, endTime, _object, start, startTime);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -265,7 +239,6 @@ public class Node2dScalarCommandRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Node2dScalarCommandRequest {\n");
-    sb.append("    cubicBezier: ").append(toIndentedString(cubicBezier)).append("\n");
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
@@ -290,7 +263,7 @@ public class Node2dScalarCommandRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cubicBezier", "easing", "end", "endTime", "object", "start", "startTime"));
+    openapiFields = new HashSet<String>(Arrays.asList("easing", "end", "endTime", "object", "start", "startTime"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -317,13 +290,9 @@ public class Node2dScalarCommandRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `cubicBezier`
-      if (jsonObj.get("cubicBezier") != null && !jsonObj.get("cubicBezier").isJsonNull()) {
-        CubicBezierEasing.validateJsonElement(jsonObj.get("cubicBezier"));
-      }
       // validate the optional field `easing`
       if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {
-        Easing.validateJsonElement(jsonObj.get("easing"));
+        EasingValue.validateJsonElement(jsonObj.get("easing"));
       }
       // validate the optional field `object`
       if (jsonObj.get("object") != null && !jsonObj.get("object").isJsonNull()) {

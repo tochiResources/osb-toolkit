@@ -36,13 +36,6 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
-        public Easing Easing { get; set; }
-
-        /// <summary>
         /// The command kind.
         /// </summary>
         /// <value>The command kind.</value>
@@ -60,7 +53,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="easing">The easing function. (required).</param>
         /// <param name="kind">The command kind. (required).</param>
         /// <param name="samples">The sample count..</param>
-        public CommandApplyEasingRequest(List<StoryboardCommand> commands = default, Easing easing = default, StoryboardCommandKind kind = default, int? samples = default)
+        public CommandApplyEasingRequest(List<StoryboardCommand> commands = default, EasingValue easing = default, StoryboardCommandKind kind = default, int? samples = default)
         {
             // to ensure "commands" is required (not null)
             if (commands == null)
@@ -68,6 +61,11 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("commands is a required property for CommandApplyEasingRequest and cannot be null");
             }
             this.Commands = commands;
+            // to ensure "easing" is required (not null)
+            if (easing == null)
+            {
+                throw new ArgumentNullException("easing is a required property for CommandApplyEasingRequest and cannot be null");
+            }
             this.Easing = easing;
             this.Kind = kind;
             this.Samples = samples;
@@ -79,7 +77,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="Commands">The Commands value.</param>
         /// <param name="Easing">The Easing value.</param>
         /// <param name="Kind">The Kind value.</param>
-        public CommandApplyEasingRequest(List<StoryboardCommand> Commands, Easing Easing, StoryboardCommandKind Kind)
+        public CommandApplyEasingRequest(List<StoryboardCommand> Commands, EasingValue Easing, StoryboardCommandKind Kind)
         {
             this.Commands = Commands;
             this.Easing = Easing;
@@ -92,6 +90,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The input commands.</value>
         [DataMember(Name = "commands", IsRequired = true, EmitDefaultValue = true)]
         public List<StoryboardCommand> Commands { get; set; }
+
+        /// <summary>
+        /// The easing function.
+        /// </summary>
+        /// <value>The easing function.</value>
+        [DataMember(Name = "easing", IsRequired = true, EmitDefaultValue = true)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The sample count.

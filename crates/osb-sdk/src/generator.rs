@@ -351,7 +351,7 @@ pub fn run<E: Generate>(
 
 #[cfg(test)]
 mod tests {
-    use crate::models::Easing;
+    use crate::models::OsbEasing;
 
     use super::*;
 
@@ -362,7 +362,7 @@ mod tests {
             let handle = generator.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
             generator
                 .sb()
-                .fade(&handle, 0.0, 100.0, 0.0, 1.0, Easing::None)?;
+                .fade(&handle, 0.0, 100.0, 0.0, 1.0, OsbEasing::None)?;
             Ok(())
         }
     }
@@ -401,7 +401,7 @@ mod tests {
                 100.0,
                 Vector2::new(0.0, 0.0),
                 Vector2::new(10.0, 20.0),
-                Easing::None,
+                OsbEasing::None,
             )
             .unwrap();
         let mid = generator.anchor_at(&handle, 50.0).unwrap();

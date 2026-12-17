@@ -7,6 +7,8 @@ import { runGenerator, targets } from '../shared';
 import {
   addAllOfModelInheritance,
   addCubicBezierConstructor,
+  addEasingConstructor,
+  addPythonMathConvenience,
   addRequiredModelConstructors,
   coerceChildUnionFields,
   emitPythonClient,
@@ -47,8 +49,10 @@ export function generatePython(): void {
     coerceChildUnionFields(join(targets.python, 'models'));
     defaultReadOnlyFields(join(targets.python, 'models'));
     addCubicBezierConstructor(join(targets.python, 'models'));
+    addEasingConstructor(join(targets.python, 'models'));
     addRequiredModelConstructors(join(targets.python, 'models'));
     addAllOfModelInheritance(join(targets.python, 'models'));
+    addPythonMathConvenience(join(targets.python, 'models'));
     restructurePythonGenerated(targets.python);
     emitPythonClient();
     console.log(`openapi: generated Python SDK into ${targets.python}`);

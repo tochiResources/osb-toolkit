@@ -60,11 +60,11 @@ A motion-graphics helper call: a helper `name` plus its input.
 Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
 ```ts
-static easeKeyframes(easing: Easing): KeyframeTransformValue
-static easeKeyframes(easing: Easing, channel: Channel2d | null): KeyframeTransformValue
-static easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-static easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-static easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, samples: number | null): KeyframeTransformValue
+static easeKeyframes(easing: EasingValue): KeyframeTransformValue
+static easeKeyframes(easing: EasingValue, channel: Channel2d | null): KeyframeTransformValue
+static easeKeyframes(easing: EasingValue, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static easeKeyframes(easing: EasingValue, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static easeKeyframes(easing: EasingValue, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, samples: number | null): KeyframeTransformValue
 static easeKeyframes(options: KeyframeEaseKeyframesOptions): KeyframeTransformValue
 ```
 
@@ -74,7 +74,7 @@ Re-ease keyframe spans by inserting intermediate samples for the requested easin
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `EasingValue` | yes | The easing function. |
 | `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |

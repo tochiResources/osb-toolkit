@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **easing** | [**Easing**](Easing.md) | The easing function. | [default to null] |
+| **easing** | [**OsbEasing**](OsbEasing.md) | The easing function. | [default to null] |
 | **t** | **Double** | The normalized time. | [default to null] |
 
 

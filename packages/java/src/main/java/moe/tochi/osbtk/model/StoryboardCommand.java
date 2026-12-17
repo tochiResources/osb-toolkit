@@ -22,10 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.CommandValue;
-import moe.tochi.osbtk.model.CubicBezierEasing;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,15 +54,10 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class StoryboardCommand {
-  public static final String SERIALIZED_NAME_CUBIC_BEZIER = "cubicBezier";
-  @SerializedName(SERIALIZED_NAME_CUBIC_BEZIER)
-  @javax.annotation.Nullable
-  private CubicBezierEasing cubicBezier;
-
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
-  private Easing easing;
+  private EasingValue easing;
 
   public static final String SERIALIZED_NAME_END = "end";
   @SerializedName(SERIALIZED_NAME_END)
@@ -104,7 +97,7 @@ public class StoryboardCommand {
    * @param start the start value
    * @param startTime the startTime value
    */
-  public StoryboardCommand(Easing easing, CommandValue end, Double endTime, StoryboardCommandKind kind, CommandValue start, Double startTime) {
+  public StoryboardCommand(EasingValue easing, CommandValue end, Double endTime, StoryboardCommandKind kind, CommandValue start, Double startTime) {
     this.easing = java.util.Objects.requireNonNull(easing, "easing");
     this.end = java.util.Objects.requireNonNull(end, "end");
     this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
@@ -113,40 +106,21 @@ public class StoryboardCommand {
     this.startTime = java.util.Objects.requireNonNull(startTime, "startTime");
   }
 
-  public StoryboardCommand cubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
-    this.cubicBezier = cubicBezier;
-    return this;
-  }
-
-  /**
-   * An optional CSS-style cubic-bezier custom easing.
-   * @return cubicBezier
-   */
-  @javax.annotation.Nullable
-  public CubicBezierEasing getCubicBezier() {
-    return cubicBezier;
-  }
-
-  public void setCubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
-    this.cubicBezier = cubicBezier;
-  }
-
-
-  public StoryboardCommand easing(@javax.annotation.Nonnull Easing easing) {
+  public StoryboardCommand easing(@javax.annotation.Nonnull EasingValue easing) {
     this.easing = easing;
     return this;
   }
 
   /**
-   * The easing function.
+   * The easing function or custom cubic-bezier curve.
    * @return easing
    */
   @javax.annotation.Nonnull
-  public Easing getEasing() {
+  public EasingValue getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nonnull Easing easing) {
+  public void setEasing(@javax.annotation.Nonnull EasingValue easing) {
     this.easing = easing;
   }
 
@@ -256,8 +230,7 @@ public class StoryboardCommand {
       return false;
     }
     StoryboardCommand storyboardCommand = (StoryboardCommand) o;
-    return Objects.equals(this.cubicBezier, storyboardCommand.cubicBezier) &&
-        Objects.equals(this.easing, storyboardCommand.easing) &&
+    return Objects.equals(this.easing, storyboardCommand.easing) &&
         Objects.equals(this.end, storyboardCommand.end) &&
         Objects.equals(this.endTime, storyboardCommand.endTime) &&
         Objects.equals(this.kind, storyboardCommand.kind) &&
@@ -265,27 +238,15 @@ public class StoryboardCommand {
         Objects.equals(this.startTime, storyboardCommand.startTime);
   }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
   @Override
   public int hashCode() {
-    return Objects.hash(cubicBezier, easing, end, endTime, kind, start, startTime);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(easing, end, endTime, kind, start, startTime);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class StoryboardCommand {\n");
-    sb.append("    cubicBezier: ").append(toIndentedString(cubicBezier)).append("\n");
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
@@ -310,7 +271,7 @@ public class StoryboardCommand {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cubicBezier", "easing", "end", "endTime", "kind", "start", "startTime"));
+    openapiFields = new HashSet<String>(Arrays.asList("easing", "end", "endTime", "kind", "start", "startTime"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("easing", "end", "endTime", "kind", "start", "startTime"));
@@ -344,12 +305,8 @@ public class StoryboardCommand {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `cubicBezier`
-      if (jsonObj.get("cubicBezier") != null && !jsonObj.get("cubicBezier").isJsonNull()) {
-        CubicBezierEasing.validateJsonElement(jsonObj.get("cubicBezier"));
-      }
       // validate the required field `easing`
-      Easing.validateJsonElement(jsonObj.get("easing"));
+      EasingValue.validateJsonElement(jsonObj.get("easing"));
       // validate the required field `end`
       CommandValue.validateJsonElement(jsonObj.get("end"));
       // validate the required field `kind`

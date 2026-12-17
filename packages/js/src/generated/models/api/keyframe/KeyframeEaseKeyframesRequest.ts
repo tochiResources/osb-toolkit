@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
     StoryboardCommandKindFromJSON,
@@ -41,6 +34,13 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../../keyframe/Channel2d';
+import type { EasingValue } from '../../easing/EasingValue';
+import {
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 
 /**
  * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
@@ -59,7 +59,7 @@ export interface KeyframeEaseKeyframesRequest {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: EasingValue;
     /**
      * The command kind for command-based transforms.
      */
@@ -98,7 +98,7 @@ export function KeyframeEaseKeyframesRequestFromJSONTyped(json: any, ignoreDiscr
         
         'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
         'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'easing': EasingFromJSON(json['easing']),
+        'easing': EasingValueFromJSON(json['easing']),
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
         'samples': json['samples'] === undefined ? undefined : json['samples'] === null ? null : json['samples'],
     };
@@ -123,7 +123,7 @@ export function KeyframeEaseKeyframesRequestToJSONTyped(value?: KeyframeEaseKeyf
         
         'channel': Channel2dToJSON(value['channel']),
         'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'kind': StoryboardCommandKindToJSON(value['kind']),
         'samples': value['samples'],
     };

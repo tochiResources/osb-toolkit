@@ -1,6 +1,9 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
 import java.util.Map;
@@ -16,7 +19,7 @@ public final class CommandSetEasingOptions {
     /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
 
     private CommandSetEasingOptions(Builder builder) {
         this.commands = builder.commands;
@@ -26,7 +29,7 @@ public final class CommandSetEasingOptions {
     /**
      * Creates options for `CommandSetEasingOptions` with positional values.
      */
-    public CommandSetEasingOptions(List<StoryboardCommand> commands, Easing easing) {
+    public CommandSetEasingOptions(List<StoryboardCommand> commands, EasingValue easing) {
         java.util.Objects.requireNonNull(commands, "commands");
         java.util.Objects.requireNonNull(easing, "easing");
         this.commands = commands;
@@ -47,7 +50,7 @@ public final class CommandSetEasingOptions {
      */
     public static final class Builder {
         private List<StoryboardCommand> commands;
-        private Easing easing;
+        private EasingValue easing;
 
         /**
          * The input commands.
@@ -60,8 +63,32 @@ public final class CommandSetEasingOptions {
         /**
          * The easing function.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(EasingValue value) {
             this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 

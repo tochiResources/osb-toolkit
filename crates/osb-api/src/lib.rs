@@ -44,8 +44,8 @@ pub use diagnostics::{Diagnostic, DiagnosticCode, DiagnosticReport, DiagnosticSe
 pub use doc::{openapi, openapi_json, OsbTKApi};
 pub use enums::{
     ChannelAxis, ColorApplyOp, ColorName, ColorSpace, CommandRequestKind, CubicBezierEasing,
-    Easing, FilesystemContext, FlattenMode, HitObjectKind, OsbLayer, OsbLoopType, OsbOrigin,
-    ParameterType, PixelFormat, SliderCurveType, VideoCodec,
+    Easing, EasingValue, FilesystemContext, FlattenMode, HitObjectKind, OsbEasing, OsbLayer,
+    OsbLoopType, OsbOrigin, ParameterType, PixelFormat, SliderCurveType, VideoCodec,
 };
 pub use helper::*;
 pub use image::{

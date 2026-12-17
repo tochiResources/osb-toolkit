@@ -17,7 +17,7 @@ int main() {
 
         osbtk::osb_client::KeyframeEaseKeyframesOptions ease;
         ease.channel = channel;
-        ease.easing = "OutQuad";
+        ease.easing = osbtk::sdk::OsbEasing::OutQuad;
         examples::print_field("ease", osbtk::osb_client::Keyframe::ease_keyframes(ease));
 
         osbtk::osb_client::KeyframeFlattenOptions flatten;

@@ -21,7 +21,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,14 +47,14 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A CSS-style cubic-bezier easing with optional amplification about linear.  The curve runs from &#x60;(0, 0)&#x60; to &#x60;(1, 1)&#x60; through control points &#x60;(x1, y1)&#x60; and &#x60;(x2, y2)&#x60;. When &#x60;amplify&#x60; is present the curve&#39;s deviation from linear is scaled by that amount, keeping both endpoints fixed.
+ * A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from &#x60;(0, 0)&#x60; to &#x60;(1, 1)&#x60; through control points &#x60;(x1, y1)&#x60; and &#x60;(x2, y2)&#x60;. &#x60;intensity&#x60; warps the curve&#39;s timing while keeping both endpoints fixed; the default is &#x60;2&#x60;.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CubicBezierEasing {
-  public static final String SERIALIZED_NAME_AMPLIFY = "amplify";
-  @SerializedName(SERIALIZED_NAME_AMPLIFY)
+  public static final String SERIALIZED_NAME_INTENSITY = "intensity";
+  @SerializedName(SERIALIZED_NAME_INTENSITY)
   @javax.annotation.Nullable
-  private Double amplify;
+  private Double intensity = 2d;
 
   public static final String SERIALIZED_NAME_X1 = "x1";
   @SerializedName(SERIALIZED_NAME_X1)
@@ -93,38 +92,38 @@ public class CubicBezierEasing {
   }
 
   /**
-   * Creates a cubic-bezier easing from its control points and amplification.
+   * Creates a cubic-bezier easing from its control points and intensity.
    *
    * @param x1 The first control point's x coordinate.
    * @param y1 The first control point's y coordinate.
    * @param x2 The second control point's x coordinate.
    * @param y2 The second control point's y coordinate.
-   * @param amplify The optional amplification scalar.
+   * @param intensity The optional intensity multiplier.
    */
-  public CubicBezierEasing(Double x1, Double y1, Double x2, Double y2, Double amplify) {
+  public CubicBezierEasing(Double x1, Double y1, Double x2, Double y2, Double intensity) {
     this.x1 = x1;
     this.y1 = y1;
     this.x2 = x2;
     this.y2 = y2;
-    this.amplify = amplify;
+    this.intensity = intensity == null ? 2.0 : intensity;
   }
 
-  public CubicBezierEasing amplify(@javax.annotation.Nullable Double amplify) {
-    this.amplify = amplify;
+  public CubicBezierEasing intensity(@javax.annotation.Nullable Double intensity) {
+    this.intensity = intensity;
     return this;
   }
 
   /**
-   * An optional amplification amount (&#x60;&gt;1&#x60; strengthens the curve, &#x60;&lt;1&#x60; relaxes it toward linear).
-   * @return amplify
+   * How strong the easing should be (&#x60;&gt;1&#x60; strengthens the deviation from linear, &#x60;&lt;1&#x60; relaxes it toward linear).
+   * @return intensity
    */
   @javax.annotation.Nullable
-  public Double getAmplify() {
-    return amplify;
+  public Double getIntensity() {
+    return intensity;
   }
 
-  public void setAmplify(@javax.annotation.Nullable Double amplify) {
-    this.amplify = amplify;
+  public void setIntensity(@javax.annotation.Nullable Double intensity) {
+    this.intensity = intensity;
   }
 
 
@@ -214,34 +213,23 @@ public class CubicBezierEasing {
       return false;
     }
     CubicBezierEasing cubicBezierEasing = (CubicBezierEasing) o;
-    return Objects.equals(this.amplify, cubicBezierEasing.amplify) &&
+    return Objects.equals(this.intensity, cubicBezierEasing.intensity) &&
         Objects.equals(this.x1, cubicBezierEasing.x1) &&
         Objects.equals(this.x2, cubicBezierEasing.x2) &&
         Objects.equals(this.y1, cubicBezierEasing.y1) &&
         Objects.equals(this.y2, cubicBezierEasing.y2);
   }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
   @Override
   public int hashCode() {
-    return Objects.hash(amplify, x1, x2, y1, y2);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(intensity, x1, x2, y1, y2);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CubicBezierEasing {\n");
-    sb.append("    amplify: ").append(toIndentedString(amplify)).append("\n");
+    sb.append("    intensity: ").append(toIndentedString(intensity)).append("\n");
     sb.append("    x1: ").append(toIndentedString(x1)).append("\n");
     sb.append("    x2: ").append(toIndentedString(x2)).append("\n");
     sb.append("    y1: ").append(toIndentedString(y1)).append("\n");
@@ -264,7 +252,7 @@ public class CubicBezierEasing {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("amplify", "x1", "x2", "y1", "y2"));
+    openapiFields = new HashSet<String>(Arrays.asList("intensity", "x1", "x2", "y1", "y2"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("x1", "x2", "y1", "y2"));

@@ -62,8 +62,8 @@ Re-ease command spans using a cubic-bezier control curve.
 Re-ease command spans using the requested easing function.
 
 ```ts
-static applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): StoryboardCommand[]
-static applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): StoryboardCommand[]
+static applyEasing(commands: StoryboardCommand[], easing: EasingValue, kind: StoryboardCommandKind): StoryboardCommand[]
+static applyEasing(commands: StoryboardCommand[], easing: EasingValue, kind: StoryboardCommandKind, samples: number | null): StoryboardCommand[]
 static applyEasing(options: CommandApplyEasingOptions): StoryboardCommand[]
 ```
 
@@ -74,7 +74,7 @@ Re-ease command spans using the requested easing function.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `EasingValue` | yes | The easing function. |
 | `kind` | `StoryboardCommandKind` | yes | The command kind. |
 | `samples` | `number | null` | no | The sample count. |
 
@@ -338,7 +338,7 @@ Select commands matching a kind and/or time range without mutating the input.
 Set the easing function on every command in the set.
 
 ```ts
-static setEasing(commands: StoryboardCommand[], easing: Easing): StoryboardCommand[]
+static setEasing(commands: StoryboardCommand[], easing: EasingValue): StoryboardCommand[]
 static setEasing(options: CommandSetEasingOptions): StoryboardCommand[]
 ```
 
@@ -349,7 +349,7 @@ Set the easing function on every command in the set.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `EasingValue` | yes | The easing function. |
 
 ### `shiftCommands`
 

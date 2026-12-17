@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.StoryboardCommand;
 
 import com.google.gson.Gson;
@@ -63,7 +63,7 @@ public class CommandSetEasingRequest {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
-  private Easing easing;
+  private EasingValue easing;
 
   public CommandSetEasingRequest() {
   }
@@ -74,7 +74,7 @@ public class CommandSetEasingRequest {
    * @param commands the commands value
    * @param easing the easing value
    */
-  public CommandSetEasingRequest(List<StoryboardCommand> commands, Easing easing) {
+  public CommandSetEasingRequest(List<StoryboardCommand> commands, EasingValue easing) {
     this.commands = java.util.Objects.requireNonNull(commands, "commands");
     this.easing = java.util.Objects.requireNonNull(easing, "easing");
   }
@@ -106,7 +106,7 @@ public class CommandSetEasingRequest {
   }
 
 
-  public CommandSetEasingRequest easing(@javax.annotation.Nonnull Easing easing) {
+  public CommandSetEasingRequest easing(@javax.annotation.Nonnull EasingValue easing) {
     this.easing = easing;
     return this;
   }
@@ -116,11 +116,11 @@ public class CommandSetEasingRequest {
    * @return easing
    */
   @javax.annotation.Nonnull
-  public Easing getEasing() {
+  public EasingValue getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nonnull Easing easing) {
+  public void setEasing(@javax.annotation.Nonnull EasingValue easing) {
     this.easing = easing;
   }
 
@@ -213,7 +213,7 @@ public class CommandSetEasingRequest {
         }
       }
       // validate the required field `easing`
-      Easing.validateJsonElement(jsonObj.get("easing"));
+      EasingValue.validateJsonElement(jsonObj.get("easing"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

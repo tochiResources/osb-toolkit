@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **count** | **Integer** | The repeat count (default &#x60;2&#x60;). | [optional] [default to null] |
-| **easing** | [**Easing**](Easing.md) | The easing function. | [default to null] |
+| **easing** | [**OsbEasing**](OsbEasing.md) | The easing function. | [default to null] |
 | **t** | **Double** | The normalized time. | [default to null] |
 
 

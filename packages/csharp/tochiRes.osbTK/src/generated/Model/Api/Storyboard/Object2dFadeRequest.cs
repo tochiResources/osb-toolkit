@@ -34,13 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Object2dFadeRequest")]
     public partial class Object2dFadeRequest : IValidatableObject
     {
-
-        /// <summary>
-        /// The easing function.
-        /// </summary>
-        /// <value>The easing function.</value>
-        [DataMember(Name = "easing", EmitDefaultValue = false)]
-        public Easing? Easing { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Object2dFadeRequest" /> class.
         /// </summary>
@@ -51,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="opacity">A constant opacity value..</param>
         /// <param name="start">The opacity at the start..</param>
         /// <param name="startTime">The command start time in milliseconds..</param>
-        public Object2dFadeRequest(Easing? easing = default, double? end = default, double endTime = default, Object2d varObject = default, double? opacity = default, double? start = default, double startTime = default)
+        public Object2dFadeRequest(EasingValue easing = default, double? end = default, double endTime = default, Object2d varObject = default, double? opacity = default, double? start = default, double startTime = default)
         {
             this.Easing = easing;
             this.End = end;
@@ -61,6 +54,13 @@ namespace tochiRes.osbTK.Model
             this.Start = start;
             this.StartTime = startTime;
         }
+
+        /// <summary>
+        /// The easing function.
+        /// </summary>
+        /// <value>The easing function.</value>
+        [DataMember(Name = "easing", EmitDefaultValue = false)]
+        public EasingValue Easing { get; set; }
 
         /// <summary>
         /// The opacity at the end.

@@ -98,6 +98,142 @@ public class Matrix4 {
 
 
 
+  public static final Matrix4 IDENTITY = new Matrix4(java.util.Arrays.asList(
+      1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0));
+  public static final Matrix4 Identity = IDENTITY;
+  public static final Matrix4 ZERO = new Matrix4(java.util.Collections.nCopies(16, 0.0));
+  public static final Matrix4 Zero = ZERO;
+
+  public Matrix4(double... values) {
+    this(java.util.Arrays.stream(values).boxed().toList());
+  }
+  public static Matrix4 identity() { return new Matrix4(new java.util.ArrayList<>(IDENTITY.getM())); }
+  public static Matrix4 translation(Vector3 translation) {
+    java.util.List<Double> m = identity().getM();
+    m.set(12, translation.getX());
+    m.set(13, translation.getY());
+    m.set(14, translation.getZ());
+    return new Matrix4(m);
+  }
+  public static Matrix4 scale(Vector3 scale) {
+    java.util.List<Double> m = identity().getM();
+    m.set(0, scale.getX()); m.set(5, scale.getY()); m.set(10, scale.getZ());
+    return new Matrix4(m);
+  }
+  public static Matrix4 rotationX(double angle) {
+    double s = Math.sin(angle), c = Math.cos(angle);
+    java.util.List<Double> m = identity().getM();
+    m.set(5, c); m.set(6, s); m.set(9, -s); m.set(10, c);
+    return new Matrix4(m);
+  }
+  public static Matrix4 rotationY(double angle) {
+    double s = Math.sin(angle), c = Math.cos(angle);
+    java.util.List<Double> m = identity().getM();
+    m.set(0, c); m.set(2, -s); m.set(8, s); m.set(10, c);
+    return new Matrix4(m);
+  }
+  public static Matrix4 rotationZ(double angle) {
+    double s = Math.sin(angle), c = Math.cos(angle);
+    java.util.List<Double> m = identity().getM();
+    m.set(0, c); m.set(1, s); m.set(4, -s); m.set(5, c);
+    return new Matrix4(m);
+  }
+  public static Matrix4 fromEulerXyz(double x, double y, double z) {
+    return rotationZ(z).multiply(rotationY(y)).multiply(rotationX(x));
+  }
+  public static Matrix4 fromQuaternion(Quaternion quaternion) {
+    Quaternion q = quaternion.normalized();
+    double xx = q.getX() * q.getX(), yy = q.getY() * q.getY(), zz = q.getZ() * q.getZ();
+    double xy = q.getX() * q.getY(), xz = q.getX() * q.getZ(), yz = q.getY() * q.getZ();
+    double wx = q.getW() * q.getX(), wy = q.getW() * q.getY(), wz = q.getW() * q.getZ();
+    return new Matrix4(java.util.Arrays.asList(
+        1.0 - 2.0 * (yy + zz), 2.0 * (xy + wz), 2.0 * (xz - wy), 0.0,
+        2.0 * (xy - wz), 1.0 - 2.0 * (xx + zz), 2.0 * (yz + wx), 0.0,
+        2.0 * (xz + wy), 2.0 * (yz - wx), 1.0 - 2.0 * (xx + yy), 0.0,
+        0.0, 0.0, 0.0, 1.0));
+  }
+  public static Matrix4 lookAt(Vector3 eye, Vector3 target, Vector3 up) {
+    Vector3 forward = target.subtract(eye).normalized();
+    Vector3 side = forward.cross(up).normalized();
+    Vector3 up2 = side.cross(forward);
+    return new Matrix4(java.util.Arrays.asList(
+        side.getX(), up2.getX(), -forward.getX(), 0.0,
+        side.getY(), up2.getY(), -forward.getY(), 0.0,
+        side.getZ(), up2.getZ(), -forward.getZ(), 0.0,
+        -side.dot(eye), -up2.dot(eye), forward.dot(eye), 1.0));
+  }
+  public static Matrix4 perspective(double fovY, double aspect, double near, double far) {
+    double f = 1.0 / Math.tan(fovY * 0.5), range = 1.0 / (near - far);
+    java.util.List<Double> m = new java.util.ArrayList<>(java.util.Collections.nCopies(16, 0.0));
+    m.set(0, f / aspect); m.set(5, f); m.set(10, (near + far) * range); m.set(11, -1.0); m.set(14, 2.0 * near * far * range);
+    return new Matrix4(m);
+  }
+  public static Matrix4 orthographic(double left, double right, double bottom, double top, double near, double far) {
+    java.util.List<Double> m = new java.util.ArrayList<>(java.util.Collections.nCopies(16, 0.0));
+    m.set(0, 2.0 / (right - left)); m.set(5, 2.0 / (top - bottom)); m.set(10, -2.0 / (far - near));
+    m.set(12, -(right + left) / (right - left)); m.set(13, -(top + bottom) / (top - bottom));
+    m.set(14, -(far + near) / (far - near)); m.set(15, 1.0);
+    return new Matrix4(m);
+  }
+  public Matrix4 multiply(Matrix4 other) {
+    java.util.List<Double> o = new java.util.ArrayList<>(java.util.Collections.nCopies(16, 0.0));
+    for (int col = 0; col < 4; col++) {
+      for (int row = 0; row < 4; row++) {
+        double sum = 0.0;
+        for (int k = 0; k < 4; k++) {
+          sum += getM().get(k * 4 + row) * other.getM().get(col * 4 + k);
+        }
+        o.set(col * 4 + row, sum);
+      }
+    }
+    return new Matrix4(o);
+  }
+  public Vector4 transform(Vector4 value) {
+    java.util.List<Double> m = getM();
+    return new Vector4(
+        m.get(0) * value.getX() + m.get(4) * value.getY() + m.get(8) * value.getZ() + m.get(12) * value.getW(),
+        m.get(1) * value.getX() + m.get(5) * value.getY() + m.get(9) * value.getZ() + m.get(13) * value.getW(),
+        m.get(2) * value.getX() + m.get(6) * value.getY() + m.get(10) * value.getZ() + m.get(14) * value.getW(),
+        m.get(3) * value.getX() + m.get(7) * value.getY() + m.get(11) * value.getZ() + m.get(15) * value.getW());
+  }
+  public Vector3 transformPoint(Vector3 point) {
+    Vector4 clip = transform(new Vector4(point.getX(), point.getY(), point.getZ(), 1.0));
+    double w = clip.getW();
+    if (Math.abs(w) < 1e-12) return new Vector3(clip.getX(), clip.getY(), clip.getZ());
+    return new Vector3(clip.getX() / w, clip.getY() / w, clip.getZ() / w);
+  }
+  public static Vector3 transformPoint(Matrix4 matrix, Vector3 point) { return matrix.transformPoint(point); }
+  public Matrix4 transpose() {
+    java.util.List<Double> o = new java.util.ArrayList<>(java.util.Collections.nCopies(16, 0.0));
+    for (int col = 0; col < 4; col++) {
+      for (int row = 0; row < 4; row++) {
+        o.set(col * 4 + row, getM().get(row * 4 + col));
+      }
+    }
+    return new Matrix4(o);
+  }
+  public double determinant() {
+    java.util.List<Double> m = getM();
+    double det = 0.0;
+    for (int col = 0; col < 4; col++) {
+      java.util.List<Double> values = new java.util.ArrayList<>();
+      for (int r = 0; r < 4; r++) {
+        if (r == 0) continue;
+        for (int c = 0; c < 4; c++) {
+          if (c == col) continue;
+          values.add(m.get(c * 4 + r));
+        }
+      }
+      double minor = values.get(0) * (values.get(4) * values.get(8) - values.get(5) * values.get(7))
+          - values.get(1) * (values.get(3) * values.get(8) - values.get(5) * values.get(6))
+          + values.get(2) * (values.get(3) * values.get(7) - values.get(4) * values.get(6));
+      det += (col % 2 == 0 ? 1 : -1) * m.get(col * 4) * minor;
+    }
+    return det;
+  }
+  public static Matrix4 transpose(Matrix4 matrix) { return matrix.transpose(); }
+  public static double determinant(Matrix4 matrix) { return matrix.determinant(); }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {

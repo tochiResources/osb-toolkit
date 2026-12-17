@@ -22,9 +22,9 @@ var _ MappedNullable = &EasingComposeEasingRequest{}
 // EasingComposeEasingRequest Compose two easing functions as outer(inner(t)).
 type EasingComposeEasingRequest struct {
 	// The inner easing.
-	Inner Easing `json:"inner"`
+	Inner OsbEasing `json:"inner"`
 	// The outer easing.
-	Outer Easing `json:"outer"`
+	Outer OsbEasing `json:"outer"`
 	// The normalized time.
 	T float64 `json:"t"`
 }
@@ -35,7 +35,7 @@ type _EasingComposeEasingRequest EasingComposeEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingComposeEasingRequest(inner Easing, outer Easing, t float64) *EasingComposeEasingRequest {
+func NewEasingComposeEasingRequest(inner OsbEasing, outer OsbEasing, t float64) *EasingComposeEasingRequest {
 	this := EasingComposeEasingRequest{}
 	this.Inner = inner
 	this.Outer = outer
@@ -52,9 +52,9 @@ func NewEasingComposeEasingRequestWithDefaults() *EasingComposeEasingRequest {
 }
 
 // GetInner returns the Inner field value
-func (o *EasingComposeEasingRequest) GetInner() Easing {
+func (o *EasingComposeEasingRequest) GetInner() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *EasingComposeEasingRequest) GetInner() Easing {
 
 // GetInnerOk returns a tuple with the Inner field value
 // and a boolean to check if the value has been set.
-func (o *EasingComposeEasingRequest) GetInnerOk() (*Easing, bool) {
+func (o *EasingComposeEasingRequest) GetInnerOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,14 +71,14 @@ func (o *EasingComposeEasingRequest) GetInnerOk() (*Easing, bool) {
 }
 
 // SetInner sets field value
-func (o *EasingComposeEasingRequest) SetInner(v Easing) {
+func (o *EasingComposeEasingRequest) SetInner(v OsbEasing) {
 	o.Inner = v
 }
 
 // GetOuter returns the Outer field value
-func (o *EasingComposeEasingRequest) GetOuter() Easing {
+func (o *EasingComposeEasingRequest) GetOuter() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -87,7 +87,7 @@ func (o *EasingComposeEasingRequest) GetOuter() Easing {
 
 // GetOuterOk returns a tuple with the Outer field value
 // and a boolean to check if the value has been set.
-func (o *EasingComposeEasingRequest) GetOuterOk() (*Easing, bool) {
+func (o *EasingComposeEasingRequest) GetOuterOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -95,7 +95,7 @@ func (o *EasingComposeEasingRequest) GetOuterOk() (*Easing, bool) {
 }
 
 // SetOuter sets field value
-func (o *EasingComposeEasingRequest) SetOuter(v Easing) {
+func (o *EasingComposeEasingRequest) SetOuter(v OsbEasing) {
 	o.Outer = v
 }
 

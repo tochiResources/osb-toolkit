@@ -4,27 +4,25 @@ import { Node3dAPI } from '../../../../api/storyboard/Node3dAPI';
 import { Object3d as Object3dBase } from './Object3d';
 import type { Box2 } from '../../../../models/core/Box2';
 import type { ChannelAxis } from '../../../../models/keyframe/ChannelAxis';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { CommandValue } from '../../../../models/command/CommandValue';
-import type { CubicBezierEasing } from '../../../../models/easing/CubicBezierEasing';
-import type { Easing } from '../../../../models/easing/Easing';
-import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
-import type { MeshFace } from '../../../../models/storyboard/MeshFace';
+import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { Node3d as Node3dModel } from '../../../../models/storyboard/Node3d';
 import type { Node3dInfo } from '../../../../models/storyboard/Node3dInfo';
 import type { Node3dState } from '../../../../models/storyboard/Node3dState';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { ParameterType } from '../../../../models/command/ParameterType';
+import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { SpriteCommandStats } from '../../../../models/storyboard/SpriteCommandStats';
 import type { SpriteCommandsResult } from '../../../../models/api/storyboard/SpriteCommandsResult';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Vector4 } from '../../../../models/core/Vector4';
-import type { Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dConfigureOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
-import { isNode3dBoundsOptions, isNode3dClearOptions, isNode3dCommandOptions, isNode3dLoopOptions, isNode3dNameOptions, isNode3dOrientationOptions, isNode3dParameterCommandOptions, isNode3dScalarCommandOptions, isNode3dTriggerOptions, isNode3dVectorCommandOptions, isObject3dConfigureOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
+import type { Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dConfigureOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
+import { isNode3dBoundsOptions, isNode3dClearOptions, isNode3dCommandOptions, isNode3dConfigureOptions, isNode3dLoopOptions, isNode3dNameOptions, isNode3dOrientationOptions, isNode3dParameterCommandOptions, isNode3dScalarCommandOptions, isNode3dTriggerOptions, isNode3dVectorCommandOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
+import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Node3d` base client.
@@ -64,80 +62,66 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append an additive-blend parameter command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append an additive-blend parameter command to the 3d node.
      */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async additive(easing: CommandEasing): Promise<void>;
     /**
      * Append an additive-blend parameter command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append an additive-blend parameter command to the 3d node.
      */
-    async additive(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): Promise<void>;
+    async additive(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an additive-blend parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an additive-blend parameter command to the 3d node.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an additive-blend parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     *
+     * @returns Append an additive-blend parameter command to the 3d node.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append an additive-blend parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     *
+     * @returns Append an additive-blend parameter command to the 3d node.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
+    /**
+     * Append an additive-blend parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     *
+     * @returns Append an additive-blend parameter command to the 3d node.
+     */
+    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append an additive-blend parameter command to the 3d node.
      *
@@ -153,11 +137,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an additive-blend parameter command to the 3d node.
      */
-    async additive(optionsOrCubicBezier?: Node3dParameterCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, parameter?: ParameterType | null, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, parameter: parameter, start: start, startTime: startTime } as Node3dParameterCommandOptions);
-        await new Node3dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node3dAPI['additive']>[0]);
+    async additive(optionsOrEasing?: Node3dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
+        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node3dParameterCommandOptions);
+        await new Node3dAPI(this.configuration).additive({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['additive']>[0]), object: this.value } as Parameters<Node3dAPI['additive']>[0]);
     }
 
     /**
@@ -169,66 +153,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append an anchor command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append an anchor command to the 3d node.
-     */
-    async anchor(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async anchor(easing: CommandEasing): Promise<void>;
     /**
      * Append an anchor command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     *
-     * @returns Append an anchor command to the 3d node.
-     */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3): Promise<void>;
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append an anchor command to the 3d node.
-     */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number): Promise<void>;
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append an anchor command to the 3d node.
-     */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3): Promise<void>;
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3, startTime: number): Promise<void>;
+    async anchor(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an anchor command to the 3d node.
+     */
+    async anchor(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     *
+     * @returns Append an anchor command to the 3d node.
+     */
+    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: Vector3): Promise<void>;
+    /**
+     * Append an anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     *
+     * @returns Append an anchor command to the 3d node.
+     */
+    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: Vector3, end: Vector3): Promise<void>;
     /**
      * Append an anchor command to the 3d node.
      *
@@ -244,11 +215,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(optionsOrCubicBezier?: Node3dVectorCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: Vector3, endTime?: number, start?: Vector3, startTime?: number): Promise<void> {
-        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dVectorCommandOptions);
-        await new Node3dAPI(this.configuration).anchor({ ...options, object: this.value } as Parameters<Node3dAPI['anchor']>[0]);
+    async anchor(optionsOrEasing?: Node3dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector3, end?: Vector3): Promise<void> {
+        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dVectorCommandOptions);
+        await new Node3dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchor']>[0]), object: this.value } as Parameters<Node3dAPI['anchor']>[0]);
     }
 
     /**
@@ -260,66 +231,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append an X-axis anchor command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append an X-axis anchor command to the 3d node.
-     */
-    async anchorX(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async anchorX(easing: CommandEasing): Promise<void>;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append an X-axis anchor command to the 3d node.
-     */
-    async anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append an X-axis anchor command to the 3d node.
-     */
-    async anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append an X-axis anchor command to the 3d node.
-     */
-    async anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async anchorX(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an X-axis anchor command to the 3d node.
+     */
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append an X-axis anchor command to the 3d node.
+     */
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append an X-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append an X-axis anchor command to the 3d node.
+     */
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
@@ -335,11 +293,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).anchorX({ ...options, object: this.value } as Parameters<Node3dAPI['anchorX']>[0]);
+    async anchorX(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorX']>[0]), object: this.value } as Parameters<Node3dAPI['anchorX']>[0]);
     }
 
     /**
@@ -351,66 +309,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a Y-axis anchor command to the 3d node.
-     */
-    async anchorY(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async anchorY(easing: CommandEasing): Promise<void>;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Y-axis anchor command to the 3d node.
-     */
-    async anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a Y-axis anchor command to the 3d node.
-     */
-    async anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Y-axis anchor command to the 3d node.
-     */
-    async anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async anchorY(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Y-axis anchor command to the 3d node.
+     */
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Y-axis anchor command to the 3d node.
+     */
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Y-axis anchor command to the 3d node.
+     */
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
@@ -426,11 +371,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).anchorY({ ...options, object: this.value } as Parameters<Node3dAPI['anchorY']>[0]);
+    async anchorY(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorY']>[0]), object: this.value } as Parameters<Node3dAPI['anchorY']>[0]);
     }
 
     /**
@@ -442,66 +387,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a Z-axis anchor command to the 3d node.
-     */
-    async anchorZ(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async anchorZ(easing: CommandEasing): Promise<void>;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Z-axis anchor command to the 3d node.
-     */
-    async anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a Z-axis anchor command to the 3d node.
-     */
-    async anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Z-axis anchor command to the 3d node.
-     */
-    async anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async anchorZ(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Z-axis anchor command to the 3d node.
+     */
+    async anchorZ(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Z-axis anchor command to the 3d node.
+     */
+    async anchorZ(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Z-axis anchor command to the 3d node.
+     */
+    async anchorZ(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
@@ -517,11 +449,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).anchorZ({ ...options, object: this.value } as Parameters<Node3dAPI['anchorZ']>[0]);
+    async anchorZ(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).anchorZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorZ']>[0]), object: this.value } as Parameters<Node3dAPI['anchorZ']>[0]);
     }
 
     /**
@@ -665,95 +597,80 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a transform command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a transform command to the 3d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async command(easing: CommandEasing): Promise<void>;
     /**
      * Append a transform command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The command's end value payload.
-     *
-     * @returns Append a transform command to the 3d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null): Promise<void>;
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a transform command to the 3d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number): Promise<void>;
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     *
-     * @returns Append a transform command to the 3d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind): Promise<void>;
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     *
-     * @returns Append a transform command to the 3d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     * @param start The command's start value payload.
-     *
-     * @returns Append a transform command to the 3d node.
-     */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null, start: CommandValue | null): Promise<void>;
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The command's end value payload.
-     * @param endTime The command end time in milliseconds.
-     * @param kind The command kind.
-     * @param parameter The parameter kind for a parameter command.
-     * @param start The command's start value payload.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(cubicBezier: CubicBezierEasing | null, easing: Easing, end: CommandValue | null, endTime: number, kind: StoryboardCommandKind, parameter: ParameterType | null, start: CommandValue | null, startTime: number): Promise<void>;
+    async command(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a transform command to the 3d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     *
+     * @returns Append a transform command to the 3d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     *
+     * @returns Append a transform command to the 3d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     *
+     * @returns Append a transform command to the 3d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The command's start value payload.
+     * @param end The command's end value payload.
+     * @param parameter The parameter kind for a parameter command.
+     * @param kind The command kind.
+     *
+     * @returns Append a transform command to the 3d node.
+     */
+    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null, kind: StoryboardCommandKind): Promise<void>;
     /**
      * Append a transform command to the 3d node.
      *
@@ -769,11 +686,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(optionsOrCubicBezier?: Node3dCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: CommandValue | null, endTime?: number, kind?: StoryboardCommandKind, parameter?: ParameterType | null, start?: CommandValue | null, startTime?: number): Promise<void> {
-        const options: Node3dCommandOptions = isNode3dCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, kind: kind, parameter: parameter, start: start, startTime: startTime } as Node3dCommandOptions);
-        await new Node3dAPI(this.configuration).command({ ...options, object: this.value } as Parameters<Node3dAPI['command']>[0]);
+    async command(optionsOrEasing?: Node3dCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: CommandValue | null, end?: CommandValue | null, parameter?: ParameterType | null, kind?: StoryboardCommandKind): Promise<void> {
+        const options: Node3dCommandOptions = isNode3dCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, parameter: parameter, kind: kind } as Node3dCommandOptions);
+        await new Node3dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['command']>[0]), object: this.value } as Parameters<Node3dAPI['command']>[0]);
     }
 
     /**
@@ -799,7 +716,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Configure the 3d node's state and flags and return its information.
      */
-    async configure(options: Object3dConfigureOptions): Promise<Node3dInfo> {
+    async configure(options: Node3dConfigureOptions): Promise<Node3dInfo> {
         return new Node3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Node3dAPI['configure']>[0]);
     }
 
@@ -851,80 +768,66 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a horizontal-flip parameter command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a horizontal-flip parameter command to the 3d node.
      */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async flipH(easing: CommandEasing): Promise<void>;
     /**
      * Append a horizontal-flip parameter command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a horizontal-flip parameter command to the 3d node.
      */
-    async flipH(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): Promise<void>;
+    async flipH(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a horizontal-flip parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a horizontal-flip parameter command to the 3d node.
+     */
+    async flipH(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a horizontal-flip parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     *
+     * @returns Append a horizontal-flip parameter command to the 3d node.
+     */
+    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a horizontal-flip parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     *
+     * @returns Append a horizontal-flip parameter command to the 3d node.
+     */
+    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
+    /**
+     * Append a horizontal-flip parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     *
+     * @returns Append a horizontal-flip parameter command to the 3d node.
+     */
+    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append a horizontal-flip parameter command to the 3d node.
      *
@@ -940,11 +843,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a horizontal-flip parameter command to the 3d node.
      */
-    async flipH(optionsOrCubicBezier?: Node3dParameterCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, parameter?: ParameterType | null, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, parameter: parameter, start: start, startTime: startTime } as Node3dParameterCommandOptions);
-        await new Node3dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node3dAPI['flipH']>[0]);
+    async flipH(optionsOrEasing?: Node3dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
+        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node3dParameterCommandOptions);
+        await new Node3dAPI(this.configuration).flipH({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['flipH']>[0]), object: this.value } as Parameters<Node3dAPI['flipH']>[0]);
     }
 
     /**
@@ -956,80 +859,66 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a vertical-flip parameter command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a vertical-flip parameter command to the 3d node.
      */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async flipV(easing: CommandEasing): Promise<void>;
     /**
      * Append a vertical-flip parameter command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a vertical-flip parameter command to the 3d node.
      */
-    async flipV(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): Promise<void>;
+    async flipV(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a vertical-flip parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a vertical-flip parameter command to the 3d node.
+     */
+    async flipV(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a vertical-flip parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     *
+     * @returns Append a vertical-flip parameter command to the 3d node.
+     */
+    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a vertical-flip parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     *
+     * @returns Append a vertical-flip parameter command to the 3d node.
+     */
+    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
+    /**
+     * Append a vertical-flip parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     *
+     * @returns Append a vertical-flip parameter command to the 3d node.
+     */
+    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append a vertical-flip parameter command to the 3d node.
      *
@@ -1045,11 +934,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a vertical-flip parameter command to the 3d node.
      */
-    async flipV(optionsOrCubicBezier?: Node3dParameterCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, parameter?: ParameterType | null, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, parameter: parameter, start: start, startTime: startTime } as Node3dParameterCommandOptions);
-        await new Node3dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node3dAPI['flipV']>[0]);
+    async flipV(optionsOrEasing?: Node3dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
+        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node3dParameterCommandOptions);
+        await new Node3dAPI(this.configuration).flipV({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['flipV']>[0]), object: this.value } as Parameters<Node3dAPI['flipV']>[0]);
     }
 
     /**
@@ -1122,66 +1011,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a move command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a move command to the 3d node.
-     */
-    async move(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async move(easing: CommandEasing): Promise<void>;
     /**
      * Append a move command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     *
-     * @returns Append a move command to the 3d node.
-     */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3): Promise<void>;
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a move command to the 3d node.
-     */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number): Promise<void>;
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append a move command to the 3d node.
-     */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3): Promise<void>;
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3, startTime: number): Promise<void>;
+    async move(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a move command to the 3d node.
+     */
+    async move(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     *
+     * @returns Append a move command to the 3d node.
+     */
+    async move(easing: CommandEasing, startTime: number, endTime: number, start: Vector3): Promise<void>;
+    /**
+     * Append a move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     *
+     * @returns Append a move command to the 3d node.
+     */
+    async move(easing: CommandEasing, startTime: number, endTime: number, start: Vector3, end: Vector3): Promise<void>;
     /**
      * Append a move command to the 3d node.
      *
@@ -1197,11 +1073,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(optionsOrCubicBezier?: Node3dVectorCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: Vector3, endTime?: number, start?: Vector3, startTime?: number): Promise<void> {
-        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dVectorCommandOptions);
-        await new Node3dAPI(this.configuration).move({ ...options, object: this.value } as Parameters<Node3dAPI['move']>[0]);
+    async move(optionsOrEasing?: Node3dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector3, end?: Vector3): Promise<void> {
+        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dVectorCommandOptions);
+        await new Node3dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['move']>[0]), object: this.value } as Parameters<Node3dAPI['move']>[0]);
     }
 
     /**
@@ -1213,66 +1089,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a horizontal move command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a horizontal move command to the 3d node.
-     */
-    async moveX(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async moveX(easing: CommandEasing): Promise<void>;
     /**
      * Append a horizontal move command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a horizontal move command to the 3d node.
-     */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a horizontal move command to the 3d node.
-     */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a horizontal move command to the 3d node.
-     */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async moveX(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a horizontal move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a horizontal move command to the 3d node.
+     */
+    async moveX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a horizontal move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a horizontal move command to the 3d node.
+     */
+    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a horizontal move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a horizontal move command to the 3d node.
+     */
+    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a horizontal move command to the 3d node.
      *
@@ -1288,11 +1151,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).moveX({ ...options, object: this.value } as Parameters<Node3dAPI['moveX']>[0]);
+    async moveX(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveX']>[0]), object: this.value } as Parameters<Node3dAPI['moveX']>[0]);
     }
 
     /**
@@ -1304,66 +1167,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a vertical move command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a vertical move command to the 3d node.
-     */
-    async moveY(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async moveY(easing: CommandEasing): Promise<void>;
     /**
      * Append a vertical move command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a vertical move command to the 3d node.
-     */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a vertical move command to the 3d node.
-     */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a vertical move command to the 3d node.
-     */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async moveY(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a vertical move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a vertical move command to the 3d node.
+     */
+    async moveY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a vertical move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a vertical move command to the 3d node.
+     */
+    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a vertical move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a vertical move command to the 3d node.
+     */
+    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a vertical move command to the 3d node.
      *
@@ -1379,11 +1229,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).moveY({ ...options, object: this.value } as Parameters<Node3dAPI['moveY']>[0]);
+    async moveY(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveY']>[0]), object: this.value } as Parameters<Node3dAPI['moveY']>[0]);
     }
 
     /**
@@ -1395,66 +1245,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a Z-axis move command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a Z-axis move command to the 3d node.
-     */
-    async moveZ(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async moveZ(easing: CommandEasing): Promise<void>;
     /**
      * Append a Z-axis move command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Z-axis move command to the 3d node.
-     */
-    async moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a Z-axis move command to the 3d node.
-     */
-    async moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Z-axis move command to the 3d node.
-     */
-    async moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async moveZ(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Z-axis move command to the 3d node.
+     */
+    async moveZ(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Z-axis move command to the 3d node.
+     */
+    async moveZ(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Z-axis move command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Z-axis move command to the 3d node.
+     */
+    async moveZ(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a Z-axis move command to the 3d node.
      *
@@ -1470,11 +1307,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).moveZ({ ...options, object: this.value } as Parameters<Node3dAPI['moveZ']>[0]);
+    async moveZ(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).moveZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveZ']>[0]), object: this.value } as Parameters<Node3dAPI['moveZ']>[0]);
     }
 
     /**
@@ -1486,80 +1323,66 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a quaternion orientation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a quaternion orientation command to the 3d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async orientation(easing: CommandEasing): Promise<void>;
     /**
      * Append a quaternion orientation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     *
-     * @returns Append a quaternion orientation command to the 3d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a quaternion orientation command to the 3d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     *
-     * @returns Append a quaternion orientation command to the 3d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[]): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     * @param start The starting orientation quaternion.
-     *
-     * @returns Append a quaternion orientation command to the 3d node.
-     */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[], start: Vector4): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending orientation quaternion.
-     * @param endTime The command end time in milliseconds.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     * @param start The starting orientation quaternion.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector4, endTime: number, lockedAxes: ChannelAxis[], start: Vector4, startTime: number): Promise<void>;
+    async orientation(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a quaternion orientation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a quaternion orientation command to the 3d node.
+     */
+    async orientation(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a quaternion orientation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     *
+     * @returns Append a quaternion orientation command to the 3d node.
+     */
+    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4): Promise<void>;
+    /**
+     * Append a quaternion orientation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     *
+     * @returns Append a quaternion orientation command to the 3d node.
+     */
+    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4, end: Vector4): Promise<void>;
+    /**
+     * Append a quaternion orientation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting orientation quaternion.
+     * @param end The ending orientation quaternion.
+     * @param lockedAxes The axes locked during quaternion interpolation.
+     *
+     * @returns Append a quaternion orientation command to the 3d node.
+     */
+    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4, end: Vector4, lockedAxes: ChannelAxis[]): Promise<void>;
     /**
      * Append a quaternion orientation command to the 3d node.
      *
@@ -1575,11 +1398,41 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(optionsOrCubicBezier?: Node3dOrientationOptions | CubicBezierEasing | null, easing?: Easing, end?: Vector4, endTime?: number, lockedAxes?: ChannelAxis[], start?: Vector4, startTime?: number): Promise<void> {
-        const options: Node3dOrientationOptions = isNode3dOrientationOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, lockedAxes: lockedAxes, start: start, startTime: startTime } as Node3dOrientationOptions);
-        await new Node3dAPI(this.configuration).orientation({ ...options, object: this.value } as Parameters<Node3dAPI['orientation']>[0]);
+    async orientation(optionsOrEasing?: Node3dOrientationOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector4, end?: Vector4, lockedAxes?: ChannelAxis[]): Promise<void> {
+        const options: Node3dOrientationOptions = isNode3dOrientationOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, lockedAxes: lockedAxes } as Node3dOrientationOptions);
+        await new Node3dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['orientation']>[0]), object: this.value } as Parameters<Node3dAPI['orientation']>[0]);
+    }
+
+    /**
+     * Sample the 3d node's orientation quaternion at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 3d node's orientation quaternion at a time.
+     */
+    async orientationAt(time: number): Promise<Vector4>;
+    /**
+     * Sample the 3d node's orientation quaternion at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3d node's orientation quaternion at a time.
+     */
+    async orientationAt(options: Object3dTimeOptions): Promise<Vector4>;
+    /**
+     * Sample the 3d node's orientation quaternion at a time.
+     *
+     * @param options An active-state query for a 3D object.
+     *
+     * @returns Sample the 3d node's orientation quaternion at a time.
+     */
+    async orientationAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector4> {
+        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as Object3dTimeOptions);
+        return (await new Node3dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationAt']>[0])).value;
     }
 
     /**
@@ -1591,80 +1444,66 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a parameter command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async parameter(easing: CommandEasing): Promise<void>;
     /**
      * Append a parameter command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar amount.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, parameter: ParameterType | null, start: number, startTime: number): Promise<void>;
+    async parameter(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a parameter command to the 3d node.
+     */
+    async parameter(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     *
+     * @returns Append a parameter command to the 3d node.
+     */
+    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     *
+     * @returns Append a parameter command to the 3d node.
+     */
+    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
+    /**
+     * Append a parameter command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
+     * @param start The starting scalar amount.
+     * @param end The ending scalar amount.
+     *
+     * @returns Append a parameter command to the 3d node.
+     */
+    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append a parameter command to the 3d node.
      *
@@ -1680,11 +1519,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(optionsOrCubicBezier?: Node3dParameterCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, parameter?: ParameterType | null, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, parameter: parameter, start: start, startTime: startTime } as Node3dParameterCommandOptions);
-        await new Node3dAPI(this.configuration).parameter({ ...options, object: this.value } as Parameters<Node3dAPI['parameter']>[0]);
+    async parameter(optionsOrEasing?: Node3dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
+        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node3dParameterCommandOptions);
+        await new Node3dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['parameter']>[0]), object: this.value } as Parameters<Node3dAPI['parameter']>[0]);
     }
 
     /**
@@ -1696,66 +1535,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a rotation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a rotation command to the 3d node.
-     */
-    async rotate(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async rotate(easing: CommandEasing): Promise<void>;
     /**
      * Append a rotation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a rotation command to the 3d node.
-     */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a rotation command to the 3d node.
-     */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a rotation command to the 3d node.
-     */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async rotate(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a rotation command to the 3d node.
+     */
+    async rotate(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a rotation command to the 3d node.
+     */
+    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a rotation command to the 3d node.
+     */
+    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a rotation command to the 3d node.
      *
@@ -1771,11 +1597,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).rotate({ ...options, object: this.value } as Parameters<Node3dAPI['rotate']>[0]);
+    async rotate(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotate']>[0]), object: this.value } as Parameters<Node3dAPI['rotate']>[0]);
     }
 
     /**
@@ -1787,66 +1613,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append an X-axis rotation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append an X-axis rotation command to the 3d node.
-     */
-    async rotateX(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async rotateX(easing: CommandEasing): Promise<void>;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append an X-axis rotation command to the 3d node.
-     */
-    async rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append an X-axis rotation command to the 3d node.
-     */
-    async rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append an X-axis rotation command to the 3d node.
-     */
-    async rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async rotateX(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an X-axis rotation command to the 3d node.
+     */
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append an X-axis rotation command to the 3d node.
+     */
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append an X-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append an X-axis rotation command to the 3d node.
+     */
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
@@ -1862,11 +1675,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).rotateX({ ...options, object: this.value } as Parameters<Node3dAPI['rotateX']>[0]);
+    async rotateX(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateX']>[0]), object: this.value } as Parameters<Node3dAPI['rotateX']>[0]);
     }
 
     /**
@@ -1878,66 +1691,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a Y-axis rotation command to the 3d node.
-     */
-    async rotateY(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async rotateY(easing: CommandEasing): Promise<void>;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Y-axis rotation command to the 3d node.
-     */
-    async rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a Y-axis rotation command to the 3d node.
-     */
-    async rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Y-axis rotation command to the 3d node.
-     */
-    async rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async rotateY(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Y-axis rotation command to the 3d node.
+     */
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Y-axis rotation command to the 3d node.
+     */
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Y-axis rotation command to the 3d node.
+     */
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
@@ -1953,11 +1753,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).rotateY({ ...options, object: this.value } as Parameters<Node3dAPI['rotateY']>[0]);
+    async rotateY(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateY']>[0]), object: this.value } as Parameters<Node3dAPI['rotateY']>[0]);
     }
 
     /**
@@ -1969,66 +1769,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a Z-axis rotation command to the 3d node.
-     */
-    async rotateZ(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async rotateZ(easing: CommandEasing): Promise<void>;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Z-axis rotation command to the 3d node.
-     */
-    async rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a Z-axis rotation command to the 3d node.
-     */
-    async rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Z-axis rotation command to the 3d node.
-     */
-    async rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async rotateZ(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Z-axis rotation command to the 3d node.
+     */
+    async rotateZ(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Z-axis rotation command to the 3d node.
+     */
+    async rotateZ(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Z-axis rotation command to the 3d node.
+     */
+    async rotateZ(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
@@ -2044,101 +1831,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).rotateZ({ ...options, object: this.value } as Parameters<Node3dAPI['rotateZ']>[0]);
-    }
-
-    /**
-     * Sample the 3d node's X rotation at a time.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d node's X rotation at a time.
-     */
-    async rotationXAt(time: number): Promise<number>;
-    /**
-     * Sample the 3d node's X rotation at a time.
-     *
-     * @param options An active-state query for a 3D object.
-     *
-     * @returns Sample the 3d node's X rotation at a time.
-     */
-    async rotationXAt(options: Object3dTimeOptions): Promise<number>;
-    /**
-     * Sample the 3d node's X rotation at a time.
-     *
-     * @param options An active-state query for a 3D object.
-     *
-     * @returns Sample the 3d node's X rotation at a time.
-     */
-    async rotationXAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
-        return (await new Node3dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotationXAt']>[0])).value;
-    }
-
-    /**
-     * Sample the 3d node's Y rotation at a time.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d node's Y rotation at a time.
-     */
-    async rotationYAt(time: number): Promise<number>;
-    /**
-     * Sample the 3d node's Y rotation at a time.
-     *
-     * @param options An active-state query for a 3D object.
-     *
-     * @returns Sample the 3d node's Y rotation at a time.
-     */
-    async rotationYAt(options: Object3dTimeOptions): Promise<number>;
-    /**
-     * Sample the 3d node's Y rotation at a time.
-     *
-     * @param options An active-state query for a 3D object.
-     *
-     * @returns Sample the 3d node's Y rotation at a time.
-     */
-    async rotationYAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
-        return (await new Node3dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotationYAt']>[0])).value;
-    }
-
-    /**
-     * Sample the 3d node's Z rotation at a time.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d node's Z rotation at a time.
-     */
-    async rotationZAt(time: number): Promise<number>;
-    /**
-     * Sample the 3d node's Z rotation at a time.
-     *
-     * @param options An active-state query for a 3D object.
-     *
-     * @returns Sample the 3d node's Z rotation at a time.
-     */
-    async rotationZAt(options: Object3dTimeOptions): Promise<number>;
-    /**
-     * Sample the 3d node's Z rotation at a time.
-     *
-     * @param options An active-state query for a 3D object.
-     *
-     * @returns Sample the 3d node's Z rotation at a time.
-     */
-    async rotationZAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
-        return (await new Node3dAPI(this.configuration).rotationZAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotationZAt']>[0])).value;
+    async rotateZ(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).rotateZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateZ']>[0]), object: this.value } as Parameters<Node3dAPI['rotateZ']>[0]);
     }
 
     /**
@@ -2150,66 +1847,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a uniform scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a uniform scale command to the 3d node.
-     */
-    async scale(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async scale(easing: CommandEasing): Promise<void>;
     /**
      * Append a uniform scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a uniform scale command to the 3d node.
-     */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a uniform scale command to the 3d node.
-     */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a uniform scale command to the 3d node.
-     */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async scale(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a uniform scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a uniform scale command to the 3d node.
+     */
+    async scale(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a uniform scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a uniform scale command to the 3d node.
+     */
+    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a uniform scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a uniform scale command to the 3d node.
+     */
+    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a uniform scale command to the 3d node.
      *
@@ -2225,11 +1909,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).scale({ ...options, object: this.value } as Parameters<Node3dAPI['scale']>[0]);
+    async scale(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scale']>[0]), object: this.value } as Parameters<Node3dAPI['scale']>[0]);
     }
 
     /**
@@ -2241,66 +1925,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a per-axis scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a per-axis scale command to the 3d node.
-     */
-    async scaleVec(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async scaleVec(easing: CommandEasing): Promise<void>;
     /**
      * Append a per-axis scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending vector value.
-     *
-     * @returns Append a per-axis scale command to the 3d node.
-     */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a per-axis scale command to the 3d node.
-     */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append a per-axis scale command to the 3d node.
-     */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending vector value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(cubicBezier: CubicBezierEasing | null, easing: Easing, end: Vector3, endTime: number, start: Vector3, startTime: number): Promise<void>;
+    async scaleVec(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a per-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a per-axis scale command to the 3d node.
+     */
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a per-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     *
+     * @returns Append a per-axis scale command to the 3d node.
+     */
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: Vector3): Promise<void>;
+    /**
+     * Append a per-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting vector value.
+     * @param end The ending vector value.
+     *
+     * @returns Append a per-axis scale command to the 3d node.
+     */
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: Vector3, end: Vector3): Promise<void>;
     /**
      * Append a per-axis scale command to the 3d node.
      *
@@ -2316,11 +1987,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(optionsOrCubicBezier?: Node3dVectorCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: Vector3, endTime?: number, start?: Vector3, startTime?: number): Promise<void> {
-        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dVectorCommandOptions);
-        await new Node3dAPI(this.configuration).scaleVec({ ...options, object: this.value } as Parameters<Node3dAPI['scaleVec']>[0]);
+    async scaleVec(optionsOrEasing?: Node3dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector3, end?: Vector3): Promise<void> {
+        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dVectorCommandOptions);
+        await new Node3dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node3dAPI['scaleVec']>[0]);
     }
 
     /**
@@ -2332,66 +2003,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append an X-axis scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append an X-axis scale command to the 3d node.
-     */
-    async scaleX(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async scaleX(easing: CommandEasing): Promise<void>;
     /**
      * Append an X-axis scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append an X-axis scale command to the 3d node.
-     */
-    async scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append an X-axis scale command to the 3d node.
-     */
-    async scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append an X-axis scale command to the 3d node.
-     */
-    async scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async scaleX(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append an X-axis scale command to the 3d node.
+     */
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append an X-axis scale command to the 3d node.
+     */
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append an X-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append an X-axis scale command to the 3d node.
+     */
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append an X-axis scale command to the 3d node.
      *
@@ -2407,11 +2065,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).scaleX({ ...options, object: this.value } as Parameters<Node3dAPI['scaleX']>[0]);
+    async scaleX(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleX']>[0]), object: this.value } as Parameters<Node3dAPI['scaleX']>[0]);
     }
 
     /**
@@ -2423,66 +2081,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a Y-axis scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a Y-axis scale command to the 3d node.
-     */
-    async scaleY(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async scaleY(easing: CommandEasing): Promise<void>;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Y-axis scale command to the 3d node.
-     */
-    async scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a Y-axis scale command to the 3d node.
-     */
-    async scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Y-axis scale command to the 3d node.
-     */
-    async scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async scaleY(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Y-axis scale command to the 3d node.
+     */
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Y-axis scale command to the 3d node.
+     */
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Y-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Y-axis scale command to the 3d node.
+     */
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
@@ -2498,11 +2143,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).scaleY({ ...options, object: this.value } as Parameters<Node3dAPI['scaleY']>[0]);
+    async scaleY(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleY']>[0]), object: this.value } as Parameters<Node3dAPI['scaleY']>[0]);
     }
 
     /**
@@ -2514,66 +2159,53 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a Z-axis scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
-     *
-     * @returns Append a Z-axis scale command to the 3d node.
-     */
-    async scaleZ(cubicBezier: CubicBezierEasing | null): Promise<void>;
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing): Promise<void>;
+    async scaleZ(easing: CommandEasing): Promise<void>;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
-     * @param cubicBezier An optional cubic-bezier easing.
      * @param easing The easing function.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Z-axis scale command to the 3d node.
-     */
-    async scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number): Promise<void>;
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a Z-axis scale command to the 3d node.
-     */
-    async scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number): Promise<void>;
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Z-axis scale command to the 3d node.
-     */
-    async scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param cubicBezier An optional cubic-bezier easing.
-     * @param easing The easing function.
-     * @param end The ending scalar value.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
      * @param startTime The command start time in milliseconds.
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(cubicBezier: CubicBezierEasing | null, easing: Easing, end: number, endTime: number, start: number, startTime: number): Promise<void>;
+    async scaleZ(easing: CommandEasing, startTime: number): Promise<void>;
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Append a Z-axis scale command to the 3d node.
+     */
+    async scaleZ(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     *
+     * @returns Append a Z-axis scale command to the 3d node.
+     */
+    async scaleZ(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
+    /**
+     * Append a Z-axis scale command to the 3d node.
+     *
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param start The starting scalar value.
+     * @param end The ending scalar value.
+     *
+     * @returns Append a Z-axis scale command to the 3d node.
+     */
+    async scaleZ(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
@@ -2589,752 +2221,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(optionsOrCubicBezier?: Node3dScalarCommandOptions | CubicBezierEasing | null, easing?: Easing, end?: number, endTime?: number, start?: number, startTime?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrCubicBezier)
-            ? optionsOrCubicBezier
-            : ({ cubicBezier: optionsOrCubicBezier, easing: easing, end: end, endTime: endTime, start: start, startTime: startTime } as Node3dScalarCommandOptions);
-        await new Node3dAPI(this.configuration).scaleZ({ ...options, object: this.value } as Parameters<Node3dAPI['scaleZ']>[0]);
-    }
-
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[]): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[]): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][]): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[]): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[]): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     * @param vertices The mesh vertices.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[]): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param additive Whether the object starts additive.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param color The initial tint color.
-     * @param commandSplitThreshold The command split threshold for `.osb` export.
-     * @param dimensions The object dimensions.
-     * @param dofDisabled Whether depth-of-field processing is disabled.
-     * @param dofLevel The active depth-of-field level.
-     * @param end The line end keyframes.
-     * @param exclude Whether the object is excluded from output.
-     * @param faces The mesh faces.
-     * @param layer The osu! layer assignment.
-     * @param lodDisabled Whether level-of-detail processing is disabled.
-     * @param lodLevel The active level-of-detail level.
-     * @param materials Material name to sprite path.
-     * @param name A label for debugging.
-     * @param opacity The initial opacity in `0..=1`.
-     * @param orientation The orientation quaternion.
-     * @param origin The sprite anchor origin id (`0..8`).
-     * @param pivot The local pivot.
-     * @param points The triangle point channels.
-     * @param position The initial position.
-     * @param rotation The initial rotation.
-     * @param rotationX The independent X rotation.
-     * @param rotationY The independent Y rotation.
-     * @param rotationZ The independent Z rotation.
-     * @param scale The initial scale.
-     * @param start The line start keyframes.
-     * @param texturePath The texture path.
-     * @param thickness The line thickness keyframes.
-     * @param vertices The mesh vertices.
-     * @param zDepth The painter's-algorithm depth.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(additive: boolean | null, bitmapSize: number[] | null, color: Color4 | null, commandSplitThreshold: number | null, dimensions: Vector3 | null, dofDisabled: boolean | null, dofLevel: number | null, end: Keyframe3[], exclude: boolean | null, faces: MeshFace[], layer: OsbLayer | null, lodDisabled: boolean | null, lodLevel: number | null, materials: unknown, name: string | null, opacity: number | null, orientation: Vector4 | null, origin: number | null, pivot: Vector3 | null, points: Keyframe3[][], position: Vector3 | null, rotation: Vector3 | null, rotationX: number | null, rotationY: number | null, rotationZ: number | null, scale: Vector3 | null, start: Keyframe3[], texturePath: string | null, thickness: Keyframe1[], vertices: Vector3[], zDepth: number | null): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param options Update a 3D object's initial state and flags.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(options: Object3dConfigureOptions): Promise<Node3dInfo>;
-    /**
-     * Update the 3d node's initial state and return its information.
-     *
-     * @param options Update a 3D object's initial state and flags.
-     *
-     * @returns Update the 3d node's initial state and return its information.
-     */
-    async setInitialState(optionsOrAdditive?: Object3dConfigureOptions | boolean | null, bitmapSize?: number[] | null, color?: Color4 | null, commandSplitThreshold?: number | null, dimensions?: Vector3 | null, dofDisabled?: boolean | null, dofLevel?: number | null, end?: Keyframe3[], exclude?: boolean | null, faces?: MeshFace[], layer?: OsbLayer | null, lodDisabled?: boolean | null, lodLevel?: number | null, materials?: unknown, name?: string | null, opacity?: number | null, orientation?: Vector4 | null, origin?: number | null, pivot?: Vector3 | null, points?: Keyframe3[][], position?: Vector3 | null, rotation?: Vector3 | null, rotationX?: number | null, rotationY?: number | null, rotationZ?: number | null, scale?: Vector3 | null, start?: Keyframe3[], texturePath?: string | null, thickness?: Keyframe1[], vertices?: Vector3[], zDepth?: number | null): Promise<Node3dInfo> {
-        const options: Object3dConfigureOptions = isObject3dConfigureOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, bitmapSize: bitmapSize, color: color, commandSplitThreshold: commandSplitThreshold, dimensions: dimensions, dofDisabled: dofDisabled, dofLevel: dofLevel, end: end, exclude: exclude, faces: faces, layer: layer, lodDisabled: lodDisabled, lodLevel: lodLevel, materials: materials, name: name, opacity: opacity, orientation: orientation, origin: origin, pivot: pivot, points: points, position: position, rotation: rotation, rotationX: rotationX, rotationY: rotationY, rotationZ: rotationZ, scale: scale, start: start, texturePath: texturePath, thickness: thickness, vertices: vertices, zDepth: zDepth } as Object3dConfigureOptions);
-        return new Node3dAPI(this.configuration).setInitialState({ ...options, object: this.value } as Parameters<Node3dAPI['setInitialState']>[0]);
+    async scaleZ(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
+        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+        await new Node3dAPI(this.configuration).scaleZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleZ']>[0]), object: this.value } as Parameters<Node3dAPI['scaleZ']>[0]);
     }
 
     /**

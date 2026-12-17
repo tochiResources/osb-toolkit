@@ -23,8 +23,8 @@ func main() {
 		panic(err)
 	}
 
-	inQuad := osb.EASING_IN_QUAD
-	outQuad := osb.EASING_OUT_QUAD
+	inQuad := osb.OSBEASING_IN_QUAD
+	outQuad := osb.OSBEASING_OUT_QUAD
 
 	segments := []osb.EasingSegment{
 		{
@@ -55,7 +55,7 @@ func main() {
 			return v, e
 		}, options.EasingBlendEasingOptions{A: inQuad, B: outQuad, T: 0.5, Amount: shared.Ptr(0.5)}),
 		"call": shared.Call(func(o options.HelperOptions) (any, error) {
-			v, _, e := client.Easing.Call(ctx, options.HelperOptions{Name: "easing.reverseEasing", Input: map[string]any{"easing": osb.EASING_IN_QUAD, "t": 0.5}})
+			v, _, e := client.Easing.Call(ctx, options.HelperOptions{Name: "easing.reverseEasing", Input: map[string]any{"easing": osb.OSBEASING_IN_QUAD, "t": 0.5}})
 			return v, e
 		}, options.HelperOptions{}),
 		"compose": shared.Call(func(o options.EasingComposeEasingOptions) (any, error) {

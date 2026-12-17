@@ -96,9 +96,9 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d mesh&#39;s state and geometry and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="mesh2dConfigureRequest"></param>
         /// <returns>Mesh2dInfo</returns>
-        Mesh2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest);
+        Mesh2dInfo Configure(Mesh2dConfigureRequest mesh2dConfigureRequest);
 
         /// <summary>
         /// Configure the 2d mesh&#39;s state and geometry and return its information.
@@ -107,7 +107,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d mesh&#39;s state and geometry and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="mesh2dConfigureRequest"></param>
         /// <returns>ApiResponse of Mesh2dInfo</returns>
         /// <summary>
         /// Return the 2d mesh&#39;s depth-of-field fallback information at a time.
@@ -150,10 +150,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <returns>ApiResponse of MeshFacesResult</returns>
         /// <summary>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </summary>
         /// <remarks>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dRequest"></param>
@@ -161,10 +161,10 @@ namespace tochiRes.osbTK.Api
         Mesh2dInfo Info(Object2dRequest object2dRequest);
 
         /// <summary>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </summary>
         /// <remarks>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dRequest"></param>
@@ -330,26 +330,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <returns>ApiResponse of Vector2Result</returns>
         /// <summary>
-        /// Update the 2d mesh&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d mesh&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>Mesh2dInfo</returns>
-        Mesh2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest);
-
-        /// <summary>
-        /// Update the 2d mesh&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d mesh&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>ApiResponse of Mesh2dInfo</returns>
-        /// <summary>
         /// Sample the 2d mesh&#39;s full sprite and mesh state at a time.
         /// </summary>
         /// <remarks>
@@ -491,10 +471,10 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d mesh&#39;s state and geometry and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="mesh2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Mesh2dInfo</returns>
-        System.Threading.Tasks.Task<Mesh2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Mesh2dInfo> ConfigureAsync(Mesh2dConfigureRequest mesh2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Configure the 2d mesh&#39;s state and geometry and return its information.
@@ -503,7 +483,7 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d mesh&#39;s state and geometry and return its information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="mesh2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Mesh2dInfo)</returns>
         /// <summary>
@@ -551,10 +531,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MeshFacesResult)</returns>
         /// <summary>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </summary>
         /// <remarks>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dRequest"></param>
@@ -563,10 +543,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Mesh2dInfo> InfoAsync(Object2dRequest object2dRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </summary>
         /// <remarks>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dRequest"></param>
@@ -748,28 +728,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2Result)</returns>
-        /// <summary>
-        /// Update the 2d mesh&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d mesh&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Mesh2dInfo</returns>
-        System.Threading.Tasks.Task<Mesh2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Update the 2d mesh&#39;s initial state and return its information.
-        /// </summary>
-        /// <remarks>
-        /// Update the 2d mesh&#39;s initial state and return its information.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Mesh2dInfo)</returns>
         /// <summary>
         /// Sample the 2d mesh&#39;s full sprite and mesh state at a time.
         /// </summary>
@@ -1404,11 +1362,11 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d mesh&#39;s state and geometry and return its information. Configure the 2d mesh&#39;s state and geometry and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="mesh2dConfigureRequest"></param>
         /// <returns>Mesh2dInfo</returns>
-        public Mesh2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest)
+        public Mesh2dInfo Configure(Mesh2dConfigureRequest mesh2dConfigureRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> localVarResponse = _ConfigureWithHttpInfo(object2dConfigureRequest);
+            tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> localVarResponse = _ConfigureWithHttpInfo(mesh2dConfigureRequest);
             return localVarResponse.Data;
         }
 
@@ -1416,13 +1374,13 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d mesh&#39;s state and geometry and return its information. Configure the 2d mesh&#39;s state and geometry and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="mesh2dConfigureRequest"></param>
         /// <returns>ApiResponse of Mesh2dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> _ConfigureWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> _ConfigureWithHttpInfo(Mesh2dConfigureRequest mesh2dConfigureRequest)
         {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Mesh2dAPI->Configure");
+            // verify the required parameter 'mesh2dConfigureRequest' is set
+            if (mesh2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'mesh2dConfigureRequest' when calling Mesh2dAPI->Configure");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1441,7 +1399,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object2dConfigureRequest;
+            localVarRequestOptions.Data = mesh2dConfigureRequest;
 
 
             // make the HTTP request
@@ -1460,12 +1418,12 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d mesh&#39;s state and geometry and return its information. Configure the 2d mesh&#39;s state and geometry and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="mesh2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Mesh2dInfo</returns>
-        public async System.Threading.Tasks.Task<Mesh2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Mesh2dInfo> ConfigureAsync(Mesh2dConfigureRequest mesh2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(mesh2dConfigureRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1473,14 +1431,14 @@ namespace tochiRes.osbTK.Api
         /// Configure the 2d mesh&#39;s state and geometry and return its information. Configure the 2d mesh&#39;s state and geometry and return its information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="mesh2dConfigureRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Mesh2dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo>> _ConfigureWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo>> _ConfigureWithHttpInfoAsync(Mesh2dConfigureRequest mesh2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Mesh2dAPI->Configure");
+            // verify the required parameter 'mesh2dConfigureRequest' is set
+            if (mesh2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'mesh2dConfigureRequest' when calling Mesh2dAPI->Configure");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1501,7 +1459,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = object2dConfigureRequest;
+            localVarRequestOptions.Data = mesh2dConfigureRequest;
 
 
             // make the HTTP request
@@ -1752,7 +1710,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information. Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information. Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dRequest"></param>
@@ -1764,7 +1722,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information. Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information. Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dRequest"></param>
@@ -1808,7 +1766,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information. Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information. Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dRequest"></param>
@@ -1821,7 +1779,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information. Return the 2d mesh&#39;s identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+        /// Return the 2d mesh&#39;s identity, transform and geometry information. Return the 2d mesh&#39;s identity, transform and geometry information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dRequest"></param>
@@ -2798,123 +2756,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ScaleAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2d mesh&#39;s initial state and return its information. Update the 2d mesh&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>Mesh2dInfo</returns>
-        public Mesh2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> localVarResponse = _SetInitialStateWithHttpInfo(object2dConfigureRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2d mesh&#39;s initial state and return its information. Update the 2d mesh&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <returns>ApiResponse of Mesh2dInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> _SetInitialStateWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
-        {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Mesh2dAPI->SetInitialState");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object2dConfigureRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Mesh2dInfo>("/runtime/Mesh2d.setInitialState", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Update the 2d mesh&#39;s initial state and return its information. Update the 2d mesh&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Mesh2dInfo</returns>
-        public async System.Threading.Tasks.Task<Mesh2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo> localVarResponse = await _SetInitialStateWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Update the 2d mesh&#39;s initial state and return its information. Update the 2d mesh&#39;s initial state and return its information.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="object2dConfigureRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Mesh2dInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Mesh2dInfo>> _SetInitialStateWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'object2dConfigureRequest' is set
-            if (object2dConfigureRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Mesh2dAPI->SetInitialState");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = object2dConfigureRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Mesh2dInfo>("/runtime/Mesh2d.setInitialState", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

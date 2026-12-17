@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../../easing/OsbEasing';
 
 /**
  * Evaluate an easing over a subrange by remapping normalized time before applying it.
@@ -30,7 +30,7 @@ export interface EasingStretchEasingRequest {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The remap range start.
      */
@@ -74,7 +74,7 @@ export function EasingStretchEasingRequestFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'easing': EasingFromJSON(json['easing']),
+        'easing': OsbEasingFromJSON(json['easing']),
         'from': json['from'],
         't': json['t'],
         'to': json['to'],
@@ -98,7 +98,7 @@ export function EasingStretchEasingRequestToJSONTyped(value?: EasingStretchEasin
 
     return {
         
-        'easing': EasingToJSON(value['easing']),
+        'easing': OsbEasingToJSON(value['easing']),
         'from': value['from'],
         't': value['t'],
         'to': value['to'],

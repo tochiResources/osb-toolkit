@@ -17,7 +17,7 @@ from osbtk import client
 from osbtk.api import HelpersAPI
 from osbtk.client import Helpers
 from osbtk.client.options import HelperOptions
-from osbtk.models import Easing, OsbOrigin
+from osbtk.models import OsbEasing, OsbOrigin
 
 
 def main() -> None:
@@ -32,7 +32,7 @@ def main() -> None:
             "kind": "fade",
             "startTime": 0,
             "endTime": 100,
-            "easing": Easing.NONE.value,
+            "easing": OsbEasing.NONE.value,
             "start": {"kind": "scalar", "value": 0},
             "end": {"kind": "scalar", "value": 1},
         }
@@ -43,7 +43,7 @@ def main() -> None:
         "call": client.helpers.call(
             "easing.stretchEasing",
             {
-                "easing": Easing.INQUAD.value,
+                "easing": OsbEasing.INQUAD.value,
                 "t": 50,
                 "from": 0,
                 "to": 100,
@@ -71,7 +71,7 @@ def main() -> None:
             HelperOptions(
                 name="easing.stretchEasing",
                 input={
-                    "easing": Easing.INQUAD.value,
+                    "easing": OsbEasing.INQUAD.value,
                     "t": 50,
                     "from": 0,
                     "to": 100,

@@ -16,7 +16,6 @@ from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.api.beatmap.control_point_create_request import ControlPointCreateRequest
 from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
 from osbtk.models.scene.dimension_kind import DimensionKind
-from osbtk.models.easing.easing import Easing
 from osbtk.models.api.audio.fft_frequency_request import FftFrequencyRequest
 from osbtk.models.api.audio.fft_result import FftResult
 from osbtk.models.core.filesystem_context import FilesystemContext
@@ -51,6 +50,7 @@ from osbtk.models.api.storyboard.node2d_create_request import Node2dCreateReques
 from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.api.storyboard.node3d_create_request import Node3dCreateRequest
 from osbtk.models.api.scene.optional_world_result import OptionalWorldResult
+from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
@@ -3904,7 +3904,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing]) -> FftResult:
         """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
@@ -3919,7 +3919,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int]) -> FftResult:
         """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
@@ -3935,7 +3935,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
         """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
@@ -3952,7 +3952,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
         """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
@@ -3970,7 +3970,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str]) -> FftResult:
         """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
@@ -3989,7 +3989,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool]) -> FftResult:
         """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
@@ -4009,7 +4009,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
         """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:

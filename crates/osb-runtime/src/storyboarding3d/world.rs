@@ -11,7 +11,7 @@
 //! [`StoryboardScene`] holds several 2D worlds and 3D worlds and bakes them into
 //! **one** storyboard, so a generator can bake an entire storyboard in one call.
 
-use crate::animations::Easing;
+use crate::animations::OsbEasing;
 use crate::math::Vec3;
 use crate::storyboarding::{
     Camera2d, Command, CommandType, CommandValue, OsbLayer, ParameterTypeValue, ResolvedChannels2d,
@@ -139,7 +139,7 @@ fn to_command(command: &BakedCommand) -> (CommandType, Command) {
             Command::new(
                 command.start_time,
                 command.end_time,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(start)),
                 CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(end)),
             ),
@@ -159,7 +159,7 @@ fn to_command(command: &BakedCommand) -> (CommandType, Command) {
         Command::new(
             command.start_time,
             command.end_time,
-            Easing::None,
+            OsbEasing::None,
             to_value(command.start, kind),
             to_value(command.end, kind),
         ),

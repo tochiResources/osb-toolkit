@@ -22,7 +22,7 @@ var _ MappedNullable = &EasingSegment{}
 // EasingSegment A piecewise easing remap segment.
 type EasingSegment struct {
 	// The easing applied inside the segment.
-	Easing NullableEasing `json:"easing,omitempty"`
+	Easing NullableOsbEasing `json:"easing,omitempty"`
 	// The segment end in normalized time.
 	End float64 `json:"end"`
 	// The output value at start.
@@ -57,9 +57,9 @@ func NewEasingSegmentWithDefaults() *EasingSegment {
 }
 
 // GetEasing returns the Easing field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *EasingSegment) GetEasing() Easing {
+func (o *EasingSegment) GetEasing() OsbEasing {
 	if o == nil || IsNil(o.Easing.Get()) {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 	return *o.Easing.Get()
@@ -68,7 +68,7 @@ func (o *EasingSegment) GetEasing() Easing {
 // GetEasingOk returns a tuple with the Easing field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *EasingSegment) GetEasingOk() (*Easing, bool) {
+func (o *EasingSegment) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -84,8 +84,8 @@ func (o *EasingSegment) HasEasing() bool {
 	return false
 }
 
-// SetEasing gets a reference to the given NullableEasing and assigns it to the Easing field.
-func (o *EasingSegment) SetEasing(v Easing) {
+// SetEasing gets a reference to the given NullableOsbEasing and assigns it to the Easing field.
+func (o *EasingSegment) SetEasing(v OsbEasing) {
 	o.Easing.Set(&v)
 }
 

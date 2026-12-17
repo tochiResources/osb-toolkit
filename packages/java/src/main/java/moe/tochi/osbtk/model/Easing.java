@@ -14,131 +14,232 @@
 package moe.tochi.osbtk.model;
 
 import java.util.Objects;
-import com.google.gson.annotations.SerializedName;
-
-import java.io.IOException;
 import com.google.gson.TypeAdapter;
-import com.google.gson.JsonElement;
 import com.google.gson.annotations.JsonAdapter;
+import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import java.io.IOException;
+import java.util.Arrays;
+import moe.tochi.osbtk.model.OsbEasing;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonNull;
+import com.google.gson.JsonParseException;
+import com.google.gson.TypeAdapterFactory;
+import com.google.gson.reflect.TypeToken;
+import com.google.gson.TypeAdapter;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import java.io.IOException;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import moe.tochi.osbtk.JSON;
 
 /**
- * The 35 osu! storyboard easing functions.
+ * A named easing wrapper used by contract factory helpers.
  */
-@JsonAdapter(Easing.Adapter.class)
-public enum Easing {
-  
-  NONE("None"),
-  
-  OUT("Out"),
-  
-  IN("In"),
-  
-  IN_QUAD("InQuad"),
-  
-  OUT_QUAD("OutQuad"),
-  
-  IN_OUT_QUAD("InOutQuad"),
-  
-  IN_CUBIC("InCubic"),
-  
-  OUT_CUBIC("OutCubic"),
-  
-  IN_OUT_CUBIC("InOutCubic"),
-  
-  IN_QUART("InQuart"),
-  
-  OUT_QUART("OutQuart"),
-  
-  IN_OUT_QUART("InOutQuart"),
-  
-  IN_QUINT("InQuint"),
-  
-  OUT_QUINT("OutQuint"),
-  
-  IN_OUT_QUINT("InOutQuint"),
-  
-  IN_SINE("InSine"),
-  
-  OUT_SINE("OutSine"),
-  
-  IN_OUT_SINE("InOutSine"),
-  
-  IN_EXPO("InExpo"),
-  
-  OUT_EXPO("OutExpo"),
-  
-  IN_OUT_EXPO("InOutExpo"),
-  
-  IN_CIRC("InCirc"),
-  
-  OUT_CIRC("OutCirc"),
-  
-  IN_OUT_CIRC("InOutCirc"),
-  
-  IN_ELASTIC("InElastic"),
-  
-  OUT_ELASTIC("OutElastic"),
-  
-  OUT_ELASTIC_HALF("OutElasticHalf"),
-  
-  OUT_ELASTIC_QUARTER("OutElasticQuarter"),
-  
-  IN_OUT_ELASTIC("InOutElastic"),
-  
-  IN_BACK("InBack"),
-  
-  OUT_BACK("OutBack"),
-  
-  IN_OUT_BACK("InOutBack"),
-  
-  IN_BOUNCE("InBounce"),
-  
-  OUT_BOUNCE("OutBounce"),
-  
-  IN_OUT_BOUNCE("InOutBounce");
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
+public class Easing {
+  public static final String SERIALIZED_NAME_INTENSITY = "intensity";
+  @SerializedName(SERIALIZED_NAME_INTENSITY)
+  @javax.annotation.Nullable
+  private Double intensity = 1d;
 
-  private String value;
+  public static final String SERIALIZED_NAME_VALUE = "value";
+  @SerializedName(SERIALIZED_NAME_VALUE)
+  @javax.annotation.Nonnull
+  private OsbEasing value;
 
-  Easing(String value) {
+  public Easing() {
+  }
+
+  public Easing(OsbEasing value) {
+    this(value, 1.0);
+  }
+
+  public Easing(OsbEasing value, Double intensity) {
+    this.value = value;
+    this.intensity = intensity == null ? 1.0 : intensity;
+  }
+
+  public Easing intensity(@javax.annotation.Nullable Double intensity) {
+    this.intensity = intensity;
+    return this;
+  }
+
+  /**
+   * How strong the easing should be (&#x60;&gt;1&#x60; strengthens the deviation from linear, &#x60;&lt;1&#x60; relaxes it toward linear; &#x60;1&#x60; is unchanged).
+   * @return intensity
+   */
+  @javax.annotation.Nullable
+  public Double getIntensity() {
+    return intensity;
+  }
+
+  public void setIntensity(@javax.annotation.Nullable Double intensity) {
+    this.intensity = intensity;
+  }
+
+
+  public Easing value(@javax.annotation.Nonnull OsbEasing value) {
+    this.value = value;
+    return this;
+  }
+
+  /**
+   * The named easing function.
+   * @return value
+   */
+  @javax.annotation.Nonnull
+  public OsbEasing getValue() {
+    return value;
+  }
+
+  public void setValue(@javax.annotation.Nonnull OsbEasing value) {
     this.value = value;
   }
 
-  public String getValue() {
-    return value;
+
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Easing easing = (Easing) o;
+    return Objects.equals(this.intensity, easing.intensity) &&
+        Objects.equals(this.value, easing.value);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(intensity, value);
   }
 
   @Override
   public String toString() {
-    return String.valueOf(value);
+    StringBuilder sb = new StringBuilder();
+    sb.append("class Easing {\n");
+    sb.append("    intensity: ").append(toIndentedString(intensity)).append("\n");
+    sb.append("    value: ").append(toIndentedString(value)).append("\n");
+    sb.append("}");
+    return sb.toString();
   }
 
-  public static Easing fromValue(String value) {
-    for (Easing b : Easing.values()) {
-      if (b.value.equals(value)) {
-        return b;
-      }
-    }
-    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    return o == null ? "null" : o.toString().replace("\n", "\n    ");
   }
 
-  public static class Adapter extends TypeAdapter<Easing> {
-    @Override
-    public void write(final JsonWriter jsonWriter, final Easing enumeration) throws IOException {
-      jsonWriter.value(enumeration.getValue());
-    }
 
-    @Override
-    public Easing read(final JsonReader jsonReader) throws IOException {
-      String value = jsonReader.nextString();
-      return Easing.fromValue(value);
-    }
+  public static HashSet<String> openapiFields;
+  public static HashSet<String> openapiRequiredFields;
+
+  static {
+    // a set of all properties/fields (JSON key names)
+    openapiFields = new HashSet<String>(Arrays.asList("intensity", "value"));
+
+    // a set of required properties/fields (JSON key names)
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("value"));
   }
 
+  /**
+   * Validates the JSON Element and throws an exception if issues found
+   *
+   * @param jsonElement JSON Element
+   * @throws IOException if the JSON Element is invalid with respect to Easing
+   */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-    String value = jsonElement.getAsString();
-    Easing.fromValue(value);
+      if (jsonElement == null) {
+        if (!Easing.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in Easing is not found in the empty JSON string", Easing.openapiRequiredFields.toString()));
+        }
+      }
+
+      Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
+      // check to see if the JSON string contains additional fields
+      for (Map.Entry<String, JsonElement> entry : entries) {
+        if (!Easing.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Easing` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        }
+      }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : Easing.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        }
+      }
+        JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the required field `value`
+      OsbEasing.validateJsonElement(jsonObj.get("value"));
+  }
+
+  public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
+    @SuppressWarnings("unchecked")
+    @Override
+    public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
+       if (type.getRawType() != Easing.class) {
+         return null; // this class only serializes 'Easing' and its subtypes
+       }
+       final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
+       final TypeAdapter<Easing> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(Easing.class));
+
+       return (TypeAdapter<T>) new TypeAdapter<Easing>() {
+           @Override
+           public void write(JsonWriter out, Easing value) throws IOException {
+             JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             elementAdapter.write(out, obj);
+           }
+
+           @Override
+           public Easing read(JsonReader in) throws IOException {
+             JsonElement jsonElement = elementAdapter.read(in);
+             validateJsonElement(jsonElement);
+             return thisAdapter.fromJsonTree(jsonElement);
+           }
+
+       }.nullSafe();
+    }
+  }
+
+  /**
+   * Create an instance of Easing given an JSON string
+   *
+   * @param jsonString JSON string
+   * @return An instance of Easing
+   * @throws IOException if the JSON string is invalid with respect to Easing
+   */
+  public static Easing fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, Easing.class);
+  }
+
+  /**
+   * Convert an instance of Easing to an JSON string
+   *
+   * @return JSON string
+   */
+  public String toJson() {
+    return JSON.getGson().toJson(this);
   }
 }
 

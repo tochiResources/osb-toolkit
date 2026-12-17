@@ -8,6 +8,10 @@ import {
   addAllOfModelInheritance,
   addChildUnionImplicitConversions,
   addCubicBezierConstructor,
+  addEasingConstructor,
+  fixEasingValueJson,
+  addMathConvenience,
+  fixMathConstructors,
   addRequiredModelConstructors,
   emitCSharpClient,
   extendCSharpErrors,
@@ -45,10 +49,14 @@ export function generateCSharp(): void {
     }
     protectCSharpTransport(join(targets.csharp, 'Api'));
     extendCSharpErrors(join(targets.csharp, 'Client'));
+    fixMathConstructors(join(targets.csharp, 'Model'));
     addCubicBezierConstructor(join(targets.csharp, 'Model'));
+    addEasingConstructor(join(targets.csharp, 'Model'));
+    fixEasingValueJson(join(targets.csharp, 'Model'));
     addChildUnionImplicitConversions(join(targets.csharp, 'Model'));
     relaxCSharpReadOnlyFields(join(targets.csharp, 'Model'));
     addAllOfModelInheritance(join(targets.csharp, 'Model'));
+    addMathConvenience(join(targets.csharp, 'Model'));
     addRequiredModelConstructors(join(targets.csharp, 'Model'));
     restructureCSharpGenerated(targets.csharp);
     emitCSharpClient();

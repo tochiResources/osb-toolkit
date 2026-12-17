@@ -81,7 +81,7 @@ inline Json CommandBase::apply_easing(const CommandApplyEasingOptions& options) 
     return detail::call(configuration(), "Command.applyEasing", request_json(options)).at("value");
 }
 
-inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind) {
+inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, sdk::EasingValue easing, std::string kind) {
     CommandApplyEasingOptions positional_options;
     positional_options.commands = commands;
     positional_options.easing = easing;
@@ -89,7 +89,7 @@ inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, s
     return CommandBase::apply_easing(positional_options);
 }
 
-inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind, std::optional<int> samples) {
+inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, sdk::EasingValue easing, std::string kind, std::optional<int> samples) {
     CommandApplyEasingOptions positional_options;
     positional_options.commands = commands;
     positional_options.easing = easing;
@@ -412,7 +412,7 @@ inline Json CommandBase::set_easing(const CommandSetEasingOptions& options) {
     return detail::call(configuration(), "Command.setEasing", request_json(options)).at("value");
 }
 
-inline Json CommandBase::set_easing(std::vector<StoryboardCommand> commands, std::string easing) {
+inline Json CommandBase::set_easing(std::vector<StoryboardCommand> commands, sdk::EasingValue easing) {
     CommandSetEasingOptions positional_options;
     positional_options.commands = commands;
     positional_options.easing = easing;

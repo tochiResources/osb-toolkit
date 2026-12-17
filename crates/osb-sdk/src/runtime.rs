@@ -4,9 +4,9 @@ use serde_json::{json, Value};
 use crate::client::parse;
 use crate::error::Error;
 use crate::models::{
-    Beatmap, BoolResult, Color4, ControlPoint, Easing, FftResult, GroupDiscardResult,
-    GroupFlushResult, GroupIndexesResult, Handle, ImportOsbResult, LayerHandle, LoadBeatmapResult,
-    OkResult, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, RandomResult, SpriteCountResult,
+    Beatmap, BoolResult, Color4, ControlPoint, FftResult, GroupDiscardResult, GroupFlushResult,
+    GroupIndexesResult, Handle, ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult,
+    OsbEasing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, RandomResult, SpriteCountResult,
     SpriteInfo, SpriteState, Vector2,
 };
 
@@ -319,7 +319,7 @@ impl Runtime {
         end_time: f64,
         start: Vector2,
         end: Vector2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "move",
@@ -339,7 +339,7 @@ impl Runtime {
         end_time: f64,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "scale",
@@ -359,7 +359,7 @@ impl Runtime {
         end_time: f64,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "rotate",
@@ -379,7 +379,7 @@ impl Runtime {
         end_time: f64,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "moveX",
@@ -399,7 +399,7 @@ impl Runtime {
         end_time: f64,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "moveY",
@@ -419,7 +419,7 @@ impl Runtime {
         end_time: f64,
         start: Vector2,
         end: Vector2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "scaleVec",
@@ -439,7 +439,7 @@ impl Runtime {
         end_time: f64,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "fade",
@@ -459,7 +459,7 @@ impl Runtime {
         end_time: f64,
         start: Color4,
         end: Color4,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "color",
@@ -479,7 +479,7 @@ impl Runtime {
         end_time: f64,
         start: Color4,
         end: Color4,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "colorHsb",
@@ -501,7 +501,7 @@ impl Runtime {
         parameter: ParameterType,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "parameter",
@@ -527,7 +527,7 @@ impl Runtime {
             ParameterType::FlipHorizontal,
             1.0,
             1.0,
-            Easing::None,
+            OsbEasing::None,
         )
     }
 
@@ -545,7 +545,7 @@ impl Runtime {
             ParameterType::FlipVertical,
             1.0,
             1.0,
-            Easing::None,
+            OsbEasing::None,
         )
     }
 
@@ -557,7 +557,7 @@ impl Runtime {
         end_time: f64,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "additive",
@@ -577,7 +577,7 @@ impl Runtime {
         end_time: f64,
         start: Vector2,
         end: Vector2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "anchor",
@@ -591,7 +591,7 @@ impl Runtime {
 
     /// Sets a constant origin offset (a zero-length `Anchor`).
     pub fn set_anchor(&mut self, handle: &Handle, point: Vector2) -> Result<OkResult, Error> {
-        self.anchor(handle, 0.0, 0.0, point.clone(), point, Easing::None)
+        self.anchor(handle, 0.0, 0.0, point, point, OsbEasing::None)
     }
 
     /// Samples the sprite's origin offset at a time (`AnchorAt`).
@@ -791,7 +791,7 @@ impl Runtime {
         handle: &Handle,
         start_time: f64,
         end_time: f64,
-        easing: Easing,
+        easing: OsbEasing,
         values: Value,
     ) -> Result<OkResult, Error> {
         let mut request = json!({
@@ -1003,7 +1003,7 @@ impl<'a> Group<'a> {
         kind: &str,
         start_time: f64,
         end_time: f64,
-        easing: Easing,
+        easing: OsbEasing,
         start: Value,
         end: Value,
     ) -> Result<(), Error> {

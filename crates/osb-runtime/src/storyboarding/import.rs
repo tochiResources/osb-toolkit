@@ -6,7 +6,7 @@
 //! letters) and replays them onto the sprite/command model. Command groups are
 //! recognised by indentation, matching the `.osb` format.
 
-use crate::animations::Easing;
+use crate::animations::OsbEasing;
 use crate::math::{Color4, Vec2};
 
 use super::runtime::Storyboard;
@@ -150,8 +150,8 @@ fn apply_command(storyboard: &mut Storyboard, current: &Option<(String, usize)>,
     let easing = values
         .get(1)
         .and_then(|v| v.parse::<u8>().ok())
-        .and_then(Easing::from_id)
-        .unwrap_or(Easing::None);
+        .and_then(OsbEasing::from_id)
+        .unwrap_or(OsbEasing::None);
     let start = parse_f64(values.get(2).copied());
     let end = parse_f64(values.get(3).copied());
 

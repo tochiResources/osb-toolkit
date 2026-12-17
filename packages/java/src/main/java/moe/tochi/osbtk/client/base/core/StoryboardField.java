@@ -27,12 +27,12 @@ public abstract class StoryboardField {
     /**
      * The compact storyboard bounds (0, 0) to (640, 480).
      */
-    public static final Box2 BoundsCompact = new Box2(new Vector2(640.0, 480.0), new Vector2(0.0, 0.0));
+    public static final Box2 BoundsCompact = new Box2(new Vector2(0.0, 0.0), new Vector2(640.0, 480.0));
 
     /**
      * The widescreen storyboard bounds (-107, 0) to (747, 480).
      */
-    public static final Box2 BoundsWidescreen = new Box2(new Vector2(747.0, 480.0), new Vector2(-107.0, 0.0));
+    public static final Box2 BoundsWidescreen = new Box2(new Vector2(-107.0, 0.0), new Vector2(747.0, 480.0));
 
     /**
      * The storyboard canvas centre (320, 240).

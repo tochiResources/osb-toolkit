@@ -19,15 +19,18 @@ pub struct CommandSetEasingRequest {
     pub commands: Vec<models::StoryboardCommand>,
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: Box<models::EasingValue>,
 }
 
 impl CommandSetEasingRequest {
     /// Set the easing function on every command in the set.
     pub fn new(
         commands: Vec<models::StoryboardCommand>,
-        easing: models::Easing,
+        easing: models::EasingValue,
     ) -> CommandSetEasingRequest {
-        CommandSetEasingRequest { commands, easing }
+        CommandSetEasingRequest {
+            commands,
+            easing: Box::new(easing),
+        }
     }
 }

@@ -54,11 +54,6 @@ import {
     Object3dToJSON,
 } from '../../models/storyboard/Object3d';
 import {
-    type Object3dConfigureRequest,
-    Object3dConfigureRequestFromJSON,
-    Object3dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object3dConfigureRequest';
-import {
     type RuntimeObjectLookupRequest,
     RuntimeObjectLookupRequestFromJSON,
     RuntimeObjectLookupRequestToJSON,
@@ -78,6 +73,11 @@ import {
     Scene3dAddTimelineRequestFromJSON,
     Scene3dAddTimelineRequestToJSON,
 } from '../../models/api/scene/Scene3dAddTimelineRequest';
+import {
+    type Scene3dConfigureRequest,
+    Scene3dConfigureRequestFromJSON,
+    Scene3dConfigureRequestToJSON,
+} from '../../models/api/scene/Scene3dConfigureRequest';
 import {
     type Scene3dInfo,
     Scene3dInfoFromJSON,
@@ -152,7 +152,7 @@ export interface ApiScene3dAPIConfigureRequest {
     /**
      * 
      */
-    object3dConfigureRequest: Object3dConfigureRequest;
+    scene3dConfigureRequest: Scene3dConfigureRequest;
 }
 
 export interface ApiScene3dAPICreateAnimationRequest {
@@ -309,13 +309,6 @@ export interface ApiScene3dAPIScaleAtRequest {
     scene3dStateRequest: Scene3dStateRequest;
 }
 
-export interface ApiScene3dAPISetInitialStateRequest {
-    /**
-     * 
-     */
-    object3dConfigureRequest: Object3dConfigureRequest;
-}
-
 export interface ApiScene3dAPIStateAtRequest {
     /**
      * 
@@ -465,10 +458,10 @@ export class Scene3dAPI extends runtime.BaseAPI {
      * Creates request options for configure without sending the request
      */
     protected async _configureRequestOpts(requestParameters: ApiScene3dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
+        if (requestParameters['scene3dConfigureRequest'] == null) {
             throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling configure().'
+                'scene3dConfigureRequest',
+                'Required parameter "scene3dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
@@ -486,7 +479,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
+            body: Scene3dConfigureRequestToJSON(requestParameters['scene3dConfigureRequest']),
         };
     }
 
@@ -505,8 +498,8 @@ export class Scene3dAPI extends runtime.BaseAPI {
      * Configure the 3d scene\'s state and return its information.
      * Configure the 3d scene\'s state and return its information.
      */
-    async configure(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dInfo> {
-        const response = await this._configureRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
+    async configure(scene3dConfigureRequest: Scene3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dInfo> {
+        const response = await this._configureRaw({ scene3dConfigureRequest: scene3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1523,18 +1516,18 @@ export class Scene3dAPI extends runtime.BaseAPI {
      * Sample the 3d scene\'s rotation at a time.
      * Sample the 3d scene\'s rotation at a time.
      */
-    protected async _rotationAtRaw(requestParameters: ApiScene3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+    protected async _rotationAtRaw(requestParameters: ApiScene3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
         const requestOptions = await this._rotationAtRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
     }
 
     /**
      * Sample the 3d scene\'s rotation at a time.
      * Sample the 3d scene\'s rotation at a time.
      */
-    async rotationAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+    async rotationAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._rotationAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
         return await response.value();
     }
@@ -1585,55 +1578,6 @@ export class Scene3dAPI extends runtime.BaseAPI {
      */
     async scaleAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._scaleAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setInitialState without sending the request
-     */
-    protected async _setInitialStateRequestOpts(requestParameters: ApiScene3dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dConfigureRequest'] == null) {
-            throw new runtime.RequiredError(
-                'object3dConfigureRequest',
-                'Required parameter "object3dConfigureRequest" was null or undefined when calling setInitialState().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Scene3d.setInitialState`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
-        };
-    }
-
-    /**
-     * Update the 3d scene\'s initial state and return its information.
-     * Update the 3d scene\'s initial state and return its information.
-     */
-    protected async _setInitialStateRaw(requestParameters: ApiScene3dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dInfo>> {
-        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the 3d scene\'s initial state and return its information.
-     * Update the 3d scene\'s initial state and return its information.
-     */
-    async setInitialState(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dInfo> {
-        const response = await this._setInitialStateRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1866,18 +1810,18 @@ export class Scene3dAPI extends runtime.BaseAPI {
      * Sample the 3d scene\'s world rotation at a time.
      * Sample the 3d scene\'s world rotation at a time.
      */
-    protected async _worldRotationAtRaw(requestParameters: ApiScene3dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+    protected async _worldRotationAtRaw(requestParameters: ApiScene3dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
         const requestOptions = await this._worldRotationAtRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
     }
 
     /**
      * Sample the 3d scene\'s world rotation at a time.
      * Sample the 3d scene\'s world rotation at a time.
      */
-    async worldRotationAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+    async worldRotationAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
         const response = await this._worldRotationAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
         return await response.value();
     }

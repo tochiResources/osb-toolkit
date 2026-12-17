@@ -14,6 +14,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"math"
 )
 
 // checks if the Vector2 type satisfies the MappedNullable interface at compile time
@@ -183,4 +184,45 @@ func (v NullableVector2) MarshalJSON() ([]byte, error) {
 func (v *NullableVector2) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
+}
+
+var (
+	Vector2Zero  = Vector2{X: 0, Y: 0}
+	Vector2One   = Vector2{X: 1, Y: 1}
+	Vector2UnitX = Vector2{X: 1, Y: 0}
+	Vector2UnitY = Vector2{X: 0, Y: 1}
+)
+
+// Vector2FromScalar creates a vector with both components set to value.
+func Vector2FromScalar(value float64) Vector2 { return Vector2{X: value, Y: value} }
+
+func (v Vector2) Length() float64                 { return math.Sqrt(v.X*v.X + v.Y*v.Y) }
+func (v Vector2) LengthSquared() float64          { return v.X*v.X + v.Y*v.Y }
+func (v Vector2) Add(other Vector2) Vector2       { return Vector2{X: v.X + other.X, Y: v.Y + other.Y} }
+func (v Vector2) Subtract(other Vector2) Vector2  { return Vector2{X: v.X - other.X, Y: v.Y - other.Y} }
+func (v Vector2) Multiply(factor float64) Vector2 { return Vector2{X: v.X * factor, Y: v.Y * factor} }
+func (v Vector2) Divide(factor float64) Vector2   { return Vector2{X: v.X / factor, Y: v.Y / factor} }
+func (v Vector2) Negate() Vector2                 { return Vector2{X: -v.X, Y: -v.Y} }
+func (v Vector2) Dot(other Vector2) float64       { return v.X*other.X + v.Y*other.Y }
+func (v Vector2) Distance(other Vector2) float64  { return v.Subtract(other).Length() }
+func (v Vector2) Lerp(other Vector2, amount float64) Vector2 {
+	return Vector2{X: v.X + (other.X-v.X)*amount, Y: v.Y + (other.Y-v.Y)*amount}
+}
+func (v Vector2) Normalized() Vector2 {
+	length := v.Length()
+	if length == 0 {
+		return v
+	}
+	return v.Divide(length)
+}
+func (v *Vector2) Normalize()            { *v = v.Normalized() }
+func (v Vector2) Perpendicular() Vector2 { return Vector2{X: -v.Y, Y: v.X} }
+func (v Vector2) Clamp(min Vector2, max Vector2) Vector2 {
+	return Vector2{X: math.Min(math.Max(v.X, min.X), max.X), Y: math.Min(math.Max(v.Y, min.Y), max.Y)}
+}
+func (v Vector2) Min(other Vector2) Vector2 {
+	return Vector2{X: math.Min(v.X, other.X), Y: math.Min(v.Y, other.Y)}
+}
+func (v Vector2) Max(other Vector2) Vector2 {
+	return Vector2{X: math.Max(v.X, other.X), Y: math.Max(v.Y, other.Y)}
 }

@@ -1,6 +1,9 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -11,7 +14,7 @@ public final class Object2dFadeOptions {
     /**
      * The easing function.
      */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The opacity at the end.
      */
@@ -57,7 +60,7 @@ public final class Object2dFadeOptions {
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(Easing easing) {
+    public Object2dFadeOptions(EasingValue easing) {
         this.easing = easing;
         this.end = null;
         this.endTime = null;
@@ -69,55 +72,55 @@ public final class Object2dFadeOptions {
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(Easing easing, Double end) {
+    public Object2dFadeOptions(EasingValue easing, Double startTime) {
         this.easing = easing;
-        this.end = end;
+        this.end = null;
         this.endTime = null;
         this.opacity = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(Easing easing, Double end, Double endTime) {
+    public Object2dFadeOptions(EasingValue easing, Double startTime, Double endTime) {
+        this.easing = easing;
+        this.end = null;
+        this.endTime = endTime;
+        this.opacity = null;
+        this.start = null;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Object2dFadeOptions` with positional values.
+     */
+    public Object2dFadeOptions(EasingValue easing, Double startTime, Double endTime, Double start) {
+        this.easing = easing;
+        this.end = null;
+        this.endTime = endTime;
+        this.opacity = null;
+        this.start = start;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Object2dFadeOptions` with positional values.
+     */
+    public Object2dFadeOptions(EasingValue easing, Double startTime, Double endTime, Double start, Double end) {
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
         this.opacity = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Object2dFadeOptions` with positional values.
-     */
-    public Object2dFadeOptions(Easing easing, Double end, Double endTime, Double opacity) {
-        this.easing = easing;
-        this.end = end;
-        this.endTime = endTime;
-        this.opacity = opacity;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Object2dFadeOptions` with positional values.
-     */
-    public Object2dFadeOptions(Easing easing, Double end, Double endTime, Double opacity, Double start) {
-        this.easing = easing;
-        this.end = end;
-        this.endTime = endTime;
-        this.opacity = opacity;
         this.start = start;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(Easing easing, Double end, Double endTime, Double opacity, Double start, Double startTime) {
+    public Object2dFadeOptions(EasingValue easing, Double startTime, Double endTime, Double start, Double end, Double opacity) {
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -139,7 +142,7 @@ public final class Object2dFadeOptions {
      * Builder for {@link Object2dFadeOptions}.
      */
     public static final class Builder {
-        private Easing easing;
+        private EasingValue easing;
         private Double end;
         private Double endTime;
         private Double opacity;
@@ -149,8 +152,32 @@ public final class Object2dFadeOptions {
         /**
          * The easing function.
          */
-        public Builder easing(Easing value) {
+        public Builder easing(EasingValue value) {
             this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = new EasingValue(value);
             return this;
         }
 

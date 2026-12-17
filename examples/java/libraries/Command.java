@@ -24,7 +24,7 @@ import moe.tochi.osbtk.client.CommandSelectCommandsOptions;
 import moe.tochi.osbtk.client.CommandSetEasingOptions;
 import moe.tochi.osbtk.client.CommandShiftCommandsOptions;
 import moe.tochi.osbtk.client.CommandSplitCommandsOptions;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
@@ -69,7 +69,7 @@ public final class Command {
                                 moe.tochi.osbtk.client.core.Command.applyEasing(
                                         CommandApplyEasingOptions.builder().commands(commands)
                                                 .kind(StoryboardCommandKind.FADE)
-                                                .easing(Easing.OUT_QUAD)
+                                                .easing(OsbEasing.OUT_QUAD)
                                                 .samples(4)
                                                 .build()),
                         "call",
@@ -118,7 +118,7 @@ public final class Command {
                         "select",
                                 moe.tochi.osbtk.client.core.Command.selectCommands(CommandSelectCommandsOptions.builder().commands(commands).start(150.0).build()),
                         "setEasing",
-                                moe.tochi.osbtk.client.core.Command.setEasing(CommandSetEasingOptions.builder().commands(commands).easing(Easing.OUT_QUAD).build()),
+                                moe.tochi.osbtk.client.core.Command.setEasing(CommandSetEasingOptions.builder().commands(commands).easing(OsbEasing.OUT_QUAD).build()),
                         "shift", moe.tochi.osbtk.client.core.Command.shiftCommands(CommandShiftCommandsOptions.builder().commands(commands).delta(100.0).build()),
                         "split", moe.tochi.osbtk.client.core.Command.splitCommands(CommandSplitCommandsOptions.builder().commands(commands).at(150.0).build()));
 

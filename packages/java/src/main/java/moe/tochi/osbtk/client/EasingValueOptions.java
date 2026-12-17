@@ -2,6 +2,8 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -10,20 +12,15 @@ import java.util.Map;
  */
 public final class EasingValueOptions {
     /**
-     * A CSS-style cubic-bezier easing.
+     * The easing function or custom cubic-bezier curve.
      */
-    public final CubicBezierEasing cubicBezier;
-    /**
-     * A named easing (used when `cubicBezier` is absent).
-     */
-    public final Easing easing;
+    public final EasingValue easing;
     /**
      * The normalized time in `0.0..=1.0`.
      */
     public final Double t;
 
     private EasingValueOptions(Builder builder) {
-        this.cubicBezier = builder.cubicBezier;
         this.easing = builder.easing;
         this.t = builder.t;
     }
@@ -33,7 +30,6 @@ public final class EasingValueOptions {
      */
     public EasingValueOptions(Double t) {
         java.util.Objects.requireNonNull(t, "t");
-        this.cubicBezier = null;
         this.easing = null;
         this.t = t;
     }
@@ -41,19 +37,8 @@ public final class EasingValueOptions {
     /**
      * Creates options for `EasingValueOptions` with positional values.
      */
-    public EasingValueOptions(Double t, Easing easing) {
+    public EasingValueOptions(Double t, EasingValue easing) {
         java.util.Objects.requireNonNull(t, "t");
-        this.cubicBezier = null;
-        this.easing = easing;
-        this.t = t;
-    }
-
-    /**
-     * Creates options for `EasingValueOptions` with positional values.
-     */
-    public EasingValueOptions(Double t, Easing easing, CubicBezierEasing cubicBezier) {
-        java.util.Objects.requireNonNull(t, "t");
-        this.cubicBezier = cubicBezier;
         this.easing = easing;
         this.t = t;
     }
@@ -71,23 +56,38 @@ public final class EasingValueOptions {
      * Builder for {@link EasingValueOptions}.
      */
     public static final class Builder {
-        private CubicBezierEasing cubicBezier;
-        private Easing easing;
+        private EasingValue easing;
         private Double t;
 
         /**
-         * A CSS-style cubic-bezier easing.
+         * The easing function or custom cubic-bezier curve.
          */
-        public Builder cubicBezier(CubicBezierEasing value) {
-            this.cubicBezier = value;
+        public Builder easing(EasingValue value) {
+            this.easing = value;
             return this;
         }
 
         /**
-         * A named easing (used when `cubicBezier` is absent).
+         * The easing function or custom cubic-bezier curve.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function or custom cubic-bezier curve.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function or custom cubic-bezier curve.
          */
         public Builder easing(Easing value) {
-            this.easing = value;
+            this.easing = new EasingValue(value);
             return this;
         }
 

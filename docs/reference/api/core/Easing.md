@@ -36,7 +36,7 @@ Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
 ```ts
-static amplifyEasing(amount: number, easing: Easing, t: number): number
+static amplifyEasing(amount: number, easing: OsbEasing, t: number): number
 static amplifyEasing(options: EasingAmplifyEasingOptions): number
 ```
 
@@ -47,7 +47,7 @@ Strengthen or relax an easing curve toward linear while keeping its endpoints fi
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `amount` | `number` | yes | The amplification amount. |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `OsbEasing` | yes | The easing function. |
 | `t` | `number` | yes | The normalized time. |
 
 ### `applyEasing`
@@ -55,7 +55,7 @@ Strengthen or relax an easing curve toward linear while keeping its endpoints fi
 Evaluate a named easing function at a normalized time in 0..1.
 
 ```ts
-static applyEasing(easing: Easing, t: number): number
+static applyEasing(easing: OsbEasing, t: number): number
 static applyEasing(options: ApplyEasingOptions): number
 ```
 
@@ -65,7 +65,7 @@ An easing evaluation request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `OsbEasing` | yes | The easing function. |
 | `t` | `number` | yes | The normalized time in `0.0..=1.0`. |
 
 ### `bezierValue`
@@ -94,8 +94,8 @@ Evaluate a cubic-bezier easing curve at normalized time t.
 Blend the outputs of two easing functions by an amount in 0..1.
 
 ```ts
-static blendEasing(a: Easing, b: Easing, t: number): number
-static blendEasing(a: Easing, b: Easing, t: number, amount: number | null): number
+static blendEasing(a: OsbEasing, b: OsbEasing, t: number): number
+static blendEasing(a: OsbEasing, b: OsbEasing, t: number, amount: number | null): number
 static blendEasing(options: EasingBlendEasingOptions): number
 ```
 
@@ -105,8 +105,8 @@ Blend the outputs of two easing functions by an amount in 0..1.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing` | yes | The first easing. |
-| `b` | `Easing` | yes | The second easing. |
+| `a` | `OsbEasing` | yes | The first easing. |
+| `b` | `OsbEasing` | yes | The second easing. |
 | `t` | `number` | yes | The normalized time. |
 | `amount` | `number | null` | no | The blend amount (default `0.5`). |
 
@@ -134,7 +134,7 @@ A motion-graphics helper call: a helper `name` plus its input.
 Compose two easing functions as outer(inner(t)).
 
 ```ts
-static composeEasing(inner: Easing, outer: Easing, t: number): number
+static composeEasing(inner: OsbEasing, outer: OsbEasing, t: number): number
 static composeEasing(options: EasingComposeEasingOptions): number
 ```
 
@@ -144,8 +144,8 @@ Compose two easing functions as outer(inner(t)).
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `inner` | `Easing` | yes | The inner easing. |
-| `outer` | `Easing` | yes | The outer easing. |
+| `inner` | `OsbEasing` | yes | The inner easing. |
+| `outer` | `OsbEasing` | yes | The outer easing. |
 | `t` | `number` | yes | The normalized time. |
 
 ### `easingValue`
@@ -154,8 +154,7 @@ Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
 ```ts
 static easingValue(t: number): number
-static easingValue(t: number, easing: Easing | null): number
-static easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): number
+static easingValue(t: number, easing: EasingValue): number
 static easingValue(options: EasingValueOptions): number
 ```
 
@@ -166,15 +165,14 @@ A named-or-custom easing evaluation request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `t` | `number` | yes | The normalized time in `0.0..=1.0`. |
-| `easing` | `Easing | null` | no | A named easing (used when `cubicBezier` is absent). |
-| `cubicBezier` | `CubicBezierEasing | null` | no | A CSS-style cubic-bezier easing. |
+| `easing` | `EasingValue` | no | The easing function or custom cubic-bezier curve. |
 
 ### `mirrorEasing`
 
 Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
 ```ts
-static mirrorEasing(easing: Easing, t: number): number
+static mirrorEasing(easing: OsbEasing, t: number): number
 static mirrorEasing(options: EasingMirrorEasingOptions): number
 ```
 
@@ -184,7 +182,7 @@ Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `OsbEasing` | yes | The easing function. |
 | `t` | `number` | yes | The normalized time. |
 
 ### `pingPongEasing`
@@ -192,7 +190,7 @@ Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 Run an easing forward over the first half and backward over the second.
 
 ```ts
-static pingPongEasing(easing: Easing, t: number): number
+static pingPongEasing(easing: OsbEasing, t: number): number
 static pingPongEasing(options: EasingPingPongEasingOptions): number
 ```
 
@@ -202,7 +200,7 @@ Run an easing forward over the first half and backward over the second.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `OsbEasing` | yes | The easing function. |
 | `t` | `number` | yes | The normalized time. |
 
 ### `remapEasing`
@@ -228,8 +226,8 @@ Evaluate a piecewise easing remap defined by segments.
 Tile an easing function a number of times across normalized time.
 
 ```ts
-static repeatEasing(easing: Easing, t: number): number
-static repeatEasing(easing: Easing, t: number, count: number | null): number
+static repeatEasing(easing: OsbEasing, t: number): number
+static repeatEasing(easing: OsbEasing, t: number, count: number | null): number
 static repeatEasing(options: EasingRepeatEasingOptions): number
 ```
 
@@ -239,7 +237,7 @@ Tile an easing function a number of times across normalized time.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `OsbEasing` | yes | The easing function. |
 | `t` | `number` | yes | The normalized time. |
 | `count` | `number | null` | no | The repeat count (default `2`). |
 
@@ -248,7 +246,7 @@ Tile an easing function a number of times across normalized time.
 Time-reverse an easing function while keeping the endpoints fixed.
 
 ```ts
-static reverseEasing(easing: Easing, t: number): number
+static reverseEasing(easing: OsbEasing, t: number): number
 static reverseEasing(options: EasingReverseEasingOptions): number
 ```
 
@@ -258,7 +256,7 @@ Time-reverse an easing function while keeping the endpoints fixed.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `OsbEasing` | yes | The easing function. |
 | `t` | `number` | yes | The normalized time. |
 
 ### `sampleBezier`
@@ -288,8 +286,8 @@ Sample a cubic-bezier easing curve into a list of values.
 Sample a named easing function into a list of evenly spaced values.
 
 ```ts
-static sampleEasing(easing: Easing): number[]
-static sampleEasing(easing: Easing, count: number | null): number[]
+static sampleEasing(easing: OsbEasing): number[]
+static sampleEasing(easing: OsbEasing, count: number | null): number[]
 static sampleEasing(options: EasingSampleEasingOptions): number[]
 ```
 
@@ -299,7 +297,7 @@ Sample a named easing function into a list of evenly spaced values.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `OsbEasing` | yes | The easing function. |
 | `count` | `number | null` | no | The sample count (default `8`). |
 
 ### `staggerEasing`
@@ -325,7 +323,7 @@ Return the stagger offset for an element index and step.
 Evaluate an easing over a subrange by remapping normalized time before applying it.
 
 ```ts
-static stretchEasing(easing: Easing, from: number, t: number, to: number): number
+static stretchEasing(easing: OsbEasing, from: number, t: number, to: number): number
 static stretchEasing(options: EasingStretchEasingOptions): number
 ```
 
@@ -335,7 +333,7 @@ Evaluate an easing over a subrange by remapping normalized time before applying 
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `easing` | `Easing` | yes | The easing function. |
+| `easing` | `OsbEasing` | yes | The easing function. |
 | `from` | `number` | yes | The remap range start. |
 | `t` | `number` | yes | The normalized time. |
 | `to` | `number` | yes | The remap range end. |

@@ -24,7 +24,7 @@ type EasingAmplifyEasingRequest struct {
 	// The amplification amount.
 	Amount float64 `json:"amount"`
 	// The easing function.
-	Easing Easing `json:"easing"`
+	Easing OsbEasing `json:"easing"`
 	// The normalized time.
 	T float64 `json:"t"`
 }
@@ -35,7 +35,7 @@ type _EasingAmplifyEasingRequest EasingAmplifyEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingAmplifyEasingRequest(amount float64, easing Easing, t float64) *EasingAmplifyEasingRequest {
+func NewEasingAmplifyEasingRequest(amount float64, easing OsbEasing, t float64) *EasingAmplifyEasingRequest {
 	this := EasingAmplifyEasingRequest{}
 	this.Amount = amount
 	this.Easing = easing
@@ -76,9 +76,9 @@ func (o *EasingAmplifyEasingRequest) SetAmount(v float64) {
 }
 
 // GetEasing returns the Easing field value
-func (o *EasingAmplifyEasingRequest) GetEasing() Easing {
+func (o *EasingAmplifyEasingRequest) GetEasing() OsbEasing {
 	if o == nil {
-		var ret Easing
+		var ret OsbEasing
 		return ret
 	}
 
@@ -87,7 +87,7 @@ func (o *EasingAmplifyEasingRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value
 // and a boolean to check if the value has been set.
-func (o *EasingAmplifyEasingRequest) GetEasingOk() (*Easing, bool) {
+func (o *EasingAmplifyEasingRequest) GetEasingOk() (*OsbEasing, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -95,7 +95,7 @@ func (o *EasingAmplifyEasingRequest) GetEasingOk() (*Easing, bool) {
 }
 
 // SetEasing sets field value
-func (o *EasingAmplifyEasingRequest) SetEasing(v Easing) {
+func (o *EasingAmplifyEasingRequest) SetEasing(v OsbEasing) {
 	o.Easing = v
 }
 

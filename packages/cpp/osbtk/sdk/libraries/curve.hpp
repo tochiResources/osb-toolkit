@@ -52,7 +52,40 @@ struct CurveSpec {
 struct Box2 {
     Vector2 min;
     Vector2 max;
+
+    Box2() = default;
+    Box2(Vector2 min_value, Vector2 max_value) : min(min_value), max(max_value) {}
+
+    static const Box2 Zero;
+    static Box2 from_center_size(const Vector2& center, const Vector2& size) {
+        const Vector2 half = size * 0.5;
+        return Box2{center - half, center + half};
+    }
+    static Box2 from_points(const std::vector<Vector2>& points) {
+        if (points.empty()) return Zero;
+        Vector2 minimum = points.front();
+        Vector2 maximum = points.front();
+        for (const Vector2& point : points) {
+            minimum = minimum.min(point);
+            maximum = maximum.max(point);
+        }
+        return Box2{minimum, maximum};
+    }
+    double width() const { return max.x - min.x; }
+    double height() const { return max.y - min.y; }
+    Vector2 size() const { return max - min; }
+    Vector2 half_size() const { return size() * 0.5; }
+    Vector2 center() const { return (min + max) * 0.5; }
+    bool contains(const Vector2& point) const {
+        return point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y;
+    }
+    bool intersects(const Box2& other) const {
+        return min.x <= other.max.x && max.x >= other.min.x && min.y <= other.max.y && max.y >= other.min.y;
+    }
+    Box2 inflated(const Vector2& amount) const { return Box2{min - amount, max + amount}; }
+    Box2 translated(const Vector2& offset) const { return Box2{min + offset, max + offset}; }
 };
+inline const Box2 Box2::Zero{Vector2::Zero, Vector2::Zero};
 
 /// A list of points (a curve sample or a simplified polyline).
 struct PointList {

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 
 import { runGenerator, targets } from '../shared';
 import {
+  addGoMathConvenience,
   fixGoCubicBezierConstructor,
   makeGoReadOnlyFieldsReadOnly,
   normalizeGoNames,
@@ -51,6 +52,7 @@ export function generateGo(): void {
     normalizeGoNames(targets.go);
     makeGoReadOnlyFieldsReadOnly(targets.go);
     fixGoCubicBezierConstructor(targets.go);
+    addGoMathConvenience(targets.go);
     emitGoClient();
     // Format the whole package tree, including the root models/APIs, the
     // emitters' osbClient clients and `clientkit`; `gofmt` recurses directories.

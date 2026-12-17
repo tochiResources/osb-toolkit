@@ -33,7 +33,7 @@ struct KeyframeEaseKeyframesOptions {
     /// A command list to transform through its keyframe channel.
     std::optional<std::vector<StoryboardCommand>> commands;
     /// The easing function.
-    std::string easing = "None";
+    sdk::EasingValue easing = {};
     /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The sample count.

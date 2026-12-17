@@ -4,8 +4,6 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.easing.easing_api import EasingAPI
 from osbtk.models.api.easing.apply_easing_request import ApplyEasingRequest
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
 from osbtk.models.api.easing.easing_amplify_bezier_request import EasingAmplifyBezierRequest
 from osbtk.models.api.easing.easing_amplify_easing_request import EasingAmplifyEasingRequest
 from osbtk.models.api.easing.easing_bezier_value_request import EasingBezierValueRequest
@@ -21,8 +19,10 @@ from osbtk.models.api.easing.easing_sample_easing_request import EasingSampleEas
 from osbtk.models.easing.easing_segment import EasingSegment
 from osbtk.models.api.easing.easing_stagger_easing_request import EasingStaggerEasingRequest
 from osbtk.models.api.easing.easing_stretch_easing_request import EasingStretchEasingRequest
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.api.easing.easing_value_request import EasingValueRequest
 from osbtk.models.api.core.helper_request import HelperRequest
+from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.client.options import ApplyEasingOptions, EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, EasingValueOptions, HelperOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
@@ -102,7 +102,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def amplify_easing(cls, amount: float, easing: Easing, t: float) -> float:
+    def amplify_easing(cls, amount: float, easing: OsbEasing, t: float) -> float:
         """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
@@ -140,7 +140,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def apply_easing(cls, easing: Easing, t: float) -> float:
+    def apply_easing(cls, easing: OsbEasing, t: float) -> float:
         """Evaluate a named easing function at a normalized time in 0..1.
 
         Args:
@@ -217,7 +217,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def blend_easing(cls, a: Easing, b: Easing, t: float) -> float:
+    def blend_easing(cls, a: OsbEasing, b: OsbEasing, t: float) -> float:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
@@ -232,7 +232,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def blend_easing(cls, a: Easing, b: Easing, t: float, amount: Optional[float]) -> float:
+    def blend_easing(cls, a: OsbEasing, b: OsbEasing, t: float, amount: Optional[float]) -> float:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
@@ -321,7 +321,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def compose_easing(cls, inner: Easing, outer: Easing, t: float) -> float:
+    def compose_easing(cls, inner: OsbEasing, outer: OsbEasing, t: float) -> float:
         """Compose two easing functions as outer(inner(t)).
 
         Args:
@@ -372,27 +372,12 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def easing_value(cls, t: float, easing: Optional[Easing]) -> float:
+    def easing_value(cls, t: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> float:
         """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
             t: The normalized time in `0.0..=1.0`.
-            easing: A named easing (used when `cubicBezier` is absent).
-
-        Returns:
-            The eased value at `t` for the named or cubic-bezier easing
-        """
-        ...
-
-    @overload
-    @classmethod
-    def easing_value(cls, t: float, easing: Optional[Easing], cubicBezier: Optional[CubicBezierEasing]) -> float:
-        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-
-        Args:
-            t: The normalized time in `0.0..=1.0`.
-            easing: A named easing (used when `cubicBezier` is absent).
-            cubicBezier: A CSS-style cubic-bezier easing.
+            easing: The easing function or custom cubic-bezier curve.
 
         Returns:
             The eased value at `t` for the named or cubic-bezier easing
@@ -424,7 +409,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def mirror_easing(cls, easing: Easing, t: float) -> float:
+    def mirror_easing(cls, easing: OsbEasing, t: float) -> float:
         """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
@@ -461,7 +446,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def ping_pong_easing(cls, easing: Easing, t: float) -> float:
+    def ping_pong_easing(cls, easing: OsbEasing, t: float) -> float:
         """Run an easing forward over the first half and backward over the second.
 
         Args:
@@ -535,7 +520,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def repeat_easing(cls, easing: Easing, t: float) -> float:
+    def repeat_easing(cls, easing: OsbEasing, t: float) -> float:
         """Tile an easing function a number of times across normalized time.
 
         Args:
@@ -549,7 +534,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def repeat_easing(cls, easing: Easing, t: float, count: Optional[int]) -> float:
+    def repeat_easing(cls, easing: OsbEasing, t: float, count: Optional[int]) -> float:
         """Tile an easing function a number of times across normalized time.
 
         Args:
@@ -587,7 +572,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def reverse_easing(cls, easing: Easing, t: float) -> float:
+    def reverse_easing(cls, easing: OsbEasing, t: float) -> float:
         """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
@@ -680,7 +665,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def sample_easing(cls, easing: Easing) -> List[float]:
+    def sample_easing(cls, easing: OsbEasing) -> List[float]:
         """Sample a named easing function into a list of evenly spaced values.
 
         Args:
@@ -693,7 +678,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def sample_easing(cls, easing: Easing, count: Optional[int]) -> List[float]:
+    def sample_easing(cls, easing: OsbEasing, count: Optional[int]) -> List[float]:
         """Sample a named easing function into a list of evenly spaced values.
 
         Args:
@@ -767,7 +752,7 @@ class Easing(ABC):
 
     @overload
     @classmethod
-    def stretch_easing(cls, easing: Easing, from_: float, t: float, to: float) -> float:
+    def stretch_easing(cls, easing: OsbEasing, from_: float, t: float, to: float) -> float:
         """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:

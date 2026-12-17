@@ -354,6 +354,228 @@ func (a *Node2dService) anchorAtExecute(r Node2dAPIAnchorAtRequest) (*Vector2Res
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type Node2dAPIAnchorXRequest struct {
+	ctx                        context.Context
+	ApiService                 *Node2dService
+	node2dScalarCommandRequest *Node2dScalarCommandRequest
+}
+
+func (r Node2dAPIAnchorXRequest) Node2dScalarCommandRequest(node2dScalarCommandRequest Node2dScalarCommandRequest) Node2dAPIAnchorXRequest {
+	r.node2dScalarCommandRequest = &node2dScalarCommandRequest
+	return r
+}
+
+func (r Node2dAPIAnchorXRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.anchorXExecute(r)
+}
+
+/*
+AnchorX Append an X-axis anchor command to the 2d node.
+
+Append an X-axis anchor command to the 2d node.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Node2dAPIAnchorXRequest
+*/
+func (a *Node2dService) AnchorX(ctx context.Context) Node2dAPIAnchorXRequest {
+	return Node2dAPIAnchorXRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Node2dService) anchorXExecute(r Node2dAPIAnchorXRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.AnchorX")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Node2d.anchorX"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.node2dScalarCommandRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dScalarCommandRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.node2dScalarCommandRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Node2dAPIAnchorYRequest struct {
+	ctx                        context.Context
+	ApiService                 *Node2dService
+	node2dScalarCommandRequest *Node2dScalarCommandRequest
+}
+
+func (r Node2dAPIAnchorYRequest) Node2dScalarCommandRequest(node2dScalarCommandRequest Node2dScalarCommandRequest) Node2dAPIAnchorYRequest {
+	r.node2dScalarCommandRequest = &node2dScalarCommandRequest
+	return r
+}
+
+func (r Node2dAPIAnchorYRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.anchorYExecute(r)
+}
+
+/*
+AnchorY Append a Y-axis anchor command to the 2d node.
+
+Append a Y-axis anchor command to the 2d node.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Node2dAPIAnchorYRequest
+*/
+func (a *Node2dService) AnchorY(ctx context.Context) Node2dAPIAnchorYRequest {
+	return Node2dAPIAnchorYRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Node2dService) anchorYExecute(r Node2dAPIAnchorYRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.AnchorY")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Node2d.anchorY"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.node2dScalarCommandRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dScalarCommandRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.node2dScalarCommandRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type Node2dAPIClearAllCommandsRequest struct {
 	ctx                context.Context
 	ApiService         *Node2dService
@@ -910,13 +1132,13 @@ func (a *Node2dService) commandsExecute(r Node2dAPICommandsRequest) (*SpriteComm
 }
 
 type Node2dAPIConfigureRequest struct {
-	ctx                      context.Context
-	ApiService               *Node2dService
-	object2dConfigureRequest *Object2dConfigureRequest
+	ctx                    context.Context
+	ApiService             *Node2dService
+	node2dConfigureRequest *Node2dConfigureRequest
 }
 
-func (r Node2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Node2dAPIConfigureRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
+func (r Node2dAPIConfigureRequest) Node2dConfigureRequest(node2dConfigureRequest Node2dConfigureRequest) Node2dAPIConfigureRequest {
+	r.node2dConfigureRequest = &node2dConfigureRequest
 	return r
 }
 
@@ -960,8 +1182,8 @@ func (a *Node2dService) configureExecute(r Node2dAPIConfigureRequest) (*Node2dIn
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	if r.node2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dConfigureRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -982,7 +1204,7 @@ func (a *Node2dService) configureExecute(r Node2dAPIConfigureRequest) (*Node2dIn
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object2dConfigureRequest
+	localVarPostBody = r.node2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2019,6 +2241,117 @@ func (a *Node2dService) orientationExecute(r Node2dAPIOrientationRequest) (*OkRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type Node2dAPIOrientationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Node2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Node2dAPIOrientationAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Node2dAPIOrientationAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Node2dAPIOrientationAtRequest) Execute() (*Vector4Result, *http.Response, error) {
+	return r.ApiService.orientationAtExecute(r)
+}
+
+/*
+OrientationAt Sample the 2d node's orientation quaternion at a time.
+
+Sample the 2d node's orientation quaternion at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Node2dAPIOrientationAtRequest
+*/
+func (a *Node2dService) OrientationAt(ctx context.Context) Node2dAPIOrientationAtRequest {
+	return Node2dAPIOrientationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector4Result
+func (a *Node2dService) orientationAtExecute(r Node2dAPIOrientationAtRequest) (*Vector4Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector4Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.OrientationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Node2d.orientationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type Node2dAPIParameterRequest struct {
 	ctx                           context.Context
 	ApiService                    *Node2dService
@@ -2288,6 +2621,228 @@ func (a *Node2dService) rotateExecute(r Node2dAPIRotateRequest) (*OkResult, *htt
 	}
 
 	localVarPath := localBasePath + "/runtime/Node2d.rotate"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.node2dScalarCommandRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dScalarCommandRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.node2dScalarCommandRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Node2dAPIRotateXRequest struct {
+	ctx                        context.Context
+	ApiService                 *Node2dService
+	node2dScalarCommandRequest *Node2dScalarCommandRequest
+}
+
+func (r Node2dAPIRotateXRequest) Node2dScalarCommandRequest(node2dScalarCommandRequest Node2dScalarCommandRequest) Node2dAPIRotateXRequest {
+	r.node2dScalarCommandRequest = &node2dScalarCommandRequest
+	return r
+}
+
+func (r Node2dAPIRotateXRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.rotateXExecute(r)
+}
+
+/*
+RotateX Append an X-axis rotation command to the 2d node.
+
+Append an X-axis rotation command to the 2d node.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Node2dAPIRotateXRequest
+*/
+func (a *Node2dService) RotateX(ctx context.Context) Node2dAPIRotateXRequest {
+	return Node2dAPIRotateXRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Node2dService) rotateXExecute(r Node2dAPIRotateXRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.RotateX")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Node2d.rotateX"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.node2dScalarCommandRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dScalarCommandRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.node2dScalarCommandRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Node2dAPIRotateYRequest struct {
+	ctx                        context.Context
+	ApiService                 *Node2dService
+	node2dScalarCommandRequest *Node2dScalarCommandRequest
+}
+
+func (r Node2dAPIRotateYRequest) Node2dScalarCommandRequest(node2dScalarCommandRequest Node2dScalarCommandRequest) Node2dAPIRotateYRequest {
+	r.node2dScalarCommandRequest = &node2dScalarCommandRequest
+	return r
+}
+
+func (r Node2dAPIRotateYRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.rotateYExecute(r)
+}
+
+/*
+RotateY Append a Y-axis rotation command to the 2d node.
+
+Append a Y-axis rotation command to the 2d node.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Node2dAPIRotateYRequest
+*/
+func (a *Node2dService) RotateY(ctx context.Context) Node2dAPIRotateYRequest {
+	return Node2dAPIRotateYRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Node2dService) rotateYExecute(r Node2dAPIRotateYRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.RotateY")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Node2d.rotateY"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2796,31 +3351,31 @@ func (a *Node2dService) scaleVecExecute(r Node2dAPIScaleVecRequest) (*OkResult, 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type Node2dAPISetInitialStateRequest struct {
-	ctx                      context.Context
-	ApiService               *Node2dService
-	object2dConfigureRequest *Object2dConfigureRequest
+type Node2dAPIScaleXRequest struct {
+	ctx                        context.Context
+	ApiService                 *Node2dService
+	node2dScalarCommandRequest *Node2dScalarCommandRequest
 }
 
-func (r Node2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Node2dAPISetInitialStateRequest {
-	r.object2dConfigureRequest = &object2dConfigureRequest
+func (r Node2dAPIScaleXRequest) Node2dScalarCommandRequest(node2dScalarCommandRequest Node2dScalarCommandRequest) Node2dAPIScaleXRequest {
+	r.node2dScalarCommandRequest = &node2dScalarCommandRequest
 	return r
 }
 
-func (r Node2dAPISetInitialStateRequest) Execute() (*Node2dInfo, *http.Response, error) {
-	return r.ApiService.setInitialStateExecute(r)
+func (r Node2dAPIScaleXRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.scaleXExecute(r)
 }
 
 /*
-SetInitialState Update the 2d node's initial state and return its information.
+ScaleX Append an X-axis scale command to the 2d node.
 
-Update the 2d node's initial state and return its information.
+Append an X-axis scale command to the 2d node.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Node2dAPISetInitialStateRequest
+	@return Node2dAPIScaleXRequest
 */
-func (a *Node2dService) SetInitialState(ctx context.Context) Node2dAPISetInitialStateRequest {
-	return Node2dAPISetInitialStateRequest{
+func (a *Node2dService) ScaleX(ctx context.Context) Node2dAPIScaleXRequest {
+	return Node2dAPIScaleXRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -2828,27 +3383,27 @@ func (a *Node2dService) SetInitialState(ctx context.Context) Node2dAPISetInitial
 
 // Execute executes the request
 //
-//	@return Node2dInfo
-func (a *Node2dService) setInitialStateExecute(r Node2dAPISetInitialStateRequest) (*Node2dInfo, *http.Response, error) {
+//	@return OkResult
+func (a *Node2dService) scaleXExecute(r Node2dAPIScaleXRequest) (*OkResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2dInfo
+		localVarReturnValue *OkResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.SetInitialState")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.ScaleX")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/runtime/Node2d.setInitialState"
+	localVarPath := localBasePath + "/runtime/Node2d.scaleX"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object2dConfigureRequest == nil {
-		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	if r.node2dScalarCommandRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dScalarCommandRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2869,7 +3424,118 @@ func (a *Node2dService) setInitialStateExecute(r Node2dAPISetInitialStateRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object2dConfigureRequest
+	localVarPostBody = r.node2dScalarCommandRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Node2dAPIScaleYRequest struct {
+	ctx                        context.Context
+	ApiService                 *Node2dService
+	node2dScalarCommandRequest *Node2dScalarCommandRequest
+}
+
+func (r Node2dAPIScaleYRequest) Node2dScalarCommandRequest(node2dScalarCommandRequest Node2dScalarCommandRequest) Node2dAPIScaleYRequest {
+	r.node2dScalarCommandRequest = &node2dScalarCommandRequest
+	return r
+}
+
+func (r Node2dAPIScaleYRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.scaleYExecute(r)
+}
+
+/*
+ScaleY Append a Y-axis scale command to the 2d node.
+
+Append a Y-axis scale command to the 2d node.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Node2dAPIScaleYRequest
+*/
+func (a *Node2dService) ScaleY(ctx context.Context) Node2dAPIScaleYRequest {
+	return Node2dAPIScaleYRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Node2dService) scaleYExecute(r Node2dAPIScaleYRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.ScaleY")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Node2d.scaleY"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.node2dScalarCommandRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dScalarCommandRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.node2dScalarCommandRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

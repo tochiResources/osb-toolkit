@@ -3,7 +3,7 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/keyframe.ts
 
-import { CoreKeyframe, Easing } from '@tochii/osb-sdk-js';
+import { CoreKeyframe, OsbEasing } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   const channel = {
@@ -14,7 +14,7 @@ async function main(): Promise<void> {
   };
   const results = {
     align: await CoreKeyframe.alignKeyframes({ channel, beat: 250 }),
-    ease: await CoreKeyframe.easeKeyframes({ channel, easing: Easing.OutQuad }),
+    ease: await CoreKeyframe.easeKeyframes({ channel, easing: OsbEasing.OutQuad }),
     flatten: await CoreKeyframe.flatten({ channel, mode: 'mean' }),
     loop: await CoreKeyframe.loopKeyframes({ channel, count: 2 }),
     merge: await CoreKeyframe.mergeKeyframes({ channel, other: channel }),

@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,7 +55,7 @@ public class EasingStretchEasingRequest {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
-  private Easing easing;
+  private OsbEasing easing;
 
   public static final String SERIALIZED_NAME_FROM = "from";
   @SerializedName(SERIALIZED_NAME_FROM)
@@ -83,14 +83,14 @@ public class EasingStretchEasingRequest {
    * @param t the t value
    * @param to the to value
    */
-  public EasingStretchEasingRequest(Easing easing, Double from, Double t, Double to) {
+  public EasingStretchEasingRequest(OsbEasing easing, Double from, Double t, Double to) {
     this.easing = java.util.Objects.requireNonNull(easing, "easing");
     this.from = java.util.Objects.requireNonNull(from, "from");
     this.t = java.util.Objects.requireNonNull(t, "t");
     this.to = java.util.Objects.requireNonNull(to, "to");
   }
 
-  public EasingStretchEasingRequest easing(@javax.annotation.Nonnull Easing easing) {
+  public EasingStretchEasingRequest easing(@javax.annotation.Nonnull OsbEasing easing) {
     this.easing = easing;
     return this;
   }
@@ -100,11 +100,11 @@ public class EasingStretchEasingRequest {
    * @return easing
    */
   @javax.annotation.Nonnull
-  public Easing getEasing() {
+  public OsbEasing getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nonnull Easing easing) {
+  public void setEasing(@javax.annotation.Nonnull OsbEasing easing) {
     this.easing = easing;
   }
 
@@ -248,7 +248,7 @@ public class EasingStretchEasingRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `easing`
-      Easing.validateJsonElement(jsonObj.get("easing"));
+      OsbEasing.validateJsonElement(jsonObj.get("easing"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

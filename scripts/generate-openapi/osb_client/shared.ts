@@ -870,7 +870,7 @@ export function allRequestProperties(
   const required = new Set<string>(schema?.required ?? []);
   return Object.entries<any>(schema?.properties ?? {})
     .map(([name, property]) => ({ name, property, required: required.has(name) }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 }
 
 export function optionFor(contract: Contract, op: Operation): OptionModel | undefined {
@@ -916,11 +916,27 @@ const preferredOrder: Record<string, string[]> = {
     'layer',
   ],
   CreateSampleRequest: ['path', 'time', 'volume', 'layer'],
-  CommandRequest: ['kind', 'startTime', 'endTime', 'easing', 'start', 'end', 'parameter'],
-  GroupCommandRequest: ['kind', 'startTime', 'endTime', 'easing', 'start', 'end', 'parameter'],
+  CommandRequest: ['kind', 'easing', 'startTime', 'endTime', 'start', 'end', 'parameter'],
+  GroupCommandRequest: ['kind', 'easing', 'startTime', 'endTime', 'start', 'end', 'parameter'],
+  Node2dCommandRequest: ['easing', 'startTime', 'endTime', 'start', 'end', 'parameter', 'kind'],
+  Node3dCommandRequest: ['easing', 'startTime', 'endTime', 'start', 'end', 'parameter', 'kind'],
+  Node2dScalarCommandRequest: ['easing', 'startTime', 'endTime', 'start', 'end'],
+  Node2dVectorCommandRequest: ['easing', 'startTime', 'endTime', 'start', 'end'],
+  Node2dParameterCommandRequest: ['easing', 'startTime', 'endTime', 'parameter', 'start', 'end'],
+  Node3dScalarCommandRequest: ['easing', 'startTime', 'endTime', 'start', 'end'],
+  Node3dVectorCommandRequest: ['easing', 'startTime', 'endTime', 'start', 'end'],
+  Node3dParameterCommandRequest: ['easing', 'startTime', 'endTime', 'parameter', 'start', 'end'],
+  Node2dOrientationRequest: ['easing', 'startTime', 'endTime', 'start', 'end', 'lockedAxes'],
+  Node3dOrientationRequest: ['easing', 'startTime', 'endTime', 'start', 'end', 'lockedAxes'],
+  Object2dFadeRequest: ['easing', 'startTime', 'endTime', 'start', 'end', 'opacity'],
+  Object3dFadeRequest: ['easing', 'startTime', 'endTime', 'start', 'end', 'opacity'],
+  Object2dColorRequest: ['easing', 'startTime', 'endTime', 'start', 'end', 'color'],
+  Object3dColorRequest: ['easing', 'startTime', 'endTime', 'start', 'end', 'color'],
+  Object2dAdditiveRequest: ['easing', 'startTime', 'endTime', 'additive'],
+  Object3dAdditiveRequest: ['easing', 'startTime', 'endTime', 'additive'],
   ArcRequest: ['center', 'radius', 'startAngle', 'sweepAngle', 'count'],
   EllipseRequest: ['center', 'radiusX', 'radiusY', 'count'],
-  EasingValueRequest: ['easing', 't', 'cubicBezier'],
+  EasingValueRequest: ['easing', 't'],
   GetFftRequest: ['time', 'magnitudes', 'cutoff', 'easing'],
   EncodeVideoRequest: ['inputPattern', 'output', 'fps', 'codec', 'crf'],
   GetOriginVectorRequest: ['origin', 'width', 'height'],

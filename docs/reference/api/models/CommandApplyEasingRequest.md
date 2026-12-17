@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **commands** | [**List**](StoryboardCommand.md) | The input commands. | [default to null] |
-| **easing** | [**Easing**](Easing.md) | The easing function. | [default to null] |
+| **easing** | [**EasingValue**](EasingValue.md) | The easing function. | [default to null] |
 | **kind** | [**StoryboardCommandKind**](StoryboardCommandKind.md) | The command kind. | [default to null] |
 | **samples** | **Integer** | The sample count. | [optional] [default to null] |
 

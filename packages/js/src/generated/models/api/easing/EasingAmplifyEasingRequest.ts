@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    OsbEasingFromJSON,
+    OsbEasingFromJSONTyped,
+    OsbEasingToJSON,
+    OsbEasingToJSONTyped,
+} from '../../easing/OsbEasing';
 
 /**
  * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
@@ -34,7 +34,7 @@ export interface EasingAmplifyEasingRequest {
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: OsbEasing;
     /**
      * The normalized time.
      */
@@ -70,7 +70,7 @@ export function EasingAmplifyEasingRequestFromJSONTyped(json: any, ignoreDiscrim
     return {
         
         'amount': json['amount'],
-        'easing': EasingFromJSON(json['easing']),
+        'easing': OsbEasingFromJSON(json['easing']),
         't': json['t'],
     };
 }
@@ -93,7 +93,7 @@ export function EasingAmplifyEasingRequestToJSONTyped(value?: EasingAmplifyEasin
     return {
         
         'amount': value['amount'],
-        'easing': EasingToJSON(value['easing']),
+        'easing': OsbEasingToJSON(value['easing']),
         't': value['t'],
     };
 }

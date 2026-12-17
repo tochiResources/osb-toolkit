@@ -31,7 +31,7 @@ public static class Sprites
                     Kind = CommandRequestKind.Move,
                     StartTime = 0,
                     EndTime = 1000,
-                    Easing = Easing.OutQuad,
+                    Easing = OsbEasing.OutQuad,
                     Start = new Vector2(0, 0),
                     End = new Vector2(100, 0),
                 });
@@ -41,17 +41,16 @@ public static class Sprites
                         Kind = CommandRequestKind.Fade,
                         StartTime = 0,
                         EndTime = 1000,
-                        Easing = Easing.None,
+                        Easing = OsbEasing.None,
                         Start = 0.0,
                         End = 1.0,
-                        CubicBezier = new CubicBezierEasing { X1 = 0.42, Y1 = 0, X2 = 0.58, Y2 = 1 },
-                    }
+                        }
                 );
-                sprite.Move(Easing.OutQuad, 0, 1000, new Vector2(0, 0), new Vector2(200, 0));
+                sprite.Move(OsbEasing.OutQuad, 0, 1000, new Vector2(0, 0), new Vector2(200, 0));
                 sprite.MoveX(0, 10);
                 sprite.MoveY(0, 20);
                 sprite.Scale(0, 1.2);
-                sprite.ScaleVec(Easing.None, 0, 1000, new Vector2(1, 1), new Vector2(2, 2));
+                sprite.ScaleVec(OsbEasing.None, 0, 1000, new Vector2(1, 1), new Vector2(2, 2));
                 sprite.Rotate(0, 0.5);
                 sprite.Fade(0, 1);
                 sprite.Color(0, new Color4(a: 1, b: 1, g: 1, r: 1));
@@ -60,7 +59,7 @@ public static class Sprites
                 sprite.Additive(0, 500);
                 sprite.FlipH(0, 500);
                 sprite.FlipV(0, 500);
-                sprite.Parameter(Easing.None, 0, 500, ParameterType.Additive);
+                sprite.Parameter(OsbEasing.None, 0, 500, ParameterType.Additive);
                 sprite.StartLoopGroup(1000, 2);
                 sprite.Fade(0, 1);
                 sprite.EndGroup();

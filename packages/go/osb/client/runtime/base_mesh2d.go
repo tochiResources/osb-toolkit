@@ -49,11 +49,11 @@ func (c *mesh2dBase) Closed() bool {
 // Configure: Configure the 2d mesh's state and geometry and return its information.
 //
 // ctx: The request context.
-// options: Update a 2D object's initial state and flags.
+// options: Update a 2D mesh's state, flags and geometry.
 //
 // returns: Configure the 2d mesh's state and geometry and return its information.
-func (c *mesh2dBase) Configure(ctx context.Context, options osbClient.Object2dConfigureOptions) (*osb.Mesh2dInfo, *http.Response, error) {
-	body := osb.NewObject2dConfigureRequest()
+func (c *mesh2dBase) Configure(ctx context.Context, options osbClient.Mesh2dConfigureOptions) (*osb.Mesh2dInfo, *http.Response, error) {
+	body := osb.NewMesh2dConfigureRequest()
 	if options.Additive != nil {
 		body.SetAdditive(*options.Additive)
 	}
@@ -74,9 +74,6 @@ func (c *mesh2dBase) Configure(ctx context.Context, options osbClient.Object2dCo
 	}
 	if options.DofLevel != nil {
 		body.SetDofLevel(*options.DofLevel)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
@@ -126,19 +123,13 @@ func (c *mesh2dBase) Configure(ctx context.Context, options osbClient.Object2dCo
 	if options.Scale != nil {
 		body.SetScale(*options.Scale)
 	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
 	if options.TexturePath != nil {
 		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(*options.Thickness)
 	}
 	if options.Vertices != nil {
 		body.SetVertices(options.Vertices)
 	}
-	return c.api.Configure(ctx).Object2dConfigureRequest(*body).Execute()
+	return c.api.Configure(ctx).Mesh2dConfigureRequest(*body).Execute()
 }
 
 // FacesAt: Return the 2d mesh's faces at a time.
@@ -152,11 +143,11 @@ func (c *mesh2dBase) FacesAt(ctx context.Context, options osbClient.Object2dTime
 	return c.api.FacesAt(ctx).Object2dTimeRequest(*body).Execute()
 }
 
-// Info: Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+// Info: Return the 2d mesh's identity, transform and geometry information.
 //
 // ctx: The request context.
 //
-// returns: Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+// returns: Return the 2d mesh's identity, transform and geometry information.
 func (c *mesh2dBase) Info(ctx context.Context) (*osb.Mesh2dInfo, *http.Response, error) {
 	body := osb.NewObject2dRequest(runtimeBindingValue[osb.Object2d](c.value))
 	return c.api.Info(ctx).Object2dRequest(*body).Execute()
@@ -196,101 +187,6 @@ func (c *mesh2dBase) RotationFlip(ctx context.Context, options osbClient.Mesh2dR
 		body.SetFlip(*options.Flip)
 	}
 	return c.api.RotationFlip(ctx).Mesh2dRotationFlipRequest(*body).Execute()
-}
-
-// SetInitialState: Update the 2d mesh's initial state and return its information.
-//
-// ctx: The request context.
-// options: Update a 2D object's initial state and flags.
-//
-// returns: Update the 2d mesh's initial state and return its information.
-func (c *mesh2dBase) SetInitialState(ctx context.Context, options osbClient.Object2dConfigureOptions) (*osb.Mesh2dInfo, *http.Response, error) {
-	body := osb.NewObject2dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
-	if options.CommandSplitThreshold != nil {
-		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.DofDisabled != nil {
-		body.SetDofDisabled(*options.DofDisabled)
-	}
-	if options.DofLevel != nil {
-		body.SetDofLevel(*options.DofLevel)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
-	if options.Exclude != nil {
-		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
-	}
-	if options.FlipH != nil {
-		body.SetFlipH(*options.FlipH)
-	}
-	if options.FlipV != nil {
-		body.SetFlipV(*options.FlipV)
-	}
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.LodDisabled != nil {
-		body.SetLodDisabled(*options.LodDisabled)
-	}
-	if options.LodLevel != nil {
-		body.SetLodLevel(*options.LodLevel)
-	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(*options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
-	return c.api.SetInitialState(ctx).Object2dConfigureRequest(*body).Execute()
 }
 
 // StateAt: Sample the 2d mesh's full sprite and mesh state at a time.

@@ -100,6 +100,36 @@ func (c *object2dBase) AnchorAt(ctx context.Context, options osbClient.Object2dT
 	return &result, resp, nil
 }
 
+// AnchorXAt: Sample the 2D object's local X anchor at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the 2D object's local X anchor at a time.
+func (c *object2dBase) AnchorXAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.AnchorXAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// AnchorYAt: Sample the 2D object's local Y anchor at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the 2D object's local Y anchor at a time.
+func (c *object2dBase) AnchorYAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.AnchorYAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // Color: Apply a color command to the 2D object and its descendants.
 //
 // ctx: The request context.
@@ -110,9 +140,6 @@ func (c *object2dBase) Color(ctx context.Context, options osbClient.Object2dColo
 	body := osb.NewObject2dColorRequest()
 	if options.Color != nil {
 		body.SetColor(*options.Color)
-	}
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
 	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
@@ -163,9 +190,6 @@ func (c *object2dBase) ColorHsb(ctx context.Context, options osbClient.Object2dC
 	if options.Color != nil {
 		body.SetColor(*options.Color)
 	}
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -212,18 +236,6 @@ func (c *object2dBase) ColorHsbAt(ctx context.Context, options osbClient.Object2
 // returns: Configure the 2D object's state, flags and children and return its information.
 func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2dConfigureOptions) (*osb.Object2dInfo, *http.Response, error) {
 	body := osb.NewObject2dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -233,20 +245,8 @@ func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	if options.DofLevel != nil {
 		body.SetDofLevel(*options.DofLevel)
 	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
-	}
-	if options.FlipH != nil {
-		body.SetFlipH(*options.FlipH)
-	}
-	if options.FlipV != nil {
-		body.SetFlipV(*options.FlipV)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -257,44 +257,11 @@ func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	if options.LodLevel != nil {
 		body.SetLodLevel(*options.LodLevel)
 	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(*options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
 	}
 	return c.api.Configure(ctx).Object2dConfigureRequest(*body).Execute()
 }
@@ -408,6 +375,36 @@ func (c *object2dBase) PositionAt(ctx context.Context, options osbClient.Object2
 	return &result, resp, nil
 }
 
+// PositionXAt: Sample the 2D object's local X position at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the 2D object's local X position at a time.
+func (c *object2dBase) PositionXAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.PositionXAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// PositionYAt: Sample the 2D object's local Y position at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the 2D object's local Y position at a time.
+func (c *object2dBase) PositionYAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.PositionYAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // RemoveChild: Remove a child by index from a 2D parent object and return the updated object.
 //
 // ctx: The request context.
@@ -453,6 +450,36 @@ func (c *object2dBase) RotationAt(ctx context.Context, options osbClient.Object2
 	return value.Value, resp, nil
 }
 
+// RotationXAt: Sample the 2D object's local X rotation at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the 2D object's local X rotation at a time.
+func (c *object2dBase) RotationXAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.RotationXAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// RotationYAt: Sample the 2D object's local Y rotation at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the 2D object's local Y rotation at a time.
+func (c *object2dBase) RotationYAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.RotationYAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // ScaleAt: Sample the 2D object's local scale at a time.
 //
 // ctx: The request context.
@@ -469,6 +496,36 @@ func (c *object2dBase) ScaleAt(ctx context.Context, options osbClient.Object2dTi
 	return &result, resp, nil
 }
 
+// ScaleXAt: Sample the 2D object's local X scale at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the 2D object's local X scale at a time.
+func (c *object2dBase) ScaleXAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.ScaleXAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ScaleYAt: Sample the 2D object's local Y scale at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 2D object.
+//
+// returns: Sample the 2D object's local Y scale at a time.
+func (c *object2dBase) ScaleYAt(ctx context.Context, options osbClient.Object2dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject2dTimeRequest(runtimeBindingValue[osb.Object2d](c.value), options.Time)
+	value, resp, err := c.api.ScaleYAt(ctx).Object2dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // SetExclude: Set whether the 2D object is excluded from output.
 //
 // ctx: The request context.
@@ -479,101 +536,6 @@ func (c *object2dBase) SetExclude(ctx context.Context, options osbClient.Object2
 	body := osb.NewObject2dExcludeRequest(options.Exclude, runtimeBindingValue[osb.Object2d](c.value))
 	_, resp, err := c.api.SetExclude(ctx).Object2dExcludeRequest(*body).Execute()
 	return resp, err
-}
-
-// SetInitialState: Update the 2D object's initial state and return its information.
-//
-// ctx: The request context.
-// options: Update a 2D object's initial state and flags.
-//
-// returns: Update the 2D object's initial state and return its information.
-func (c *object2dBase) SetInitialState(ctx context.Context, options osbClient.Object2dConfigureOptions) (*osb.Object2dInfo, *http.Response, error) {
-	body := osb.NewObject2dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
-	if options.CommandSplitThreshold != nil {
-		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.DofDisabled != nil {
-		body.SetDofDisabled(*options.DofDisabled)
-	}
-	if options.DofLevel != nil {
-		body.SetDofLevel(*options.DofLevel)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
-	if options.Exclude != nil {
-		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
-	}
-	if options.FlipH != nil {
-		body.SetFlipH(*options.FlipH)
-	}
-	if options.FlipV != nil {
-		body.SetFlipV(*options.FlipV)
-	}
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.LodDisabled != nil {
-		body.SetLodDisabled(*options.LodDisabled)
-	}
-	if options.LodLevel != nil {
-		body.SetLodLevel(*options.LodLevel)
-	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(*options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
-	return c.api.SetInitialState(ctx).Object2dConfigureRequest(*body).Execute()
 }
 
 // TimeRange: Return the 2D object subtree's keyframed time span.

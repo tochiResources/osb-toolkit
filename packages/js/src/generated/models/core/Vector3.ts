@@ -88,3 +88,92 @@ export function Vector3ToJSONTyped(value?: Vector3 | null, ignoreDiscriminator: 
     };
 }
 
+
+import type { Vector2 as Vector2Type } from './Vector2';
+import { Vector2 as makeVector2 } from './Vector2';
+/** A 3D vector with OpenTK-style instance helpers. */
+export type Vector3Instance = Vector3 & {
+    readonly length: number;
+    readonly lengthSquared: number;
+    add(other: Vector3): Vector3Instance;
+    subtract(other: Vector3): Vector3Instance;
+    multiply(factor: number): Vector3Instance;
+    divide(factor: number): Vector3Instance;
+    dot(other: Vector3): number;
+    cross(other: Vector3): Vector3Instance;
+    distance(other: Vector3): number;
+    lerp(other: Vector3, amount: number): Vector3Instance;
+    normalized(): Vector3Instance;
+    normalize(): void;
+    clamp(min: Vector3, max: Vector3): Vector3Instance;
+    xy(): Vector2Type;
+};
+const __vector3Prototype = {
+    get length() { const s = this as unknown as Vector3Instance; return Math.sqrt(s.x * s.x + s.y * s.y + s.z * s.z); },
+    get lengthSquared() { const s = this as unknown as Vector3Instance; return s.x * s.x + s.y * s.y + s.z * s.z; },
+    add(this: Vector3Instance, other: Vector3): Vector3Instance { return __createVector3(this.x + other.x, this.y + other.y, this.z + other.z); },
+    subtract(this: Vector3Instance, other: Vector3): Vector3Instance { return __createVector3(this.x - other.x, this.y - other.y, this.z - other.z); },
+    multiply(this: Vector3Instance, factor: number): Vector3Instance { return __createVector3(this.x * factor, this.y * factor, this.z * factor); },
+    divide(this: Vector3Instance, factor: number): Vector3Instance { return __createVector3(this.x / factor, this.y / factor, this.z / factor); },
+    dot(this: Vector3Instance, other: Vector3): number { return this.x * other.x + this.y * other.y + this.z * other.z; },
+    cross(this: Vector3Instance, other: Vector3): Vector3Instance {
+        return __createVector3(this.y * other.z - this.z * other.y, this.z * other.x - this.x * other.z, this.x * other.y - this.y * other.x);
+    },
+    distance(this: Vector3Instance, other: Vector3): number {
+        return Math.sqrt((this.x - other.x) ** 2 + (this.y - other.y) ** 2 + (this.z - other.z) ** 2);
+    },
+    lerp(this: Vector3Instance, other: Vector3, amount: number): Vector3Instance {
+        return __createVector3(
+            this.x + (other.x - this.x) * amount,
+            this.y + (other.y - this.y) * amount,
+            this.z + (other.z - this.z) * amount
+        );
+    },
+    normalized(this: Vector3Instance): Vector3Instance {
+        const length = this.length;
+        return length === 0 ? __createVector3(this.x, this.y, this.z) : __createVector3(this.x / length, this.y / length, this.z / length);
+    },
+    normalize(this: Vector3Instance): void {
+        const length = this.length;
+        if (length === 0) return;
+        this.x /= length; this.y /= length; this.z /= length;
+    },
+    clamp(this: Vector3Instance, min: Vector3, max: Vector3): Vector3Instance {
+        return __createVector3(
+            Math.min(Math.max(this.x, min.x), max.x),
+            Math.min(Math.max(this.y, min.y), max.y),
+            Math.min(Math.max(this.z, min.z), max.z)
+        );
+    },
+    xy(this: Vector3Instance): Vector2Type { return makeVector2(this.x, this.y); },
+};
+function __createVector3(x: number, y: number, z: number): Vector3Instance {
+    const value = Object.create(__vector3Prototype) as Vector3Instance;
+    value.x = x; value.y = y; value.z = z;
+    return value;
+}
+/** Creates a 3D vector (a single argument sets all components). */
+export function Vector3(x: number = 0, y: number = x, z: number = x): Vector3Instance {
+    return __createVector3(x, y, z);
+}
+export namespace Vector3 {
+    export const Zero: Vector3Instance = __createVector3(0, 0, 0);
+    export const One: Vector3Instance = __createVector3(1, 1, 1);
+    export const UnitX: Vector3Instance = __createVector3(1, 0, 0);
+    export const UnitY: Vector3Instance = __createVector3(0, 1, 0);
+    export const UnitZ: Vector3Instance = __createVector3(0, 0, 1);
+    export const FromScalar = (value: number): Vector3Instance => __createVector3(value, value, value);
+    export const Add = (a: Vector3, b: Vector3): Vector3Instance => __createVector3(a.x + b.x, a.y + b.y, a.z + b.z);
+    export const Subtract = (a: Vector3, b: Vector3): Vector3Instance => __createVector3(a.x - b.x, a.y - b.y, a.z - b.z);
+    export const Multiply = (a: Vector3, factor: number): Vector3Instance => __createVector3(a.x * factor, a.y * factor, a.z * factor);
+    export const Divide = (a: Vector3, factor: number): Vector3Instance => __createVector3(a.x / factor, a.y / factor, a.z / factor);
+    export const Dot = (a: Vector3, b: Vector3): number => a.x * b.x + a.y * b.y + a.z * b.z;
+    export const Cross = (a: Vector3, b: Vector3): Vector3Instance => __createVector3(
+        a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x
+    );
+    export const Distance = (a: Vector3, b: Vector3): number =>
+        Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2);
+    export const Lerp = (a: Vector3, b: Vector3, amount: number): Vector3Instance => __createVector3(
+        a.x + (b.x - a.x) * amount, a.y + (b.y - a.y) * amount, a.z + (b.z - a.z) * amount
+    );
+}

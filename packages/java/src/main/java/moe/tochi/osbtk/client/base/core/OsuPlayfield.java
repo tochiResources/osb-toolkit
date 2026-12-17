@@ -122,7 +122,7 @@ public abstract class OsuPlayfield {
     /**
      * The compact storyboard bounds (0, 0) to (640, 480).
      */
-    public static final Box2 StoryboardBounds = new Box2(new Vector2(640.0, 480.0), new Vector2(0.0, 0.0));
+    public static final Box2 StoryboardBounds = new Box2(new Vector2(0.0, 0.0), new Vector2(640.0, 480.0));
 
     /**
      * The offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
@@ -137,7 +137,7 @@ public abstract class OsuPlayfield {
     /**
      * The widescreen storyboard bounds (-107, 0) to (747, 480).
      */
-    public static final Box2 StoryboardWidescreenBounds = new Box2(new Vector2(747.0, 480.0), new Vector2(-107.0, 0.0));
+    public static final Box2 StoryboardWidescreenBounds = new Box2(new Vector2(-107.0, 0.0), new Vector2(747.0, 480.0));
 
     /**
      * The widescreen storyboard canvas size (854x480).

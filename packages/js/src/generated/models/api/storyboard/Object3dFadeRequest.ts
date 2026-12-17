@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
+import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -37,7 +37,7 @@ export interface Object3dFadeRequest {
     /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The opacity at the end.
      */
@@ -64,8 +64,6 @@ export interface Object3dFadeRequest {
     startTime?: number;
 }
 
-
-
 /**
  * Check if a given object implements the Object3dFadeRequest interface.
  */
@@ -89,7 +87,7 @@ export function Object3dFadeRequestFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
@@ -116,7 +114,7 @@ export function Object3dFadeRequestToJSONTyped(value?: Object3dFadeRequest | nul
 
     return {
         
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
         'object': Object3dToJSON(value['object']),

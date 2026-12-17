@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,12 +55,12 @@ public class EasingComposeEasingRequest {
   public static final String SERIALIZED_NAME_INNER = "inner";
   @SerializedName(SERIALIZED_NAME_INNER)
   @javax.annotation.Nonnull
-  private Easing inner;
+  private OsbEasing inner;
 
   public static final String SERIALIZED_NAME_OUTER = "outer";
   @SerializedName(SERIALIZED_NAME_OUTER)
   @javax.annotation.Nonnull
-  private Easing outer;
+  private OsbEasing outer;
 
   public static final String SERIALIZED_NAME_T = "t";
   @SerializedName(SERIALIZED_NAME_T)
@@ -77,13 +77,13 @@ public class EasingComposeEasingRequest {
    * @param outer the outer value
    * @param t the t value
    */
-  public EasingComposeEasingRequest(Easing inner, Easing outer, Double t) {
+  public EasingComposeEasingRequest(OsbEasing inner, OsbEasing outer, Double t) {
     this.inner = java.util.Objects.requireNonNull(inner, "inner");
     this.outer = java.util.Objects.requireNonNull(outer, "outer");
     this.t = java.util.Objects.requireNonNull(t, "t");
   }
 
-  public EasingComposeEasingRequest inner(@javax.annotation.Nonnull Easing inner) {
+  public EasingComposeEasingRequest inner(@javax.annotation.Nonnull OsbEasing inner) {
     this.inner = inner;
     return this;
   }
@@ -93,16 +93,16 @@ public class EasingComposeEasingRequest {
    * @return inner
    */
   @javax.annotation.Nonnull
-  public Easing getInner() {
+  public OsbEasing getInner() {
     return inner;
   }
 
-  public void setInner(@javax.annotation.Nonnull Easing inner) {
+  public void setInner(@javax.annotation.Nonnull OsbEasing inner) {
     this.inner = inner;
   }
 
 
-  public EasingComposeEasingRequest outer(@javax.annotation.Nonnull Easing outer) {
+  public EasingComposeEasingRequest outer(@javax.annotation.Nonnull OsbEasing outer) {
     this.outer = outer;
     return this;
   }
@@ -112,11 +112,11 @@ public class EasingComposeEasingRequest {
    * @return outer
    */
   @javax.annotation.Nonnull
-  public Easing getOuter() {
+  public OsbEasing getOuter() {
     return outer;
   }
 
-  public void setOuter(@javax.annotation.Nonnull Easing outer) {
+  public void setOuter(@javax.annotation.Nonnull OsbEasing outer) {
     this.outer = outer;
   }
 
@@ -220,9 +220,9 @@ public class EasingComposeEasingRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `inner`
-      Easing.validateJsonElement(jsonObj.get("inner"));
+      OsbEasing.validateJsonElement(jsonObj.get("inner"));
       // validate the required field `outer`
-      Easing.validateJsonElement(jsonObj.get("outer"));
+      OsbEasing.validateJsonElement(jsonObj.get("outer"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

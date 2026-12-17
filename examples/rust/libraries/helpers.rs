@@ -10,7 +10,7 @@ use helpers::RGB;
 use osb_sdk::helpers::{
     color, easing, keyframe, origin, scene2d, scene3d, timeline, Channel, ChannelKey,
 };
-use osb_sdk::models::{Easing, OsbOrigin, StoryboardCommand, Vector2};
+use osb_sdk::models::{OsbEasing, OsbOrigin, StoryboardCommand, Vector2};
 use osb_sdk::osb_client::{Client, HelperOptions};
 use osb_sdk::storyboarding::commands;
 use serde_json::json;
@@ -43,7 +43,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let helper_results = json!({
         "call": osb_sdk::helpers::call(
             "easing.stretchEasing",
-            json!({ "easing": Easing::InQuad, "t": 50.0, "from": 0.0, "to": 100.0 })
+            json!({ "easing": OsbEasing::InQuad, "t": 50.0, "from": 0.0, "to": 100.0 })
         )?,
         "keyframeCall": keyframe::scale_keyframes(channel.clone(), 2.0)?,
         "commandCall": commands::shift_commands(commands_input.clone(), 50.0)?,
@@ -54,7 +54,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             100.0,
             100.0,
         )?,
-        "easingCall": easing::stretch(Easing::InQuad, 50.0, 0.0, 100.0)?,
+        "easingCall": easing::stretch(OsbEasing::InQuad, 50.0, 0.0, 100.0)?,
         "timelineCall": timeline::duration(&timeline)?,
         "scene2dCall": scene2d::resolve(
             &scene2d::Scene2d {
@@ -80,7 +80,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "call": osb_sdk::osb_client::Helpers::call(HelperOptions {
             name: "easing.stretchEasing".to_string(),
             input: Some(json!({
-                "easing": Easing::InQuad,
+                "easing": OsbEasing::InQuad,
                 "t": 50.0,
                 "from": 0.0,
                 "to": 100.0,

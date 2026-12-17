@@ -12,7 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// Color4 : A linear RGBA color with channels in `0.0..=1.0`.
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Color4 {
     /// Alpha channel.
     #[serde(rename = "a")]
@@ -32,5 +32,151 @@ impl Color4 {
     /// A linear RGBA color with channels in `0.0..=1.0`.
     pub fn new(a: f64, b: f64, g: f64, r: f64) -> Color4 {
         Color4 { a, b, g, r }
+    }
+}
+
+impl Color4 {
+    pub const WHITE: Self = Self {
+        r: 1.0,
+        g: 1.0,
+        b: 1.0,
+        a: 1.0,
+    };
+    pub const BLACK: Self = Self {
+        r: 0.0,
+        g: 0.0,
+        b: 0.0,
+        a: 1.0,
+    };
+    pub const TRANSPARENT: Self = Self {
+        r: 1.0,
+        g: 1.0,
+        b: 1.0,
+        a: 0.0,
+    };
+    pub const RED: Self = Self {
+        r: 1.0,
+        g: 0.0,
+        b: 0.0,
+        a: 1.0,
+    };
+    pub const GREEN: Self = Self {
+        r: 0.0,
+        g: 1.0,
+        b: 0.0,
+        a: 1.0,
+    };
+    pub const BLUE: Self = Self {
+        r: 0.0,
+        g: 0.0,
+        b: 1.0,
+        a: 1.0,
+    };
+    pub const YELLOW: Self = Self {
+        r: 1.0,
+        g: 1.0,
+        b: 0.0,
+        a: 1.0,
+    };
+    pub const CYAN: Self = Self {
+        r: 0.0,
+        g: 1.0,
+        b: 1.0,
+        a: 1.0,
+    };
+    pub const MAGENTA: Self = Self {
+        r: 1.0,
+        g: 0.0,
+        b: 1.0,
+        a: 1.0,
+    };
+    pub const GRAY: Self = Self {
+        r: 0.5,
+        g: 0.5,
+        b: 0.5,
+        a: 1.0,
+    };
+
+    pub fn from_rgb(r: f64, g: f64, b: f64) -> Self {
+        Self { r, g, b, a: 1.0 }
+    }
+    pub fn from_rgba8(r: u8, g: u8, b: u8, a: u8) -> Self {
+        Self {
+            r: r as f64 / 255.0,
+            g: g as f64 / 255.0,
+            b: b as f64 / 255.0,
+            a: a as f64 / 255.0,
+        }
+    }
+    pub fn to_rgba8(self) -> [u8; 4] {
+        [
+            (self.r.clamp(0.0, 1.0) * 255.0).round() as u8,
+            (self.g.clamp(0.0, 1.0) * 255.0).round() as u8,
+            (self.b.clamp(0.0, 1.0) * 255.0).round() as u8,
+            (self.a.clamp(0.0, 1.0) * 255.0).round() as u8,
+        ]
+    }
+    pub fn from_hsv(hue: f64, saturation: f64, value: f64, alpha: f64) -> Self {
+        if saturation == 0.0 {
+            return Self {
+                r: value,
+                g: value,
+                b: value,
+                a: alpha,
+            };
+        }
+        let h = (hue.fract() + 1.0).fract() * 6.0;
+        let i = h.floor();
+        let f = h - i;
+        let p = value * (1.0 - saturation);
+        let q = value * (1.0 - saturation * f);
+        let t = value * (1.0 - saturation * (1.0 - f));
+        let (r, g, b) = match i as i32 % 6 {
+            0 => (value, t, p),
+            1 => (q, value, p),
+            2 => (p, value, t),
+            3 => (p, q, value),
+            4 => (t, p, value),
+            _ => (value, p, q),
+        };
+        Self { r, g, b, a: alpha }
+    }
+    pub fn from_hsl(hue: f64, saturation: f64, lightness: f64, alpha: f64) -> Self {
+        let c = (1.0 - (2.0 * lightness - 1.0).abs()) * saturation;
+        let h = hue * 6.0;
+        let x = c * (1.0 - (h % 2.0 - 1.0).abs());
+        let (r, g, b) = if (0.0..1.0).contains(&h) {
+            (c, x, 0.0)
+        } else if (1.0..2.0).contains(&h) {
+            (x, c, 0.0)
+        } else if (2.0..3.0).contains(&h) {
+            (0.0, c, x)
+        } else if (3.0..4.0).contains(&h) {
+            (0.0, x, c)
+        } else if (4.0..5.0).contains(&h) {
+            (x, 0.0, c)
+        } else if (5.0..=6.0).contains(&h) {
+            (c, 0.0, x)
+        } else {
+            (0.0, 0.0, 0.0)
+        };
+        let m = (lightness - c / 2.0).max(0.0);
+        Self {
+            r: r + m,
+            g: g + m,
+            b: b + m,
+            a: alpha,
+        }
+    }
+    pub fn from_hsb(hue: f64, saturation: f64, brightness: f64, alpha: f64) -> Self {
+        Self::from_hsv(hue, saturation, brightness, alpha)
+    }
+    pub fn lerp(self, other: Self, amount: f64) -> Self {
+        Self {
+            r: self.r + (other.r - self.r) * amount,
+            g: self.g + (other.g - self.g) * amount,
+            b: self.b + (other.b - self.b) * amount,
+            a: self.a + (other.a - self.a) * amount,
+        }
     }
 }

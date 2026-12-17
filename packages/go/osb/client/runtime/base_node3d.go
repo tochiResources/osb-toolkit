@@ -54,9 +54,6 @@ func (c *node3dBase) Closed() bool {
 // returns: Append an additive-blend parameter command to the 3d node.
 func (c *node3dBase) Additive(ctx context.Context, options osbClient.Node3dParameterCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dParameterCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -90,9 +87,6 @@ func (c *node3dBase) Additive(ctx context.Context, options osbClient.Node3dParam
 // returns: Append an anchor command to the 3d node.
 func (c *node3dBase) Anchor(ctx context.Context, options osbClient.Node3dVectorCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dVectorCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -123,9 +117,6 @@ func (c *node3dBase) Anchor(ctx context.Context, options osbClient.Node3dVectorC
 // returns: Append an X-axis anchor command to the 3d node.
 func (c *node3dBase) AnchorX(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -156,9 +147,6 @@ func (c *node3dBase) AnchorX(ctx context.Context, options osbClient.Node3dScalar
 // returns: Append a Y-axis anchor command to the 3d node.
 func (c *node3dBase) AnchorY(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -189,9 +177,6 @@ func (c *node3dBase) AnchorY(ctx context.Context, options osbClient.Node3dScalar
 // returns: Append a Z-axis anchor command to the 3d node.
 func (c *node3dBase) AnchorZ(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -282,9 +267,6 @@ func (c *node3dBase) ClearCommands(ctx context.Context, options osbClient.Node3d
 // returns: Append a transform command to the 3d node.
 func (c *node3dBase) Command(ctx context.Context, options osbClient.Node3dCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -336,20 +318,11 @@ func (c *node3dBase) Commands(ctx context.Context) (*osb.SpriteCommandsResult, *
 // Configure: Configure the 3d node's state and flags and return its information.
 //
 // ctx: The request context.
-// options: Update a 3D object's initial state and flags.
+// options: Update a 3D node's state and flags.
 //
 // returns: Configure the 3d node's state and flags and return its information.
-func (c *node3dBase) Configure(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Node3dInfo, *http.Response, error) {
-	body := osb.NewObject3dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
+func (c *node3dBase) Configure(ctx context.Context, options osbClient.Node3dConfigureOptions) (*osb.Node3dInfo, *http.Response, error) {
+	body := osb.NewNode3dConfigureRequest()
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -362,14 +335,8 @@ func (c *node3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	if options.DofLevel != nil {
 		body.SetDofLevel(*options.DofLevel)
 	}
-	if options.End != nil {
-		body.SetEnd(options.End)
-	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -379,9 +346,6 @@ func (c *node3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	}
 	if options.LodLevel != nil {
 		body.SetLodLevel(*options.LodLevel)
-	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
@@ -401,9 +365,6 @@ func (c *node3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	if options.Pivot != nil {
 		body.SetPivot(*options.Pivot)
 	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
 	if options.Position != nil {
 		body.SetPosition(*options.Position)
 	}
@@ -422,22 +383,19 @@ func (c *node3dBase) Configure(ctx context.Context, options osbClient.Object3dCo
 	if options.Scale != nil {
 		body.SetScale(*options.Scale)
 	}
-	if options.Start != nil {
-		body.SetStart(options.Start)
+	if options.SortIndex != nil {
+		body.SetSortIndex(*options.SortIndex)
+	}
+	if options.Sorter != nil {
+		body.SetSorter(*options.Sorter)
 	}
 	if options.TexturePath != nil {
 		body.SetTexturePath(*options.TexturePath)
 	}
-	if options.Thickness != nil {
-		body.SetThickness(options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
 	if options.ZDepth != nil {
 		body.SetZDepth(*options.ZDepth)
 	}
-	return c.api.Configure(ctx).Object3dConfigureRequest(*body).Execute()
+	return c.api.Configure(ctx).Node3dConfigureRequest(*body).Execute()
 }
 
 // DimensionsAt: Sample the 3d node's dimensions at a time.
@@ -475,9 +433,6 @@ func (c *node3dBase) EndGroup(ctx context.Context) (*http.Response, error) {
 // returns: Append a horizontal-flip parameter command to the 3d node.
 func (c *node3dBase) FlipH(ctx context.Context, options osbClient.Node3dParameterCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dParameterCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -511,9 +466,6 @@ func (c *node3dBase) FlipH(ctx context.Context, options osbClient.Node3dParamete
 // returns: Append a vertical-flip parameter command to the 3d node.
 func (c *node3dBase) FlipV(ctx context.Context, options osbClient.Node3dParameterCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dParameterCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -578,9 +530,6 @@ func (c *node3dBase) Info(ctx context.Context) (*osb.Node3dInfo, *http.Response,
 // returns: Append a move command to the 3d node.
 func (c *node3dBase) Move(ctx context.Context, options osbClient.Node3dVectorCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dVectorCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -611,9 +560,6 @@ func (c *node3dBase) Move(ctx context.Context, options osbClient.Node3dVectorCom
 // returns: Append a horizontal move command to the 3d node.
 func (c *node3dBase) MoveX(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -644,9 +590,6 @@ func (c *node3dBase) MoveX(ctx context.Context, options osbClient.Node3dScalarCo
 // returns: Append a vertical move command to the 3d node.
 func (c *node3dBase) MoveY(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -677,9 +620,6 @@ func (c *node3dBase) MoveY(ctx context.Context, options osbClient.Node3dScalarCo
 // returns: Append a Z-axis move command to the 3d node.
 func (c *node3dBase) MoveZ(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -710,9 +650,6 @@ func (c *node3dBase) MoveZ(ctx context.Context, options osbClient.Node3dScalarCo
 // returns: Append a quaternion orientation command to the 3d node.
 func (c *node3dBase) Orientation(ctx context.Context, options osbClient.Node3dOrientationOptions) (*http.Response, error) {
 	body := osb.NewNode3dOrientationRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -738,6 +675,22 @@ func (c *node3dBase) Orientation(ctx context.Context, options osbClient.Node3dOr
 	return resp, err
 }
 
+// OrientationAt: Sample the 3d node's orientation quaternion at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 3d node's orientation quaternion at a time.
+func (c *node3dBase) OrientationAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Vector4, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.OrientationAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
 // Parameter: Append a parameter command to the 3d node.
 //
 // ctx: The request context.
@@ -746,9 +699,6 @@ func (c *node3dBase) Orientation(ctx context.Context, options osbClient.Node3dOr
 // returns: Append a parameter command to the 3d node.
 func (c *node3dBase) Parameter(ctx context.Context, options osbClient.Node3dParameterCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dParameterCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -782,9 +732,6 @@ func (c *node3dBase) Parameter(ctx context.Context, options osbClient.Node3dPara
 // returns: Append a rotation command to the 3d node.
 func (c *node3dBase) Rotate(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -815,9 +762,6 @@ func (c *node3dBase) Rotate(ctx context.Context, options osbClient.Node3dScalarC
 // returns: Append an X-axis rotation command to the 3d node.
 func (c *node3dBase) RotateX(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -848,9 +792,6 @@ func (c *node3dBase) RotateX(ctx context.Context, options osbClient.Node3dScalar
 // returns: Append a Y-axis rotation command to the 3d node.
 func (c *node3dBase) RotateY(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -881,9 +822,6 @@ func (c *node3dBase) RotateY(ctx context.Context, options osbClient.Node3dScalar
 // returns: Append a Z-axis rotation command to the 3d node.
 func (c *node3dBase) RotateZ(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -906,51 +844,6 @@ func (c *node3dBase) RotateZ(ctx context.Context, options osbClient.Node3dScalar
 	return resp, err
 }
 
-// RotationXAt: Sample the 3d node's X rotation at a time.
-//
-// ctx: The request context.
-// options: An active-state query for a 3D object.
-//
-// returns: Sample the 3d node's X rotation at a time.
-func (c *node3dBase) RotationXAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
-	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
-	value, resp, err := c.api.RotationXAt(ctx).Object3dTimeRequest(*body).Execute()
-	if err != nil {
-		return 0, resp, err
-	}
-	return value.Value, resp, nil
-}
-
-// RotationYAt: Sample the 3d node's Y rotation at a time.
-//
-// ctx: The request context.
-// options: An active-state query for a 3D object.
-//
-// returns: Sample the 3d node's Y rotation at a time.
-func (c *node3dBase) RotationYAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
-	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
-	value, resp, err := c.api.RotationYAt(ctx).Object3dTimeRequest(*body).Execute()
-	if err != nil {
-		return 0, resp, err
-	}
-	return value.Value, resp, nil
-}
-
-// RotationZAt: Sample the 3d node's Z rotation at a time.
-//
-// ctx: The request context.
-// options: An active-state query for a 3D object.
-//
-// returns: Sample the 3d node's Z rotation at a time.
-func (c *node3dBase) RotationZAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
-	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
-	value, resp, err := c.api.RotationZAt(ctx).Object3dTimeRequest(*body).Execute()
-	if err != nil {
-		return 0, resp, err
-	}
-	return value.Value, resp, nil
-}
-
 // Scale: Append a uniform scale command to the 3d node.
 //
 // ctx: The request context.
@@ -959,9 +852,6 @@ func (c *node3dBase) RotationZAt(ctx context.Context, options osbClient.Object3d
 // returns: Append a uniform scale command to the 3d node.
 func (c *node3dBase) Scale(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -992,9 +882,6 @@ func (c *node3dBase) Scale(ctx context.Context, options osbClient.Node3dScalarCo
 // returns: Append a per-axis scale command to the 3d node.
 func (c *node3dBase) ScaleVec(ctx context.Context, options osbClient.Node3dVectorCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dVectorCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -1025,9 +912,6 @@ func (c *node3dBase) ScaleVec(ctx context.Context, options osbClient.Node3dVecto
 // returns: Append an X-axis scale command to the 3d node.
 func (c *node3dBase) ScaleX(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -1058,9 +942,6 @@ func (c *node3dBase) ScaleX(ctx context.Context, options osbClient.Node3dScalarC
 // returns: Append a Y-axis scale command to the 3d node.
 func (c *node3dBase) ScaleY(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -1091,9 +972,6 @@ func (c *node3dBase) ScaleY(ctx context.Context, options osbClient.Node3dScalarC
 // returns: Append a Z-axis scale command to the 3d node.
 func (c *node3dBase) ScaleZ(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
 	body := osb.NewNode3dScalarCommandRequest()
-	if options.CubicBezier != nil {
-		body.SetCubicBezier(*options.CubicBezier)
-	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -1114,113 +992,6 @@ func (c *node3dBase) ScaleZ(ctx context.Context, options osbClient.Node3dScalarC
 	}
 	_, resp, err := c.api.ScaleZ(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
-}
-
-// SetInitialState: Update the 3d node's initial state and return its information.
-//
-// ctx: The request context.
-// options: Update a 3D object's initial state and flags.
-//
-// returns: Update the 3d node's initial state and return its information.
-func (c *node3dBase) SetInitialState(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Node3dInfo, *http.Response, error) {
-	body := osb.NewObject3dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
-	if options.CommandSplitThreshold != nil {
-		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
-	}
-	if options.DofDisabled != nil {
-		body.SetDofDisabled(*options.DofDisabled)
-	}
-	if options.DofLevel != nil {
-		body.SetDofLevel(*options.DofLevel)
-	}
-	if options.End != nil {
-		body.SetEnd(options.End)
-	}
-	if options.Exclude != nil {
-		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
-	}
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.LodDisabled != nil {
-		body.SetLodDisabled(*options.LodDisabled)
-	}
-	if options.LodLevel != nil {
-		body.SetLodLevel(*options.LodLevel)
-	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.Pivot != nil {
-		body.SetPivot(*options.Pivot)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
-	if options.Start != nil {
-		body.SetStart(options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
-	if options.ZDepth != nil {
-		body.SetZDepth(*options.ZDepth)
-	}
-	return c.api.SetInitialState(ctx).Object3dConfigureRequest(*body).Execute()
 }
 
 // SetName: Set the 3d node's display name.

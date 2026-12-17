@@ -99,3 +99,90 @@ namespace tochiRes.osbTK.Model
     }
 
 }
+
+
+namespace tochiRes.osbTK.Model
+{
+    /// <summary>Provides OpenTK-style helpers for <c>Vector2</c>.</summary>
+    public partial class Vector2
+    {
+        /// <summary>The <c>Vector2.Zero</c> value.</summary>
+        public static readonly Vector2 Zero = new(0.0, 0.0);
+        /// <summary>The <c>Vector2.One</c> value.</summary>
+        public static readonly Vector2 One = new(1.0, 1.0);
+        /// <summary>The <c>Vector2.UnitX</c> value.</summary>
+        public static readonly Vector2 UnitX = new(1.0, 0.0);
+        /// <summary>The <c>Vector2.UnitY</c> value.</summary>
+        public static readonly Vector2 UnitY = new(0.0, 1.0);
+
+        /// <summary>Initializes a new <c>Vector2</c> instance.</summary>
+        public Vector2(double value) : this(value, value) { }
+        /// <summary>Initializes a new <c>Vector2</c> instance.</summary>
+        public Vector2(Vector2 other) : this(other.X, other.Y) { }
+
+        /// <summary>Gets the <c>Length</c> value.</summary>
+        public double Length => System.Math.Sqrt(X * X + Y * Y);
+        /// <summary>Gets the <c>LengthSquared</c> value.</summary>
+        public double LengthSquared => X * X + Y * Y;
+        /// <summary>Returns a unit-length copy of this value.</summary>
+        public Vector2 Normalized()
+        {
+            double length = Length;
+            return length == 0.0 ? new Vector2(this) : new Vector2(X / length, Y / length);
+        }
+        /// <summary>Normalizes the value in place or returns a normalized copy.</summary>
+        public void Normalize() { var n = Normalized(); X = n.X; Y = n.Y; }
+        /// <summary>Returns a vector perpendicular to this one.</summary>
+        public Vector2 Perpendicular() => new(-Y, X);
+        /// <summary>Computes the dot product.</summary>
+        public double Dot(Vector2 other) => X * other.X + Y * other.Y;
+        /// <summary>Computes the distance between two values.</summary>
+        public double Distance(Vector2 other) => (this - other).Length;
+        /// <summary>Interpolates between two values.</summary>
+        public Vector2 Lerp(Vector2 other, double amount) =>
+            new(X + (other.X - X) * amount, Y + (other.Y - Y) * amount);
+        /// <summary>Clamps the components to the supplied bounds.</summary>
+        public Vector2 Clamp(Vector2 min, Vector2 max) =>
+            new(System.Math.Clamp(X, min.X, max.X), System.Math.Clamp(Y, min.Y, max.Y));
+
+        /// <summary>Creates a value with every component set to the scalar.</summary>
+        public static Vector2 FromScalar(double value) => new(value, value);
+        /// <summary>Adds two values component-wise.</summary>
+        public static Vector2 Add(Vector2 a, Vector2 b) => a + b;
+        /// <summary>Subtracts one value from another component-wise.</summary>
+        public static Vector2 Subtract(Vector2 a, Vector2 b) => a - b;
+        /// <summary>Multiplies this matrix or value by another.</summary>
+        public static Vector2 Multiply(Vector2 a, double factor) => a * factor;
+        /// <summary>Divides a value by a scalar.</summary>
+        public static Vector2 Divide(Vector2 a, double factor) => a / factor;
+        /// <summary>Computes the dot product.</summary>
+        public static double Dot(Vector2 a, Vector2 b) => a.Dot(b);
+        /// <summary>Computes the distance between two values.</summary>
+        public static double Distance(Vector2 a, Vector2 b) => a.Distance(b);
+        /// <summary>Interpolates between two values.</summary>
+        public static Vector2 Lerp(Vector2 a, Vector2 b, double amount) => a.Lerp(b, amount);
+        /// <summary>Returns the component-wise minimum.</summary>
+        public static Vector2 Min(Vector2 a, Vector2 b) => new(System.Math.Min(a.X, b.X), System.Math.Min(a.Y, b.Y));
+        /// <summary>Returns the component-wise maximum.</summary>
+        public static Vector2 Max(Vector2 a, Vector2 b) => new(System.Math.Max(a.X, b.X), System.Math.Max(a.Y, b.Y));
+        /// <summary>Normalizes the value in place or returns a normalized copy.</summary>
+        public static Vector2 Normalize(Vector2 value) => value.Normalized();
+
+        /// <summary>Applies the <c>+</c> operator.</summary>
+        public static Vector2 operator +(Vector2 a, Vector2 b) => new(a.X + b.X, a.Y + b.Y);
+        /// <summary>Applies the <c>-</c> operator.</summary>
+        public static Vector2 operator -(Vector2 a, Vector2 b) => new(a.X - b.X, a.Y - b.Y);
+        /// <summary>Applies the <c>-</c> operator.</summary>
+        public static Vector2 operator -(Vector2 value) => new(-value.X, -value.Y);
+        /// <summary>Applies the <c>*</c> operator.</summary>
+        public static Vector2 operator *(Vector2 value, double factor) => new(value.X * factor, value.Y * factor);
+        /// <summary>Applies the <c>*</c> operator.</summary>
+        public static Vector2 operator *(double factor, Vector2 value) => value * factor;
+        /// <summary>Applies the <c>/</c> operator.</summary>
+        public static Vector2 operator /(Vector2 value, double factor) => new(value.X / factor, value.Y / factor);
+        /// <summary>Returns whether this value equals another object.</summary>
+        public override bool Equals(object obj) => obj is Vector2 other && X.Equals(other.X) && Y.Equals(other.Y);
+        /// <summary>Returns a hash code for this value.</summary>
+        public override int GetHashCode() => System.HashCode.Combine(X, Y);
+    }
+}

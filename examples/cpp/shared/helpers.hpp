@@ -55,7 +55,7 @@ Sprite,Foreground,Centre,"sb/dot.png",320,240
  M,0,0,1000,320,240,420,240
 )";
 
-inline Color4 rgb() { return Color4{1.0, 0.5, 0.25, 1.0}; }
+inline Color4 rgb() { return Color4::from_rgb(1.0, 0.5, 0.25); }
 
 inline const std::vector<double>& identity_matrix_values() {
     static const std::vector<double> values = {
@@ -69,9 +69,8 @@ inline const std::vector<double>& identity_matrix_values() {
 
 inline osbtk::osb_client::ProjectionContext camera_context() {
     osbtk::osb_client::ProjectionContext context;
-    context.wvp.m = identity_matrix_values();
-    context.camera.view_projection = osbtk::osb_client::Matrix4{};
-    context.camera.view_projection->m = identity_matrix_values();
+    context.wvp = osbtk::osb_client::Matrix4::identity();
+    context.camera.view_projection = osbtk::osb_client::Matrix4::identity();
     context.camera.aspect_ratio = 1.0;
     context.camera.focus_distance = 1.0;
     context.camera.resolution_scale = 1.0;
@@ -82,9 +81,9 @@ inline osbtk::osb_client::ProjectionContext camera_context() {
     context.camera.dof_focus = 0.0;
     context.camera.dof_range = 0.0;
     context.camera.dof_max_blur = 0.0;
-    context.sprite_scale = Vector2{1.0, 1.0};
-    context.world_scale = Vector3{1.0, 1.0, 1.0};
-    context.rotation_xyz = Vector3{0.0, 0.0, 0.0};
+    context.sprite_scale = Vector2::One;
+    context.world_scale = Vector3::One;
+    context.rotation_xyz = Vector3::Zero;
     context.w = 1.0;
     return context;
 }
@@ -256,6 +255,11 @@ inline void print_field(const std::string& label, const Json& value) {
 
 inline void print_field(const std::string& label, Vector2 value) {
     std::cout << label << ": {\"x\":" << value.x << ",\"y\":" << value.y << "}\n";
+}
+
+inline void print_field(const std::string& label, Color4 value) {
+    std::cout << label << ": {\"r\":" << value.r << ",\"g\":" << value.g
+              << ",\"b\":" << value.b << ",\"a\":" << value.a << "}\n";
 }
 
 struct TempDir {

@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import java.util.List;
 import java.util.Map;
 
@@ -11,7 +11,7 @@ public final class EasingBlendEasingOptions {
     /**
      * The first easing.
      */
-    public final Easing a;
+    public final OsbEasing a;
     /**
      * The blend amount (default `0.5`).
      */
@@ -19,7 +19,7 @@ public final class EasingBlendEasingOptions {
     /**
      * The second easing.
      */
-    public final Easing b;
+    public final OsbEasing b;
     /**
      * The normalized time.
      */
@@ -35,7 +35,7 @@ public final class EasingBlendEasingOptions {
     /**
      * Creates options for `EasingBlendEasingOptions` with positional values.
      */
-    public EasingBlendEasingOptions(Easing a, Easing b, Double t) {
+    public EasingBlendEasingOptions(OsbEasing a, OsbEasing b, Double t) {
         java.util.Objects.requireNonNull(a, "a");
         java.util.Objects.requireNonNull(b, "b");
         java.util.Objects.requireNonNull(t, "t");
@@ -48,7 +48,7 @@ public final class EasingBlendEasingOptions {
     /**
      * Creates options for `EasingBlendEasingOptions` with positional values.
      */
-    public EasingBlendEasingOptions(Easing a, Easing b, Double t, Double amount) {
+    public EasingBlendEasingOptions(OsbEasing a, OsbEasing b, Double t, Double amount) {
         java.util.Objects.requireNonNull(a, "a");
         java.util.Objects.requireNonNull(b, "b");
         java.util.Objects.requireNonNull(t, "t");
@@ -71,15 +71,15 @@ public final class EasingBlendEasingOptions {
      * Builder for {@link EasingBlendEasingOptions}.
      */
     public static final class Builder {
-        private Easing a;
+        private OsbEasing a;
         private Double amount;
-        private Easing b;
+        private OsbEasing b;
         private Double t;
 
         /**
          * The first easing.
          */
-        public Builder a(Easing value) {
+        public Builder a(OsbEasing value) {
             this.a = value;
             return this;
         }
@@ -95,7 +95,7 @@ public final class EasingBlendEasingOptions {
         /**
          * The second easing.
          */
-        public Builder b(Easing value) {
+        public Builder b(OsbEasing value) {
             this.b = value;
             return this;
         }

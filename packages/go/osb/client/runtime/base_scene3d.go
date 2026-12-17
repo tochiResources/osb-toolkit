@@ -80,25 +80,13 @@ func (c *scene3dBase) ColorAt(ctx context.Context, options osbClient.Scene3dStat
 // Configure: Configure the 3d scene's state and return its information.
 //
 // ctx: The request context.
-// options: Update a 3D object's initial state and flags.
+// options: Update a 3D scene's state and flags.
 //
 // returns: Configure the 3d scene's state and return its information.
-func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Scene3dInfo, *http.Response, error) {
-	body := osb.NewObject3dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
+func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Scene3dConfigureOptions) (*osb.Scene3dInfo, *http.Response, error) {
+	body := osb.NewScene3dConfigureRequest()
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
 	}
 	if options.DofDisabled != nil {
 		body.SetDofDisabled(*options.DofDisabled)
@@ -106,14 +94,8 @@ func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Object3dC
 	if options.DofLevel != nil {
 		body.SetDofLevel(*options.DofLevel)
 	}
-	if options.End != nil {
-		body.SetEnd(options.End)
-	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -124,64 +106,13 @@ func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Object3dC
 	if options.LodLevel != nil {
 		body.SetLodLevel(*options.LodLevel)
 	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
 	if c.value != nil {
-		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
+		body.SetScene(runtimeBindingValue[osb.Scene3d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.Pivot != nil {
-		body.SetPivot(*options.Pivot)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
-	if options.Start != nil {
-		body.SetStart(options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
-	if options.ZDepth != nil {
-		body.SetZDepth(*options.ZDepth)
-	}
-	return c.api.Configure(ctx).Object3dConfigureRequest(*body).Execute()
+	return c.api.Configure(ctx).Scene3dConfigureRequest(*body).Execute()
 }
 
 // CreateAnimation: Create an animation object in the 3d scene.
@@ -645,13 +576,14 @@ func (c *scene3dBase) PositionAt(ctx context.Context, options osbClient.Scene3dS
 // options: A 3D scene sampling request.
 //
 // returns: Sample the 3d scene's rotation at a time.
-func (c *scene3dBase) RotationAt(ctx context.Context, options osbClient.Scene3dStateOptions) (float64, *http.Response, error) {
+func (c *scene3dBase) RotationAt(ctx context.Context, options osbClient.Scene3dStateOptions) (*osb.Vector3, *http.Response, error) {
 	body := osb.NewScene3dStateRequest(runtimeBindingValue[osb.Scene3d](c.value), options.Time)
 	value, resp, err := c.api.RotationAt(ctx).Scene3dStateRequest(*body).Execute()
 	if err != nil {
-		return 0, resp, err
+		return nil, resp, err
 	}
-	return value.Value, resp, nil
+	result := value.GetValue()
+	return &result, resp, nil
 }
 
 // ScaleAt: Sample the 3d scene's scale at a time.
@@ -668,113 +600,6 @@ func (c *scene3dBase) ScaleAt(ctx context.Context, options osbClient.Scene3dStat
 	}
 	result := value.GetValue()
 	return &result, resp, nil
-}
-
-// SetInitialState: Update the 3d scene's initial state and return its information.
-//
-// ctx: The request context.
-// options: Update a 3D object's initial state and flags.
-//
-// returns: Update the 3d scene's initial state and return its information.
-func (c *scene3dBase) SetInitialState(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Scene3dInfo, *http.Response, error) {
-	body := osb.NewObject3dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
-	if options.CommandSplitThreshold != nil {
-		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
-	}
-	if options.DofDisabled != nil {
-		body.SetDofDisabled(*options.DofDisabled)
-	}
-	if options.DofLevel != nil {
-		body.SetDofLevel(*options.DofLevel)
-	}
-	if options.End != nil {
-		body.SetEnd(options.End)
-	}
-	if options.Exclude != nil {
-		body.SetExclude(*options.Exclude)
-	}
-	if options.Faces != nil {
-		body.SetFaces(options.Faces)
-	}
-	if options.Layer != nil {
-		body.SetLayer(*options.Layer)
-	}
-	if options.LodDisabled != nil {
-		body.SetLodDisabled(*options.LodDisabled)
-	}
-	if options.LodLevel != nil {
-		body.SetLodLevel(*options.LodLevel)
-	}
-	if options.Materials != nil {
-		body.SetMaterials(options.Materials)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.Pivot != nil {
-		body.SetPivot(*options.Pivot)
-	}
-	if options.Points != nil {
-		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
-	if options.Start != nil {
-		body.SetStart(options.Start)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	if options.Thickness != nil {
-		body.SetThickness(options.Thickness)
-	}
-	if options.Vertices != nil {
-		body.SetVertices(options.Vertices)
-	}
-	if options.ZDepth != nil {
-		body.SetZDepth(*options.ZDepth)
-	}
-	return c.api.SetInitialState(ctx).Object3dConfigureRequest(*body).Execute()
 }
 
 // StateAt: Sample the 3d scene's state at a time.
@@ -841,13 +666,14 @@ func (c *scene3dBase) WorldPositionAt(ctx context.Context, options osbClient.Sce
 // options: A 3D scene sampling request.
 //
 // returns: Sample the 3d scene's world rotation at a time.
-func (c *scene3dBase) WorldRotationAt(ctx context.Context, options osbClient.Scene3dStateOptions) (float64, *http.Response, error) {
+func (c *scene3dBase) WorldRotationAt(ctx context.Context, options osbClient.Scene3dStateOptions) (*osb.Vector3, *http.Response, error) {
 	body := osb.NewScene3dStateRequest(runtimeBindingValue[osb.Scene3d](c.value), options.Time)
 	value, resp, err := c.api.WorldRotationAt(ctx).Scene3dStateRequest(*body).Execute()
 	if err != nil {
-		return 0, resp, err
+		return nil, resp, err
 	}
-	return value.Value, resp, nil
+	result := value.GetValue()
+	return &result, resp, nil
 }
 
 // WorldScaleAt: Sample the 3d scene's world scale at a time.

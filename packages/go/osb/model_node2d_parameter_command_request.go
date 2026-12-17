@@ -19,10 +19,8 @@ var _ MappedNullable = &Node2dParameterCommandRequest{}
 
 // Node2dParameterCommandRequest A parameter command request for a 2D node.
 type Node2dParameterCommandRequest struct {
-	// An optional cubic-bezier easing.
-	CubicBezier NullableCubicBezierEasing `json:"cubicBezier,omitempty"`
 	// The easing function.
-	Easing *Easing `json:"easing,omitempty"`
+	Easing *EasingValue `json:"easing,omitempty"`
 	// The ending scalar amount.
 	End *float64 `json:"end,omitempty"`
 	// The command end time in milliseconds.
@@ -54,53 +52,10 @@ func NewNode2dParameterCommandRequestWithDefaults() *Node2dParameterCommandReque
 	return &this
 }
 
-// GetCubicBezier returns the CubicBezier field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Node2dParameterCommandRequest) GetCubicBezier() CubicBezierEasing {
-	if o == nil || IsNil(o.CubicBezier.Get()) {
-		var ret CubicBezierEasing
-		return ret
-	}
-	return *o.CubicBezier.Get()
-}
-
-// GetCubicBezierOk returns a tuple with the CubicBezier field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Node2dParameterCommandRequest) GetCubicBezierOk() (*CubicBezierEasing, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.CubicBezier.Get(), o.CubicBezier.IsSet()
-}
-
-// HasCubicBezier returns a boolean if a field has been set.
-func (o *Node2dParameterCommandRequest) HasCubicBezier() bool {
-	if o != nil && o.CubicBezier.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCubicBezier gets a reference to the given NullableCubicBezierEasing and assigns it to the CubicBezier field.
-func (o *Node2dParameterCommandRequest) SetCubicBezier(v CubicBezierEasing) {
-	o.CubicBezier.Set(&v)
-}
-
-// SetCubicBezierNil sets the value for CubicBezier to be an explicit nil
-func (o *Node2dParameterCommandRequest) SetCubicBezierNil() {
-	o.CubicBezier.Set(nil)
-}
-
-// UnsetCubicBezier ensures that no value is present for CubicBezier, not even an explicit nil
-func (o *Node2dParameterCommandRequest) UnsetCubicBezier() {
-	o.CubicBezier.Unset()
-}
-
 // GetEasing returns the Easing field value if set, zero value otherwise.
-func (o *Node2dParameterCommandRequest) GetEasing() Easing {
+func (o *Node2dParameterCommandRequest) GetEasing() EasingValue {
 	if o == nil || IsNil(o.Easing) {
-		var ret Easing
+		var ret EasingValue
 		return ret
 	}
 	return *o.Easing
@@ -108,7 +63,7 @@ func (o *Node2dParameterCommandRequest) GetEasing() Easing {
 
 // GetEasingOk returns a tuple with the Easing field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Node2dParameterCommandRequest) GetEasingOk() (*Easing, bool) {
+func (o *Node2dParameterCommandRequest) GetEasingOk() (*EasingValue, bool) {
 	if o == nil || IsNil(o.Easing) {
 		return nil, false
 	}
@@ -124,8 +79,8 @@ func (o *Node2dParameterCommandRequest) HasEasing() bool {
 	return false
 }
 
-// SetEasing gets a reference to the given Easing and assigns it to the Easing field.
-func (o *Node2dParameterCommandRequest) SetEasing(v Easing) {
+// SetEasing gets a reference to the given EasingValue and assigns it to the Easing field.
+func (o *Node2dParameterCommandRequest) SetEasing(v EasingValue) {
 	o.Easing = &v
 }
 
@@ -353,9 +308,6 @@ func (o Node2dParameterCommandRequest) MarshalJSON() ([]byte, error) {
 
 func (o Node2dParameterCommandRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.CubicBezier.IsSet() {
-		toSerialize["cubicBezier"] = o.CubicBezier.Get()
-	}
 	if !IsNil(o.Easing) {
 		toSerialize["easing"] = o.Easing
 	}

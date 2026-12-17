@@ -1,8 +1,8 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { AudioAPI } from '../../../../api/audio/AudioAPI';
-import type { Easing } from '../../../../models/easing/Easing';
 import type { FftResult } from '../../../../models/api/audio/FftResult';
+import type { OsbEasing } from '../../../../models/easing/OsbEasing';
 import type { FftFrequencyOptions, FftOptions, GetFftOptions } from '../../../options';
 import { isFftFrequencyOptions, isFftOptions, isGetFftOptions } from '../../../options';
 
@@ -61,7 +61,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, cutoff: number | null, easing: Easing | null): Promise<FftResult>;
+    async fft(path: string, cutoff: number | null, easing: OsbEasing | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -72,7 +72,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): Promise<FftResult>;
+    async fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -84,7 +84,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
+    async fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -97,7 +97,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
+    async fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -111,7 +111,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null): Promise<FftResult>;
+    async fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -126,7 +126,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null): Promise<FftResult>;
+    async fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -142,7 +142,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
+    async fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -159,7 +159,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null, time: number | null): Promise<FftResult>;
+    async fft(path: string, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null, time: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -175,7 +175,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(optionsOrPath?: FftOptions | string, cutoff?: number | null, easing?: Easing | null, floatingPointValues?: number | null, frequencyCutoff?: number | null, lengthMultiplier?: number | null, magnitudes?: number | null, splitChannels?: boolean | null, stretch?: number | null, time?: number | null): Promise<FftResult> {
+    async fft(optionsOrPath?: FftOptions | string, cutoff?: number | null, easing?: OsbEasing | null, floatingPointValues?: number | null, frequencyCutoff?: number | null, lengthMultiplier?: number | null, magnitudes?: number | null, splitChannels?: boolean | null, stretch?: number | null, time?: number | null): Promise<FftResult> {
         const options: FftOptions = isFftOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath, cutoff: cutoff, easing: easing, floatingPointValues: floatingPointValues, frequencyCutoff: frequencyCutoff, lengthMultiplier: lengthMultiplier, magnitudes: magnitudes, splitChannels: splitChannels, stretch: stretch, time: time } as FftOptions);
@@ -211,7 +211,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -223,7 +223,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -236,7 +236,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -250,7 +250,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -265,7 +265,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -281,7 +281,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -298,7 +298,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -314,7 +314,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(optionsOrTime?: GetFftOptions | number, magnitudes?: number, cutoff?: number | null, easing?: Easing | null, floatingPointValues?: number | null, frequencyCutoff?: number | null, lengthMultiplier?: number | null, path?: string | null, splitChannels?: boolean | null, stretch?: number | null): Promise<FftResult> {
+    async getFft(optionsOrTime?: GetFftOptions | number, magnitudes?: number, cutoff?: number | null, easing?: OsbEasing | null, floatingPointValues?: number | null, frequencyCutoff?: number | null, lengthMultiplier?: number | null, path?: string | null, splitChannels?: boolean | null, stretch?: number | null): Promise<FftResult> {
         const options: GetFftOptions = isGetFftOptions(optionsOrTime)
             ? optionsOrTime
             : ({ time: optionsOrTime, magnitudes: magnitudes, cutoff: cutoff, easing: easing, floatingPointValues: floatingPointValues, frequencyCutoff: frequencyCutoff, lengthMultiplier: lengthMultiplier, path: path, splitChannels: splitChannels, stretch: stretch } as GetFftOptions);

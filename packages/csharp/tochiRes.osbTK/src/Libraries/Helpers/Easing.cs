@@ -9,7 +9,7 @@ public static partial class osb
     public static partial class Helpers
     {
         /// <summary>Amplifies an easing about linear by <paramref name="amount"/> (&gt;1 stronger).</summary>
-        public static double AmplifyEasing(Easing easing, double t, double amount) =>
+        public static double AmplifyEasing(OsbEasing easing, double t, double amount) =>
             Call("easing.amplifyEasing", new JObject
             {
                 ["easing"] = JToken.FromObject(easing),
@@ -18,7 +18,7 @@ public static partial class osb
             }).Value<double>();
 
         /// <summary>Samples an easing at <paramref name="count"/> points in [0, 1].</summary>
-        public static double[] SampleEasing(Easing easing, int count) =>
+        public static double[] SampleEasing(OsbEasing easing, int count) =>
             Call("easing.sampleEasing", new JObject
             {
                 ["easing"] = JToken.FromObject(easing),

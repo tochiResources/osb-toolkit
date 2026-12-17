@@ -25,14 +25,14 @@ from pydantic_core import to_jsonable_python
 
 class CubicBezierEasing(BaseModel):
     """
-    A CSS-style cubic-bezier easing with optional amplification about linear.  The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. When `amplify` is present the curve's deviation from linear is scaled by that amount, keeping both endpoints fixed.
+    A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. `intensity` warps the curve's timing while keeping both endpoints fixed; the default is `2`.
     """ # noqa: E501
-    amplify: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="An optional amplification amount (`>1` strengthens the curve, `<1` relaxes it toward linear).")
+    intensity: Optional[Union[StrictFloat, StrictInt]] = Field(default=2, description="How strong the easing should be (`>1` strengthens the deviation from linear, `<1` relaxes it toward linear).")
     x1: Union[StrictFloat, StrictInt] = Field(description="The first control point's x coordinate.")
     x2: Union[StrictFloat, StrictInt] = Field(description="The second control point's x coordinate.")
     y1: Union[StrictFloat, StrictInt] = Field(description="The first control point's y coordinate.")
     y2: Union[StrictFloat, StrictInt] = Field(description="The second control point's y coordinate.")
-    __properties: ClassVar[List[str]] = ["amplify", "x1", "x2", "y1", "y2"]
+    __properties: ClassVar[List[str]] = ["intensity", "x1", "x2", "y1", "y2"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -48,11 +48,11 @@ class CubicBezierEasing(BaseModel):
         y1: Optional[float] = None,
         x2: Optional[float] = None,
         y2: Optional[float] = None,
-        amplify: Optional[float] = None,
+        intensity: Optional[float] = None,
         **data: Any,
     ) -> None:
         if x1 is not None:
-            data.update({"x1": x1, "y1": y1, "x2": x2, "y2": y2, "amplify": amplify})
+            data.update({"x1": x1, "y1": y1, "x2": x2, "y2": y2, "intensity": 2.0 if intensity is None else intensity})
         super().__init__(**data)
 
     def to_str(self) -> str:
@@ -86,11 +86,6 @@ class CubicBezierEasing(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if amplify (nullable) is None
-        # and model_fields_set contains the field
-        if self.amplify is None and "amplify" in self.model_fields_set:
-            _dict['amplify'] = None
-
         return _dict
 
     @classmethod
@@ -103,7 +98,7 @@ class CubicBezierEasing(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "amplify": obj.get("amplify"),
+            "intensity": obj.get("intensity") if obj.get("intensity") is not None else 2,
             "x1": obj.get("x1"),
             "x2": obj.get("x2"),
             "y1": obj.get("y1"),

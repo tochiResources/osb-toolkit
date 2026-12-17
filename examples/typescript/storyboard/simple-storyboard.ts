@@ -10,7 +10,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import {
-  Easing,
+  CubicBezierEasing,
+  OsbEasing,
   OsbLoopType,
   OsbOrigin,
   Parsing,
@@ -27,28 +28,28 @@ async function author(generator: Generator): Promise<void> {
     x: 320,
     y: 240,
   });
-  await backdrop.fade(Easing.OutQuad, 0, 800, 0, 1);
-  await backdrop.scale(Easing.OutSine, 0, 4000, 1.05, 1.0);
-  await backdrop.move(Easing.OutQuad, 0, 4000, { x: 320, y: 245 }, { x: 320, y: 235 });
+  await backdrop.fade(OsbEasing.OutQuad, 0, 800, 0, 1);
+  await backdrop.scale(OsbEasing.OutSine, 0, 4000, 1.05, 1.0);
+  await backdrop.move(OsbEasing.OutQuad, 0, 4000, { x: 320, y: 245 }, { x: 320, y: 235 });
 
   const foreground = await generator.getLayer('Foreground');
   const title = await foreground.createSprite('sb/title.png', OsbOrigin.Centre, {
     x: 320,
     y: 220,
   });
-  await title.fade(Easing.OutBack, 500, 1200, 0, 1);
+  await title.fade(OsbEasing.OutBack, 500, 1200, 0, 1);
   await title.scaleVec(0, { x: 0.8, y: 0.8 });
-  await title.anchor(Easing.OutQuad, 500, 1200, { x: 0, y: 0 }, { x: 12, y: 6 });
+  await title.anchor(OsbEasing.OutQuad, 500, 1200, { x: 0, y: 0 }, { x: 12, y: 6 });
 
   // A looping pulse, then a trigger-group flash.
   await title.startLoopGroup(1500, 3);
-  await title.fade(Easing.OutQuad, 0, 250, 1, 0.35);
-  await title.fade(Easing.InQuad, 250, 500, 0.35, 1);
+  await title.fade(OsbEasing.OutQuad, 0, 250, 1, 0.35);
+  await title.fade(OsbEasing.InQuad, 250, 500, 0.35, 1);
   await title.endGroup();
 
   await title.startTriggerGroup('Passing', 2500, 3200, 1);
-  await title.fade(Easing.None, 0, 150, 1, 0);
-  await title.fade(Easing.None, 150, 300, 0, 1);
+  await title.fade(OsbEasing.None, 0, 150, 1, 0);
+  await title.fade(OsbEasing.None, 150, 300, 0, 1);
   await title.endGroup();
 
   // A typed animation handle plus a typed sound sample.
@@ -60,8 +61,8 @@ async function author(generator: Generator): Promise<void> {
     origin: OsbOrigin.Centre,
     position: { x: 160, y: 320 },
   });
-  await particle.move(Easing.OutExpo, 0, 3000, { x: 160, y: 320 }, { x: 500, y: 120 });
-  await particle.scale(Easing.InQuad, 0, 3000, 1, 0);
+  await particle.move(OsbEasing.OutExpo, 0, 3000, { x: 160, y: 320 }, { x: 500, y: 120 });
+  await particle.scale(OsbEasing.InQuad, 0, 3000, 1, 0);
   await particle.additive(0, 3000);
   await foreground.createSample('audio/hit.wav', 2500, 80);
 
@@ -71,8 +72,8 @@ async function author(generator: Generator): Promise<void> {
   await child.reverseDepth(true);
   await child.addIndex(3);
   await child.addIndex(-1);
-  await child.rotate(Easing.InOutSine, 0, 1500, 0, 0.35);
-  await child.fade(Easing.OutQuad, 0, 1500, 1, 0.8);
+  await child.rotate(OsbEasing.InOutSine, 0, 1500, 0, 0.35);
+  await child.fade(OsbEasing.OutQuad, 0, 1500, 1, 0.8);
   const accent = await child.createSprite('sb/accent.png', OsbOrigin.Centre, {
     x: 320,
     y: 360,
@@ -81,10 +82,9 @@ async function author(generator: Generator): Promise<void> {
     kind: 'move',
     startTime: 0,
     endTime: 1500,
-    easing: Easing.None,
+    easing: CubicBezierEasing(0.42, 0, 0.58, 1),
     start: { kind: 'vector2', value: { x: 320, y: 360 } },
     end: { kind: 'vector2', value: { x: 320, y: 300 } },
-    cubicBezier: [0.42, 0, 0.58, 1],
   });
 }
 

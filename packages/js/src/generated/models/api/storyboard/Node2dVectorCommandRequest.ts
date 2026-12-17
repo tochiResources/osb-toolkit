@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
 import type { Vector2 } from '../../core/Vector2';
 import {
     Vector2FromJSON,
@@ -27,13 +20,13 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from '../../core/Vector2';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
+import type { EasingValue } from '../../easing/EasingValue';
 import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
     Object2dFromJSON,
@@ -49,13 +42,9 @@ import {
  */
 export interface Node2dVectorCommandRequest {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The ending vector value.
      */
@@ -77,8 +66,6 @@ export interface Node2dVectorCommandRequest {
      */
     startTime?: number;
 }
-
-
 
 /**
  * Check if a given object implements the Node2dVectorCommandRequest interface.
@@ -103,8 +90,7 @@ export function Node2dVectorCommandRequestFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] == null ? undefined : Vector2FromJSON(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
@@ -130,8 +116,7 @@ export function Node2dVectorCommandRequestToJSONTyped(value?: Node2dVectorComman
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': Vector2ToJSON(value['end']),
         'endTime': value['endTime'],
         'object': Object2dToJSON(value['object']),

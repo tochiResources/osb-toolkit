@@ -4,7 +4,7 @@
 //   yarn tsx examples/typescript/libraries/helpers.ts
 
 import {
-  Easing,
+  OsbEasing,
   Helpers,
   OsbOrigin,
   type StoryboardCommand,
@@ -26,8 +26,7 @@ async function main(): Promise<void> {
       kind: 'fade',
       startTime: 0,
       endTime: 100,
-      easing: Easing.None,
-      cubicBezier: undefined,
+      easing: OsbEasing.None,
       start: { kind: 'scalar', value: 0 },
       end: { kind: 'scalar', value: 1 },
     },
@@ -36,7 +35,7 @@ async function main(): Promise<void> {
 
   const helperResults = {
     call: await client.helpers.call('easing.stretchEasing', {
-      easing: Easing.InQuad,
+      easing: OsbEasing.InQuad,
       t: 50,
       from: 0,
       to: 100,
@@ -50,7 +49,7 @@ async function main(): Promise<void> {
       100,
       100
     ),
-    easingCall: await client.helpers.easing.stretch(Easing.InQuad, 50, 0, 100),
+    easingCall: await client.helpers.easing.stretch(OsbEasing.InQuad, 50, 0, 100),
     timelineCall: await client.helpers.timeline.duration(timeline),
     scene2dCall: await client.helpers.scene2d.resolve({
       root: { name: 'root', children: [] },
@@ -61,7 +60,7 @@ async function main(): Promise<void> {
   const helpers = Helpers;
   const helperService = {
     call: await helpers.call('easing.stretchEasing', {
-      easing: Easing.InQuad,
+      easing: OsbEasing.InQuad,
       t: 50,
       from: 0,
       to: 100,

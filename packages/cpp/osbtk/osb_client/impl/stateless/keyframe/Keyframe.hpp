@@ -87,20 +87,20 @@ inline Json KeyframeBase::ease_keyframes(const KeyframeEaseKeyframesOptions& opt
     return detail::call(configuration(), "Keyframe.easeKeyframes", request_json(options)).at("value");
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json KeyframeBase::ease_keyframes(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::EasingValue, T>, int>> inline Json KeyframeBase::ease_keyframes(T&& value) {
     KeyframeEaseKeyframesOptions positional_options;
     positional_options.easing = std::forward<T>(value);
     return KeyframeBase::ease_keyframes(positional_options);
 }
 
-inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel) {
+inline Json KeyframeBase::ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel) {
     KeyframeEaseKeyframesOptions positional_options;
     positional_options.easing = easing;
     positional_options.channel = channel;
     return KeyframeBase::ease_keyframes(positional_options);
 }
 
-inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+inline Json KeyframeBase::ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeEaseKeyframesOptions positional_options;
     positional_options.easing = easing;
     positional_options.channel = channel;
@@ -108,7 +108,7 @@ inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Chann
     return KeyframeBase::ease_keyframes(positional_options);
 }
 
-inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+inline Json KeyframeBase::ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
     KeyframeEaseKeyframesOptions positional_options;
     positional_options.easing = easing;
     positional_options.channel = channel;
@@ -117,7 +117,7 @@ inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Chann
     return KeyframeBase::ease_keyframes(positional_options);
 }
 
-inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> samples) {
+inline Json KeyframeBase::ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> samples) {
     KeyframeEaseKeyframesOptions positional_options;
     positional_options.easing = easing;
     positional_options.channel = channel;

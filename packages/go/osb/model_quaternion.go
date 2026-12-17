@@ -14,6 +14,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"math"
 )
 
 // checks if the Quaternion type satisfies the MappedNullable interface at compile time
@@ -37,12 +38,12 @@ type _Quaternion Quaternion
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewQuaternion(w float64, x float64, y float64, z float64) *Quaternion {
+func NewQuaternion(x float64, y float64, z float64, w float64) *Quaternion {
 	this := Quaternion{}
-	this.W = w
 	this.X = x
 	this.Y = y
 	this.Z = z
+	this.W = w
 	return &this
 }
 
@@ -241,4 +242,98 @@ func (v NullableQuaternion) MarshalJSON() ([]byte, error) {
 func (v *NullableQuaternion) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
+}
+
+var (
+	QuaternionIdentity = Quaternion{X: 0, Y: 0, Z: 0, W: 1}
+	QuaternionZero     = Quaternion{}
+)
+
+func QuaternionFromAxisAngle(axis Vector3, angle float64) Quaternion {
+	normalized := axis.Normalized()
+	sin := math.Sin(angle * 0.5)
+	return Quaternion{X: normalized.X * sin, Y: normalized.Y * sin, Z: normalized.Z * sin, W: math.Cos(angle * 0.5)}
+}
+func QuaternionFromEulerAngles(x, y, z float64) Quaternion {
+	sx, cx := math.Sin(x*0.5), math.Cos(x*0.5)
+	sy, cy := math.Sin(y*0.5), math.Cos(y*0.5)
+	sz, cz := math.Sin(z*0.5), math.Cos(z*0.5)
+	return Quaternion{
+		X: sx*cy*cz - cx*sy*sz,
+		Y: cx*sy*cz + sx*cy*sz,
+		Z: cx*cy*sz - sx*sy*cz,
+		W: cx*cy*cz + sx*sy*sz,
+	}
+}
+func QuaternionFromEuler(x, y, z float64) Quaternion { return QuaternionFromEulerAngles(x, y, z) }
+func (q Quaternion) Length() float64                 { return math.Sqrt(q.X*q.X + q.Y*q.Y + q.Z*q.Z + q.W*q.W) }
+func (q Quaternion) LengthSquared() float64          { return q.X*q.X + q.Y*q.Y + q.Z*q.Z + q.W*q.W }
+func (q Quaternion) Normalized() Quaternion {
+	length := q.Length()
+	if length == 0 {
+		return QuaternionIdentity
+	}
+	return Quaternion{X: q.X / length, Y: q.Y / length, Z: q.Z / length, W: q.W / length}
+}
+func (q *Quaternion) Normalize()           { *q = q.Normalized() }
+func (q Quaternion) Conjugate() Quaternion { return Quaternion{X: -q.X, Y: -q.Y, Z: -q.Z, W: q.W} }
+func (q Quaternion) Inverted() Quaternion {
+	lengthSquared := q.LengthSquared()
+	if lengthSquared == 0 {
+		return QuaternionIdentity
+	}
+	c := q.Conjugate()
+	return Quaternion{X: c.X / lengthSquared, Y: c.Y / lengthSquared, Z: c.Z / lengthSquared, W: c.W / lengthSquared}
+}
+func (q Quaternion) Transform(vector Vector3) Vector3 {
+	n := q.Normalized()
+	u := Vector3{X: n.X, Y: n.Y, Z: n.Z}
+	t := u.Cross(vector).Multiply(2)
+	return vector.Add(t.Multiply(n.W)).Add(u.Cross(t))
+}
+func (q Quaternion) ToMatrix() Matrix4 {
+	n := q.Normalized()
+	xx, yy, zz := n.X*n.X, n.Y*n.Y, n.Z*n.Z
+	xy, xz, yz := n.X*n.Y, n.X*n.Z, n.Y*n.Z
+	wx, wy, wz := n.W*n.X, n.W*n.Y, n.W*n.Z
+	return Matrix4{M: []float64{
+		1 - 2*(yy+zz), 2 * (xy + wz), 2 * (xz - wy), 0,
+		2 * (xy - wz), 1 - 2*(xx+zz), 2 * (yz + wx), 0,
+		2 * (xz + wy), 2 * (yz - wx), 1 - 2*(xx+yy), 0,
+		0, 0, 0, 1,
+	}}
+}
+func (q Quaternion) Multiply(other Quaternion) Quaternion {
+	return Quaternion{
+		X: q.W*other.X + q.X*other.W + q.Y*other.Z - q.Z*other.Y,
+		Y: q.W*other.Y - q.X*other.Z + q.Y*other.W + q.Z*other.X,
+		Z: q.W*other.Z + q.X*other.Y - q.Y*other.X + q.Z*other.W,
+		W: q.W*other.W - q.X*other.X - q.Y*other.Y - q.Z*other.Z,
+	}
+}
+func QuaternionSlerp(a, b Quaternion, amount float64) Quaternion {
+	first, second := a.Normalized(), b.Normalized()
+	dot := first.X*second.X + first.Y*second.Y + first.Z*second.Z + first.W*second.W
+	if dot < 0 {
+		second = Quaternion{X: -second.X, Y: -second.Y, Z: -second.Z, W: -second.W}
+		dot = -dot
+	}
+	if dot > 0.9995 {
+		return Quaternion{
+			X: first.X + (second.X-first.X)*amount,
+			Y: first.Y + (second.Y-first.Y)*amount,
+			Z: first.Z + (second.Z-first.Z)*amount,
+			W: first.W + (second.W-first.W)*amount,
+		}.Normalized()
+	}
+	theta := math.Acos(math.Min(math.Max(dot, -1), 1))
+	sinTheta := math.Sin(theta)
+	wa := math.Sin((1-amount)*theta) / sinTheta
+	wb := math.Sin(amount*theta) / sinTheta
+	return Quaternion{
+		X: first.X*wa + second.X*wb,
+		Y: first.Y*wa + second.Y*wb,
+		Z: first.Z*wa + second.Z*wb,
+		W: first.W*wa + second.W*wb,
+	}.Normalized()
 }

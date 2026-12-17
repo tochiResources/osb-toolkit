@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
 import type { CommandRequestKind } from '../../command/CommandRequestKind';
 import {
     CommandRequestKindFromJSON,
@@ -34,13 +27,6 @@ import {
     ParameterTypeToJSON,
     ParameterTypeToJSONTyped,
 } from '../../command/ParameterType';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
-import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
 import type { CommandValue } from '../../command/CommandValue';
 import {
     CommandValueFromJSON,
@@ -48,6 +34,13 @@ import {
     CommandValueToJSON,
     CommandValueToJSONTyped,
 } from '../../command/CommandValue';
+import type { EasingValue } from '../../easing/EasingValue';
+import {
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 
 /**
  * A sprite command with typed endpoint values.
@@ -56,13 +49,9 @@ import {
  */
 export interface CommandRequest {
     /**
-     * An optional CSS-style cubic-bezier custom easing.
+     * The easing function or custom cubic-bezier curve.
      */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
-     * The easing function.
-     */
-    easing: Easing;
+    easing?: EasingValue;
     /**
      * The typed end value (scalar, point, color or parameter).
      */
@@ -103,7 +92,6 @@ export interface CommandRequest {
  * Check if a given object implements the CommandRequest interface.
  */
 export function instanceOfCommandRequest(value: object): value is CommandRequest {
-    if (!('easing' in value) || value['easing'] === undefined) return false;
     if (!('endTime' in value) || value['endTime'] === undefined) return false;
     if (!('kind' in value) || value['kind'] === undefined) return false;
     if (!('layer' in value) || value['layer'] === undefined) return false;
@@ -128,8 +116,7 @@ export function CommandRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromJSON(json['end']),
         'endTime': json['endTime'],
         'kind': CommandRequestKindFromJSON(json['kind']),
@@ -158,8 +145,7 @@ export function CommandRequestToJSONTyped(value?: CommandRequest | null, ignoreD
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': CommandValueToJSON(value['end']),
         'endTime': value['endTime'],
         'kind': CommandRequestKindToJSON(value['kind']),

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import {
-  Easing,
+  OsbEasing,
   EffectGenerator,
   OsbOrigin,
   client,
@@ -18,10 +18,10 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
       async generate() {
         const foreground = await this.getLayer('Foreground');
         const group = await foreground.createGroup();
-        await group.move(Easing.None, 0, 1000, { x: 0, y: 0 }, { x: 100, y: 0 });
-        await group.rotate(Easing.None, 0, 1000, 0, Math.PI / 2);
-        await group.scale(Easing.None, 0, 1000, 1, 2);
-        await group.fade(Easing.None, 0, 1000, 1, 0.5);
+        await group.move(OsbEasing.None, 0, 1000, { x: 0, y: 0 }, { x: 100, y: 0 });
+        await group.rotate(OsbEasing.None, 0, 1000, 0, Math.PI / 2);
+        await group.scale(OsbEasing.None, 0, 1000, 1, 2);
+        await group.fade(OsbEasing.None, 0, 1000, 1, 0.5);
         const child = await group.createSprite('sb/dot.png', OsbOrigin.Centre, {
           x: 10,
           y: 0,
@@ -103,7 +103,8 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
       };
     };
     for (const testCase of corpus.easing) {
-      const easing = (Easing as Record<string, Easing>)[testCase.input.easing] ?? Easing.None;
+      const easing =
+        (OsbEasing as Record<string, OsbEasing>)[testCase.input.easing] ?? OsbEasing.None;
       let actual: number | number[];
       switch (testCase.name) {
         case 'amplifyEasing':
@@ -249,7 +250,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         kind: 'fade',
         startTime: 0,
         endTime: 100,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'scalar', value: 0 },
         end: { kind: 'scalar', value: 1 },
       },
@@ -257,7 +258,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         kind: 'fade',
         startTime: 200,
         endTime: 300,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'scalar', value: 1 },
         end: { kind: 'scalar', value: 0 },
       },
@@ -320,7 +321,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         kind: 'fade',
         startTime: 0,
         endTime: 100,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'scalar', value: 0 },
         end: { kind: 'scalar', value: 1 },
       },
@@ -328,7 +329,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         kind: 'fade',
         startTime: 100,
         endTime: 200,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'scalar', value: 1 },
         end: { kind: 'scalar', value: 0 },
       },
@@ -349,8 +350,8 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
 
   it('manipulates easings, timelines and depth anchors', async () => {
     // InQuad at 0.5 is 0.25; amplifying about linear gives 0.5 + (0.25-0.5)*2.
-    expect(await client.helpers.easing.amplify(Easing.InQuad, 0.5, 2)).toBeCloseTo(0, 6);
-    expect((await client.helpers.easing.sample(Easing.OutQuad, 5)).length).toBe(5);
+    expect(await client.helpers.easing.amplify(OsbEasing.InQuad, 0.5, 2)).toBeCloseTo(0, 6);
+    expect((await client.helpers.easing.sample(OsbEasing.OutQuad, 5)).length).toBe(5);
 
     const clip = (start: number): TimelineClipItem => ({
       start,
@@ -380,15 +381,15 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         kind: 'fade',
         startTime: 0,
         endTime: 100,
-        easing: Easing.None,
+        easing: OsbEasing.None,
         start: { kind: 'scalar', value: 0 },
         end: { kind: 'scalar', value: 1 },
       },
     ] as unknown as StoryboardCommand[];
-    const withEasing = await client.helpers.command.setEasing(commands, Easing.InQuad);
-    expect(withEasing[0]?.easing).toBe(Easing.InQuad);
+    const withEasing = await client.helpers.command.setEasing(commands, OsbEasing.InQuad);
+    expect(withEasing[0]?.easing).toBe(OsbEasing.InQuad);
     expect(
-      (await client.helpers.command.applyEasing(commands, 'fade', Easing.InQuad, 4)).length
+      (await client.helpers.command.applyEasing(commands, 'fade', OsbEasing.InQuad, 4)).length
     ).toBeGreaterThan(1);
   });
 });

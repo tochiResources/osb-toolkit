@@ -166,12 +166,10 @@ struct EasingStretchEasingOptions {
 
 /// A named-or-custom easing evaluation request.
 struct EasingValueOptions {
+    /// The easing function or custom cubic-bezier curve.
+    sdk::EasingValue easing = sdk::OsbEasing::None;
     /// The normalized time in `0.0..=1.0`.
     double t = 0.0;
-    /// A named easing (used when `cubicBezier` is absent).
-    std::string easing = "None";
-    /// A CSS-style cubic-bezier easing.
-    std::optional<sdk::CubicBezierEasing> cubic_bezier;
 };
 
 } // namespace osbtk::osb_client

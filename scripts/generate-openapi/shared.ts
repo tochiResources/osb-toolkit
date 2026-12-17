@@ -111,6 +111,7 @@ export function writeSpec(): void {
       'SpriteProjectionGrid',
       'SpriteProjectionAdaptive',
     ],
+    EasingValue: ['EasingValueOsbEasing', 'EasingValueCubicBezier'],
   };
   for (const [parent, titles] of Object.entries(oneOfTitles)) {
     const schema = document.components?.schemas?.[parent];

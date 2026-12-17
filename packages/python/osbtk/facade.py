@@ -20,38 +20,47 @@ def _is_easing_like(value: Any) -> bool:
         return True
     if isinstance(value, (list, tuple)):
         return len(value) == 4
-    return isinstance(value, dict) and "x1" in value or hasattr(value, "x1")
+    if isinstance(value, dict):
+        return "x1" in value or "value" in value
+    return hasattr(value, "x1") or (
+        hasattr(value, "value") and hasattr(value, "to_dict") and not hasattr(value, "x")
+    )
 
 
-def _easing_fields(
-    easing: Any, cubic_bezier: Any = None
-) -> tuple[Any, Any]:
-    """Splits an easing argument into the wire (easing, cubicBezier) pair."""
+def _wire_easing(easing: Any) -> Any:
+    """Normalizes an easing value to its unified wire JSON representation."""
+    if easing is None:
+        return "None"
+    if isinstance(easing, str):
+        return str(easing.value if hasattr(easing, "value") else easing)
     if isinstance(easing, (list, tuple)):
-        cubic_bezier = {
+        if len(easing) != 4:
+            raise ValueError("Cubic-bezier easing needs four control points [x1, y1, x2, y2]")
+        return {
             "x1": easing[0],
             "y1": easing[1],
             "x2": easing[2],
             "y2": easing[3],
+            "intensity": 2,
         }
-        easing = "None"
-    elif hasattr(easing, "to_dict"):
-        cubic_bezier = easing.to_dict()
-        easing = "None"
-    elif isinstance(easing, dict) and "x1" in easing:
-        cubic_bezier = easing
-        easing = "None"
-    if cubic_bezier is not None and not isinstance(cubic_bezier, dict):
-        if hasattr(cubic_bezier, "to_dict"):
-            cubic_bezier = cubic_bezier.to_dict()
-        elif isinstance(cubic_bezier, (list, tuple)) and len(cubic_bezier) == 4:
-            cubic_bezier = {
-                "x1": cubic_bezier[0],
-                "y1": cubic_bezier[1],
-                "x2": cubic_bezier[2],
-                "y2": cubic_bezier[3],
-            }
-    return easing if easing is not None else "None", cubic_bezier
+    if isinstance(easing, dict):
+        if "x1" in easing:
+            return easing
+        if "value" in easing:
+            value = easing["value"]
+            if hasattr(value, "value"):
+                value = value.value
+            return {"value": str(value), "intensity": easing.get("intensity", 1)}
+        return easing
+    if hasattr(easing, "to_dict"):
+        data = easing.to_dict()
+        if isinstance(data, dict) and "value" in data:
+            value = data["value"]
+            if hasattr(value, "value"):
+                value = value.value
+            return {"value": str(value), "intensity": data.get("intensity", 1)}
+        return data
+    return easing
 
 
 def _normalize(args: tuple[Any, ...]) -> tuple[Any, Any, Any, Any, Any]:
@@ -192,9 +201,8 @@ class Group(Layer):
         start: Any = None,
         end: Any = None,
         parameter: str | None = None,
-        cubic_bezier: Any = None,
     ) -> "Group":
-        easing, cubic_bezier = _easing_fields(easing, cubic_bezier)
+        easing = _wire_easing(easing)
         request: dict[str, Any] = {
             "op": "Group.command",
             "layer": self.handle,
@@ -207,8 +215,6 @@ class Group(Layer):
         }
         if parameter is not None:
             request["parameter"] = parameter
-        if cubic_bezier is not None:
-            request["cubicBezier"] = cubic_bezier
         self._bridge(request)
         return self
 
@@ -221,12 +227,9 @@ class Group(Layer):
         start: Any = None,
         end: Any = None,
         parameter: str | None = None,
-        cubic_bezier: Any = None,
     ) -> "Group":
         """Appends a transform command to the group."""
-        return self._add(
-            kind, start_time, end_time, easing, start, end, parameter, cubic_bezier
-        )
+        return self._add(kind, start_time, end_time, easing, start, end, parameter)
 
     def move(self, *args: Any) -> "Group":
         return self._command("move", args)
@@ -242,6 +245,24 @@ class Group(Layer):
 
     def scale_vec(self, *args: Any) -> "Group":
         return self._command("scaleVec", args)
+
+    def scale_x(self, *args: Any) -> "Group":
+        return self._command("scale", args)
+
+    def scale_y(self, *args: Any) -> "Group":
+        return self._command("scale", args)
+
+    def rotate_x(self, *args: Any) -> "Group":
+        return self._command("rotate", args)
+
+    def rotate_y(self, *args: Any) -> "Group":
+        return self._command("rotate", args)
+
+    def anchor_x(self, *args: Any) -> "Group":
+        return self._command("anchor", args)
+
+    def anchor_y(self, *args: Any) -> "Group":
+        return self._command("anchor", args)
 
     def rotate(self, *args: Any) -> "Group":
         return self._command("rotate", args)
@@ -310,6 +331,30 @@ class Group(Layer):
 
     def anchor_at(self, time: float) -> Any:
         return self.state_at(time)["anchor"]
+
+    def position_x_at(self, time: float) -> float:
+        return self.position_at(time)["x"]
+
+    def position_y_at(self, time: float) -> float:
+        return self.position_at(time)["y"]
+
+    def scale_x_at(self, time: float) -> float:
+        return self.scale_at(time)["x"]
+
+    def scale_y_at(self, time: float) -> float:
+        return self.scale_at(time)["y"]
+
+    def rotation_x_at(self, time: float) -> float:
+        return self.rotation_at(time)
+
+    def rotation_y_at(self, time: float) -> float:
+        return self.rotation_at(time)
+
+    def anchor_x_at(self, time: float) -> float:
+        return self.anchor_at(time)["x"]
+
+    def anchor_y_at(self, time: float) -> float:
+        return self.anchor_at(time)["y"]
 
     def commands(self) -> Any:
         return self._bridge({"op": "Group.commands", "layer": self.handle})
@@ -396,6 +441,24 @@ class Sprite:
     def scale_vec(self, *args: Any) -> "Sprite":
         return self._command("scaleVec", args)
 
+    def scale_x(self, *args: Any) -> "Sprite":
+        return self._command("scale", args)
+
+    def scale_y(self, *args: Any) -> "Sprite":
+        return self._command("scale", args)
+
+    def rotate_x(self, *args: Any) -> "Sprite":
+        return self._command("rotate", args)
+
+    def rotate_y(self, *args: Any) -> "Sprite":
+        return self._command("rotate", args)
+
+    def anchor_x(self, *args: Any) -> "Sprite":
+        return self._command("anchor", args)
+
+    def anchor_y(self, *args: Any) -> "Sprite":
+        return self._command("anchor", args)
+
     def rotate(self, *args: Any) -> "Sprite":
         return self._command("rotate", args)
 
@@ -424,9 +487,8 @@ class Sprite:
         start: float = 1.0,
         end: float = 1.0,
         easing: Any = "None",
-        cubic_bezier: Any = None,
     ) -> "Sprite":
-        return self._add("parameter", start_time, end_time, easing, start, end, parameter, cubic_bezier)
+        return self._add("parameter", start_time, end_time, easing, start, end, parameter)
 
     def flip_h(self, start_time: float, end_time: float) -> "Sprite":
         return self.parameter("FlipHorizontal", start_time, end_time)
@@ -505,6 +567,30 @@ class Sprite:
         """``AnchorAt``: the sampled origin offset."""
         return self.state_at(time)["anchor"]
 
+    def position_x_at(self, time: float) -> float:
+        return self.position_at(time)["x"]
+
+    def position_y_at(self, time: float) -> float:
+        return self.position_at(time)["y"]
+
+    def scale_x_at(self, time: float) -> float:
+        return self.scale_at(time)["x"]
+
+    def scale_y_at(self, time: float) -> float:
+        return self.scale_at(time)["y"]
+
+    def rotation_x_at(self, time: float) -> float:
+        return self.rotation_at(time)
+
+    def rotation_y_at(self, time: float) -> float:
+        return self.rotation_at(time)
+
+    def anchor_x_at(self, time: float) -> float:
+        return self.anchor_at(time)["x"]
+
+    def anchor_y_at(self, time: float) -> float:
+        return self.anchor_at(time)["y"]
+
     def _command(self, kind: str, args: tuple[Any, ...]) -> "Sprite":
         start_time, end_time, easing, start, end = _normalize(args)
         return self._add(kind, start_time, end_time, easing, start, end)
@@ -518,9 +604,8 @@ class Sprite:
         start: Any,
         end: Any,
         parameter: str | None = None,
-        cubic_bezier: Any = None,
     ) -> "Sprite":
-        easing, cubic_bezier = _easing_fields(easing, cubic_bezier)
+        easing = _wire_easing(easing)
         request: dict[str, Any] = {
             "op": "Sprite.command",
             "kind": kind,
@@ -534,7 +619,5 @@ class Sprite:
         }
         if parameter is not None:
             request["parameter"] = parameter
-        if cubic_bezier is not None:
-            request["cubicBezier"] = cubic_bezier
         self._bridge(request)
         return self

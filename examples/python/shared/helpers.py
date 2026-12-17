@@ -54,7 +54,7 @@ Sprite,Foreground,Centre,"sb/dot.png",320,240
 
 RGB = {"r": 1, "g": 0.5, "b": 0.25, "a": 1}
 
-IDENTITY = Matrix4(m=[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
+IDENTITY = Matrix4.identity()
 
 CAMERA_CONTEXT = ProjectionContext(
     wvp=IDENTITY,
@@ -71,9 +71,9 @@ CAMERA_CONTEXT = ProjectionContext(
         dof_range=0,
         dof_max_blur=0,
     ),
-    sprite_scale=Vector2(x=1, y=1),
-    world_scale=Vector3(x=1, y=1, z=1),
-    rotation_xyz=Vector3(x=0, y=0, z=0),
+    sprite_scale=Vector2.One,
+    world_scale=Vector3.One,
+    rotation_xyz=Vector3.Zero,
     w=1,
 )
 

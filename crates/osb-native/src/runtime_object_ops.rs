@@ -514,6 +514,11 @@ fn node3d_state(node: &Node3d, time: f64) -> Value {
         json!({ "x": rotation_x, "y": rotation_y, "z": rotation_z }),
     );
     object.insert("zDepth".into(), json!(depth));
+    let orientation = keyframe_orientation_at(&node.orientation, time, [0.0, 0.0, 0.0, 1.0]);
+    object.insert(
+        "orientation".into(),
+        json!({ "x": orientation[0], "y": orientation[1], "z": orientation[2], "w": orientation[3] }),
+    );
     object.insert("origin".into(), json!(node.origin));
     object.insert("dimensions".into(), json!({ "x": 1.0, "y": 1.0, "z": 1.0 }));
     object.insert(
@@ -881,6 +886,17 @@ fn vector3_result(value: [f64; 3]) -> String {
     })
 }
 
+fn vector4_result(value: [f64; 4]) -> String {
+    to_json(&osb_api::Vector4Result {
+        value: osb_api::Vector4 {
+            x: value[0],
+            y: value[1],
+            z: value[2],
+            w: value[3],
+        },
+    })
+}
+
 fn scalar_result(value: f64) -> String {
     to_json(&osb_api::ScalarResult { value })
 }
@@ -940,6 +956,13 @@ fn at_operation(op: &str, value: &Value) -> Option<String> {
         };
         let time = value.get("time").and_then(Value::as_f64).unwrap_or(0.0);
         let state = node3d_state(&node, time);
+        let axis_scalar = |field: &str, axis: &str| -> String {
+            scalar_result(state[field][axis].as_f64().unwrap_or(if field == "scale" {
+                1.0
+            } else {
+                0.0
+            }))
+        };
         let result = match name {
             "positionAt" => vector3_result(vector3_field(&state, "position")),
             "scaleAt" => vector3_result(vector3_field(&state, "scale")),
@@ -947,15 +970,32 @@ fn at_operation(op: &str, value: &Value) -> Option<String> {
             "worldPositionAt" => vector3_result(vector3_field(&state, "worldPosition")),
             "worldScaleAt" => vector3_result(vector3_field(&state, "worldScale")),
             "worldAnchorAt" => vector3_result([0.0, 0.0, 0.0]),
+            "positionXAt" => axis_scalar("position", "x"),
+            "positionYAt" => axis_scalar("position", "y"),
+            "positionZAt" => axis_scalar("position", "z"),
+            "scaleXAt" => axis_scalar("scale", "x"),
+            "scaleYAt" => axis_scalar("scale", "y"),
+            "scaleZAt" => axis_scalar("scale", "z"),
+            "anchorXAt" => axis_scalar("anchor", "x"),
+            "anchorYAt" => axis_scalar("anchor", "y"),
+            "anchorZAt" => axis_scalar("anchor", "z"),
             "dimensionsAt" | "worldDimensionsAt" => {
                 vector3_result(vector3_field(&state, "dimensions"))
             }
-            "rotationAt" | "rotationXAt" => {
-                scalar_result(state["rotation"]["x"].as_f64().unwrap_or(0.0))
+            "rotationAt" => vector3_result(vector3_field(&state, "rotation")),
+            "rotationXAt" => axis_scalar("rotation", "x"),
+            "rotationYAt" => axis_scalar("rotation", "y"),
+            "rotationZAt" => axis_scalar("rotation", "z"),
+            "worldRotationAt" => vector3_result(vector3_field(&state, "worldRotation")),
+            "orientationAt" => {
+                let orientation = &state["orientation"];
+                vector4_result([
+                    orientation["x"].as_f64().unwrap_or(0.0),
+                    orientation["y"].as_f64().unwrap_or(0.0),
+                    orientation["z"].as_f64().unwrap_or(0.0),
+                    orientation["w"].as_f64().unwrap_or(1.0),
+                ])
             }
-            "rotationYAt" => scalar_result(state["rotation"]["y"].as_f64().unwrap_or(0.0)),
-            "rotationZAt" => scalar_result(state["rotation"]["z"].as_f64().unwrap_or(0.0)),
-            "worldRotationAt" => scalar_result(state["worldRotation"]["x"].as_f64().unwrap_or(0.0)),
             "opacityAt" | "worldOpacityAt" => scalar_result(
                 state[if name == "opacityAt" {
                     "opacity"
@@ -1045,6 +1085,9 @@ fn at_operation(op: &str, value: &Value) -> Option<String> {
     };
     let time = value.get("time").and_then(Value::as_f64).unwrap_or(0.0);
     let state = node2d_state(&node, time);
+    let axis2_scalar = |field: &str, axis: &str| -> String {
+        scalar_result(state[field][axis].as_f64().unwrap_or(0.0))
+    };
     let result = match name {
         "positionAt" | "scaleAt" | "anchorAt" | "worldPositionAt" | "worldScaleAt"
         | "worldAnchorAt" => {
@@ -1059,8 +1102,20 @@ fn at_operation(op: &str, value: &Value) -> Option<String> {
                 vector["y"].as_f64().unwrap_or(0.0),
             ])
         }
+        "positionXAt" => axis2_scalar("position", "x"),
+        "positionYAt" => axis2_scalar("position", "y"),
+        "scaleXAt" => axis2_scalar("scale", "x"),
+        "scaleYAt" => axis2_scalar("scale", "y"),
+        "anchorXAt" => axis2_scalar("anchor", "x"),
+        "anchorYAt" => axis2_scalar("anchor", "y"),
         "rotationAt" | "worldRotationAt" => {
             scalar_result(state["rotation"].as_f64().unwrap_or(0.0))
+        }
+        "rotationXAt" | "rotationYAt" => scalar_result(state["rotation"].as_f64().unwrap_or(0.0)),
+        "orientationAt" => {
+            let rotation = state["rotation"].as_f64().unwrap_or(0.0);
+            let quaternion = osb_api::Quaternion::from_euler_angles(0.0, 0.0, rotation);
+            vector4_result([quaternion.x, quaternion.y, quaternion.z, quaternion.w])
         }
         "opacityAt" | "worldOpacityAt" => scalar_result(state["opacity"].as_f64().unwrap_or(1.0)),
         "thicknessAt" => scalar_result(state["thickness"].as_f64().unwrap_or(0.0)),
@@ -1398,7 +1453,7 @@ fn camera_at(tag: &str, name: &str, value: &Value) -> String {
         }
         "rotationAt" => {
             if is3d {
-                scalar_result(state["rotation"]["x"].as_f64().unwrap_or(0.0))
+                vector3_result(vector3_field(&state, "rotation"))
             } else {
                 scalar_result(state["rotation"].as_f64().unwrap_or(0.0))
             }
@@ -1437,7 +1492,7 @@ fn camera_at(tag: &str, name: &str, value: &Value) -> String {
         "zoomAt" => vector2_result([1.0, 1.0]),
         "worldRotationAt" => {
             if is3d {
-                scalar_result(state["worldRotation"]["x"].as_f64().unwrap_or(0.0))
+                vector3_result(vector3_field(&state, "worldRotation"))
             } else {
                 scalar_result(state["worldRotation"].as_f64().unwrap_or(0.0))
             }
@@ -2142,6 +2197,7 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
             "move" | "moveX" | "moveY" | "scale" | "scaleVec" | "rotate" | "anchor" | "parameter"
             | "additive" | "flipH" | "flipV",
         )
+        | ("Node2d", "scaleX" | "scaleY" | "rotateX" | "rotateY" | "anchorX" | "anchorY")
         | (
             "Node3d",
             "moveZ" | "scaleX" | "scaleY" | "scaleZ" | "rotateX" | "rotateY" | "rotateZ"
@@ -2246,6 +2302,7 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
                     vector3_result([0.0, 0.0, 0.0])
                 }
             }
+            "rotationAt" | "worldRotationAt" if tag == "Scene3d" => vector3_result([0.0, 0.0, 0.0]),
             "colorAt" | "worldColorAt" => color_result([1.0, 1.0, 1.0, 1.0]),
             _ => scalar_result(0.0),
         }),

@@ -22,17 +22,9 @@ pub struct Object2dColorRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub color: Option<Option<Box<models::Color4>>>,
-    /// An optional cubic-bezier easing.
-    #[serde(
-        rename = "cubicBezier",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
     /// The easing function.
     #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
-    pub easing: Option<models::Easing>,
+    pub easing: Option<Box<models::EasingValue>>,
     /// The color at the end.
     #[serde(
         rename = "end",
@@ -70,7 +62,6 @@ impl Object2dColorRequest {
     pub fn new() -> Object2dColorRequest {
         Object2dColorRequest {
             color: None,
-            cubic_bezier: None,
             easing: None,
             end: None,
             end_time: None,

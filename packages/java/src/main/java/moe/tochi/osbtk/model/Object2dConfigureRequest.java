@@ -20,18 +20,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import moe.tochi.osbtk.model.Channel2d;
-import moe.tochi.osbtk.model.Color4;
-import moe.tochi.osbtk.model.MeshFace;
 import moe.tochi.osbtk.model.Object2d;
 import moe.tochi.osbtk.model.OsbLayer;
-import moe.tochi.osbtk.model.OsbOrigin;
-import moe.tochi.osbtk.model.Vector2;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -63,26 +54,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Object2dConfigureRequest {
-  public static final String SERIALIZED_NAME_ADDITIVE = "additive";
-  @SerializedName(SERIALIZED_NAME_ADDITIVE)
-  @javax.annotation.Nullable
-  private Boolean additive;
-
-  public static final String SERIALIZED_NAME_ANCHOR = "anchor";
-  @SerializedName(SERIALIZED_NAME_ANCHOR)
-  @javax.annotation.Nullable
-  private Vector2 anchor;
-
-  public static final String SERIALIZED_NAME_BITMAP_SIZE = "bitmapSize";
-  @SerializedName(SERIALIZED_NAME_BITMAP_SIZE)
-  @javax.annotation.Nullable
-  private List<Double> bitmapSize;
-
-  public static final String SERIALIZED_NAME_COLOR = "color";
-  @SerializedName(SERIALIZED_NAME_COLOR)
-  @javax.annotation.Nullable
-  private Color4 color;
-
   public static final String SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD = "commandSplitThreshold";
   @SerializedName(SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD)
   @javax.annotation.Nullable
@@ -98,30 +69,10 @@ public class Object2dConfigureRequest {
   @javax.annotation.Nullable
   private Integer dofLevel;
 
-  public static final String SERIALIZED_NAME_END = "end";
-  @SerializedName(SERIALIZED_NAME_END)
-  @javax.annotation.Nullable
-  private Channel2d end;
-
   public static final String SERIALIZED_NAME_EXCLUDE = "exclude";
   @SerializedName(SERIALIZED_NAME_EXCLUDE)
   @javax.annotation.Nullable
   private Boolean exclude;
-
-  public static final String SERIALIZED_NAME_FACES = "faces";
-  @SerializedName(SERIALIZED_NAME_FACES)
-  @javax.annotation.Nullable
-  private List<MeshFace> faces = new ArrayList<>();
-
-  public static final String SERIALIZED_NAME_FLIP_H = "flipH";
-  @SerializedName(SERIALIZED_NAME_FLIP_H)
-  @javax.annotation.Nullable
-  private Boolean flipH;
-
-  public static final String SERIALIZED_NAME_FLIP_V = "flipV";
-  @SerializedName(SERIALIZED_NAME_FLIP_V)
-  @javax.annotation.Nullable
-  private Boolean flipV;
 
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
@@ -138,11 +89,6 @@ public class Object2dConfigureRequest {
   @javax.annotation.Nullable
   private Integer lodLevel;
 
-  public static final String SERIALIZED_NAME_MATERIALS = "materials";
-  @SerializedName(SERIALIZED_NAME_MATERIALS)
-  @javax.annotation.Nullable
-  private Map<String, String> materials = new HashMap<>();
-
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
@@ -153,142 +99,8 @@ public class Object2dConfigureRequest {
   @javax.annotation.Nullable
   private Object2d _object;
 
-  public static final String SERIALIZED_NAME_OPACITY = "opacity";
-  @SerializedName(SERIALIZED_NAME_OPACITY)
-  @javax.annotation.Nullable
-  private Double opacity;
-
-  public static final String SERIALIZED_NAME_ORIGIN = "origin";
-  @SerializedName(SERIALIZED_NAME_ORIGIN)
-  @javax.annotation.Nullable
-  private OsbOrigin origin;
-
-  public static final String SERIALIZED_NAME_POINTS = "points";
-  @SerializedName(SERIALIZED_NAME_POINTS)
-  @javax.annotation.Nullable
-  private List<Channel2d> points = new ArrayList<>();
-
-  public static final String SERIALIZED_NAME_POSITION = "position";
-  @SerializedName(SERIALIZED_NAME_POSITION)
-  @javax.annotation.Nullable
-  private Vector2 position;
-
-  public static final String SERIALIZED_NAME_ROTATION = "rotation";
-  @SerializedName(SERIALIZED_NAME_ROTATION)
-  @javax.annotation.Nullable
-  private Double rotation;
-
-  public static final String SERIALIZED_NAME_SCALE = "scale";
-  @SerializedName(SERIALIZED_NAME_SCALE)
-  @javax.annotation.Nullable
-  private Vector2 scale;
-
-  public static final String SERIALIZED_NAME_START = "start";
-  @SerializedName(SERIALIZED_NAME_START)
-  @javax.annotation.Nullable
-  private Channel2d start;
-
-  public static final String SERIALIZED_NAME_TEXTURE_PATH = "texturePath";
-  @SerializedName(SERIALIZED_NAME_TEXTURE_PATH)
-  @javax.annotation.Nullable
-  private String texturePath;
-
-  public static final String SERIALIZED_NAME_THICKNESS = "thickness";
-  @SerializedName(SERIALIZED_NAME_THICKNESS)
-  @javax.annotation.Nullable
-  private Channel2d thickness;
-
-  public static final String SERIALIZED_NAME_VERTICES = "vertices";
-  @SerializedName(SERIALIZED_NAME_VERTICES)
-  @javax.annotation.Nullable
-  private List<Vector2> vertices = new ArrayList<>();
-
   public Object2dConfigureRequest() {
   }
-
-  public Object2dConfigureRequest additive(@javax.annotation.Nullable Boolean additive) {
-    this.additive = additive;
-    return this;
-  }
-
-  /**
-   * Whether the sprite starts additive.
-   * @return additive
-   */
-  @javax.annotation.Nullable
-  public Boolean getAdditive() {
-    return additive;
-  }
-
-  public void setAdditive(@javax.annotation.Nullable Boolean additive) {
-    this.additive = additive;
-  }
-
-
-  public Object2dConfigureRequest anchor(@javax.annotation.Nullable Vector2 anchor) {
-    this.anchor = anchor;
-    return this;
-  }
-
-  /**
-   * The initial anchor offset.
-   * @return anchor
-   */
-  @javax.annotation.Nullable
-  public Vector2 getAnchor() {
-    return anchor;
-  }
-
-  public void setAnchor(@javax.annotation.Nullable Vector2 anchor) {
-    this.anchor = anchor;
-  }
-
-
-  public Object2dConfigureRequest bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
-    this.bitmapSize = bitmapSize;
-    return this;
-  }
-
-  public Object2dConfigureRequest addBitmapSizeItem(Double bitmapSizeItem) {
-    if (this.bitmapSize == null) {
-      this.bitmapSize = new ArrayList<>();
-    }
-    this.bitmapSize.add(bitmapSizeItem);
-    return this;
-  }
-
-  /**
-   * The texture size used for scale conversion.
-   * @return bitmapSize
-   */
-  @javax.annotation.Nullable
-  public List<Double> getBitmapSize() {
-    return bitmapSize;
-  }
-
-  public void setBitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
-    this.bitmapSize = bitmapSize;
-  }
-
-
-  public Object2dConfigureRequest color(@javax.annotation.Nullable Color4 color) {
-    this.color = color;
-    return this;
-  }
-
-  /**
-   * The initial tint color.
-   * @return color
-   */
-  @javax.annotation.Nullable
-  public Color4 getColor() {
-    return color;
-  }
-
-  public void setColor(@javax.annotation.Nullable Color4 color) {
-    this.color = color;
-  }
-
 
   public Object2dConfigureRequest commandSplitThreshold(@javax.annotation.Nullable Double commandSplitThreshold) {
     this.commandSplitThreshold = commandSplitThreshold;
@@ -348,25 +160,6 @@ public class Object2dConfigureRequest {
   }
 
 
-  public Object2dConfigureRequest end(@javax.annotation.Nullable Channel2d end) {
-    this.end = end;
-    return this;
-  }
-
-  /**
-   * The line end channel.
-   * @return end
-   */
-  @javax.annotation.Nullable
-  public Channel2d getEnd() {
-    return end;
-  }
-
-  public void setEnd(@javax.annotation.Nullable Channel2d end) {
-    this.end = end;
-  }
-
-
   public Object2dConfigureRequest exclude(@javax.annotation.Nullable Boolean exclude) {
     this.exclude = exclude;
     return this;
@@ -383,71 +176,6 @@ public class Object2dConfigureRequest {
 
   public void setExclude(@javax.annotation.Nullable Boolean exclude) {
     this.exclude = exclude;
-  }
-
-
-  public Object2dConfigureRequest faces(@javax.annotation.Nullable List<MeshFace> faces) {
-    this.faces = faces;
-    return this;
-  }
-
-  public Object2dConfigureRequest addFacesItem(MeshFace facesItem) {
-    if (this.faces == null) {
-      this.faces = new ArrayList<>();
-    }
-    this.faces.add(facesItem);
-    return this;
-  }
-
-  /**
-   * The mesh faces.
-   * @return faces
-   */
-  @javax.annotation.Nullable
-  public List<MeshFace> getFaces() {
-    return faces;
-  }
-
-  public void setFaces(@javax.annotation.Nullable List<MeshFace> faces) {
-    this.faces = faces;
-  }
-
-
-  public Object2dConfigureRequest flipH(@javax.annotation.Nullable Boolean flipH) {
-    this.flipH = flipH;
-    return this;
-  }
-
-  /**
-   * Whether the object starts horizontally flipped.
-   * @return flipH
-   */
-  @javax.annotation.Nullable
-  public Boolean getFlipH() {
-    return flipH;
-  }
-
-  public void setFlipH(@javax.annotation.Nullable Boolean flipH) {
-    this.flipH = flipH;
-  }
-
-
-  public Object2dConfigureRequest flipV(@javax.annotation.Nullable Boolean flipV) {
-    this.flipV = flipV;
-    return this;
-  }
-
-  /**
-   * Whether the object starts vertically flipped.
-   * @return flipV
-   */
-  @javax.annotation.Nullable
-  public Boolean getFlipV() {
-    return flipV;
-  }
-
-  public void setFlipV(@javax.annotation.Nullable Boolean flipV) {
-    this.flipV = flipV;
   }
 
 
@@ -509,33 +237,6 @@ public class Object2dConfigureRequest {
   }
 
 
-  public Object2dConfigureRequest materials(@javax.annotation.Nullable Map<String, String> materials) {
-    this.materials = materials;
-    return this;
-  }
-
-  public Object2dConfigureRequest putMaterialsItem(String key, String materialsItem) {
-    if (this.materials == null) {
-      this.materials = new HashMap<>();
-    }
-    this.materials.put(key, materialsItem);
-    return this;
-  }
-
-  /**
-   * Material name to sprite path.
-   * @return materials
-   */
-  @javax.annotation.Nullable
-  public Map<String, String> getMaterials() {
-    return materials;
-  }
-
-  public void setMaterials(@javax.annotation.Nullable Map<String, String> materials) {
-    this.materials = materials;
-  }
-
-
   public Object2dConfigureRequest name(@javax.annotation.Nullable String name) {
     this.name = name;
     return this;
@@ -574,212 +275,6 @@ public class Object2dConfigureRequest {
   }
 
 
-  public Object2dConfigureRequest opacity(@javax.annotation.Nullable Double opacity) {
-    this.opacity = opacity;
-    return this;
-  }
-
-  /**
-   * The initial opacity in &#x60;0..&#x3D;1&#x60;.
-   * @return opacity
-   */
-  @javax.annotation.Nullable
-  public Double getOpacity() {
-    return opacity;
-  }
-
-  public void setOpacity(@javax.annotation.Nullable Double opacity) {
-    this.opacity = opacity;
-  }
-
-
-  public Object2dConfigureRequest origin(@javax.annotation.Nullable OsbOrigin origin) {
-    this.origin = origin;
-    return this;
-  }
-
-  /**
-   * The sprite anchor origin.
-   * @return origin
-   */
-  @javax.annotation.Nullable
-  public OsbOrigin getOrigin() {
-    return origin;
-  }
-
-  public void setOrigin(@javax.annotation.Nullable OsbOrigin origin) {
-    this.origin = origin;
-  }
-
-
-  public Object2dConfigureRequest points(@javax.annotation.Nullable List<Channel2d> points) {
-    this.points = points;
-    return this;
-  }
-
-  public Object2dConfigureRequest addPointsItem(Channel2d pointsItem) {
-    if (this.points == null) {
-      this.points = new ArrayList<>();
-    }
-    this.points.add(pointsItem);
-    return this;
-  }
-
-  /**
-   * The triangle point channels.
-   * @return points
-   */
-  @javax.annotation.Nullable
-  public List<Channel2d> getPoints() {
-    return points;
-  }
-
-  public void setPoints(@javax.annotation.Nullable List<Channel2d> points) {
-    this.points = points;
-  }
-
-
-  public Object2dConfigureRequest position(@javax.annotation.Nullable Vector2 position) {
-    this.position = position;
-    return this;
-  }
-
-  /**
-   * The initial position.
-   * @return position
-   */
-  @javax.annotation.Nullable
-  public Vector2 getPosition() {
-    return position;
-  }
-
-  public void setPosition(@javax.annotation.Nullable Vector2 position) {
-    this.position = position;
-  }
-
-
-  public Object2dConfigureRequest rotation(@javax.annotation.Nullable Double rotation) {
-    this.rotation = rotation;
-    return this;
-  }
-
-  /**
-   * The initial rotation in radians.
-   * @return rotation
-   */
-  @javax.annotation.Nullable
-  public Double getRotation() {
-    return rotation;
-  }
-
-  public void setRotation(@javax.annotation.Nullable Double rotation) {
-    this.rotation = rotation;
-  }
-
-
-  public Object2dConfigureRequest scale(@javax.annotation.Nullable Vector2 scale) {
-    this.scale = scale;
-    return this;
-  }
-
-  /**
-   * The initial scale.
-   * @return scale
-   */
-  @javax.annotation.Nullable
-  public Vector2 getScale() {
-    return scale;
-  }
-
-  public void setScale(@javax.annotation.Nullable Vector2 scale) {
-    this.scale = scale;
-  }
-
-
-  public Object2dConfigureRequest start(@javax.annotation.Nullable Channel2d start) {
-    this.start = start;
-    return this;
-  }
-
-  /**
-   * The line start channel.
-   * @return start
-   */
-  @javax.annotation.Nullable
-  public Channel2d getStart() {
-    return start;
-  }
-
-  public void setStart(@javax.annotation.Nullable Channel2d start) {
-    this.start = start;
-  }
-
-
-  public Object2dConfigureRequest texturePath(@javax.annotation.Nullable String texturePath) {
-    this.texturePath = texturePath;
-    return this;
-  }
-
-  /**
-   * The texture path.
-   * @return texturePath
-   */
-  @javax.annotation.Nullable
-  public String getTexturePath() {
-    return texturePath;
-  }
-
-  public void setTexturePath(@javax.annotation.Nullable String texturePath) {
-    this.texturePath = texturePath;
-  }
-
-
-  public Object2dConfigureRequest thickness(@javax.annotation.Nullable Channel2d thickness) {
-    this.thickness = thickness;
-    return this;
-  }
-
-  /**
-   * The line thickness channel.
-   * @return thickness
-   */
-  @javax.annotation.Nullable
-  public Channel2d getThickness() {
-    return thickness;
-  }
-
-  public void setThickness(@javax.annotation.Nullable Channel2d thickness) {
-    this.thickness = thickness;
-  }
-
-
-  public Object2dConfigureRequest vertices(@javax.annotation.Nullable List<Vector2> vertices) {
-    this.vertices = vertices;
-    return this;
-  }
-
-  public Object2dConfigureRequest addVerticesItem(Vector2 verticesItem) {
-    if (this.vertices == null) {
-      this.vertices = new ArrayList<>();
-    }
-    this.vertices.add(verticesItem);
-    return this;
-  }
-
-  /**
-   * The mesh vertices.
-   * @return vertices
-   */
-  @javax.annotation.Nullable
-  public List<Vector2> getVertices() {
-    return vertices;
-  }
-
-  public void setVertices(@javax.annotation.Nullable List<Vector2> vertices) {
-    this.vertices = vertices;
-  }
-
-
 
   @Override
   public boolean equals(Object o) {
@@ -790,34 +285,15 @@ public class Object2dConfigureRequest {
       return false;
     }
     Object2dConfigureRequest object2dConfigureRequest = (Object2dConfigureRequest) o;
-    return Objects.equals(this.additive, object2dConfigureRequest.additive) &&
-        Objects.equals(this.anchor, object2dConfigureRequest.anchor) &&
-        Objects.equals(this.bitmapSize, object2dConfigureRequest.bitmapSize) &&
-        Objects.equals(this.color, object2dConfigureRequest.color) &&
-        Objects.equals(this.commandSplitThreshold, object2dConfigureRequest.commandSplitThreshold) &&
+    return Objects.equals(this.commandSplitThreshold, object2dConfigureRequest.commandSplitThreshold) &&
         Objects.equals(this.dofDisabled, object2dConfigureRequest.dofDisabled) &&
         Objects.equals(this.dofLevel, object2dConfigureRequest.dofLevel) &&
-        Objects.equals(this.end, object2dConfigureRequest.end) &&
         Objects.equals(this.exclude, object2dConfigureRequest.exclude) &&
-        Objects.equals(this.faces, object2dConfigureRequest.faces) &&
-        Objects.equals(this.flipH, object2dConfigureRequest.flipH) &&
-        Objects.equals(this.flipV, object2dConfigureRequest.flipV) &&
         Objects.equals(this.layer, object2dConfigureRequest.layer) &&
         Objects.equals(this.lodDisabled, object2dConfigureRequest.lodDisabled) &&
         Objects.equals(this.lodLevel, object2dConfigureRequest.lodLevel) &&
-        Objects.equals(this.materials, object2dConfigureRequest.materials) &&
         Objects.equals(this.name, object2dConfigureRequest.name) &&
-        Objects.equals(this._object, object2dConfigureRequest._object) &&
-        Objects.equals(this.opacity, object2dConfigureRequest.opacity) &&
-        Objects.equals(this.origin, object2dConfigureRequest.origin) &&
-        Objects.equals(this.points, object2dConfigureRequest.points) &&
-        Objects.equals(this.position, object2dConfigureRequest.position) &&
-        Objects.equals(this.rotation, object2dConfigureRequest.rotation) &&
-        Objects.equals(this.scale, object2dConfigureRequest.scale) &&
-        Objects.equals(this.start, object2dConfigureRequest.start) &&
-        Objects.equals(this.texturePath, object2dConfigureRequest.texturePath) &&
-        Objects.equals(this.thickness, object2dConfigureRequest.thickness) &&
-        Objects.equals(this.vertices, object2dConfigureRequest.vertices);
+        Objects.equals(this._object, object2dConfigureRequest._object);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -826,7 +302,7 @@ public class Object2dConfigureRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, anchor, bitmapSize, color, commandSplitThreshold, dofDisabled, dofLevel, end, exclude, faces, flipH, flipV, layer, lodDisabled, lodLevel, materials, name, _object, opacity, origin, points, position, rotation, scale, start, texturePath, thickness, vertices);
+    return Objects.hash(commandSplitThreshold, dofDisabled, dofLevel, exclude, layer, lodDisabled, lodLevel, name, _object);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -840,34 +316,15 @@ public class Object2dConfigureRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Object2dConfigureRequest {\n");
-    sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
-    sb.append("    anchor: ").append(toIndentedString(anchor)).append("\n");
-    sb.append("    bitmapSize: ").append(toIndentedString(bitmapSize)).append("\n");
-    sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    commandSplitThreshold: ").append(toIndentedString(commandSplitThreshold)).append("\n");
     sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
     sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
-    sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
-    sb.append("    faces: ").append(toIndentedString(faces)).append("\n");
-    sb.append("    flipH: ").append(toIndentedString(flipH)).append("\n");
-    sb.append("    flipV: ").append(toIndentedString(flipV)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
     sb.append("    lodLevel: ").append(toIndentedString(lodLevel)).append("\n");
-    sb.append("    materials: ").append(toIndentedString(materials)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    _object: ").append(toIndentedString(_object)).append("\n");
-    sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
-    sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
-    sb.append("    points: ").append(toIndentedString(points)).append("\n");
-    sb.append("    position: ").append(toIndentedString(position)).append("\n");
-    sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
-    sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
-    sb.append("    start: ").append(toIndentedString(start)).append("\n");
-    sb.append("    texturePath: ").append(toIndentedString(texturePath)).append("\n");
-    sb.append("    thickness: ").append(toIndentedString(thickness)).append("\n");
-    sb.append("    vertices: ").append(toIndentedString(vertices)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -886,7 +343,7 @@ public class Object2dConfigureRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "bitmapSize", "color", "commandSplitThreshold", "dofDisabled", "dofLevel", "end", "exclude", "faces", "flipH", "flipV", "layer", "lodDisabled", "lodLevel", "materials", "name", "object", "opacity", "origin", "points", "position", "rotation", "scale", "start", "texturePath", "thickness", "vertices"));
+    openapiFields = new HashSet<String>(Arrays.asList("commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "layer", "lodDisabled", "lodLevel", "name", "object"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -913,36 +370,6 @@ public class Object2dConfigureRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `anchor`
-      if (jsonObj.get("anchor") != null && !jsonObj.get("anchor").isJsonNull()) {
-        Vector2.validateJsonElement(jsonObj.get("anchor"));
-      }
-      // ensure the optional json data is an array if present
-      if (jsonObj.get("bitmapSize") != null && !jsonObj.get("bitmapSize").isJsonNull() && !jsonObj.get("bitmapSize").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bitmapSize` to be an array in the JSON string but got `%s`", jsonObj.get("bitmapSize").toString()));
-      }
-      // validate the optional field `color`
-      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
-        Color4.validateJsonElement(jsonObj.get("color"));
-      }
-      // validate the optional field `end`
-      if (jsonObj.get("end") != null && !jsonObj.get("end").isJsonNull()) {
-        Channel2d.validateJsonElement(jsonObj.get("end"));
-      }
-      if (jsonObj.get("faces") != null && !jsonObj.get("faces").isJsonNull()) {
-        JsonArray jsonArrayfaces = jsonObj.getAsJsonArray("faces");
-        if (jsonArrayfaces != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("faces").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `faces` to be an array in the JSON string but got `%s`", jsonObj.get("faces").toString()));
-          }
-
-          // validate the optional field `faces` (array)
-          for (int i = 0; i < jsonArrayfaces.size(); i++) {
-            MeshFace.validateJsonElement(jsonArrayfaces.get(i));
-          };
-        }
-      }
       // validate the optional field `layer`
       if (jsonObj.get("layer") != null && !jsonObj.get("layer").isJsonNull()) {
         OsbLayer.validateJsonElement(jsonObj.get("layer"));
@@ -953,57 +380,6 @@ public class Object2dConfigureRequest {
       // validate the optional field `object`
       if (jsonObj.get("object") != null && !jsonObj.get("object").isJsonNull()) {
         Object2d.validateJsonElement(jsonObj.get("object"));
-      }
-      // validate the optional field `origin`
-      if (jsonObj.get("origin") != null && !jsonObj.get("origin").isJsonNull()) {
-        OsbOrigin.validateJsonElement(jsonObj.get("origin"));
-      }
-      if (jsonObj.get("points") != null && !jsonObj.get("points").isJsonNull()) {
-        JsonArray jsonArraypoints = jsonObj.getAsJsonArray("points");
-        if (jsonArraypoints != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("points").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `points` to be an array in the JSON string but got `%s`", jsonObj.get("points").toString()));
-          }
-
-          // validate the optional field `points` (array)
-          for (int i = 0; i < jsonArraypoints.size(); i++) {
-            Channel2d.validateJsonElement(jsonArraypoints.get(i));
-          };
-        }
-      }
-      // validate the optional field `position`
-      if (jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) {
-        Vector2.validateJsonElement(jsonObj.get("position"));
-      }
-      // validate the optional field `scale`
-      if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {
-        Vector2.validateJsonElement(jsonObj.get("scale"));
-      }
-      // validate the optional field `start`
-      if (jsonObj.get("start") != null && !jsonObj.get("start").isJsonNull()) {
-        Channel2d.validateJsonElement(jsonObj.get("start"));
-      }
-      if ((jsonObj.get("texturePath") != null && !jsonObj.get("texturePath").isJsonNull()) && !jsonObj.get("texturePath").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `texturePath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("texturePath").toString()));
-      }
-      // validate the optional field `thickness`
-      if (jsonObj.get("thickness") != null && !jsonObj.get("thickness").isJsonNull()) {
-        Channel2d.validateJsonElement(jsonObj.get("thickness"));
-      }
-      if (jsonObj.get("vertices") != null && !jsonObj.get("vertices").isJsonNull()) {
-        JsonArray jsonArrayvertices = jsonObj.getAsJsonArray("vertices");
-        if (jsonArrayvertices != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("vertices").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `vertices` to be an array in the JSON string but got `%s`", jsonObj.get("vertices").toString()));
-          }
-
-          // validate the optional field `vertices` (array)
-          for (int i = 0; i < jsonArrayvertices.size(); i++) {
-            Vector2.validateJsonElement(jsonArrayvertices.get(i));
-          };
-        }
       }
   }
 

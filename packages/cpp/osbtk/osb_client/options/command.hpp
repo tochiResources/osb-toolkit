@@ -47,7 +47,7 @@ struct CommandApplyEasingOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
     /// The easing function.
-    std::string easing = "None";
+    sdk::EasingValue easing = {};
     /// The command kind.
     std::string kind = "move";
     /// The sample count.
@@ -177,7 +177,7 @@ struct CommandSetEasingOptions {
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
     /// The easing function.
-    std::string easing = "None";
+    sdk::EasingValue easing = {};
 };
 
 /// Shift every command's start and end time by a delta in milliseconds.

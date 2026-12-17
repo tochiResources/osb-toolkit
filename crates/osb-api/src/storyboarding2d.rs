@@ -7,7 +7,7 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::enums::{Easing, OsbLayer, OsbOrigin};
+use crate::enums::{OsbEasing, OsbLayer, OsbOrigin};
 use crate::math::Vector2;
 use crate::storyboard::{StoryboardCommand, StoryboardLayer, StoryboardSprite};
 use crate::storyboarding3d::MeshFace;
@@ -22,7 +22,7 @@ pub struct ChannelKeyframe {
     pub value: Vec<f64>,
     /// The easing applied from this keyframe to the next.
     #[serde(default)]
-    pub easing: Option<Easing>,
+    pub easing: Option<OsbEasing>,
 }
 
 /// A keyframed channel.

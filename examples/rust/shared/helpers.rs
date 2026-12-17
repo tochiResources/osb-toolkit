@@ -41,7 +41,7 @@ pub const RGB: Color4 = Color4 {
 };
 
 pub fn v2(x: f64, y: f64) -> Vector2 {
-    Vector2 { x, y }
+    Vector2::new(x, y)
 }
 
 /// Runs a filesystem-backed operation, capturing host limitations as a string.

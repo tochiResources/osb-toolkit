@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **amount** | **Double** | The amplification amount. | [default to null] |
-| **easing** | [**Easing**](Easing.md) | The easing function. | [default to null] |
+| **easing** | [**OsbEasing**](OsbEasing.md) | The easing function. | [default to null] |
 | **t** | **Double** | The normalized time. | [default to null] |
 
 

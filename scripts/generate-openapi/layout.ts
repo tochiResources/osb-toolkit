@@ -139,7 +139,7 @@ const modelRules: [RegExp, Category][] = [
     /^(?:Curve|Arc|Ellipse|Boolean|Contour|Fit|LineIntersect|PathRequest|Simplify|Stroke|OptionalPoint|PointList)/,
     'curve',
   ],
-  [/^(?:Easing|ApplyEasing|CubicBezier|EasingResult)/, 'easing'],
+  [/^(?:Easing|OsbEasing|ApplyEasing|CubicBezier|EasingResult)/, 'easing'],
   [
     /^(?:Orientation|SpriteOrientation|ProjectionContext|SpriteProjection|AxisAnchor|LegacyAxis|UpAxis|BillboardKind)/,
     'orientation',

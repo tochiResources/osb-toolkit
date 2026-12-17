@@ -83,7 +83,7 @@ public partial class SdkTests
     }
 
     [Fact]
-    public void AppliesEasing() => Assert.Equal(0.25, tochiRes.osbTK.Client.Core.Easing.ApplyEasing(Easing.InQuad, 0.5), 6);
+    public void AppliesEasing() => Assert.Equal(0.25, tochiRes.osbTK.Client.Core.Easing.ApplyEasing(OsbEasing.InQuad, 0.5), 6);
 
     [Fact]
     public void DrivesTheStoryboardThroughTheGeneratedClient()
@@ -170,7 +170,7 @@ public partial class SdkTests
             .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         sprite.Anchor(
-            Easing.None,
+            OsbEasing.None,
             0,
             1000,
             new Vector2 { X = 0, Y = 0 },
@@ -247,16 +247,16 @@ public partial class SdkTests
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         CubicBezierEasing amplified = new(0.42, 0.0, 0.58, 1.0, 2.0);
         Assert.Equal(0.42, amplified.X1);
-        Assert.Equal(2.0, amplified.Amplify);
+        Assert.Equal(2.0, amplified.Intensity);
         sprite.Fade(amplified, 0, 1000, 0, 1);
         sprite.MoveX([0.42, 0.0, 0.58, 1.0], 0, 1000, 0, 1);
         SpriteState early = sprite.StateAt(250);
         Assert.True(early.Opacity < 0.05);
-        Assert.InRange(early.Position.X, 0.1, 0.16);
+        Assert.InRange(early.Position.X, 0.04, 0.05);
         StoryboardCommand fade = sprite
             .Commands()
             .Commands.Single(command => command.Kind == StoryboardCommandKind.Fade);
-        Assert.Equal(2.0, fade.CubicBezier.Amplify);
+        Assert.Equal(2.0, fade.Easing.GetCubicBezierEasing().Intensity);
     }
 
     [Fact]
@@ -329,7 +329,7 @@ public partial class SdkTests
         double eased = tochiRes.osbTK.Client.Core.Easing.StretchEasing(
             new EasingStretchEasingOptions
             {
-                Easing = Easing.InQuad,
+                Easing = OsbEasing.InQuad,
                 T = 50,
                 From = 0,
                 To = 100,

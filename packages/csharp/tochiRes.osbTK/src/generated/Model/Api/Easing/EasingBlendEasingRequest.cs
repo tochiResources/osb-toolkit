@@ -40,14 +40,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The first easing.</value>
         [DataMember(Name = "a", IsRequired = true, EmitDefaultValue = true)]
-        public Easing A { get; set; }
+        public OsbEasing A { get; set; }
 
         /// <summary>
         /// The second easing.
         /// </summary>
         /// <value>The second easing.</value>
         [DataMember(Name = "b", IsRequired = true, EmitDefaultValue = true)]
-        public Easing B { get; set; }
+        public OsbEasing B { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingBlendEasingRequest" /> class.
         /// </summary>
@@ -60,7 +60,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="amount">The blend amount (default &#x60;0.5&#x60;)..</param>
         /// <param name="b">The second easing. (required).</param>
         /// <param name="t">The normalized time. (required).</param>
-        public EasingBlendEasingRequest(Easing a = default, double? amount = default, Easing b = default, double t = default)
+        public EasingBlendEasingRequest(OsbEasing a = default, double? amount = default, OsbEasing b = default, double t = default)
         {
             this.A = a;
             this.B = b;
@@ -74,7 +74,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="A">The A value.</param>
         /// <param name="B">The B value.</param>
         /// <param name="T">The T value.</param>
-        public EasingBlendEasingRequest(Easing A, Easing B, double T)
+        public EasingBlendEasingRequest(OsbEasing A, OsbEasing B, double T)
         {
             this.A = A;
             this.B = B;

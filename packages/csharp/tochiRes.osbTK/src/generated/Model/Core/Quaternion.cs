@@ -46,12 +46,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="x">X component. (required).</param>
         /// <param name="y">Y component. (required).</param>
         /// <param name="z">Z component. (required).</param>
-        public Quaternion(double w = default, double x = default, double y = default, double z = default)
+        public Quaternion(double x = default, double y = default, double z = default, double w = default)
         {
-            this.W = w;
             this.X = x;
             this.Y = y;
             this.Z = z;
+            this.W = w;
         }
 
         /// <summary>
@@ -118,4 +118,110 @@ namespace tochiRes.osbTK.Model
         }
     }
 
+}
+
+
+namespace tochiRes.osbTK.Model
+{
+    /// <summary>Provides OpenTK-style helpers for <c>Quaternion</c>.</summary>
+    public partial class Quaternion
+    {
+        /// <summary>The <c>Quaternion.Identity</c> value.</summary>
+        public static readonly Quaternion Identity = new(0.0, 0.0, 0.0, 1.0);
+        /// <summary>The <c>Quaternion.Zero</c> value.</summary>
+        public static readonly Quaternion Zero = new(0.0, 0.0, 0.0, 0.0);
+        /// <summary>Initializes a new <c>Quaternion</c> instance.</summary>
+        public Quaternion(Quaternion other) : this(other.X, other.Y, other.Z, other.W) { }
+
+        /// <summary>Gets the <c>Length</c> value.</summary>
+        public double Length => System.Math.Sqrt(X * X + Y * Y + Z * Z + W * W);
+        /// <summary>Gets the <c>LengthSquared</c> value.</summary>
+        public double LengthSquared => X * X + Y * Y + Z * Z + W * W;
+        /// <summary>Returns a unit-length copy of this value.</summary>
+        public Quaternion Normalized()
+        {
+            double length = Length;
+            return length == 0.0 ? new Quaternion(Identity) : new Quaternion(X / length, Y / length, Z / length, W / length);
+        }
+        /// <summary>Normalizes the value in place or returns a normalized copy.</summary>
+        public void Normalize() { var n = Normalized(); X = n.X; Y = n.Y; Z = n.Z; W = n.W; }
+        /// <summary>Returns the conjugate of this rotation.</summary>
+        public Quaternion Conjugate() => new(-X, -Y, -Z, W);
+        /// <summary>Returns the inverse of this rotation.</summary>
+        public Quaternion Inverted()
+        {
+            double lengthSquared = LengthSquared;
+            if (lengthSquared == 0.0) return new Quaternion(Identity);
+            var c = Conjugate();
+            return new Quaternion(c.X / lengthSquared, c.Y / lengthSquared, c.Z / lengthSquared, c.W / lengthSquared);
+        }
+        /// <summary>Transforms a vector by this rotation or matrix.</summary>
+        public Vector3 Transform(Vector3 vector)
+        {
+            var u = new Vector3(X, Y, Z);
+            var t = u.Cross(vector) * 2.0;
+            return vector + t * W + u.Cross(t);
+        }
+        /// <summary>Converts this rotation to a 4x4 matrix.</summary>
+        public Matrix4 ToMatrix()
+        {
+            var q = Normalized();
+            double xx = q.X * q.X, yy = q.Y * q.Y, zz = q.Z * q.Z;
+            double xy = q.X * q.Y, xz = q.X * q.Z, yz = q.Y * q.Z;
+            double wx = q.W * q.X, wy = q.W * q.Y, wz = q.W * q.Z;
+            return new Matrix4(new System.Collections.Generic.List<double>
+            {
+                1.0 - 2.0 * (yy + zz), 2.0 * (xy + wz), 2.0 * (xz - wy), 0.0,
+                2.0 * (xy - wz), 1.0 - 2.0 * (xx + zz), 2.0 * (yz + wx), 0.0,
+                2.0 * (xz + wy), 2.0 * (yz - wx), 1.0 - 2.0 * (xx + yy), 0.0,
+                0.0, 0.0, 0.0, 1.0
+            });
+        }
+
+        /// <summary>Creates a rotation around an axis by an angle in radians.</summary>
+        public static Quaternion FromAxisAngle(Vector3 axis, double angle)
+        {
+            var normalized = axis.Normalized();
+            double half = angle * 0.5;
+            double sin = System.Math.Sin(half);
+            return new Quaternion(normalized.X * sin, normalized.Y * sin, normalized.Z * sin, System.Math.Cos(half));
+        }
+        /// <summary>Creates a rotation from Euler angles in radians.</summary>
+        public static Quaternion FromEulerAngles(double x, double y, double z)
+        {
+            double sx = System.Math.Sin(x * 0.5), cx = System.Math.Cos(x * 0.5);
+            double sy = System.Math.Sin(y * 0.5), cy = System.Math.Cos(y * 0.5);
+            double sz = System.Math.Sin(z * 0.5), cz = System.Math.Cos(z * 0.5);
+            return new Quaternion(
+                sx * cy * cz - cx * sy * sz,
+                cx * sy * cz + sx * cy * sz,
+                cx * cy * sz - sx * sy * cz,
+                cx * cy * cz + sx * sy * sz);
+        }
+        /// <summary>Creates a rotation from Euler angles in radians.</summary>
+        public static Quaternion FromEuler(double x, double y, double z) => FromEulerAngles(x, y, z);
+        /// <summary>Spherically interpolates between two rotations.</summary>
+        public static Quaternion Slerp(Quaternion a, Quaternion b, double amount)
+        {
+            a = a.Normalized();
+            b = b.Normalized();
+            double dot = a.X * b.X + a.Y * b.Y + a.Z * b.Z + a.W * b.W;
+            if (dot < 0.0) { b = new Quaternion(-b.X, -b.Y, -b.Z, -b.W); dot = -dot; }
+            if (dot > 0.9995)
+                return new Quaternion(a.X + (b.X - a.X) * amount, a.Y + (b.Y - a.Y) * amount, a.Z + (b.Z - a.Z) * amount, a.W + (b.W - a.W) * amount).Normalized();
+            double theta = System.Math.Acos(System.Math.Clamp(dot, -1.0, 1.0));
+            double sinTheta = System.Math.Sin(theta);
+            double wa = System.Math.Sin((1.0 - amount) * theta) / sinTheta;
+            double wb = System.Math.Sin(amount * theta) / sinTheta;
+            return new Quaternion(a.X * wa + b.X * wb, a.Y * wa + b.Y * wb, a.Z * wa + b.Z * wb, a.W * wa + b.W * wb).Normalized();
+        }
+        /// <summary>Applies the <c>*</c> operator.</summary>
+        public static Quaternion operator *(Quaternion a, Quaternion b) => new(
+            a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
+            a.W * b.Y - a.X * b.Z + a.Y * b.W + a.Z * b.X,
+            a.W * b.Z + a.X * b.Y - a.Y * b.X + a.Z * b.W,
+            a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z);
+        /// <summary>Applies the <c>*</c> operator.</summary>
+        public static Vector3 operator *(Quaternion q, Vector3 v) => q.Transform(v);
+    }
 }

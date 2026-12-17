@@ -575,7 +575,7 @@ fn finding(
 
 #[cfg(test)]
 mod tests {
-    use crate::animations::Easing;
+    use crate::animations::OsbEasing;
     use crate::math::Vec2;
     use crate::storyboarding::OsbOrigin;
 
@@ -595,10 +595,10 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None); // duplicate
-        sprite.fade(50.0, 150.0, 1.0, 0.0, Easing::None); // overlaps the first
-        sprite.move_(200.0, 200.0, Vec2::ZERO, Vec2::ZERO, Easing::None); // no-op
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None); // duplicate
+        sprite.fade(50.0, 150.0, 1.0, 0.0, OsbEasing::None); // overlaps the first
+        sprite.move_(200.0, 200.0, Vec2::ZERO, Vec2::ZERO, OsbEasing::None); // no-op
 
         let report = summarize(diagnose_storyboard(&storyboard));
         let codes = codes(&report);
@@ -615,7 +615,7 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("", OsbOrigin::Centre);
-        sprite.fade(100.0, 0.0, 0.0, 1.0, Easing::None);
+        sprite.fade(100.0, 0.0, 0.0, 1.0, OsbEasing::None);
 
         let report = summarize(diagnose_storyboard(&storyboard));
         let codes = codes(&report);
@@ -631,7 +631,7 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
-        sprite.fade(0.0, 20_000.0, 0.0, 1.0, Easing::None);
+        sprite.fade(0.0, 20_000.0, 0.0, 1.0, OsbEasing::None);
         sprite.start_loop_group(0.0, 0.0);
         sprite.end_group();
         sprite.start_trigger_group("Passing", 100.0, 0.0, 0);
@@ -676,13 +676,13 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
         sprite.move_(
             100.0,
             200.0,
             Vec2::new(0.0, 0.0),
             Vec2::new(100.0, 0.0),
-            Easing::None,
+            OsbEasing::None,
         );
 
         let report = summarize(diagnose_storyboard(&storyboard));

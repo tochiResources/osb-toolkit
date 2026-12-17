@@ -32,7 +32,7 @@ pub struct KeyframeEaseKeyframesRequest {
     pub commands: Option<Option<Vec<models::StoryboardCommand>>>,
     /// The easing function.
     #[serde(rename = "easing")]
-    pub easing: models::Easing,
+    pub easing: Box<models::EasingValue>,
     /// The command kind for command-based transforms.
     #[serde(
         rename = "kind",
@@ -53,11 +53,11 @@ pub struct KeyframeEaseKeyframesRequest {
 
 impl KeyframeEaseKeyframesRequest {
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    pub fn new(easing: models::Easing) -> KeyframeEaseKeyframesRequest {
+    pub fn new(easing: models::EasingValue) -> KeyframeEaseKeyframesRequest {
         KeyframeEaseKeyframesRequest {
             channel: None,
             commands: None,
-            easing,
+            easing: Box::new(easing),
             kind: None,
             samples: None,
         }

@@ -18,10 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing import Any, ClassVar, Dict, List, Union
 from osbtk.models.command.command_value import CommandValue
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,14 +33,13 @@ class StoryboardCommand(BaseModel):
     """
     A single time-based command on a sprite timeline.
     """ # noqa: E501
-    cubic_bezier: Optional[CubicBezierEasing] = Field(default=None, description="An optional CSS-style cubic-bezier custom easing.", alias="cubicBezier")
-    easing: Easing = Field(description="The easing function.")
+    easing: EasingValue = Field(description="The easing function or custom cubic-bezier curve.")
     end: CommandValue = Field(description="The value at the command end time.")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The end time in milliseconds.", alias="endTime")
     kind: StoryboardCommandKind = Field(description="The command kind.")
     start: CommandValue = Field(description="The value at the command start time.")
     start_time: Union[StrictFloat, StrictInt] = Field(description="The start time in milliseconds.", alias="startTime")
-    __properties: ClassVar[List[str]] = ["cubicBezier", "easing", "end", "endTime", "kind", "start", "startTime"]
+    __properties: ClassVar[List[str]] = ["easing", "end", "endTime", "kind", "start", "startTime"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -53,7 +51,7 @@ class StoryboardCommand(BaseModel):
 
     def __init__(
         self,
-        easing: Easing = _MODEL_FIELD_UNSET,
+        easing: EasingValue = _MODEL_FIELD_UNSET,
         end: CommandValue = _MODEL_FIELD_UNSET,
         end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
         kind: StoryboardCommandKind = _MODEL_FIELD_UNSET,
@@ -107,20 +105,15 @@ class StoryboardCommand(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of cubic_bezier
-        if self.cubic_bezier:
-            _dict['cubicBezier'] = self.cubic_bezier.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of easing
+        if self.easing:
+            _dict['easing'] = self.easing.to_dict()
         # override the default output from pydantic by calling `to_dict()` of end
         if self.end:
             _dict['end'] = self.end.to_dict()
         # override the default output from pydantic by calling `to_dict()` of start
         if self.start:
             _dict['start'] = self.start.to_dict()
-        # set to None if cubic_bezier (nullable) is None
-        # and model_fields_set contains the field
-        if self.cubic_bezier is None and "cubic_bezier" in self.model_fields_set:
-            _dict['cubicBezier'] = None
-
         return _dict
 
     @classmethod
@@ -133,8 +126,7 @@ class StoryboardCommand(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cubicBezier": CubicBezierEasing.from_dict(obj["cubicBezier"]) if obj.get("cubicBezier") is not None else None,
-            "easing": obj.get("easing"),
+            "easing": EasingValue.from_dict(obj["easing"]) if obj.get("easing") is not None else None,
             "end": CommandValue.from_dict(obj["end"]) if obj.get("end") is not None else None,
             "endTime": obj.get("endTime"),
             "kind": obj.get("kind"),

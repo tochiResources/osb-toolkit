@@ -12,7 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// Box2 : An axis-aligned 2D bounding box.
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Box2 {
     /// The maximum corner.
     #[serde(rename = "max")]
@@ -26,5 +26,64 @@ impl Box2 {
     /// An axis-aligned 2D bounding box.
     pub fn new(max: models::Vector2, min: models::Vector2) -> Box2 {
         Box2 { max, min }
+    }
+}
+
+impl Box2 {
+    pub const ZERO: Self = Self {
+        max: models::Vector2::ZERO,
+        min: models::Vector2::ZERO,
+    };
+
+    pub fn from_points(points: &[models::Vector2]) -> Self {
+        if points.is_empty() {
+            return Self::ZERO;
+        }
+        let mut min = points[0];
+        let mut max = points[0];
+        for point in points.iter().skip(1) {
+            min = min.min(*point);
+            max = max.max(*point);
+        }
+        Self::new(max, min)
+    }
+
+    pub fn from_center_size(center: models::Vector2, size: models::Vector2) -> Self {
+        let half = size * 0.5;
+        Self::new(center + half, center - half)
+    }
+
+    pub fn width(self) -> f64 {
+        self.max.x - self.min.x
+    }
+    pub fn height(self) -> f64 {
+        self.max.y - self.min.y
+    }
+    pub fn size(self) -> models::Vector2 {
+        self.max - self.min
+    }
+    pub fn half_size(self) -> models::Vector2 {
+        self.size() * 0.5
+    }
+    pub fn center(self) -> models::Vector2 {
+        (self.min + self.max) * 0.5
+    }
+    pub fn contains(self, point: models::Vector2) -> bool {
+        point.x >= self.min.x
+            && point.x <= self.max.x
+            && point.y >= self.min.y
+            && point.y <= self.max.y
+    }
+    pub fn intersects(self, other: Self) -> bool {
+        self.min.x <= other.max.x
+            && self.max.x >= other.min.x
+            && self.min.y <= other.max.y
+            && self.max.y >= other.min.y
+    }
+    pub fn inflated(self, amount: models::Vector2) -> Self {
+        Self::new(self.max + amount, self.min - amount)
+    }
+    pub fn translated(self, offset: models::Vector2) -> Self {
+        Self::new(self.max + offset, self.min + offset)
     }
 }

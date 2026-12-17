@@ -17,28 +17,29 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.storyboard.object2d import Object2d
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+from osbtk.models.easing.osb_easing import OsbEasing
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 class Node2dVectorCommandRequest(BaseModel):
     """
     A vector command request for a 2D node.
     """ # noqa: E501
-    cubic_bezier: Optional[CubicBezierEasing] = Field(default=None, description="An optional cubic-bezier easing.", alias="cubicBezier")
-    easing: Optional[Easing] = Field(default=None, description="The easing function.")
+    easing: Optional[EasingValue] = Field(default=None, description="The easing function.")
     end: Optional[Vector2] = Field(default=None, description="The ending vector value.")
     end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command end time in milliseconds.", alias="endTime")
     object: Optional[Object2d] = Field(default=None, description="The 2D object to update.")
     start: Optional[Vector2] = Field(default=None, description="The starting vector value.")
     start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command start time in milliseconds.", alias="startTime")
-    __properties: ClassVar[List[str]] = ["cubicBezier", "easing", "end", "endTime", "object", "start", "startTime"]
+    __properties: ClassVar[List[str]] = ["easing", "end", "endTime", "object", "start", "startTime"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -47,6 +48,15 @@ class Node2dVectorCommandRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    @field_validator("easing", mode='before')
+    @classmethod
+    def _coerce_child_union_easing(cls, value):
+        if value is None or isinstance(value, EasingValue):
+            return value
+        if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
+            return EasingValue(value)
+        return value
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -79,9 +89,9 @@ class Node2dVectorCommandRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of cubic_bezier
-        if self.cubic_bezier:
-            _dict['cubicBezier'] = self.cubic_bezier.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of easing
+        if self.easing:
+            _dict['easing'] = self.easing.to_dict()
         # override the default output from pydantic by calling `to_dict()` of end
         if self.end:
             _dict['end'] = self.end.to_dict()
@@ -91,11 +101,6 @@ class Node2dVectorCommandRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of start
         if self.start:
             _dict['start'] = self.start.to_dict()
-        # set to None if cubic_bezier (nullable) is None
-        # and model_fields_set contains the field
-        if self.cubic_bezier is None and "cubic_bezier" in self.model_fields_set:
-            _dict['cubicBezier'] = None
-
         # set to None if object (nullable) is None
         # and model_fields_set contains the field
         if self.object is None and "object" in self.model_fields_set:
@@ -113,8 +118,7 @@ class Node2dVectorCommandRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cubicBezier": CubicBezierEasing.from_dict(obj["cubicBezier"]) if obj.get("cubicBezier") is not None else None,
-            "easing": obj.get("easing"),
+            "easing": EasingValue.from_dict(obj["easing"]) if obj.get("easing") is not None else None,
             "end": Vector2.from_dict(obj["end"]) if obj.get("end") is not None else None,
             "endTime": obj.get("endTime"),
             "object": Object2d.from_dict(obj["object"]) if obj.get("object") is not None else None,

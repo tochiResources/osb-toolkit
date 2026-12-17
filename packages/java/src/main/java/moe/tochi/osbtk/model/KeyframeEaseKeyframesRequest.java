@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.Channel2d;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -71,7 +71,7 @@ public class KeyframeEaseKeyframesRequest {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nonnull
-  private Easing easing;
+  private EasingValue easing;
 
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
@@ -91,7 +91,7 @@ public class KeyframeEaseKeyframesRequest {
    *
    * @param easing the easing value
    */
-  public KeyframeEaseKeyframesRequest(Easing easing) {
+  public KeyframeEaseKeyframesRequest(EasingValue easing) {
     this.easing = java.util.Objects.requireNonNull(easing, "easing");
   }
 
@@ -141,7 +141,7 @@ public class KeyframeEaseKeyframesRequest {
   }
 
 
-  public KeyframeEaseKeyframesRequest easing(@javax.annotation.Nonnull Easing easing) {
+  public KeyframeEaseKeyframesRequest easing(@javax.annotation.Nonnull EasingValue easing) {
     this.easing = easing;
     return this;
   }
@@ -151,11 +151,11 @@ public class KeyframeEaseKeyframesRequest {
    * @return easing
    */
   @javax.annotation.Nonnull
-  public Easing getEasing() {
+  public EasingValue getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nonnull Easing easing) {
+  public void setEasing(@javax.annotation.Nonnull EasingValue easing) {
     this.easing = easing;
   }
 
@@ -312,7 +312,7 @@ public class KeyframeEaseKeyframesRequest {
         }
       }
       // validate the required field `easing`
-      Easing.validateJsonElement(jsonObj.get("easing"));
+      EasingValue.validateJsonElement(jsonObj.get("easing"));
       // validate the optional field `kind`
       if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
         StoryboardCommandKind.validateJsonElement(jsonObj.get("kind"));

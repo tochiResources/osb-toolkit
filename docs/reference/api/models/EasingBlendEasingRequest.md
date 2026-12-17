@@ -5,9 +5,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **a** | [**Easing**](Easing.md) | The first easing. | [default to null] |
+| **a** | [**OsbEasing**](OsbEasing.md) | The first easing. | [default to null] |
 | **amount** | **Double** | The blend amount (default &#x60;0.5&#x60;). | [optional] [default to null] |
-| **b** | [**Easing**](Easing.md) | The second easing. | [default to null] |
+| **b** | [**OsbEasing**](OsbEasing.md) | The second easing. | [default to null] |
 | **t** | **Double** | The normalized time. | [default to null] |
 
 

@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Easing } from '../../easing/Easing';
-import {
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
-    EasingToJSONTyped,
-} from '../../easing/Easing';
-import type { CubicBezierEasing } from '../../easing/CubicBezierEasing';
-import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
-} from '../../easing/CubicBezierEasing';
 import type { Vector4 } from '../../core/Vector4';
 import {
     Vector4FromJSON,
@@ -41,6 +27,13 @@ import {
     ChannelAxisToJSON,
     ChannelAxisToJSONTyped,
 } from '../../keyframe/ChannelAxis';
+import type { EasingValue } from '../../easing/EasingValue';
+import {
+    EasingValueFromJSON,
+    EasingValueFromJSONTyped,
+    EasingValueToJSON,
+    EasingValueToJSONTyped,
+} from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
     Object2dFromJSON,
@@ -56,13 +49,9 @@ import {
  */
 export interface Node2dOrientationRequest {
     /**
-     * An optional cubic-bezier easing.
-     */
-    cubicBezier?: CubicBezierEasing | null;
-    /**
      * The easing function.
      */
-    easing?: Easing;
+    easing?: EasingValue;
     /**
      * The ending orientation quaternion.
      */
@@ -89,8 +78,6 @@ export interface Node2dOrientationRequest {
     startTime?: number;
 }
 
-
-
 /**
  * Check if a given object implements the Node2dOrientationRequest interface.
  */
@@ -114,8 +101,7 @@ export function Node2dOrientationRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
-        'easing': json['easing'] == null ? undefined : EasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
         'end': json['end'] == null ? undefined : Vector4FromJSON(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'lockedAxes': json['lockedAxes'] == null ? undefined : ((json['lockedAxes'] as Array<any>).map(ChannelAxisFromJSON)),
@@ -142,8 +128,7 @@ export function Node2dOrientationRequestToJSONTyped(value?: Node2dOrientationReq
 
     return {
         
-        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
-        'easing': EasingToJSON(value['easing']),
+        'easing': EasingValueToJSON(value['easing']),
         'end': Vector4ToJSON(value['end']),
         'endTime': value['endTime'],
         'lockedAxes': value['lockedAxes'] == null ? undefined : ((value['lockedAxes'] as Array<any>).map(ChannelAxisToJSON)),

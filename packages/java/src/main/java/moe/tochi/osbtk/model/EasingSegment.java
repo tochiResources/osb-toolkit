@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.OsbEasing;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -56,7 +56,7 @@ public class EasingSegment {
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
   @javax.annotation.Nullable
-  private Easing easing;
+  private OsbEasing easing;
 
   public static final String SERIALIZED_NAME_END = "end";
   @SerializedName(SERIALIZED_NAME_END)
@@ -96,7 +96,7 @@ public class EasingSegment {
     this.to = java.util.Objects.requireNonNull(to, "to");
   }
 
-  public EasingSegment easing(@javax.annotation.Nullable Easing easing) {
+  public EasingSegment easing(@javax.annotation.Nullable OsbEasing easing) {
     this.easing = easing;
     return this;
   }
@@ -106,11 +106,11 @@ public class EasingSegment {
    * @return easing
    */
   @javax.annotation.Nullable
-  public Easing getEasing() {
+  public OsbEasing getEasing() {
     return easing;
   }
 
-  public void setEasing(@javax.annotation.Nullable Easing easing) {
+  public void setEasing(@javax.annotation.Nullable OsbEasing easing) {
     this.easing = easing;
   }
 
@@ -287,7 +287,7 @@ public class EasingSegment {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `easing`
       if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {
-        Easing.validateJsonElement(jsonObj.get("easing"));
+        OsbEasing.validateJsonElement(jsonObj.get("easing"));
       }
   }
 

@@ -1,4 +1,4 @@
-import type { Easing } from '../../generated';
+import type { OsbEasing } from '../../generated';
 import { callHelper } from './call';
 
 /**
@@ -10,7 +10,7 @@ export abstract class EasingHelpers {
    * Applies an easing to `t`, remapped onto `[from, to]` (stretch over a timeframe).
    */
 
-  static stretch(easing: Easing, t: number, from: number, to: number): Promise<number> {
+  static stretch(easing: OsbEasing, t: number, from: number, to: number): Promise<number> {
     return callHelper('easing.stretchEasing', { easing, t, from, to });
   }
 
@@ -18,7 +18,7 @@ export abstract class EasingHelpers {
    * Amplifies an easing about linear by `amount` (`>1` stronger).
    */
 
-  static amplify(easing: Easing, t: number, amount: number): Promise<number> {
+  static amplify(easing: OsbEasing, t: number, amount: number): Promise<number> {
     return callHelper('easing.amplifyEasing', { easing, t, amount });
   }
 
@@ -26,7 +26,7 @@ export abstract class EasingHelpers {
    * Time-reverses an easing.
    */
 
-  static reverse(easing: Easing, t: number): Promise<number> {
+  static reverse(easing: OsbEasing, t: number): Promise<number> {
     return callHelper('easing.reverseEasing', { easing, t });
   }
 
@@ -34,7 +34,7 @@ export abstract class EasingHelpers {
    * Mirrors an easing about `t = 0.5`.
    */
 
-  static mirror(easing: Easing, t: number): Promise<number> {
+  static mirror(easing: OsbEasing, t: number): Promise<number> {
     return callHelper('easing.mirrorEasing', { easing, t });
   }
 
@@ -42,7 +42,7 @@ export abstract class EasingHelpers {
    * Ping-pongs an easing.
    */
 
-  static pingPong(easing: Easing, t: number): Promise<number> {
+  static pingPong(easing: OsbEasing, t: number): Promise<number> {
     return callHelper('easing.pingPongEasing', { easing, t });
   }
 
@@ -50,7 +50,7 @@ export abstract class EasingHelpers {
    * Tiles an easing `count` times.
    */
 
-  static repeat(easing: Easing, t: number, count: number = 2): Promise<number> {
+  static repeat(easing: OsbEasing, t: number, count: number = 2): Promise<number> {
     return callHelper('easing.repeatEasing', { easing, t, count });
   }
 
@@ -58,7 +58,7 @@ export abstract class EasingHelpers {
    * Composes two easings: `outer(inner(t))`.
    */
 
-  static compose(outer: Easing, inner: Easing, t: number): Promise<number> {
+  static compose(outer: OsbEasing, inner: OsbEasing, t: number): Promise<number> {
     return callHelper('easing.composeEasing', { outer, inner, t });
   }
 
@@ -66,7 +66,7 @@ export abstract class EasingHelpers {
    * Blends two easings by `amount`.
    */
 
-  static blend(a: Easing, b: Easing, t: number, amount: number = 0.5): Promise<number> {
+  static blend(a: OsbEasing, b: OsbEasing, t: number, amount: number = 0.5): Promise<number> {
     return callHelper('easing.blendEasing', { a, b, t, amount });
   }
 
@@ -97,7 +97,7 @@ export abstract class EasingHelpers {
    * Samples an easing at `count` points in `[0, 1]`.
    */
 
-  static sample(easing: Easing, count: number = 8): Promise<number[]> {
+  static sample(easing: OsbEasing, count: number = 8): Promise<number[]> {
     return callHelper('easing.sampleEasing', { easing, count });
   }
 

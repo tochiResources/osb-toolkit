@@ -11,7 +11,7 @@
 use std::collections::BTreeMap;
 
 use crate::animations::keyframes::{Axis, Channel, FlattenMode};
-use crate::animations::{Easing, KeyframedValue};
+use crate::animations::{KeyframedValue, OsbEasing};
 
 #[cfg(test)]
 use crate::animations::timeline::Timeline;
@@ -330,7 +330,7 @@ impl Node2d {
     }
 
     /// Re-eases every field, and every descendant.
-    pub fn ease(&mut self, easing: Easing, samples: usize) -> &mut Self {
+    pub fn ease(&mut self, easing: OsbEasing, samples: usize) -> &mut Self {
         self.position = self.position.ease(easing, samples);
         self.scale = self.scale.ease(easing, samples);
         self.rotation = self.rotation.ease(easing, samples);
@@ -711,7 +711,7 @@ fn child_flatten(object: &mut dyn Object2d, axis: Option<Axis>, mode: FlattenMod
     }
 }
 
-fn child_ease(object: &mut dyn Object2d, easing: Easing, samples: usize) {
+fn child_ease(object: &mut dyn Object2d, easing: OsbEasing, samples: usize) {
     if let Some(node) = object.node_mut() {
         node.ease(easing, samples);
     }
@@ -1377,7 +1377,7 @@ fn resolve_leaf(
             super::Command::new(
                 times.first().copied().unwrap_or(0.0),
                 times.last().copied().unwrap_or(0.0),
-                Easing::None,
+                OsbEasing::None,
                 super::CommandValue::Parameter(ParameterTypeValue::Additive(1.0)),
                 super::CommandValue::Parameter(ParameterTypeValue::Additive(1.0)),
             ),
