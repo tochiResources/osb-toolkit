@@ -10,21 +10,19 @@ use osb_api::{
     CurveOffsetRequest, CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec,
     DifficultyRangeRequest, EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsbRequest,
     ExportOsuRequest, ExportOsuResult, ExportStoryboardRequest, ExtractAudioRequest,
-    ExtractFramesRequest, FftResult, FitRequest, FitResult, GetOriginVectorRequest,
-    HitObjectsResult, ImageProcessRequest, InScreenBoundsRequest, IoListResult, IoReadResult,
-    IoTransferRequest, IoWriteRequest, IoWriteResult, IoWriteTextRequest, IoWriteTextResult,
-    LineIntersectRequest, OptimizeOptions, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats,
-    OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest, OptionalControlPointResult,
-    OptionalPointResult, OszExportRequest, OszImportRequest, ParseOsbResult, PathRequest,
-    PointListResult, RenderShapesRequest, ScalarResult, SimplifyRequest, StoryboardVideoRequest,
-    StringResult, StrokeRequest, TimingPointsResult, TimingTick, TimingTickRequest,
-    TimingTicksResult, VersionResult,
+    ExtractFramesRequest, FftResult, FitRequest, FitResult, HitObjectsResult, ImageProcessRequest,
+    IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
+    IoWriteTextRequest, IoWriteTextResult, LineIntersectRequest, OptimizeOptions,
+    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
+    OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult, OszExportRequest,
+    OszImportRequest, ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest,
+    ScalarResult, SimplifyRequest, StoryboardVideoRequest, StringResult, StrokeRequest,
+    TimingPointsResult, TimingTick, TimingTickRequest, TimingTicksResult, VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::audio::AudioBuffer;
 use osb_runtime::mapset::parse_osu;
 use osb_runtime::storyboarding::Storyboard;
-use osb_runtime::storyboarding::{OsbOrigin, OsbSprite};
 use serde_json::Value;
 
 use crate::{error_json, to_json};
@@ -1244,32 +1242,6 @@ fn export_storyboard_op(value: &Value) -> String {
         Ok(info) => to_json(&info),
         Err(error) => error_json(&error),
     }
-}
-
-#[allow(dead_code)]
-fn get_origin_vector_op(value: &Value) -> String {
-    let request: GetOriginVectorRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let origin: OsbOrigin = request.origin;
-    let vector = OsbSprite::get_origin_vector(origin, request.width, request.height);
-    to_json(&vector)
-}
-
-#[allow(dead_code)]
-fn in_screen_bounds_op(value: &Value) -> String {
-    let request: InScreenBoundsRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let in_bounds = OsbSprite::in_screen_bounds(
-        Vec2::new(request.position.x, request.position.y),
-        Vec2::new(request.size.x, request.size.y),
-        request.rotation,
-        Vec2::new(request.origin.x, request.origin.y),
-    );
-    to_json(&BoolResult { value: in_bounds })
 }
 
 #[cfg(test)]

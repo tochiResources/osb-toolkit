@@ -1,15 +1,15 @@
 //! Scene/object value operations and the generator's scene factories.
 
 use osb_api::scene_ops::{
-    Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dLinearizeZRequest,
-    Camera3dOpacityAtRequest, Camera3dStateRequest, Camera3dToScreenSpaceRequest,
-    GeneratorCamera2dCreateRequest, GeneratorCamera3dCreateRequest, Line2dCreateRequest,
-    Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
-    Node2dAddChildRequest, Node2dAddChildrenRequest, Node2dCreateRequest, Node2dTimeRangeRequest,
-    Node3dAddChildRequest, Node3dAddChildrenRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
-    Object2dState, Object2dStateRequest, Object3dRotationFlipRequest, Object3dState,
-    Object3dStateRequest, SceneCreateRequest, SceneGenerateRequest, Sprite2dCreateRequest,
-    Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
+    Camera2dState, Camera2dStateRequest, Camera3dLinearizeZRequest, Camera3dStateRequest,
+    Camera3dToScreenSpaceRequest, GeneratorCamera2dCreateRequest, GeneratorCamera3dCreateRequest,
+    Line2dCreateRequest, Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest,
+    Mesh3dCreateRequest, Node2dAddChildRequest, Node2dAddChildrenRequest, Node2dCreateRequest,
+    Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dAddChildrenRequest, Node3dCreateRequest,
+    Node3dTimeRangeRequest, Object2dState, Object2dStateRequest, Object3dRotationFlipRequest,
+    Object3dState, Object3dStateRequest, SceneCreateRequest, SceneGenerateRequest,
+    Sprite2dCreateRequest, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
+    Triangle3dCreateRequest,
 };
 use osb_api::storyboarding2d::{Line2d, Mesh2d, Triangle2d};
 use osb_api::storyboarding3d::{Camera3d, Node3d, Scene3d};
@@ -339,18 +339,6 @@ pub fn mesh3d_create(value: &Value) -> String {
     }
 }
 
-#[allow(dead_code)]
-pub fn camera3d_create(value: &Value) -> String {
-    let request: Camera3dCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    to_json(&Camera3d {
-        kind: request.kind,
-        ..Camera3d::default()
-    })
-}
-
 fn camera3d_from_api(input: &Camera3d) -> Result<RuntimeCamera3d, String> {
     let json = serde_json::to_value(input).map_err(|error| error.to_string())?;
     let runtime: osb_runtime::storyboarding3d::input::CameraInput = parse(&json)?;
@@ -479,42 +467,6 @@ pub fn camera3d_linearize_z(value: &Value) -> String {
     to_json(&osb_api::response::ScalarResult { value: z })
 }
 
-#[allow(dead_code)]
-pub fn camera3d_opacity_at(value: &Value) -> String {
-    let request: Camera3dOpacityAtRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let camera = request.camera;
-    let distance = request.distance;
-    let opacity = if distance < camera.near_fade {
-        ((distance - camera.near_clip) / (camera.near_fade - camera.near_clip)).clamp(0.0, 1.0)
-    } else if distance > camera.far_fade {
-        ((camera.far_clip - distance) / (camera.far_clip - camera.far_fade)).clamp(0.0, 1.0)
-    } else {
-        1.0
-    };
-    to_json(&osb_api::response::ScalarResult { value: opacity })
-}
-
-#[allow(dead_code)]
-pub fn node2d_create(value: &Value) -> String {
-    let normalized = normalized_node_value(value);
-    let request: Node2dCreateRequest = match parse(&normalized) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let mut object = serde_json::Map::new();
-    object.insert("index".to_string(), json!(0));
-    if let Some(name) = request.name {
-        object.insert("name".to_string(), json!(name));
-    }
-    if let Some(layer) = request.layer {
-        object.insert("layer".to_string(), json!(layer));
-    }
-    to_json(&Value::Object(object))
-}
-
 pub fn node2d_add_child(value: &Value) -> String {
     let request: Node2dAddChildRequest = match parse(value) {
         Ok(request) => request,
@@ -590,11 +542,6 @@ pub fn object2d_state_at(value: &Value) -> String {
         lod_level: 0,
         lod_disabled: false,
     })
-}
-
-#[allow(dead_code)]
-pub fn camera2d_create(_value: &Value) -> String {
-    to_json(&osb_api::storyboarding2d::Camera2d::default())
 }
 
 pub fn camera2d_state_at(value: &Value) -> String {

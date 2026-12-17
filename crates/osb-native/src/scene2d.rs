@@ -1,26 +1,8 @@
-//! The typed `Scene2d.generate` operation: parse a plain 2D scene and bake it
-//! into the wire `Storyboard` model. Reuses the existing `scene2d` parser that
-//! powers the legacy helper namespace.
+//! Typed 2D scene value operations.
 
 use serde_json::{json, Value};
 
-use crate::helpers::{parse_scene2d, scene2d_options_from};
-use crate::{error_json, to_json};
-
-/// Bakes a `Scene2d` JSON value into a `Storyboard` JSON response.
-#[allow(dead_code)]
-pub fn generate_scene2d(value: &Value) -> String {
-    let Some(input) = value.get("input") else {
-        return error_json("Scene2d.generate requires `input`");
-    };
-    let scene = match parse_scene2d(input) {
-        Ok(scene) => scene,
-        Err(error) => return error_json(&error),
-    };
-    let options = scene2d_options_from(input);
-    let storyboard = scene.bake(&options);
-    to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
-}
+use crate::to_json;
 
 /// `Scene2d.createNode`: an empty group node.
 pub fn create_node(value: &Value) -> String {
@@ -57,88 +39,43 @@ pub fn create_node(value: &Value) -> String {
     to_json(&Value::Object(node))
 }
 
-/// `Scene2d.addChild`: append a child to the scene's root node.
-#[allow(dead_code)]
-pub fn add_child(value: &Value) -> String {
-    let request: osb_api::storyboarding2d::Scene2dAddChildRequest =
-        match serde_json::from_value(value.clone()) {
-            Ok(request) => request,
-            Err(error) => return error_json(&error.to_string()),
-        };
-    let mut scene = request.scene;
-    let mut child = osb_api::convert_node2d_child(request.child);
-    child.reindex(scene.root.children.len());
-    scene.root.children.push(child);
-    scene.reindex_nodes();
-    to_json(&scene)
-}
-
-/// `Scene2d.addChildren`: append multiple children to the scene's root node.
-#[allow(dead_code)]
-pub fn add_children(value: &Value) -> String {
-    let request: osb_api::storyboarding2d::Scene2dAddChildrenRequest =
-        match serde_json::from_value(value.clone()) {
-            Ok(request) => request,
-            Err(error) => return error_json(&error.to_string()),
-        };
-    let mut scene = request.scene;
-    for child in request.children {
-        let mut child = osb_api::convert_node2d_child(child);
-        child.reindex(scene.root.children.len());
-        scene.root.children.push(child);
-    }
-    scene.reindex_nodes();
-    to_json(&scene)
-}
-
-/// `Scene2d.timeRange`: the scene's keyframed span.
-#[allow(dead_code)]
-pub fn time_range(value: &Value) -> String {
-    let Some(scene_value) = value.get("scene") else {
-        return error_json("Scene2d.timeRange requires `scene`");
-    };
-    let scene = match parse_scene2d(scene_value) {
-        Ok(scene) => scene,
-        Err(error) => return error_json(&error),
-    };
-    let (start, end) = scene
-        .time_range()
-        .map(|(start, end)| (Some(start), Some(end)))
-        .unwrap_or((None, None));
-    to_json(&osb_api::storyboarding2d::Scene2dTimeRangeResult { start, end })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::scene_ops::{generator_generate_scene, node2d_add_child, node2d_add_children};
+
+    fn generate_scene(value: &Value) -> String {
+        let input = value.get("input").cloned().unwrap_or(Value::Null);
+        generator_generate_scene(&json!({ "scene": { "scene2d": input } }))
+    }
 
     #[test]
     fn add_child_populates_node_indexes() {
-        let value = serde_json::json!({
-            "scene": { "root": {} },
+        let value = json!({
+            "node": {},
             "child": {
                 "name": "first",
                 "children": [{ "name": "nested" }]
             }
         });
-        let scene: Value = serde_json::from_str(&add_child(&value)).unwrap();
-        assert_eq!(scene["root"]["index"], 0);
-        assert_eq!(scene["root"]["children"][0]["index"], 0);
-        assert_eq!(scene["root"]["children"][0]["children"][0]["index"], 0);
+        let first: Value = serde_json::from_str(&node2d_add_child(&value)).unwrap();
+        assert_eq!(first["index"], 0);
+        assert_eq!(first["children"][0]["index"], 0);
+        assert_eq!(first["children"][0]["children"][0]["index"], 0);
 
-        let next = serde_json::json!({
-            "scene": scene,
+        let next = json!({
+            "node": first,
             "child": { "name": "second" }
         });
-        let scene: Value = serde_json::from_str(&add_child(&next)).unwrap();
-        let children = scene["root"]["children"].as_array().unwrap();
+        let node: Value = serde_json::from_str(&node2d_add_child(&next)).unwrap();
+        let children = node["children"].as_array().unwrap();
         assert_eq!(children[0]["index"], 0);
         assert_eq!(children[1]["index"], 1);
     }
 
     #[test]
     fn generates_a_2d_sprite() {
-        let value = serde_json::json!({
+        let value = json!({
             "input": {
                 "root": {
                     "children": [
@@ -149,14 +86,14 @@ mod tests {
                 "endTime": 0
             }
         });
-        let output = generate_scene2d(&value);
+        let output = generate_scene(&value);
         assert!(output.contains("sb/dot.png"), "output: {output}");
         assert!(!output.contains("\"error\""), "output: {output}");
     }
 
     #[test]
     fn generates_a_2d_mesh() {
-        let value = serde_json::json!({
+        let value = json!({
             "input": {
                 "root": {
                     "children": [{
@@ -177,14 +114,14 @@ mod tests {
                 "endTime": 16
             }
         });
-        let output = generate_scene2d(&value);
+        let output = generate_scene(&value);
         assert!(!output.contains("\"error\""), "output: {output}");
         assert!(output.contains("sb/mesh.png"), "output: {output}");
     }
 
     #[test]
     fn generates_a_2d_triangle() {
-        let value = serde_json::json!({
+        let value = json!({
             "input": {
                 "root": {
                     "children": [{
@@ -204,20 +141,18 @@ mod tests {
                 "endTime": 16
             }
         });
-        let output = generate_scene2d(&value);
+        let output = generate_scene(&value);
         assert!(!output.contains("\"error\""), "output: {output}");
         assert!(output.contains("sb/tri.png"), "output: {output}");
     }
 
     #[test]
     fn add_children_converts_sprites_and_groups_and_bakes_inheritance() {
-        let value = serde_json::json!({
-            "scene": {
-                "root": {
-                    "transform": {
-                        "position": {
-                            "keys": [{ "time": 0, "value": [5, 5] }]
-                        }
+        let value = json!({
+            "node": {
+                "transform": {
+                    "position": {
+                        "keys": [{ "time": 0, "value": [5, 5] }]
                     }
                 }
             },
@@ -248,8 +183,8 @@ mod tests {
                 { "name": "plain" }
             ]
         });
-        let output: Value = serde_json::from_str(&add_children(&value)).unwrap();
-        let children = output["root"]["children"].as_array().unwrap();
+        let output: Value = serde_json::from_str(&node2d_add_children(&value)).unwrap();
+        let children = output["children"].as_array().unwrap();
         assert_eq!(children.len(), 3);
         assert_eq!(children[0]["index"], 0);
         assert_eq!(children[0]["sprite"]["texturePath"], "sb/sprite.png");
@@ -264,9 +199,9 @@ mod tests {
         assert_eq!(children[2]["index"], 2);
         assert_eq!(children[2]["name"], "plain");
 
-        let generated: Value = serde_json::from_str(&generate_scene2d(&json!({
+        let generated: Value = serde_json::from_str(&generate_scene(&json!({
             "input": {
-                "root": output["root"],
+                "root": output,
                 "startTime": 0,
                 "endTime": 100
             }
@@ -312,7 +247,7 @@ mod tests {
 
     #[test]
     fn generates_a_2d_line() {
-        let value = serde_json::json!({
+        let value = json!({
             "input": {
                 "root": {
                     "children": [{
@@ -330,7 +265,7 @@ mod tests {
                 "endTime": 16
             }
         });
-        let output = generate_scene2d(&value);
+        let output = generate_scene(&value);
         assert!(!output.contains("\"error\""), "output: {output}");
         assert!(output.contains("sb/line.png"), "output: {output}");
         assert!(output.contains("\"scale\""), "output: {output}");

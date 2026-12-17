@@ -111,15 +111,15 @@ use crate::request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
-    GeneratorContextRequest, GeneratorObjectRequest, GetFftRequest, GetOriginVectorRequest,
-    GroupAddIndexRequest, GroupBoundsRequest, GroupChangePositionRequest,
-    GroupClearCommandsRequest, GroupClearRequest, GroupCommandRequest, GroupInitialStateRequest,
-    GroupRequest, GroupReverseDepthRequest, GroupTimeRequest, HandleRequest, InScreenBoundsRequest,
-    LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest, SampleExcludeRequest,
-    SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest, SimplifyRequest,
-    SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
-    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, SpriteWriteOsbRequest,
-    StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
+    GeneratorContextRequest, GeneratorObjectRequest, GetFftRequest, GroupAddIndexRequest,
+    GroupBoundsRequest, GroupChangePositionRequest, GroupClearCommandsRequest, GroupClearRequest,
+    GroupCommandRequest, GroupInitialStateRequest, GroupRequest, GroupReverseDepthRequest,
+    GroupTimeRequest, HandleRequest, LayerHandleRequest, RandomIntRequest, RandomRequest,
+    RandomSeedRequest, SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest,
+    SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest,
+    SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest,
+    SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest,
+    TimeRequest,
 };
 use crate::response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, GroupDiscardResult,
@@ -136,27 +136,15 @@ use crate::runtime_classes::{
     TimingTickSpanRequest, TimingTicksResult,
 };
 use crate::scene_ops::{
-    Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dLinearizeZRequest,
-    Camera3dOpacityAtRequest, Camera3dStateRequest, Camera3dToScreenSpaceRequest,
-    GeneratorCamera2dCreateRequest, GeneratorCamera3dCreateRequest, Line2dCreateRequest,
-    Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
-    Node2dAddChildRequest, Node2dAddChildrenRequest, Node2dCreateRequest, Node2dTimeRangeRequest,
-    Node3dAddChildRequest, Node3dAddChildrenRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
-    Object2dState, Object2dStateRequest, Object3dRotationFlipRequest, Object3dState,
+    Camera2dState, Camera2dStateRequest, Camera3dLinearizeZRequest, Camera3dStateRequest,
+    Camera3dToScreenSpaceRequest, GeneratorCamera2dCreateRequest, GeneratorCamera3dCreateRequest,
+    Node2dCreateRequest, Node3dCreateRequest, Object2dState, Object2dStateRequest, Object3dState,
     Object3dStateRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
-    Sprite2dCreateRequest, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
-    Triangle3dCreateRequest,
+    TimeRangeResult,
 };
 use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard};
-use crate::storyboarding2d::{
-    Camera2d, Node2d, Scene2d, Scene2dAddChildRequest, Scene2dAddChildrenRequest,
-    Scene2dCreateNodeRequest, Scene2dGenerateRequest, Scene2dTimeRangeRequest,
-    Scene2dTimeRangeResult,
-};
-use crate::storyboarding3d::{
-    BakedStoryboard, Camera3d, Node3d, Scene3d, Scene3dAddChildRequest, Scene3dAddChildrenRequest,
-    Scene3dTimeRangeRequest, Scene3dTimeRangeResult,
-};
+use crate::storyboarding2d::{Camera2d, Node2d, Scene2d};
+use crate::storyboarding3d::{Camera3d, Node3d, Scene3d};
 use crate::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
     GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
@@ -336,186 +324,6 @@ pub(crate) fn osu_playfield_get_storyboard_widescreen_bounds() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn osu_playfield_get_hitobject_stacking_offset() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.generate",
-    tag = "Scene2d",
-    operation_id = "Scene2d.generate",
-    description = "Bake a 2D scene of animated nodes into a storyboard model.",
-    request_body = Scene2dGenerateRequest,
-    responses((status = 200, description = "The baked 2D storyboard", body = Storyboard))
-)]
-#[allow(dead_code)]
-pub(crate) fn generate_scene2d() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.createNode",
-    tag = "Scene2d",
-    operation_id = "Scene2d.createNode",
-    description = "Create a 2D group node for a scene with an optional layer and name.",
-    request_body = Scene2dCreateNodeRequest,
-    responses((status = 200, description = "A new group node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn create_scene2d_node() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.createSprite",
-    tag = "Scene2d",
-    operation_id = "Scene2d.createSprite",
-    description = "Create a 2D sprite node value with a texture path, origin and optional name.",
-    request_body = Sprite2dCreateRequest,
-    responses((status = 200, description = "A new 2D sprite node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn create_scene2d_sprite() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.createLine",
-    tag = "Scene2d",
-    operation_id = "Scene2d.createLine",
-    description = "Create a 2D line node value referencing a line texture.",
-    request_body = Line2dCreateRequest,
-    responses((status = 200, description = "A new 2D line node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn create_scene2d_line() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.createTriangle",
-    tag = "Scene2d",
-    operation_id = "Scene2d.createTriangle",
-    description = "Create a 2D triangle node value referencing a triangle texture.",
-    request_body = Triangle2dCreateRequest,
-    responses((status = 200, description = "A new 2D triangle node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn create_scene2d_triangle() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.createMesh",
-    tag = "Scene2d",
-    operation_id = "Scene2d.createMesh",
-    description = "Create a 2D mesh node value with an optional texture, origin and bitmap size.",
-    request_body = Mesh2dCreateRequest,
-    responses((status = 200, description = "A new 2D mesh node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn create_scene2d_mesh() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.addChild",
-    tag = "Scene2d",
-    operation_id = "Scene2d.addChild",
-    description = "Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.",
-    request_body = Scene2dAddChildRequest,
-    responses((status = 200, description = "The updated scene", body = Scene2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn add_scene2d_child() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.addChildren",
-    tag = "Scene2d",
-    operation_id = "Scene2d.addChildren",
-    description = "Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.",
-    request_body = Scene2dAddChildrenRequest,
-    responses((status = 200, description = "The updated scene with all children appended", body = Scene2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn add_scene2d_children() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.timeRange",
-    tag = "Scene2d",
-    operation_id = "Scene2d.timeRange",
-    description = "Return the 2D scene's keyframed time span.",
-    request_body = Scene2dTimeRangeRequest,
-    responses((status = 200, description = "The scene's keyframed span", body = Scene2dTimeRangeResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene2d_time_range() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.generate",
-    tag = "Scene3d",
-    operation_id = "Scene3d.generate",
-    description = "Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.",
-    request_body = Scene3dGenerateRequest,
-    responses((status = 200, description = "Baked command spans", body = BakedStoryboard))
-)]
-#[allow(dead_code)]
-pub(crate) fn generate_scene3d() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.createNode",
-    tag = "Scene3d",
-    operation_id = "Scene3d.createNode",
-    description = "Create an empty 3D group node for a scene with optional layer and name.",
-    request_body = Node3dCreateRequest,
-    responses((status = 200, description = "A new 3D node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn create_scene3d_node() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.createSprite",
-    tag = "Scene3d",
-    operation_id = "Scene3d.createSprite",
-    description = "Create a 3D sprite node value with a texture path, origin and optional name.",
-    request_body = Sprite3dCreateRequest,
-    responses((status = 200, description = "A new 3D sprite node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn create_scene3d_sprite() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.addChild",
-    tag = "Scene3d",
-    operation_id = "Scene3d.addChild",
-    description = "Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.",
-    request_body = Scene3dAddChildRequest,
-    responses((status = 200, description = "The updated scene", body = Scene3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn add_scene3d_child() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.addChildren",
-    tag = "Scene3d",
-    operation_id = "Scene3d.addChildren",
-    description = "Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.",
-    request_body = Scene3dAddChildrenRequest,
-    responses((status = 200, description = "The updated scene with all children appended", body = Scene3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn add_scene3d_children() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.timeRange",
-    tag = "Scene3d",
-    operation_id = "Scene3d.timeRange",
-    description = "Return the 3D scene's node and timeline keyframed time span.",
-    request_body = Scene3dTimeRangeRequest,
-    responses((status = 200, description = "The scene's keyframed span", body = Scene3dTimeRangeResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene3d_time_range() {}
 
 #[utoipa::path(
     post,
@@ -2472,78 +2280,6 @@ pub(crate) fn generator_timing_ticks() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Object3d.addChild",
-    tag = "Object3d",
-    operation_id = "Object3d.addChild",
-    description = "Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.",
-    request_body = Node3dAddChildRequest,
-    responses((status = 200, description = "The updated 3D node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn object3d_add_child() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Object3d.addChildren",
-    tag = "Object3d",
-    operation_id = "Object3d.addChildren",
-    description = "Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.",
-    request_body = Node3dAddChildrenRequest,
-    responses((status = 200, description = "The updated 3D node with all children appended", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn object3d_add_children() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Node3d.create",
-    tag = "Node3d",
-    operation_id = "Node3d.create",
-    description = "Create an empty 3D group node with an optional name and layer.",
-    request_body = Node3dCreateRequest,
-    responses((status = 200, description = "An empty 3D group node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn node3d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Node3d.addChild",
-    tag = "Node3d",
-    operation_id = "Node3d.addChild",
-    description = "Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.",
-    request_body = Node3dAddChildRequest,
-    responses((status = 200, description = "The updated 3D node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn node3d_add_child() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Node3d.addChildren",
-    tag = "Node3d",
-    operation_id = "Node3d.addChildren",
-    description = "Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.",
-    request_body = Node3dAddChildrenRequest,
-    responses((status = 200, description = "The updated 3D node with all children appended", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn node3d_add_children() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Node3d.timeRange",
-    tag = "Node3d",
-    operation_id = "Node3d.timeRange",
-    description = "Return the 3D node subtree's keyframed time span.",
-    request_body = Node3dTimeRangeRequest,
-    responses((status = 200, description = "The node's keyframed span", body = TimeRangeResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn node3d_time_range() {}
-
-#[utoipa::path(
-    post,
     path = "/bridge/Object3d.stateAt",
     tag = "Object3d",
     operation_id = "Object3d.stateAt",
@@ -2589,209 +2325,6 @@ pub(crate) fn object2d_state_at() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn camera2d_state_at() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Line2d.create",
-    tag = "Line2d",
-    operation_id = "Line2d.create",
-    description = "Create a 2D line node referencing a line texture with optional origin and bitmap size.",
-    request_body = Line2dCreateRequest,
-    responses((status = 200, description = "A new 2D line node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn line2d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Triangle2d.create",
-    tag = "Triangle2d",
-    operation_id = "Triangle2d.create",
-    description = "Create a 2D triangle node with optional texture, origin and bitmap size.",
-    request_body = Triangle2dCreateRequest,
-    responses((status = 200, description = "A new 2D triangle node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn triangle2d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Mesh2d.create",
-    tag = "Mesh2d",
-    operation_id = "Mesh2d.create",
-    description = "Create a 2D mesh node with optional texture, origin and bitmap size.",
-    request_body = Mesh2dCreateRequest,
-    responses((status = 200, description = "A new 2D mesh node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn mesh2d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Line3d.create",
-    tag = "Line3d",
-    operation_id = "Line3d.create",
-    description = "Create a 3D line node referencing a line texture with optional origin and bitmap size.",
-    request_body = Line3dCreateRequest,
-    responses((status = 200, description = "A new 3D line node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn line3d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Triangle3d.create",
-    tag = "Triangle3d",
-    operation_id = "Triangle3d.create",
-    description = "Create a 3D triangle node with optional texture, origin and bitmap size.",
-    request_body = Triangle3dCreateRequest,
-    responses((status = 200, description = "A new 3D triangle node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn triangle3d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Mesh3d.create",
-    tag = "Mesh3d",
-    operation_id = "Mesh3d.create",
-    description = "Create a 3D mesh node with optional name, texture, origin and bitmap size.",
-    request_body = Mesh3dCreateRequest,
-    responses((status = 200, description = "A new 3D mesh node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn mesh3d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Camera3d.create",
-    tag = "Camera3d",
-    operation_id = "Camera3d.create",
-    description = "Create an empty 3D camera value of the requested kind.",
-    request_body = Camera3dCreateRequest,
-    responses((status = 200, description = "A new 3D camera value", body = Camera3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn camera3d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.createLine",
-    tag = "Scene3d",
-    operation_id = "Scene3d.createLine",
-    description = "Create a 3D line node for a scene with optional thickness and bitmap size.",
-    request_body = Line3dCreateRequest,
-    responses((status = 200, description = "A new 3D line node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene3d_create_line() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.createTriangle",
-    tag = "Scene3d",
-    operation_id = "Scene3d.createTriangle",
-    description = "Create a 3D triangle node for a scene with a texture path and optional origin.",
-    request_body = Triangle3dCreateRequest,
-    responses((status = 200, description = "A new 3D triangle node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene3d_create_triangle() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.createMesh",
-    tag = "Scene3d",
-    operation_id = "Scene3d.createMesh",
-    description = "Create a 3D mesh node for a scene with optional texture and bitmap size.",
-    request_body = Mesh3dCreateRequest,
-    responses((status = 200, description = "A new 3D mesh node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene3d_create_mesh() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Object2d.addChild",
-    tag = "Object2d",
-    operation_id = "Object2d.addChild",
-    description = "Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.",
-    request_body = Node2dAddChildRequest,
-    responses((status = 200, description = "The updated 2D node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn object2d_add_child() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Object2d.addChildren",
-    tag = "Object2d",
-    operation_id = "Object2d.addChildren",
-    description = "Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.",
-    request_body = Node2dAddChildrenRequest,
-    responses((status = 200, description = "The updated 2D node with all children appended", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn object2d_add_children() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Node2d.create",
-    tag = "Node2d",
-    operation_id = "Node2d.create",
-    description = "Create an empty 2D group node with an optional name and layer.",
-    request_body = Node2dCreateRequest,
-    responses((status = 200, description = "An empty 2D group node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn node2d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Node2d.addChild",
-    tag = "Node2d",
-    operation_id = "Node2d.addChild",
-    description = "Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.",
-    request_body = Node2dAddChildRequest,
-    responses((status = 200, description = "The updated 2D node", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn node2d_add_child() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Node2d.addChildren",
-    tag = "Node2d",
-    operation_id = "Node2d.addChildren",
-    description = "Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.",
-    request_body = Node2dAddChildrenRequest,
-    responses((status = 200, description = "The updated 2D node with all children appended", body = Node2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn node2d_add_children() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Node2d.timeRange",
-    tag = "Node2d",
-    operation_id = "Node2d.timeRange",
-    description = "Return the 2D node subtree's keyframed time span.",
-    request_body = Node2dTimeRangeRequest,
-    responses((status = 200, description = "The node's keyframed span", body = TimeRangeResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn node2d_time_range() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Camera2d.create",
-    tag = "Camera2d",
-    operation_id = "Camera2d.create",
-    description = "Create an empty 2D camera value to add to a world.",
-    responses((status = 200, description = "A new 2D camera value", body = Camera2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn camera2d_create() {}
 
 #[utoipa::path(
     post,
@@ -5677,30 +5210,6 @@ pub(crate) fn easing_remap_easing() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Line3d.createEx",
-    tag = "Line3d",
-    operation_id = "Line3d.createEx",
-    description = "Create an extended 3D line node with separate cap, edge and thickness settings.",
-    request_body = Line3dExCreateRequest,
-    responses((status = 200, description = "A new extended 3D line node", body = Node3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn line3d_create_ex() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Object3d.rotationFlip",
-    tag = "Object3d",
-    operation_id = "Object3d.rotationFlip",
-    description = "Apply a rotation-flip operation to a sampled 3D object state.",
-    request_body = Object3dRotationFlipRequest,
-    responses((status = 200, description = "The updated 3D object state", body = Object3dState))
-)]
-#[allow(dead_code)]
-pub(crate) fn object3d_rotation_flip() {}
-
-#[utoipa::path(
-    post,
     path = "/bridge/Camera3d.toScreenSpace",
     tag = "Camera3d",
     operation_id = "Camera3d.toScreenSpace",
@@ -5722,18 +5231,6 @@ pub(crate) fn camera3d_to_screen_space() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn camera3d_linearize_z() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Camera3d.fadeOpacityAt",
-    tag = "Camera3d",
-    operation_id = "Camera3d.fadeOpacityAt",
-    description = "Evaluate the camera's near/far distance fade opacity at a depth.",
-    request_body = Camera3dOpacityAtRequest,
-    responses((status = 200, description = "The distance fade opacity", body = ScalarResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn camera3d_opacity_at() {}
 
 // -- world / scene ownership / camera selection / timeline context ----------
 
