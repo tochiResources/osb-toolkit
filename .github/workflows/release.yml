@@ -82,7 +82,7 @@ jobs:
           maven-version: 3.9.9
       - name: Setup Python
         if: matrix.platform != 'wasm'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install Python dependencies
@@ -157,7 +157,7 @@ jobs:
         with:
           maven-version: 3.9.9
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install Python build dependencies
